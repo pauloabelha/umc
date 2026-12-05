@@ -1,13 +1,16 @@
 # Universal Marble Computer
 
-**What would it take to build a computer out of marble-run parts?**
+**A browser-based physics lab for building a computer out of marble-run parts.**
 
-UMC is a browser-based physics lab for that question. Start with one marble:
-a powered Ferris wheel lifts it, a ramp brings it back down, and the same marble
-returns to the wheel for another lap. That loop is the first building block
-for a machine that could keep working without someone handing it a new marble.
+Start with one marble and one loop. A powered Ferris wheel lifts the marble,
+a ramp brings it down, and the same marble rolls back to the wheel. A machine
+that can keep going starts there.
 
-**[Open the marble lab](https://umc-rust.vercel.app/simulator/)** · [Research notes](UMC.md)
+**[Run the marble loop](https://umc-rust.vercel.app/simulator/)** · [Research notes](UMC.md)
+
+[![The UMC simulator showing the Ferris-wheel lift and ramp of the marble return loop](docs/marble-loop.webp)](https://umc-rust.vercel.app/simulator/)
+
+*The marble rounding the bend after the yellow ramp, in CPU physics mode.*
 
 ## Try the loop
 
