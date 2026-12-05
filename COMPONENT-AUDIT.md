@@ -1,5 +1,7 @@
 # Component audit — 2026-11-19
 
+> **Historical record.** This describes the November 19 experimental build, before the public lab was narrowed to parts and the basic return loop. The machine and logic results below apply to that earlier model. See the [current public scope](README.md#whats-demonstrated).
+
 The active simulator contains exactly three top-level assemblies. The former
 abstract lift/drop-column machine is archived and is not used by the active
 seven-instruction model.

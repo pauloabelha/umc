@@ -1,5 +1,7 @@
 # Seven-instruction milestone status
 
+> **Historical record.** This describes the November 19 experimental build, before the public lab was narrowed to parts and the basic return loop. The machine and logic results below apply to that earlier model. See the [current public scope](README.md#whats-demonstrated).
+
 The active machine is now composed entirely from physical primitives: level
 tracks, quarter turns, receiving junctions, Ferris wheels, T-gates and a return
 ramp. Abstract lift/drop columns are no longer in the active machine. The
