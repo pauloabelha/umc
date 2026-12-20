@@ -71,3 +71,15 @@ side in 36/36 Rapier trials at 960/1920 Hz without crossing its center;
 This tests old-state retention under that selector contact only. The
 chosen inertia and passive detent must coexist with a cam that can
 actually flip the same carrier. [Diagnostic](mechanics/capture-moving/README.md).
+
+## Fifth cycle: first coupled geometry fails
+A moving vane and four cam pads were mounted on one body. In all 72
+enabled runs a marble reached a cam; **none** crossed the midpoint of
+the latch. S still cleared in all 36 enabled trials, but at 1920 Hz two
+contacts were one simulation sample (~0.52 ms) too early relative to full
+clearance. All 144 receipts, including sensor controls, are reproducible.
+T is a mirrored actuation probe, not yet a genuinely shared blind entry.
+No repeat-call test passed the first-call gate.
+[Coupled test](mechanics/capture-coupled/README.md).
+Next redesign torque transfer and delay contact geometrically; do not
+hide timing with a coarser solver step or lower the acceptance criteria.
