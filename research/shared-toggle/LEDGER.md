@@ -63,3 +63,11 @@ initial M bits and clear caller state. No geometry or symmetrization is used.
 - Next: a dynamic vane and cam on one passive carrier; check geometric capture
   strictly before first cam contact and that both entries leave a reused,
   settled bit. Retain the fixed-vane and no-cam controls.
+
+## Fourth cycle: passive moving selector, no cam
+A passive revolute carrier rather than a fixed vane selected the old
+side in 36/36 Rapier trials at 960/1920 Hz without crossing its center;
+36/36 non-colliding-vane controls hit the splitter and none passed.
+This tests old-state retention under that selector contact only. The
+chosen inertia and passive detent must coexist with a cam that can
+actually flip the same carrier. [Diagnostic](mechanics/capture-moving/README.md).
