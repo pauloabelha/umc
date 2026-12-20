@@ -173,3 +173,11 @@ controls cannot reach the crest. This is the same body from the open
 counter, not a staged elevator drop. At least two ideal one-cell rises
 remain. Check the next seam with measured lateral motion and swept
 geometry, then require actual reader entry and sustained increments.
+
+The [second ferry](counter-second-ferry-wide/README.md) passes 8/8
+original starts across both rates, with all bridge cuts blocking
+handoff after the first crest. The earlier-width bridge failed
+static ball-support projection. The widened bridge clears nominally
+by only 0.049 mm; do not infer kit tolerances. The seam also loses
+height. Budget a genuinely downhill return to the east-facing reader
+before counting tiers; a third nominal tier by itself is not closure.
