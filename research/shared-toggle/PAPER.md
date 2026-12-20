@@ -127,3 +127,13 @@ Lean. An independent counter architecture demonstrates a concrete use
 for all three lines: mark a caller, clear on a positive return, or clear
 after reading the mark on overflow. Its bounded checked execution uses
 the literal six-leaf wiring, not a richer latch primitive.
+
+A concrete tape-cell instance now takes the current control as one of
+two incoming lanes and retains the binary symbol in the same two payload
+devices. One input reads nondestructively and routes via a fixed connector
+depending on the old symbol; the other flips the symbol and selects a
+fixed right connector. Its four transition cases and first public
+boundaries are Lean-checked. This exhibit is not a universal table,
+a compilation algorithm, or a physically connected tape yet, but it
+closes the local gap for one supplied table rather than leaving every
+cell as an assumed black box.

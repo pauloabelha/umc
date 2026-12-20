@@ -223,3 +223,13 @@ complete two-counter machine. [Executable](counter/README.md).
   This is a bounded reusable arithmetic bank with only one primitive
   *type*, not a universal programmable assembly.
   [Executable](counter/compiled-counter.mjs).
+
+## Fifteenth cycle: concrete tape-cell transition
+Two distinct incoming lanes encode the machine control. Each accesses the
+same stored symbol through six copies of the basic switch/line, with
+fixed outgoing connector identities for the next cell and control.
+One control reads and can move either way without changing the symbol;
+the other complements and exits right. All four combinations and their
+first public boundaries are checked in Lean. This is a specific table,
+not arbitrary table synthesis or two physically connected cells.
+[Exact specification and transition proof](lean/tape-cell/README.md).

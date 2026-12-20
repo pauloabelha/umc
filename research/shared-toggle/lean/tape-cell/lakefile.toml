@@ -1,0 +1,7 @@
+name = "UMCTapeCell"
+version = "0.1.0"
+defaultTargets = ["TapeCell"]
+[[lean_lib]]
+name = "NondestructiveRead"
+[[lean_lib]]
+name = "TapeCell"

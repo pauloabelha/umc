@@ -1,0 +1,7 @@
+ℹ [2/4] Built NondestructiveRead (1.0s)
+info: NondestructiveRead.lean:109:0: 'UMCFormal.NondestructiveRead.transition' does not depend on any axioms
+info: NondestructiveRead.lean:110:0: 'UMCFormal.NondestructiveRead.noEarlyExit' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3/4] Built TapeCell (438ms)
+info: TapeCell.lean:52:0: 'UMCFormal.TapeCell.implements_table' does not depend on any axioms
+info: TapeCell.lean:53:0: 'UMCFormal.TapeCell.first_public_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (4 jobs).
