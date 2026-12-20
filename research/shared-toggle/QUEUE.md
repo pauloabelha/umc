@@ -33,3 +33,5 @@ Next test orientation keying and a shared physical registration of the two floor
 The [orientation sketch](registration-preflight/README.md) rejects exact wrong quarter turns, but the stock-inspired model has no solid motor base interface. Keep physics gated; design a tied housing or floor clamp with actual shared registration.
 
 The [short-word sweep](tag-boundaries/README.md) found no terminal checkpoint for singletons within 5,000 moves. Do not assume full-source compatibility; either find a terminal encoding/contract or justify a universal nonshrinking source restriction.
+
+The [blank-ray result](tag-terminal-encoding/README.md) turns the four singleton caps into explicit divergence counterexamples. Require a source encoding with a justified reachable domain and terminal contract; a reference to 2-tag universality alone is insufficient.

@@ -301,3 +301,16 @@ identical geometry configured as a sensor. Its upper exit remains
 59.583 mm below its original center height. The plate's minimum
 nominal fixed-body clearance is about 0.049 mm, not a manufacturing
 tolerance. See the [paired experiment](tandem-plate-contact/README.md).
+
+### Where the source correspondence currently breaks
+
+Four effectively encoded singleton words for the same fixed tag program,
+including its halt letter, reach a q2 configuration with a blank forward
+ray after 4, 40, 182 and 252 table moves. The blank transition writes a mark
+and moves right in q2, so it preserves that invariant indefinitely.
+`UMC.BlankRay.visit_blank` proves the recurrence in Lean, and the
+[replay](tag-terminal-encoding/README.md) checks table agreement and the
+finite entry certificates separately. On a finite array with enough room
+for the entry prefix, this continuation reaches capacity, not acceptance.
+A uniform construction must account for short source words explicitly or
+justify a universal source encoding that never enters this boundary.

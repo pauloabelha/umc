@@ -760,3 +760,16 @@ inscriptions as having the same demonstrated terminal behavior; it does
 not show nontermination. A restriction to productions of length at least
 two prevents new short words, but universality and a faithful decoder under
 that restriction are not established.
+
+## Fifty-second cycle: singleton counterexamples leave the tape behind
+
+For the [four singleton inputs](tag-terminal-encoding/README.md) of the
+frozen source, exact replay observes q2 and a blank forward ray by table
+moves 4, 40, 182 and 252, with no earlier positive ready state or halt.
+The literal blank rule writes behind the next head and stays in q2;
+the generic invariant checks in Lean, while Python certifies the four
+entry prefixes. These inputs therefore do not halt on infinite tape.
+A finite ideal array with enough room for entry instead reaches capacity
+under the existing finite-prefix correspondence. This closes the
+particular capped observation as a genuine mismatch, not the problem
+of compiling a universal source or of demonstrating physical transport.

@@ -78,3 +78,5 @@ and [solid/absent/sensor replays](tandem-plate-contact/README.md).
 [Orientation key and blocked shared datum: static preflight](registration-preflight/README.md).
 
 [Short-word and halt boundary sweep](tag-boundaries/README.md).
+
+[Singleton blank-ray certificates and Lean recurrence](tag-terminal-encoding/README.md).
