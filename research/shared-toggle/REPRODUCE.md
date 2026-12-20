@@ -100,3 +100,5 @@ and [solid/absent/sensor replays](tandem-plate-contact/README.md).
 [Nonzero-left interpreter re-entry checks](nonzero-left-interpreter/README.md).
 
 [Rear retainer bore tolerance and exclusion checks](retainer-bore/README.md).
+
+[Historical write-one, move-right source proof and two-write sweep](next-instruction/README.md).

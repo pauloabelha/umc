@@ -875,3 +875,13 @@ window of 18–21 mm for positive bearing clearance and exclusion of
 a nominal 22 mm sphere. No width in that interval has qualified.
 Rotor slab separation in the model does not establish shaft or frame
 attachment. The ball envelope still excludes the transition paths.
+
+## Sixty-third cycle: a second instruction, not just new labels
+
+[Historical write-one, move-right](next-instruction/README.md) changes
+one of the sixteen source productions (A emits Cccc rather than Cc).
+Lean covers arbitrary counters in both read parities. One extra pair
+of left symbols and two extra tag steps distinguish it from write-zero.
+A frozen 576-case sweep checks all three phase seams for both writes.
+The instructions have not yet been linked in one source program or
+proved to execute through the pinned interpreter for arbitrary inputs.

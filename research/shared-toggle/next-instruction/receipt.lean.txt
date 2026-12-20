@@ -1,0 +1,2 @@
+'MinskyParity.fullWriteOneRightEven' depends on axioms: [propext, Quot.sound]
+'MinskyParity.fullWriteOneRightOdd' depends on axioms: [propext, Quot.sound]

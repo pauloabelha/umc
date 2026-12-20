@@ -64,3 +64,9 @@ rejected 18 mm lead or use the inequality window as a clearance
 certification. A next candidate should tie a positive-clearance
 bearing datum to the actual assembly while checking both loaded
 handoffs, not just substitute a slightly wider empty aperture.
+
+[Both rightward writes](next-instruction/README.md) now have source
+proofs. Next exercise both in one program: install branch-specific next
+headers as real productions and show re-entry without externally
+changing the rule table or intervening at the cut. Test actual state
+routing before assuming a general compiler.

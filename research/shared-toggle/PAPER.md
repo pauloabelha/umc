@@ -339,3 +339,11 @@ A_p a_p^(4n+1) B_p b_p^(2k+1) in exactly 5n+4k+p+6 tag steps, with
 at least two symbols at each deletion. This narrow source theorem
 does not close either the general compiler or the interpreter-to-parts
 correspondence.
+
+The historical write-one alternative changes the first production to
+emit Cccc instead of Cc. `fullWriteOneRightEven` and
+`fullWriteOneRightOdd` in [WriteOne.lean](next-instruction/WriteOne.lean)
+prove the transformed source instructions. The decoded left counter
+is one larger than for write-zero, independently of the parity read
+on the right, with exactly two additional tag steps. These are separate
+rule fixtures, not a linked program.
