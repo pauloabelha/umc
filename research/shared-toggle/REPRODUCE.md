@@ -23,6 +23,7 @@ pieces fit in a kit? Success in one column is not success in the others.
 | Blind-to-ferry handoff | `blind-return-dock` | One powered transition with actual contacts; no closed return |
 | Two independent ferry docks | `mirrored-return` | Both nominal blind lanes feed their own powered lift; no closed return |
 | Conditional height budget | `lift-height-budget` | Actual port height and remaining gap; tandem handoff not yet tested |
+| Tandem static preflight | `tandem-ferry-next` | Four fixed collider overlaps reject the input-matched pose before loading |
 | Practical cost | `coupled-bank-cost` and `shared-head-cost` explore where central storage or control could reduce replication | These are alternatives with new physical and routing obligations |
 | Encoding search | `bus-cost-next` | Small exact ideal reduction with a worst-case transit penalty; no change to the proven cell |
 

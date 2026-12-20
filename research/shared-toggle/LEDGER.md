@@ -591,3 +591,12 @@ power measurement. [Reproduce](mirrored-return/README.md).
   0.078 mm if observed gain repeats. Kinetic transfer could change
   the accounting and no minimum connector drop was measured. This
   explains why a direct stacked "closed loop" must not be declared.
+
+## Thirty-eighth cycle: height-matched tandem pose rejected before contacts
+The proposed second ferry exactly aligned to the incoming observed COM
+fails the frozen nonpenetration preflight: four of 49 fixed collider
+pairs overlap (normalized-axis gaps from −0.098 to −1.279 mm). Root checks
+the static receipt exactly. The simulator does not physically repair
+fixed-body overlap. No loaded run, no rotor test, no conclusion that
+a physically spaced tandem is impossible.
+[Reproduce](tandem-ferry-next/README.md).

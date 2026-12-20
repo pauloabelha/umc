@@ -1,0 +1,285 @@
+{
+  "a": [
+    -0.24650942409038543,
+    -0.11726332096338273,
+    0.48
+  ],
+  "b": [
+    -0.25024517500400545,
+    -0.05764285488009453,
+    0.6598314750194549
+  ],
+  "yaw": -1.5707963267948966,
+  "pairs": 49,
+  "staticClearancePassed": false,
+  "populatedTrials": 0,
+  "overlaps": [
+    {
+      "first": "first/out-floor",
+      "second": "second/in-floor",
+      "signedAxisGapMM": -0.09785444397692605
+    },
+    {
+      "first": "first/out-floor",
+      "second": "second/in-wall-1",
+      "signedAxisGapMM": -0.7303099760106145
+    },
+    {
+      "first": "first/out-floor",
+      "second": "second/in-wall1",
+      "signedAxisGapMM": -0.7303099760106111
+    },
+    {
+      "first": "first/out-wall-1",
+      "second": "second/in-wall-1",
+      "signedAxisGapMM": -1.2794329150795023
+    }
+  ],
+  "result": [
+    {
+      "first": "first/retainer",
+      "second": "second/retainer",
+      "signedAxisGapMM": 158.25223585233545
+    },
+    {
+      "first": "first/retainer",
+      "second": "second/in-floor",
+      "signedAxisGapMM": 63.252235852335446
+    },
+    {
+      "first": "first/retainer",
+      "second": "second/in-wall-1",
+      "signedAxisGapMM": 62.61978032030176
+    },
+    {
+      "first": "first/retainer",
+      "second": "second/in-wall1",
+      "signedAxisGapMM": 62.61978032030177
+    },
+    {
+      "first": "first/retainer",
+      "second": "second/out-floor",
+      "signedAxisGapMM": 162.2522358523354
+    },
+    {
+      "first": "first/retainer",
+      "second": "second/out-wall-1",
+      "signedAxisGapMM": 160.8688636173041
+    },
+    {
+      "first": "first/retainer",
+      "second": "second/out-wall1",
+      "signedAxisGapMM": 160.86886361730407
+    },
+    {
+      "first": "first/in-floor",
+      "second": "second/retainer",
+      "signedAxisGapMM": 186.2522358523355
+    },
+    {
+      "first": "first/in-floor",
+      "second": "second/in-floor",
+      "signedAxisGapMM": 91.25223585233545
+    },
+    {
+      "first": "first/in-floor",
+      "second": "second/in-wall-1",
+      "signedAxisGapMM": 90.61978032030179
+    },
+    {
+      "first": "first/in-floor",
+      "second": "second/in-wall1",
+      "signedAxisGapMM": 90.6197803203018
+    },
+    {
+      "first": "first/in-floor",
+      "second": "second/out-floor",
+      "signedAxisGapMM": 190.25223585233547
+    },
+    {
+      "first": "first/in-floor",
+      "second": "second/out-wall-1",
+      "signedAxisGapMM": 188.86886361730413
+    },
+    {
+      "first": "first/in-floor",
+      "second": "second/out-wall1",
+      "signedAxisGapMM": 188.86886361730407
+    },
+    {
+      "first": "first/in-wall-1",
+      "second": "second/retainer",
+      "signedAxisGapMM": 200.61978032030183
+    },
+    {
+      "first": "first/in-wall-1",
+      "second": "second/in-floor",
+      "signedAxisGapMM": 105.61978032030181
+    },
+    {
+      "first": "first/in-wall-1",
+      "second": "second/in-wall-1",
+      "signedAxisGapMM": 95.65651437910732
+    },
+    {
+      "first": "first/in-wall-1",
+      "second": "second/in-wall1",
+      "signedAxisGapMM": 117.22491353231969
+    },
+    {
+      "first": "first/in-wall-1",
+      "second": "second/out-floor",
+      "signedAxisGapMM": 204.61978032030177
+    },
+    {
+      "first": "first/in-wall-1",
+      "second": "second/out-wall-1",
+      "signedAxisGapMM": 179.93497406347302
+    },
+    {
+      "first": "first/in-wall-1",
+      "second": "second/out-wall1",
+      "signedAxisGapMM": 219.36098259323364
+    },
+    {
+      "first": "first/in-wall1",
+      "second": "second/retainer",
+      "signedAxisGapMM": 200.61978032030186
+    },
+    {
+      "first": "first/in-wall1",
+      "second": "second/in-floor",
+      "signedAxisGapMM": 105.61978032030181
+    },
+    {
+      "first": "first/in-wall1",
+      "second": "second/in-wall-1",
+      "signedAxisGapMM": 114.86221720070083
+    },
+    {
+      "first": "first/in-wall1",
+      "second": "second/in-wall1",
+      "signedAxisGapMM": 93.29381804748849
+    },
+    {
+      "first": "first/in-wall1",
+      "second": "second/out-floor",
+      "signedAxisGapMM": 204.6197803203018
+    },
+    {
+      "first": "first/in-wall1",
+      "second": "second/out-wall-1",
+      "signedAxisGapMM": 216.9982862616147
+    },
+    {
+      "first": "first/in-wall1",
+      "second": "second/out-wall1",
+      "signedAxisGapMM": 177.5722777318541
+    },
+    {
+      "first": "first/out-floor",
+      "second": "second/retainer",
+      "signedAxisGapMM": 94.9021455560231
+    },
+    {
+      "first": "first/out-floor",
+      "second": "second/in-floor",
+      "signedAxisGapMM": -0.09785444397692605
+    },
+    {
+      "first": "first/out-floor",
+      "second": "second/in-wall-1",
+      "signedAxisGapMM": -0.7303099760106145
+    },
+    {
+      "first": "first/out-floor",
+      "second": "second/in-wall1",
+      "signedAxisGapMM": -0.7303099760106111
+    },
+    {
+      "first": "first/out-floor",
+      "second": "second/out-floor",
+      "signedAxisGapMM": 98.90214555602302
+    },
+    {
+      "first": "first/out-floor",
+      "second": "second/out-wall-1",
+      "signedAxisGapMM": 97.51877332099171
+    },
+    {
+      "first": "first/out-floor",
+      "second": "second/out-wall1",
+      "signedAxisGapMM": 97.51877332099168
+    },
+    {
+      "first": "first/out-wall-1",
+      "second": "second/retainer",
+      "signedAxisGapMM": 93.51877332099167
+    },
+    {
+      "first": "first/out-wall-1",
+      "second": "second/in-floor",
+      "signedAxisGapMM": 0.40357300553467595
+    },
+    {
+      "first": "first/out-wall-1",
+      "second": "second/in-wall-1",
+      "signedAxisGapMM": -1.2794329150795023
+    },
+    {
+      "first": "first/out-wall-1",
+      "second": "second/in-wall1",
+      "signedAxisGapMM": 62.0382570093598
+    },
+    {
+      "first": "first/out-wall-1",
+      "second": "second/out-floor",
+      "signedAxisGapMM": 97.51877332099164
+    },
+    {
+      "first": "first/out-wall-1",
+      "second": "second/out-wall-1",
+      "signedAxisGapMM": 73.34270316274824
+    },
+    {
+      "first": "first/out-wall-1",
+      "second": "second/out-wall1",
+      "signedAxisGapMM": 130.8338023001099
+    },
+    {
+      "first": "first/out-wall1",
+      "second": "second/retainer",
+      "signedAxisGapMM": 93.5187733209917
+    },
+    {
+      "first": "first/out-wall1",
+      "second": "second/in-floor",
+      "signedAxisGapMM": 0.403573005534669
+    },
+    {
+      "first": "first/out-wall1",
+      "second": "second/in-wall-1",
+      "signedAxisGapMM": 54.95016801450321
+    },
+    {
+      "first": "first/out-wall1",
+      "second": "second/in-wall1",
+      "signedAxisGapMM": 3.6185144551102097
+    },
+    {
+      "first": "first/out-wall1",
+      "second": "second/out-floor",
+      "signedAxisGapMM": 97.51877332099167
+    },
+    {
+      "first": "first/out-wall1",
+      "second": "second/out-wall-1",
+      "signedAxisGapMM": 127.38851290617988
+    },
+    {
+      "first": "first/out-wall1",
+      "second": "second/out-wall1",
+      "signedAxisGapMM": 73.97777405540508
+    }
+  ]
+}
