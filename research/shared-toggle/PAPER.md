@@ -248,3 +248,9 @@ Moving both whole inner cheeks out of the inter-rotor gap clears both
 empty swings with the unchanged rule. Yet four actual incoming marbles
 all flip and escape, in both coupled and split variants. Free motion and
 retained bit transitions are not a through-going mechanical contract.
+
+A local bridge to the actual Minsky machine is now checked separately.
+A q3 scan of n contiguous `y` marks ending just before a zero reaches
+a real halt after n moves without altering the tape. The `A` row
+instead leaves q3. This protects output that is already correctly
+written; it is not a proof that a general run wrote it correctly.

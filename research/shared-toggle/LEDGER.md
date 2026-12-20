@@ -505,3 +505,8 @@ losing the original lateral guide, but the intervention changed
 multiple cheek positions and does not isolate causality. The next design
 must retain lateral guidance without occupying the rocker/axle swept
 volume. A matched guide-only intervention should be frozen before use.
+- [Actual q3 scan](terminal-bridge-next/README.md): a contiguous run of n
+  `y` marks with a zero just to its left gives exactly n nonhalt moves
+  and then a real halt, preserving the entire tape. The real `A` row
+  instead leaves q3. Root checked against the same pinned table.
+  Reaching this window with valid paired output remains unproved.
