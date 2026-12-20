@@ -116,3 +116,14 @@ a simulated macro call. The physical handoff still needs a different
 argument: the orthogonal same-shaft vane selects the correct raised side,
 but the fixed receipt at roughly 40 mm does not reach the moving pocket
 at roughly 113 mm. A valid module must satisfy both contracts at once.
+
+Duplicating one blind edge again produces three independent flip-only
+lines using six copies of the original two-entry primitive. Route the
+two read outcomes through different flip-only lines before going public:
+this undoes the read's own change while preserving its result in the
+selected path. The third blind line remains a distinct write-toggle
+entrance. Both restoration and exact first exits are now checked in
+Lean. An independent counter architecture demonstrates a concrete use
+for all three lines: mark a caller, clear on a positive return, or clear
+after reading the mark on overflow. Its bounded checked execution uses
+the literal six-leaf wiring, not a richer latch primitive.

@@ -1,0 +1,4 @@
+ℹ [2/3] Built NondestructiveRead (1.1s)
+info: NondestructiveRead.lean:109:0: 'UMCFormal.NondestructiveRead.transition' does not depend on any axioms
+info: NondestructiveRead.lean:110:0: 'UMCFormal.NondestructiveRead.noEarlyExit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3 jobs).

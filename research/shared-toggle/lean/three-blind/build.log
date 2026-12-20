@@ -1,0 +1,4 @@
+ℹ [2/3] Built ThreeBlind (1.0s)
+info: ThreeBlind.lean:108:0: 'UMCFormal.ThreeBlind.transition' does not depend on any axioms
+info: ThreeBlind.lean:109:0: 'UMCFormal.ThreeBlind.noEarlyExit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3 jobs).

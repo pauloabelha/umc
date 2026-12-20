@@ -1,0 +1,5 @@
+name = "UMCThreeBlind"
+version = "0.1.0"
+defaultTargets = ["ThreeBlind"]
+[[lean_lib]]
+name = "ThreeBlind"

@@ -32,3 +32,15 @@ proof for this representation, manufactured actuation and transport,
 including the cost of returning or lifting the ball. Tag systems are yet
 another option with a physical FIFO burden. Compare against a real
 tape-cell design before ranking physical complexity.
+
+The follow-on `node compiled-counter.mjs` replaces the hypothetical
+four-entry latch by the literal routing of six identical two-entry
+primitive switches, whose local contract is verified in
+[Lean](../lean/three-blind/README.md). The restored state of every
+auxiliary is part of the observer assertion. The same 224 calls and three
+cuts pass. The wrapper consumes zero local transits for normal INC,
+16 for nonzero DEC, and 12 for both zero and overflow; total transits
+also include the shared counter bank. This removes the **logical**
+special four-entry part, not the geometric and energy cost of six
+primitive bodies and their wires. General programmable caller return
+and a full two-counter interpreter remain open.

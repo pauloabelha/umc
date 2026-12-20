@@ -1,0 +1,79 @@
+{
+  "counts": [
+    {
+      "tagged": false,
+      "calls": 224,
+      "cuts": 3
+    },
+    {
+      "tagged": true,
+      "calls": 224,
+      "cuts": 3
+    }
+  ],
+  "primitiveCounts": {
+    "out:inc-ok": {
+      "min": 2,
+      "max": 6,
+      "n": 111
+    },
+    "out:dec-positive": {
+      "min": 18,
+      "max": 22,
+      "n": 77
+    },
+    "out:zero": {
+      "min": 16,
+      "max": 24,
+      "n": 21
+    },
+    "out:overflow": {
+      "min": 14,
+      "max": 18,
+      "n": 15
+    }
+  },
+  "wrapAlias": {
+    "decFromZero": {
+      "exit": "out:wrap",
+      "trace": [
+        {
+          "port": "A0T",
+          "old": 0,
+          "next": 1
+        },
+        {
+          "port": "B0S",
+          "old": 0,
+          "next": 1
+        },
+        {
+          "port": "B0T",
+          "old": 1,
+          "next": 0
+        },
+        {
+          "port": "A0S",
+          "old": 1,
+          "next": 0
+        }
+      ]
+    },
+    "incFromMax": {
+      "exit": "out:wrap",
+      "trace": [
+        {
+          "port": "B0T",
+          "old": 1,
+          "next": 0
+        },
+        {
+          "port": "A0S",
+          "old": 1,
+          "next": 0
+        }
+      ]
+    },
+    "sameTerminalState": true
+  }
+}

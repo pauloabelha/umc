@@ -207,3 +207,19 @@ complete two-counter machine. [Executable](counter/README.md).
   sphere lands 40–43 mm from center; the pocket floor center is
   113 mm out. The fixed wells did not represent that handoff.
   [Replay](mechanics/raised-direct-fit/README.md).
+
+## Fourteenth cycle: one primitive vocabulary, no special caller latch
+- Six copies of the original two-entry primitive yield one branching
+  toggle plus three independent blind lines. Auxiliaries restore at
+  first public exit (2/6/10 primitive transits by port).
+  [Lean](lean/three-blind/README.md).
+- Wire each read branch through its own blind line before exiting.
+  Old 0 returns at 12 primitive steps, old 1 at 8, both preserving the
+  bit; the remaining blind line flips it in 10. No interpreter or manual
+  reset behind any path. [Lean](lean/nondestructive-read/README.md).
+- Substitute the same six-body branch/three-line compiler for the
+  counter's ideal wrapper. 224/224 interleaved calls and all three cut
+  cases still pass; distinct zero and overflow with clean auxiliaries.
+  This is a bounded reusable arithmetic bank with only one primitive
+  *type*, not a universal programmable assembly.
+  [Executable](counter/compiled-counter.mjs).

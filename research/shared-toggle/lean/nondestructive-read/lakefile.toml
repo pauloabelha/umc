@@ -1,0 +1,5 @@
+name = "UMCNondestructiveRead"
+version = "0.1.0"
+defaultTargets = ["NondestructiveRead"]
+[[lean_lib]]
+name = "NondestructiveRead"
