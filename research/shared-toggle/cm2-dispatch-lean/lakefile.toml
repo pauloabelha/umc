@@ -1,0 +1,15 @@
+name = "UMCCM2Dispatch"
+version = "0.1.0"
+defaultTargets = ["CM2Dispatch", "Checkpoint", "Example"]
+[[require]]
+name = "UMCCounterDispatch"
+path = "../counter-dispatch-lean"
+[[require]]
+name = "UMCCallerTag"
+path = "../counter-caller-tag-lean"
+[[lean_lib]]
+name = "CM2Dispatch"
+[[lean_lib]]
+name = "Checkpoint"
+[[lean_lib]]
+name = "Example"
