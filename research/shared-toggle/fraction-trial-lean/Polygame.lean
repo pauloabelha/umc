@@ -1348,3 +1348,458 @@ theorem sentinelFirstHalt (s N M q d : Nat) (hd : 0 < d) (hs : PureSide s) :
 #print axioms sentinelVsReset
 #print axioms noHaltBeforeReady
 end UMC.Polygame.Counter
+
+namespace UMC.Polygame.Counter
+open UMC
+open UMC.Polygame (table reference)
+open UMC.FractionProgram (iter iter_append)
+
+def position (B i : Nat) := B / 2^i
+
+/-- Independent declarative selection: the numbered bit is set and
+    the corresponding candidate product is divisible by the modulus. -/
+def eligible (d N C B i : Nat) : Prop :=
+  position B i % 2 = 1 ∧ (C+i*N)%d=0
+
+instance (d N C B i : Nat) : Decidable (eligible d N C B i) := by unfold eligible; infer_instance
+
+def firstEligible (d N C B i : Nat) : Prop :=
+  eligible d N C B i ∧ ∀ j<i, ¬eligible d N C B j
+
+theorem positionStep (B i : Nat) : position (B/2) i = position B (i+1) := by
+  simp only [position,Nat.pow_succ,Nat.div_div_eq_div_mul]
+  rw [Nat.mul_comm]
+
+private theorem eligibleShift (d N C B i : Nat) :
+    eligible d N (C+N) (B/2) i ↔ eligible d N C B (i+1) := by
+  unfold eligible
+  rw [positionStep,Nat.add_mul,Nat.one_mul]
+  rw [show C+N+i*N=C+(i*N+N) by omega]
+
+private theorem eligibleZero (d N q r B : Nat) (hr : r < d) :
+    eligible d N (q*d+r) B 0 ↔ B%2=1 ∧ r=0 := by
+  have h : (q*d+r)%d = r := by
+    rw [Nat.add_comm,Nat.add_mul_mod_self_right,Nat.mod_eq_of_lt hr]
+  simp [eligible,position,h]
+
+/-- If any eligible bit exists within w, the actual run reaches the
+    first such scan configuration. Modulo/division are the independent
+    spec only; all run lemmas follow the fixed fraction priority. -/
+theorem scanFirstOfWitness (s M B d q r N w : Nat) (hM : B/2 ≤ M) (hr : r < d)
+    (hw : eligible d N (q*d+r) B w) (hs : PureSide s) :
+    ∃ i ≤ w, firstEligible d N (q*d+r) B i ∧
+      ∃ t q' r', r' < d ∧ q'*d+r'=q*d+r+i*N ∧
+        reference (scanState (s*2^N) M B d q r) t =
+          .ready (scanState (s*2^N) M (position B i) d q' r') := by
+  induction w generalizing B q r with
+  | zero =>
+    refine ⟨0,by omega,⟨hw,by omega⟩,0,q,r,hr,by simp,?_⟩
+    simp [reference,iter,position]
+  | succ w ih =>
+    by_cases hz : eligible d N (q*d+r) B 0
+    · refine ⟨0,by omega,⟨hz,by omega⟩,0,q,r,hr,by simp,?_⟩
+      simp [reference,iter,position]
+    · have hnd : ¬(B%2=1 ∧ r=0) := fun h => hz ((eligibleZero d N q r B hr).2 h)
+      obtain ⟨t,q1,r1,_,hr1,hval,he⟩ := ordinaryScan s M B d q r N hM hr hnd
+        hs.control hs.two hs.five hs.seven hs.eleven hs.seventeen hs.nineteen
+      have hbound : B/2/2 ≤ M := Nat.le_trans (Nat.div_le_self _ _) hM
+      have hw' : eligible d N (q1*d+r1) (B/2) w := by
+        rw [hval,eligibleShift]
+        exact hw
+      obtain ⟨i,hi,hf,u,q',r',hr',hval',he'⟩ := ih _ _ _ hbound hr1 hw'
+      refine ⟨i+1,by omega,?_,t+u,q',r',hr',?_,?_⟩
+      · constructor
+        · rw [←eligibleShift,←hval]
+          exact hf.1
+        · intro j hj
+          cases j with
+          | zero => exact hz
+          | succ j =>
+            rw [←eligibleShift,←hval]
+            exact hf.2 j (by omega)
+      · rw [hval',hval,Nat.add_mul,Nat.one_mul]
+        omega
+      · rw [←positionStep]
+        exact referenceAppend _ _ _ _ _ he he'
+
+#print axioms scanFirstOfWitness
+
+/-- The top bit is exactly the designated sentinel at index w. -/
+structure Sentinel (B d w : Nat) : Prop where
+  low : 2^w ≤ B
+  high : B < 2^(w+1)
+  divides : d ∣ w
+
+theorem sentinelPosition (B d w : Nat) (h : Sentinel B d w) :
+    position B w = 1 := by
+  unfold position
+  apply Nat.div_eq_of_lt_le
+  · simpa using h.low
+  · simpa [Nat.pow_succ,Nat.mul_comm] using h.high
+
+theorem beforeSentinel (B d w i : Nat) (h : Sentinel B d w) (hi : i<w) :
+    1 < position B i := by
+  apply (Nat.le_div_iff_mul_le (Nat.pow_pos (by decide : 0 < (2:Nat)))).2
+  have hh : 2^(i+1) ≤ B := Nat.le_trans (Nat.pow_le_pow_right (by decide) (by omega)) h.low
+  simpa [Nat.pow_succ,Nat.mul_comm] using hh
+
+theorem sentinelEligible (B d w N : Nat) (h : Sentinel B d w) :
+    eligible d N 0 B w := by
+  unfold eligible
+  rw [sentinelPosition B d w h,Nat.zero_add]
+  exact ⟨by decide, Nat.dvd_iff_mod_eq_zero.mp (Nat.dvd_trans h.divides (Nat.dvd_mul_right w N))⟩
+
+/-- For a well-formed bitset, run the first applicable numerator or
+    halt at the sentinel. The time is positive and no earlier halt
+    can occur on either branch. -/
+theorem scanCycle (s M B d N w : Nat) (hM : B/2 ≤ M) (hd : 0 < d)
+    (hs : PureSide s) (hW : Sentinel B d w) :
+    ∃ i ≤ w, firstEligible d N 0 B i ∧ ∃ ticks, 0 < ticks ∧
+      (if i=w then
+        reference (scanState (s*2^N) M B d 0 0) ticks = .halt (s*2^N)
+      else reference (scanState (s*2^N) M B d 0 0) ticks =
+        .ready (scanState (s*2^((i*N)/d)) M M d 0 0)) ∧
+      ∀ k < ticks, ∀ v, reference (scanState (s*2^N) M B d 0 0) k ≠ .halt v := by
+  have hw : eligible d N (0*d+0) B w := by
+    simpa only [Nat.zero_mul,Nat.zero_add] using sentinelEligible B d w N hW
+  obtain ⟨i,hi,hf,t,q,r,hr,hval,he⟩ :=
+    scanFirstOfWitness s M B d 0 0 N w hM hd hw hs
+  simp only [Nat.zero_mul,Nat.zero_add] at hf hval
+  have hsbit : position B i % 2 = 1 := hf.1.1
+  have hR : r=0 := by
+    have hz : (i*N)%d=0 := by simpa only [Nat.zero_add] using hf.1.2
+    rw [←hval,Nat.add_comm,Nat.add_mul_mod_self_right,Nat.mod_eq_of_lt hr] at hz
+    exact hz
+  subst r
+  have hb : position B i / 2 ≤ M :=
+    Nat.le_trans (Nat.div_le_div_right (Nat.div_le_self B (2^i))) hM
+  by_cases hh : i=w
+  · have he' : reference (scanState (s*2^N) M B d 0 0) t =
+        .ready (scanState (s*2^N) M 1 d q 0) := by
+      simpa [hh,sentinelPosition B d w hW] using he
+    obtain ⟨hpre,hend⟩ := sentinelFirstHalt s N M q d hd hs
+    refine ⟨i,hi,hf,t+(1+(d-1+q+M)+1),by omega,?_,?_⟩
+    · rw [if_pos hh]
+      unfold reference at *
+      rw [iter_append,he',hend]
+    · intro k hk v
+      by_cases hkt : k≤t
+      · exact noHaltBeforeReady _ _ _ _ _ hkt he'
+      · have ht : k=t+(k-t) := by omega
+        rw [ht]
+        unfold reference at he' ⊢
+        rw [iter_append,he']
+        exact hpre (k-t) (by omega) v
+  · have hMore := beforeSentinel B d w i hW (by omega)
+    obtain ⟨k,hk,hend⟩ := selectedReset s N M (position B i) d q hb hd hsbit hMore hs
+    have hq : q = (i*N)/d := by
+      rw [←hval,Nat.add_zero,Nat.mul_div_cancel _ hd]
+    rw [hq] at hend he
+    have ho := referenceAppend _ _ _ _ _ he hend
+    refine ⟨i,hi,hf,t+k,by omega,?_,?_⟩
+    · rw [if_neg hh]
+      exact ho
+    · intro j hj v
+      exact noHaltBeforeReady _ _ _ _ _ (Nat.le_of_lt hj) ho
+
+#print axioms scanCycle
+
+
+/-- Executable independent interpreter reference; this arithmetic
+    selection is not an operation of the implementation being proved. -/
+def chooseBit (d N B w : Nat) : Option Nat :=
+  (List.range (w+1)).find? (fun i => decide (eligible d N 0 B i))
+
+theorem chooseBitFirst (d N B w i : Nat) (hi : i ≤ w) (hf : firstEligible d N 0 B i) :
+    chooseBit d N B w = some i := by
+  unfold chooseBit
+  apply List.find?_eq_some_iff_getElem.mpr
+  refine ⟨decide_eq_true hf.1,i,by simpa [List.length_range] using (show i < w+1 by omega),?_,?_⟩
+  · simp
+  · intro j hj
+    simpa using hf.2 j hj
+
+def macroStep (d N B w : Nat) : Option FractionPriority.Reference :=
+  (chooseBit d N B w).map (fun i => if i=w then .halt N else .ready ((i*N)/d))
+
+theorem executableCycle (s M B d N w : Nat) (hM : B/2 ≤ M) (hd : 0 < d)
+    (hs : PureSide s) (hW : Sentinel B d w) :
+    ∃ target ticks, macroStep d N B w = some target ∧ 0 < ticks ∧
+      reference (scanState (s*2^N) M B d 0 0) ticks =
+        (match target with
+         | .ready y => .ready (scanState (s*2^y) M M d 0 0)
+         | .halt y => .halt (s*2^y)) ∧
+      ∀ k < ticks, ∀ v, reference (scanState (s*2^N) M B d 0 0) k ≠ .halt v := by
+  obtain ⟨i,hi,hf,t,ht,he,hn⟩ := scanCycle s M B d N w hM hd hs hW
+  have hb := chooseBitFirst d N B w i hi hf
+  by_cases hh : i=w
+  · exact ⟨.halt N,t,by simp [macroStep,hb,hh],ht,by simpa only [if_pos hh] using he,hn⟩
+  · exact ⟨.ready ((i*N)/d),t,by simp [macroStep,hb,hh],ht,by simpa only [if_neg hh] using he,hn⟩
+
+/-- Construct a sentinel mask by appending its high bit to a lower mask. -/
+theorem sentinelOfLowerMask (a d w : Nat) (ha : a < 2^w) (hd : d ∣ w) :
+    Sentinel (2^w+a) d w := by
+  refine ⟨by omega,?_ ,hd⟩
+  rw [Nat.pow_succ]
+  omega
+
+example : macroStep 1 2 2 1 = some (.halt 2) := rfl
+example : macroStep 2 3 18 4 = some (.halt 3) := rfl
+example : macroStep 2 4 18 4 = some (.ready 2) := rfl
+
+#print axioms executableCycle
+
+end UMC.Polygame.Counter
+
+namespace UMC.Polygame.Run
+open UMC
+open UMC.Polygame (table reference section10Input)
+open UMC.Polygame.Counter
+open UMC.FractionProgram (iter iter_append)
+
+structure Catalogue where
+  initialMask : Nat
+  loopMask : Nat
+  initialTop : Nat
+  loopTop : Nat
+  divisor : Nat
+  positive : 0 < divisor
+  initialBound : initialMask/2 ≤ loopMask
+  firstSentinel : Sentinel initialMask divisor initialTop
+  loopSentinel : Sentinel loopMask divisor loopTop
+
+inductive Phase where
+  | initial (n : Nat)
+  | loop (n : Nat)
+  | halt (n : Nat)
+  deriving DecidableEq, Repr
+
+def kick (P : Catalogue) (B w x : Nat) (fallback : Phase) : Phase :=
+  match macroStep P.divisor x B w with
+  | some (.ready y) => .loop y
+  | some (.halt y) => .halt y
+  | none => fallback
+
+/-- Independent two-phase bitset reference. Only the first lookup uses
+    the initial mask; all later normal resets use the loop mask. -/
+def step (P : Catalogue) : Phase → Phase
+  | .initial x => kick P P.initialMask P.initialTop x (.initial x)
+  | .loop x => kick P P.loopMask P.loopTop x (.loop x)
+  | .halt x => .halt x
+
+def encode (P : Catalogue) (s : Nat) : Phase → FractionPriority.Reference
+  | .initial x => .ready (scanState (s*2^x) P.loopMask P.initialMask P.divisor 0 0)
+  | .loop x => .ready (scanState (s*2^x) P.loopMask P.loopMask P.divisor 0 0)
+  | .halt x => .halt (s*2^x)
+
+private theorem cycle (P : Catalogue) (s : Nat) (hs : PureSide s) (c : Phase)
+    (hc : ∀ v, c ≠ .halt v) :
+    ∃ t, 0 < t ∧
+      iter (FractionPriority.refStep table) t (encode P s c) = encode P s (step P c) ∧
+      ∀ k<t, ∀ v, iter (FractionPriority.refStep table) k (encode P s c) ≠ .halt v := by
+  cases c with
+  | initial x =>
+    obtain ⟨out,t,ho,ht,he,hn⟩ :=
+      executableCycle s P.loopMask P.initialMask P.divisor x P.initialTop P.initialBound P.positive hs P.firstSentinel
+    refine ⟨t,ht,?_,hn⟩
+    cases out <;> simpa [encode,step,kick,ho,reference] using he
+  | loop x =>
+    obtain ⟨out,t,ho,ht,he,hn⟩ :=
+      executableCycle s P.loopMask P.loopMask P.divisor x P.loopTop
+        (Nat.div_le_self _ _) P.positive hs P.loopSentinel
+    refine ⟨t,ht,?_,hn⟩
+    cases out <;> simpa [encode,step,kick,ho,reference] using he
+  | halt x => exact (hc x rfl).elim
+
+theorem forward (P : Catalogue) (s : Nat) (hs : PureSide s) (c : Phase) (k : Nat) :
+    ∃ t, iter (FractionPriority.refStep table) t (encode P s c) =
+      encode P s (iter (step P) k c) := by
+  induction k generalizing c with
+  | zero => exact ⟨0,rfl⟩
+  | succ k ih =>
+    have hc : ∃ t, iter (FractionPriority.refStep table) t (encode P s c) = encode P s (step P c) := by
+      cases c with
+      | halt x => exact ⟨0,rfl⟩
+      | initial x =>
+        obtain ⟨t,_,he,_⟩ := cycle P s hs (.initial x) (by simp)
+        exact ⟨t,he⟩
+      | loop x =>
+        obtain ⟨t,_,he,_⟩ := cycle P s hs (.loop x) (by simp)
+        exact ⟨t,he⟩
+    obtain ⟨t,ht⟩ := hc
+    obtain ⟨u,hu⟩ := ih (step P c)
+    exact ⟨t+u,by rw [iter_append,ht,hu,iter]⟩
+
+theorem powerPositive (s : Nat) (hs : PureSide s) : 0 < s := by
+  by_cases hz : s=0
+  · rw [hz] at hs
+    have hh := hs.two
+    exact False.elim ((by decide : ¬Nat.Coprime 2 0) hh)
+  · omega
+
+theorem reflect (P : Catalogue) (s : Nat) (hs : PureSide s) (c : Phase)
+    (t v : Nat) (h : iter (FractionPriority.refStep table) t (encode P s c) = .halt v) :
+    ∃ k x, iter (step P) k c = .halt x ∧ v = s*2^x := by
+  induction t using Nat.strongRecOn generalizing c with
+  | ind t ih =>
+    by_cases hc : ∃ x, c = .halt x
+    · obtain ⟨x,rfl⟩ := hc
+      have hf : FractionPriority.refStep table (.halt (s*2^x)) = .halt (s*2^x) := rfl
+      change iter (FractionPriority.refStep table) t (.halt (s*2^x)) = .halt v at h
+      rw [FractionProgram.stays _ _ hf] at h
+      exact ⟨0,x,rfl,(FractionPriority.Reference.halt.inj h).symm⟩
+    · obtain ⟨u,hu,he,hn⟩ := cycle P s hs c (fun x hx => hc ⟨x,hx⟩)
+      have hle : u ≤ t := by
+        by_cases htu : t < u
+        · exact False.elim (hn t htu v h)
+        · omega
+      rw [show t=u+(t-u) by omega,iter_append,he] at h
+      obtain ⟨k,x,hk,hv⟩ := ih (t-u) (by omega) (step P c) h
+      exact ⟨k+1,x,hk,hv⟩
+
+theorem resultIff (P : Catalogue) (s : Nat) (hs : PureSide s) (c : Phase) (v : Nat) :
+    (∃ t, iter (FractionPriority.refStep table) t (encode P s c) = .halt v) ↔
+    (∃ k x, iter (step P) k c = .halt x ∧ v = s*2^x) := by
+  constructor
+  · rintro ⟨t,ht⟩; exact reflect P s hs c t v ht
+  · rintro ⟨k,x,hx,rfl⟩
+    obtain ⟨t,ht⟩ := forward P s hs c k
+    rw [hx] at ht
+    exact ⟨t,ht⟩
+
+#print axioms resultIff
+
+theorem forwardFirst (P : Catalogue) (s : Nat) (hs : PureSide s) (c : Phase) (n x : Nat)
+    (h : iter (step P) n c = .halt x)
+    (before : ∀ k<n, ∀ v, iter (step P) k c ≠ .halt v) :
+    ∃ t, iter (FractionPriority.refStep table) t (encode P s c) = .halt (s*2^x) ∧
+      ∀ k<t, ∀ v, iter (FractionPriority.refStep table) k (encode P s c) ≠ .halt v := by
+  induction n generalizing c with
+  | zero =>
+    change c = .halt x at h
+    subst c
+    exact ⟨0,rfl,by omega⟩
+  | succ n ih =>
+    have hc : ∀ v, c ≠ .halt v := before 0 (by omega)
+    obtain ⟨u,_,he,hne⟩ := cycle P s hs c hc
+    have hsuf : ∀ k<n, ∀ v, iter (step P) k (step P c) ≠ .halt v := by
+      intro k hk v
+      exact before (k+1) (by omega) v
+    obtain ⟨t,ht,hnt⟩ := ih (step P c) h hsuf
+    refine ⟨u+t,by rw [iter_append,he,ht],?_⟩
+    intro k hk v
+    by_cases hku : k<u
+    · exact hne k hku v
+    · rw [show k=u+(k-u) by omega,iter_append,he]
+      exact hnt (k-u) (by omega) v
+
+theorem initialExact (P : Catalogue) (N : Nat) :
+    encode P 1 (.initial N) = .ready (section10Input N P.loopMask P.initialMask P.divisor) := by
+  simp only [encode,section10Input,scanState,node23,payload,Nat.sub_zero,Nat.pow_zero,Nat.one_mul,Nat.mul_one]
+  congr 1
+  ac_rfl
+
+theorem section10First (P : Catalogue) (N n x : Nat)
+    (h : iter (step P) n (.initial N) = .halt x)
+    (before : ∀ k<n, ∀ v, iter (step P) k (.initial N) ≠ .halt v) :
+    ∃ t, reference (section10Input N P.loopMask P.initialMask P.divisor) t = .halt (2^x) ∧
+      ∀ k<t, ∀ v, reference (section10Input N P.loopMask P.initialMask P.divisor) k ≠ .halt v := by
+  simpa [reference,initialExact] using forwardFirst P 1 pureOne (.initial N) n x h before
+
+theorem section10Result (P : Catalogue) (N v : Nat) :
+    (∃ t, reference (section10Input N P.loopMask P.initialMask P.divisor) t = .halt v) ↔
+    (∃ k x, iter (step P) k (.initial N) = .halt x ∧ v = 2^x) := by
+  simpa [reference,initialExact] using resultIff P 1 pureOne (.initial N) v
+
+theorem section10CM2Result (P : Catalogue) (N : Nat) (word : CM2Lower.Word) :
+    (∃ t,
+      let cfg := CM2Lower.iter (CM2Lower.tgtStep (FractionLayout.machine table)) t
+        (FractionLayout.start table (section10Input N P.loopMask P.initialMask P.divisor))
+      CM2Lower.targetHalted (FractionLayout.machine table) cfg ∧ cfg.word=word) ↔
+    (∃ k x, iter (step P) k (.initial N) = .halt x ∧ word=⟨2^x,0⟩) := by
+  rw [FractionLayout.resultIff]
+  constructor
+  · rintro ⟨t,v,ht,hw⟩
+    obtain ⟨k,x,hk,hv⟩ := (section10Result P N v).1 ⟨t,ht⟩
+    exact ⟨k,x,hk,by rw [hw,hv]⟩
+  · rintro ⟨k,x,hk,hw⟩
+    obtain ⟨t,ht⟩ := (section10Result P N (2^x)).2 ⟨k,x,hk,rfl⟩
+    exact ⟨t,2^x,ht,hw⟩
+
+/-- A small portable mask encoding lemma: lower bit i and upper
+    sentinel w do not interfere when they are distinct. -/
+theorem singletonMaskLower (i w : Nat) (hi : i<w) :
+    position (2^i+2^w) i % 2 = 1 := by
+  have he : w=i+(w-i) := by omega
+  have hp : 2^w=2^i*(2*2^(w-i-1)) := by
+    have hh : w-i = w-i-1+1 := by omega
+    calc
+      2^w = 2^i*2^(w-i) := by rw [←Nat.pow_add,←he]
+      _ = 2^i*(2*2^(w-i-1)) := by
+        congr 1
+        calc
+          2^(w-i) = 2^(w-i-1+1) := congrArg (fun n : Nat => 2^n) hh
+          _ = 2*2^(w-i-1) := by rw [Nat.pow_succ,Nat.mul_comm]
+  unfold position
+  rw [hp, Nat.add_mul_div_left _ _ (Nat.pow_pos (by decide : 0 < (2:Nat))),
+      Nat.div_self (Nat.pow_pos (by decide : 0 < (2:Nat))),Nat.add_mul_mod_self_left]
+
+theorem singletonMaskSentinel (i w d : Nat) (hi : i<w) (hd : d ∣ w) :
+    Sentinel (2^i+2^w) d w := by
+  rw [Nat.add_comm]
+  exact sentinelOfLowerMask _ _ _ (Nat.pow_lt_pow_right (by decide) hi) hd
+
+#print axioms section10First
+#print axioms section10Result
+#print axioms section10CM2Result
+#print axioms singletonMaskLower
+
+theorem reflectFirst (P : Catalogue) (s : Nat) (hs : PureSide s) (c : Phase)
+    (t v : Nat) (h : iter (FractionPriority.refStep table) t (encode P s c) = .halt v)
+    (before : ∀ j<t, ∀ y, iter (FractionPriority.refStep table) j (encode P s c) ≠ .halt y) :
+    ∃ k x, iter (step P) k c = .halt x ∧ v = s*2^x ∧
+      ∀ j<k, ∀ y, iter (step P) j c ≠ .halt y := by
+  induction t using Nat.strongRecOn generalizing c with
+  | ind t ih =>
+    by_cases hc : ∃ x, c = .halt x
+    · obtain ⟨x,rfl⟩ := hc
+      have hf : FractionPriority.refStep table (.halt (s*2^x)) = .halt (s*2^x) := rfl
+      change iter (FractionPriority.refStep table) t (.halt (s*2^x)) = .halt v at h
+      rw [FractionProgram.stays _ _ hf] at h
+      exact ⟨0,x,rfl,(FractionPriority.Reference.halt.inj h).symm,by omega⟩
+    · obtain ⟨u,hu,he,hn⟩ := cycle P s hs c (fun x hx => hc ⟨x,hx⟩)
+      have hle : u ≤ t := by
+        by_cases htu : t < u
+        · exact False.elim (hn t htu v h)
+        · omega
+      rw [show t=u+(t-u) by omega,iter_append,he] at h
+      have hb : ∀ j<t-u, ∀ y, iter (FractionPriority.refStep table) j
+          (encode P s (step P c)) ≠ .halt y := by
+        intro j hj y
+        have h0 := before (u+j) (by omega) y
+        rw [iter_append,he] at h0
+        exact h0
+      obtain ⟨k,x,hk,hv,hprev⟩ := ih (t-u) (by omega) (step P c) h hb
+      refine ⟨k+1,x,hk,hv,?_⟩
+      intro j hj y
+      cases j with
+      | zero =>
+        exact fun heq => hc ⟨y,heq⟩
+      | succ j =>
+        exact hprev j (by omega) y
+
+theorem section10ReflectFirst (P : Catalogue) (N t v : Nat)
+    (h : reference (section10Input N P.loopMask P.initialMask P.divisor) t = .halt v)
+    (before : ∀ j<t, ∀ y,
+      reference (section10Input N P.loopMask P.initialMask P.divisor) j ≠ .halt y) :
+    ∃ k x, iter (step P) k (.initial N) = .halt x ∧ v = 2^x ∧
+      ∀ j<k, ∀ y, iter (step P) j (.initial N) ≠ .halt y := by
+  have hh : iter (FractionPriority.refStep table) t (encode P 1 (.initial N)) = .halt v := by
+    simpa [reference,initialExact] using h
+  have hb : ∀ j<t, ∀ y, iter (FractionPriority.refStep table) j
+      (encode P 1 (.initial N)) ≠ .halt y := by
+    simpa [reference,initialExact] using before
+  simpa only [Nat.one_mul] using reflectFirst P 1 pureOne (.initial N) t v hh hb
+
+#print axioms section10ReflectFirst
+end UMC.Polygame.Run

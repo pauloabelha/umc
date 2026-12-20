@@ -43,11 +43,13 @@ the proof checks the first applicable fraction at each local step.
 The next checked phases halve the work bitset, test its parity together
 with the residue, and either reach dispatch or complete one ordinary
 scan. The ordinary scan adds N to the count and restores N and the two
-working registers before reading another bit. The induction that finds
-the first eligible bit across the scan has not been proved end to end.
-The two dispatch outcomes are checked separately: a non-sentinel
-selection restarts with the quotient, while the sentinel clears its
-scratch and stops at the original power of two. No fixed physical
+working registers before reading another bit. The routine selects the first eligible bit and distinguishes two outcomes.
+An ordinary selection restarts with the quotient; the sentinel clears
+scratch and stops at the original power of two. Lean now checks whole
+runs against an independent two-phase interpreter from the exact §10
+encoding, reflecting first halt and output in both directions. The
+general construction of bitsets for arbitrary monotone source lists
+and Conway’s preceding program transformation remain open. No fixed physical
 layout or hardware claim follows.
 
 ## Why this is a proof route, not a kit plan

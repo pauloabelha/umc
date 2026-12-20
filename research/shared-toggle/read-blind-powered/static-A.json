@@ -1,0 +1,29 @@
+{
+  "passStrict": false,
+  "nearOrOverlapping": [
+    {
+      "first": "return segment 0",
+      "second": "read-lift/out-floor",
+      "method": "exact triangle / OBB",
+      "separatingGapM": -6.938893903907228e-18
+    },
+    {
+      "first": "return segment 0",
+      "second": "read-lift/out-wall-1",
+      "method": "exact triangle / OBB",
+      "separatingGapM": -0.004589309745146329
+    },
+    {
+      "first": "return segment 0",
+      "second": "read-lift/out-wall1",
+      "method": "exact triangle / OBB",
+      "separatingGapM": -0.004589309745146312
+    },
+    {
+      "first": "return segment 87",
+      "second": "blind/in-floor",
+      "method": "exact triangle / OBB",
+      "separatingGapM": -0.00015339299776948034
+    }
+  ]
+}

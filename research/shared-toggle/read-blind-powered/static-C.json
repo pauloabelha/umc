@@ -1,0 +1,23 @@
+{
+  "passStrict": false,
+  "nearOrOverlapping": [
+    {
+      "first": "return segment 0",
+      "second": "read-lift/out-floor",
+      "method": "exact triangle / OBB",
+      "separatingGapM": -4.336808689942018e-18
+    },
+    {
+      "first": "return segment 0",
+      "second": "read-lift/out-wall-1",
+      "method": "exact triangle / OBB",
+      "separatingGapM": -1.0998194719141763e-05
+    },
+    {
+      "first": "return segment 0",
+      "second": "read-lift/out-wall1",
+      "method": "exact triangle / OBB",
+      "separatingGapM": -1.0998194719148702e-05
+    }
+  ]
+}
