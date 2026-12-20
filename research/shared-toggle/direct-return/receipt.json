@@ -1,0 +1,21 @@
+{
+  "archivedSnapshotMatch": true,
+  "mass": 0.005,
+  "radius": 0.011,
+  "ySurfaceMin": 0.05499410897100316,
+  "yReaderMin": 0.06596170831152055,
+  "blind": {
+    "y": -0.10578332096338272,
+    "translationHead": 0.04281497658370667,
+    "spinHead": 0.004406426975042177,
+    "maxCenterY": -0.05856191740463387,
+    "deficit": 0.12452362571615443
+  },
+  "singleFerry": {
+    "y": -0.04616285488009453,
+    "translationHead": 0.007572160058781905,
+    "spinHead": 0.003105394568825664,
+    "maxCenterY": -0.03548530025248696,
+    "deficit": 0.10144700856400751
+  }
+}

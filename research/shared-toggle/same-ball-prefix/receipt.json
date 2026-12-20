@@ -1,0 +1,44 @@
+[
+  {
+    "arm": "original",
+    "firstDifferenceTick": null,
+    "pairs": {},
+    "secondCrestTick": 8837,
+    "thirdCrest": false
+  },
+  {
+    "arm": "solid",
+    "firstDifferenceTick": 4542,
+    "pairs": {
+      "extension/plate vs marble": {
+        "manifold": 8822,
+        "solver": null
+      },
+      "third/in-floor vs marble": {
+        "manifold": 8867,
+        "solver": 8867
+      },
+      "third/in-wall-1 vs marble": {
+        "manifold": 9152,
+        "solver": 9152
+      },
+      "third/in-wall1 vs marble": {
+        "manifold": 9002,
+        "solver": 9002
+      },
+      "third/rotor vs marble": {
+        "manifold": 9048,
+        "solver": 9048
+      }
+    },
+    "secondCrestTick": 8834,
+    "thirdCrest": true
+  },
+  {
+    "arm": "solid-off",
+    "firstDifferenceTick": 4542,
+    "pairs": {},
+    "secondCrestTick": 8834,
+    "thirdCrest": false
+  }
+]

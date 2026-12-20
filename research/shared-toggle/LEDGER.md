@@ -942,3 +942,24 @@ The literal source row comparison and 576 Lean regression cases pass.
 All eight existing Lake packages build without cache through the
 [clean audit](lean-audit/README.md). There is no mixed-direction or
 mechanical proof in this refactor.
+
+## Sixty-ninth cycle: the passive shortcut is too low
+
+A [lossless energy bound](direct-return/README.md) uses the actual
+inclined reader collider rather than the staged launch height and
+includes the archived ball's translation and spin. The blind exit
+is 124.52 mm short of a supported crossing; after the first ferry
+the worst-case-for-rejection deficit is still 101.45 mm. Adding a
+passive guide alone therefore cannot work at either recorded exit
+under the model. This does not rule out a powered or redesigned
+return. No loaded return trial was claimed.
+
+## Seventieth cycle: appending the lift still changes upstream timing
+
+The [startup ordering control](same-ball-prefix/README.md) retained the
+existing assembly list as a literal prefix. Both active and isolated
+extensions nevertheless diverged at tick 4542 and reached the second
+crest three ticks early, failing the same one-tick gate. This rejects
+append-only assembly order as a remedy, not every form of modular
+registration. No particular solver mechanism or physical cause was
+identified.

@@ -87,3 +87,11 @@ finite-prefix theorem against the concrete terminal trace. A
 [right-first macro](left-instruction/README.md) supports an isolated
 left move; mixed direction still needs an actual block exchange or
 a different fixed-order macro, not a label substitution.
+
+The [passive shortcut](direct-return/README.md) cannot reach the
+unchanged reader even at a lossless upper bound on the recorded
+ball's energy. Benchmark a single taller powered return against
+the necessary discharge height and the actual inlet geometry,
+or justify a different reader placement; measure support, contact
+and downstream route instead of assuming them. [Appending](same-ball-prefix/README.md)
+the third stage is not a fix for upstream simulator drift.

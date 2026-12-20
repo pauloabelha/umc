@@ -114,3 +114,7 @@ and [solid/absent/sensor replays](tandem-plate-contact/README.md).
 [Single source-macro kernel for both write bits](clean-source-lean/README.md).
 
 [Clean build of eight Lake packages](lean-audit/README.md).
+
+[Lossless return-energy bound including archived spin](direct-return/README.md).
+
+[Negative control for append-only simulator registration](same-ball-prefix/README.md).
