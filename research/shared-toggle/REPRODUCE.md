@@ -1,5 +1,6 @@
 # Evidence guide
 
+Prioritized next experiments and locked gates: [QUEUE.md](QUEUE.md).
 This branch separates three questions: does the ideal wiring implement the
 target, can a ball actually execute the local mechanism, and can enough such
 pieces fit in a kit? Success in one column is not success in the others.
@@ -17,6 +18,7 @@ pieces fit in a kit? Success in one column is not success in the others.
 | Blind axle clearance | `t-gate-blind`, `t-gate-blind-slotted`, `t-gate-aperture-next` | Negative results under unaltered empty-preflight gate; no loaded qualification |
 | External coupling | `t-gate-external-actuator` | Both empty sweeps pass; first 4/4 loaded branch attempts escape after a flip |
 | Offset lateral guides | `t-gate-guide-isolation` | 32/32 read branches restored; 0/8 blind exits despite causal coupled flipping |
+| Nominal two-port mechanism | `blind-collector-next` | 52/52 collision calls, 4/4 unloaded holds; external reentry only |
 | Practical cost | `coupled-bank-cost` and `shared-head-cost` explore where central storage or control could reduce replication | These are alternatives with new physical and routing obligations |
 | Encoding search | `bus-cost-next` | Small exact ideal reduction with a worst-case transit penalty; no change to the proven cell |
 

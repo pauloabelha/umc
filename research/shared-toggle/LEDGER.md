@@ -530,3 +530,23 @@ the blind collector exit without changing the read qualification.
   drop 146,882→135,600 but worst rises 1,434→1,458. It is incremental,
   preserves the older verified and Lean-pinned graph, and is not a kit
   solution or a global lower bound.
+
+## Thirty-fourth cycle: first complete nominal two-port collision witness
+
+The collector was analytically uphill toward +z; negative rotation about
+x mapped +z to +y. Reversing its slope and aligning the rails, with its
+center, qualified rocker, and all output gates unchanged, preserved
+the 2/2 empty sweeps and 32/32 qualification reads. All eight BR/BBR
+words completed in both initial signs and both coupling conditions:
+12/12 blind exits, 8/8 subsequent reads. Six coupled blind calls flip
+the shared read bit; six split calls leave it unchanged. Independent
+three-second unloaded hold runs pass 4/4 (no rocker recontacts).
+Root reproduced all three receipts byte-identically and independently
+checked expected port, contact ordering, and state for all 52 loaded
+calls. [Reproduce](blind-collector-next/README.md).
+
+Nominal collision witness only: the external fixture reintroduces the
+same simulated ball but does not reset the mechanism. No qualified
+return path, tolerance envelope, or manufactured kit. The next tests
+are adverse incoming conditions and a genuine passive handoff to a
+height-restoring return with no scheduling authority.

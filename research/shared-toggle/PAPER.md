@@ -261,3 +261,12 @@ the read rocker in the coupled arrangement and not in the disengaged
 control. All eight blind arrivals escape after reaching the collector;
 none reaches its output. State change and usable output are separate
 experimental gates.
+
+The next matched test identified the missing transport operation: the
+collector slope was uphill to its supposed outlet. Reversing only its
+pitch yields a nominal two-port collision witness. All 52 loaded calls
+pass, including 12 blind exits and eight follow-on reads; uncoupling
+removes the blind effect on the shared bit without blocking its outlet.
+Four separate unloaded three-second holds pass. The mechanism is
+physically simulated, the protocol's reentry is externally staged,
+and neither a tolerance envelope nor autonomous recirculation follows.
