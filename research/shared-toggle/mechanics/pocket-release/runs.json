@@ -1,0 +1,884 @@
+[
+  {
+    "b": -1,
+    "hz": 960,
+    "on": true,
+    "lever": 0.06,
+    "offset": -0.002,
+    "switches": 0,
+    "first": null,
+    "firstFinger": null,
+    "firstArmFinger": 0.0010416666666666667,
+    "release": null,
+    "lastTouch": 2,
+    "contactTime": 2,
+    "finalAngle": -0.702567548853171,
+    "finalMarble": {
+      "x": -0.033646438270807266,
+      "y": 0.04214724898338318,
+      "z": 0.00023154293012339622
+    },
+    "settled": false,
+    "newSideTime": 0,
+    "pass": false
+  },
+  {
+    "b": -1,
+    "hz": 960,
+    "on": true,
+    "lever": 0.06,
+    "offset": 0,
+    "switches": 0,
+    "first": null,
+    "firstFinger": null,
+    "firstArmFinger": 0.0010416666666666667,
+    "release": null,
+    "lastTouch": 2,
+    "contactTime": 2,
+    "finalAngle": -0.7051508950246473,
+    "finalMarble": {
+      "x": -0.03378666564822197,
+      "y": 0.04206991195678711,
+      "z": 0.00016366313502658159
+    },
+    "settled": false,
+    "newSideTime": 0,
+    "pass": false
+  },
+  {
+    "b": -1,
+    "hz": 960,
+    "on": true,
+    "lever": 0.06,
+    "offset": 0.002,
+    "switches": 0,
+    "first": null,
+    "firstFinger": null,
+    "firstArmFinger": 0.0010416666666666667,
+    "release": null,
+    "lastTouch": 2,
+    "contactTime": 2,
+    "finalAngle": -0.7041818672012639,
+    "finalMarble": {
+      "x": -0.03372221440076828,
+      "y": 0.042237747460603714,
+      "z": 0.000014146751709631644
+    },
+    "settled": false,
+    "newSideTime": 0,
+    "pass": false
+  },
+  {
+    "b": 1,
+    "hz": 960,
+    "on": true,
+    "lever": 0.06,
+    "offset": -0.002,
+    "switches": 0,
+    "first": null,
+    "firstFinger": null,
+    "firstArmFinger": 0.0010416666666666667,
+    "release": 0.309375,
+    "lastTouch": 0.25833333333333336,
+    "contactTime": 0.25833333333333336,
+    "finalAngle": 0.6518220544310944,
+    "finalMarble": {
+      "x": -3.384582042694092,
+      "y": -10.438272476196289,
+      "z": -0.7508538961410522
+    },
+    "settled": false,
+    "newSideTime": 0,
+    "pass": false
+  },
+  {
+    "b": 1,
+    "hz": 960,
+    "on": true,
+    "lever": 0.06,
+    "offset": 0,
+    "switches": 0,
+    "first": null,
+    "firstFinger": null,
+    "firstArmFinger": 0.0010416666666666667,
+    "release": null,
+    "lastTouch": 2,
+    "contactTime": 2,
+    "finalAngle": 0.6514700165501757,
+    "finalMarble": {
+      "x": 0.03587616980075836,
+      "y": 0.04030770808458328,
+      "z": 0.00019456092559266835
+    },
+    "settled": false,
+    "newSideTime": 0,
+    "pass": false
+  },
+  {
+    "b": 1,
+    "hz": 960,
+    "on": true,
+    "lever": 0.06,
+    "offset": 0.002,
+    "switches": 0,
+    "first": null,
+    "firstFinger": 0.32916666666666666,
+    "firstArmFinger": 0.0010416666666666667,
+    "release": 0.39479166666666665,
+    "lastTouch": 0.39375,
+    "contactTime": 0.26875,
+    "finalAngle": 0.6516089688418746,
+    "finalMarble": {
+      "x": 0.24483457207679749,
+      "y": -14.312663078308105,
+      "z": -0.7099806070327759
+    },
+    "settled": false,
+    "newSideTime": 0,
+    "pass": false
+  },
+  {
+    "b": -1,
+    "hz": 960,
+    "on": false,
+    "lever": 0.06,
+    "offset": -0.002,
+    "switches": 1,
+    "first": {
+      "time": 0.36770833333333336,
+      "drop": 0.046972540090351345
+    },
+    "firstFinger": null,
+    "firstArmFinger": null,
+    "release": null,
+    "lastTouch": 2,
+    "contactTime": 2,
+    "finalAngle": 0.8299996339372991,
+    "finalMarble": {
+      "x": -0.05265085771679878,
+      "y": -0.043134573847055435,
+      "z": 0.0000019219276055082446
+    },
+    "settled": true,
+    "newSideTime": 1.528125,
+    "pass": false
+  },
+  {
+    "b": -1,
+    "hz": 960,
+    "on": false,
+    "lever": 0.06,
+    "offset": 0,
+    "switches": 1,
+    "first": {
+      "time": 0.3770833333333333,
+      "drop": 0.04537228553047307
+    },
+    "firstFinger": null,
+    "firstArmFinger": null,
+    "release": null,
+    "lastTouch": 2,
+    "contactTime": 2,
+    "finalAngle": 0.8299995858733384,
+    "finalMarble": {
+      "x": -0.05269317328929901,
+      "y": -0.04315005615353584,
+      "z": 0.000014300352631835267
+    },
+    "settled": true,
+    "newSideTime": 1.5177083333333334,
+    "pass": false
+  },
+  {
+    "b": -1,
+    "hz": 960,
+    "on": false,
+    "lever": 0.06,
+    "offset": 0.002,
+    "switches": 1,
+    "first": {
+      "time": 0.3802083333333333,
+      "drop": 0.043678827932617556
+    },
+    "firstFinger": null,
+    "firstArmFinger": null,
+    "release": null,
+    "lastTouch": 2,
+    "contactTime": 2,
+    "finalAngle": 0.8300000573363546,
+    "finalMarble": {
+      "x": -0.052675772458314896,
+      "y": -0.043117035180330276,
+      "z": 0.0000023664124455535784
+    },
+    "settled": true,
+    "newSideTime": 1.5145833333333334,
+    "pass": false
+  },
+  {
+    "b": 1,
+    "hz": 960,
+    "on": false,
+    "lever": 0.06,
+    "offset": -0.002,
+    "switches": 1,
+    "first": {
+      "time": 0.3802083333333333,
+      "drop": 0.043769304989418875
+    },
+    "firstFinger": null,
+    "firstArmFinger": null,
+    "release": null,
+    "lastTouch": 2,
+    "contactTime": 2,
+    "finalAngle": -0.829999579392113,
+    "finalMarble": {
+      "x": 0.05267869308590889,
+      "y": -0.043214716017246246,
+      "z": 0.00011262092448305339
+    },
+    "settled": true,
+    "newSideTime": 1.5145833333333334,
+    "pass": false
+  },
+  {
+    "b": 1,
+    "hz": 960,
+    "on": false,
+    "lever": 0.06,
+    "offset": 0,
+    "switches": 1,
+    "first": {
+      "time": 0.3770833333333333,
+      "drop": 0.045369674101973845
+    },
+    "firstFinger": null,
+    "firstArmFinger": null,
+    "release": null,
+    "lastTouch": 2,
+    "contactTime": 2,
+    "finalAngle": -0.8300018729853759,
+    "finalMarble": {
+      "x": 0.05265960842370987,
+      "y": -0.043010588735342026,
+      "z": -0.000029125161745469086
+    },
+    "settled": true,
+    "newSideTime": 1.5177083333333334,
+    "pass": false
+  },
+  {
+    "b": 1,
+    "hz": 960,
+    "on": false,
+    "lever": 0.06,
+    "offset": 0.002,
+    "switches": 1,
+    "first": {
+      "time": 0.36770833333333336,
+      "drop": 0.04699763550844693
+    },
+    "firstFinger": null,
+    "firstArmFinger": null,
+    "release": null,
+    "lastTouch": 2,
+    "contactTime": 2,
+    "finalAngle": -0.8300012314055939,
+    "finalMarble": {
+      "x": 0.05270737037062645,
+      "y": -0.04312864691019058,
+      "z": -0.0000388929111068137
+    },
+    "settled": true,
+    "newSideTime": 1.5270833333333333,
+    "pass": false
+  },
+  {
+    "b": -1,
+    "hz": 1920,
+    "on": true,
+    "lever": 0.06,
+    "offset": -0.002,
+    "switches": 0,
+    "first": null,
+    "firstFinger": null,
+    "firstArmFinger": 0.0005208333333333333,
+    "release": null,
+    "lastTouch": 2,
+    "contactTime": 2,
+    "finalAngle": -0.7744504296132058,
+    "finalMarble": {
+      "x": -0.03083326667547226,
+      "y": 0.044037289917469025,
+      "z": 0.00000892196021595737
+    },
+    "settled": false,
+    "newSideTime": 0,
+    "pass": false
+  },
+  {
+    "b": -1,
+    "hz": 1920,
+    "on": true,
+    "lever": 0.06,
+    "offset": 0,
+    "switches": 0,
+    "first": null,
+    "firstFinger": null,
+    "firstArmFinger": 0.0005208333333333333,
+    "release": null,
+    "lastTouch": 2,
+    "contactTime": 2,
+    "finalAngle": -0.774821713078743,
+    "finalMarble": {
+      "x": -0.030740797519683838,
+      "y": 0.04420213773846626,
+      "z": -0.000009801437045098282
+    },
+    "settled": false,
+    "newSideTime": 0,
+    "pass": false
+  },
+  {
+    "b": -1,
+    "hz": 1920,
+    "on": true,
+    "lever": 0.06,
+    "offset": 0.002,
+    "switches": 0,
+    "first": null,
+    "firstFinger": null,
+    "firstArmFinger": 0.0005208333333333333,
+    "release": null,
+    "lastTouch": 2,
+    "contactTime": 2,
+    "finalAngle": -0.7751524435764727,
+    "finalMarble": {
+      "x": -0.030804861336946487,
+      "y": 0.044272370636463165,
+      "z": -0.000019040246115764603
+    },
+    "settled": false,
+    "newSideTime": 0,
+    "pass": false
+  },
+  {
+    "b": 1,
+    "hz": 1920,
+    "on": true,
+    "lever": 0.06,
+    "offset": -0.002,
+    "switches": 0,
+    "first": null,
+    "firstFinger": null,
+    "firstArmFinger": 0.0005208333333333333,
+    "release": null,
+    "lastTouch": 2,
+    "contactTime": 2,
+    "finalAngle": 0.7193425665835462,
+    "finalMarble": {
+      "x": 0.03320975601673126,
+      "y": 0.042281463742256165,
+      "z": 0.0000022199424165592063
+    },
+    "settled": false,
+    "newSideTime": 0,
+    "pass": false
+  },
+  {
+    "b": 1,
+    "hz": 1920,
+    "on": true,
+    "lever": 0.06,
+    "offset": 0,
+    "switches": 0,
+    "first": null,
+    "firstFinger": null,
+    "firstArmFinger": 0.0005208333333333333,
+    "release": null,
+    "lastTouch": 2,
+    "contactTime": 2,
+    "finalAngle": 0.7195246315929209,
+    "finalMarble": {
+      "x": 0.03319432586431503,
+      "y": 0.04229278862476349,
+      "z": 0.0000017850362610261072
+    },
+    "settled": false,
+    "newSideTime": 0,
+    "pass": false
+  },
+  {
+    "b": 1,
+    "hz": 1920,
+    "on": true,
+    "lever": 0.06,
+    "offset": 0.002,
+    "switches": 0,
+    "first": null,
+    "firstFinger": null,
+    "firstArmFinger": 0.0005208333333333333,
+    "release": null,
+    "lastTouch": 2,
+    "contactTime": 2,
+    "finalAngle": 0.7194532371467681,
+    "finalMarble": {
+      "x": 0.03320658579468727,
+      "y": 0.04232845455408096,
+      "z": -0.000004416740921442397
+    },
+    "settled": false,
+    "newSideTime": 0,
+    "pass": false
+  },
+  {
+    "b": -1,
+    "hz": 1920,
+    "on": false,
+    "lever": 0.06,
+    "offset": -0.002,
+    "switches": 1,
+    "first": {
+      "time": 0.378125,
+      "drop": 0.04646411992099786
+    },
+    "firstFinger": null,
+    "firstArmFinger": null,
+    "release": null,
+    "lastTouch": 2,
+    "contactTime": 2,
+    "finalAngle": 0.8300004872166072,
+    "finalMarble": {
+      "x": -0.05265995115041733,
+      "y": -0.042991165071725845,
+      "z": 0.000007389172878902173
+    },
+    "settled": true,
+    "newSideTime": 1.5161458333333333,
+    "pass": false
+  },
+  {
+    "b": -1,
+    "hz": 1920,
+    "on": false,
+    "lever": 0.06,
+    "offset": 0,
+    "switches": 1,
+    "first": {
+      "time": 0.3776041666666667,
+      "drop": 0.045494381920005156
+    },
+    "firstFinger": null,
+    "firstArmFinger": null,
+    "release": null,
+    "lastTouch": 2,
+    "contactTime": 2,
+    "finalAngle": 0.8300001729079033,
+    "finalMarble": {
+      "x": -0.05265174061059952,
+      "y": -0.04301946982741356,
+      "z": 0.000004612543762050336
+    },
+    "settled": true,
+    "newSideTime": 1.5171875,
+    "pass": false
+  },
+  {
+    "b": -1,
+    "hz": 1920,
+    "on": false,
+    "lever": 0.06,
+    "offset": 0.002,
+    "switches": 1,
+    "first": {
+      "time": 0.3802083333333333,
+      "drop": 0.04368504544212569
+    },
+    "firstFinger": null,
+    "firstArmFinger": null,
+    "release": null,
+    "lastTouch": 2,
+    "contactTime": 2,
+    "finalAngle": 0.830000009272369,
+    "finalMarble": {
+      "x": -0.052654147148132324,
+      "y": -0.04299429431557655,
+      "z": -2.9056204198241176e-7
+    },
+    "settled": true,
+    "newSideTime": 1.5140625,
+    "pass": false
+  },
+  {
+    "b": 1,
+    "hz": 1920,
+    "on": false,
+    "lever": 0.06,
+    "offset": -0.002,
+    "switches": 1,
+    "first": {
+      "time": 0.3802083333333333,
+      "drop": 0.04365591646595944
+    },
+    "firstFinger": null,
+    "firstArmFinger": null,
+    "release": null,
+    "lastTouch": 2,
+    "contactTime": 2,
+    "finalAngle": -0.830000596306956,
+    "finalMarble": {
+      "x": 0.05268985033035278,
+      "y": -0.04305042698979378,
+      "z": -0.00002740645686571952
+    },
+    "settled": true,
+    "newSideTime": 1.5140625,
+    "pass": false
+  },
+  {
+    "b": 1,
+    "hz": 1920,
+    "on": false,
+    "lever": 0.06,
+    "offset": 0,
+    "switches": 1,
+    "first": {
+      "time": 0.378125,
+      "drop": 0.0454845806812299
+    },
+    "firstFinger": null,
+    "firstArmFinger": null,
+    "release": null,
+    "lastTouch": 2,
+    "contactTime": 2,
+    "finalAngle": -0.830000596306956,
+    "finalMarble": {
+      "x": 0.05267367511987686,
+      "y": -0.042987532913684845,
+      "z": 0.000008817344678391237
+    },
+    "settled": true,
+    "newSideTime": 1.5161458333333333,
+    "pass": false
+  },
+  {
+    "b": 1,
+    "hz": 1920,
+    "on": false,
+    "lever": 0.06,
+    "offset": 0.002,
+    "switches": 1,
+    "first": {
+      "time": 0.378125,
+      "drop": 0.04639058082786107
+    },
+    "firstFinger": null,
+    "firstArmFinger": null,
+    "release": null,
+    "lastTouch": 2,
+    "contactTime": 2,
+    "finalAngle": -0.8300002690358941,
+    "finalMarble": {
+      "x": 0.05266315117478371,
+      "y": -0.043012335896492004,
+      "z": 0.000010613747690513264
+    },
+    "settled": true,
+    "newSideTime": 1.515625,
+    "pass": false
+  },
+  {
+    "b": -1,
+    "hz": 3840,
+    "on": true,
+    "lever": 0.06,
+    "offset": -0.002,
+    "switches": 0,
+    "first": null,
+    "firstFinger": null,
+    "firstArmFinger": 0.00026041666666666666,
+    "release": null,
+    "lastTouch": 2,
+    "contactTime": 2,
+    "finalAngle": -0.7848054090043739,
+    "finalMarble": {
+      "x": -0.030352966859936714,
+      "y": 0.04435526952147484,
+      "z": 0.000010036294042947702
+    },
+    "settled": false,
+    "newSideTime": 0,
+    "pass": false
+  },
+  {
+    "b": -1,
+    "hz": 3840,
+    "on": true,
+    "lever": 0.06,
+    "offset": 0,
+    "switches": 0,
+    "first": null,
+    "firstFinger": null,
+    "firstArmFinger": 0.00026041666666666666,
+    "release": null,
+    "lastTouch": 2,
+    "contactTime": 2,
+    "finalAngle": -0.7847078129821251,
+    "finalMarble": {
+      "x": -0.030234502628445625,
+      "y": 0.04447371885180473,
+      "z": 0.00004739778887596913
+    },
+    "settled": false,
+    "newSideTime": 0,
+    "pass": false
+  },
+  {
+    "b": -1,
+    "hz": 3840,
+    "on": true,
+    "lever": 0.06,
+    "offset": 0.002,
+    "switches": 0,
+    "first": null,
+    "firstFinger": null,
+    "firstArmFinger": 0.00026041666666666666,
+    "release": null,
+    "lastTouch": 2,
+    "contactTime": 2,
+    "finalAngle": -0.7848593831908056,
+    "finalMarble": {
+      "x": -0.030213113874197006,
+      "y": 0.044339172542095184,
+      "z": 0.0001118259024224244
+    },
+    "settled": false,
+    "newSideTime": 0,
+    "pass": false
+  },
+  {
+    "b": 1,
+    "hz": 3840,
+    "on": true,
+    "lever": 0.06,
+    "offset": -0.002,
+    "switches": 0,
+    "first": null,
+    "firstFinger": null,
+    "firstArmFinger": 0.00026041666666666666,
+    "release": null,
+    "lastTouch": 2,
+    "contactTime": 2,
+    "finalAngle": 0.7838749773619715,
+    "finalMarble": {
+      "x": 0.030274109914898872,
+      "y": 0.044304002076387405,
+      "z": -0.000057835983170662075
+    },
+    "settled": false,
+    "newSideTime": 0,
+    "pass": false
+  },
+  {
+    "b": 1,
+    "hz": 3840,
+    "on": true,
+    "lever": 0.06,
+    "offset": 0,
+    "switches": 0,
+    "first": null,
+    "firstFinger": null,
+    "firstArmFinger": 0.00026041666666666666,
+    "release": null,
+    "lastTouch": 2,
+    "contactTime": 2,
+    "finalAngle": 0.7836277729480637,
+    "finalMarble": {
+      "x": 0.030297650024294853,
+      "y": 0.04444077983498573,
+      "z": -0.000033903423172887415
+    },
+    "settled": false,
+    "newSideTime": 0,
+    "pass": false
+  },
+  {
+    "b": 1,
+    "hz": 3840,
+    "on": true,
+    "lever": 0.06,
+    "offset": 0.002,
+    "switches": 0,
+    "first": null,
+    "firstFinger": null,
+    "firstArmFinger": 0.00026041666666666666,
+    "release": null,
+    "lastTouch": 2,
+    "contactTime": 2,
+    "finalAngle": 0.7842553206026757,
+    "finalMarble": {
+      "x": 0.030383337289094925,
+      "y": 0.044335272163152695,
+      "z": -0.00000993813227978535
+    },
+    "settled": false,
+    "newSideTime": 0,
+    "pass": false
+  },
+  {
+    "b": -1,
+    "hz": 3840,
+    "on": false,
+    "lever": 0.06,
+    "offset": -0.002,
+    "switches": 1,
+    "first": {
+      "time": 0.36796875,
+      "drop": 0.04735620773818994
+    },
+    "firstFinger": null,
+    "firstArmFinger": null,
+    "release": null,
+    "lastTouch": 2,
+    "contactTime": 2,
+    "finalAngle": 0.8300000573363546,
+    "finalMarble": {
+      "x": -0.05266384035348892,
+      "y": -0.042921148240566254,
+      "z": 0.000005944517397438176
+    },
+    "settled": true,
+    "newSideTime": 1.5265625,
+    "pass": false
+  },
+  {
+    "b": -1,
+    "hz": 3840,
+    "on": false,
+    "lever": 0.06,
+    "offset": 0,
+    "switches": 1,
+    "first": {
+      "time": 0.37786458333333334,
+      "drop": 0.04550337477078564
+    },
+    "firstFinger": null,
+    "firstArmFinger": null,
+    "release": null,
+    "lastTouch": 2,
+    "contactTime": 2,
+    "finalAngle": 0.8300000573363546,
+    "finalMarble": {
+      "x": -0.05267661437392235,
+      "y": -0.042934853583574295,
+      "z": -0.000002805055146382074
+    },
+    "settled": true,
+    "newSideTime": 1.51640625,
+    "pass": false
+  },
+  {
+    "b": -1,
+    "hz": 3840,
+    "on": false,
+    "lever": 0.06,
+    "offset": 0.002,
+    "switches": 1,
+    "first": {
+      "time": 0.3802083333333333,
+      "drop": 0.04376433824612845
+    },
+    "firstFinger": null,
+    "firstArmFinger": null,
+    "release": null,
+    "lastTouch": 2,
+    "contactTime": 2,
+    "finalAngle": 0.8300000573363546,
+    "finalMarble": {
+      "x": -0.05268048495054245,
+      "y": -0.04294325411319733,
+      "z": -0.000005361924195312895
+    },
+    "settled": true,
+    "newSideTime": 1.5138020833333334,
+    "pass": false
+  },
+  {
+    "b": 1,
+    "hz": 3840,
+    "on": false,
+    "lever": 0.06,
+    "offset": -0.002,
+    "switches": 1,
+    "first": {
+      "time": 0.3796875,
+      "drop": 0.04373671428724278
+    },
+    "firstFinger": null,
+    "firstArmFinger": null,
+    "release": null,
+    "lastTouch": 2,
+    "contactTime": 2,
+    "finalAngle": -0.8300002274530787,
+    "finalMarble": {
+      "x": 0.052682191133499146,
+      "y": -0.043135013431310654,
+      "z": 0.00008714624709682539
+    },
+    "settled": true,
+    "newSideTime": 1.5138020833333334,
+    "pass": false
+  },
+  {
+    "b": 1,
+    "hz": 3840,
+    "on": false,
+    "lever": 0.06,
+    "offset": 0,
+    "switches": 1,
+    "first": {
+      "time": 0.37838541666666664,
+      "drop": 0.04556194099089034
+    },
+    "firstFinger": null,
+    "firstArmFinger": null,
+    "release": null,
+    "lastTouch": 2,
+    "contactTime": 2,
+    "finalAngle": -0.8300000027911715,
+    "finalMarble": {
+      "x": 0.05267705023288727,
+      "y": -0.04305288940668106,
+      "z": 0.00005807651177747175
+    },
+    "settled": true,
+    "newSideTime": 1.515625,
+    "pass": false
+  },
+  {
+    "b": 1,
+    "hz": 3840,
+    "on": false,
+    "lever": 0.06,
+    "offset": 0.002,
+    "switches": 1,
+    "first": {
+      "time": 0.36822916666666666,
+      "drop": 0.04729343566533828
+    },
+    "firstFinger": null,
+    "firstArmFinger": null,
+    "release": null,
+    "lastTouch": 2,
+    "contactTime": 2,
+    "finalAngle": -0.8300000573363546,
+    "finalMarble": {
+      "x": 0.05267265811562538,
+      "y": -0.043054383248090744,
+      "z": 0.00005418986256700009
+    },
+    "settled": true,
+    "newSideTime": 1.5263020833333334,
+    "pass": false
+  }
+]

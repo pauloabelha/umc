@@ -103,3 +103,11 @@ different actuation subassembly, not an improved score from the failed
 cam geometry. [Executable witness and controls](mechanics/sustained-pocket/README.md).
 Next: passive interception and release after midpoint, then ensure the
 unloaded latch holds and the same fixed input can be used again.
+
+## Eighth cycle: first extractor collides with the pocket itself
+The fixed finger met the moving pocket at the first solver step in
+18/18 enabled trials. None flipped or released after a completed flip.
+Sensor finger controls all flipped and kept the marble captive. The test
+rejects this placement, not passive extraction in general. Check the
+empty swept part before adding the ball in the next experiment.
+[Executable, protocol, full results](mechanics/pocket-release/README.md).
