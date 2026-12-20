@@ -1,0 +1,65 @@
+{
+  "fixed": [
+    {
+      "id": "first/retainer",
+      "gapMM": 63.39944426141664
+    },
+    {
+      "id": "first/in-floor",
+      "gapMM": 91.39944426141666
+    },
+    {
+      "id": "first/in-wall-1",
+      "gapMM": 105.76698872938294
+    },
+    {
+      "id": "first/in-wall1",
+      "gapMM": 105.76698872938294
+    },
+    {
+      "id": "first/out-floor",
+      "gapMM": 0.04935396510419299
+    },
+    {
+      "id": "first/out-wall-1",
+      "gapMM": 6.828568911249611
+    },
+    {
+      "id": "first/out-wall1",
+      "gapMM": 1.200949404354168
+    },
+    {
+      "id": "second/retainer",
+      "gapMM": 95.04935396510427
+    },
+    {
+      "id": "second/in-floor",
+      "gapMM": 0.04935396510419299
+    },
+    {
+      "id": "second/in-wall-1",
+      "gapMM": 9.16721323933567
+    },
+    {
+      "id": "second/in-wall1",
+      "gapMM": 9.632400102134564
+    },
+    {
+      "id": "second/out-floor",
+      "gapMM": 99.04935396510419
+    },
+    {
+      "id": "second/out-wall-1",
+      "gapMM": 97.6659817300729
+    },
+    {
+      "id": "second/out-wall1",
+      "gapMM": 97.66598173007291
+    }
+  ],
+  "swept": [
+    -1.578485131443541,
+    -8.215792728677895
+  ],
+  "pass": false
+}

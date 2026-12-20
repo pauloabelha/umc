@@ -630,3 +630,15 @@ records, no sampled solver point was available for that pair. Root
 replayed all four receipts byte-for-byte. The ball is still 59.583 mm
 below the original center height. No return, continuous tolerance,
 or toy-scale fit has been demonstrated.
+
+## Forty-first cycle: third lift reaches the original height but fails qualification
+
+The [frozen third-stage translation](third-ferry/README.md) clears the
+modeled parts and produces an exploratory same-ball crest at 13.20625 s,
+only 0.075 mm above the starting center height. No return to a reader
+was attempted. Removing only the third plate eliminates third rotor
+contact. However, the upstream second crest moved 3 ticks earlier with
+the plate and 5 without it, beyond the prespecified one-tick window.
+Neither arm qualifies. Replay and clearance receipts matched exactly.
+Resolve the timing dependency with an observer and registered but
+collision-isolated bodies, not retuning or widening the old gate.

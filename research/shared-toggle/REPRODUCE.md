@@ -56,3 +56,5 @@ Tandem follow-up: [terminal contact replay](tandem-stall-contact/README.md),
 [rejected preflight](tandem-edge-bridge/README.md),
 [prospective exact preflight and loaded replay](tandem-exact-clearance/README.md),
 and [solid/absent/sensor replays](tandem-plate-contact/README.md).
+
+[Third lift: full receipts for a failed prefix qualification](third-ferry/README.md).
