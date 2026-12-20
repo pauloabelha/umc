@@ -181,3 +181,11 @@ static ball-support projection. The widened bridge clears nominally
 by only 0.049 mm; do not infer kit tolerances. The seam also loses
 height. Budget a genuinely downhill return to the east-facing reader
 before counting tiers; a third nominal tier by itself is not closure.
+
+The [third](counter-third-ferry/README.md) and [fourth](counter-fourth-ferry/README.md)
+tiers each pass all eight original same-body trials at both rates; their
+matched bridge cuts prevent the added lift without stopping earlier ones.
+Only the fourth crest rises above the low reader, by 58.861 mm in this
+fixture. Freeze and test the passive route back to its actual aperture.
+Observe another increment before calling it a return; require at least
+eight increments and matched cut before calling the counter closed.
