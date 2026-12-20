@@ -134,6 +134,13 @@ marble traversals or 7×4 interpreter moves.
 | Literal interpreter | Two linked-program halts with distinct outputs, and an explicit capacity control | Execution of those inscriptions with moving marbles |
 | Collision model | The [two-port tolerance screen](two-port-tolerance-next/README.md) tests loaded, externally staged entries and the shared retained state | End-to-end recirculation, manufacturing tolerance or a child-built kit |
 
+Each component in a candidate build declares where it sits on the
+three-dimensional lattice, which cells it occupies and where its
+input and output frames attach. The [reader datum](lift-dock-envelope/README.md)
+illustrates why this matters: the mating face is not the center of a
+staged marble. Aligned frames establish a connection in the build;
+capture and release still require collision evidence through it.
+
 The first decisive mechanical composition is small: send the same
 marble from the blind exit back to the reader, without reinserting it.
 Its exit must report the bit that the blind entrance left there.

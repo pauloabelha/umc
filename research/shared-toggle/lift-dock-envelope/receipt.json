@@ -1,0 +1,70 @@
+{
+  "rows": [
+    {
+      "dxMm": -1,
+      "vzMps": 0,
+      "passing": 40
+    },
+    {
+      "dxMm": -1,
+      "vzMps": 0.05,
+      "passing": 40
+    },
+    {
+      "dxMm": -1,
+      "vzMps": 0.1,
+      "passing": 40
+    },
+    {
+      "dxMm": 0,
+      "vzMps": 0,
+      "passing": 40
+    },
+    {
+      "dxMm": 0,
+      "vzMps": 0.05,
+      "passing": 40
+    },
+    {
+      "dxMm": 0,
+      "vzMps": 0.1,
+      "passing": 40
+    },
+    {
+      "dxMm": 1,
+      "vzMps": 0,
+      "passing": 40
+    },
+    {
+      "dxMm": 1,
+      "vzMps": 0.05,
+      "passing": 40
+    },
+    {
+      "dxMm": 1,
+      "vzMps": 0.1,
+      "passing": 40
+    }
+  ],
+  "stagedPositionMm": [
+    90,
+    73,
+    5
+  ],
+  "wallFacesAtStageZMm": [
+    59.206409856019434,
+    120.79359014398055
+  ],
+  "erodedWallPlanesAtStageZMm": [
+    70.49551021797248,
+    109.5044897820275
+  ],
+  "deckTangentCenterAtStageZMm": 70.65378942578991,
+  "launchAboveTangentMm": 2.3462105742100836,
+  "portYmm": 94.2166790366173,
+  "headToStagedCenterMm": 21.216679036617293,
+  "headToSupportedCenterMm": 23.56288961082738,
+  "maxStagedTranslationHeadMm": 0.5096839959225281,
+  "headToStagedCenterAfterReservingMaxStagedSpeedMm": 20.706995040694768,
+  "ballisticDownwardSpeedAtStagedCenterMps": 0.6451908575750522
+}

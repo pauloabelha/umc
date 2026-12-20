@@ -963,3 +963,23 @@ crest three ticks early, failing the same one-tick gate. This rejects
 append-only assembly order as a remedy, not every form of modular
 registration. No particular solver mechanism or physical cause was
 identified.
+
+## Seventy-first cycle: a tall tray lifts the ball but does not return it
+
+[Isolated contact replay](tall-lift/README.md) stages the 22 mm ball
+at the blind mouth with the archived linear velocity and zero spin,
+at a favorable phase. A prescribed open-loop tray captures and raises
+it 205 mm, then releases it. The fixed tray control captures without
+release. The released ball is outside the reader position and
+velocity conditions. The prescribed trajectory does not establish
+a manufacturable drive, a registered component or an autonomous return.
+
+## Seventy-second cycle: the reader port is not a starting pose
+
+[Reader dock audit](lift-dock-envelope/README.md) records the actual
+60 mm lattice port in the chosen world datum, (90,60,0) mm, outward
+normal −z, versus the (90,73,5) mm staged ball center. A hypothetical
+200 mm center lift leaves 21.217 mm above the staged center, but a
+free drop would arrive with a vertical component not present in the
+360 staged trials. Neither tested samples nor empty wall clearance
+define a continuous capture envelope.

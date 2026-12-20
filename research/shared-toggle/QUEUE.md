@@ -95,3 +95,16 @@ the necessary discharge height and the actual inlet geometry,
 or justify a different reader placement; measure support, contact
 and downstream route instead of assuming them. [Appending](same-ball-prefix/README.md)
 the third stage is not a fix for upstream simulator drift.
+
+A kit candidate uses the existing 60 mm unit at scale one. Declare
+the integer lattice placement, occupied cells including the swept
+moving assembly, and each port's cell-relative anchor, input/output
+role, outward normal and up direction. Require matching port frames
+and actual geometry from both adapters. Do not substitute the
+staged ball-center position for the reader port.
+
+The [prescribed tray](tall-lift/README.md) lifts a staged marble but
+releases it too far from the reader, facing away and falling too fast.
+The [dock audit](lift-dock-envelope/README.md) therefore prioritizes
+a lattice-mounted support and actual return lane with a controlled
+rolling arrival, before any closed-loop claim.

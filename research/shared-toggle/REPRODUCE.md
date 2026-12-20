@@ -118,3 +118,7 @@ and [solid/absent/sensor replays](tandem-plate-contact/README.md).
 [Lossless return-energy bound including archived spin](direct-return/README.md).
 
 [Negative control for append-only simulator registration](same-ball-prefix/README.md).
+
+[Staged tall-tray transport and disabled-drive control](tall-lift/README.md).
+
+[Reader lattice datum, staged test conditions and entry headroom](lift-dock-envelope/README.md).
