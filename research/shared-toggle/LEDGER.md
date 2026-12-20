@@ -550,3 +550,14 @@ same simulated ball but does not reset the mechanism. No qualified
 return path, tolerance envelope, or manufactured kit. The next tests
 are adverse incoming conditions and a genuine passive handoff to a
 height-restoring return with no scheduling authority.
+
+## Thirty-fifth cycle: frozen staged-inlet screen
+A full 3×3 grid at 960 Hz varies x offset (−1, 0, +1 mm) and
++z insertion speed (0, .05, .10 m/s). All 468 loaded calls pass:
+360 reads (including 72 subsequent readbacks) and 108 blind calls.
+The shared read bit flips on all 54 coupled blind calls and stays
+unchanged on all 54 split calls. All 18 repeated empty sweeps pass;
+they are identical with no inserted ball and do not add tolerance
+evidence. The nominal cell reproduces the earlier record exactly.
+This is a discrete staged screen, not a continuous tolerance range,
+hardware reliability, or autonomy. [Reproduce](two-port-tolerance-next/README.md).

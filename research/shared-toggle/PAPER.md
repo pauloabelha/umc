@@ -270,3 +270,9 @@ removes the blind effect on the shared bit without blocking its outlet.
 Four separate unloaded three-second holds pass. The mechanism is
 physically simulated, the protocol's reentry is externally staged,
 and neither a tolerance envelope nor autonomous recirculation follows.
+
+A frozen nine-point screen (three inlet offsets and three launch
+speeds) keeps the nominal geometry and gate fixed. It reproduces the
+nominal receipt and completes all 468 loaded calls. It strengthens
+the staged collision witness only, and does not certify a continuous
+tolerance region, manufactured dimensions, or the return.
