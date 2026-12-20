@@ -857,3 +857,11 @@ blocks, reach the expected next headers with the exact step count.
 All sixteen source rules match the tested fixture. This does not
 prove any other source instruction, simulation by the pinned table
 on arbitrary inputs, halt compatibility, or a physical return.
+
+## Sixty-first cycle: the literal interpreter reaches both nonzero-left exits
+
+[Actual 7×4 table replay](nonzero-left-interpreter/README.md) preserved
+the same rules and observed first structural checkpoints with n=1,
+m=0/1. Both runs completed the new left-counter sweep; 23 positive
+checkpoints match and both stop at source re-entry, not machine halt.
+These are two finite traces, not lifting the Lean theorem to the table.

@@ -96,3 +96,5 @@ and [solid/absent/sensor replays](tandem-plate-contact/README.md).
 [Arbitrary-counter parity separation and first-to-second seam in Lean](minsky-parity-second/README.md).
 
 [Full write-zero, move-right source trace in Lean](minsky-parity-third/README.md).
+
+[Nonzero-left interpreter re-entry checks](nonzero-left-interpreter/README.md).
