@@ -83,3 +83,12 @@ No repeat-call test passed the first-call gate.
 [Coupled test](mechanics/capture-coupled/README.md).
 Next redesign torque transfer and delay contact geometrically; do not
 hide timing with a coarser solver step or lower the acceptance criteria.
+
+## Sixth cycle: state-independent entrance contact, no actuation
+A centered test launch can make contact with opposed cam faces from either
+initial state without preselecting the launch. Across both resolutions,
+36/36 T runs contacted a cam but 0/36 flipped. Largest directed advance
+35 microradians on this geometry. This is not an independent exit or a
+qualified lane. The S ordering failures remain. The next architecture
+should use sustained work (a guided pocket or tappet), not a harder
+version of the same fleeting collision. [Executable and raw cases](mechanics/capture-centered/README.md).
