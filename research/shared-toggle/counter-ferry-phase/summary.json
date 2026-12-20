@@ -1,0 +1,1390 @@
+[
+  {
+    "initial": 0,
+    "hz": 960,
+    "name": "nominal",
+    "phaseSeconds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "control": "intact",
+    "index": 0,
+    "flag": true,
+    "rawPass": true,
+    "sameNominal": true,
+    "chronology": true,
+    "identity": "counter-ball",
+    "transitions": [
+      {
+        "ordinal": 1,
+        "t": 1.9479166666666667,
+        "word": 1,
+        "expected": 1,
+        "lane": "low",
+        "matches": true,
+        "hold": true
+      },
+      {
+        "ordinal": 2,
+        "t": 27.029166666666665,
+        "word": 2,
+        "expected": 2,
+        "lane": "high-left",
+        "matches": true,
+        "hold": true
+      },
+      {
+        "ordinal": 3,
+        "t": 51.0125,
+        "word": 3,
+        "expected": 3,
+        "lane": "low",
+        "matches": true,
+        "hold": true
+      },
+      {
+        "ordinal": 4,
+        "t": 78.90416666666667,
+        "word": 0,
+        "expected": 0,
+        "lane": "high-right",
+        "matches": true,
+        "hold": true
+      },
+      {
+        "ordinal": 5,
+        "t": 101.99479166666667,
+        "word": 1,
+        "expected": 1,
+        "lane": "low",
+        "matches": true,
+        "hold": true
+      },
+      {
+        "ordinal": 6,
+        "t": 127.078125,
+        "word": 2,
+        "expected": 2,
+        "lane": "high-left",
+        "matches": true,
+        "hold": true
+      },
+      {
+        "ordinal": 7,
+        "t": 151.059375,
+        "word": 3,
+        "expected": 3,
+        "lane": "low",
+        "matches": true,
+        "hold": true
+      },
+      {
+        "ordinal": 8,
+        "t": 179.45625,
+        "word": 0,
+        "expected": 0,
+        "lane": "high-right",
+        "matches": true,
+        "hold": true
+      }
+    ],
+    "reentries": [
+      {
+        "t": 23.573958333333334,
+        "x_mm": 7.640019914511039,
+        "y_mm": 11.496290481982737,
+        "vz": 0.867591142654419
+      },
+      {
+        "t": 49.565625,
+        "x_mm": 7.635480616734792,
+        "y_mm": 11.359437587436302,
+        "vz": 0.8721447587013245
+      },
+      {
+        "t": 72.57083333333333,
+        "x_mm": 7.637273196485491,
+        "y_mm": 11.51127166524247,
+        "vz": 0.8533221483230591
+      },
+      {
+        "t": 100.56458333333333,
+        "x_mm": 7.625429922175063,
+        "y_mm": 11.59163700510167,
+        "vz": 0.8248938322067261
+      },
+      {
+        "t": 123.57187499999999,
+        "x_mm": 7.620848926399186,
+        "y_mm": 11.625287831189315,
+        "vz": 0.8201656341552734
+      },
+      {
+        "t": 149.584375,
+        "x_mm": 7.625875479832755,
+        "y_mm": 11.556607462628783,
+        "vz": 0.834358811378479
+      },
+      {
+        "t": 172.57291666666666,
+        "x_mm": 7.63611693728155,
+        "y_mm": 11.418296678132112,
+        "vz": 0.8589068055152893
+      }
+    ],
+    "fourthCrests": [
+      17.20625,
+      43.20104166666667,
+      66.20208333333333,
+      94.20625,
+      117.20208333333333,
+      143.20625,
+      166.20208333333332
+    ],
+    "failure": null,
+    "missedAfter": null,
+    "last": [
+      -1.3062556982040405,
+      -0.05732141435146332,
+      0.0963752269744873
+    ]
+  },
+  {
+    "initial": 0,
+    "hz": 960,
+    "name": "common-half",
+    "phaseSeconds": [
+      0.5,
+      0.5,
+      0.5,
+      0.5
+    ],
+    "control": "intact",
+    "index": 1,
+    "flag": true,
+    "rawPass": true,
+    "sameNominal": null,
+    "chronology": true,
+    "identity": "counter-ball",
+    "transitions": [
+      {
+        "ordinal": 1,
+        "t": 1.9479166666666667,
+        "word": 1,
+        "expected": 1,
+        "lane": "low",
+        "matches": true,
+        "hold": true
+      },
+      {
+        "ordinal": 2,
+        "t": 27.6375,
+        "word": 2,
+        "expected": 2,
+        "lane": "high-left",
+        "matches": true,
+        "hold": true
+      },
+      {
+        "ordinal": 3,
+        "t": 51.52708333333333,
+        "word": 3,
+        "expected": 3,
+        "lane": "low",
+        "matches": true,
+        "hold": true
+      },
+      {
+        "ordinal": 4,
+        "t": 79.8125,
+        "word": 0,
+        "expected": 0,
+        "lane": "high-right",
+        "matches": true,
+        "hold": true
+      },
+      {
+        "ordinal": 5,
+        "t": 103.5625,
+        "word": 1,
+        "expected": 1,
+        "lane": "low",
+        "matches": true,
+        "hold": true
+      },
+      {
+        "ordinal": 6,
+        "t": 128.56458333333333,
+        "word": 2,
+        "expected": 2,
+        "lane": "high-left",
+        "matches": true,
+        "hold": true
+      },
+      {
+        "ordinal": 7,
+        "t": 152.52604166666666,
+        "word": 3,
+        "expected": 3,
+        "lane": "low",
+        "matches": true,
+        "hold": true
+      },
+      {
+        "ordinal": 8,
+        "t": 179.99895833333332,
+        "word": 0,
+        "expected": 0,
+        "lane": "high-right",
+        "matches": true,
+        "hold": true
+      }
+    ],
+    "reentries": [
+      {
+        "t": 24.065625,
+        "x_mm": 7.623771782022638,
+        "y_mm": 11.60492182942496,
+        "vz": 0.8254159092903137
+      },
+      {
+        "t": 50.05833333333333,
+        "x_mm": 7.636331924763335,
+        "y_mm": 11.406672467443855,
+        "vz": 0.860358476638794
+      },
+      {
+        "t": 73.07291666666667,
+        "x_mm": 7.640245425817658,
+        "y_mm": 11.367821375281483,
+        "vz": 0.8673946261405945
+      },
+      {
+        "t": 102.06770833333333,
+        "x_mm": 7.630122393206559,
+        "y_mm": 11.490091069193983,
+        "vz": 0.8474797010421753
+      },
+      {
+        "t": 125.05104166666666,
+        "x_mm": 7.5803857875602265,
+        "y_mm": 11.983500373779536,
+        "vz": 0.769825279712677
+      },
+      {
+        "t": 151.08125,
+        "x_mm": 7.6386804874490695,
+        "y_mm": 11.393765568231766,
+        "vz": 0.8806148171424866
+      },
+      {
+        "t": 174.06666666666666,
+        "x_mm": 7.633548049455651,
+        "y_mm": 11.356972291937469,
+        "vz": 0.8654235005378723
+      }
+    ],
+    "fourthCrests": [
+      17.70520833333333,
+      43.7,
+      66.70208333333333,
+      95.70625,
+      118.70104166666667,
+      144.703125,
+      167.70208333333332
+    ],
+    "failure": null,
+    "missedAfter": null,
+    "last": [
+      -1.3062607049942017,
+      -0.057321105152368546,
+      0.09675419330596924
+    ]
+  },
+  {
+    "initial": 0,
+    "hz": 960,
+    "name": "stagger",
+    "phaseSeconds": [
+      0.125,
+      0.375,
+      0.625,
+      0.875
+    ],
+    "control": "intact",
+    "index": 2,
+    "flag": true,
+    "rawPass": true,
+    "sameNominal": null,
+    "chronology": true,
+    "identity": "counter-ball",
+    "transitions": [
+      {
+        "ordinal": 1,
+        "t": 1.9479166666666667,
+        "word": 1,
+        "expected": 1,
+        "lane": "low",
+        "matches": true,
+        "hold": true
+      },
+      {
+        "ordinal": 2,
+        "t": 26.114583333333332,
+        "word": 2,
+        "expected": 2,
+        "lane": "high-left",
+        "matches": true,
+        "hold": true
+      },
+      {
+        "ordinal": 3,
+        "t": 49.141666666666666,
+        "word": 3,
+        "expected": 3,
+        "lane": "low",
+        "matches": true,
+        "hold": true
+      },
+      {
+        "ordinal": 4,
+        "t": 77.59479166666667,
+        "word": 0,
+        "expected": 0,
+        "lane": "high-right",
+        "matches": true,
+        "hold": true
+      },
+      {
+        "ordinal": 5,
+        "t": 100.18645833333333,
+        "word": 1,
+        "expected": 1,
+        "lane": "low",
+        "matches": true,
+        "hold": true
+      },
+      {
+        "ordinal": 6,
+        "t": 125.2375,
+        "word": 2,
+        "expected": 2,
+        "lane": "high-left",
+        "matches": true,
+        "hold": true
+      },
+      {
+        "ordinal": 7,
+        "t": 148.12395833333332,
+        "word": 3,
+        "expected": 3,
+        "lane": "low",
+        "matches": true,
+        "hold": true
+      },
+      {
+        "ordinal": 8,
+        "t": 175.81145833333332,
+        "word": 0,
+        "expected": 0,
+        "lane": "high-right",
+        "matches": true,
+        "hold": true
+      }
+    ],
+    "reentries": [
+      {
+        "t": 22.708333333333332,
+        "x_mm": 7.628224649539238,
+        "y_mm": 11.613187377896423,
+        "vz": 0.822076678276062
+      },
+      {
+        "t": 47.68125,
+        "x_mm": 7.636460451431298,
+        "y_mm": 11.361625853063876,
+        "vz": 0.8757325410842896
+      },
+      {
+        "t": 70.70625,
+        "x_mm": 7.628543008611028,
+        "y_mm": 11.52257119739912,
+        "vz": 0.8411714434623718
+      },
+      {
+        "t": 98.69583333333333,
+        "x_mm": 7.630592238737643,
+        "y_mm": 11.59255032128662,
+        "vz": 0.8265051245689392
+      },
+      {
+        "t": 121.69895833333334,
+        "x_mm": 7.626736149329764,
+        "y_mm": 11.549382093269461,
+        "vz": 0.8368927240371704
+      },
+      {
+        "t": 146.7,
+        "x_mm": 7.626965622388641,
+        "y_mm": 11.594916067266555,
+        "vz": 0.8305951356887817
+      },
+      {
+        "t": 169.71145833333333,
+        "x_mm": 7.626149478497323,
+        "y_mm": 11.548969914732275,
+        "vz": 0.8359121680259705
+      }
+    ],
+    "fourthCrests": [
+      16.329166666666666,
+      41.32395833333333,
+      64.328125,
+      92.32395833333334,
+      115.33125,
+      140.328125,
+      163.33020833333333
+    ],
+    "failure": null,
+    "missedAfter": null,
+    "last": [
+      -1.344734787940979,
+      -0.06366818398237228,
+      0.09891142696142197
+    ]
+  },
+  {
+    "initial": 0,
+    "hz": 960,
+    "name": "reverse-stagger",
+    "phaseSeconds": [
+      0.875,
+      0.625,
+      0.375,
+      0.125
+    ],
+    "control": "intact",
+    "index": 3,
+    "flag": true,
+    "rawPass": true,
+    "sameNominal": null,
+    "chronology": true,
+    "identity": "counter-ball",
+    "transitions": [
+      {
+        "ordinal": 1,
+        "t": 1.9479166666666667,
+        "word": 1,
+        "expected": 1,
+        "lane": "low",
+        "matches": true,
+        "hold": true
+      },
+      {
+        "ordinal": 2,
+        "t": 27.894791666666666,
+        "word": 2,
+        "expected": 2,
+        "lane": "high-left",
+        "matches": true,
+        "hold": true
+      },
+      {
+        "ordinal": 3,
+        "t": 51.92395833333333,
+        "word": 3,
+        "expected": 3,
+        "lane": "low",
+        "matches": true,
+        "hold": true
+      },
+      {
+        "ordinal": 4,
+        "t": 80.37083333333334,
+        "word": 0,
+        "expected": 0,
+        "lane": "high-right",
+        "matches": true,
+        "hold": true
+      },
+      {
+        "ordinal": 5,
+        "t": 104.88020833333333,
+        "word": 1,
+        "expected": 1,
+        "lane": "low",
+        "matches": true,
+        "hold": true
+      },
+      {
+        "ordinal": 6,
+        "t": 130.996875,
+        "word": 2,
+        "expected": 2,
+        "lane": "high-left",
+        "matches": true,
+        "hold": true
+      },
+      {
+        "ordinal": 7,
+        "t": 154.88854166666667,
+        "word": 3,
+        "expected": 3,
+        "lane": "low",
+        "matches": true,
+        "hold": true
+      },
+      {
+        "ordinal": 8,
+        "t": 184.39375,
+        "word": 0,
+        "expected": 0,
+        "lane": "high-right",
+        "matches": true,
+        "hold": true
+      }
+    ],
+    "reentries": [
+      {
+        "t": 24.4625,
+        "x_mm": 7.647024950683736,
+        "y_mm": 11.404925908980232,
+        "vz": 0.8706066012382507
+      },
+      {
+        "t": 50.4375,
+        "x_mm": 7.636281940897746,
+        "y_mm": 11.406345541632547,
+        "vz": 0.8604310750961304
+      },
+      {
+        "t": 74.45625,
+        "x_mm": 7.625795364175901,
+        "y_mm": 11.55643532894204,
+        "vz": 0.8347464203834534
+      },
+      {
+        "t": 103.44583333333333,
+        "x_mm": 7.636822224694643,
+        "y_mm": 11.426755174480586,
+        "vz": 0.8739457726478577
+      },
+      {
+        "t": 127.43229166666667,
+        "x_mm": 7.6477761022545545,
+        "y_mm": 11.386774298349097,
+        "vz": 0.8739310503005981
+      },
+      {
+        "t": 153.43958333333333,
+        "x_mm": 7.630200455795749,
+        "y_mm": 11.495582319217505,
+        "vz": 0.8464422821998596
+      },
+      {
+        "t": 177.45208333333332,
+        "x_mm": 7.63312221638967,
+        "y_mm": 11.461034413012733,
+        "vz": 0.8502756953239441
+      }
+    ],
+    "fourthCrests": [
+      18.083333333333332,
+      44.079166666666666,
+      68.07604166666667,
+      97.08125,
+      121.075,
+      147.078125,
+      171.08020833333333
+    ],
+    "failure": null,
+    "missedAfter": null,
+    "last": [
+      -1.3062567710876465,
+      -0.05732128024101257,
+      0.09728775918483734
+    ]
+  },
+  {
+    "initial": 0,
+    "hz": 960,
+    "name": "stagger-cut",
+    "phaseSeconds": [
+      0.125,
+      0.375,
+      0.625,
+      0.875
+    ],
+    "control": "return-cut",
+    "index": 4,
+    "flag": true,
+    "rawPass": true,
+    "sameNominal": null,
+    "chronology": true,
+    "identity": "counter-ball",
+    "transitions": [
+      {
+        "ordinal": 1,
+        "t": 1.9479166666666667,
+        "word": 1,
+        "expected": 1,
+        "lane": "low",
+        "matches": true,
+        "hold": true
+      }
+    ],
+    "reentries": [],
+    "fourthCrests": [
+      16.329166666666666
+    ],
+    "failure": {
+      "why": "fall",
+      "time": 19.714583333333334,
+      "stage": "eastern-end",
+      "last": [
+        -1.972944736480713,
+        -0.6534516215324402,
+        -0.2989427149295807
+      ]
+    },
+    "missedAfter": {
+      "name": "east",
+      "timeBracket": [
+        18.842708333333334,
+        18.84375
+      ],
+      "offset": [
+        0,
+        0.010936331003904343,
+        -0.019992141258569268
+      ],
+      "velocity": [
+        0.2214561551809311,
+        -3.637978807091713e-11,
+        -0.01110297255218029
+      ],
+      "angles": [
+        {
+          "id": "bit-0/rocker",
+          "q": [
+            -1.2922437564455436e-9,
+            -3.927826952576652e-8,
+            0.19866932928562164,
+            0.9800666570663452
+          ]
+        },
+        {
+          "id": "bit-1/rocker",
+          "q": [
+            -4.892657187093156e-17,
+            -2.26827606417913e-18,
+            -0.19866932928562164,
+            0.9800665974617004
+          ]
+        }
+      ],
+      "word": 1
+    },
+    "last": [
+      -1.972944736480713,
+      -0.6534516215324402,
+      -0.2989427149295807
+    ]
+  },
+  {
+    "initial": 3,
+    "hz": 960,
+    "name": "nominal",
+    "phaseSeconds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "control": "intact",
+    "index": 5,
+    "flag": true,
+    "rawPass": true,
+    "sameNominal": true,
+    "chronology": true,
+    "identity": "counter-ball",
+    "transitions": [
+      {
+        "ordinal": 1,
+        "t": 6.638541666666667,
+        "word": 0,
+        "expected": 0,
+        "lane": "high-right",
+        "matches": true,
+        "hold": true
+      },
+      {
+        "ordinal": 2,
+        "t": 30.04895833333333,
+        "word": 1,
+        "expected": 1,
+        "lane": "low",
+        "matches": true,
+        "hold": true
+      },
+      {
+        "ordinal": 3,
+        "t": 55.108333333333334,
+        "word": 2,
+        "expected": 2,
+        "lane": "high-left",
+        "matches": true,
+        "hold": true
+      },
+      {
+        "ordinal": 4,
+        "t": 79.02708333333334,
+        "word": 3,
+        "expected": 3,
+        "lane": "low",
+        "matches": true,
+        "hold": true
+      },
+      {
+        "ordinal": 5,
+        "t": 106.47395833333333,
+        "word": 0,
+        "expected": 0,
+        "lane": "high-right",
+        "matches": true,
+        "hold": true
+      },
+      {
+        "ordinal": 6,
+        "t": 130.0375,
+        "word": 1,
+        "expected": 1,
+        "lane": "low",
+        "matches": true,
+        "hold": true
+      },
+      {
+        "ordinal": 7,
+        "t": 154.99479166666666,
+        "word": 2,
+        "expected": 2,
+        "lane": "high-left",
+        "matches": true,
+        "hold": true
+      },
+      {
+        "ordinal": 8,
+        "t": 178.04895833333333,
+        "word": 3,
+        "expected": 3,
+        "lane": "low",
+        "matches": true,
+        "hold": true
+      }
+    ],
+    "reentries": [
+      {
+        "t": 28.573958333333334,
+        "x_mm": 7.633829463427487,
+        "y_mm": 11.347383830558481,
+        "vz": 0.8498954772949219
+      },
+      {
+        "t": 51.57604166666667,
+        "x_mm": 7.621487209476468,
+        "y_mm": 11.605357959832043,
+        "vz": 0.8238426446914673
+      },
+      {
+        "t": 77.56458333333333,
+        "x_mm": 7.640670932973036,
+        "y_mm": 11.434416329445025,
+        "vz": 0.873340368270874
+      },
+      {
+        "t": 100.57291666666667,
+        "x_mm": 7.639538858118732,
+        "y_mm": 11.377002789075867,
+        "vz": 0.8653151988983154
+      },
+      {
+        "t": 128.56458333333333,
+        "x_mm": 7.630368950103955,
+        "y_mm": 11.590753252392304,
+        "vz": 0.8416722416877747
+      },
+      {
+        "t": 151.56145833333332,
+        "x_mm": 7.635198640234861,
+        "y_mm": 11.360381372992075,
+        "vz": 0.8711135387420654
+      },
+      {
+        "t": 176.559375,
+        "x_mm": 7.629318466352281,
+        "y_mm": 11.51207425535001,
+        "vz": 0.8432776927947998
+      }
+    ],
+    "fourthCrests": [
+      22.204166666666666,
+      45.203125,
+      71.203125,
+      94.20208333333333,
+      122.20208333333333,
+      145.2,
+      170.20104166666667
+    ],
+    "failure": null,
+    "missedAfter": null,
+    "last": [
+      -1.344927430152893,
+      -0.06265655905008316,
+      0.10142457485198975
+    ]
+  },
+  {
+    "initial": 3,
+    "hz": 960,
+    "name": "common-half",
+    "phaseSeconds": [
+      0.5,
+      0.5,
+      0.5,
+      0.5
+    ],
+    "control": "intact",
+    "index": 6,
+    "flag": true,
+    "rawPass": true,
+    "sameNominal": null,
+    "chronology": true,
+    "identity": "counter-ball",
+    "transitions": [
+      {
+        "ordinal": 1,
+        "t": 6.638541666666667,
+        "word": 0,
+        "expected": 0,
+        "lane": "high-right",
+        "matches": true,
+        "hold": true
+      },
+      {
+        "ordinal": 2,
+        "t": 30.544791666666665,
+        "word": 1,
+        "expected": 1,
+        "lane": "low",
+        "matches": true,
+        "hold": true
+      },
+      {
+        "ordinal": 3,
+        "t": 55.64479166666666,
+        "word": 2,
+        "expected": 2,
+        "lane": "high-left",
+        "matches": true,
+        "hold": true
+      },
+      {
+        "ordinal": 4,
+        "t": 79.51666666666667,
+        "word": 3,
+        "expected": 3,
+        "lane": "low",
+        "matches": true,
+        "hold": true
+      },
+      {
+        "ordinal": 5,
+        "t": 107.09166666666667,
+        "word": 0,
+        "expected": 0,
+        "lane": "high-right",
+        "matches": true,
+        "hold": true
+      },
+      {
+        "ordinal": 6,
+        "t": 130.55104166666666,
+        "word": 1,
+        "expected": 1,
+        "lane": "low",
+        "matches": true,
+        "hold": true
+      },
+      {
+        "ordinal": 7,
+        "t": 155.55,
+        "word": 2,
+        "expected": 2,
+        "lane": "high-left",
+        "matches": true,
+        "hold": true
+      },
+      {
+        "ordinal": 8,
+        "t": 179.540625,
+        "word": 3,
+        "expected": 3,
+        "lane": "low",
+        "matches": true,
+        "hold": true
+      }
+    ],
+    "reentries": [
+      {
+        "t": 29.0625,
+        "x_mm": 7.6204598658851355,
+        "y_mm": 11.625495225253035,
+        "vz": 0.8210682272911072
+      },
+      {
+        "t": 52.07604166666667,
+        "x_mm": 7.634736754793625,
+        "y_mm": 11.427951115810032,
+        "vz": 0.8562049865722656
+      },
+      {
+        "t": 78.078125,
+        "x_mm": 7.641420125722422,
+        "y_mm": 11.466729684516075,
+        "vz": 0.8521153330802917
+      },
+      {
+        "t": 101.06145833333333,
+        "x_mm": 7.629788560270193,
+        "y_mm": 11.491711705354586,
+        "vz": 0.8470696210861206
+      },
+      {
+        "t": 129.05520833333333,
+        "x_mm": 7.62720842806778,
+        "y_mm": 11.552840722739303,
+        "vz": 0.8515946865081787
+      },
+      {
+        "t": 152.07708333333332,
+        "x_mm": 7.632540829206677,
+        "y_mm": 11.549240226367198,
+        "vz": 0.8357120752334595
+      },
+      {
+        "t": 178.065625,
+        "x_mm": 7.624594877052695,
+        "y_mm": 11.563965008580464,
+        "vz": 0.832086980342865
+      }
+    ],
+    "fourthCrests": [
+      22.704166666666666,
+      45.708333333333336,
+      71.70729166666666,
+      94.70104166666667,
+      122.703125,
+      145.70104166666667,
+      171.70416666666665
+    ],
+    "failure": null,
+    "missedAfter": null,
+    "last": [
+      -1.3449139595031738,
+      -0.06271257996559143,
+      0.10089217871427536
+    ]
+  },
+  {
+    "initial": 3,
+    "hz": 960,
+    "name": "stagger",
+    "phaseSeconds": [
+      0.125,
+      0.375,
+      0.625,
+      0.875
+    ],
+    "control": "intact",
+    "index": 7,
+    "flag": true,
+    "rawPass": true,
+    "sameNominal": null,
+    "chronology": true,
+    "identity": "counter-ball",
+    "transitions": [
+      {
+        "ordinal": 1,
+        "t": 6.638541666666667,
+        "word": 0,
+        "expected": 0,
+        "lane": "high-right",
+        "matches": true,
+        "hold": true
+      },
+      {
+        "ordinal": 2,
+        "t": 29.15,
+        "word": 1,
+        "expected": 1,
+        "lane": "low",
+        "matches": true,
+        "hold": true
+      },
+      {
+        "ordinal": 3,
+        "t": 54.192708333333336,
+        "word": 2,
+        "expected": 2,
+        "lane": "high-left",
+        "matches": true,
+        "hold": true
+      },
+      {
+        "ordinal": 4,
+        "t": 77.13541666666667,
+        "word": 3,
+        "expected": 3,
+        "lane": "low",
+        "matches": true,
+        "hold": true
+      },
+      {
+        "ordinal": 5,
+        "t": 104.88645833333334,
+        "word": 0,
+        "expected": 0,
+        "lane": "high-right",
+        "matches": true,
+        "hold": true
+      },
+      {
+        "ordinal": 6,
+        "t": 128.17916666666667,
+        "word": 1,
+        "expected": 1,
+        "lane": "low",
+        "matches": true,
+        "hold": true
+      },
+      {
+        "ordinal": 7,
+        "t": 153.08854166666666,
+        "word": 2,
+        "expected": 2,
+        "lane": "high-left",
+        "matches": true,
+        "hold": true
+      },
+      {
+        "ordinal": 8,
+        "t": 176.16354166666667,
+        "word": 3,
+        "expected": 3,
+        "lane": "low",
+        "matches": true,
+        "hold": true
+      }
+    ],
+    "reentries": [
+      {
+        "t": 27.683333333333334,
+        "x_mm": 7.622697216719451,
+        "y_mm": 11.607453546989166,
+        "vz": 0.8360120058059692
+      },
+      {
+        "t": 50.68541666666667,
+        "x_mm": 7.633261220339236,
+        "y_mm": 11.461092984502045,
+        "vz": 0.8649797439575195
+      },
+      {
+        "t": 75.68541666666667,
+        "x_mm": 7.640075110504002,
+        "y_mm": 11.370079186612285,
+        "vz": 0.885522186756134
+      },
+      {
+        "t": 98.69791666666667,
+        "x_mm": 7.625676442497064,
+        "y_mm": 11.58040820490909,
+        "vz": 0.8293306231498718
+      },
+      {
+        "t": 126.68958333333333,
+        "x_mm": 7.628684113050628,
+        "y_mm": 11.52525383762194,
+        "vz": 0.8414176106452942
+      },
+      {
+        "t": 149.66770833333334,
+        "x_mm": 7.6395295399533865,
+        "y_mm": 11.38491159230386,
+        "vz": 0.8828619122505188
+      },
+      {
+        "t": 174.69895833333334,
+        "x_mm": 7.635291998716012,
+        "y_mm": 11.350505916937188,
+        "vz": 0.8586059808731079
+      }
+    ],
+    "fourthCrests": [
+      21.327083333333334,
+      44.328125,
+      69.32604166666667,
+      92.33125,
+      120.33333333333333,
+      143.32291666666666,
+      168.33229166666666
+    ],
+    "failure": null,
+    "missedAfter": null,
+    "last": [
+      -1.306272029876709,
+      -0.057326048612594604,
+      0.09573448449373245
+    ]
+  },
+  {
+    "initial": 3,
+    "hz": 960,
+    "name": "reverse-stagger",
+    "phaseSeconds": [
+      0.875,
+      0.625,
+      0.375,
+      0.125
+    ],
+    "control": "intact",
+    "index": 8,
+    "flag": true,
+    "rawPass": true,
+    "sameNominal": null,
+    "chronology": true,
+    "identity": "counter-ball",
+    "transitions": [
+      {
+        "ordinal": 1,
+        "t": 6.638541666666667,
+        "word": 0,
+        "expected": 0,
+        "lane": "high-right",
+        "matches": true,
+        "hold": true
+      },
+      {
+        "ordinal": 2,
+        "t": 30.941666666666666,
+        "word": 1,
+        "expected": 1,
+        "lane": "low",
+        "matches": true,
+        "hold": true
+      },
+      {
+        "ordinal": 3,
+        "t": 56.887499999999996,
+        "word": 2,
+        "expected": 2,
+        "lane": "high-left",
+        "matches": true,
+        "hold": true
+      },
+      {
+        "ordinal": 4,
+        "t": 80.94479166666666,
+        "word": 3,
+        "expected": 3,
+        "lane": "low",
+        "matches": true,
+        "hold": true
+      },
+      {
+        "ordinal": 5,
+        "t": 109.22395833333333,
+        "word": 0,
+        "expected": 0,
+        "lane": "high-right",
+        "matches": true,
+        "hold": true
+      },
+      {
+        "ordinal": 6,
+        "t": 133.94791666666666,
+        "word": 1,
+        "expected": 1,
+        "lane": "low",
+        "matches": true,
+        "hold": true
+      },
+      {
+        "ordinal": 7,
+        "t": 159.94270833333334,
+        "word": 2,
+        "expected": 2,
+        "lane": "high-left",
+        "matches": true,
+        "hold": true
+      },
+      {
+        "ordinal": 8,
+        "t": 183.946875,
+        "word": 3,
+        "expected": 3,
+        "lane": "low",
+        "matches": true,
+        "hold": true
+      }
+    ],
+    "reentries": [
+      {
+        "t": 29.436458333333334,
+        "x_mm": 7.6244293891709445,
+        "y_mm": 11.589009427257231,
+        "vz": 0.8253756761550903
+      },
+      {
+        "t": 53.452083333333334,
+        "x_mm": 7.621168275334131,
+        "y_mm": 11.608779986006994,
+        "vz": 0.823146402835846
+      },
+      {
+        "t": 79.47083333333333,
+        "x_mm": 7.625678206946757,
+        "y_mm": 11.584508326701847,
+        "vz": 0.8284773826599121
+      },
+      {
+        "t": 103.4375,
+        "x_mm": 7.635834795090808,
+        "y_mm": 11.407808189443605,
+        "vz": 0.8588025569915771
+      },
+      {
+        "t": 132.44583333333333,
+        "x_mm": 7.646954412224281,
+        "y_mm": 11.390008260602835,
+        "vz": 0.8738264441490173
+      },
+      {
+        "t": 156.43020833333333,
+        "x_mm": 7.639152946598549,
+        "y_mm": 11.481148328622853,
+        "vz": 0.8485375046730042
+      },
+      {
+        "t": 182.46145833333333,
+        "x_mm": 7.638231207584009,
+        "y_mm": 11.364075324211687,
+        "vz": 0.8678525686264038
+      }
+    ],
+    "fourthCrests": [
+      23.079166666666666,
+      47.078125,
+      73.08125,
+      97.07708333333333,
+      126.078125,
+      150.07291666666666,
+      176.08229166666666
+    ],
+    "failure": null,
+    "missedAfter": null,
+    "last": [
+      -1.3216520547866821,
+      -0.06007244437932968,
+      0.09285086393356323
+    ]
+  },
+  {
+    "initial": 3,
+    "hz": 960,
+    "name": "stagger-cut",
+    "phaseSeconds": [
+      0.125,
+      0.375,
+      0.625,
+      0.875
+    ],
+    "control": "return-cut",
+    "index": 9,
+    "flag": true,
+    "rawPass": true,
+    "sameNominal": null,
+    "chronology": true,
+    "identity": "counter-ball",
+    "transitions": [
+      {
+        "ordinal": 1,
+        "t": 6.638541666666667,
+        "word": 0,
+        "expected": 0,
+        "lane": "high-right",
+        "matches": true,
+        "hold": true
+      }
+    ],
+    "reentries": [],
+    "fourthCrests": [
+      21.327083333333334
+    ],
+    "failure": {
+      "why": "fall",
+      "time": 24.701041666666665,
+      "stage": "eastern-end",
+      "last": [
+        -1.971813440322876,
+        -0.6534516215324402,
+        -0.2991284132003784
+      ]
+    },
+    "missedAfter": {
+      "name": "east",
+      "timeBracket": [
+        23.834375,
+        23.835416666666667
+      ],
+      "offset": [
+        0,
+        0.010936316102743149,
+        -0.019993079479829624
+      ],
+      "velocity": [
+        0.22379803657531738,
+        2.1827872842550278e-11,
+        -0.011138902977108955
+      ],
+      "angles": [
+        {
+          "id": "bit-0/rocker",
+          "q": [
+            2.5520101587517274e-9,
+            2.228342399490657e-9,
+            -0.19866932928562164,
+            0.9800666570663452
+          ]
+        },
+        {
+          "id": "bit-1/rocker",
+          "q": [
+            3.858587671601299e-9,
+            4.0248426813604965e-8,
+            -0.19866932928562164,
+            0.9800666570663452
+          ]
+        }
+      ],
+      "word": 0
+    },
+    "last": [
+      -1.971813440322876,
+      -0.6534516215324402,
+      -0.2991284132003784
+    ]
+  }
+]

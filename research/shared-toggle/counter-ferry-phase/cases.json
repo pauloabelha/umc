@@ -1,0 +1,122 @@
+[
+  {
+    "initial": 0,
+    "hz": 960,
+    "name": "nominal",
+    "phaseSeconds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "control": "intact"
+  },
+  {
+    "initial": 0,
+    "hz": 960,
+    "name": "common-half",
+    "phaseSeconds": [
+      0.5,
+      0.5,
+      0.5,
+      0.5
+    ],
+    "control": "intact"
+  },
+  {
+    "initial": 0,
+    "hz": 960,
+    "name": "stagger",
+    "phaseSeconds": [
+      0.125,
+      0.375,
+      0.625,
+      0.875
+    ],
+    "control": "intact"
+  },
+  {
+    "initial": 0,
+    "hz": 960,
+    "name": "reverse-stagger",
+    "phaseSeconds": [
+      0.875,
+      0.625,
+      0.375,
+      0.125
+    ],
+    "control": "intact"
+  },
+  {
+    "initial": 0,
+    "hz": 960,
+    "name": "stagger-cut",
+    "phaseSeconds": [
+      0.125,
+      0.375,
+      0.625,
+      0.875
+    ],
+    "control": "return-cut"
+  },
+  {
+    "initial": 3,
+    "hz": 960,
+    "name": "nominal",
+    "phaseSeconds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "control": "intact"
+  },
+  {
+    "initial": 3,
+    "hz": 960,
+    "name": "common-half",
+    "phaseSeconds": [
+      0.5,
+      0.5,
+      0.5,
+      0.5
+    ],
+    "control": "intact"
+  },
+  {
+    "initial": 3,
+    "hz": 960,
+    "name": "stagger",
+    "phaseSeconds": [
+      0.125,
+      0.375,
+      0.625,
+      0.875
+    ],
+    "control": "intact"
+  },
+  {
+    "initial": 3,
+    "hz": 960,
+    "name": "reverse-stagger",
+    "phaseSeconds": [
+      0.875,
+      0.625,
+      0.375,
+      0.125
+    ],
+    "control": "intact"
+  },
+  {
+    "initial": 3,
+    "hz": 960,
+    "name": "stagger-cut",
+    "phaseSeconds": [
+      0.125,
+      0.375,
+      0.625,
+      0.875
+    ],
+    "control": "return-cut"
+  }
+]
