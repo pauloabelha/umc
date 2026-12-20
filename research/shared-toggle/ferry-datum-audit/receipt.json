@@ -1,0 +1,30 @@
+{
+  "fixedCount": 7,
+  "robustInteriorMM": {
+    "intact": {
+      "shaft": [
+        [
+          "datum/retainer",
+          3.49999999999998
+        ]
+      ],
+      "bearing": [
+        [
+          "datum/retainer",
+          3.499999999999981
+        ]
+      ]
+    },
+    "cut": {
+      "shaft": [],
+      "bearing": []
+    },
+    "mirror": {
+      "shaft": [],
+      "bearing": []
+    }
+  },
+  "conditionalCarriedRadialGapMM": 19.292893218813454,
+  "scope": "AABB interior point only; empty controls do not prove clearance. Conditional radial gap excludes transition arcs.",
+  "loadedTrial": false
+}

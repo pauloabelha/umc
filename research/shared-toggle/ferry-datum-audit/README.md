@@ -1,0 +1,7 @@
+# Rear shaft/bearing datum: static rejection
+
+The ferry's axis is currently a kinematic drive pose, not a modeled shaft or bearing. This preflight uses that pose to test a proposed custom, coaxial datum against the actual seven fixed boxes emitted by the ferry fixture. Both the shaft axis point and a point strictly inside the rear bearing ring at z=-24 mm lie at least 3.5 mm inside the installed retainer, even after ±0.5 mm relative translation per rotor-local axis. These are positive-volume intersection witnesses, not a bounding-box overlap heuristic. The named retainer removal and front-plane mirror remove those witnesses only; neither qualifies a front-only mounting nor authorizes deleting the retainer, which holds marbles. A coaxial hole is a possible design, not yet modeled or qualified.
+
+A radial clearance of 19.29 mm to the assumed bearing follows only during carry if actual marble centers stay at radius ≥39 mm, marble radius is ≤11 mm, and the local transverse tolerance is within the frozen limits. This is not an observation and does not constrain feed/discharge. Before qualification obtain or specify a real shaft/bearing/retainer opening, show the outer bearing registers mechanically to the rail/frame, and check the measured or simulated loaded keepout including feed/discharge and both ferry poses. No hardware measurement, collision dynamics, autonomous reentry or stock compatibility claim.
+
+From this directory: `sha256sum -c frozen.sha256 && bash reproduce.sh /path/to/checkout | diff -u receipt.json -`.

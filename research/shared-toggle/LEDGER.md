@@ -824,3 +824,14 @@ n+m+2 deletions, with at least two symbols before each step.
 `fullFirstPass_output` bounds the final length below by three. This is
 source-level reachability, not a proof of parity selection, its
 simulation by the pinned 7×4 table, or source halting.
+
+## Fifty-eighth cycle: proposed rear shaft and bearing hit the retainer
+
+[Independent static replay](ferry-datum-audit/README.md) found points
+inside the proposed shaft and bearing and inside the modeled rear
+retainer, with roughly 3.5 mm interior margin throughout the frozen
+relative translation cube. The two controls remove those specific
+witnesses, not all interference. A carried-ball radial estimate depends
+on assumed pocket radius and does not cover feed or discharge. No loaded
+run. Neither the modeled axis nor removal of the retainer supplies a
+bearing attached to the rail.

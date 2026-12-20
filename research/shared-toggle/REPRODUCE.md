@@ -90,3 +90,5 @@ and [solid/absent/sensor replays](tandem-plate-contact/README.md).
 [Rejected solid rendering-as-housing](registered-housing/README.md).
 
 [Arbitrary-counter source pass in Lean](minsky-parity-induction/README.md).
+
+[Rear shaft and bearing interference witnesses](ferry-datum-audit/README.md).
