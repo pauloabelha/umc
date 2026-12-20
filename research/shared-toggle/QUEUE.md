@@ -16,3 +16,7 @@ Do not retune the crossed-cheek holes, the captive pocket extractor, or
 the static 1,666-site flat cell just to show progress. Their useful
 negative evidence remains in the ledger. Existing scripts compare
 mathematical paths and collision witnesses separately.
+
+Before another loaded return trial, challenge the [relieved join](keyed-relief-preflight/README.md)
+with combined translation tolerances, then qualify a real seat and the
+moving envelope. An axial static fit alone does not admit a loaded trial.

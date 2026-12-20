@@ -690,3 +690,14 @@ the old plate has only 0.04935 mm nominal clearance. Four of six
 0.44257 mm. No loaded run or return was attempted. The assembly
 does not qualify; use a different seating mechanism or lift rather
 than reporting the nominal elevation as a closed route.
+
+## Forty-sixth cycle: relief cuts recover the axial static fit
+
+[Relief-cut replay](keyed-relief-preflight/README.md) matched the frozen
+receipt byte-for-byte. Keep the plate and shorten both adjacent fixed
+floor lips by 1.25 mm. The old geometry passes 3/7 sampled axial placements;
+the custom floor variant passes 7/7, with at least 0.17233 mm static
+separation. The largest seam is 1.8 mm and the largest absolute height
+step is 0.501 mm. A small level-seam sag is not evidence that a slow marble
+can climb an uphill seam. Neither a mounting cradle, correlated tolerances,
+the moving envelope, nor a loaded handoff has been qualified.
