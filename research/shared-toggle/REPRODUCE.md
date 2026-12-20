@@ -62,3 +62,5 @@ and [solid/absent/sensor replays](tandem-plate-contact/README.md).
 [Third-lift upstream timing isolation and checks against historical receipts](third-timing-audit/README.md).
 
 [Ideal addressed read, shared continuation and same-address write-back](addressed-writeback/README.md).
+
+[Conditional addressed write and causal old-value capture cut](conditional-writeback/README.md).

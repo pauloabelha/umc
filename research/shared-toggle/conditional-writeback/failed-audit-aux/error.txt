@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/936c1c63a966/umc-night/conditional-writeback/probe.py", line 52, in <module>
+    assert all(b==old for n,b in boundary.items() if n.startswith('V'))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

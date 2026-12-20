@@ -667,3 +667,16 @@ addresses. Cutting scan-to-write stops at the missing edge. The
 operation is fixed: the old value need not persist beyond the merge,
 and no programmable shared transition controller or physical route
 has thereby been demonstrated.
+
+## Forty-fourth cycle: a retained old value governs action after a merge
+
+The [conditional addressed witness](conditional-writeback/README.md)
+uses the same continuation inlet for both old values. On a request to
+set one, old zero writes to the selected address; old one bypasses
+the payload after the shared inlet. A separate retained latch carries
+the old value across convergence. Both caller and old value are visible
+at return. All 32 persistent calls pass; a capture-edge cut stops old
+one while the matched old zero continues. It costs 188 literal sites,
+564 wires and 148–308 transits per request. The first destructive-read
+and observer failures remain archived. This is one fixed operation in
+the ideal graph, not a programmable core or a collision run.
