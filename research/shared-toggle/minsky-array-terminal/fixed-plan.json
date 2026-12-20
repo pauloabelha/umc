@@ -1,0 +1,25 @@
+{
+  "initial_word": [
+    0,
+    1
+  ],
+  "target_output": [
+    2
+  ],
+  "reference_steps": 38074,
+  "reference_halt": [
+    210,
+    3,
+    "0"
+  ],
+  "reference_extent": [
+    0,
+    252
+  ],
+  "bounds": [
+    -8,
+    260
+  ],
+  "leaf_cap": 55000000,
+  "cpu_seconds_cap": 300
+}

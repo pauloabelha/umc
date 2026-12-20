@@ -1,0 +1,61 @@
+import {createRequire} from 'node:module';
+const require=createRequire(import.meta.url);
+const {default:R}=await import(require.resolve('@dimforge/rapier3d-compat',{paths:[process.env.UMC_REPO??process.cwd()]}));
+await R.init();
+const V=(x,y,z=0)=>({x,y,z}), q=a=>({x:0,y:0,z:Math.sin(a/2),w:Math.cos(a/2)});
+const stop=Math.PI/4, centers=[-.065,.065];
+function run(hz,density,near,shared,order){
+ const w=new R.World(V(0,-9.81));w.lengthUnit=.1;w.timestep=1/hz;
+ const base=w.createRigidBody(R.RigidBodyDesc.fixed());
+ const body=(z,s)=>{
+  const arm=w.createRigidBody(R.RigidBodyDesc.dynamic().setTranslation(0,.08,z)
+    .setRotation(q(s*stop)).setGravityScale(0).setAngularDamping(6));
+  w.createImpulseJoint(R.JointData.revolute(V(0,.08,z),V(0,0),V(0,0,1)),base,arm,true).setLimits(-.82,.82);
+  return arm;
+ };
+ const main=body(0,near), far=shared?main:body(centers[1],-near);
+ for(const [arm,z,len] of shared?[[main,0,.039]]:[[main,-.029,.010],[far,-.036,.010]]){
+  // Round rod physically occupies only the span between vane centers; the
+  // uncoupled rod segments are separated (no joint or control link).
+  w.createCollider(R.ColliderDesc.cylinder(len,.002).setTranslation(0,0,z)
+   .setRotation({x:Math.SQRT1_2,y:0,z:0,w:Math.SQRT1_2}).setDensity(1000),arm);
+ }
+ const shafts=[main,far];
+ const vanes=centers.map((z,i)=>w.createCollider(R.ColliderDesc.cuboid(.022,.002,.025)
+  .setTranslation(0,0,shared||i===0?z:0).setRotation(q(Math.PI/2))
+  .setDensity(1000).setSensor(process.env.NO_VANE==='1').setFriction(.1).setRestitution(.05),shafts[i]));
+ const wells=centers.map(z=>[-1,1].map(s=>{
+  for(const d of [-1,1])w.createCollider(R.ColliderDesc.cuboid(.002,.012,.022).setTranslation(s*.068+d*.026,-.008,z),base);
+  return w.createCollider(R.ColliderDesc.cuboid(.026,.002,.022)
+   .setTranslation(s*.068,-.014,z).setRestitution(.02).setFriction(.6),base);
+ }));
+ const blockers=centers.map(z=>w.createCollider(R.ColliderDesc.cuboid(.002,.013,.025).setTranslation(0,.012,z),base));
+ const angle=arm=>{const r=arm.rotation();return 2*Math.atan2(r.z,r.w);};
+ const rows=[], angleRange=[Infinity,Infinity];
+ function launch(i){
+  const z=centers[i], marble=w.createRigidBody(R.RigidBodyDesc.dynamic().setTranslation(0,.13,z).setLinvel(0,-.55,0).setCcdEnabled(true));
+  const ball=w.createCollider(R.ColliderDesc.ball(.009).setDensity(density).setRestitution(.05).setFriction(.1),marble);
+  rows.push({i,ball,mass:marble.mass(),cross:false,receipt:null,block:false,seconds:0,vane:false});
+ }
+ for(let n=0;n<2*hz;n++){
+  if(n===0)launch(order[0]);if(n===hz)launch(order[1]);
+  for(const arm of new Set(shafts)){
+   const t=angle(arm);
+   arm.resetTorques(true);arm.addTorque(V(0,0,-.004*t*(t*t-stop*stop)),true);
+  }
+  w.step();
+  for(let i=0;i<2;i++)angleRange[i]=Math.min(angleRange[i],angle(shafts[i])*(shared||i===0?near:-near));
+  for(const r of rows){
+   function contact(c){let found=false;w.contactPair(r.ball,c,m=>{found||=m.numSolverContacts()>0;});return found;}
+   r.vane||=contact(vanes[r.i]);r.block||=contact(blockers[r.i]);
+   for(let j=0;j<2;j++)if(contact(wells[r.i][j])){r.receipt??=2*j-1;if(r.receipt===2*j-1)r.seconds+=1/hz;}
+  }
+ }
+ const clean=rows.map(({ball,...r})=>r);
+ const pass=clean.every(r=>r.vane&&!r.block&&r.seconds>.25&&r.receipt===(shared||r.i===0?near:-near))&&angleRange.every(x=>x>0);
+ w.free();return {hz,density,near,shared,order,clean,angleRange,pass};
+}
+const rows=[];
+for(const hz of [960,1920,3840])for(const d of [1000,2500])for(const near of [-1,1])
+for(const shared of [true,false])for(const order of [[0,1],[1,0]])rows.push(run(hz,d,near,shared,order));
+console.log(JSON.stringify(rows,null,2));

@@ -353,3 +353,33 @@ continuations plus Halt, not two control ports and a binary symbol.
   Sensor controls stay closed. No trial with a marble was admitted.
   [The six cases](mechanics/cam-lip/README.md) count as a failed
   candidate, not a valid release.
+
+## Twenty-fourth cycle: decode from the actual array; two physical readers
+- The smallest protected terminal example ran to an actual q3/0 halt
+  through 38,356,036 fixed-wire primitive visits. All 38,075 boundaries
+  agree and the bounded decoder on the actual final tape returns C,
+  matching an independent tag model. The prior source scan sizes the
+  test board once, never supplies a next address at runtime. This used
+  448,154 primitive sites and 1,344,462 functional wires, so it reinforces
+  the cost negative and does not prove the general source compiler.
+  [Exact run](minsky-array-terminal/README.md).
+- Two independent local contact readers on one passive ideal rigid
+  shaft produce the same answer in 24/24 paired calls with no reset.
+  Disconnected shafts initialized oppositely produce opposite answers
+  in 24/24 comparison runs; different inertia prevents treating that
+  comparison as a stiffness measurement. The two ball launches were
+  external and fixed by time. [Replay](mechanics/shared-shaft/README.md).
+  This is a mechanically shared read-only bit in the model. It does not
+  establish a near write, unloaded far read, circulation or torsional
+  margins of a real shaft.
+
+## A causal loaded write is visible at the other end of the shaft
+A preloaded 3.054 g near-side ball, with only gravity and contact,
+flips the shared shaft once. A second ball supplied at a fixed time
+reads the complement at the far vane in all 6 mirrored/rate cases.
+Two uncoupled shafts start equal; the same near writer still flips,
+while the far reader returns the old bit in all 6 controls.
+With the pocket bottom non-colliding neither far nor near changes.
+The writing ball still touches the structure at 2.2 s. This establishes
+physical transmission under load in the simulation, not an unloaded,
+repeatable cell or a one-marble execution. [Matched cases](mechanics/shared-shaft-write/README.md).

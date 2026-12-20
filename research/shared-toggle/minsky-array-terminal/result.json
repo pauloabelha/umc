@@ -1,0 +1,60 @@
+{
+  "leaves": 38356036,
+  "matched_boundaries": 38075,
+  "positions": [
+    0,
+    252
+  ],
+  "final_pos": -1,
+  "terminal_witness": [
+    38075,
+    38356036,
+    210,
+    3,
+    "0",
+    210,
+    3,
+    "0",
+    "halt",
+    1094478
+  ],
+  "trace_hash": "b757fccd23986eae4af620c31737081bb8600bdf2c6b5d463a03419fc1637d22",
+  "tape": "000000001101011100000000000100000000001100000000010000000011000000010000001100000000000100000000000001000000000000010000000001000000001100000000000000000000000000000000000000000000000000000000000000000000000000000000000yAyyyyyyyyyyAyyyyyyyyyyAyyyyyyyyAyyyyyyyyA00000000",
+  "primitive_sites": 448154,
+  "fixed_wires": 1344462,
+  "plan": {
+    "initial_word": [
+      0,
+      1
+    ],
+    "target_output": [
+      2
+    ],
+    "reference_steps": 38074,
+    "reference_halt": [
+      210,
+      3,
+      "0"
+    ],
+    "reference_extent": [
+      0,
+      252
+    ],
+    "bounds": [
+      -8,
+      260
+    ],
+    "leaf_cap": 55000000,
+    "cpu_seconds_cap": 300
+  },
+  "decoded": [
+    "C"
+  ],
+  "reference_checkpoints": 3,
+  "source_tape_exact_match": true,
+  "shadow_terminal": [
+    3,
+    2,
+    2
+  ]
+}

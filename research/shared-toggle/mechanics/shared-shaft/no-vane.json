@@ -1,0 +1,1682 @@
+[
+  {
+    "hz": 960,
+    "density": 1000,
+    "near": -1,
+    "shared": true,
+    "order": [
+      0,
+      1
+    ],
+    "clean": [
+      {
+        "i": 0,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      },
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      }
+    ],
+    "angleRange": [
+      0.7853981735638107,
+      0.7853981735638107
+    ],
+    "pass": false
+  },
+  {
+    "hz": 960,
+    "density": 1000,
+    "near": -1,
+    "shared": true,
+    "order": [
+      1,
+      0
+    ],
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      },
+      {
+        "i": 0,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      }
+    ],
+    "angleRange": [
+      0.7853981735638107,
+      0.7853981735638107
+    ],
+    "pass": false
+  },
+  {
+    "hz": 960,
+    "density": 1000,
+    "near": -1,
+    "shared": false,
+    "order": [
+      0,
+      1
+    ],
+    "clean": [
+      {
+        "i": 0,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      },
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      }
+    ],
+    "angleRange": [
+      0.7853981735638107,
+      0.7853981735638107
+    ],
+    "pass": false
+  },
+  {
+    "hz": 960,
+    "density": 1000,
+    "near": -1,
+    "shared": false,
+    "order": [
+      1,
+      0
+    ],
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      },
+      {
+        "i": 0,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      }
+    ],
+    "angleRange": [
+      0.7853981735638107,
+      0.7853981735638107
+    ],
+    "pass": false
+  },
+  {
+    "hz": 960,
+    "density": 1000,
+    "near": 1,
+    "shared": true,
+    "order": [
+      0,
+      1
+    ],
+    "clean": [
+      {
+        "i": 0,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      },
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      }
+    ],
+    "angleRange": [
+      0.7853981735638107,
+      0.7853981735638107
+    ],
+    "pass": false
+  },
+  {
+    "hz": 960,
+    "density": 1000,
+    "near": 1,
+    "shared": true,
+    "order": [
+      1,
+      0
+    ],
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      },
+      {
+        "i": 0,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      }
+    ],
+    "angleRange": [
+      0.7853981735638107,
+      0.7853981735638107
+    ],
+    "pass": false
+  },
+  {
+    "hz": 960,
+    "density": 1000,
+    "near": 1,
+    "shared": false,
+    "order": [
+      0,
+      1
+    ],
+    "clean": [
+      {
+        "i": 0,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      },
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      }
+    ],
+    "angleRange": [
+      0.7853981735638107,
+      0.7853981735638107
+    ],
+    "pass": false
+  },
+  {
+    "hz": 960,
+    "density": 1000,
+    "near": 1,
+    "shared": false,
+    "order": [
+      1,
+      0
+    ],
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      },
+      {
+        "i": 0,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      }
+    ],
+    "angleRange": [
+      0.7853981735638107,
+      0.7853981735638107
+    ],
+    "pass": false
+  },
+  {
+    "hz": 960,
+    "density": 2500,
+    "near": -1,
+    "shared": true,
+    "order": [
+      0,
+      1
+    ],
+    "clean": [
+      {
+        "i": 0,
+        "mass": 0.00763406977057457,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      },
+      {
+        "i": 1,
+        "mass": 0.00763406977057457,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      }
+    ],
+    "angleRange": [
+      0.7853981735638107,
+      0.7853981735638107
+    ],
+    "pass": false
+  },
+  {
+    "hz": 960,
+    "density": 2500,
+    "near": -1,
+    "shared": true,
+    "order": [
+      1,
+      0
+    ],
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.00763406977057457,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      },
+      {
+        "i": 0,
+        "mass": 0.00763406977057457,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      }
+    ],
+    "angleRange": [
+      0.7853981735638107,
+      0.7853981735638107
+    ],
+    "pass": false
+  },
+  {
+    "hz": 960,
+    "density": 2500,
+    "near": -1,
+    "shared": false,
+    "order": [
+      0,
+      1
+    ],
+    "clean": [
+      {
+        "i": 0,
+        "mass": 0.00763406977057457,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      },
+      {
+        "i": 1,
+        "mass": 0.00763406977057457,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      }
+    ],
+    "angleRange": [
+      0.7853981735638107,
+      0.7853981735638107
+    ],
+    "pass": false
+  },
+  {
+    "hz": 960,
+    "density": 2500,
+    "near": -1,
+    "shared": false,
+    "order": [
+      1,
+      0
+    ],
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.00763406977057457,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      },
+      {
+        "i": 0,
+        "mass": 0.00763406977057457,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      }
+    ],
+    "angleRange": [
+      0.7853981735638107,
+      0.7853981735638107
+    ],
+    "pass": false
+  },
+  {
+    "hz": 960,
+    "density": 2500,
+    "near": 1,
+    "shared": true,
+    "order": [
+      0,
+      1
+    ],
+    "clean": [
+      {
+        "i": 0,
+        "mass": 0.00763406977057457,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      },
+      {
+        "i": 1,
+        "mass": 0.00763406977057457,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      }
+    ],
+    "angleRange": [
+      0.7853981735638107,
+      0.7853981735638107
+    ],
+    "pass": false
+  },
+  {
+    "hz": 960,
+    "density": 2500,
+    "near": 1,
+    "shared": true,
+    "order": [
+      1,
+      0
+    ],
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.00763406977057457,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      },
+      {
+        "i": 0,
+        "mass": 0.00763406977057457,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      }
+    ],
+    "angleRange": [
+      0.7853981735638107,
+      0.7853981735638107
+    ],
+    "pass": false
+  },
+  {
+    "hz": 960,
+    "density": 2500,
+    "near": 1,
+    "shared": false,
+    "order": [
+      0,
+      1
+    ],
+    "clean": [
+      {
+        "i": 0,
+        "mass": 0.00763406977057457,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      },
+      {
+        "i": 1,
+        "mass": 0.00763406977057457,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      }
+    ],
+    "angleRange": [
+      0.7853981735638107,
+      0.7853981735638107
+    ],
+    "pass": false
+  },
+  {
+    "hz": 960,
+    "density": 2500,
+    "near": 1,
+    "shared": false,
+    "order": [
+      1,
+      0
+    ],
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.00763406977057457,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      },
+      {
+        "i": 0,
+        "mass": 0.00763406977057457,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      }
+    ],
+    "angleRange": [
+      0.7853981735638107,
+      0.7853981735638107
+    ],
+    "pass": false
+  },
+  {
+    "hz": 1920,
+    "density": 1000,
+    "near": -1,
+    "shared": true,
+    "order": [
+      0,
+      1
+    ],
+    "clean": [
+      {
+        "i": 0,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      },
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      }
+    ],
+    "angleRange": [
+      0.7853981735638107,
+      0.7853981735638107
+    ],
+    "pass": false
+  },
+  {
+    "hz": 1920,
+    "density": 1000,
+    "near": -1,
+    "shared": true,
+    "order": [
+      1,
+      0
+    ],
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      },
+      {
+        "i": 0,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      }
+    ],
+    "angleRange": [
+      0.7853981735638107,
+      0.7853981735638107
+    ],
+    "pass": false
+  },
+  {
+    "hz": 1920,
+    "density": 1000,
+    "near": -1,
+    "shared": false,
+    "order": [
+      0,
+      1
+    ],
+    "clean": [
+      {
+        "i": 0,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      },
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      }
+    ],
+    "angleRange": [
+      0.7853981735638107,
+      0.7853981735638107
+    ],
+    "pass": false
+  },
+  {
+    "hz": 1920,
+    "density": 1000,
+    "near": -1,
+    "shared": false,
+    "order": [
+      1,
+      0
+    ],
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      },
+      {
+        "i": 0,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      }
+    ],
+    "angleRange": [
+      0.7853981735638107,
+      0.7853981735638107
+    ],
+    "pass": false
+  },
+  {
+    "hz": 1920,
+    "density": 1000,
+    "near": 1,
+    "shared": true,
+    "order": [
+      0,
+      1
+    ],
+    "clean": [
+      {
+        "i": 0,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      },
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      }
+    ],
+    "angleRange": [
+      0.7853981735638107,
+      0.7853981735638107
+    ],
+    "pass": false
+  },
+  {
+    "hz": 1920,
+    "density": 1000,
+    "near": 1,
+    "shared": true,
+    "order": [
+      1,
+      0
+    ],
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      },
+      {
+        "i": 0,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      }
+    ],
+    "angleRange": [
+      0.7853981735638107,
+      0.7853981735638107
+    ],
+    "pass": false
+  },
+  {
+    "hz": 1920,
+    "density": 1000,
+    "near": 1,
+    "shared": false,
+    "order": [
+      0,
+      1
+    ],
+    "clean": [
+      {
+        "i": 0,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      },
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      }
+    ],
+    "angleRange": [
+      0.7853981735638107,
+      0.7853981735638107
+    ],
+    "pass": false
+  },
+  {
+    "hz": 1920,
+    "density": 1000,
+    "near": 1,
+    "shared": false,
+    "order": [
+      1,
+      0
+    ],
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      },
+      {
+        "i": 0,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      }
+    ],
+    "angleRange": [
+      0.7853981735638107,
+      0.7853981735638107
+    ],
+    "pass": false
+  },
+  {
+    "hz": 1920,
+    "density": 2500,
+    "near": -1,
+    "shared": true,
+    "order": [
+      0,
+      1
+    ],
+    "clean": [
+      {
+        "i": 0,
+        "mass": 0.00763406977057457,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      },
+      {
+        "i": 1,
+        "mass": 0.00763406977057457,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      }
+    ],
+    "angleRange": [
+      0.7853981735638107,
+      0.7853981735638107
+    ],
+    "pass": false
+  },
+  {
+    "hz": 1920,
+    "density": 2500,
+    "near": -1,
+    "shared": true,
+    "order": [
+      1,
+      0
+    ],
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.00763406977057457,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      },
+      {
+        "i": 0,
+        "mass": 0.00763406977057457,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      }
+    ],
+    "angleRange": [
+      0.7853981735638107,
+      0.7853981735638107
+    ],
+    "pass": false
+  },
+  {
+    "hz": 1920,
+    "density": 2500,
+    "near": -1,
+    "shared": false,
+    "order": [
+      0,
+      1
+    ],
+    "clean": [
+      {
+        "i": 0,
+        "mass": 0.00763406977057457,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      },
+      {
+        "i": 1,
+        "mass": 0.00763406977057457,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      }
+    ],
+    "angleRange": [
+      0.7853981735638107,
+      0.7853981735638107
+    ],
+    "pass": false
+  },
+  {
+    "hz": 1920,
+    "density": 2500,
+    "near": -1,
+    "shared": false,
+    "order": [
+      1,
+      0
+    ],
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.00763406977057457,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      },
+      {
+        "i": 0,
+        "mass": 0.00763406977057457,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      }
+    ],
+    "angleRange": [
+      0.7853981735638107,
+      0.7853981735638107
+    ],
+    "pass": false
+  },
+  {
+    "hz": 1920,
+    "density": 2500,
+    "near": 1,
+    "shared": true,
+    "order": [
+      0,
+      1
+    ],
+    "clean": [
+      {
+        "i": 0,
+        "mass": 0.00763406977057457,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      },
+      {
+        "i": 1,
+        "mass": 0.00763406977057457,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      }
+    ],
+    "angleRange": [
+      0.7853981735638107,
+      0.7853981735638107
+    ],
+    "pass": false
+  },
+  {
+    "hz": 1920,
+    "density": 2500,
+    "near": 1,
+    "shared": true,
+    "order": [
+      1,
+      0
+    ],
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.00763406977057457,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      },
+      {
+        "i": 0,
+        "mass": 0.00763406977057457,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      }
+    ],
+    "angleRange": [
+      0.7853981735638107,
+      0.7853981735638107
+    ],
+    "pass": false
+  },
+  {
+    "hz": 1920,
+    "density": 2500,
+    "near": 1,
+    "shared": false,
+    "order": [
+      0,
+      1
+    ],
+    "clean": [
+      {
+        "i": 0,
+        "mass": 0.00763406977057457,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      },
+      {
+        "i": 1,
+        "mass": 0.00763406977057457,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      }
+    ],
+    "angleRange": [
+      0.7853981735638107,
+      0.7853981735638107
+    ],
+    "pass": false
+  },
+  {
+    "hz": 1920,
+    "density": 2500,
+    "near": 1,
+    "shared": false,
+    "order": [
+      1,
+      0
+    ],
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.00763406977057457,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      },
+      {
+        "i": 0,
+        "mass": 0.00763406977057457,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      }
+    ],
+    "angleRange": [
+      0.7853981735638107,
+      0.7853981735638107
+    ],
+    "pass": false
+  },
+  {
+    "hz": 3840,
+    "density": 1000,
+    "near": -1,
+    "shared": true,
+    "order": [
+      0,
+      1
+    ],
+    "clean": [
+      {
+        "i": 0,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      },
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      }
+    ],
+    "angleRange": [
+      0.7853981735638107,
+      0.7853981735638107
+    ],
+    "pass": false
+  },
+  {
+    "hz": 3840,
+    "density": 1000,
+    "near": -1,
+    "shared": true,
+    "order": [
+      1,
+      0
+    ],
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      },
+      {
+        "i": 0,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      }
+    ],
+    "angleRange": [
+      0.7853981735638107,
+      0.7853981735638107
+    ],
+    "pass": false
+  },
+  {
+    "hz": 3840,
+    "density": 1000,
+    "near": -1,
+    "shared": false,
+    "order": [
+      0,
+      1
+    ],
+    "clean": [
+      {
+        "i": 0,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      },
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      }
+    ],
+    "angleRange": [
+      0.7853981735638107,
+      0.7853981735638107
+    ],
+    "pass": false
+  },
+  {
+    "hz": 3840,
+    "density": 1000,
+    "near": -1,
+    "shared": false,
+    "order": [
+      1,
+      0
+    ],
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      },
+      {
+        "i": 0,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      }
+    ],
+    "angleRange": [
+      0.7853981735638107,
+      0.7853981735638107
+    ],
+    "pass": false
+  },
+  {
+    "hz": 3840,
+    "density": 1000,
+    "near": 1,
+    "shared": true,
+    "order": [
+      0,
+      1
+    ],
+    "clean": [
+      {
+        "i": 0,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      },
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      }
+    ],
+    "angleRange": [
+      0.7853981735638107,
+      0.7853981735638107
+    ],
+    "pass": false
+  },
+  {
+    "hz": 3840,
+    "density": 1000,
+    "near": 1,
+    "shared": true,
+    "order": [
+      1,
+      0
+    ],
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      },
+      {
+        "i": 0,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      }
+    ],
+    "angleRange": [
+      0.7853981735638107,
+      0.7853981735638107
+    ],
+    "pass": false
+  },
+  {
+    "hz": 3840,
+    "density": 1000,
+    "near": 1,
+    "shared": false,
+    "order": [
+      0,
+      1
+    ],
+    "clean": [
+      {
+        "i": 0,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      },
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      }
+    ],
+    "angleRange": [
+      0.7853981735638107,
+      0.7853981735638107
+    ],
+    "pass": false
+  },
+  {
+    "hz": 3840,
+    "density": 1000,
+    "near": 1,
+    "shared": false,
+    "order": [
+      1,
+      0
+    ],
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      },
+      {
+        "i": 0,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      }
+    ],
+    "angleRange": [
+      0.7853981735638107,
+      0.7853981735638107
+    ],
+    "pass": false
+  },
+  {
+    "hz": 3840,
+    "density": 2500,
+    "near": -1,
+    "shared": true,
+    "order": [
+      0,
+      1
+    ],
+    "clean": [
+      {
+        "i": 0,
+        "mass": 0.00763406977057457,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      },
+      {
+        "i": 1,
+        "mass": 0.00763406977057457,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      }
+    ],
+    "angleRange": [
+      0.7853981735638107,
+      0.7853981735638107
+    ],
+    "pass": false
+  },
+  {
+    "hz": 3840,
+    "density": 2500,
+    "near": -1,
+    "shared": true,
+    "order": [
+      1,
+      0
+    ],
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.00763406977057457,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      },
+      {
+        "i": 0,
+        "mass": 0.00763406977057457,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      }
+    ],
+    "angleRange": [
+      0.7853981735638107,
+      0.7853981735638107
+    ],
+    "pass": false
+  },
+  {
+    "hz": 3840,
+    "density": 2500,
+    "near": -1,
+    "shared": false,
+    "order": [
+      0,
+      1
+    ],
+    "clean": [
+      {
+        "i": 0,
+        "mass": 0.00763406977057457,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      },
+      {
+        "i": 1,
+        "mass": 0.00763406977057457,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      }
+    ],
+    "angleRange": [
+      0.7853981735638107,
+      0.7853981735638107
+    ],
+    "pass": false
+  },
+  {
+    "hz": 3840,
+    "density": 2500,
+    "near": -1,
+    "shared": false,
+    "order": [
+      1,
+      0
+    ],
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.00763406977057457,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      },
+      {
+        "i": 0,
+        "mass": 0.00763406977057457,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      }
+    ],
+    "angleRange": [
+      0.7853981735638107,
+      0.7853981735638107
+    ],
+    "pass": false
+  },
+  {
+    "hz": 3840,
+    "density": 2500,
+    "near": 1,
+    "shared": true,
+    "order": [
+      0,
+      1
+    ],
+    "clean": [
+      {
+        "i": 0,
+        "mass": 0.00763406977057457,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      },
+      {
+        "i": 1,
+        "mass": 0.00763406977057457,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      }
+    ],
+    "angleRange": [
+      0.7853981735638107,
+      0.7853981735638107
+    ],
+    "pass": false
+  },
+  {
+    "hz": 3840,
+    "density": 2500,
+    "near": 1,
+    "shared": true,
+    "order": [
+      1,
+      0
+    ],
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.00763406977057457,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      },
+      {
+        "i": 0,
+        "mass": 0.00763406977057457,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      }
+    ],
+    "angleRange": [
+      0.7853981735638107,
+      0.7853981735638107
+    ],
+    "pass": false
+  },
+  {
+    "hz": 3840,
+    "density": 2500,
+    "near": 1,
+    "shared": false,
+    "order": [
+      0,
+      1
+    ],
+    "clean": [
+      {
+        "i": 0,
+        "mass": 0.00763406977057457,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      },
+      {
+        "i": 1,
+        "mass": 0.00763406977057457,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      }
+    ],
+    "angleRange": [
+      0.7853981735638107,
+      0.7853981735638107
+    ],
+    "pass": false
+  },
+  {
+    "hz": 3840,
+    "density": 2500,
+    "near": 1,
+    "shared": false,
+    "order": [
+      1,
+      0
+    ],
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.00763406977057457,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      },
+      {
+        "i": 0,
+        "mass": 0.00763406977057457,
+        "cross": false,
+        "receipt": null,
+        "block": true,
+        "seconds": 0,
+        "vane": false
+      }
+    ],
+    "angleRange": [
+      0.7853981735638107,
+      0.7853981735638107
+    ],
+    "pass": false
+  }
+]

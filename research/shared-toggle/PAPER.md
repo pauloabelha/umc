@@ -204,3 +204,11 @@ The route-level behavior agrees, but this proposal transfers the burden
 to synchronized mechanics, actuation margin and spatial routing.
 A separated two-station shared-shaft experiment is needed before the
 part count means anything physically.
+
+The protected-output case also runs through the fixed primitive array:
+the bounded decoder returns C from the actual terminal tape, not from
+the observer. This is stronger than a halt-only demonstration and just
+as plainly not a kit candidate at 448,154 primitive sites. In the
+compact direction, a dynamic rigid shaft has supported two independent
+local collision reads without a state reset. The physical evidence
+stops before remote actuation and a subsequent unloaded read.
