@@ -111,3 +111,14 @@ Sensor finger controls all flipped and kept the marble captive. The test
 rejects this placement, not passive extraction in general. Check the
 empty swept part before adding the ball in the next experiment.
 [Executable, protocol, full results](mechanics/pocket-release/README.md).
+
+## Ninth cycle: passive release leaves the new bit unloaded
+Slot the pocket across its axis. Fixed fingers in the gap reach the
+marble but not the rails. Clearance certificate 2.5 mm nominal,
+2.485 mm conservative sampled sweep, no arm/finger solver contacts.
+The fingers meet the marble strictly after the flip. 16/18 released
+and stayed settled without the marble; two fine-rate offset trials
+remained captive. Non-colliding finger controls: 0/18 release; all flip.
+This is a single-operation collision witness, not a ready component:
+starts preloaded, no common entrance or exit track, and two failures
+prevent qualification. [Evidence](mechanics/pocket-clearance/README.md).
