@@ -254,3 +254,10 @@ A q3 scan of n contiguous `y` marks ending just before a zero reaches
 a real halt after n moves without altering the tape. The `A` row
 instead leaves q3. This protects output that is already correctly
 written; it is not a proof that a general run wrote it correctly.
+
+Adding only two offset guides to the exterior geometry preserves both
+empty sweeps and restores 32/32 read passages. A blind arrival toggles
+the read rocker in the coupled arrangement and not in the disengaged
+control. All eight blind arrivals escape after reaching the collector;
+none reaches its output. State change and usable output are separate
+experimental gates.

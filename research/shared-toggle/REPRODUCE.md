@@ -16,7 +16,9 @@ pieces fit in a kit? Success in one column is not success in the others.
 | Actual halt window | `terminal-bridge-next` | Pinned q3 scan preserves tape under its local window; global reachability open |
 | Blind axle clearance | `t-gate-blind`, `t-gate-blind-slotted`, `t-gate-aperture-next` | Negative results under unaltered empty-preflight gate; no loaded qualification |
 | External coupling | `t-gate-external-actuator` | Both empty sweeps pass; first 4/4 loaded branch attempts escape after a flip |
+| Offset lateral guides | `t-gate-guide-isolation` | 32/32 read branches restored; 0/8 blind exits despite causal coupled flipping |
 | Practical cost | `coupled-bank-cost` and `shared-head-cost` explore where central storage or control could reduce replication | These are alternatives with new physical and routing obligations |
+| Encoding search | `bus-cost-next` | Small exact ideal reduction with a worst-case transit penalty; no change to the proven cell |
 
 From the repository root:
 

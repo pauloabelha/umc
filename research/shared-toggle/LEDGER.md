@@ -510,3 +510,23 @@ volume. A matched guide-only intervention should be frozen before use.
   and then a real halt, preserving the entire tape. The real `A` row
   instead leaves q3. Root checked against the same pinned table.
   Reaching this window with valid paired output remains unproved.
+
+## Thirty-third cycle: restore the branch without reintroducing interference
+
+Only adding two offset lateral guides to the otherwise identical exterior
+prototype preserves both empty sweeps and restores 32/32 through-going
+read branches. Original exterior control repeats exactly: 0/4. In the
+blind-path trials, the coupled rocker flips 4/4 and in split controls 0/4,
+but the marble escapes in all eight after touching the collector, never
+reaching its independent output. BR and BBR stop at the first B. This is
+a causal simulated witness for shared actuation and for guided read,
+not for a complete two-port primitive. Retain the guide; investigate
+the blind collector exit without changing the read qualification.
+[Reproduction](t-gate-guide-isolation/README.md).
+- [Algebraic cost search](bus-cost-next/README.md): varying symbol encodings
+  and eligible two-write ordering with the same buses reduces 1,666 sites
+  to 1,610 and 4,998 wires to 4,830. Independently rerun: all 132 fixture
+  calls, all seven cuts and full stored-state checks. Aggregate transits
+  drop 146,882→135,600 but worst rises 1,434→1,458. It is incremental,
+  preserves the older verified and Lean-pinned graph, and is not a kit
+  solution or a global lower bound.
