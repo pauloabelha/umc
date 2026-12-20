@@ -24,9 +24,18 @@ This is a local Lean construction inspired by the non-erasing
 [published source reduction](../MINSKY-PROOF-ROUTE.md). Instructions
 here have configurable successor labels and fixed connector transitions.
 There is not yet a compiler of those connectors into the precise CM2
-linear instruction list. Priority-ordered fractions, halt reflection
-over complete programs, and a fixed universal tape encoding are separate
-obligations. Unbounded natural registers here do not prove finite
+linear instruction list.
+
+`FractionPriority.lean` assembles a static list of these trials. A miss
+passes its restored register to the next fraction. A hit returns to the
+first fraction with the new value; the end of the list halts without
+erasing either register. `chooseFirst` and `chooseNone` specify the
+independent arithmetic reference; `cycle` proves the first next public
+checkpoint, `finiteRun` lifts a finite sequence, and `haltIff` and
+`haltReflect` preserve and reflect halting and output. The `2/3, 3/2`
+examples exercise first-match priority, a genuine miss then hit, and a
+non-erasing halt. Exact CM2 lowering and the fixed universal input
+encoding remain separate obligations. Unbounded natural registers here do not prove finite
 physical headroom or hardware feasibility.
 
 With Lean 4.24.0, run `lake build` in this directory. The reported

@@ -79,8 +79,9 @@ register; a zero DEC trampoline uses one. Bound these intermediate values,
 not just the values at instruction checkpoints.
 The [single-fraction trial](fraction-trial-lean/README.md) now verifies a
 non-erasing hit or miss using only local counter operations and fixed
-control connections. That establishes one trial, not the ordered
-priority scan or its exact CM2 lowering.
+control connections. The ordered scan now proves first-match selection,
+non-erasing halt and output reflection for finite FRACTRAN programs.
+Its exact linear CM2 lowering remains a separate obligation.
 
 For fixedness, start with a [verified fixed universal tape interpreter][univ].
 Its canonical input includes both the source machine description and
