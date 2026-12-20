@@ -108,3 +108,12 @@ releases it too far from the reader, facing away and falling too fast.
 The [dock audit](lift-dock-envelope/README.md) therefore prioritizes
 a lattice-mounted support and actual return lane with a controlled
 rolling arrival, before any closed-loop claim.
+
+Time and identity are part of the connection contract. The same
+marble must have one semantic owner during each component-specific
+delay and at each port handoff. Physical observations should track
+the same body in the common coordinate frame at every recorded tick.
+For claims about internal cells of multi-cell parts, declare the
+route and timed stages explicitly and check their correspondence
+with observed cell crossings. Do not infer internal motion by
+interpolating between ports or count reinsertion as a handoff.

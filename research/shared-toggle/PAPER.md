@@ -141,6 +141,15 @@ illustrates why this matters: the mating face is not the center of a
 staged marble. Aligned frames establish a connection in the build;
 capture and release still require collision evidence through it.
 
+Each passage also takes time. The semantic tracker keeps one identity,
+one owning component and an expected exit time while the token is
+in flight; it reports the entry coordinate while inside, not an
+interpolated physical path. The collision simulator tracks the body's
+center at its integration steps. A claim about which internal lattice
+cell a marble occupies requires a declared route through the component
+and a correspondence between semantic stages and measured crossings.
+It is not supplied by agreement at the two ports alone.
+
 The first decisive mechanical composition is small: send the same
 marble from the blind exit back to the reader, without reinserting it.
 Its exit must report the bit that the blind entrance left there.

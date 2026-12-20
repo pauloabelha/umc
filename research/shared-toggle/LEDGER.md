@@ -983,3 +983,14 @@ normal −z, versus the (90,73,5) mm staged ball center. A hypothetical
 free drop would arrive with a vertical component not present in the
 360 staged trials. Neither tested samples nor empty wall clearance
 define a continuous capture envelope.
+
+## Seventy-third cycle: make timed occupancy explicit
+
+The existing semantic engine holds a marble in its component until
+that passage's exit event, using its declared duration and any
+stateful wait. Its in-flight coordinate is the entry anchor; it does
+not track internal cells of a multi-cell component. The physical
+backend samples the body center. The paper now separates these two
+observations, and the next connector gate requires an explicit
+timed route for internal-cell claims. Focused existing tracker,
+lattice-machine, and lattice tests passed 19/19.
