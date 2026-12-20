@@ -77,6 +77,10 @@ outputs. They neither port the source simulator nor guarantee finite
 headroom. The INC trampoline transiently uses two extra units on its
 register; a zero DEC trampoline uses one. Bound these intermediate values,
 not just the values at instruction checkpoints.
+The [single-fraction trial](fraction-trial-lean/README.md) now verifies a
+non-erasing hit or miss using only local counter operations and fixed
+control connections. That establishes one trial, not the ordered
+priority scan or its exact CM2 lowering.
 
 For fixedness, start with a [verified fixed universal tape interpreter][univ].
 Its canonical input includes both the source machine description and

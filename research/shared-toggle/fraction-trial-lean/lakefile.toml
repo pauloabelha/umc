@@ -1,0 +1,5 @@
+name = "UMCFractionTrial"
+version = "0.1.0"
+defaultTargets = ["FractionTrial"]
+[[lean_lib]]
+name = "FractionTrial"
