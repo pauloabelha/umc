@@ -1,0 +1,740 @@
+[
+  {
+    "b": -1,
+    "hz": 960,
+    "on": true,
+    "lever": 0.06,
+    "offset": -0.002,
+    "switches": 1,
+    "first": {
+      "time": 0.38645833333333335,
+      "drop": 0.04560498043385053
+    },
+    "contactTime": 2,
+    "finalAngle": 0.8299999001820063,
+    "finalMarble": {
+      "x": -0.053234394639730453,
+      "y": -0.042592402547597885,
+      "z": 3.6211929455021163e-8
+    },
+    "settled": true,
+    "newSideTime": 1.5041666666666667,
+    "pass": true
+  },
+  {
+    "b": -1,
+    "hz": 960,
+    "on": true,
+    "lever": 0.06,
+    "offset": 0,
+    "switches": 1,
+    "first": {
+      "time": 0.390625,
+      "drop": 0.04464725183745749
+    },
+    "contactTime": 2,
+    "finalAngle": 0.8300008015253496,
+    "finalMarble": {
+      "x": -0.05326082929968834,
+      "y": -0.042649541050195694,
+      "z": 2.8389314010723865e-8
+    },
+    "settled": true,
+    "newSideTime": 1.5,
+    "pass": true
+  },
+  {
+    "b": -1,
+    "hz": 960,
+    "on": true,
+    "lever": 0.06,
+    "offset": 0.002,
+    "switches": 1,
+    "first": {
+      "time": 0.396875,
+      "drop": 0.042942081926903616
+    },
+    "contactTime": 2,
+    "finalAngle": 0.830000753461322,
+    "finalMarble": {
+      "x": -0.05326356366276741,
+      "y": -0.04266449064016342,
+      "z": 6.602252256016072e-8
+    },
+    "settled": true,
+    "newSideTime": 1.49375,
+    "pass": true
+  },
+  {
+    "b": 1,
+    "hz": 960,
+    "on": true,
+    "lever": 0.06,
+    "offset": -0.002,
+    "switches": 1,
+    "first": {
+      "time": 0.396875,
+      "drop": 0.0430273798988675
+    },
+    "contactTime": 2,
+    "finalAngle": -0.8299998456368229,
+    "finalMarble": {
+      "x": 0.05326126143336296,
+      "y": -0.04265914857387543,
+      "z": -1.8976855642449664e-8
+    },
+    "settled": true,
+    "newSideTime": 1.49375,
+    "pass": true
+  },
+  {
+    "b": 1,
+    "hz": 960,
+    "on": true,
+    "lever": 0.06,
+    "offset": 0,
+    "switches": 1,
+    "first": {
+      "time": 0.390625,
+      "drop": 0.04466156440278418
+    },
+    "contactTime": 2,
+    "finalAngle": -0.8299999001820063,
+    "finalMarble": {
+      "x": 0.05325426906347275,
+      "y": -0.04263836517930031,
+      "z": 1.0689789498030677e-8
+    },
+    "settled": true,
+    "newSideTime": 1.5,
+    "pass": true
+  },
+  {
+    "b": 1,
+    "hz": 960,
+    "on": true,
+    "lever": 0.06,
+    "offset": 0.002,
+    "switches": 1,
+    "first": {
+      "time": 0.3854166666666667,
+      "drop": 0.04566330637273097
+    },
+    "contactTime": 2,
+    "finalAngle": -0.8299999001820063,
+    "finalMarble": {
+      "x": 0.053271058946847916,
+      "y": -0.042772602289915085,
+      "z": 1.5521369078896896e-8
+    },
+    "settled": true,
+    "newSideTime": 1.5052083333333333,
+    "pass": true
+  },
+  {
+    "b": -1,
+    "hz": 960,
+    "on": false,
+    "lever": 0.06,
+    "offset": -0.002,
+    "switches": 0,
+    "first": null,
+    "contactTime": 0.13333333333333333,
+    "finalAngle": -0.7853615121254838,
+    "finalMarble": {
+      "x": -0.6140310168266296,
+      "y": -18.596269607543945,
+      "z": -1.6324348095508867e-8
+    },
+    "settled": false,
+    "newSideTime": 0,
+    "pass": false
+  },
+  {
+    "b": -1,
+    "hz": 960,
+    "on": false,
+    "lever": 0.06,
+    "offset": 0,
+    "switches": 0,
+    "first": null,
+    "contactTime": 0.13541666666666666,
+    "finalAngle": -0.7853954596017916,
+    "finalMarble": {
+      "x": -0.622566282749176,
+      "y": -18.565736770629883,
+      "z": 6.940171992653177e-9
+    },
+    "settled": false,
+    "newSideTime": 0,
+    "pass": false
+  },
+  {
+    "b": -1,
+    "hz": 960,
+    "on": false,
+    "lever": 0.06,
+    "offset": 0.002,
+    "switches": 0,
+    "first": null,
+    "contactTime": 0.13541666666666666,
+    "finalAngle": -0.7854215939739072,
+    "finalMarble": {
+      "x": -0.6167114973068237,
+      "y": -18.555801391601562,
+      "z": -1.3590438108224134e-8
+    },
+    "settled": false,
+    "newSideTime": 0,
+    "pass": false
+  },
+  {
+    "b": 1,
+    "hz": 960,
+    "on": false,
+    "lever": 0.06,
+    "offset": -0.002,
+    "switches": 0,
+    "first": null,
+    "contactTime": 0.13541666666666666,
+    "finalAngle": 0.7854213831514789,
+    "finalMarble": {
+      "x": 0.6167114973068237,
+      "y": -18.555801391601562,
+      "z": -2.0081886376033253e-8
+    },
+    "settled": false,
+    "newSideTime": 0,
+    "pass": false
+  },
+  {
+    "b": 1,
+    "hz": 960,
+    "on": false,
+    "lever": 0.06,
+    "offset": 0,
+    "switches": 0,
+    "first": null,
+    "contactTime": 0.13541666666666666,
+    "finalAngle": 0.7853954596017916,
+    "finalMarble": {
+      "x": 0.6225663423538208,
+      "y": -18.565736770629883,
+      "z": -2.141383426135235e-8
+    },
+    "settled": false,
+    "newSideTime": 0,
+    "pass": false
+  },
+  {
+    "b": 1,
+    "hz": 960,
+    "on": false,
+    "lever": 0.06,
+    "offset": 0.002,
+    "switches": 0,
+    "first": null,
+    "contactTime": 0.13333333333333333,
+    "finalAngle": 0.7853615121254838,
+    "finalMarble": {
+      "x": 0.6140309572219849,
+      "y": -18.596269607543945,
+      "z": 7.262818346731592e-9
+    },
+    "settled": false,
+    "newSideTime": 0,
+    "pass": false
+  },
+  {
+    "b": -1,
+    "hz": 1920,
+    "on": true,
+    "lever": 0.06,
+    "offset": -0.002,
+    "switches": 1,
+    "first": {
+      "time": 0.3859375,
+      "drop": 0.045519403996436836
+    },
+    "contactTime": 2,
+    "finalAngle": 0.8299999547271883,
+    "finalMarble": {
+      "x": -0.053301263600587845,
+      "y": -0.04244787618517876,
+      "z": 3.2216025402931336e-8
+    },
+    "settled": true,
+    "newSideTime": 1.5041666666666667,
+    "pass": true
+  },
+  {
+    "b": -1,
+    "hz": 1920,
+    "on": true,
+    "lever": 0.06,
+    "offset": 0,
+    "switches": 1,
+    "first": {
+      "time": 0.39114583333333336,
+      "drop": 0.044876729719842745
+    },
+    "contactTime": 2,
+    "finalAngle": 0.8300002209718961,
+    "finalMarble": {
+      "x": -0.053274817764759064,
+      "y": -0.04255100339651108,
+      "z": -1.1098437724399446e-8
+    },
+    "settled": true,
+    "newSideTime": 1.4994791666666667,
+    "pass": true
+  },
+  {
+    "b": -1,
+    "hz": 1920,
+    "on": true,
+    "lever": 0.06,
+    "offset": 0.002,
+    "switches": 1,
+    "first": {
+      "time": 0.3984375,
+      "drop": 0.0431078564138626
+    },
+    "contactTime": 2,
+    "finalAngle": 0.8300006508521284,
+    "finalMarble": {
+      "x": -0.053301695734262466,
+      "y": -0.04262501373887062,
+      "z": 4.220467531013128e-8
+    },
+    "settled": true,
+    "newSideTime": 1.4916666666666667,
+    "pass": true
+  },
+  {
+    "b": 1,
+    "hz": 1920,
+    "on": true,
+    "lever": 0.06,
+    "offset": -0.002,
+    "switches": 1,
+    "first": {
+      "time": 0.39791666666666664,
+      "drop": 0.04310738423331727
+    },
+    "contactTime": 2,
+    "finalAngle": -0.8300001054003454,
+    "finalMarble": {
+      "x": 0.05333058908581734,
+      "y": -0.04264230653643608,
+      "z": -2.8977389376905194e-8
+    },
+    "settled": true,
+    "newSideTime": 1.4916666666666667,
+    "pass": true
+  },
+  {
+    "b": 1,
+    "hz": 1920,
+    "on": true,
+    "lever": 0.06,
+    "offset": 0,
+    "switches": 1,
+    "first": {
+      "time": 0.39114583333333336,
+      "drop": 0.04497372696598895
+    },
+    "contactTime": 2,
+    "finalAngle": -0.830000596306956,
+    "finalMarble": {
+      "x": 0.05328019708395004,
+      "y": -0.042518552392721176,
+      "z": -6.908735361577101e-9
+    },
+    "settled": true,
+    "newSideTime": 1.5,
+    "pass": true
+  },
+  {
+    "b": 1,
+    "hz": 1920,
+    "on": true,
+    "lever": 0.06,
+    "offset": 0.002,
+    "switches": 1,
+    "first": {
+      "time": 0.3859375,
+      "drop": 0.04554348799821639
+    },
+    "contactTime": 2,
+    "finalAngle": -0.830000009272369,
+    "finalMarble": {
+      "x": 0.053285904228687286,
+      "y": -0.04243983328342438,
+      "z": -2.201993609673991e-8
+    },
+    "settled": true,
+    "newSideTime": 1.5041666666666667,
+    "pass": true
+  },
+  {
+    "b": -1,
+    "hz": 1920,
+    "on": false,
+    "lever": 0.06,
+    "offset": -0.002,
+    "switches": 0,
+    "first": null,
+    "contactTime": 0.13177083333333334,
+    "finalAngle": -0.7853564413313584,
+    "finalMarble": {
+      "x": -0.6053009033203125,
+      "y": -18.604507446289062,
+      "z": -1.220378287314361e-8
+    },
+    "settled": false,
+    "newSideTime": 0,
+    "pass": false
+  },
+  {
+    "b": -1,
+    "hz": 1920,
+    "on": false,
+    "lever": 0.06,
+    "offset": 0,
+    "switches": 0,
+    "first": null,
+    "contactTime": 0.13177083333333334,
+    "finalAngle": -0.7854035291452257,
+    "finalMarble": {
+      "x": -0.6164401769638062,
+      "y": -18.559326171875,
+      "z": 2.2857985726432162e-8
+    },
+    "settled": false,
+    "newSideTime": 0,
+    "pass": false
+  },
+  {
+    "b": -1,
+    "hz": 1920,
+    "on": false,
+    "lever": 0.06,
+    "offset": 0.002,
+    "switches": 0,
+    "first": null,
+    "contactTime": 0.13229166666666667,
+    "finalAngle": -0.7854499750443996,
+    "finalMarble": {
+      "x": -0.6355799436569214,
+      "y": -18.518526077270508,
+      "z": 8.052323252627502e-9
+    },
+    "settled": false,
+    "newSideTime": 0,
+    "pass": false
+  },
+  {
+    "b": 1,
+    "hz": 1920,
+    "on": false,
+    "lever": 0.06,
+    "offset": -0.002,
+    "switches": 0,
+    "first": null,
+    "contactTime": 0.13229166666666667,
+    "finalAngle": 0.7854499750443996,
+    "finalMarble": {
+      "x": 0.6355799436569214,
+      "y": -18.51852798461914,
+      "z": -1.3981041213639855e-8
+    },
+    "settled": false,
+    "newSideTime": 0,
+    "pass": false
+  },
+  {
+    "b": 1,
+    "hz": 1920,
+    "on": false,
+    "lever": 0.06,
+    "offset": 0,
+    "switches": 0,
+    "first": null,
+    "contactTime": 0.13177083333333334,
+    "finalAngle": 0.7854035291452257,
+    "finalMarble": {
+      "x": 0.6164401769638062,
+      "y": -18.559326171875,
+      "z": -2.710679680717476e-9
+    },
+    "settled": false,
+    "newSideTime": 0,
+    "pass": false
+  },
+  {
+    "b": 1,
+    "hz": 1920,
+    "on": false,
+    "lever": 0.06,
+    "offset": 0.002,
+    "switches": 0,
+    "first": null,
+    "contactTime": 0.13177083333333334,
+    "finalAngle": 0.7853562855782725,
+    "finalMarble": {
+      "x": 0.6053009629249573,
+      "y": -18.60450553894043,
+      "z": 1.573138064259183e-9
+    },
+    "settled": false,
+    "newSideTime": 0,
+    "pass": false
+  },
+  {
+    "b": -1,
+    "hz": 3840,
+    "on": true,
+    "lever": 0.06,
+    "offset": -0.002,
+    "switches": 1,
+    "first": {
+      "time": 0.38567708333333334,
+      "drop": 0.04554611060258651
+    },
+    "contactTime": 2,
+    "finalAngle": 0.8300002274530787,
+    "finalMarble": {
+      "x": -0.05334926024079323,
+      "y": -0.04250456020236015,
+      "z": 4.3423835194289495e-8
+    },
+    "settled": true,
+    "newSideTime": 1.503125,
+    "pass": true
+  },
+  {
+    "b": -1,
+    "hz": 3840,
+    "on": true,
+    "lever": 0.06,
+    "offset": 0,
+    "switches": 1,
+    "first": {
+      "time": 0.39166666666666666,
+      "drop": 0.04512390273114569
+    },
+    "contactTime": 2,
+    "finalAngle": 0.830000009272369,
+    "finalMarble": {
+      "x": -0.053319141268730164,
+      "y": -0.042367178946733475,
+      "z": 3.824712990763146e-8
+    },
+    "settled": true,
+    "newSideTime": 1.4981770833333334,
+    "pass": true
+  },
+  {
+    "b": -1,
+    "hz": 3840,
+    "on": true,
+    "lever": 0.06,
+    "offset": 0.002,
+    "switches": 1,
+    "first": {
+      "time": 0.39895833333333336,
+      "drop": 0.04332012997432698
+    },
+    "contactTime": 2,
+    "finalAngle": 0.830000009272369,
+    "finalMarble": {
+      "x": -0.05332332104444504,
+      "y": -0.04234224185347557,
+      "z": 1.5409204578986646e-8
+    },
+    "settled": true,
+    "newSideTime": 1.490625,
+    "pass": true
+  },
+  {
+    "b": 1,
+    "hz": 3840,
+    "on": true,
+    "lever": 0.06,
+    "offset": -0.002,
+    "switches": 1,
+    "first": {
+      "time": 0.39869791666666665,
+      "drop": 0.04331269429489125
+    },
+    "contactTime": 2,
+    "finalAngle": -0.830000009272369,
+    "finalMarble": {
+      "x": 0.053323253989219666,
+      "y": -0.04234263300895691,
+      "z": -2.0609954631822802e-8
+    },
+    "settled": true,
+    "newSideTime": 1.4908854166666667,
+    "pass": true
+  },
+  {
+    "b": 1,
+    "hz": 3840,
+    "on": true,
+    "lever": 0.06,
+    "offset": 0,
+    "switches": 1,
+    "first": {
+      "time": 0.39166666666666666,
+      "drop": 0.04508209659209378
+    },
+    "contactTime": 2,
+    "finalAngle": -0.8300002274530787,
+    "finalMarble": {
+      "x": 0.05326084792613983,
+      "y": -0.04253588244318962,
+      "z": 5.992873042259816e-8
+    },
+    "settled": true,
+    "newSideTime": 1.4989583333333334,
+    "pass": true
+  },
+  {
+    "b": 1,
+    "hz": 3840,
+    "on": true,
+    "lever": 0.06,
+    "offset": 0.002,
+    "switches": 1,
+    "first": {
+      "time": 0.38619791666666664,
+      "drop": 0.045514631899564506
+    },
+    "contactTime": 2,
+    "finalAngle": -0.8299999482459871,
+    "finalMarble": {
+      "x": 0.0533292330801487,
+      "y": -0.04247629642486572,
+      "z": 5.0417664709812016e-8
+    },
+    "settled": true,
+    "newSideTime": 1.5028645833333334,
+    "pass": true
+  },
+  {
+    "b": -1,
+    "hz": 3840,
+    "on": false,
+    "lever": 0.06,
+    "offset": -0.002,
+    "switches": 0,
+    "first": null,
+    "contactTime": 0.1328125,
+    "finalAngle": -0.7853494447954369,
+    "finalMarble": {
+      "x": -0.6067414879798889,
+      "y": -18.602508544921875,
+      "z": 9.304566894741129e-9
+    },
+    "settled": false,
+    "newSideTime": 0,
+    "pass": false
+  },
+  {
+    "b": -1,
+    "hz": 3840,
+    "on": false,
+    "lever": 0.06,
+    "offset": 0,
+    "switches": 0,
+    "first": null,
+    "contactTime": 0.13098958333333333,
+    "finalAngle": -0.7853996225942321,
+    "finalMarble": {
+      "x": -0.6215392351150513,
+      "y": -18.557170867919922,
+      "z": 1.1323626480930216e-8
+    },
+    "settled": false,
+    "newSideTime": 0,
+    "pass": false
+  },
+  {
+    "b": -1,
+    "hz": 3840,
+    "on": false,
+    "lever": 0.06,
+    "offset": 0.002,
+    "switches": 0,
+    "first": null,
+    "contactTime": 0.13541666666666666,
+    "finalAngle": -0.7853903699091866,
+    "finalMarble": {
+      "x": -0.628408670425415,
+      "y": -18.53234100341797,
+      "z": 1.2792226833369114e-8
+    },
+    "settled": false,
+    "newSideTime": 0,
+    "pass": false
+  },
+  {
+    "b": 1,
+    "hz": 3840,
+    "on": false,
+    "lever": 0.06,
+    "offset": -0.002,
+    "switches": 0,
+    "first": null,
+    "contactTime": 0.13541666666666666,
+    "finalAngle": 0.7853903699091866,
+    "finalMarble": {
+      "x": 0.628408670425415,
+      "y": -18.53234100341797,
+      "z": 6.183213496768758e-9
+    },
+    "settled": false,
+    "newSideTime": 0,
+    "pass": false
+  },
+  {
+    "b": 1,
+    "hz": 3840,
+    "on": false,
+    "lever": 0.06,
+    "offset": 0,
+    "switches": 0,
+    "first": null,
+    "contactTime": 0.13098958333333333,
+    "finalAngle": 0.7853996776617256,
+    "finalMarble": {
+      "x": 0.6215432286262512,
+      "y": -18.557140350341797,
+      "z": -1.3128653719718386e-8
+    },
+    "settled": false,
+    "newSideTime": 0,
+    "pass": false
+  },
+  {
+    "b": 1,
+    "hz": 3840,
+    "on": false,
+    "lever": 0.06,
+    "offset": 0.002,
+    "switches": 0,
+    "first": null,
+    "contactTime": 0.1328125,
+    "finalAngle": 0.7853494904121734,
+    "finalMarble": {
+      "x": 0.6067416071891785,
+      "y": -18.602519989013672,
+      "z": -2.0407023626489718e-8
+    },
+    "settled": false,
+    "newSideTime": 0,
+    "pass": false
+  }
+]

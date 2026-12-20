@@ -92,3 +92,14 @@ initial state without preselecting the launch. Across both resolutions,
 qualified lane. The S ordering failures remain. The next architecture
 should use sustained work (a guided pocket or tappet), not a harder
 version of the same fleeting collision. [Executable and raw cases](mechanics/capture-centered/README.md).
+
+## Seventh cycle: sustained weight flips, but is not released
+A gravity-fed load on a visible U-pocket drove the common rocker across
+midpoint once in 18/18 trials (both states, all offsets, 960/1920/3840 Hz).
+A non-colliding bottom failed 18/18. The test starts with a marble in the
+raised pocket. It remains captive and in contact, so no passive egress,
+unloaded retention, or repeatability has been demonstrated. This is a
+different actuation subassembly, not an improved score from the failed
+cam geometry. [Executable witness and controls](mechanics/sustained-pocket/README.md).
+Next: passive interception and release after midpoint, then ensure the
+unloaded latch holds and the same fixed input can be used again.
