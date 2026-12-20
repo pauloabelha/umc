@@ -173,3 +173,23 @@ a forward compiler. [Exact declaration scope](lean/fig12/README.md).
   two separate exits. Compare with the old increment corridor under
   equal geometry and transport accounting. No pivot unless it removes
   a demonstrated obligation at lower kit cost.
+
+## Twelfth cycle: one shaft reverses the selection
+A straight vane was routing to the lower side, but the weight must load
+the raised pocket. Rotate the vane 90 degrees relative to the shaft:
+at the two detents +45 and −45, this swaps the effective line slopes
+without a second bit or hidden linkage. A fixed-vane precedent and the
+actual moving orthogonal vane both achieved 54/54 captures from one
+matched input pose over three rates, versus 0/54 blocked controls for
+each design. The moving vane never flipped. The catch wells were fixed;
+an explicit interface to the moving pocket is still needed.
+[Fixed](mechanics/raised-inlet/README.md) · [single shaft](mechanics/raised-orthogonal/README.md).
+
+## Counter-alternative result (parallel)
+Two paired gates per bank bit allow INC and DEC to share storage.
+DEC from zero borrows across all bits then really reuses INC to restore
+zero. Unwrapped zero DEC and overflow INC merge to the same terminal state
+and port: no stateless wire can separate them. Adding a separate **ideal**
+four-entrance caller latch recovers distinct exits; 224/224 calls and three
+cut failures verified. This is a new compiler/part obligation, not a
+complete two-counter machine. [Executable](counter/README.md).

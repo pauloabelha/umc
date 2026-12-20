@@ -1,0 +1,1568 @@
+[
+  {
+    "bit": -1,
+    "enabled": true,
+    "hz": 960,
+    "speed": 0.35,
+    "offset": -0.002,
+    "contacted": true,
+    "hitSplitter": false,
+    "receipt": {
+      "x": -0.06979047507047653,
+      "y": 0.009259648621082306,
+      "t": 0.165625,
+      "exit": -1
+    },
+    "catchTime": 0.8354166666666819,
+    "pass": true
+  },
+  {
+    "bit": -1,
+    "enabled": true,
+    "hz": 960,
+    "speed": 0.35,
+    "offset": 0,
+    "contacted": true,
+    "hitSplitter": false,
+    "receipt": {
+      "x": -0.06614639610052109,
+      "y": 0.012814074754714966,
+      "t": 0.165625,
+      "exit": -1
+    },
+    "catchTime": 0.8354166666666819,
+    "pass": true
+  },
+  {
+    "bit": -1,
+    "enabled": true,
+    "hz": 960,
+    "speed": 0.35,
+    "offset": 0.002,
+    "contacted": true,
+    "hitSplitter": false,
+    "receipt": {
+      "x": -0.06274724006652832,
+      "y": 0.013957935385406017,
+      "t": 0.16666666666666666,
+      "exit": -1
+    },
+    "catchTime": 0.8343750000000152,
+    "pass": true
+  },
+  {
+    "bit": -1,
+    "enabled": true,
+    "hz": 960,
+    "speed": 0.55,
+    "offset": -0.002,
+    "contacted": true,
+    "hitSplitter": false,
+    "receipt": {
+      "x": -0.06442198902368546,
+      "y": 0.01415356993675232,
+      "t": 0.14895833333333333,
+      "exit": -1
+    },
+    "catchTime": 0.8520833333333494,
+    "pass": true
+  },
+  {
+    "bit": -1,
+    "enabled": true,
+    "hz": 960,
+    "speed": 0.55,
+    "offset": 0,
+    "contacted": true,
+    "hitSplitter": false,
+    "receipt": {
+      "x": -0.06381035596132278,
+      "y": 0.014214437454938889,
+      "t": 0.15,
+      "exit": -1
+    },
+    "catchTime": 0.8510416666666827,
+    "pass": true
+  },
+  {
+    "bit": -1,
+    "enabled": true,
+    "hz": 960,
+    "speed": 0.55,
+    "offset": 0.002,
+    "contacted": true,
+    "hitSplitter": false,
+    "receipt": {
+      "x": -0.06310035288333893,
+      "y": 0.013685735873878002,
+      "t": 0.15104166666666666,
+      "exit": -1
+    },
+    "catchTime": 0.850000000000016,
+    "pass": true
+  },
+  {
+    "bit": -1,
+    "enabled": true,
+    "hz": 960,
+    "speed": 0.75,
+    "offset": -0.002,
+    "contacted": true,
+    "hitSplitter": false,
+    "receipt": {
+      "x": -0.06906338036060333,
+      "y": 0.011263096705079079,
+      "t": 0.13541666666666666,
+      "exit": -1
+    },
+    "catchTime": 0.8656250000000167,
+    "pass": true
+  },
+  {
+    "bit": -1,
+    "enabled": true,
+    "hz": 960,
+    "speed": 0.75,
+    "offset": 0,
+    "contacted": true,
+    "hitSplitter": false,
+    "receipt": {
+      "x": -0.06486677378416061,
+      "y": 0.012540222145617008,
+      "t": 0.1375,
+      "exit": -1
+    },
+    "catchTime": 0.8635416666666833,
+    "pass": true
+  },
+  {
+    "bit": -1,
+    "enabled": true,
+    "hz": 960,
+    "speed": 0.75,
+    "offset": 0.002,
+    "contacted": true,
+    "hitSplitter": false,
+    "receipt": {
+      "x": -0.06470876187086105,
+      "y": 0.013011743314564228,
+      "t": 0.13854166666666667,
+      "exit": -1
+    },
+    "catchTime": 0.8625000000000166,
+    "pass": true
+  },
+  {
+    "bit": 1,
+    "enabled": true,
+    "hz": 960,
+    "speed": 0.35,
+    "offset": -0.002,
+    "contacted": true,
+    "hitSplitter": false,
+    "receipt": {
+      "x": 0.06274724006652832,
+      "y": 0.013957935385406017,
+      "t": 0.16666666666666666,
+      "exit": 1
+    },
+    "catchTime": 0.8343750000000152,
+    "pass": true
+  },
+  {
+    "bit": 1,
+    "enabled": true,
+    "hz": 960,
+    "speed": 0.35,
+    "offset": 0,
+    "contacted": true,
+    "hitSplitter": false,
+    "receipt": {
+      "x": 0.06614639610052109,
+      "y": 0.012814074754714966,
+      "t": 0.165625,
+      "exit": 1
+    },
+    "catchTime": 0.8354166666666819,
+    "pass": true
+  },
+  {
+    "bit": 1,
+    "enabled": true,
+    "hz": 960,
+    "speed": 0.35,
+    "offset": 0.002,
+    "contacted": true,
+    "hitSplitter": false,
+    "receipt": {
+      "x": 0.06979047507047653,
+      "y": 0.009259648621082306,
+      "t": 0.165625,
+      "exit": 1
+    },
+    "catchTime": 0.8354166666666819,
+    "pass": true
+  },
+  {
+    "bit": 1,
+    "enabled": true,
+    "hz": 960,
+    "speed": 0.55,
+    "offset": -0.002,
+    "contacted": true,
+    "hitSplitter": false,
+    "receipt": {
+      "x": 0.06310035288333893,
+      "y": 0.013685735873878002,
+      "t": 0.15104166666666666,
+      "exit": 1
+    },
+    "catchTime": 0.850000000000016,
+    "pass": true
+  },
+  {
+    "bit": 1,
+    "enabled": true,
+    "hz": 960,
+    "speed": 0.55,
+    "offset": 0,
+    "contacted": true,
+    "hitSplitter": false,
+    "receipt": {
+      "x": 0.06381035596132278,
+      "y": 0.014214437454938889,
+      "t": 0.15,
+      "exit": 1
+    },
+    "catchTime": 0.8510416666666827,
+    "pass": true
+  },
+  {
+    "bit": 1,
+    "enabled": true,
+    "hz": 960,
+    "speed": 0.55,
+    "offset": 0.002,
+    "contacted": true,
+    "hitSplitter": false,
+    "receipt": {
+      "x": 0.06442198902368546,
+      "y": 0.01415356993675232,
+      "t": 0.14895833333333333,
+      "exit": 1
+    },
+    "catchTime": 0.8520833333333494,
+    "pass": true
+  },
+  {
+    "bit": 1,
+    "enabled": true,
+    "hz": 960,
+    "speed": 0.75,
+    "offset": -0.002,
+    "contacted": true,
+    "hitSplitter": false,
+    "receipt": {
+      "x": 0.06470876187086105,
+      "y": 0.013011743314564228,
+      "t": 0.13854166666666667,
+      "exit": 1
+    },
+    "catchTime": 0.8625000000000166,
+    "pass": true
+  },
+  {
+    "bit": 1,
+    "enabled": true,
+    "hz": 960,
+    "speed": 0.75,
+    "offset": 0,
+    "contacted": true,
+    "hitSplitter": false,
+    "receipt": {
+      "x": 0.06486677378416061,
+      "y": 0.012540222145617008,
+      "t": 0.1375,
+      "exit": 1
+    },
+    "catchTime": 0.8635416666666833,
+    "pass": true
+  },
+  {
+    "bit": 1,
+    "enabled": true,
+    "hz": 960,
+    "speed": 0.75,
+    "offset": 0.002,
+    "contacted": true,
+    "hitSplitter": false,
+    "receipt": {
+      "x": 0.06906338036060333,
+      "y": 0.011263096705079079,
+      "t": 0.13541666666666666,
+      "exit": 1
+    },
+    "catchTime": 0.8656250000000167,
+    "pass": true
+  },
+  {
+    "bit": -1,
+    "enabled": false,
+    "hz": 960,
+    "speed": 0.35,
+    "offset": -0.002,
+    "contacted": false,
+    "hitSplitter": true,
+    "receipt": null,
+    "catchTime": 0,
+    "pass": false
+  },
+  {
+    "bit": -1,
+    "enabled": false,
+    "hz": 960,
+    "speed": 0.35,
+    "offset": 0,
+    "contacted": false,
+    "hitSplitter": true,
+    "receipt": null,
+    "catchTime": 0,
+    "pass": false
+  },
+  {
+    "bit": -1,
+    "enabled": false,
+    "hz": 960,
+    "speed": 0.35,
+    "offset": 0.002,
+    "contacted": false,
+    "hitSplitter": true,
+    "receipt": null,
+    "catchTime": 0,
+    "pass": false
+  },
+  {
+    "bit": -1,
+    "enabled": false,
+    "hz": 960,
+    "speed": 0.55,
+    "offset": -0.002,
+    "contacted": false,
+    "hitSplitter": true,
+    "receipt": null,
+    "catchTime": 0,
+    "pass": false
+  },
+  {
+    "bit": -1,
+    "enabled": false,
+    "hz": 960,
+    "speed": 0.55,
+    "offset": 0,
+    "contacted": false,
+    "hitSplitter": true,
+    "receipt": null,
+    "catchTime": 0,
+    "pass": false
+  },
+  {
+    "bit": -1,
+    "enabled": false,
+    "hz": 960,
+    "speed": 0.55,
+    "offset": 0.002,
+    "contacted": false,
+    "hitSplitter": true,
+    "receipt": null,
+    "catchTime": 0,
+    "pass": false
+  },
+  {
+    "bit": -1,
+    "enabled": false,
+    "hz": 960,
+    "speed": 0.75,
+    "offset": -0.002,
+    "contacted": false,
+    "hitSplitter": true,
+    "receipt": null,
+    "catchTime": 0,
+    "pass": false
+  },
+  {
+    "bit": -1,
+    "enabled": false,
+    "hz": 960,
+    "speed": 0.75,
+    "offset": 0,
+    "contacted": false,
+    "hitSplitter": true,
+    "receipt": null,
+    "catchTime": 0,
+    "pass": false
+  },
+  {
+    "bit": -1,
+    "enabled": false,
+    "hz": 960,
+    "speed": 0.75,
+    "offset": 0.002,
+    "contacted": false,
+    "hitSplitter": true,
+    "receipt": null,
+    "catchTime": 0,
+    "pass": false
+  },
+  {
+    "bit": 1,
+    "enabled": false,
+    "hz": 960,
+    "speed": 0.35,
+    "offset": -0.002,
+    "contacted": false,
+    "hitSplitter": true,
+    "receipt": null,
+    "catchTime": 0,
+    "pass": false
+  },
+  {
+    "bit": 1,
+    "enabled": false,
+    "hz": 960,
+    "speed": 0.35,
+    "offset": 0,
+    "contacted": false,
+    "hitSplitter": true,
+    "receipt": null,
+    "catchTime": 0,
+    "pass": false
+  },
+  {
+    "bit": 1,
+    "enabled": false,
+    "hz": 960,
+    "speed": 0.35,
+    "offset": 0.002,
+    "contacted": false,
+    "hitSplitter": true,
+    "receipt": null,
+    "catchTime": 0,
+    "pass": false
+  },
+  {
+    "bit": 1,
+    "enabled": false,
+    "hz": 960,
+    "speed": 0.55,
+    "offset": -0.002,
+    "contacted": false,
+    "hitSplitter": true,
+    "receipt": null,
+    "catchTime": 0,
+    "pass": false
+  },
+  {
+    "bit": 1,
+    "enabled": false,
+    "hz": 960,
+    "speed": 0.55,
+    "offset": 0,
+    "contacted": false,
+    "hitSplitter": true,
+    "receipt": null,
+    "catchTime": 0,
+    "pass": false
+  },
+  {
+    "bit": 1,
+    "enabled": false,
+    "hz": 960,
+    "speed": 0.55,
+    "offset": 0.002,
+    "contacted": false,
+    "hitSplitter": true,
+    "receipt": null,
+    "catchTime": 0,
+    "pass": false
+  },
+  {
+    "bit": 1,
+    "enabled": false,
+    "hz": 960,
+    "speed": 0.75,
+    "offset": -0.002,
+    "contacted": false,
+    "hitSplitter": true,
+    "receipt": null,
+    "catchTime": 0,
+    "pass": false
+  },
+  {
+    "bit": 1,
+    "enabled": false,
+    "hz": 960,
+    "speed": 0.75,
+    "offset": 0,
+    "contacted": false,
+    "hitSplitter": true,
+    "receipt": null,
+    "catchTime": 0,
+    "pass": false
+  },
+  {
+    "bit": 1,
+    "enabled": false,
+    "hz": 960,
+    "speed": 0.75,
+    "offset": 0.002,
+    "contacted": false,
+    "hitSplitter": true,
+    "receipt": null,
+    "catchTime": 0,
+    "pass": false
+  },
+  {
+    "bit": -1,
+    "enabled": true,
+    "hz": 1920,
+    "speed": 0.35,
+    "offset": -0.002,
+    "contacted": true,
+    "hitSplitter": false,
+    "receipt": {
+      "x": -0.06334434449672699,
+      "y": 0.012517253868281841,
+      "t": 0.16510416666666666,
+      "exit": -1
+    },
+    "catchTime": 0.8354166666666593,
+    "pass": true
+  },
+  {
+    "bit": -1,
+    "enabled": true,
+    "hz": 1920,
+    "speed": 0.35,
+    "offset": 0,
+    "contacted": true,
+    "hitSplitter": false,
+    "receipt": {
+      "x": -0.060902953147888184,
+      "y": 0.016220640391111374,
+      "t": 0.16302083333333334,
+      "exit": -1
+    },
+    "catchTime": 0.8374999999999925,
+    "pass": true
+  },
+  {
+    "bit": -1,
+    "enabled": true,
+    "hz": 1920,
+    "speed": 0.35,
+    "offset": 0.002,
+    "contacted": true,
+    "hitSplitter": false,
+    "receipt": {
+      "x": -0.06630223989486694,
+      "y": 0.008906595408916473,
+      "t": 0.17239583333333333,
+      "exit": -1
+    },
+    "catchTime": 0.828124999999993,
+    "pass": true
+  },
+  {
+    "bit": -1,
+    "enabled": true,
+    "hz": 1920,
+    "speed": 0.55,
+    "offset": -0.002,
+    "contacted": true,
+    "hitSplitter": false,
+    "receipt": {
+      "x": -0.062338829040527344,
+      "y": 0.015407632105052471,
+      "t": 0.14739583333333334,
+      "exit": -1
+    },
+    "catchTime": 0.8531249999999916,
+    "pass": true
+  },
+  {
+    "bit": -1,
+    "enabled": true,
+    "hz": 1920,
+    "speed": 0.55,
+    "offset": 0,
+    "contacted": true,
+    "hitSplitter": false,
+    "receipt": {
+      "x": -0.0642055943608284,
+      "y": 0.011333304457366467,
+      "t": 0.1515625,
+      "exit": -1
+    },
+    "catchTime": 0.8489583333333252,
+    "pass": true
+  },
+  {
+    "bit": -1,
+    "enabled": true,
+    "hz": 1920,
+    "speed": 0.55,
+    "offset": 0.002,
+    "contacted": true,
+    "hitSplitter": false,
+    "receipt": {
+      "x": -0.06571512669324875,
+      "y": 0.011727993376553059,
+      "t": 0.15416666666666667,
+      "exit": -1
+    },
+    "catchTime": 0.8463541666666586,
+    "pass": true
+  },
+  {
+    "bit": -1,
+    "enabled": true,
+    "hz": 1920,
+    "speed": 0.75,
+    "offset": -0.002,
+    "contacted": true,
+    "hitSplitter": false,
+    "receipt": {
+      "x": -0.06429386883974075,
+      "y": 0.013781534507870674,
+      "t": 0.13541666666666666,
+      "exit": -1
+    },
+    "catchTime": 0.8651041666666576,
+    "pass": true
+  },
+  {
+    "bit": -1,
+    "enabled": true,
+    "hz": 1920,
+    "speed": 0.75,
+    "offset": 0,
+    "contacted": true,
+    "hitSplitter": false,
+    "receipt": {
+      "x": -0.06384782493114471,
+      "y": 0.013614905066788197,
+      "t": 0.13645833333333332,
+      "exit": -1
+    },
+    "catchTime": 0.864062499999991,
+    "pass": true
+  },
+  {
+    "bit": -1,
+    "enabled": true,
+    "hz": 1920,
+    "speed": 0.75,
+    "offset": 0.002,
+    "contacted": true,
+    "hitSplitter": false,
+    "receipt": {
+      "x": -0.06559677422046661,
+      "y": 0.014239837415516376,
+      "t": 0.13854166666666667,
+      "exit": -1
+    },
+    "catchTime": 0.8619791666666577,
+    "pass": true
+  },
+  {
+    "bit": 1,
+    "enabled": true,
+    "hz": 1920,
+    "speed": 0.35,
+    "offset": -0.002,
+    "contacted": true,
+    "hitSplitter": false,
+    "receipt": {
+      "x": 0.06630223989486694,
+      "y": 0.008906595408916473,
+      "t": 0.17239583333333333,
+      "exit": 1
+    },
+    "catchTime": 0.828124999999993,
+    "pass": true
+  },
+  {
+    "bit": 1,
+    "enabled": true,
+    "hz": 1920,
+    "speed": 0.35,
+    "offset": 0,
+    "contacted": true,
+    "hitSplitter": false,
+    "receipt": {
+      "x": 0.060902953147888184,
+      "y": 0.016220640391111374,
+      "t": 0.16302083333333334,
+      "exit": 1
+    },
+    "catchTime": 0.8374999999999925,
+    "pass": true
+  },
+  {
+    "bit": 1,
+    "enabled": true,
+    "hz": 1920,
+    "speed": 0.35,
+    "offset": 0.002,
+    "contacted": true,
+    "hitSplitter": false,
+    "receipt": {
+      "x": 0.06334434449672699,
+      "y": 0.012517253868281841,
+      "t": 0.16510416666666666,
+      "exit": 1
+    },
+    "catchTime": 0.8354166666666593,
+    "pass": true
+  },
+  {
+    "bit": 1,
+    "enabled": true,
+    "hz": 1920,
+    "speed": 0.55,
+    "offset": -0.002,
+    "contacted": true,
+    "hitSplitter": false,
+    "receipt": {
+      "x": 0.06571512669324875,
+      "y": 0.011727993376553059,
+      "t": 0.15416666666666667,
+      "exit": 1
+    },
+    "catchTime": 0.8463541666666586,
+    "pass": true
+  },
+  {
+    "bit": 1,
+    "enabled": true,
+    "hz": 1920,
+    "speed": 0.55,
+    "offset": 0,
+    "contacted": true,
+    "hitSplitter": false,
+    "receipt": {
+      "x": 0.0642055943608284,
+      "y": 0.011333304457366467,
+      "t": 0.1515625,
+      "exit": 1
+    },
+    "catchTime": 0.8489583333333252,
+    "pass": true
+  },
+  {
+    "bit": 1,
+    "enabled": true,
+    "hz": 1920,
+    "speed": 0.55,
+    "offset": 0.002,
+    "contacted": true,
+    "hitSplitter": false,
+    "receipt": {
+      "x": 0.062338829040527344,
+      "y": 0.015407632105052471,
+      "t": 0.14739583333333334,
+      "exit": 1
+    },
+    "catchTime": 0.8531249999999916,
+    "pass": true
+  },
+  {
+    "bit": 1,
+    "enabled": true,
+    "hz": 1920,
+    "speed": 0.75,
+    "offset": -0.002,
+    "contacted": true,
+    "hitSplitter": false,
+    "receipt": {
+      "x": 0.06559677422046661,
+      "y": 0.014239837415516376,
+      "t": 0.13854166666666667,
+      "exit": 1
+    },
+    "catchTime": 0.8619791666666577,
+    "pass": true
+  },
+  {
+    "bit": 1,
+    "enabled": true,
+    "hz": 1920,
+    "speed": 0.75,
+    "offset": 0,
+    "contacted": true,
+    "hitSplitter": false,
+    "receipt": {
+      "x": 0.06384782493114471,
+      "y": 0.013614905066788197,
+      "t": 0.13645833333333332,
+      "exit": 1
+    },
+    "catchTime": 0.864062499999991,
+    "pass": true
+  },
+  {
+    "bit": 1,
+    "enabled": true,
+    "hz": 1920,
+    "speed": 0.75,
+    "offset": 0.002,
+    "contacted": true,
+    "hitSplitter": false,
+    "receipt": {
+      "x": 0.06429386883974075,
+      "y": 0.013781534507870674,
+      "t": 0.13541666666666666,
+      "exit": 1
+    },
+    "catchTime": 0.8651041666666576,
+    "pass": true
+  },
+  {
+    "bit": -1,
+    "enabled": false,
+    "hz": 1920,
+    "speed": 0.35,
+    "offset": -0.002,
+    "contacted": false,
+    "hitSplitter": true,
+    "receipt": null,
+    "catchTime": 0,
+    "pass": false
+  },
+  {
+    "bit": -1,
+    "enabled": false,
+    "hz": 1920,
+    "speed": 0.35,
+    "offset": 0,
+    "contacted": false,
+    "hitSplitter": true,
+    "receipt": null,
+    "catchTime": 0,
+    "pass": false
+  },
+  {
+    "bit": -1,
+    "enabled": false,
+    "hz": 1920,
+    "speed": 0.35,
+    "offset": 0.002,
+    "contacted": false,
+    "hitSplitter": true,
+    "receipt": null,
+    "catchTime": 0,
+    "pass": false
+  },
+  {
+    "bit": -1,
+    "enabled": false,
+    "hz": 1920,
+    "speed": 0.55,
+    "offset": -0.002,
+    "contacted": false,
+    "hitSplitter": true,
+    "receipt": null,
+    "catchTime": 0,
+    "pass": false
+  },
+  {
+    "bit": -1,
+    "enabled": false,
+    "hz": 1920,
+    "speed": 0.55,
+    "offset": 0,
+    "contacted": false,
+    "hitSplitter": true,
+    "receipt": null,
+    "catchTime": 0,
+    "pass": false
+  },
+  {
+    "bit": -1,
+    "enabled": false,
+    "hz": 1920,
+    "speed": 0.55,
+    "offset": 0.002,
+    "contacted": false,
+    "hitSplitter": true,
+    "receipt": null,
+    "catchTime": 0,
+    "pass": false
+  },
+  {
+    "bit": -1,
+    "enabled": false,
+    "hz": 1920,
+    "speed": 0.75,
+    "offset": -0.002,
+    "contacted": false,
+    "hitSplitter": true,
+    "receipt": null,
+    "catchTime": 0,
+    "pass": false
+  },
+  {
+    "bit": -1,
+    "enabled": false,
+    "hz": 1920,
+    "speed": 0.75,
+    "offset": 0,
+    "contacted": false,
+    "hitSplitter": true,
+    "receipt": null,
+    "catchTime": 0,
+    "pass": false
+  },
+  {
+    "bit": -1,
+    "enabled": false,
+    "hz": 1920,
+    "speed": 0.75,
+    "offset": 0.002,
+    "contacted": false,
+    "hitSplitter": true,
+    "receipt": null,
+    "catchTime": 0,
+    "pass": false
+  },
+  {
+    "bit": 1,
+    "enabled": false,
+    "hz": 1920,
+    "speed": 0.35,
+    "offset": -0.002,
+    "contacted": false,
+    "hitSplitter": true,
+    "receipt": null,
+    "catchTime": 0,
+    "pass": false
+  },
+  {
+    "bit": 1,
+    "enabled": false,
+    "hz": 1920,
+    "speed": 0.35,
+    "offset": 0,
+    "contacted": false,
+    "hitSplitter": true,
+    "receipt": null,
+    "catchTime": 0,
+    "pass": false
+  },
+  {
+    "bit": 1,
+    "enabled": false,
+    "hz": 1920,
+    "speed": 0.35,
+    "offset": 0.002,
+    "contacted": false,
+    "hitSplitter": true,
+    "receipt": null,
+    "catchTime": 0,
+    "pass": false
+  },
+  {
+    "bit": 1,
+    "enabled": false,
+    "hz": 1920,
+    "speed": 0.55,
+    "offset": -0.002,
+    "contacted": false,
+    "hitSplitter": true,
+    "receipt": null,
+    "catchTime": 0,
+    "pass": false
+  },
+  {
+    "bit": 1,
+    "enabled": false,
+    "hz": 1920,
+    "speed": 0.55,
+    "offset": 0,
+    "contacted": false,
+    "hitSplitter": true,
+    "receipt": null,
+    "catchTime": 0,
+    "pass": false
+  },
+  {
+    "bit": 1,
+    "enabled": false,
+    "hz": 1920,
+    "speed": 0.55,
+    "offset": 0.002,
+    "contacted": false,
+    "hitSplitter": true,
+    "receipt": null,
+    "catchTime": 0,
+    "pass": false
+  },
+  {
+    "bit": 1,
+    "enabled": false,
+    "hz": 1920,
+    "speed": 0.75,
+    "offset": -0.002,
+    "contacted": false,
+    "hitSplitter": true,
+    "receipt": null,
+    "catchTime": 0,
+    "pass": false
+  },
+  {
+    "bit": 1,
+    "enabled": false,
+    "hz": 1920,
+    "speed": 0.75,
+    "offset": 0,
+    "contacted": false,
+    "hitSplitter": true,
+    "receipt": null,
+    "catchTime": 0,
+    "pass": false
+  },
+  {
+    "bit": 1,
+    "enabled": false,
+    "hz": 1920,
+    "speed": 0.75,
+    "offset": 0.002,
+    "contacted": false,
+    "hitSplitter": true,
+    "receipt": null,
+    "catchTime": 0,
+    "pass": false
+  },
+  {
+    "bit": -1,
+    "enabled": true,
+    "hz": 3840,
+    "speed": 0.35,
+    "offset": -0.002,
+    "contacted": true,
+    "hitSplitter": false,
+    "receipt": {
+      "x": -0.06895468384027481,
+      "y": 0.008317725732922554,
+      "t": 0.16744791666666667,
+      "exit": -1
+    },
+    "catchTime": 0.8328124999999728,
+    "pass": true
+  },
+  {
+    "bit": -1,
+    "enabled": true,
+    "hz": 3840,
+    "speed": 0.35,
+    "offset": 0,
+    "contacted": true,
+    "hitSplitter": false,
+    "receipt": {
+      "x": -0.062163934111595154,
+      "y": 0.012749706394970417,
+      "t": 0.165625,
+      "exit": -1
+    },
+    "catchTime": 0.8346354166666393,
+    "pass": true
+  },
+  {
+    "bit": -1,
+    "enabled": true,
+    "hz": 3840,
+    "speed": 0.35,
+    "offset": 0.002,
+    "contacted": true,
+    "hitSplitter": false,
+    "receipt": {
+      "x": -0.06434597820043564,
+      "y": 0.011203013360500336,
+      "t": 0.17057291666666666,
+      "exit": -1
+    },
+    "catchTime": 0.8296874999999729,
+    "pass": true
+  },
+  {
+    "bit": -1,
+    "enabled": true,
+    "hz": 3840,
+    "speed": 0.55,
+    "offset": -0.002,
+    "contacted": true,
+    "hitSplitter": false,
+    "receipt": {
+      "x": -0.06163882464170456,
+      "y": 0.016127023845911026,
+      "t": 0.14661458333333333,
+      "exit": -1
+    },
+    "catchTime": 0.8536458333333049,
+    "pass": true
+  },
+  {
+    "bit": -1,
+    "enabled": true,
+    "hz": 3840,
+    "speed": 0.55,
+    "offset": 0,
+    "contacted": true,
+    "hitSplitter": false,
+    "receipt": {
+      "x": -0.06434916704893112,
+      "y": 0.014570478349924088,
+      "t": 0.15026041666666667,
+      "exit": -1
+    },
+    "catchTime": 0.8499999999999718,
+    "pass": true
+  },
+  {
+    "bit": -1,
+    "enabled": true,
+    "hz": 3840,
+    "speed": 0.55,
+    "offset": 0.002,
+    "contacted": true,
+    "hitSplitter": false,
+    "receipt": {
+      "x": -0.06354378163814545,
+      "y": 0.014068585820496082,
+      "t": 0.15286458333333333,
+      "exit": -1
+    },
+    "catchTime": 0.8473958333333053,
+    "pass": true
+  },
+  {
+    "bit": -1,
+    "enabled": true,
+    "hz": 3840,
+    "speed": 0.75,
+    "offset": -0.002,
+    "contacted": true,
+    "hitSplitter": false,
+    "receipt": {
+      "x": -0.06531690806150436,
+      "y": 0.010750127956271172,
+      "t": 0.1375,
+      "exit": -1
+    },
+    "catchTime": 0.8627604166666377,
+    "pass": true
+  },
+  {
+    "bit": -1,
+    "enabled": true,
+    "hz": 3840,
+    "speed": 0.75,
+    "offset": 0,
+    "contacted": true,
+    "hitSplitter": false,
+    "receipt": {
+      "x": -0.06702253222465515,
+      "y": 0.010919732972979546,
+      "t": 0.13958333333333334,
+      "exit": -1
+    },
+    "catchTime": 0.8606770833333045,
+    "pass": true
+  },
+  {
+    "bit": -1,
+    "enabled": true,
+    "hz": 3840,
+    "speed": 0.75,
+    "offset": 0.002,
+    "contacted": true,
+    "hitSplitter": false,
+    "receipt": {
+      "x": -0.06409601867198944,
+      "y": 0.016575748100876808,
+      "t": 0.13671875,
+      "exit": -1
+    },
+    "catchTime": 0.8635416666666377,
+    "pass": true
+  },
+  {
+    "bit": 1,
+    "enabled": true,
+    "hz": 3840,
+    "speed": 0.35,
+    "offset": -0.002,
+    "contacted": true,
+    "hitSplitter": false,
+    "receipt": {
+      "x": 0.06434597820043564,
+      "y": 0.011203013360500336,
+      "t": 0.17057291666666666,
+      "exit": 1
+    },
+    "catchTime": 0.8296874999999729,
+    "pass": true
+  },
+  {
+    "bit": 1,
+    "enabled": true,
+    "hz": 3840,
+    "speed": 0.35,
+    "offset": 0,
+    "contacted": true,
+    "hitSplitter": false,
+    "receipt": {
+      "x": 0.062163934111595154,
+      "y": 0.012749706394970417,
+      "t": 0.165625,
+      "exit": 1
+    },
+    "catchTime": 0.8346354166666393,
+    "pass": true
+  },
+  {
+    "bit": 1,
+    "enabled": true,
+    "hz": 3840,
+    "speed": 0.35,
+    "offset": 0.002,
+    "contacted": true,
+    "hitSplitter": false,
+    "receipt": {
+      "x": 0.06895468384027481,
+      "y": 0.008317725732922554,
+      "t": 0.16744791666666667,
+      "exit": 1
+    },
+    "catchTime": 0.8328124999999728,
+    "pass": true
+  },
+  {
+    "bit": 1,
+    "enabled": true,
+    "hz": 3840,
+    "speed": 0.55,
+    "offset": -0.002,
+    "contacted": true,
+    "hitSplitter": false,
+    "receipt": {
+      "x": 0.06354378163814545,
+      "y": 0.014068585820496082,
+      "t": 0.15286458333333333,
+      "exit": 1
+    },
+    "catchTime": 0.8473958333333053,
+    "pass": true
+  },
+  {
+    "bit": 1,
+    "enabled": true,
+    "hz": 3840,
+    "speed": 0.55,
+    "offset": 0,
+    "contacted": true,
+    "hitSplitter": false,
+    "receipt": {
+      "x": 0.06434916704893112,
+      "y": 0.014570478349924088,
+      "t": 0.15026041666666667,
+      "exit": 1
+    },
+    "catchTime": 0.8499999999999718,
+    "pass": true
+  },
+  {
+    "bit": 1,
+    "enabled": true,
+    "hz": 3840,
+    "speed": 0.55,
+    "offset": 0.002,
+    "contacted": true,
+    "hitSplitter": false,
+    "receipt": {
+      "x": 0.06163882464170456,
+      "y": 0.016127023845911026,
+      "t": 0.14661458333333333,
+      "exit": 1
+    },
+    "catchTime": 0.8536458333333049,
+    "pass": true
+  },
+  {
+    "bit": 1,
+    "enabled": true,
+    "hz": 3840,
+    "speed": 0.75,
+    "offset": -0.002,
+    "contacted": true,
+    "hitSplitter": false,
+    "receipt": {
+      "x": 0.06409601867198944,
+      "y": 0.016575748100876808,
+      "t": 0.13671875,
+      "exit": 1
+    },
+    "catchTime": 0.8635416666666377,
+    "pass": true
+  },
+  {
+    "bit": 1,
+    "enabled": true,
+    "hz": 3840,
+    "speed": 0.75,
+    "offset": 0,
+    "contacted": true,
+    "hitSplitter": false,
+    "receipt": {
+      "x": 0.06702253222465515,
+      "y": 0.010919732972979546,
+      "t": 0.13958333333333334,
+      "exit": 1
+    },
+    "catchTime": 0.8606770833333045,
+    "pass": true
+  },
+  {
+    "bit": 1,
+    "enabled": true,
+    "hz": 3840,
+    "speed": 0.75,
+    "offset": 0.002,
+    "contacted": true,
+    "hitSplitter": false,
+    "receipt": {
+      "x": 0.06531690806150436,
+      "y": 0.010750127956271172,
+      "t": 0.1375,
+      "exit": 1
+    },
+    "catchTime": 0.8627604166666377,
+    "pass": true
+  },
+  {
+    "bit": -1,
+    "enabled": false,
+    "hz": 3840,
+    "speed": 0.35,
+    "offset": -0.002,
+    "contacted": false,
+    "hitSplitter": true,
+    "receipt": null,
+    "catchTime": 0,
+    "pass": false
+  },
+  {
+    "bit": -1,
+    "enabled": false,
+    "hz": 3840,
+    "speed": 0.35,
+    "offset": 0,
+    "contacted": false,
+    "hitSplitter": true,
+    "receipt": null,
+    "catchTime": 0,
+    "pass": false
+  },
+  {
+    "bit": -1,
+    "enabled": false,
+    "hz": 3840,
+    "speed": 0.35,
+    "offset": 0.002,
+    "contacted": false,
+    "hitSplitter": true,
+    "receipt": null,
+    "catchTime": 0,
+    "pass": false
+  },
+  {
+    "bit": -1,
+    "enabled": false,
+    "hz": 3840,
+    "speed": 0.55,
+    "offset": -0.002,
+    "contacted": false,
+    "hitSplitter": true,
+    "receipt": null,
+    "catchTime": 0,
+    "pass": false
+  },
+  {
+    "bit": -1,
+    "enabled": false,
+    "hz": 3840,
+    "speed": 0.55,
+    "offset": 0,
+    "contacted": false,
+    "hitSplitter": true,
+    "receipt": null,
+    "catchTime": 0,
+    "pass": false
+  },
+  {
+    "bit": -1,
+    "enabled": false,
+    "hz": 3840,
+    "speed": 0.55,
+    "offset": 0.002,
+    "contacted": false,
+    "hitSplitter": true,
+    "receipt": null,
+    "catchTime": 0,
+    "pass": false
+  },
+  {
+    "bit": -1,
+    "enabled": false,
+    "hz": 3840,
+    "speed": 0.75,
+    "offset": -0.002,
+    "contacted": false,
+    "hitSplitter": true,
+    "receipt": null,
+    "catchTime": 0,
+    "pass": false
+  },
+  {
+    "bit": -1,
+    "enabled": false,
+    "hz": 3840,
+    "speed": 0.75,
+    "offset": 0,
+    "contacted": false,
+    "hitSplitter": true,
+    "receipt": null,
+    "catchTime": 0,
+    "pass": false
+  },
+  {
+    "bit": -1,
+    "enabled": false,
+    "hz": 3840,
+    "speed": 0.75,
+    "offset": 0.002,
+    "contacted": false,
+    "hitSplitter": true,
+    "receipt": null,
+    "catchTime": 0,
+    "pass": false
+  },
+  {
+    "bit": 1,
+    "enabled": false,
+    "hz": 3840,
+    "speed": 0.35,
+    "offset": -0.002,
+    "contacted": false,
+    "hitSplitter": true,
+    "receipt": null,
+    "catchTime": 0,
+    "pass": false
+  },
+  {
+    "bit": 1,
+    "enabled": false,
+    "hz": 3840,
+    "speed": 0.35,
+    "offset": 0,
+    "contacted": false,
+    "hitSplitter": true,
+    "receipt": null,
+    "catchTime": 0,
+    "pass": false
+  },
+  {
+    "bit": 1,
+    "enabled": false,
+    "hz": 3840,
+    "speed": 0.35,
+    "offset": 0.002,
+    "contacted": false,
+    "hitSplitter": true,
+    "receipt": null,
+    "catchTime": 0,
+    "pass": false
+  },
+  {
+    "bit": 1,
+    "enabled": false,
+    "hz": 3840,
+    "speed": 0.55,
+    "offset": -0.002,
+    "contacted": false,
+    "hitSplitter": true,
+    "receipt": null,
+    "catchTime": 0,
+    "pass": false
+  },
+  {
+    "bit": 1,
+    "enabled": false,
+    "hz": 3840,
+    "speed": 0.55,
+    "offset": 0,
+    "contacted": false,
+    "hitSplitter": true,
+    "receipt": null,
+    "catchTime": 0,
+    "pass": false
+  },
+  {
+    "bit": 1,
+    "enabled": false,
+    "hz": 3840,
+    "speed": 0.55,
+    "offset": 0.002,
+    "contacted": false,
+    "hitSplitter": true,
+    "receipt": null,
+    "catchTime": 0,
+    "pass": false
+  },
+  {
+    "bit": 1,
+    "enabled": false,
+    "hz": 3840,
+    "speed": 0.75,
+    "offset": -0.002,
+    "contacted": false,
+    "hitSplitter": true,
+    "receipt": null,
+    "catchTime": 0,
+    "pass": false
+  },
+  {
+    "bit": 1,
+    "enabled": false,
+    "hz": 3840,
+    "speed": 0.75,
+    "offset": 0,
+    "contacted": false,
+    "hitSplitter": true,
+    "receipt": null,
+    "catchTime": 0,
+    "pass": false
+  },
+  {
+    "bit": 1,
+    "enabled": false,
+    "hz": 3840,
+    "speed": 0.75,
+    "offset": 0.002,
+    "contacted": false,
+    "hitSplitter": true,
+    "receipt": null,
+    "catchTime": 0,
+    "pass": false
+  }
+]
