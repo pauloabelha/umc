@@ -1,6 +1,9 @@
 # Useful items for a Universal Marble Computer
 
-Living inventory, updated 2026-11-18. Start with stock VTech Marble Rush parts and derive the computer from their actual behavior. Set names and contents vary by region. This records useful ingredients, not an established universality proof. The [design proposal](UMC.md) now starts with one toggle, a two-bit counter, and three increments followed by a bypass.
+[December 2026 follow-up](research/shared-toggle/STOCK.md) · Part drawings,
+the modeled lift, the two-inlet switch and the test that distinguishes them.
+
+Inventory of 18 November 2026. Start with stock VTech Marble Rush parts and derive the computer from their actual behavior. Set names and contents vary by region. This records useful ingredients, not an established universality proof. The [design proposal](UMC.md) now starts with one toggle, a two-bit counter, and three increments followed by a bypass.
 
 Evidence labels: **Observed** means reported by the user; **Documented** means described in manufacturer material; **Candidate** means a possible computational use that still needs investigation. Part identification and physical behavior are separate questions.
 
@@ -62,7 +65,7 @@ Wheel pocket count and exact geometry remain unverified. The eight-paddle simula
 
 See [Jumps and control flow](JUMPS.md) for the paper comparison and precise distinctions. Fixed transfers need transport; backward transfers need height restoration. The T-gate selects between two fixed routes while toggling its state. A shared elevator that must return to different destinations needs a mechanically stored selection and a reader, or separate paths. Such writable dispatch is not yet established for our VTech parts.
 
-The new T-gate/elevator lattice loop is executable semantically. The gate drops one level; its proposed footprint is 3 × 3 cells. Footprint and cell pitch are design choices awaiting measurements. Its physical switch is not implemented.
+The new T-gate/elevator lattice loop is executable semantically. The gate drops one level; its proposed footprint is 3 × 3 cells. Footprint and cell pitch are design choices awaiting measurements. For the later one-inlet collision simulation see the [One-Bit Loop](README.md#try-the-loop).
 
 ## What the inventory must eventually support
 

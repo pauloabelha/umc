@@ -12,6 +12,22 @@ that can keep going starts there.
 
 *The marble rounding the bend after the yellow ramp, in CPU physics mode.*
 
+## One marble, two proofs
+
+**The ideal UMC is Turing universal.** In the first construction, the wiring
+and starting port stay fixed. A finite inscription supplies a binary Turing
+machine and its input. In the second, the machine determines the wiring of
+each repeated tape cell. Both Lean proofs follow the marble through the
+switches and establish when it halts and what it leaves on the tape.
+
+[Illustrated paper (PDF)](research/shared-toggle/universality/UMC-Universality.pdf) ·
+[Lean theorems and reproduction](research/shared-toggle/universality/README.md) ·
+[Stock parts and the two-passage test](research/shared-toggle/STOCK.md)
+
+The theorem requires extensible memory and a latch that two paths can flip.
+Whether stock Marble Rush parts can supply that latch and reliable return
+paths remains open. The browser experiments below test smaller mechanisms.
+
 ## Try the loop
 
 1. Open [**Simple Loop**](https://umc-rust.vercel.app/simulator/?component=closed-loop&mode=cpu). Press **Run** and **Follow marble** to see the same marble return to the lift.
@@ -42,8 +58,8 @@ INC/JUMP circuit. Those demos were withdrawn from the public lab. The
 [historical audit](COMPONENT-AUDIT.md) preserves the earlier simulation checks,
 including a [recorded 51-instruction trace](artifacts/machine-cpu-reference.json)
 in the older four-bit model. That trace does not qualify the current geometry
-or establish working register access. A physical instruction machine and
-universality remain open.
+or establish working register access. A physical instruction machine
+remains open.
 
 ## Run locally
 

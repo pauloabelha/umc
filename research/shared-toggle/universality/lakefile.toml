@@ -1,0 +1,30 @@
+name = "UMCUniversality"
+defaultTargets = ["MinskyCell", "FixedNeighbor", "SignedPrefix", "UMCUniversality"]
+leanOptions = { warningAsError = true }
+
+# Build the sibling sources in place. Only the kernel-checked arcs are included.
+[[lean_lib]]
+name = "MinskyCell"
+srcDir = "../minsky-cell-lean"
+globs = ["Core", "Graph", "Fixture", "Arcs.+", "Check"]
+
+[[lean_lib]]
+name = "FixedNeighbor"
+srcDir = "../fixed-neighbor"
+roots = ["Neighbor", "MinskyNeighbor", "Signed"]
+
+[[lean_lib]]
+name = "SignedPrefix"
+srcDir = "../signed-prefix"
+roots = ["Replay", "Prefix", "Capacity", "Witness"]
+
+[[lean_lib]]
+name = "UMCUniversality"
+roots = [
+  "Binary", "BinaryTape", "Book", "CockeMachine", "Codes", "Copy", "Decode",
+  "Deps", "Design", "Direct", "Dispatch", "Drain", "Exact", "ExactMinsky",
+  "Examples", "Fault", "Finish", "Flag", "Footprint", "Full", "Interpret",
+  "Line", "Origin", "Passage", "Paths", "Read", "Reflection", "Select", "Sound",
+  "Tag", "Terminal", "Transfer", "Unbounded", "UniversalRead", "Universality",
+  "Window", "Writers",
+]

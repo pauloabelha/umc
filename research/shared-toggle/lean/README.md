@@ -7,6 +7,16 @@ caller first traverses the other latch's line, then its own switch. It exits
 on its own caller channel labeled by the old common bit. The two latch
 bits disagree during the call but both hold the new bit at its boundary.
 
+## The switch in the full construction
+
+[`Ports.lean`](Ports.lean) proves `UMCFormal.step_primitive` for every
+wiring, port and store of the [two universality proofs](../universality/README.md).
+[`Abelian.lean`](Abelian.lean) proves `SingleInlet.serial_exchange` and
+`SingleInlet.no_implementation`. Independent elements whose output depends
+only on local visit count cannot realize this latch. See the
+[proof and hardware test](../STOCK.md). Both files build with this package,
+which reads `Core.lean` and `Neighbor.lean` from their sibling directories.
+
 ## Reproduce
 
 Use Lean 4.24.0 (pinned in `lean-toolchain`) and Python 3:

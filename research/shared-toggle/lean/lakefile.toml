@@ -4,3 +4,13 @@ defaultTargets = ["UMCFormal"]
 
 [[lean_lib]]
 name = "UMCFormal"
+roots = ["UMCFormal", "Abelian", "Ports"]
+
+# Ports compares the two-inlet primitive to the graph used by both compilers.
+[[lean_lib]]
+name = "Core"
+srcDir = "../minsky-cell-lean"
+
+[[lean_lib]]
+name = "Neighbor"
+srcDir = "../fixed-neighbor"

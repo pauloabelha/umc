@@ -43,7 +43,7 @@ The Turing Tumble paper is the full 39-page arXiv version. Its educator-guide do
 - [Margenstern 2010: railway circuit semantics in section 2](research/margenstern-railway-2010.pdf) — 38 pages; [text](research/margenstern-railway-2010.txt); [source](https://arxiv.org/pdf/1005.4826).
 - [Morita: Reversible Logic Elements with Memory and Their Universality](research/morita-reversible-elements.pdf) — 12 pages; [text](research/morita-reversible-elements.txt); [source](https://arxiv.org/pdf/1309.1264).
 
-## Unavailable downloads
+## Unavailable downloads in November 2026
 
 These attempts did not produce a PDF. Several regional alternatives are included above. See `manifest.json` for individual errors.
 
@@ -54,6 +54,19 @@ These attempts did not produce a PDF. Several regional alternatives are included
 - https://www.vtechkids.com/assets/data/products/%7BC307483F-17EC-46A4-A8D2-B3F07945CBC9%7D/manuals/529600_Marble_Rush_Tip_%26_Swirl_Set.pdf
 - https://www.vtechkids.com/assets/data/products/%7B8C934D64-97DE-466C-B39A-F40339B5AE61%7D/manuals/519400_Marble_Rush_Corkscrew_Rush_Set_IM.pdf
 - https://www.vtechkids.com/assets/data/products/%7B8C934D64-97DE-466C-B39A-F40339B5AE61%7D/manuals/Marble_Rush_Corkscrew_Rush_Set_Challenge_Manual.pdf
+
+## December 2026 link check
+
+On 20 December the seven documents listed above opened as PDFs at the
+following links. The UK URL needed single encoding of the braces.
+These are live links only. The November manifest remains the receipt
+for the files actually archived. See the [stock-parts analysis](../research/shared-toggle/STOCK.md).
+
+- [Magnetic Magic 559803, UK](https://www.vtech.co.uk/assets/data/products/%7BFEA2B4DE-06FB-E01C-E053-0A710467E01C%7D/manuals/559803-Marble-Rush-Magnetic-Magic-instruction-manual-0308-FINAL.pdf)
+- [Sky Elevator 559900](https://www.vtechkids.com/assets/data/products/%7B3FA2933E-8010-4A39-90B0-3AB534A3CFE5%7D/manuals/559900_Marble_Rush_Sky_tower_Set_IM.pdf)
+- [Ultimate 542300, instructions](https://www.vtechtoys.com/assets/data/products/%7BAE1C7AB7-F2A8-4A1A-AA40-CF7E95CCDA62%7D/manuals/542300_IM.pdf) and [build guide](https://www.vtechkids.com/assets/images/default/brands/marblerush/5423_UltimateSet_web_manual-01.pdf)
+- [Tip & Swirl 529600](https://www.vtechkids.com/assets/data/products/%7BC307483F-17EC-46A4-A8D2-B3F07945CBC9%7D/manuals/529600_Marble_Rush_Tip_%26_Swirl_Set.pdf)
+- [Corkscrew Rush 519400, instructions](https://www.vtechkids.com/assets/data/products/%7B8C934D64-97DE-466C-B39A-F40339B5AE61%7D/manuals/519400_Marble_Rush_Corkscrew_Rush_Set_IM.pdf) and [challenge guide](https://www.vtechkids.com/assets/data/products/%7B8C934D64-97DE-466C-B39A-F40339B5AE61%7D/manuals/Marble_Rush_Corkscrew_Rush_Set_Challenge_Manual.pdf)
 
 ## Provenance
 

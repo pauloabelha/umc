@@ -1,6 +1,11 @@
 # UMC — Universal Marble Computer
 
-Design proposal · updated 2026-11-18
+Stock-parts proposal · 18 November 2026
+
+**20 December 2026.** [Two Lean proofs](research/shared-toggle/universality/README.md)
+now establish universality for an ideal machine with a shared two-inlet
+toggle. The one-inlet baseline below is a separate hardware question.
+See the [manual review and exchange test](research/shared-toggle/STOCK.md).
 
 ## Objective and starting point
 
@@ -208,18 +213,24 @@ A replacement may take several mechanical actions per source operation. At compl
 
 ## The universality boundary
 
-Two routes remain worth considering:
+The [fixed construction](research/shared-toggle/universality/Full.lean)
+compiles a binary Turing machine and its input into a finite inscription.
+It passes through a tag system and Minsky's seven-state, four-symbol
+Turing machine. A single reader recovers the state and tape relative to
+the final head. Every halting computation fits on all sufficiently large
+intervals of the line. Running out of space is distinct from halting.
 
-- A counter machine with increment and conditional decrement/zero-test (`DECJZ`), plus suitable extensible counter storage.
-- A finite controller with repeated read/write tape cells, following the broad structure of Pitt's construction.
+The [direct construction](research/shared-toggle/universality/Direct.lean)
+compiles each transition table into the wiring of a repeated tape cell.
+It keeps the absolute head position. Neither construction assumes an
+unbounded integer register or requires a two-counter machine.
 
-We have not selected or realized either complete route. A two-bit wrapping counter does not implement an unbounded integer register. Extending a counter requires handling carry and capacity explicitly. `DECJZ`, general shared memory access, and a universal fixed interpreter remain open.
+Both use a shared bit that two routes can change. An arbitrary network
+of independent gates driven solely by their own visit counts cannot
+realize this interface. The [exchange lemma](research/shared-toggle/STOCK.md)
+suggests a concrete test for a stock mechanism.
 
-The eventual fixed machine should accept program and input encodings through initialization. Early hardwired examples are useful mechanical experiments, but do not yet demonstrate that kind of programmability.
-
-For a universality argument, every simulated instruction must finish correctly, preserve unrelated data, leave admissible conditions for the next instruction, and compose across a repeatable storage design. Each finite computation must fit some sufficiently large member of that uniform family. Capacity exhaustion, jams, and escaped marbles are distinct from a successful halt.
-
-## Current status and progression
+## Stock-parts baseline, November 2026
 
 | Item | Status |
 | --- | --- |

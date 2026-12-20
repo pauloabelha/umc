@@ -9,8 +9,17 @@ completion; stop or amend prospectively if evidence rules out a design.
 | 1 | Blind inlet both changes the shared bit and releases the ball | Nominal collector-only change passed 52/52 and 4/4 holds. Discrete 3×3 tolerance screen passed 468/468. Preserve this result; the main test advances to #2, not blanket tolerance. |
 | 2 | The same marble can be used again | Both nominal blind lanes dock; one clearanced nominal tandem reaches its upper exit only with a solid bridge. Close the residual height and route to an actual reader without reinsertion, preserving the retained bit. Require an interrupted-return control and distinguish one subsequent read from a repeated closed cycle. |
 | 3 | A compact organization can use this part | Prototype an addressed read with return to a common controller followed by same-address write-back. Hold both address and caller physically until write completes; cut one path and deliberately repeat the caller. Compare pieces, space and energy with the replicated 7×4 cell; no stock claim for custom parts. |
-| 4 | End-to-end ideal proof | Establish a concrete tape representation invariant through one full Minsky 2-tag cycle using the literal pinned transition table, then compose it with the final-pass and q3 scan lemmas. Prove effective source inscription and general decoding separately. |
+| 4 | End-to-end ideal proof completed | [Two Lean constructions](universality/README.md) now cover initialization, execution, halt reflection, divergence and readout. Reproduce independently and test the [shared-switch requirement](STOCK.md) on candidate hardware. |
 | 5 | A child-built finite example matches the proof | Freeze age, adult-help, part and size budgets before construction. Rebuild from drawings; count attempts, jams, parts, and explainable decisions. Run two programs on identical input and one program on distinct inputs without rewiring. |
+
+The [counter experiment](counter-first-return-taper/README.md) demonstrated
+one autonomous return in a separate simulation fixture. Priority 2 still
+requires the shared two-inlet mechanism to feed an actual reader.
+
+## Experiment history
+
+These entries preserve the next steps proposed at the time of each test.
+The table above records which questions are still open.
 
 Do not retune the crossed-cheek holes, the captive pocket extractor, or
 the static 1,666-site flat cell just to show progress. Their useful

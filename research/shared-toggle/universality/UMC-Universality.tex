@@ -1,0 +1,789 @@
+% Compile twice with XeLaTeX. All figures are original vector drawings.
+\documentclass[11pt]{article}
+\usepackage[paperwidth=210mm,paperheight=282mm,left=28mm,right=28mm,top=24mm,bottom=23mm,headheight=24pt,headsep=10pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,fontspec,tikz,fancyhdr,hyperref}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\defaultfontfeatures{Ligatures=TeX}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{Latin Modern Sans}}
+\IfFontExistsTF{DM Mono}{\setmonofont{DM Mono}[Scale=0.85]}{\setmonofont{Latin Modern Mono}[Scale=0.94]}
+\definecolor{ink}{HTML}{132E3C}
+\definecolor{body}{HTML}{152735}
+\definecolor{cool}{HTML}{006F70}
+\definecolor{light}{HTML}{E6F4F1}
+\definecolor{slate}{HTML}{445D6B}
+\definecolor{wire}{HTML}{8299A1}
+\definecolor{fog}{HTML}{F0F4F5}
+\definecolor{hair}{HTML}{BDCED1}
+\definecolor{amber}{HTML}{AC441E}
+\definecolor{blush}{HTML}{FCEBDF}
+\hypersetup{colorlinks=true,urlcolor=cool,linkcolor=cool,pdftitle={One Marble, Two Proofs},pdfauthor={Universal Marble Computer project},pdfsubject={A fixed interpreter and a direct compiler for the Universal Marble Computer}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus .4pt minus .4pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\emergencystretch}{1.2em}
+\renewcommand{\baselinestretch}{1.045}
+\pagestyle{fancy}\fancyhf{}
+\newcommand{\runhead}{}
+\newcommand{\capfont}{\sffamily\fontsize{9.25}{12}\selectfont}
+\newcommand{\smallhead}{\sffamily\bfseries\fontsize{8.2}{10}\selectfont\addfontfeatures{LetterSpace=7}}
+\fancyhead[L]{{\smallhead\color{cool}UNIVERSAL MARBLE COMPUTER}}
+\fancyhead[R]{{\capfont\color{slate}\runhead}}
+\fancyfoot[L]{{\capfont\color{slate}One Marble, Two Proofs\quad\textcolor{wire}{/}\quad Research manuscript\enspace$\cdot$\enspace December 2026}}
+\fancyfoot[R]{{\sffamily\bfseries\color{ink}\thepage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{hair}\leaders\hrule height .5pt\hfill}}
+\newcommand{\sect}[3]{\clearpage\renewcommand{\runhead}{#3}\pdfbookmark[1]{#2}{s#1}%
+{\smallhead\color{cool}#1\enspace /\enspace #3}\par\vspace{1pt}%
+{\fontsize{23}{26}\selectfont\bfseries\color{ink}#2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\addvspace{7pt}{\sffamily\bfseries\fontsize{12}{14}\selectfont\color{ink}#1}\par\nobreak\vspace{-2pt}}
+\newcommand{\fig}[2]{\par\nobreak\vspace{-1pt}{\capfont\color{slate}\textbf{\textcolor{cool}{Figure #1.}}\enspace#2\par}}
+\newcommand{\tab}[2]{\par\nobreak\vspace{-1pt}{\capfont\color{slate}\textbf{\textcolor{cool}{Table #1.}}\enspace#2\par}}
+\newcommand{\lead}[1]{\textcolor{cool}{\textsf{\textbf{#1}}}}
+\newcommand{\key}[1]{\textcolor{cool}{\texttt{#1}}}
+\newcommand{\fin}{\unskip\nobreak\hfill\ensuremath{\square}}
+\newcommand{\q}[1]{q_{#1}}
+\newcommand{\bit}[1]{\mathsf{#1}}
+\newcommand{\ok}{\mathsf{halt}}
+\newcommand{\ready}{\mathcal{R}}
+\newcommand{\src}{\mathsf{M}}
+\newcommand{\bd}{\mathsf{B}}
+\newcommand{\panel}[1]{\par\vspace{3pt}\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{light}{\begin{minipage}{\dimexpr\linewidth-18pt\relax}\color{ink}#1\end{minipage}}\par\endgroup\vspace{3pt}}
+\newcommand{\plotstart}{\par\begingroup\centering\begin{tikzpicture}[x=1pt,y=1pt,>=Stealth,every node/.style={font=\sffamily\small,text=ink,inner sep=2pt},track/.style={line width=1pt,draw=slate,-{Stealth[length=5pt]}},active/.style={line width=1.65pt,draw=cool,-{Stealth[length=6pt]}},fault/.style={line width=1.45pt,draw=amber,-{Stealth[length=6pt]}}]}
+\newcommand{\plotend}{\end{tikzpicture}\par\endgroup}
+\newcommand{\orb}[2]{\fill[amber] (#1,#2) circle (4.2pt);\fill[white] (#1-1.15,#2+1.35) circle (1.15pt);}
+\newcommand{\tinylabel}[3]{\node[font=\sffamily\fontsize{8.3}{10}\selectfont,text=slate] at (#1,#2){#3};}
+\begin{document}\color{body}
+\renewcommand{\runhead}{Theory of computation}
+\pdfbookmark[1]{One Marble, Two Proofs}{title}
+\vspace*{3pt}
+{\fontsize{32}{35}\selectfont\bfseries\color{ink}One Marble, Two Proofs\par}
+{\fontsize{15.2}{19}\selectfont\itshape\color{cool}Turing universality for a line of binary switches\par}
+\vspace{6pt}
+{\capfont\color{slate}Universal Marble Computer project\hfill\href{https://github.com/pauloabelha/umc/tree/321bb4a1b595c6152452d34c6d5195d9fde00478}{Construction 321bb4a}\quad$\cdot$\quad Lean 4.24.0}
+\par\vspace{8pt}
+\begingroup\leftskip=13pt\rightskip=13pt\fontsize{10.45}{13.3}\selectfont
+\textbf{Abstract.} A single marble enters a line of binary switches at a fixed port. We prove in Lean that a finite inscription suffices to simulate any deterministic binary Turing machine on finite input. The wiring never changes. We compile the source machine into a deletion-two tag system, interpret its rules on Minsky's seven-state machine and verify all 28 cases on the switch graph. A common reader recovers the final state and the entire tape relative to the head. Every halting computation fits on some finite interval. A second proof compiles the transition table directly into a cell with $20n+1$ switches for $n$ states. In each construction the marble halts exactly when the source halts. Our model specifies the routing of an ideal token.\par\endgroup
+\vspace{7pt}
+\sub{Where is the finite control?}
+Consider a marble arriving at a cell that stores $y$. If it enters through the second door, it must write $0$ and leave to the left. Through the third door it must leave the $y$ alone and also go left. How can the adjoining cell tell which transition just took place?
+
+\plotstart
+\foreach \x/\name in {102/{i-1},214/i,326/{i+1}}{
+ \node[font=\small] at (\x,101){$\name$};}
+\foreach \y in {73,17}{
+ \foreach \x in {102,214,326}{
+  \draw[hair,line width=.75pt,fill=fog,rounded corners=2pt] (\x-38,\y-15) rectangle (\x+38,\y+15);
+ }
+ \draw[hair,line width=1pt] (30,\y)--(64,\y) (140,\y)--(176,\y) (252,\y)--(288,\y) (364,\y)--(398,\y);
+ \foreach \x in {24,404}{\node at (\x,\y){$\cdots$};}
+}
+\foreach \x/\y/\sym in {102/73/1,214/73/y,326/73/y,102/17/1,214/17/0,326/17/y}{
+ \node[font=\large] at (\x,\y){$\sym$};}
+\draw[cool,line width=1.1pt,rounded corners=2pt] (176,58) rectangle (252,88);
+\draw[cool,line width=1.1pt,rounded corners=2pt] (64,2) rectangle (140,32);
+\draw[active] (188,58) to[out=-90,in=90] (118,32);
+\orb{188}{82}\orb{118}{25}
+\node[anchor=east,text=amber] at (175,84){$q_2$};
+\node[anchor=east,text=amber] at (62,26){$q_1$};
+\node[anchor=west,text=cool,font=\bfseries\sffamily\small] at (204,45){write 0, move left};
+\tinylabel{382}{90}{before}\tinylabel{382}{34}{after}
+\plotend
+\fig{1}{Two snapshots of one token. Its cell gives the head position. Its entrance gives the control state. Here it travels from entrance $q_2$ of cell $i$ to entrance $q_1$ of cell $i-1$.}
+
+The answer lies in the destination of the wire. The first path ends at entrance $q_1$ of the left neighbor, the second at $q_3$. The token need carry no mark. Once it arrives, the next cell can use its own switches to continue the computation.
+
+We call the resulting family the \emph{Universal Marble Computer} (UMC). A marble in this paper is an ideal token. Its motion consists of discrete passages on directed wires. The distinction between such a passage and the motion of a steel ball will matter at the end.
+
+\sub{Two precedents}
+In Pitt's first Turing Tumble construction [1, Thm.~5.4], every second intercepted ball marks a simulated step. Our checkpoint is a cell entrance. We use the shared switches of Ani et al. [2, Figs.~12 and~15] to repeat the same transition logic at every address. For the shorter proof, read Section~1 and the duplicator in Section~2, then go straight to Section~13.
+
+\sect{01}{A switch with two entrances}{The primitive}
+Each site stores one bit $b$. It has a switch entrance $S$ and a line entrance $L$. Both complement the bit. At $S$ the old bit selects the exit. At $L$ the marble takes the same exit regardless of the bit. This is the toggle switch with toggle line of Ani et al.~[2]. We call the line \emph{blind}.
+
+\plotstart
+\foreach \x/\b in {0/0,218/1}{
+ \begin{scope}[shift={(\x,0)}]
+ \draw[hair,fill=fog,rounded corners=4pt] (40,10) rectangle (155,100);
+ \node at (17,75){$S$}; \node at (17,28){$L$};
+ \draw[active] (28,75)--(72,75);
+ \draw[wire,thick] (72,75)--(113,90)--(170,90) (72,75)--(113,60)--(170,60);
+ \ifnum\b=0 \draw[active] (72,75)--(113,90)--(170,90);
+ \else \draw[active] (72,75)--(113,60)--(170,60);\fi
+ \draw[draw=slate,line width=1.6pt,-{Stealth[length=5pt]}] (28,28)--(170,28);
+ \draw[wire,dashed] (72,75)--(72,28);
+ \fill[white] (72,50) circle (9pt); \draw[ink] (72,50) circle (9pt);
+ \node at (72,50){$\b$};
+ \node at (184,90){$S_0$};\node at (184,60){$S_1$};\node at (184,28){$L'$};
+ \node[text=cool,font=\sffamily\bfseries\small] at (97,115){\ifnum\b=0 $0\to1$\else $1\to0$\fi};
+ \end{scope}}
+\plotend
+\fig{2}{The two starting states of one switch. Each panel shows the two possible entrances. Only one is used on a visit. The dashed line indicates a shared bit.}
+
+Number the sites from zero. Write $p=2j$ for the switch entrance at site $j$, and $p=2j+1$ for its blind entrance. Each of the three outlets has one fixed destination $W(j,r)$. For a bank of bits $B$, the entire rule is
+\[
+ (p,B)\longmapsto\bigl(W(j,r),\, B[j\gets 1-B(j)]\bigr),
+ \qquad r=\begin{cases} B(j)&p\text{ even},\\2&p\text{ odd}.\end{cases}
+\]
+The bank belongs to the cell. The marble's location is its only state.
+
+\sub{How two entrances can share a bit}
+Suppose that a marble arriving from either of two callers must report the old bit \emph{to that caller}, then complement the bit. Start two sites $U,V$ equal. To call from $A$, use the blind line of $V$ followed by the switch of $U$. For $B$, reverse their roles.
+
+\plotstart
+\foreach \y/\name/\first/\second/\out in {56/A/V/U/A,12/B/U/V/B}{
+\node at (13,\y){$\name$};
+\draw[active] (26,\y)--(70,\y);
+\draw[fill=light,draw=cool,rounded corners=2pt] (71,\y-13) rectangle (176,\y+13);
+\node at (123,\y){blind at $\first$};
+\draw[active] (176,\y)--(229,\y);
+\draw[fill=fog,draw=slate,rounded corners=2pt] (230,\y-13) rectangle (335,\y+13);
+\node at (282,\y){switch at $\second$};
+\draw[track] (335,\y)--(362,\y)--(381,\y+10)--(396,\y+10);
+\draw[track] (362,\y)--(381,\y-10)--(396,\y-10);
+\node at (411,\y+10){$\out_0$};\node at (411,\y-10){$\out_1$};}
+\plotend
+\fig{3}{Two routes through the same two sites. The letters $U,V$ identify the two sites in both paths. The second site on each path still holds the original bit.}
+
+\lead{Pair lemma.} If both sites hold $b$ on entry, the marble reaches the calling side's exit labeled $b$, and both sites now hold $1-b$.
+
+\emph{Proof.} The first visit changes exactly the site the second visit does not inspect. The second visit therefore branches on $b$ and completes the update. Equality holds again before the next call, even if the caller repeats.\fin
+
+\sect{02}{Building a tape cell}{Construction}
+A single cell must serve seven incoming states. Once the arriving marble has learned the high bit, it still needs to remember which question to ask of the low bit. We carry that information by giving the low bit fourteen entrances, one for each pair $(q,h)$.
+
+\plotstart
+\draw[draw=hair,fill=fog,rounded corners=4pt] (55,6) rectangle (367,127);
+\node at (24,73){$q_2$};
+\draw[active] (38,73)--(78,73);
+\draw[draw=cool,fill=white,rounded corners=2pt] (79,31) rectangle (139,107);
+\draw[draw=cool,fill=white,rounded corners=2pt] (198,31) rectangle (258,107);
+\node at (109,82){high};\node at (109,60){$h=0$};
+\node at (228,82){low};\node at (228,60){$l=1$};
+\draw[active] (139,87)--(198,87);
+\draw[wire,line width=.85pt] (139,51)--(198,51);
+\tinylabel{168}{99}{$(q_2,0)$}\tinylabel{168}{40}{$(q_2,1)$}
+\draw[draw=cool,fill=light,rounded corners=2pt] (295,29) rectangle (351,59);
+\node at (323,44){flip $l$};
+\draw[active] (258,51)--(274,51)--(274,44)--(295,44);
+\draw[active] (351,44)--(391,44);
+\node at (404,44){$L_1$};
+\draw[wire,dashed] (258,87)--(346,87);
+\tinylabel{309}{99}{other routes}
+\tinylabel{109}{17}{7 inputs}\tinylabel{228}{17}{14 inputs}
+\orb{64}{73}
+\plotend
+\fig{4}{One path through the cell, with other paths suppressed. From $q_2$ on $y=01$, the high and low reads select a blind flip of the low bit. The exit $L_1$ leads to $q_1$ in the left neighbor.}
+
+\sub{Making additional blind lines}
+Use the pair of Fig.~3 as a switch together with a blind line by joining the two answers of the second caller. To provide two separate ways of using a path $P$ that has a common return, introduce a fresh pair storing $1$. Call its two inputs $C,D$ and wire them as follows.
+\[
+ P\to C,\quad C_1\to D,\quad D_1\to P,\quad
+ D_0\to\text{first return},\quad C_0\to\text{second return}.
+\]
+The first route is $P,C_1,D_0$. The second is $D_1,P,C_0$. Each uses $P$ once and leaves the pair at $1$. This is the edge duplicator of [2, Fig.~12]. Iterating it gives one switch and $m$ blind lines at a cost of $2+2(m-1)=2m$ sites.
+
+\sub{Reading without changing the stored value}
+For $n$ readers make $n$ equal copies of this group. Reader $j$ blindly flips all other groups, then switches on group $j$. All groups now hold the complement. A private path for the selected answer flips every group back. A write that toggles the bit simply visits all groups once by their blind lines.
+
+Each group needs $n-1$ lines for other readers, $2n$ to restore answers and $k$ for distinct write paths. Thus $m=3n-1+k$. Write the high bit first if it changes. Its flip paths must distinguish the destination and whether a low flip remains. Table~1 gives three possibilities, $(L_3,\mathrm{yes})$, $(R_2,\mathrm{yes})$ and $(R_6,\mathrm{no})$. Low flips need only distinguish their seven destinations. The two banks therefore require
+\[
+ 2\cdot7\cdot23+2\cdot14\cdot48=322+1{,}344=1{,}666
+\]
+sites. We check the resulting wiring directly, so the proof is independent of the correctness of the generator.
+
+
+\sect{03}{What must a cell return?}{Local correctness}
+Write $\Sigma=\{0,y,1,A\}$, in that order, with codes $00,01,10,11$. Let $\ready(a)$ denote the complete \emph{ready bank} for symbol $a$. Fourteen sites store its high bit, twenty-eight its low bit, and the other 1,624 sites are set to one. A readout $D$ looks only at sites 0 and 322, numbered from zero. Thus $D(\ready(a))=a$. The converse fails.
+
+\sub{The reference table}
+Each entry below gives the symbol to write, the direction of motion and the next state. For example, $0L1$ writes $0$ and enters $q_1$ on the left. We append the measured number of primitive visits in smaller type. The sole halt preserves the symbol under the head.
+
+\newcommand{\act}[2]{\makebox[30pt][l]{$#1$}{\sffamily\fontsize{8.5}{10}\selectfont\color{slate}#2}}
+\begingroup\centering\renewcommand{\arraystretch}{1.24}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+\textsf{State}&\textsf{Port}&\multicolumn{1}{c}{$0$}&\multicolumn{1}{c}{$y$}&\multicolumn{1}{c}{$1$}&\multicolumn{1}{c}{$A$}\\
+\midrule
+$q_1$&137&\act{0L1}{832}&\act{0L1}{1196}&\act{1L2}{832}&\act{1L1}{1252}\\
+$q_2$&45&\act{yR2}{1252}&\act{\color{cool}0L1}{1252}&\act{AR2}{1280}&\act{yR6}{1070}\\
+$q_3$&5&\act{\color{amber}\ok}{916}&\act{yL3}{916}&\act{AL3}{1280}&\act{1L4}{1280}\\
+$q_4$&49&\act{yR5}{1280}&\act{yL4}{916}&\act{1L7}{916}&\act{1L4}{1280}\\
+$q_5$&25&\act{yL3}{1280}&\act{yR5}{916}&\act{AR5}{1280}&\act{1R5}{1280}\\
+$q_6$&53&\act{AL3}{1434}&\act{yR6}{916}&\act{AR6}{1280}&\act{1R6}{1280}\\
+$q_7$&13&\act{yR6}{1280}&\act{0R7}{1280}&\act{1R7}{916}&\act{0R2}{1434}\\
+\bottomrule
+\end{tabular*}\par\endgroup
+\tab{1}{The 28 cases of Minsky [3, Table 14.8-1], transposed and with unchanged states written explicitly. A separate traversal of the serialized graph supplies the visit counts.}
+
+\sub{A finite proof of the local contract}
+\lead{Lemma 1.} From the inlet of $q$ and bank $\ready(a)$, the marble first exits at the prescribed connector, within 1,500 primitive visits, leaving exactly $\ready(a')$ for the prescribed symbol $a'$.
+
+\emph{Proof.} For each entry execute the rule of Section 1 until the first port numbered at least 3,332. If no such port is reached by visit 1,500, the check fails. Otherwise compare the port and the entire resulting bank with the prescribed pair. All 28 equalities reduce to true in Lean's kernel. Structural induction on the bit tree turns the Boolean comparison into equality. Finally $4(q-1)+j$ ranges over $0,\ldots,27$ as $q$ ranges from 1 to 7 and the symbol index $j$ from 0 to 3. This exhausts the domain.\fin
+
+The specification table is used to check the answer. The path itself uses only the three fixed destinations at each site. As a cross-check, the 28 traversals together use 32,326 visits and exercise all 4,998 indexed outlets. The formal bound is 1,500. The largest count in Table 1 is 1,434.
+
+\sub{Why twenty-eight cases suffice}
+Imagine returning to a cell after a million intervening moves. If it last stored $A$, Lemma~1 says that it is in precisely the state of a fresh cell loaded with $A$. The path cannot distinguish these two histories. This is what permits a finite check to serve an unbounded computation.
+
+\sect{04}{A fault that waits six moves}{Why restoration matters}
+The last visit of the $q_2,y$ path seems dispensable. The marble is about to leave for $L_1$, and the 42 sites carrying the symbol already agree on $0$. The remaining visit changes a single auxiliary. What happens if we omit it?
+
+\plotstart
+\node at (26,33){$\cdots$};
+\draw[track] (44,33)--(74,33);
+\foreach \x/\p in {101/3319,214/3316,327/3332}{
+ \draw[draw=slate,fill=fog,rounded corners=2pt] (\x-26,20) rectangle (\x+26,46);
+ \node at (\x,33){\p};}
+\draw[active] (127,33)--(188,33);
+\draw[active] (240,33)--(301,33);
+\draw[active] (353,33)--(395,33);
+\node at (411,33){$L_1$};
+\draw[fault] (101,46) to[out=65,in=115] (327,46);
+\node[fill=white,text=amber,font=\sffamily\small] at (214,86){one-time bypass};
+\tinylabel{101}{8}{blind line}\tinylabel{214}{8}{restore site 1658}\tinylabel{327}{8}{exit}
+\plotend
+\fig{5}{Ports on the final approach. Once, after the flip at port 3319, send the marble directly to 3332. The bypass leaves site 1658 at zero. All subsequent steps use the original graph.}
+
+Start in $q_2$ at address $0$ with $0,1,y,y$ at addresses $-2,-1,0,1$ and blanks elsewhere. The two runs below have the same visible configuration after every one of the first six moves, despite the missing visit.
+
+\begingroup\centering\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}clccrr@{}}
+\toprule
+\textsf{Move}&\textsf{Read}&\textsf{Head after}&\textsf{Tape after}&\textsf{Intact visits}&\textsf{Faulty visits}\\
+\midrule
+1&$q_2,y$&$-1,\ q_1$&$010y$&1,252&\textcolor{amber}{1,251}\\
+2&$q_1,1$&$-2,\ q_2$&$010y$&832&832\\
+3&$q_2,0$&$-1,\ q_2$&$y10y$&1,252&1,252\\
+4&$q_2,1$&$0,\ q_2$&$yA0y$&1,280&1,280\\
+5&$q_2,0$&$1,\ q_2$&$yAyy$&1,252&1,252\\
+6&$q_2,y$&$0,\ q_1$&$yAy0$&1,252&1,252\\
+7&$q_1,y$&$-1,\ q_1$&$yA00$&1,196&\textcolor{amber}{no exit}\\
+\bottomrule
+\end{tabular*}\par\endgroup
+\tab{2}{Addresses increase from left to right. The final row's head and tape describe only the intact run. The faulty bank at address zero differs at exactly one site through row 6.}
+
+\lead{Proposition 2.} On the seventh call the damaged cell never returns.
+
+\emph{Proof.} Count from zero on entry to the cell. After 1,170 visits the marble is at port 3317. After 52 more visits it is there again with exactly the same bank. The local checker makes exits absorbing, so there was no earlier exit. The rule is deterministic. Induction now gives the same internal state at every time $1170+52n$. These times exceed every finite budget.\fin
+
+Lean proves this recurrence and the absence of an exit for every budget. The separate replay checks the complete seven-row experiment. The faulty run violates the ready-bank hypothesis of Lemma 1. It shows precisely why checking only the symbol and the destination would be insufficient.
+
+
+\sect{05}{From one cell to a computation}{Simulation}
+A configuration $c=(h,q,t)$ consists of an integer address, a control state and a tape $t\colon\mathbb Z\to\Sigma$. A move of $\src$ applies Table~1 to $(q,t(h))$, writes at $h$ and enters the prescribed state one place to the left or right. At $(q_3,0)$ the machine stops with the tape unchanged.
+
+Place a copy of the cell at every integer. In order, ports 3332 through 3341 lead to
+\[
+ L_1,\ L_2,\ L_3,\ L_4,\ L_7,\ R_2,\ R_5,\ R_6,\ R_7,\ \ok .
+\]
+Here $L_j$ leads directly to inlet $q_j$ one cell to the left, and similarly for $R_j$. On a finite interval, divert outward wires to separate left and right overflow sinks. A final visit still flips its switch. None of the three sinks has a successor.
+
+\sub{The invariant at arrival}
+Write $E(c)$ for a marble at inlet $q$ of cell $h$ with \emph{every} installed cell $i$ in state $\ready(t(i))$. The condition applies at a cell entrance. Halfway through a read, even two copies of the same bit can disagree.
+
+\plotstart
+\node at (83,81){$c$};
+\node at (337,81){$c'$};
+\node at (83,14){$E(c)$};
+\node at (337,14){$E(c')$};
+\draw[track] (105,81)--(315,81);
+\draw[track] (83,69)--(83,27);
+\draw[track] (337,69)--(337,27);
+\draw[active] (105,14)--(315,14);
+\node[fill=white] at (210,81){one table move};
+\node[fill=white,text=cool] at (210,14){$k$ switch visits};
+\tinylabel{52}{49}{encode}\tinylabel{368}{49}{encode}
+\node[text=slate] at (210,48){$1\le k\le 1{,}500$};
+\plotend
+\fig{6}{A move that stays on the board. Once the starting banks are set, the lower path runs entirely on fixed wires. Both routes give the same position and every bit of the same store.}
+
+\lead{Lemma 3 (one transaction).} The diagram commutes. For a halt or outward move the corresponding sink replaces the lower right corner, with the prescribed write complete.
+
+\emph{Proof.} Up to its first exit the local path in Lemma~1 is unchanged by the choice of destination beyond that exit. Every visited switch belongs to cell $h$. Its bank becomes $\ready(t'(h))$, and all other banks remain ready for their old symbols. The last wire supplies precisely the position claimed.\fin
+
+\lead{Lemma 4 (reflection).} Every primitive path from $E(c)$ to the halt sink comes from a halting table run. On a finite board this run stays inside the board.
+
+\emph{Proof.} Compare the path with the first transaction of Lemma~3. They agree as far as the shorter one goes, since a switch has a unique next move. The path to halt cannot be shorter, for then the transaction would continue from a sink. Cancel the transaction. A halt leaves an empty remainder. An overflow cannot lead to halt. In the remaining case apply induction to the strictly shorter path from $E(c')$.\fin
+
+\sect{06}{How much tape is enough?}{Exact correspondence}
+A start $a$ specifies the head, the inlet and an inscription in a finite interval. Unspecified cells contain $0$. In particular, an unused cell starts with the full bank $\ready(0)$, including its auxiliary ones. Call a finite integer interval \emph{admissible} if it contains the initial head and the inscription interval.
+
+Write $\src(a)\downarrow Y$ if the table halts with tape $Y$. Write $\mathsf U(a)\downarrow Y$ for the infinite line and $\bd_I(a)\downarrow Y$ for a board on an admissible interval $I$. In both cases the marble must actually reach the halt sink. Read $D$ at each cell and extend finite tapes by $0$ on both sides.
+
+\panel{\lead{Theorem 5 (exact simulation).} For every finite start $a$ and every tape $Y$,
+\[
+\begin{aligned}
+ \src(a)\downarrow Y
+ &\iff \mathsf U(a)\downarrow Y\\
+ &\iff \exists I\quad \bd_I(a)\downarrow Y\\
+ &\iff \exists I_0\;\;\forall I\supseteq I_0\quad \bd_I(a)\downarrow Y .
+\end{aligned}
+\]
+After $n$ ordinary moves a halt costs one further transaction. The total number $K$ of primitive visits satisfies $n+1\le K\le 1{,}500(n+1)$.}
+
+\emph{Proof.} Concatenate the transactions of Lemma~3, including the halt. Their positive lengths give the two bounds by addition. Reading the ready banks recovers $Y$ pointwise. Lemma~4 proves the converse on the line.
+
+The initial inscription and the $n+1$ head positions lie in a finite interval $I_0$. Every larger board replays the same transactions. Outside the board the tape started blank and was never written, so the extended readout is exact. Conversely, even one successful board gives a table run by Lemma~4. This closes the chain.\fin
+
+\sub{Can two boards disagree?}
+If a board on $I$ succeeds, the reflected run stays in $I$ and therefore succeeds on every extension of $I$. Now suppose two boards succeed, one on $I$ and one on $J$. Extend both to the smallest interval containing their union. The same initial state on this board has only one path to a sink. The results coincide.
+
+\plotstart
+\foreach \x in {52,92,...,372}{\draw[hair] (\x,3)--(\x,61);}
+\draw[cool,line width=4pt] (52,52)--(252,52);
+\draw[amber,line width=4pt] (132,31)--(372,31);
+\draw[slate,line width=4pt] (52,10)--(372,10);
+\node at (29,52){$I$};\node at (29,31){$J$};\node at (29,10){$J^*$};
+\tinylabel{311}{51}{first board}\tinylabel{89}{31}{second board}
+\plotend
+\fig{7}{Neither interval contains the other. Both computations can be compared on their common extension $J^*$.}
+
+\lead{Divergence.} If the table never halts, its first $k$ moves yield at least $k$ visits on the line. Truncate to exactly $k$. Conversely, a halt after $K$ visits rules out even a path of length $K+1$ by determinism. Thus nontermination is equivalent to the existence of primitive paths of every finite length on the line.
+
+
+\sect{07}{One entrance for every program}{Universality}
+Let $Q=\{0,\ldots,n-1\}$. A program $P$ assigns to each $(q,b)\in Q\times\{0,1\}$ either a halt or a triple consisting of a bit to write, a direction and a next state. A configuration $x$ specifies the current state, an integer head position and a binary tape on $\mathbb Z$. Initially all ones lie within some given finite radius of the head. Zero is blank.
+
+\plotstart
+\foreach \x/\toptext/\bottext in {61/{program $P$}/{input $x$},212/{initial tape}/{of $\src$},365/{ready banks}/{of $\mathsf U$}}{
+\draw[hair,fill=fog,rounded corners=2pt] (\x-53,52) rectangle (\x+53,95);
+\node at (\x,81){\toptext};\node at (\x,65){\bottext};}
+\draw[track] (114,73)--(159,73);\draw[active] (265,73)--(312,73);
+\tinylabel{136}{87}{$e$}\tinylabel{288}{87}{$E$}
+\draw[track] (212,52)--(212,18);\draw[active] (365,52)--(365,18);
+\tinylabel{164}{37}{table moves}\tinylabel{318}{37}{switch visits}
+\node at (61,9){answer $z$};
+\node at (212,9){tape $Y$};\node at (365,9){final banks};
+\draw[track] (181,9)--(94,9);\draw[active] (324,9)--(243,9);
+\tinylabel{137}{21}{$d$}\tinylabel{285}{21}{$D$}
+\plotend
+\fig{8}{The upper row loads the program and configuration, the lower row recovers the answer. The functions $E,D$ were verified in Sections 3--6. We now construct $e,d$ and prove that the outer path gives precisely the source computation.}
+
+\panel{\lead{Theorem 6 (fixed interpreter).} There is a single line of cells, a finite loading procedure $e$ and a single reader $d$ with the following properties for all $P,x$. Start the marble at port 13 of cell zero. Then
+\[
+\begin{aligned}
+ P(x)\downarrow &\iff \exists Y\quad\mathsf U(e(P,x))\downarrow Y,\\
+ P(x)\downarrow z &\iff \exists Y\quad\mathsf U(e(P,x))\downarrow Y\ \land\ d(Y)=z .
+\end{aligned}
+\]
+Here $z$ gives the state and all tape symbols relative to the final head. Divergence is equivalent to paths of every finite length on the line. Every halting run succeeds on all sufficiently large intervals, and every successful interval gives its exact answer.}
+
+\sub{Where the program lives}
+A 2-tag system reads the first letter $a$ of a word $abv$, deletes two letters and appends a nonempty production $\rho(a)$. Its next word is $v\rho(a)$. A distinguished first letter $Z$ signals a stop. Every word to which we apply a rule has at least two letters. We compile $P$ into these rules [8] and write them to the left of the marble. The word representing $x$ begins under it. Table~1 interprets the rules [3]. Sections 8--12 give the proof, beginning with a difficulty at the very end.
+
+\sub{The order of the quantifiers}
+Fix the wiring before choosing $P$ and $x$. A sufficient interval may depend on the entire run. Start with $[-r,r]$ large enough to hold the inscription, $r\ge1$. On overflow, double $r$ and restart from the original inscription. Every halting run eventually fits. Any single finite board has only finitely many positions and bit assignments.
+
+\sect{08}{Does the answer survive?}{The final sweep}
+After recognizing the halting production, Minsky's machine makes another pass. This once raised a real objection to the simulation [4, pp.~123--124]. A proof that one machine halts whenever the other does still owes us the answer it was computing.
+
+\sub{Two different reasons the output survives}
+First, the simulated tag system can protect its information [5, Section~2.2.1]. In the terminal part of the computation put the data letters in identical pairs and give each terminal letter $b$ the production $bb$. Until a marker is reached, deleting the front pair and appending $bb$ rotates that pair intact. The paired blocks encode the two halves of the simulated tape relative to its head. The marker and any padding must be chosen as part of this encoding.
+
+Second, the seven-state machine itself must finish the scan. Here we can see what happens to \emph{every} intervening letter, directly from Table~1.
+
+\lead{Lemma 7 (last sweep).} Let $w\in\{y,A\}^*$. Begin at the first $A$ of $AAw0$ in state $q_7$. After $2|w|+4$ ordinary moves the machine halts in state $q_3$ at the original address, with $0ywA$ in the same interval. The rest of the tape is unchanged.
+
+\plotstart
+\foreach \yy/\lab in {100/{start},56/{turn},12/{halt}}{
+ \node[anchor=east] at (73,\yy){\lab};
+ \foreach \ii in {0,...,6}{\draw[hair,fill=fog] (92+36*\ii,\yy-12) rectangle (128+36*\ii,\yy+12);}
+}
+\foreach \i/\a/\b/\c in {0/A/0/0,1/A/y/y,2/y/y/y,3/A/1/A,4/A/1/A,5/y/y/y,6/0/A/A}{
+\node at (110+36*\i,100){$\a$};
+\node at (110+36*\i,56){$\b$};
+\node at (110+36*\i,12){$\c$};}
+\foreach \x/\yy/\state in {110/100/7,290/56/3,110/12/3}{
+ \draw[cool,line width=1.4pt] (\x-18,\yy-12) rectangle (\x+18,\yy+12);
+ \orb{\x-11}{\yy+6}
+ \node at (377,\yy){$q_{\state}$};}
+\draw[active] (110,78)--(326,78);
+\draw[active] (290,34)--(110,34);
+\plotend
+\fig{9}{The word $w=yAAy$. The middle row is just after the turn at the rightmost blank. The temporary ones ensure that the returning head never sees an $A$ on its way back.}
+
+\emph{Proof.} The first two moves replace $AA$ by $0y$ and enter $q_6$. Each letter of $w$ is then crossed to the right, leaving $y$ unchanged and replacing $A$ by $1$. On $0$ the machine writes $A$ and turns left in $q_3$. The return scan restores each $1$ to $A$ and crosses each $y$ unchanged. It crosses the extra $y$ and halts on $0$. The count is $2+|w|+1+|w|+1$.\fin
+
+This is also an induction on $w$. In state $q_6$ the empty word requires only the turn. For $w=bv$, enclose the sweep of $v$ between the marking of $b$ and its inverse. This is the proof in \key{Terminal.lean}.
+
+The sweep is reversible on the intervening word. One question remains. By the time the head sees the two consecutive $A$'s, is the answer still there? To settle it we must follow the encoding through the simulation, including the work done after the tag system has stopped.
+
+\sect{09}{Reading a bit by deleting pairs}{The binary machine}
+Read the two sides of the binary tape as binary integers $m$ and $r$, with the nearest square on each side worth one. Following Cocke and Minsky [8], we encode both numbers in unary. The letters of the instruction carry the state $q$ and scanned bit $\sigma$ as a common index, usually suppressed. The letter $p$ is padding.
+\[
+ \underbrace{A p\,(a p)^m}_{\text{left of head}}\qquad
+ \underbrace{B p\,(b p)^r}_{\text{right of head}}
+\]
+
+\lead{Lemma 8 (one instruction).} A positive finite sequence of tag deletions simulates each binary machine step. At a halt the system emits a stop pair and a decodable copy of the configuration.
+
+\emph{Proof.} Suppose the machine writes $w$ and moves right. The left value becomes $u=2m+w$. Each $a$ produces two $cp$ pairs, and $A$ produces $Cp$ followed by $w$ such pairs. Next, $B$ produces $S$ and each $b$ produces one $s$. A pass over $Cp(cp)^u$ replaces $C,c$ by $D_1D_0,d_1d_0$ respectively, leaving
+\[
+ S s^r\,D_1D_0(d_1d_0)^u .
+\]
+
+\sub{Which letter survives the boundary?}
+Write $r=2j+e$ with $e\in\{0,1\}$. Now $e$ is the bit under the new head and $j$ is the remaining right value. The first letter $S$ and exactly $j$ copies of $s$ select productions. They append $T_1T_0(t_1t_0)^j$. Parentheses show the deleted pairs.
+\[
+\begin{array}{r@{\qquad}cc@{\qquad}l}
+ r=2 & (S\,s) & (s\,D_1) & \textcolor{cool}{\boldsymbol{D_0}}\,\cdots \\
+ r=3 & (S\,s) & (s\,s)   & \textcolor{cool}{\boldsymbol{D_1}}\,D_0\,\cdots
+\end{array}
+\]
+
+The same alignment selects $d_e$ throughout. If $e=0$, the last deletion of the $D$ block consumes $T_1$, so the shift persists through the $T$ block. The rule for $D_0$ prepends one spare $p$, which the last $T$ deletion absorbs. This works even at $r=0$. The rules for $D_e,d_e$ rebuild the left block with count $u$, and $T_e,t_e$ rebuild the right block with count $j$. Both carry the next state and bit $(q',e)$.
+\sub{The other direction}
+For a left move, first replace $A,a$ by $Xp,xp$. This carries the left block intact to the back. The $B,b$ rules now double the right value and add $w$, and $X,x$ produce $S,s$ for the left. The same calculation gives
+\[
+             Yp(yp)^{2r+w}\, Ap(ap)^{\lfloor m/2\rfloor}.
+\]
+The new common index is $(q',m\bmod 2)$. Rules $Y\mapsto Bp$ and $y\mapsto bp$ rotate the first block to the back. These two rules apply even if the new index calls for a halt. This completes the rotation before the next instruction begins.
+
+At a halt the rules for $A,a,B,b$ emit $ZZH_{q,\sigma}H_{q,\sigma}$, $LL$, $MM$ and $RR$ in order. The result is $ZZ\,H_{q,\sigma}^2 L^{2m} M^2 R^{2r}$. Each payload letter emits two copies of itself, preserving both counts through the final pass.\fin
+
+\sect{10}{How the head finds a rule}{The interpreter}
+Minsky's interpreter [3] counts \emph{output letters} to find a rule. Fix an enumeration of the tag alphabet. Let $c(a)$ be one plus the total length of the productions preceding $a$, counting the stop letter $Z$ as three slots. Encode $a$ as $I(a)=Ay^{c(a)}$ and extend $I$ by concatenation. The tape string to emit is $E(a)=I(\rho(a))$ for an ordinary rule $a\mapsto\rho(a)$, and $E(Z)=AAA$.
+
+\sub{A program read from the right}
+For $E(a)=Au$, store $11F(u)$, where $F$ reads $u$ backwards, writing $0$ for $y$ and $01$ for $A$. Concatenate these entries in reverse enumeration order and append $11$. The resulting book $\mathcal B$ admits the cut
+\[
+ \mathcal B=L\,11\,F(u)\,\textcolor{cool}{\boldsymbol{11}}\,R,
+ \qquad R\in\bigl(0^*\{01,11\}\bigr)^{c(a)-1}.
+\]
+Indeed, a rule emitting $d$ letters contributes $d-1$ internal pairs $01$ and a closing $11$, each preceded by a run of zeros. The stop entry contributes $01\,01\,11$ when counted this way.
+
+For example, suppose the first rule emits $uv$ and $c(u)=1$, $c(v)=3$. Then $E(a)=AyAyyy$ and the book ends in
+\[
+          \cdots\,\textcolor{cool}{11}\;\underbrace{000\,01\,0}_{F(yAyyy)}\;11 .
+\]
+The first rule is selected by the rightmost $11$. The second rule has code 3. Counting from the right, the head passes $11$, then $01$, and selects the highlighted $11$.
+
+\lead{Lemma 9 (one deletion).} Write $\triangleright$ just before the square scanned in $q_7$. For any $r\in\{y,A\}^*$ there is a positive path of Table~1 moves
+\[
+ \mathcal B\,0^g\triangleright I(a)I(b)\,r
+ \ \xrightarrow{\,+\,}
+ \mathcal B\,0^{g+2+c(a)+c(b)}\triangleright r\,E(a).
+\]
+With $r=I(v)$ and $a\ne Z$ this realizes $abv\mapsto v\rho(a)$.
+
+\emph{Proof.} By the entry $0R2$ at $(q_7,A)$ in Table~1, the first separator joins the blank gap. Each $y$ sends $q_2$ left in $q_1$, leaving a zero. State $q_1$ restores marked $y,A$ to $0,1$, crosses zeros to the first exposed $1$ and steps one square farther left. Returning, $q_2$ marks $0,1$ as $y,A$ through the zero just left behind. After $j$ trips the marked interval extends from the $j$th punctuation pair counted from the right through the $j$th erased $y$. The next left scan restores just this interval before finding the preceding pair. After $c(a)$ trips the marked span begins at the highlighted $11$. The next $A$ becomes $y$ and launches $q_6$.
+
+State $q_6$ crosses $y^{c(b)}r$, changing $A$ to $1$, and appends $A$. Returning, $q_3$ restores the data. The marked $11$ guarantees that $q_3$ encounters an $A$ in the book. This exposes a $1$ and enters $q_4$, which exposes all remaining marked ones while leaving $y$ intact.
+
+Read $F(u)$ from its right end. A $0$ launches $q_5$. A pair $01$ launches $q_6$ via $q_7$. Both scans mark exposed ones, cross the data and append $y$ or $A$, respectively. The same return restores the invariant one code farther left. Induction copies $u$ in order. At $11$ the turn leaves $q_7$ moving right, preserving ones and clearing $y$'s through the second code. This restores the book and gives the stated gap.\fin
+
+\sect{11}{The last pair comes home}{Output preservation}
+Our compiled tag computation stops with $ZZ$ at the front. The head still has work to do. Each $Z$ on the tape is an ordinary inscription $Ay^{c(Z)}$. Reading the pair causes the machine to append three consecutive $A$'s at the far end. Even two consecutive $A$'s are impossible in an encoded tag word.
+
+\sub{Why duplicate the answer?}
+Write $\Delta(x_1\cdots x_n)=x_1x_1\cdots x_nx_n$. Call a letter $x$ stable if $x\ne Z$ and $\rho(x)=xx$. The protection by pairs discussed by Margenstern [5, Section~2.2.1] now has a precise consequence for Table~1.
+
+\lead{Lemma 10 (the terminal tape).} If every letter of $v$ is stable, the machine started at $\mathcal B\,0^g\triangleright I(ZZ\,\Delta v)$ halts with tape
+\[
+ \mathcal B\,0^h\,\underset{q_3}{\underline{0}}\,yA\,I(\Delta v)\,A
+ \qquad\text{for some }h .
+\]
+The underlined zero is the scanned square. All squares outside the inscription are blank.
+
+\emph{Proof.} Apply Lemma~9 with $a=b=Z$. This leaves $I(\Delta v)\,AAA$ ahead of the head. For each split $v=ut$ we claim that the machine reaches
+\[
+ \mathcal B\,0^{g_u}\triangleright I(\Delta t)\,\textcolor{amber}{AAA}\,I(\Delta u).
+\]
+Initially $u$ is empty. If $t=xs$, apply Lemma~9 to $xx$ with the raw tail $I(\Delta s)\,AAA\,I(\Delta u)$. Stability appends $I(xx)$, extending $u$ to $ux$ and increasing the gap. This proves the claim by induction on the length of $u$.
+
+\plotstart
+\foreach \stage/\yy in {0/93,1/65,2/37,3/9}{
+ \node[anchor=east,text=slate] at (29,\yy){$\stage$};
+ \foreach \idx/\letter in {0/H,1/L,2/M}{
+   \ifnum\idx<\stage\relax
+     \pgfmathsetmacro{\cx}{65+51*(\idx+4)}
+     \draw[cool,fill=light,rounded corners=2pt] (\cx-22,\yy-10) rectangle (\cx+22,\yy+10);
+     \node[text=cool] at (\cx,\yy){$\letter\letter$};
+   \else
+     \pgfmathsetmacro{\cx}{65+51*\idx}
+     \draw[hair,fill=fog,rounded corners=2pt] (\cx-22,\yy-10) rectangle (\cx+22,\yy+10);
+     \node at (\cx,\yy){$\letter\letter$};
+   \fi
+ }
+ \draw[amber,fill=blush,rounded corners=2pt] (196,\yy-10) rectangle (240,\yy+10);
+ \node[text=amber] at (218,\yy){$AAA$};
+ \fill[cool] (34+51*\stage,\yy-4)--(40+51*\stage,\yy)--(34+51*\stage,\yy+4)--cycle;
+}
+\plotend
+\fig{10}{The payload of Lemma~8 with $m=1$ and $r=0$. Each box of two letters stands for its full encoding. The triangle marks the head. The delimiter stays put while each pair reappears on its right, in the original order.}
+
+At $t=\varepsilon$ the head sees $AAA\,I(\Delta v)\,0$. Apply Lemma~7 with $w=A\,I(\Delta v)$. Its last sweep gives $0yA\,I(\Delta v)\,A$ and halts on the zero written over the first $A$. The book and the gap lie outside this sweep.\fin
+
+For Lemma~8 the surviving word is $v=H_{q,\sigma}L^mMR^r$. In particular the separator $M$ survives even when either count is zero. The two sides of the tape remain distinguishable.
+
+\sect{12}{Why a false halt is impossible}{Proof of Theorem 6}
+\emph{Proof.} Let $h$ be the initial head position and let $s$ be a support radius. The two numbers in Section~9 are
+\[
+ m=\sum_{i=1}^s 2^{i-1}t(h-i),\qquad r=\sum_{i=1}^s 2^{i-1}t(h+i).
+\]
+Successive remainders on division by two give the bits at every distance, including the blank exterior. On a right move, writing $w$ replaces the left number by $2m+w$, the scanned bit by $r\bmod 2$ and the right number by $\lfloor r/2\rfloor$. Interchange left and right for the other move. Induction therefore identifies this representation with the ordinary tape at every step.
+
+Build the rules of Lemma~8. Place the last letter of their book at address $-1$ and the first $A$ of the encoded word at zero. Load each inscribed symbol $a$ as $\ready(a)$ and all remaining cells as $\ready(0)$. Only finitely many cells differ from the blank background. The first inlet is always $q_7$. Lemmas~8 and~9 concatenate to give a positive number of table moves per source step. If the source halts, Lemma~10 gives the final tape. Theorem~5 then gives the marble run.
+
+\sub{Run the argument backwards}
+Suppose the marble reaches the halt sink. Reflect this path by Lemma~4. We now have a halting table run of length $k$ from a word representing a source configuration. Induct on $k$. If the source is stopped, we are done. Otherwise its next instruction forces a table path of length $\ell>0$ to the next encoded configuration. Determinism forces this entire path to be a prefix of the given run. An earlier halt would leave a table move out of a halted state. Cancel the prefix and apply induction to $k-\ell$.
+
+Thus halting agrees before any answer is read. The forward construction from the recovered run gives the very same terminal tape by determinism. The divergence and finite interval claims now follow from Theorem~5 and Section~6.
+
+\sub{One reader, independent of the program}
+List $Z,p,L,M,R$ first, then the headers $H_{q,b}$ in lexicographic order. Padding emits $pp$. The resulting codes of $L,M,R$ are $6,8,10$, and that of $H_{q,b}$ is $12+4q+2b$. From address zero, skip blanks and read the nonblank block
+\[
+                yA\,I(\Delta v)\,A.
+\]
+The table can affect input codes. The output codes above are fixed. For example, a header with 18 copies of $y$ gives state $\lfloor(18-12)/4\rfloor=1$ and bit one, since the remainder is two.
+
+Strip the frame, count the $y$'s in each item and check consecutive equal pairs. The header and the counts on either side of $M$ recover the answer. The first blank after seeing $y$ certifies completeness, since no blank occurs inside the block. On a finite board the last $A$ must lie inside the interval, since the extended readout is zero outside it. Reading to the right edge therefore suffices.\fin
+
+\sect{13}{One bit and a return address}{The direct circuit}
+Suppose we make a different bargain. We may now wire the cell for the particular binary machine we wish to run. Can each square hold its tape bit just once?
+
+The switch already tells us the bit. The difficulty is that every instruction enters the \emph{same} switch, which has just two answers. By the time the marble emerges, it has lost the identity of the instruction that sent it there. Leave that information behind in the cell.
+
+\plotstart
+\node[anchor=west,text=slate] at (1,119){caller $i=2$};
+\draw[active] (57,119)--(165,119);
+\draw[cool,fill=light,rounded corners=2pt] (166,104) rectangle (230,134);
+\node at (198,119){set $F_2$};
+\draw[active] (230,119)--(302,119);
+\draw[draw=ink,fill=fog,rounded corners=2pt] (303,104) rectangle (392,134);
+\node at (347,119){flip data};
+\orb{271}{119}
+\draw[track,rounded corners=4pt] (328,104)--(328,81)--(15,81)--(15,48)--(40,48);
+\draw[active,rounded corners=4pt] (363,104)--(363,66)--(29,66)--(29,28)--(40,28);
+\tinylabel{263}{91}{old bit 0}
+\tinylabel{397}{66}{old bit 1}
+\foreach \x/\j in {68/0,163/1,258/2}{
+ \ifnum\j=2
+ \draw[cool,fill=light,rounded corners=2pt] (\x-28,17) rectangle (\x+28,59);
+ \node[text=cool] at (\x,38){$F_{\j}=1$};
+ \tinylabel{\x}{4}{hit and clear}
+ \else
+ \draw[hair,fill=fog,rounded corners=2pt] (\x-28,17) rectangle (\x+28,59);
+ \node at (\x,38){$F_{\j}=0$};
+ \tinylabel{\x}{4}{miss}
+ \fi
+ \draw[track] (\x+28,48)--(\x+67,48);
+ \draw[active] (\x+28,28)--(\x+67,28);
+}
+\node[anchor=west,text=slate] at (330,48){return $(2,0)$};
+\node[anchor=west,text=cool] at (330,28){return $(2,1)$};
+\plotend
+\fig{11}{A call with data bit one. The green path sets marker 2 and crosses the data switch, then follows lane 1 to the first marked position. Both visits to $F_2$ use the same ten switches. The lower row shows the markers just before the scan.}
+
+\sub{A marker in ten switches}
+Use two equal bits, one for each query lane. Each bit needs a switch inlet and three blind paths. Start with the native blind line of one site. Duplicate it twice by Section~2. Each duplication introduces two auxiliary sites, for five sites per copy. The eight auxiliary bits start at one.
+
+Setting a clear marker flips both copies blindly. A query on lane $b$ enters the switch of copy $b$. On a miss it undoes that flip through a blind path and proceeds on lane $b$. On a hit it clears the other copy blindly and follows the outlet for $(i,b)$. Thus either query leaves the marker clear. Each blind route has its own return wire.
+
+\sub{Cost of a call}
+In \key{Flag.lean} the five cases are one set and two lanes for each of miss and hit. Their respective costs are 18, 10 and 6. Setting marker $i$ and crossing the data bit takes 19 visits. Exactly $i$ misses precede the hit. Thus a call costs
+\[
+                   18+1+10i+6=25+10i .
+\]
+On return all markers are clear, all auxiliaries are ready and exactly the scanned tape bit has changed. The lane records its old value.
+
+Here is the entire marker in the port convention of Section~1. Read each triple as $(S_0,S_1,L')$, in site order. Set enters at 1, queries at 0 and 2. The five exits are send, miss 0, miss 1, hit 0 and hit 1, numbered from 3332.
+{\small
+\[
+\begin{array}{ccccc}
+(9,13,7)&(17,5,15)&(3336,5,6)&(11,1,4)&(3333,9,10)\\
+(3,1,8)&(3335,13,14)&(19,3,12)&(3334,17,18)&(3332,3,16)
+\end{array}
+\]}
+
+\sect{14}{Writing by a second visit}{Direct universality}
+Each state $q$ receives two callers, $2q$ and $2q+1$. Start with $2q$. Let $b$ be the old bit and $w$ the desired bit. For a halt take $w=b$. The first return finds the tape already holding $1-b$.
+
+\plotstart
+\draw[hair,fill=fog,rounded corners=2pt] (5,42) rectangle (104,74);
+\node at (54,58){call $2q$};
+\draw[track] (104,58)--(172,58);
+\tinylabel{138}{70}{old $b$}
+\draw[hair,fill=fog,rounded corners=2pt] (172,42) rectangle (262,74);
+\node at (217,58){$w=1-b$?};
+\draw[active] (262,58)--(325,58);
+\tinylabel{293}{69}{yes}
+\draw[cool,fill=light,rounded corners=2pt] (325,42) rectangle (426,74);
+\node at (375,58){destination};
+\draw[track] (217,42)--(217,20);
+\tinylabel{201}{31}{no}
+\draw[draw=amber,fill=blush,rounded corners=2pt] (154,-12) rectangle (280,20);
+\node at (217,4){call $2q+1$};
+\draw[fault,rounded corners=3pt] (280,4)--(375,4)--(375,42);
+\tinylabel{327}{15}{old $1-b$}
+\plotend
+\fig{12}{The diagram specifies how to wire the two callers. For each $(q,b)$ the even outlet has one fixed destination. The odd outlet is wired for the complement of the bit it observes.}
+
+If the first flip was wanted, the return wire leads directly to the next cell. Otherwise it leads to caller $2q+1$ of the same cell. This second visit restores $b$. Its lane reports $1-b$, which determines the original instruction just as well as $b$ did. On a halt the second return goes to a sink labeled by the current address and state.
+
+\panel{\lead{Theorem 11 (direct compilation).} For each $n$-state binary machine a repeated cell of $20n+1$ switches suffices. The marble halts with a specified state, absolute head position and tape if and only if the source does. A transition or halt test in state $q$ takes exactly
+\[
+ K(q,b)=\begin{cases}25+20q& w\ne b,\\60+40q&w=b.\end{cases}
+\]
+In particular $K\le40n+20$. Divergence is equivalent to primitive paths of every finite length.}
+
+\emph{Proof.} Allocate $2n$ ten-switch markers and one data switch. Number the data site zero and site $j$ of marker $i$ by $10i+j+1$. Each of the 30 outlets of the marker leads to one of its ten sites or to a connector. Inspection of the connectors proves that every subsequent visit stays within this numbering at its address, including visits inside a call. This counts switches alone, excluding passive wires and sinks. Wire each moving destination to the even caller of the next state in the indicated neighbor. The call invariant of Section~13 gives the stated costs by addition. Every completed instruction restores the marker array, so induction concatenates the transactions and preserves the entire tape.
+
+Conversely, cancel the first positive transaction from any path to any sink, as in Lemma~4. A scan cannot run off the end because its own marker is present. Thus only a source halt can terminate the path. Reading the data bits and the sink label gives the full configuration. Positive lengths and determinism give divergence as in Section~6.\fin
+
+\sect{15}{A bit to the right}{Two constructions compared}
+Start on an all-zero tape in state 0. Write one and move right into state 1. On a zero in state 1 write a constant $b$ and move left, staying in state 1. On a one in state 1 halt. There are two programs, one for each value of $b$.
+
+\plotstart
+\foreach \y/\m/\q/\z/\v in {105/0/0/0/0,63/1/1/1/0,21/2/1/0/b}{
+\node[anchor=east] at (83,\y){after $\m$};
+\foreach \j in {-1,0,1,2}{
+\draw[hair,fill=fog] (179+44*\j-22,\y-15) rectangle (179+44*\j+22,\y+15);}
+\node at (135,\y){$0$};
+\ifnum\m=0 \node at (179,\y){$0$};\else \node at (179,\y){$1$};\fi
+\node at (223,\y){$\v$};
+\node at (267,\y){$0$};
+\draw[cool,line width=1.4pt] (179+44*\z-22,\y-15) rectangle (179+44*\z+22,\y+15);
+\orb{179+44*\z-14}{\y+7}
+\node[anchor=west] at (322,\y){state $\q$};}
+\tinylabel{179}{135}{origin}
+\tinylabel{223}{135}{right}
+\plotend
+\fig{13}{The two programs stop with the same state, head position and scanned bit. To tell which program ran, one must recover a square away from the head.}
+
+\sub{With the interpreter}
+Both programs use the same 60-symbol data word $Ay^{20}Ay^4Ay^{28}Ay^4$. Their books differ. The book for $b=0$ occupies 13,351 cells and the one for $b=1$ occupies 13,605. Both runs start at port 13 of cell zero. A single finite interval suffices for both, by taking a common extension. The two final payloads are
+\[
+         \Delta(H_{1,1}M)\qquad\text{and}\qquad\Delta(H_{1,1}MR).
+\]
+A third book of length 12,440 instructs the machine always to write one and go right. It has the same data word and never reaches the halt sink on the line. The companion proves these outcomes by simulation. It evaluates the lengths without replaying the enormous compiled paths.
+
+\sub{With the direct circuit}
+Each square uses 41 switches. The first move costs 25 visits. The second takes 100 if $b=0$ and 45 if $b=1$. The halt test takes another 100. The exact totals are 225 and 170 visits, respectively, as verified by \key{Direct.Writers.two\_writers}. Here changing $b$ changes the wires. The tape remains a binary tape throughout.
+
+The two proofs answer different questions. Theorem~11 shows how to build a circuit for any transition table. Theorem~6 lets us specify the table \emph{after} the circuit has been built. The space consumed by unary data in that interpreter can grow exponentially in the distance of a single nonblank square from the head.
+
+\sect{16}{Changing the program}{Worked examples}
+These shorter programs are hand-written tag systems. Here the data omit the leading $A$ and start in $q_2$ at the first $y$ immediately after the book. We replay every primitive visit on the graph of Lemma~1.
+
+\sub{A word from Minsky's book}
+Take the three rules $a_1\mapsto a_2$, $a_2\mapsto a_2a_3$, and $a_3\mapsto\ok$ [3]. Represent the letters by runs of one, two and four $y$'s separated by $A$. The program occupies cells 0 through 21. Begin in $q_2$ at cell 22. On the first tag step the leftmost two letters disappear. The surviving $a_2$ is followed by a fresh $a_2a_3$.
+
+\begingroup\centering\renewcommand{\arraystretch}{1.16}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}
+\toprule
+\textsf{Tag word}&\textsf{Data}&\textsf{Head}&\textsf{Moves}&\textsf{Visits}\\
+\midrule
+$a_2\,a_2\,a_2$&\texttt{yyAyyAyy}&22&0&0\\
+$a_2\,a_2\,a_3$&\texttt{yyAyyAyyyy}&28&390&413,240\\
+$a_3\,a_2\,a_3$&\texttt{yyyyAyyAyyyy}&34&932&973,104\\
+\textcolor{cool}{halt}&\texttt{yAAAA}&47&1,929&2,073,948\\
+\bottomrule
+\end{tabular*}\par\endgroup
+\tab{3}{The interval is $[-8,64]$. The last line gives the remaining suffix after cleanup. At that point the head is on a blank. Move counts omit the halt test and visit counts include it.}
+
+\sub{Two functions on the very same board}
+For identity and negation, let $HB$ encode input zero and $JB$ input one. Give $H$ and $J$ the respective productions in this table. In both programs $B,C,P$ each produce two copies of themselves, $Z$ halts, and $P$ serves as padding.
+\[
+\begin{array}{c|cc}
+ & H & J\\ \hline
+ \mathrm{ID} & BBZZP & CCZZP\\
+ \mathrm{NOT} & CCZZP & BBZZP
+\end{array}
+\]
+For example, $\mathrm{NOT}$ sends $HB$ to $CCZZP$ and then to $ZZPCC$. The pair $CC$ encodes one. The same decoder strips the terminal markers and padding in all four runs, reading $BB$ as zero and $CC$ as one.
+
+\begingroup\centering\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccrrr@{}}
+\toprule
+\textsf{Program}&\textsf{Input}&\textsf{Readout}&\textsf{Moves}&\textsf{Visits}&\textsf{Halt cell}\\
+\midrule
+ID&0&\textcolor{cool}{0}&38,310&38,885,644&288\\
+ID&1&\textcolor{cool}{1}&67,597&67,852,688&307\\
+NOT&0&\textcolor{cool}{1}&46,498&47,067,708&296\\
+NOT&1&\textcolor{cool}{0}&59,973&60,292,640&299\\
+\bottomrule
+\end{tabular*}\par\endgroup
+\tab{4}{All runs start at port 45 of cell 204 on $[-8,384]$. The 393 cells contain 654,738 switches. The four runs use exactly the same 1,964,214 indexed outlets.}
+
+Hold the input fixed and only the program prefix changes. Hold the program fixed and only the data word changes. This small experiment separates the two roles of the inscription. The universal quantifier over programs comes from Theorem~6.
+
+
+\sect{17}{What must the track deliver?}{A conditional theorem}
+The abstract switch has a short specification. In a toy, its exit is also the approach to another switch. A marble can take the correct branch and still arrive too far to one side to trigger the next latch.
+
+\plotstart
+\foreach \x in {0,218}{
+ \begin{scope}[shift={(\x,0)}]
+ \draw[draw=slate,densely dashed,fill=fog] (98,55) ellipse (70pt and 34pt);
+ \tinylabel{98}{103}{admissible arrivals at the next inlet}
+ \ifnum\x=0
+  \draw[draw=cool,line width=.95pt,fill=light,rotate around={10:(98,54)}] (98,54) ellipse (44pt and 16pt);
+  \node[text=cool] at (98,54){delivered};
+  \node[font=\sffamily\small,text=cool] at (98,6){compatible};
+ \else
+  \draw[draw=amber,line width=.95pt,fill=blush,rotate around={20:(149,54)}] (149,54) ellipse (48pt and 19pt);
+  \node[text=amber] at (149,54){delivered};
+  \draw[draw=slate,densely dashed] (98,55) ellipse (70pt and 34pt);
+  \node[font=\sffamily\small,text=amber] at (98,6){possible missed latch};
+ \fi
+ \end{scope}}
+\plotend
+\fig{14}{A condition for connecting two parts. Every state delivered by the first must be admitted by the second. The shapes represent sets of states, with no measured tolerances implied.}
+
+\sub{A sufficient condition for composition}
+Choose a set $X$ of admissible physical states at the instant of entry to a switch or arrival at a sink. Include velocity, latch positions and any motor phase that affects the next passage. An observation $\pi$ extracts the ideal position and the complete logical store. For each allowed disturbance $d$, let $F_d(x)$ be the next checkpoint reached in finite time. Use $\bot$ if there is no next checkpoint, including at a sink. Extend $\pi$ by $\pi(\bot)=\bot$.
+
+\lead{Proposition 12 (passage contract).} Suppose that for every $x\in X$ and allowed $d$,
+\[
+     \pi(F_d(x))=\operatorname{step}_W(\pi(x)),
+     \qquad F_d(x)\in X\cup\{\bot\}.
+\]
+Then for every disturbance sequence the observed path from $x$ agrees with the ideal path from $\pi(x)$ at every passage. In particular, on an admissible finite board initialized to the prescribed start, the sets of halting tapes coincide.
+
+\emph{Proof.} At a live inlet the right side prescribes a successor. Hence the physical passage must finish, and its endpoint belongs to $X$ with the prescribed observation. Apply the same argument to that endpoint. At a sink both sides have no successor. Induction on the number of passages proves the assertion, including the final bank readout.\fin
+
+\sub{An experiment that would matter}
+Build one shared latch with both entrances. Exercise the four combinations of entrance and stored bit, measuring the branch, the final latch state and the arrival at a second latch. Then repeat with the output connected back to the first. A pass through the loop must leave the mechanism ready for another pass.
+
+The two-bit counter in [7] completed one autonomous return and a second increment in all eight intact simulations. Removing a section of track prevented the return in all eight controls. These tests concern one loop in a rigid-body model. The passage contract for a fabricated switch and its connections remains open.
+
+\sect{18}{Reading the proof in Lean}{Verification}
+Start at \key{Seven.universal} in \key{Full.lean} and \key{Direct.universal} in \key{Direct.lean}. Both quantify over transition tables on \key{Fin n} and tapes on the integers. The first takes a bound on initial support. The second compares the full terminal configuration. Neither assumes a universality theorem.
+
+\begingroup\small\centering\renewcommand{\arraystretch}{1.14}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll@{}}
+\toprule
+\textsf{Mathematical step}&\textsf{Lean declaration}\\
+\midrule
+First exits and frame [7]&\key{cellContract}, \key{minsky\_cell\_frame}\\
+A recurrent fault&\key{UMCFault.never\_exits}\\
+Line and finite boards&\key{SignedReplay.main\_theorem}\\
+Binary tape and tag rules&\key{Cocke.Ordinary.halt\_iff}, \key{Cocke.macro\_step}\\
+Select, copy, finish&\key{Seven.select}, \key{Seven.copy}, \key{Seven.finish}\\
+Force a source halt&\key{Seven.reflect\_program}\\
+Recognize a complete answer&\key{Seven.canonical}, \key{Seven.finite\_universal}\\
+Bound the direct circuit&\key{Direct.footprint}, \key{Direct.instruction\_exact}\\
+Eliminate false exits&\key{Direct.reflect}, \key{Direct.divergence}\\
+Conditional track refinement&\key{Passage.project}, \key{Passage.board\_iff}\\
+\bottomrule
+\end{tabular*}\par\endgroup
+
+\sub{What was checked}
+Lean 4.24.0 rebuilt 39 pinned files [7] and 37 companion modules. We checked 156 dependency reports. All 28 local proofs report no axioms. Both universality theorems report only \key{propext} and \key{Quot.sound}. The fixed theorem refers to the wire graph in its statement. Its proof uses the reference table for comparison. The direct proof has no dependency on that table or the fixed graph.
+
+Run \key{python3 verify.py -{}-fetch -{}-examples} with access to the pinned sources. Independent Python replays check the local routes, the fault and the experiments in Section~16. The Lean proofs use explicit simulations between machine models. For a different formalization of computability see [6].
+
+\sub{References}
+\begingroup\fontsize{9.15}{11.2}\selectfont\setlength{\parskip}{2.75pt}
+\newcommand{\entry}[2]{\par\hangindent=18pt\hangafter=1\noindent\makebox[18pt][l]{\textcolor{cool}{[#1]}}#2\par}
+\entry{1}{L. Pitt. \href{https://doi.org/10.1016/j.tcs.2023.113734}{Turing Tumble is Turing-Complete}. \emph{Theoretical Computer Science} 948, 113734 (2023). \href{https://arxiv.org/abs/2110.09343}{Preprint}, Theorem 5.4.}
+\entry{2}{H. Ani, E. D. Demaine, D. Hendrickson and J. Lynch. \href{https://erikdemaine.org/papers/GadgetsIO_TCS/}{Trains, Games, and Complexity: 0/1/2-Player Motion Planning through Input/Output Gadgets}. \emph{Theoretical Computer Science} 969, 113945 (2023).}
+\entry{3}{M. L. Minsky. \href{https://cba.mit.edu/events/03.11.ASE/docs/Minsky.pdf\#page=27}{\emph{Computation: Finite and Infinite Machines}}. Prentice-Hall, 1967. Section 14.8.1, pp.~277--280, especially Table 14.8-1.}
+\entry{4}{T. Neary and D. Woods. \href{https://dna.hamilton.ie/assets/dw/NearyWoods-FI09.pdf\#page=19}{Four Small Universal Turing Machines}. \emph{Fundamenta Informaticae} 91, 105--126 (2009). See pp.~123--124.}
+\entry{5}{M. Margenstern. \href{https://arxiv.org/abs/1304.6316}{About Strongly Universal Cellular Automata}. \emph{EPTCS} 128 (2013), Section 2.2.1.}
+\entry{6}{M. Carneiro. \href{https://arxiv.org/abs/1810.08380}{Formalizing computability theory via partial recursive functions}. 2018.}
+\entry{7}{UMC project. \href{https://github.com/pauloabelha/umc/tree/321bb4a1b595c6152452d34c6d5195d9fde00478/research/shared-toggle}{Shared-toggle circuit, proofs and counter experiments}. Revision \texttt{321bb4a}.}
+\entry{8}{J. Cocke and M. Minsky. \href{https://research.ibm.com/publications/universality-of-tag-systems-with-p-2}{Universality of Tag Systems with $P=2$}. \emph{Journal of the ACM} 11(1), 15--20 (1964).}
+\endgroup
+
+
+\end{document}

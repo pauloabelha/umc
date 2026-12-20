@@ -8,13 +8,15 @@ pieces fit in a kit? Success in one column is not success in the others.
 | Question | Best positive evidence | Limitation |
 | --- | --- | --- |
 | Shared logical storage | Paired latch and six-copy nondestructive read in Lean; two-cell repeat write | Ideal wires only |
-| End-to-end fixed-wire execution | `minsky-array` reproduces the published halt; `minsky-array-terminal` decodes C from the actual stopped tape | Fixed finite instances; no general source compiler or universal-machine theorem |
+| [Fixed interpreter](universality/Full.lean) | `Seven.universal` and `Seven.finite_universal` establish termination and output for arbitrary binary machines on finite inscriptions | Extensible ideal line, relative tape output |
+| [Direct compilation](universality/Direct.lean) | `Direct.universal` and `Direct.divergence` preserve the tape, absolute head and halting behavior | The transition table determines the wiring |
+| [Stock-parts boundary](STOCK.md) | `SingleInlet.no_implementation` excludes a realization of the latch by independent visit-count routers | Direction-sensitive, timed and coupled mechanisms remain open |
 | Unloaded single pocket actuation | `mechanics/pocket-clearance`: 16/18 flip, exit, and unloaded settle | Preloaded, two traps; no qualified fixed inlet |
 | Common mechanical shaft | `mechanics/shared-shaft-write`: near-side loaded flip changes far-side read, 6/6 | Two fixture-supplied marbles; no unloaded write on this shaft |
 | Lighter common shaft | `mechanics/shaft-light`: 10/18 release, later stable unloaded | 0/18 meet the prespecified read-time gate; eight remain captive |
 | Powered transport | `mechanics/transport-audit`: 2 modeled stock-style laps | No docked writer, no retained identity after a merge |
 | Terminal scan | `tag-final-pass` | Abstract pairing and halt count, not the actual Minsky tape-level bridge |
-| Actual halt window | `terminal-bridge-next` | Pinned q3 scan preserves tape under its local window; global reachability open |
+| Actual halt window | `terminal-bridge-next` | Pinned q3 scan preserves tape under its local window; see [the full proof](universality/README.md) for reachability on compiled inputs |
 | Blind axle clearance | `t-gate-blind`, `t-gate-blind-slotted`, `t-gate-aperture-next` | Negative results under unaltered empty-preflight gate; no loaded qualification |
 | External coupling | `t-gate-external-actuator` | Both empty sweeps pass; first 4/4 loaded branch attempts escape after a flip |
 | Offset lateral guides | `t-gate-guide-isolation` | 32/32 read branches restored; 0/8 blind exits despite causal coupled flipping |
@@ -28,7 +30,16 @@ pieces fit in a kit? Success in one column is not success in the others.
 | Practical cost | `coupled-bank-cost` and `shared-head-cost` explore where central storage or control could reduce replication | These are alternatives with new physical and routing obligations |
 | Encoding search | `bus-cost-next` | Small exact ideal reduction with a worst-case transit penalty; no change to the proven cell |
 
-From the repository root:
+For the [complete ideal proofs](universality/README.md), run from the
+repository root with Lean 4.24.0 and Python 3.9 or newer. The second
+command builds the separate switch correspondence and obstruction proofs.
+
+```sh
+python3 research/shared-toggle/universality/verify.py --jobs 3 --examples
+(cd research/shared-toggle/lean && lake build)
+```
+
+For the simulator and earlier experiments, run from the repository root:
 
 ```sh
 npm ci

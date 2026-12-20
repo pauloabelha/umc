@@ -1,5 +1,10 @@
 # Follow the marble: building computation from a shared latch
 
+This early account introduces the latch and the mechanical experiments.
+The full mathematical argument is now in [One Marble, Two Proofs](universality/UMC-Universality.pdf)
+with [Lean sources and instructions](universality/README.md). For commercial
+parts see the [manual review](STOCK.md).
+
 ## Abstract
 
 A marble computer should make its decisions visible: a reader should be
