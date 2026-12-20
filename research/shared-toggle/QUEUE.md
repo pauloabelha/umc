@@ -123,3 +123,10 @@ separately from center-cell bins. The [observer audit](port-crossing-audit/READM
 gives two opposite errors from endpoint-only aperture checks. Preserve
 time brackets, flag near edges, and require the actual reader branch and
 a cut-return control.
+
+**Whole-cell clarification (20 December).** For new UMC definitions,
+name occupied integer cells and an exposed face per port, not geometric
+anchors in the semantic interface. Keep its physical scale and opening
+in the fixture adapter. The [whole-cell port check](whole-cell-ports/README.md)
+tests face mating and rotation independently of that adapter. Migrate the
+reader with explicit declarations and preserve the original physics receipts.
