@@ -148,3 +148,12 @@ physical transport obligation. The test array has a separate left trap
 and commits a write before reporting right overflow; the capacity lemma
 has different boundary conventions, so the results are joined only
 on in-bounds transitions for now.
+
+We now have a pinned candidate rather than an unnamed universal target.
+Minsky's published seven-state/four-symbol machine reproduces his finite
+tag-encoding example through its halt. Its terminal behavior makes a
+naive final-content decoder unsound, so our admission gate includes the
+published terminal-alphabet correction and independent output checking.
+The cell translation must cover the full 28-case table and up to nine
+direction/state continuation combinations, including signed tape. The
+two-cell binary witness cannot substitute for that compilation.

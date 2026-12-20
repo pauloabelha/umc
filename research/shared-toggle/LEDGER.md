@@ -244,3 +244,14 @@ Left escape is a distinct trap; right overflow preserves the just-written
 symbol, unlike the separate abstract capacity model's no-commit overflow.
 Use the shared in-bounds semantics only until edge conventions are aligned.
 [Two-cell proof and scope](lean/two-cell/README.md).
+
+## Seventeenth cycle: pinned target interpreter, not yet admitted end-to-end
+Transcribed Minsky's seven-state, four-symbol table from the primary
+exposition and cross-checked by independent literature. Reproduced the
+printed example's three tag checkpoints and 1,929-step halt, using
+finite input on otherwise blank signed tape. The original halt may
+consume part of the answer; **naive final output decoding is rejected**.
+A published terminal-alphabet correction is the next test, not assumed.
+This fixes an honest local compilation target: 28 cases and nine directed
+continuations plus Halt, not two control ports and a binary symbol.
+[Table, executable and decode gate](interpreter/README.md).
