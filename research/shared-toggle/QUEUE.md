@@ -143,3 +143,9 @@ control. Next collect the three real exits into one lift path and
 require the same body to make at least two full modulo-four cycles
 with matched cut. The public abstract counter remains route-only until
 this is demonstrated; it is not licensed by the open prefix.
+
+The [low completion ramp and dock](counter-collector/README.md) now
+reach the common base elevation with the same ball in 4/4 nominal
+runs; all matched ramp cuts block that dock. The lane is not a merge.
+Use measured high-output trajectories to place the other two feeds
+before choosing a single receiving aperture and a lift.
