@@ -84,3 +84,5 @@ and [solid/absent/sensor replays](tandem-plate-contact/README.md).
 [Custom common rail: material path and a cut](common-rail-preflight/README.md).
 
 [q2 local guard obstruction and cues outside the window](terminal-guard-obstruction/README.md).
+
+[Historical Minsky right-move parity fixtures](minsky-parity/README.md).

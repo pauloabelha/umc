@@ -793,3 +793,15 @@ head address and window but the valid run still reaches a real halt.
 The radius-5 pair instead has a correctly completed ordinary successor.
 This excludes immediate decisions on those observations, not a deferred
 guard, larger windows generally, or an explicit phase carried by wiring.
+
+## Fifty-fifth cycle: a historical compiler route around short inputs
+
+[Two historical parity fixtures](minsky-parity/README.md) reproduce under
+the pinned 7×4 table with independently computed source transitions.
+The same program reaches distinct parity exits after 6 and 7 tag steps;
+all thirteen structural checkpoints match. An intermediate even word
+has length three, rejecting a blanket lower bound of four. No assertion
+about arbitrary input lengths, the mirrored instruction or halt follows.
+Prior singleton counterexamples stand. Before adding a mechanical
+detector, try proving a phase-specific reachable-domain invariant for
+the inherited compiler.
