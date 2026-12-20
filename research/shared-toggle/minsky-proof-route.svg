@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 390" role="img" aria-labelledby="title desc">
+ <title id="title">Where the two universality proofs meet</title>
+ <desc id="desc">On the left, verified marble routing leads to a board refinement still to prove. On the right, a published compiler chain needs a fixed input and output adapter in Lean. They meet at one fixed two-counter program.</desc>
+ <defs><marker id="arrow" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#3f5854"/></marker></defs>
+ <rect width="900" height="390" rx="16" fill="#faf9f5"/>
+ <g fill="none" stroke="#3f5854" stroke-width="2.4" marker-end="url(#arrow)">
+  <path d="M230 152v41"/><path d="M670 152v41"/><path d="M230 269v22q0 25 25 25h41" stroke-dasharray="7 5"/><path d="M670 269v22q0 25-25 25h-41" stroke-dasharray="7 5"/>
+ </g>
+ <g stroke-width="1.5">
+  <rect x="55" y="78" width="350" height="74" rx="11" fill="#e3efe5" stroke="#567360"/>
+  <rect x="55" y="195" width="350" height="74" rx="11" fill="#fff3db" stroke="#95804d" stroke-dasharray="6 4"/>
+  <rect x="495" y="78" width="350" height="74" rx="11" fill="#e9edf4" stroke="#65768e"/>
+  <rect x="495" y="195" width="350" height="74" rx="11" fill="#fff3db" stroke="#95804d" stroke-dasharray="6 4"/>
+  <rect x="296" y="285" width="308" height="63" rx="12" fill="#f0ede7" stroke="#6d685b"/>
+ </g>
+ <g text-anchor="middle" font-family="system-ui, sans-serif" fill="#243a34">
+  <g font-size="15" font-weight="700" letter-spacing="2"><text x="230" y="47">BOARD REFINEMENT</text><text x="670" y="47">SOURCE COMPILATION</text></g>
+  <g font-family="Georgia, serif" font-size="22" font-weight="bold">
+   <text x="230" y="109">Literal marble routes</text><text x="670" y="109">Universal tape interpreter</text>
+   <text x="230" y="226">Whole-board simulation</text><text x="670" y="226">Fixed, output-preserving port</text>
+   <text x="450" y="313">One two-counter program</text>
+  </g>
+  <g font-size="14">
+   <text x="230" y="133">Bits · bank · tagged exits · transfer</text><text x="670" y="133">Published machine and reductions</text>
+   <text x="230" y="250">Caller wiring, halt and growing capacity</text><text x="670" y="250">Canonical input, Lean chain and decoder</text>
+   <text x="450" y="333">Shared instruction semantics</text>
+  </g>
+  <text x="450" y="377" font-size="13" fill="#455950">Dashed boxes and arrows mark obligations, not verified UMC theorems.</text>
+ </g>
+</svg>

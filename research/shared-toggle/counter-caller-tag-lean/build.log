@@ -1,0 +1,13 @@
+✔ [2/8] Built TagWiring (403ms)
+ℹ [3/8] Built CallerTag (1.6s)
+info: CallerTag.lean:104:0: 'UMC.CallerTag.transition' does not depend on any axioms
+info: CallerTag.lean:105:0: 'UMC.CallerTag.armUnmarked' does not depend on any axioms
+info: CallerTag.lean:106:0: 'UMC.CallerTag.probeUnarmed' does not depend on any axioms
+info: CallerTag.lean:107:0: 'UMC.CallerTag.clearArmed' does not depend on any axioms
+ℹ [5/8] Built Scan (689ms)
+info: Scan.lean:131:0: 'UMC.CallerScan.segment' depends on axioms: [propext]
+info: Scan.lean:132:0: 'UMC.CallerScan.firstMark' depends on axioms: [propext, Quot.sound]
+info: Scan.lean:133:0: 'UMC.CallerScan.allClear' depends on axioms: [propext, Quot.sound]
+info: Scan.lean:134:0: 'UMC.CallerScan.noEarlierReturn' depends on axioms: [propext]
+✔ [7/8] Built TraceCheck (2.5s)
+Build completed successfully (8 jobs).

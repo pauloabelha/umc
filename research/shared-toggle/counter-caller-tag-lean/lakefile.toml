@@ -1,0 +1,11 @@
+name = "UMCCallerTag"
+version = "0.1.0"
+defaultTargets = ["CallerTag", "Scan", "TraceCheck"]
+[[lean_lib]]
+name = "TagWiring"
+[[lean_lib]]
+name = "CallerTag"
+[[lean_lib]]
+name = "Scan"
+[[lean_lib]]
+name = "TraceCheck"

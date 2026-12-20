@@ -159,6 +159,9 @@ Only after that composition works can we test larger assemblies on
 the same terms as the proof, following each marble from its entry to
 the boundary where the next call can safely begin.
 
+[The Minsky proof route](MINSKY-PROOF-ROUTE.md) identifies the two independent
+proof obligations and the pinned output-preserving reference construction.
+
 ## Detailed results
 
 The search witness is also a separate Lean construction. It uses one storage
