@@ -12,6 +12,9 @@ try {
     await shelf.waitForFunction(()=>document.querySelector('#status').textContent==='Ready');
     assert.equal(await shelf.locator('.browser-card[aria-current="page"]').getAttribute('data-item'),item.id);
   }
+  await shelf.getByRole('button',{name:'Build path',exact:true}).click();
+  assert.deepEqual(await shelf.locator('.browser-card:visible strong').allTextContents(),
+    ['Simple Loop','One-Bit Loop','Two-Bit Carry']);
   await shelf.close();
   for(const viewport of [{width:1280,height:800},{width:768,height:900},{width:390,height:844},{width:320,height:700}]) {
     const page=await browser.newPage({viewport,hasTouch:viewport.width<=768});
@@ -61,6 +64,13 @@ try {
     if(viewport.width<=768) await filter.tap(); else await filter.click();
     assert.equal(await page.locator('.browser-card:visible').count(),1);
     assert.equal(await page.locator('.browser-card:visible').getAttribute('data-item'),'two-bit-counter');
+    if(viewport.width===390) {
+      await page.goto(`${base}/simulator/?component=two-bit-carry&mode=cpu`);
+      await waitStatus('Ready');
+      await page.locator('#run').tap();
+      await waitStatus('Completed');
+      assert.match(await page.locator('#gate-state').innerText(),/^10 = 2/);
+    }
     assert.deepEqual(errors,[]);
     await page.close();
   }

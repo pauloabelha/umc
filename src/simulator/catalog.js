@@ -17,25 +17,26 @@ import {add,yawVector} from '../geometry/transforms.js';
 export const componentCatalog = Object.freeze([
   {id:'seven-instruction-lattice',label:'Seven-instruction machine',kind:'Assembly',count:113,description:'Shared INC registers, explicit JUMP tracks, Ferris wheels and T-gates. Finite registers stop on overflow.'},
   {id:'shared-register',label:'INC · collector and return',kind:'Instruction assembly',count:15,modes:['semantic'],description:'All successful carry paths collect into one return T-gate. Proposed lattice routing for shared register a.'},
+  {id:'two-bit-carry',label:'Two-Bit Carry',kind:'Assembly',count:3,step:3,description:'Watch 01 → 10. The same marble flips the low bit, carries into the high bit, and exits. No return.'},
   {id:'inc-register',label:'INC · four-bit register',kind:'Instruction assembly',count:7,description:'Four physical seesaws with level carry curves. Watch 7 become 8; the final right exit reports overflow.'},
   {id:'jump-machine',label:'Five-address routing demo',kind:'Archived concept',count:5,closed:true,modes:['semantic'],description:'Routing addresses, not INC/JUMP instructions. Uses an abstract lift; not VTech-buildable.'},
   {id:'two-bit-counter',label:'Two-bit counter',kind:'Abstract wiring',count:9,closed:true,modes:['semantic'],description:'Count 00 → 01 → 10 → 11 → 00. Uses an abstract return lift; not a physical VTech assembly.'},
   {id:'t-gate',label:'T-gate · two-level seesaw',kind:'Component',count:1,description:'A passive seesaw and divider alternate the lower exits. Occupies two levels; descends one level.'},
-  {id:'toggle-loop',label:'Ferris wheel + T-gate loop',kind:'Assembly',count:16,closed:true,description:'Real wheel mechanism raises one level; seesaw lowers one level. Both branches return on level tracks.'},
+  {id:'toggle-loop',label:'One-Bit Loop',kind:'Assembly',count:16,step:2,closed:true,description:'A single marble returns and flips the same bit on each lap.'},
   {id:'straight-track',label:'Straight track',kind:'Component',count:1,description:'Level track; requires incoming momentum.'},
   {id:'curve-track',label:'90° curve',kind:'Component',count:1,description:'A level quarter turn; requires incoming momentum.'},
   {id:'ferry',label:'Ferris elevator',kind:'Prototype',count:1,description:'A continuously rotating eight-pocket wheel lifts and releases marbles.'},
   {id:'ramp',label:'Ramp',kind:'Component',count:1,description:'A descending channel with smooth entry and exit.'},
   {id:'two-tracks',label:'Two connected tracks',kind:'Assembly',count:2,description:'Two instances joined at their ports. One continuous path.'},
-  {id:'closed-loop',label:'Ferris wheel · ramp circuit',kind:'Assembly',count:9,closed:true,description:'An elevator, four bends, three tracks, and a ramp return the marble to the start.'},
+  {id:'closed-loop',label:'Simple Loop',kind:'Assembly',count:9,step:1,closed:true,description:'An elevator, four bends, three tracks, and a ramp return the marble to the start.'},
 ]);
 
 export const physicalCatalog = Object.freeze(componentCatalog.filter(entry=>!entry.modes));
 
-// Public bench scope: parts and the basic loop. Experimental computing models
-// remain in source, but are not claims about established machine capabilities.
+// Public builds advance from circulation to memory and open carry. The
+// closed two-bit counter is explicitly route-only; withdrawn demos stay out.
 export const benchCatalog = Object.freeze(componentCatalog.filter(entry=>[
-  'closed-loop','two-tracks','t-gate','straight-track','curve-track','ferry','ramp','two-bit-counter',
+  'closed-loop','toggle-loop','two-bit-carry','two-tracks','t-gate','straight-track','curve-track','ferry','ramp','two-bit-counter',
 ].includes(entry.id)));
 
 
@@ -47,6 +48,7 @@ export function makeExperiment({component='straight-track',scale=1,speed=1,expec
   if(entry.id==='toggle-loop')return makeFerrisGateLoop(entry,{scale,speed,expectedDuration,initialState});
   if(entry.id==='seven-instruction-lattice')return makeLatticeMachineExperiment(entry,{scale,speed,expectedDuration,bits});
   if(entry.id==='shared-register')return makeSharedRegisterExperiment(entry,{scale,speed,expectedDuration});
+  if(entry.id==='two-bit-carry')return makeIncrementExperiment(entry,{scale,speed,expectedDuration,bits:2,value:1n});
   if(entry.id==='inc-register')return makeIncrementExperiment(entry,{scale,speed,expectedDuration});
   if(entry.id==='jump-machine')return makeJumpExperiment(entry,{scale,speed,expectedDuration});
   if(entry.id==='two-bit-counter')return makeCounterExperiment(entry,{scale,speed,expectedDuration});

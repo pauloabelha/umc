@@ -5,9 +5,9 @@
 <header><a href="/simulator/" class="brand"><span class="mark">●</span> UMC</a><span class="subtitle">Universal Marble Computer</span><span class="badge">Component lab</span></header>
 <main>
 <section id="component-browser" aria-label="Browse all components"></section>
-  <section class="intro"><div><p class="eyebrow">COMPOSE FROM PRIMITIVES</p><h1>Component simulator</h1><p>Explore parts, assembled circuits, and a route-only counter.</p></div></section>
+  <section class="intro"><div><p class="eyebrow">COMPOSE FROM PRIMITIVES</p><h1>Component simulator</h1><p>Start with a loop, add one bit of memory, then carry into a second bit.</p></div></section>
 
-  <section class="note" aria-label="Current build scope"><strong>Two kinds of experiments</strong><p>The return loop and parts use approximate collision models. The two-bit counter is route-only: its return lift is abstract. The T-gate shows passage and toggling, not a complete read instruction.</p></section>
+  <section class="note" aria-label="Current build scope"><strong>Two kinds of experiments</strong><p>Numbered builds use approximate collision models. Two-Bit Carry is open: the ball exits after one increment. The closed two-bit counter remains route-only until a physical return works.</p></section>
   <div class="workspace">
     <aside>
       <label for="component">Component</label><select id="component"></select>
@@ -25,7 +25,7 @@
     </aside>
     <section class="stage" aria-label="Simulation">
       <div class="simulation-actions" aria-label="Simulation controls"><button id="run" class="primary">Run</button><button id="follow-marble" type="button" aria-pressed="false" title="Track the marble with the camera">Follow marble</button><div class="buttons"><button id="step">Step</button><button id="reset">Reset</button></div></div>
-<div class="stage-top"><strong id="stage-title">Ferris wheel · ramp circuit</strong><span id="mode-label">Physical · CPU</span></div>
+<div class="stage-top"><strong id="stage-title">Simple Loop</strong><span id="mode-label">Physical · CPU</span></div>
       <div id="viewport"></div>
       <section id="machine-dashboard" class="machine-dashboard" aria-label="Live machine state" hidden><div id="instruction-strip" aria-label="Instruction program"></div><div id="register-strip" aria-label="Live registers"></div><p>Live bit values · may be intermediate during carry. Bits read most significant first.</p></section>
       <div class="stage-bottom"><span id="path-label">in → out · no stored state</span><span>Drag to orbit · pinch or scroll to zoom</span></div>

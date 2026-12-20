@@ -25,3 +25,15 @@ set -o pipefail
 sha256sum -c frozen.sha256
 node replay.mjs ../../.. | cmp - receipt.json
 ```
+
+## Teaching sequence
+
+1. **Simple Loop**: demonstrates circulation, not memory.
+2. **One-Bit Loop**: adds a retained switch. One marble completes
+   four laps from either initial state, changing the bit each lap.
+3. **Two-Bit Carry**: demonstrates the open `01 → 10` carry in
+   collision simulation. The ball exits after one increment.
+
+The closed two-bit counter remains a separate route experiment.
+The three numbered builds are not a universal computer; each
+isolates a prerequisite without assuming the next one.

@@ -9,25 +9,25 @@ export function experimentLevel({circuit}) {
 
 export const browserItems = [
   ...benchCatalog.map(item => ({id:item.id, label:item.label, description:item.description,
-    level:experimentLevel(makeExperiment({component:item.id})),
-    category:item.modes ? 'Route experiments' : primitives.has(item.id) ? 'Simple parts' : 'Assemblies',
+    level:experimentLevel(makeExperiment({component:item.id})),step:item.step??null,
+    category:item.step?'Build path':item.modes?'Route experiments':primitives.has(item.id)?'Simple parts':'Assemblies',
     href:`/simulator/?component=${item.id}&mode=${item.modes?'semantic':'cpu'}`})),
-].sort((a,b)=>b.level-a.level); // Stable: equal-depth components remain peers.
+].sort((a,b)=>(a.step??Infinity)-(b.step??Infinity)||b.level-a.level);
 
 export function mountComponentBrowser() {
   const host=document.getElementById('component-browser');
-  host.innerHTML='<div class="browser-heading"><h2>Explore components</h2><span>Most complex on the left · least complex on the right</span></div><p class="browser-level-guide">Composition depth: primitives are Level 0; each assembly is one level above its deepest child. Equal levels are peers. This is not physical height.</p><div class="browser-filters" role="group" aria-label="Component categories"></div><div class="browser-navigation"><button type="button" aria-label="Previous components">←</button><div class="component-row" tabindex="0" role="region" aria-label="Component selection"></div><button type="button" aria-label="Next components">→</button></div>';
+  host.innerHTML='<div class="browser-heading"><h2>Build toward a computer</h2><span>Motion → memory → carry</span></div><p class="browser-level-guide">Start with the numbered builds. Simple parts and route experiments are separate. Level means assembly depth, not height.</p><div class="browser-filters" role="group" aria-label="Component categories"></div><div class="browser-navigation"><button type="button" aria-label="Previous components">←</button><div class="component-row" tabindex="0" role="region" aria-label="Component selection"></div><button type="button" aria-label="Next components">→</button></div>';
   const row=host.querySelector('.component-row');
   for(const item of browserItems) {
     const link=document.createElement('a');
     link.className='browser-card';link.href=item.href;link.dataset.item=item.id;link.dataset.category=item.category;link.dataset.level=String(item.level);
-    for(const [tag,text] of [['span',`Level ${item.level} · ${item.category}`],['strong',item.label],['small',item.description]]) {
+    for(const [tag,text] of [['span',item.step ? `STEP ${item.step} · COLLISION SIMULATION` : `Level ${item.level} · ${item.category}`],['strong',item.label],['small',item.description]]) {
       const child=document.createElement(tag);child.textContent=text;link.append(child);
     }
     row.append(link);
   }
   const cards=[...row.children];
-  for(const category of ['All','Simple parts','Assemblies','Route experiments']) {
+  for(const category of ['All','Build path','Simple parts','Assemblies','Route experiments']) {
     const button=document.createElement('button');button.type='button';button.textContent=category;
     button.setAttribute('aria-pressed',String(category==='All'));
     button.onclick=()=>{

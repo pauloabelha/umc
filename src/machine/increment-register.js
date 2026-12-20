@@ -44,6 +44,7 @@ export function makeIncrementExperiment(entry,options={}) {
   return {entry,circuit,instance,registerBits:bitIds,
     marble:{id:'marble',position,radius,mass:.005},end:position,
     expectedDuration:(options.expectedDuration??1)*(2*bitIds.length-1)/(options.speed??1),
-    pathLabel:'INC: 0111 → 1000 · right = carry · left = complete · final right = overflow',
+    pathLabel:entry.id==='two-bit-carry'?'01 → 10 · right carries · left completes · open circuit':
+      'INC: 0111 → 1000 · right = carry · left = complete · final right = overflow',
     observe:physicalObserver(circuit,instance.id,{radius})};
 }
