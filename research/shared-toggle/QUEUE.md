@@ -117,3 +117,9 @@ For claims about internal cells of multi-cell parts, declare the
 route and timed stages explicitly and check their correspondence
 with observed cell crossings. Do not infer internal motion by
 interpolating between ports or count reinsertion as a handoff.
+
+For the next same-body return observer, use a directed aperture crossing
+separately from center-cell bins. The [observer audit](port-crossing-audit/README.md)
+gives two opposite errors from endpoint-only aperture checks. Preserve
+time brackets, flag near edges, and require the actual reader branch and
+a cut-return control.
