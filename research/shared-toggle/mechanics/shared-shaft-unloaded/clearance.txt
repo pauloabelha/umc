@@ -1,0 +1,1 @@
+Axis z, mm. Near fork bands: [-85,-71], [-59,-45]. Finger band: [-68.5,-64.5]. Shared rod [-39,39], far vane [40,90]; split rod stubs [-39,-19] and [19,39]. Nominal minimum fork gap 2.5 mm, invariant under pure rotation about z.

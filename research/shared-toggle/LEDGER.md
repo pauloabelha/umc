@@ -383,3 +383,27 @@ With the pocket bottom non-colliding neither far nor near changes.
 The writing ball still touches the structure at 2.2 s. This establishes
 physical transmission under load in the simulation, not an unloaded,
 repeatable cell or a one-marble execution. [Matched cases](mechanics/shared-shaft-write/README.md).
+
+## Twenty-fifth cycle: compact alternatives and a failed unloaded remote read
+- A statically wired shared head returns from the addressed retained
+  bit without an external address oracle. Ten ideal primitives, 32/32
+  persistent two-address calls, four cut-return failures. The only
+  command is fixed here. Preserving address and machine control
+  through a data-specific return for arbitrary write-back is still
+  open. The documented crossover calculation uses illustrative
+  costs, not measured manufactured parts. [Cost probe](shared-head-cost/README.md).
+- The common shaft with fixed extractor built from the axial-slot
+  candidate clears geometry and flips, and the far end reads the
+  new bit, but 0/6 coupled writers release. They remain loaded.
+  The split response differs, with different inertia and no remote
+  update. Do not count a correct far read as unloaded memory.
+  [Replays and controls](mechanics/shared-shaft-unloaded/README.md).
+
+## Twenty-sixth cycle: an inertia-only diagnostic reproduces retention
+With the split writer geometry unchanged, a constant axial inertia
+intervention matches the shared shaft (3.90607e−5 versus 2.62577e−5
+kg·m², +48.8%). Release drops from 6/6 to 0/6, although every ball
+still flips the rocker and reaches the extractor. The matched
+moment delays the crossing and tip contact toward the shared times.
+This is a simulator-only intervention, not a build prescription or
+proof inertia is the sole cause. [Reproduction](mechanics/shaft-inertia/README.md).
