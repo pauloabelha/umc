@@ -885,3 +885,22 @@ of left symbols and two extra tag steps distinguish it from write-zero.
 A frozen 576-case sweep checks all three phase seams for both writes.
 The instructions have not yet been linked in one source program or
 proved to execute through the pinned interpreter for arbitrary inputs.
+
+## Sixty-fourth cycle: two instructions in one fixed program
+
+[Linked replay](linked-writes/README.md) observes 39 positive first
+structural checkpoints across three pinned 7×4 table runs. In the
+same program, right-count inputs zero and one select different
+second writes. Changing the encoded continuation before execution
+changes the second write on the same zero input. No rule table
+changes within a run; the observer stops at second re-entry, not halt.
+No general interpreter proof or physical claim.
+
+## Sixty-fifth cycle: a continuous bearing flange hits the discharge floor
+
+[Annular seat replay](datum-attachment/README.md) preserves the frozen
+failure and a separate observer recording the margins. The flange
+has positive-volume overlap with the real modeled discharge floor
+throughout the translation cube. Removing its upper sector only
+removes one witness. No valid material load path or dynamic handoff
+is established.

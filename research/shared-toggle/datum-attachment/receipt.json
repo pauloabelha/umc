@@ -1,0 +1,10 @@
+{
+  "bridgeBox": -1.7763568394002505e-14,
+  "boreOutside": 1,
+  "trayBox": 1.2440552160643656,
+  "flangeBridgeDepth": 0.5,
+  "flangeTrayDepth": 1,
+  "topSectorCutWitnessAbsent": true,
+  "accepted": false,
+  "loaded": false
+}

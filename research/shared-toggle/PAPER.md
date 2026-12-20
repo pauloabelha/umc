@@ -347,3 +347,11 @@ prove the transformed source instructions. The decoded left counter
 is one larger than for write-zero, independently of the parity read
 on the right, with exactly two additional tag steps. These are separate
 rule fixtures, not a linked program.
+
+A [fixed two-instruction fixture](linked-writes/README.md) puts both
+rightward writes in one encoded rule table. The read parity of the
+first instruction picks the next label; editing that label before
+encoding exchanges the selected instruction on the same input. The
+pinned 7×4 table agrees with the literal source at 39 positive
+checkpoints. These are finite runs bounded by second re-entry; no
+halting or universality theorem follows.

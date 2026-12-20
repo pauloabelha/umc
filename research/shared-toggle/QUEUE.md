@@ -70,3 +70,13 @@ proofs. Next exercise both in one program: install branch-specific next
 headers as real productions and show re-entry without externally
 changing the rule table or intervening at the cut. Test actual state
 routing before assuming a general compiler.
+
+[Fixed rightward writes](linked-writes/README.md) have now executed
+in the pinned table. Next verify a genuine move-left or a justified
+source-orientation transform on a new input; separately distinguish
+explicit source halt and exhausted capacity on a linked finite example.
+
+The [annular seat](datum-attachment/README.md) intersects the discharge
+floor throughout modeled tolerance. A lobed or side-supported mount
+needs a real connection to the frame and an audited loaded transition
+envelope, not just removal of the offending witness.

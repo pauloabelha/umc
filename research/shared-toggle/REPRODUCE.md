@@ -102,3 +102,7 @@ and [solid/absent/sensor replays](tandem-plate-contact/README.md).
 [Rear retainer bore tolerance and exclusion checks](retainer-bore/README.md).
 
 [Historical write-one, move-right source proof and two-write sweep](next-instruction/README.md).
+
+[Fixed two-instruction fixture and continuation swap](linked-writes/README.md).
+
+[Annular bearing-seat static failure and observer](datum-attachment/README.md).
