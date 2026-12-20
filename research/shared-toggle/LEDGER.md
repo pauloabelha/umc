@@ -561,3 +561,15 @@ they are identical with no inserted ball and do not add tolerance
 evidence. The nominal cell reproduces the earlier record exactly.
 This is a discrete staged screen, not a continuous tolerance range,
 hardware reliability, or autonomy. [Reproduce](two-port-tolerance-next/README.md).
+
+## Thirty-sixth cycle: blind outlet docks to a powered ferry once
+[Matched handoff](blind-return-dock/README.md): one nominal left/coupled
+blind passage reaches the same mouth at 1.290625 s in both arms. One
+unmodified powered ferry, turned and placed to match this approach,
+contacts that same ball at 1.344792 s and delivers it at its top outlet
+at 5.196875 s, with post-blind bit retained. Removing the ferry preserves
+the earlier blind exit but removes lift and delivery. No reinjection.
+Root reproduces the receipt byte-identically. Other initial bit approaches
+a mirrored lane 635 mm away against a 76 mm intake. Top outlet COM is
+still about 119 mm below starting COM: this is one handoff, not a
+return. Do not count the motor as an interpreter.

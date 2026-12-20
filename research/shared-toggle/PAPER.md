@@ -276,3 +276,10 @@ speeds) keeps the nominal geometry and gate fixed. It reproduces the
 nominal receipt and completes all 468 loaded calls. It strengthens
 the staged collision witness only, and does not certify a continuous
 tolerance region, manufactured dimensions, or the return.
+
+In a distinct one-case test, the blind path passively delivers the
+same marble into the powered ferry and up to its outlet. The disconnected
+control still exits the blind path but cannot lift. At that top outlet
+the marble is still about 119 mm below its starting center height, and
+the mirrored blind lane is outside that intake. Geometric compatibility
+with one ferry is not a returning circuit.
