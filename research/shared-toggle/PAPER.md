@@ -221,3 +221,15 @@ permits the last output wire to be a fixed adjacent-cell entrance
 without altering prior internal work or another cell's memory. The
 physical transport and the uniform finite-prefix proof are distinct
 next obligations.
+
+The verified scope now extends beyond local arcs. For any finite signed
+prefix of the specified Minsky interpreter from a ready encoded tape,
+a sufficiently large ideal board has a matching primitive run with the
+same tape projection and a bounded positive cost per source transition.
+Adding blank capacity outside the finite inscription preserves that
+prefix. Stops and both signed overflows have distinct fixed sinks. The
+universal input and output reductions remain outside the current Lean
+development; the ideal theorem is conditional on the supplied inscription.
+The physical work has separately recovered the historical through-going
+gravity T-gate as a credible alternative to a pocket. It must now gain
+a second independent entrance without losing passive release.

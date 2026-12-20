@@ -454,3 +454,21 @@ obligations. [Neighbor proof](fixed-neighbor/README.md).
 Root reproduced both Lean audits, all 99 JavaScript tests, and local
 Vite build (existing large-chunk warning). This confirms the software
 suite, not actual construction or shipping readiness.
+
+## Twenty-ninth cycle: expanding signed tape and a through-going gate baseline
+- [Signed prefix](signed-prefix/README.md): Lean verifies that a
+  sufficiently wide finite signed graph replays every finite prefix
+  of the pinned Minsky program on a ready inscription, preserving the
+  full tape projection. The clock is the sum of actual leaf steps,
+  bounded by n and 1,500n for n completed moves. One can choose a
+  finite capacity containing the finite inscription and observed
+  prefix. Wider boards replay the same prefix, with new cells blank.
+  Halt and signed overflows are distinct; writes commit on overflow.
+  This closes **ideal finite-tape simulation conditional on input**
+  rather than formalizing the external universal encoder/decoder.
+- [Historical through-going T-gate](mechanics/t-gate-contact-audit/README.md):
+  16/16 actual contact passages alternate without setting the hinge
+  between them. The 5 g ball exits while the gravity-retained
+  top-heavy rocker stays at its new stop. The external reentry
+  fixture is acknowledged; this is one entrance and no shared
+  blind actuator, physical kit, or closed-loop memory.
