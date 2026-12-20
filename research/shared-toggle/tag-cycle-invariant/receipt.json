@@ -1,0 +1,74 @@
+{
+  "rules": [
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      0,
+      2
+    ],
+    [
+      0
+    ],
+    null
+  ],
+  "unary_code": [
+    1,
+    3,
+    6,
+    7
+  ],
+  "boundaries": [
+    {
+      "tick": 0,
+      "head": 35,
+      "word": [
+        1,
+        0,
+        2,
+        1
+      ],
+      "tape": "11010111011000000010010001100001011yyyAyAyyyyyyAyyy"
+    },
+    {
+      "tick": 1098,
+      "head": 41,
+      "word": [
+        2,
+        1,
+        1,
+        0,
+        2
+      ],
+      "tape": "11010111011000000010010001100001011000000yyyyyyAyyyAyyyAyAyyyyyy"
+    },
+    {
+      "tick": 1593,
+      "head": 52,
+      "word": [
+        1,
+        0,
+        2,
+        0
+      ],
+      "tape": "1101011101100000001001000110000101100000000000000000yyyAyAyyyyyyAy"
+    },
+    {
+      "tick": 3183,
+      "head": 58,
+      "word": [
+        2,
+        0,
+        1,
+        0,
+        2
+      ],
+      "tape": "1101011101100000001001000110000101100000000000000000000000yyyyyyAyAyyyAyAyyyyyy"
+    }
+  ],
+  "all_microstates_sha256": "3ec5d4f7f67049108ee819ca55d24754c1307afa97bae4928ada6529001f2ec7",
+  "malformed_images_rejected": 3,
+  "wrong_but_well_formed_image_accepted": true
+}

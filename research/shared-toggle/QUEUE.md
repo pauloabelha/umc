@@ -23,3 +23,6 @@ moving envelope. An axial static fit alone does not admit a loaded trial.
 
 The [combined translation screen](relief-cube-preflight/README.md) passed for fixed bodies.
 Next: design the seat and qualify the moving envelope before a loaded trial.
+
+For priority 4 the [three-cycle trace](tag-cycle-invariant/README.md) supplies exact sample boundaries, not a proof.
+Next separate what the cycle needs from the untouched suffix and handle short words and halt explicitly.

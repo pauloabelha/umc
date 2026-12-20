@@ -712,3 +712,15 @@ each plate/box pair has a separating plane over the complete simultaneous
 0.08282 mm. The seam and height bounds did not worsen. This still assumes
 no rotation or error in the other parts and proves neither moving-body
 clearance nor a loaded handoff. No new physics run.
+
+## Forty-eighth cycle: structural checkpoints for three source tag steps
+
+[Exact checkpoint replay](tag-cycle-invariant/README.md) on the pinned
+7×4 table, independent of the prior trace observer, matched the frozen
+receipt. Starting with 1021, the first exact ready images decode to 21102,
+1020, and 20102 at table ticks 1098, 1593, and 3183. Each restores the
+program and clears the scratch interval, with a right-shifted queue.
+The observer accepts a different well-formed queue, so checkpoint
+recognition does not depend on the expected successor. This is a finite
+nonterminal source-to-table witness, not the uniform invariant, general
+halt decoder, a new Lean theorem, or a mechanical execution.
