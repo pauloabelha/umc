@@ -5,6 +5,7 @@ $ lean --version
 Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
 SHA-256 check passed for all 39 pinned upstream Lean files (LF).
 Independent row workers: 3. Other modules run sequentially.
+Extension SHA-256 86587980da54afea123713fc43698b3f93d61f711c097d859d610b7702c94256  Bands.lean
 Extension SHA-256 7c83315f648a9328a0768dd22255538254a9dbf78d4d92e112ada1de9dc68ffd  Binary.lean
 Extension SHA-256 606a523ee0ab7ccbb97702c7e5962d3deba5cd1f587136752b542111b3d5f798  BinaryTape.lean
 Extension SHA-256 ab5656e029a1860680e4d1501b5ad6b111ddc1b00d6bbf8abea284b6e08f6e3b  Book.lean
@@ -26,6 +27,7 @@ Extension SHA-256 6b9d614ff8865c011087fb82c3e01cbd9f95c93bb4eb5c17bd963e6869a019
 Extension SHA-256 f0316ff5bd5eef4f43805de1631b5ba9330e647d53788b92cd8e8c2522917faa  Footprint.lean
 Extension SHA-256 d2774f3cf175bb2931bde40cf0f5a761b714da3df0cc73692a67687849603e73  Full.lean
 Extension SHA-256 00dfdf595b6a61163f05c9e50820c172d17bee34322e994318763940a4e79c77  Interpret.lean
+Extension SHA-256 e1028e6a08b1f96629a246e4c34e105196f7d16807553c6929ecb4c6fddda143  Lanes.lean
 Extension SHA-256 d49fa351116ab65d911a6c884b9fda44015f07e9413d740fad55761454303c4c  Line.lean
 Extension SHA-256 45f6abb1b4c417ae8d33fee2fa6bd5ef0ace75c58014db42ac77a56c9b13887d  Origin.lean
 Extension SHA-256 a3a89962e0c34e9a57af6fbc8b7c2c9b1196210a076bd1e471487e0bb86632af  Passage.lean
@@ -287,6 +289,24 @@ Direct.universal | statement closure 1524 | selected names: Direct.flagGraph, Di
 Direct.universal | full closure 1674 | required names: Direct.board, Direct.circuit, Direct.flagGraph, Direct.set_ok, Direct.ask_ok, FixedNeighbor.step
 Direct.universal | project module roots: Binary, BinaryTape, Core, Design, Direct, Dispatch, Flag, Neighbor, Prefix, Reflection
 Direct.universal | PASS: no Graph, Fixture, Arcs, MinskyNeighbor or named fixed dependencies
+$ lean -j1 -DwarningAsError=true -o Lanes.olean Lanes.lean
+'Lanes.separation' depends on axioms: [propext]
+'Lanes.parallel_sorts' does not depend on any axioms
+'Lanes.three' depends on axioms: [propext]
+'Lanes.factor' depends on axioms: [propext, Quot.sound]
+'Lanes.boundary' depends on axioms: [propext, Quot.sound]
+'Lanes.unbounded' depends on axioms: [propext, Quot.sound]
+'Lanes.observe' depends on axioms: [propext, Quot.sound]
+'Lanes.board_iff' depends on axioms: [propext, Quot.sound]
+'Lanes.extend' depends on axioms: [propext, Quot.sound]
+'Lanes.universal' depends on axioms: [propext, Quot.sound]
+'Lanes.finite_universal' depends on axioms: [propext, Quot.sound]
+'Lanes.direct' depends on axioms: [propext, Quot.sound]
+$ lean -j1 -DwarningAsError=true -o Bands.olean Bands.lean
+'Lanes.Bands.gap' depends on axioms: [propext]
+'Lanes.Bands.project' depends on axioms: [propext]
+'Lanes.Bands.port_iff' depends on axioms: [propext]
+'Lanes.Bands.universal' depends on axioms: [propext, Quot.sound]
 Generated AuditMain.lean:
 import Tag
 import Flag
@@ -325,6 +345,8 @@ import Examples
 import Line
 import Full
 import Deps
+import Lanes
+import Bands
 #print axioms Cocke.Ordinary.Matches.step
 #print axioms Cocke.Ordinary.Matches.unique
 #print axioms Cocke.Ordinary.encode_unique
@@ -394,6 +416,22 @@ import Deps
 #print axioms FixedNeighbor.first_exit_substitution
 #print axioms FixedNeighbor.minsky_cell_frame
 #print axioms FixedNeighbor.signed_transaction
+#print axioms Lanes.Bands.gap
+#print axioms Lanes.Bands.port_iff
+#print axioms Lanes.Bands.project
+#print axioms Lanes.Bands.universal
+#print axioms Lanes.board_iff
+#print axioms Lanes.boundary
+#print axioms Lanes.direct
+#print axioms Lanes.extend
+#print axioms Lanes.factor
+#print axioms Lanes.finite_universal
+#print axioms Lanes.observe
+#print axioms Lanes.parallel_sorts
+#print axioms Lanes.separation
+#print axioms Lanes.three
+#print axioms Lanes.unbounded
+#print axioms Lanes.universal
 #print axioms Seven.Examples.no_halt
 #print axioms Seven.Examples.two_programs
 #print axioms Seven.Path.sound
@@ -539,6 +577,22 @@ $ lean -j1 -DwarningAsError=true -o AuditMain.olean AuditMain.lean
 'FixedNeighbor.first_exit_substitution' depends on axioms: [propext, Quot.sound]
 'FixedNeighbor.minsky_cell_frame' depends on axioms: [propext, Quot.sound]
 'FixedNeighbor.signed_transaction' depends on axioms: [propext, Quot.sound]
+'Lanes.Bands.gap' depends on axioms: [propext]
+'Lanes.Bands.port_iff' depends on axioms: [propext]
+'Lanes.Bands.project' depends on axioms: [propext]
+'Lanes.Bands.universal' depends on axioms: [propext, Quot.sound]
+'Lanes.board_iff' depends on axioms: [propext, Quot.sound]
+'Lanes.boundary' depends on axioms: [propext, Quot.sound]
+'Lanes.direct' depends on axioms: [propext, Quot.sound]
+'Lanes.extend' depends on axioms: [propext, Quot.sound]
+'Lanes.factor' depends on axioms: [propext, Quot.sound]
+'Lanes.finite_universal' depends on axioms: [propext, Quot.sound]
+'Lanes.observe' depends on axioms: [propext, Quot.sound]
+'Lanes.parallel_sorts' does not depend on any axioms
+'Lanes.separation' depends on axioms: [propext]
+'Lanes.three' depends on axioms: [propext]
+'Lanes.unbounded' depends on axioms: [propext, Quot.sound]
+'Lanes.universal' depends on axioms: [propext, Quot.sound]
 'Seven.Examples.no_halt' depends on axioms: [propext, Quot.sound]
 'Seven.Examples.two_programs' depends on axioms: [propext, Quot.sound]
 'Seven.Path.sound' depends on axioms: [propext, Quot.sound]
@@ -614,7 +668,7 @@ $ lean -j1 -DwarningAsError=true -o AuditMain.olean AuditMain.lean
 'arc8' does not depend on any axioms
 'arc9' does not depend on any axioms
 'cellContract' depends on axioms: [propext, Quot.sound]
-Checked dependency reports for 156 declarations, including all 144 required declarations.
+Checked dependency reports for 172 declarations, including all 160 required declarations.
 All 28 arc proofs and five marker cases are axiom-free. Only propext and Quot.sound are allowed elsewhere.
 
 Independent Python replay of the fixed graph

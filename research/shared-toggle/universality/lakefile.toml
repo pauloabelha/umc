@@ -21,9 +21,9 @@ roots = ["Replay", "Prefix", "Capacity", "Witness"]
 [[lean_lib]]
 name = "UMCUniversality"
 roots = [
-  "Binary", "BinaryTape", "Book", "CockeMachine", "Codes", "Copy", "Decode",
+  "Bands", "Binary", "BinaryTape", "Book", "CockeMachine", "Codes", "Copy", "Decode",
   "Deps", "Design", "Direct", "Dispatch", "Drain", "Exact", "ExactMinsky",
-  "Examples", "Fault", "Finish", "Flag", "Footprint", "Full", "Interpret",
+  "Examples", "Fault", "Finish", "Flag", "Footprint", "Full", "Interpret", "Lanes",
   "Line", "Origin", "Passage", "Paths", "Read", "Reflection", "Select", "Sound",
   "Tag", "Terminal", "Transfer", "Unbounded", "UniversalRead", "Universality",
   "Window", "Writers",

@@ -25,8 +25,11 @@ switches and establish when it halts and what it leaves on the tape.
 [Stock parts and the two-passage test](research/shared-toggle/STOCK.md)
 
 The theorem requires extensible memory and a latch that two paths can flip.
-Whether stock Marble Rush parts can supply that latch and reliable return
-paths remains open. The browser experiments below test smaller mechanisms.
+A [second way to build that latch](research/shared-toggle/transverse/README.md)
+uses one rocker. The arm records the old bit, and the marble's position
+across that arm records the approach. Lean proves the construction for
+separable lanes. A collision simulation using four staggered tracks passed
+288 staged calls. **Universality of stock Marble Rush remains open.**
 
 ## Try the loop
 

@@ -7,6 +7,7 @@ pieces fit in a kit? Success in one column is not success in the others.
 
 | Question | Best positive evidence | Limitation |
 | --- | --- | --- |
+| [One rocker and two approaches](transverse/README.md) | `Lanes.Bands.universal` and two centered 288-call collision screens | Staged entries, four independent catches or a custom collector, no stock fit |
 | [Closed two-bit counter](counter-eight/README.md) | Eight increments from all four starts at 960 and 1920 Hz, with eight matched floor cuts | Separate CPU simulation fixture, one-inlet gates, nominal launches |
 | Shared logical storage | Paired latch and six-copy nondestructive read in Lean; two-cell repeat write | Ideal wires only |
 | [Fixed interpreter](universality/Full.lean) | `Seven.universal` and `Seven.finite_universal` establish termination and output for arbitrary binary machines on finite inscriptions | Extensible ideal line, relative tape output |
@@ -38,6 +39,7 @@ command builds the separate switch correspondence and obstruction proofs.
 ```sh
 python3 research/shared-toggle/universality/verify.py --jobs 3 --examples
 (cd research/shared-toggle/lean && lake build)
+(cd research/shared-toggle/transverse && python3 audit.py | cmp summary.json -)
 ```
 
 For the simulator and earlier experiments, run from the repository root:

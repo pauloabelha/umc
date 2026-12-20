@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="930" height="520" viewBox="0 0 930 520" role="img" aria-labelledby="title desc">
+  <title id="title">One rocker can send two approaches to different heights</title>
+  <desc id="desc">End view of the simulated gate mouth and two staggered track cross sections on one arm. The S ball reaches the upper track. T falls to the lower one. Circles show successive passages, never two marbles at once.</desc>
+  <rect width="930" height="520" rx="12" fill="#f9faf8"/>
+  <g font-family="DejaVu Sans, sans-serif" fill="#152f43">
+    <text x="34" y="38" font-size="14" font-weight="bold" letter-spacing="1.5">UMC   /   FOUR-TRACK EXPERIMENT</text>
+    <text x="34" y="79" font-size="29" font-weight="bold">What the rocker leaves in the motion</text>
+    <path d="M34 96H896" stroke="#bac6ca"/>
+    <!-- Cross sections at 2 px/mm. y=0 is at pixel 190 and z=90 at 222. -->
+    <path d="M176 133V190H268V133" fill="none" stroke="#a6b7bd" stroke-width="3" stroke-dasharray="4 4"/>
+    <g font-size="14" fill="#526877">
+      <text x="106" y="134">near</text>
+      <text x="295" y="134">far</text>
+      <text x="222" y="122" text-anchor="middle">gate mouth</text>
+    </g>
+    <path d="M222 130V466" stroke="#bfc9c9" stroke-dasharray="3 5"/>
+    <path d="M212 230H222V310H342V230H352V320H212Z" fill="#27485d"/>
+    <path d="M92 350H102V430H222V350H232V440H92Z" fill="#27485d"/>
+    <path d="M246 192V258" stroke="#006c68" fill="none" stroke-width="2" stroke-dasharray="4 4"/>
+    <path d="M201 192C201 266 147 287 129 381" stroke="#b44d19" fill="none" stroke-width="2" stroke-dasharray="4 4"/>
+    <path d="M240 250L246 260L252 250Z" fill="#006c68"/>
+    <path d="M124 372L129 382L136 374Z" fill="#b44d19"/>
+    <g fill="#f9e3d0" stroke="#b44d19" stroke-width="2">
+      <circle cx="201" cy="168" r="21"/><circle cx="124" cy="408" r="21"/>
+    </g>
+    <g fill="#dcf0ea" stroke="#006c68" stroke-width="2">
+      <circle cx="246" cy="168" r="21"/><circle cx="244.5" cy="288" r="21"/>
+    </g>
+    <g font-size="17" font-weight="bold" text-anchor="middle">
+      <text x="201" y="174" fill="#a33b0a">T</text><text x="124" y="414" fill="#a33b0a">T</text>
+      <text x="246" y="174" fill="#006c68">S</text><text x="244.5" y="294" fill="#006c68">S</text>
+    </g>
+    <g font-size="14" fill="#526877">
+      <text x="363" y="315">−60 mm</text><text x="243" y="435">−120 mm</text>
+    </g>
+    <path d="M451 120V449" stroke="#c8d3d3"/>
+    <g font-size="17">
+      <text x="478" y="144" font-size="19" font-weight="bold">One marble, seen on separate visits</text>
+      <text x="478" y="176">Look along either outgoing arm.</text>
+      <text x="478" y="203">The old bit selects the arm. The approach</text>
+      <text x="478" y="230">affects where the ball crosses its width.</text>
+      <text x="478" y="275" fill="#006c68" font-weight="bold">S     The ramp feeds the far lane.</text>
+      <text x="478" y="301">The upper track catches the marble.</text>
+      <text x="478" y="346" fill="#a33b0a" font-weight="bold">T     A drop feeds the near lane.</text>
+      <text x="478" y="372">The ball falls past the upper track.</text>
+      <text x="478" y="415">The two lower tracks still need to join</text>
+      <text x="478" y="441">for a common through exit.</text>
+    </g>
+    <path d="M34 463H896" stroke="#bac6ca"/>
+    <text x="34" y="494" font-size="14" fill="#485e6f">Screen 5   ·   960 Hz, ST from zero   ·   Projected centers at entry and exit   ·   Dashed paths are schematic.</text>
+  </g>
+</svg>

@@ -1,7 +1,10 @@
 # Useful items for a Universal Marble Computer
 
-[December 2026 follow-up](research/shared-toggle/STOCK.md) · Part drawings,
-the modeled lift, the two-inlet switch and the test that distinguishes them.
+[December 2026 follow-up](research/shared-toggle/STOCK.md) · The 5036 and
+5194 guides identify the orange junction as M-04 and the tall green
+seesaw as M-18. The [two-lane experiment](research/shared-toggle/transverse/README.md)
+tests whether the approach can be recovered after the split. The exact
+commercial switching law remains unverified.
 
 Inventory of 18 November 2026. Start with stock VTech Marble Rush parts and derive the computer from their actual behavior. Set names and contents vary by region. This records useful ingredients, not an established universality proof. The [design proposal](UMC.md) now starts with one toggle, a two-bit counter, and three increments followed by a bypass.
 

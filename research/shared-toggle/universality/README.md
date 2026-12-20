@@ -13,7 +13,8 @@ Use Python 3.9 or later and Lean 4.24.0 on PATH. From this directory run
 python3 verify.py --jobs 3 --examples
 ```
 
-The script builds the 37 modules here and 39 sibling files pinned to
+The script builds the 37 paper modules plus `Lanes.lean` and `Bands.lean`,
+and 39 sibling files pinned to
 [revision 321bb4a](https://github.com/pauloabelha/umc/tree/321bb4a1b595c6152452d34c6d5195d9fde00478/research/shared-toggle).
 The included log comes from this command. No mathlib, prebuilt project
 objects or external Python packages are needed. For incremental proof
@@ -68,9 +69,28 @@ and leaves the tape intact.
 * `Footprint.lean` proves that every intermediate visit lies among `20*n + 1` numbered switch sites per square. The count excludes passive wiring, terminals and unused storage padding. Minimality is open.
 * `Direct.lean` recovers absolute head, state and tape. `Writers.lean` proves the exact 225- and 170-visit examples, with the full terminal store.
 
+### A second way to realize the switch
+
+The [lane experiment](../transverse/README.md) uses the sideways position
+of the marble to retain which approach it took across one rocker. The
+rocker itself always performs an ordinary read and toggle.
+
+* [Lanes.lean](Lanes.lean) proves that a rocker, a passive divider on
+  each arm and fixed wires give exactly three moves per old step.
+  `Lanes.boundary` reflects every return to a port. `Lanes.universal`
+  transfers the fixed interpreter, `Lanes.finite_universal` handles finite
+  builds and `Lanes.direct` transfers the direct compiler.
+* [Bands.lean](Bands.lean) allows the landing to change on every passage.
+  `Lanes.Bands.gap` characterizes the separation required by a threshold
+  on each arm. `Lanes.Bands.universal` fixes those thresholds before the
+  program, tape and disturbances are chosen.
+
+These two additional modules refine the switch used throughout the
+paper. They make no assertion about dimensions or stock VTech parts.
+
 ### What was checked
 
-The log covers 156 distinct declaration reports, including 144 required reports. The 28 local arc proofs and the five marker cases use kernel reduction and have no axiom dependencies. The two final theorems use only `propext` and `Quot.sound`. The upstream native shortcut is excluded. The verifier also screens for unfinished proofs and custom axioms. The source screen supplements Lean’s own dependency reports.
+The current log covers 172 distinct declaration reports, including 160 required reports. The paper describes the original 156 reports before the lane extension. The 28 local arc proofs and the five marker cases use kernel reduction and have no axiom dependencies. The two final theorems use only `propext` and `Quot.sound`. The upstream native shortcut is excluded. The verifier also screens for unfinished proofs and custom axioms. The source screen supplements Lean’s own dependency reports.
 
 `Deps.lean` examines declarations after compilation. The fixed statement reaches the serialized wiring and primitive step. The reference table named `oracle` enters its proof for comparison and is absent from the statement. The direct theorem reaches the direct marker and primitive step. Its proof uses none of the fixed graph, row certificates or Minsky-specific transition table. This is a syntactic dependency audit.
 

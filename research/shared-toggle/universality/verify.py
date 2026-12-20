@@ -73,7 +73,7 @@ EXTENSIONS = {
     "Terminal", "Passage", "Tag", "Binary", "BinaryTape", "Book", "CockeMachine",
     "Codes", "Copy", "Decode", "Drain", "ExactMinsky", "Examples", "Finish", "Full",
     "Interpret", "Line", "Origin", "Paths", "Read", "Select", "Sound",
-    "UniversalRead", "Window", "Deps", "Direct", "Design", "Dispatch", "Flag",
+    "UniversalRead", "Bands", "Lanes", "Window", "Deps", "Direct", "Design", "Dispatch", "Flag",
     "Footprint", "Writers",
 }
 MAIN = "FixedNeighbor.SignedReplay.main_theorem"
@@ -120,6 +120,12 @@ CRITICAL = {
         "output_at", "table_domain", "fixed_start", "simulate", "reflect", "halting",
         "divergence", "window", "readUniversal_ok", "Examples.two_programs",
         "Examples.no_halt", "canonical", "universal", "finite_universal",
+    )
+} | {
+    "Lanes." + name for name in (
+        "separation", "parallel_sorts", "three", "factor", "boundary", "unbounded",
+        "observe", "board_iff", "extend", "universal", "finite_universal", "direct",
+        "Bands.gap", "Bands.project", "Bands.port_iff", "Bands.universal",
     )
 }
 ALLOWED = {"propext", "Quot.sound"}

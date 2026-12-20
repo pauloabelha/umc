@@ -14,7 +14,11 @@ wiring, port and store of the [two universality proofs](../universality/README.m
 [`Abelian.lean`](Abelian.lean) proves `SingleInlet.serial_exchange` and
 `SingleInlet.no_implementation`. Independent elements whose output depends
 only on local visit count cannot realize this latch. See the
-[proof and hardware test](../STOCK.md). Both files build with this package,
+[proof and hardware test](../STOCK.md). [`Forced.lean`](Forced.lean)
+extends the obstruction to forced side entrances when every departure
+on a given side has the same continuation and leaves the same bit.
+The [lane design](../transverse/README.md) breaks precisely that
+continuation assumption. These files build with this package,
 which reads `Core.lean` and `Neighbor.lean` from their sibling directories.
 
 ## Reproduce

@@ -1,0 +1,177 @@
+{
+  "center": {
+    "calls": {
+      "shelves intact S": [
+        144,
+        144
+      ],
+      "shelves intact T": [
+        144,
+        144
+      ],
+      "shelves no-floor S": [
+        8,
+        8
+      ],
+      "shelves no-floor T": [
+        8,
+        8
+      ],
+      "tracks cut S": [
+        8,
+        8
+      ],
+      "tracks cut T": [
+        8,
+        8
+      ],
+      "tracks intact S": [
+        144,
+        144
+      ],
+      "tracks intact T": [
+        144,
+        144
+      ]
+    },
+    "failures": {}
+  },
+  "lip": {
+    "calls": {
+      "shelves intact S": [
+        128,
+        128
+      ],
+      "shelves intact T": [
+        0,
+        128
+      ],
+      "shelves no-floor S": [
+        8,
+        8
+      ],
+      "shelves no-floor T": [
+        0,
+        8
+      ],
+      "shelves no-shelves S": [
+        0,
+        8
+      ],
+      "shelves no-shelves T": [
+        8,
+        8
+      ]
+    },
+    "failures": {
+      "shelves intact T -> no accepted exit": 128,
+      "shelves no-floor T -> no accepted exit": 8,
+      "shelves no-shelves S -> through": 8
+    }
+  },
+  "offset": {
+    "calls": {
+      "shelves intact S": [
+        144,
+        144
+      ],
+      "shelves intact T": [
+        96,
+        144
+      ],
+      "shelves no-shelves S": [
+        144,
+        144
+      ],
+      "shelves no-shelves T": [
+        144,
+        144
+      ]
+    },
+    "failures": {
+      "shelves intact T -> left": 24,
+      "shelves intact T -> right": 24
+    }
+  },
+  "open": {
+    "calls": {
+      "shelves intact S": [
+        128,
+        128
+      ],
+      "shelves intact T": [
+        128,
+        128
+      ],
+      "shelves no-floor S": [
+        8,
+        8
+      ],
+      "shelves no-floor T": [
+        8,
+        8
+      ],
+      "shelves no-shelves S": [
+        0,
+        8
+      ],
+      "shelves no-shelves T": [
+        8,
+        8
+      ]
+    },
+    "failures": {
+      "shelves no-shelves S -> through": 8
+    }
+  },
+  "tracks": {
+    "calls": {
+      "tracks cut S": [
+        8,
+        8
+      ],
+      "tracks cut T": [
+        8,
+        8
+      ],
+      "tracks intact S": [
+        16,
+        16
+      ],
+      "tracks intact T": [
+        16,
+        16
+      ],
+      "tracks offset S": [
+        64,
+        64
+      ],
+      "tracks offset T": [
+        39,
+        64
+      ]
+    },
+    "failures": {
+      "tracks offset T -> no accepted exit": 1,
+      "tracks offset T -> upper": 24
+    }
+  },
+  "whole-ball clearance": {
+    "S": [
+      4,
+      4
+    ],
+    "T": [
+      2,
+      4
+    ],
+    "upperFar": [
+      0,
+      4
+    ],
+    "upperNear": [
+      2,
+      4
+    ]
+  }
+}

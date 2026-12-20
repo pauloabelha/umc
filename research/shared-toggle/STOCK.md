@@ -22,6 +22,30 @@ Regional variants and undocumented uses remain possible.
 | Path selection dial | [Magnetic Magic](https://www.vtech.co.uk/assets/data/products/%7BFEA2B4DE-06FB-E01C-E053-0A710467E01C%7D/manuals/559803-Marble-Rush-Magnetic-Magic-instruction-manual-0308-FINAL.pdf#page=8), p. 8, specifies a hand-set dial with left, right and random settings. | A selector does not establish that each marble changes the setting. |
 | Coupled motion | [Magnetic Dino Adventure](https://www.vtech.co.uk/assets/data/products/%7B6A28158E-9641-49D0-BC3F-A8B8A3FB8E87%7D/manuals/571603-Magnetic-Dino-full-manual-2025-UPDATE-FINAL.pdf#page=11), p. 11, describes a magnetic trigger in the mouth that also moves the tail. | A promising place to look for coupling. The manual gives no two-state transition table or guarantee of automatic reuse with one marble. |
 
+## Which part is the T-gate?
+
+The strongest match is **M-04**, the orange junction. The [5036
+construction guide](../../references/vtech/5036_FR_Adventure-Set-S100_Guide-de-Construction.pdf)
+shows it at step 2-8 between the red T-04 and blue T-07 tracks.
+Steps 2-9 and 2-10 add the feed from above. Compare the [US Spiral
+Starter photograph](https://www.vtechkids.com/assets/images/default/brands/marblerush/SpiralStarter_Challenges_ProdImage.jpg)
+with that completed assembly. The [5194 manual](../../references/vtech/super-action-5194-manual-de.pdf)
+shows M-04 and the green M-18 separately on printed page 7. The Ultimate
+guide reuses M-04 in steps 3-17 and 3-21 alongside different tracks.
+
+[VTech's Spiral Starter challenge](https://www.vtechtoys.com/marblerush/spiral-starter-set-challenges)
+describes the orange splitter as random. The earlier observation reported
+alternation. These call for an experiment. Balanced exit counts alone
+cannot decide between them. Record the order of exits, the position of
+the mechanism before and after each passage, and the effect of changing
+the approach while holding the starting position fixed.
+
+The pictures identify the assembly points. They do not measure the
+available width, certify retention, or show a second independent output
+channel on either arm. The 3 × 3-cell [simulated gate](../../src/components/t-gate.js)
+is a proposed mechanism. Its dimensions cannot be inferred from the
+manufacturer's drawings of M-04.
+
 ## A test with two passages
 
 Label the entrances **S** (switch) and **T** (the through line, called
@@ -87,6 +111,38 @@ arrival direction or timing, or two paths mechanically linked to one
 latch, can fall outside the model. A measured order effect alone would
 only falsify the model for that apparatus. It would still have to pass
 the full switch contract.
+
+## Would forcing one side suffice?
+
+Suppose an extra entrance can force either exit. Every departure on
+side i leaves the next ordinary read set to the opposite side. If each
+side has only one continuation, even an arbitrary network of these
+stronger gates cannot realize the shared switch.
+[`Forced.no_implementation`](lean/Forced.lean) proves this separately,
+since the exchange lemma assumes only one kind of visit.
+
+Here is the key step. Keep calling S. If an ordinary entrance recurs,
+both of its outgoing paths must recur. Otherwise, after the last use
+of the missing side, every visit would set the next ordinary read to
+that side. A later ordinary visit would have to take it. Consequently
+a successful T path cannot touch a rocker readable on a recurrent S
+path. Its remaining route to the through exit would also be available
+to repeated S calls. This leaves S unable to tell that T was called.
+The formal proof expresses recurrence using closed sets of positions
+and stores, so it also works with infinitely many rockers.
+
+## A way around both obstructions
+
+Let both approaches toggle one rocker normally. Separate the marble
+positions **across each outgoing arm** before they converge. Send the
+far lane on either arm to its own outlet and join the near lanes.
+The rocker supplies the side. The marble supplies the approach.
+[Lean proves the resulting routing theorem](universality/Bands.lean)
+even for varying landings inside ordered bands. The
+[staged experiment](transverse/README.md) tests the two approaches,
+the height split, the common outlet and a control that erases the
+distinction. A commercial realization would need actual feed and catch
+geometry that preserves it on both sides.
 
 ## What has already moved in simulation
 
