@@ -1,0 +1,67 @@
+{
+  "pass_bulk": true,
+  "overlaps": [
+    {
+      "segment": 0,
+      "id": "lift4/out-wall-1",
+      "aabb_gap_m": -0.007662006998365001,
+      "named_seam": true,
+      "min_triangle_box_gap_m": -0.005084638827400067,
+      "touching_or_penetrating_facets": [
+        4,
+        4,
+        5,
+        5,
+        6,
+        6,
+        7
+      ]
+    },
+    {
+      "segment": 0,
+      "id": "lift4/out-wall1",
+      "aabb_gap_m": -0.007662006998365022,
+      "named_seam": true,
+      "min_triangle_box_gap_m": -0.0050846388274000355,
+      "touching_or_penetrating_facets": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        3,
+        4
+      ]
+    },
+    {
+      "segment": 54,
+      "id": "bit-0/in-floor",
+      "aabb_gap_m": -0.0001533929977694734,
+      "named_seam": true,
+      "min_triangle_box_gap_m": -0.00015339299776948034,
+      "touching_or_penetrating_facets": [
+        0,
+        0,
+        1,
+        1,
+        7
+      ]
+    },
+    {
+      "segment": 54,
+      "id": "bit-0/in-wall--1",
+      "aabb_gap_m": -0.00044971901339751347,
+      "named_seam": true,
+      "min_triangle_box_gap_m": 0.00676952076125158,
+      "touching_or_penetrating_facets": []
+    },
+    {
+      "segment": 54,
+      "id": "bit-0/in-wall-1",
+      "aabb_gap_m": -0.00044971901339751347,
+      "named_seam": true,
+      "min_triangle_box_gap_m": 0.00676952076125158,
+      "touching_or_penetrating_facets": []
+    }
+  ]
+}

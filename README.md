@@ -14,10 +14,9 @@ that can keep going starts there.
 
 ## Try the loop
 
-1. Select **Ferris wheel · ramp circuit** and leave execution in **Physical · CPU**.
-2. Press **Run**, then **Follow marble** to see the pickup, lift, and return.
-3. Try the T-gate separately to see the lever toggle as the marble passes. The
-   toggle alone does not demonstrate a register read or write.
+1. Open [**Simple Loop**](https://umc-rust.vercel.app/simulator/?component=closed-loop&mode=cpu). Press **Run** and **Follow marble** to see the same marble return to the lift.
+2. Open [**One-Bit Loop**](https://umc-rust.vercel.app/simulator/?component=toggle-loop&mode=cpu). Predict which way the same gate will tip on the next lap.
+3. Open [**Two-Bit Carry**](https://umc-rust.vercel.app/simulator/?component=two-bit-carry&mode=cpu). Follow the carry from the low bit to the high bit in a single passage.
 
 In CPU physics mode, contact, gravity, and the powered wheel move the marble.
 The simulator observes where it goes. **Route model · no physics** is useful for
@@ -25,9 +24,18 @@ checking the intended path, but it does not tell you whether the geometry works.
 
 ## What's demonstrated
 
-The current public lab covers individual parts and the basic return loop. The
-geometry and materials are approximate; this is a simulation, not a built
-machine or a fit test for stock toy parts.
+The public lab demonstrates circulation, one-bit memory, and a physical
+two-bit carry in separate lessons. The public **closed Two-Bit Counter**
+is still route-model only.
+
+In a separate [CPU collision experiment](research/shared-toggle/counter-first-return-taper/README.md),
+the same marble completed an increment, climbed four powered lift tiers,
+returned through the original inlet, and completed a second increment:
+8/8 trials across all four initial states at 960 and 1920 Hz. All eight
+matched cuts to the return floor blocked the second increment. This is
+evidence of one autonomous return, not sustained cycling, manufacture,
+or a physical toy build. The research fixture is not exposed as a lesson
+in the public simulator.
 
 Earlier versions explored logic gates, a half-adder, and a finite seven-instruction
 INC/JUMP circuit. Those demos were withdrawn from the public lab. The

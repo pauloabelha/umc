@@ -1,0 +1,578 @@
+[
+  {
+    "start": 0,
+    "hz": 960,
+    "control": "intact",
+    "pass": true,
+    "chronological": true,
+    "exactPrefix": true,
+    "prefixPass": true,
+    "fourthS": 17.20625,
+    "readerS": 23.573958333333334,
+    "readerXYZmm": [
+      7.640019914511035,
+      11.496290481982724,
+      0
+    ],
+    "readerV": [
+      -0.08018750697374344,
+      0.2688240706920624,
+      0.867591142654419
+    ],
+    "looseReader": null,
+    "secondLane": "high-left",
+    "secondExitS": 27.029166666666665,
+    "firstWord": 1,
+    "secondWord": 2,
+    "heldWord": 2,
+    "furthestWaypoint": "north",
+    "firstFallen": [
+      23.75,
+      0.09668735414743423,
+      0.10269583761692047,
+      0.10200068354606628,
+      0.23868341743946075,
+      -0.4842427968978882,
+      -2.9103830456733704e-11,
+      1
+    ],
+    "last": [
+      -1.3031327724456787,
+      -0.05675644800066948,
+      0.09836484491825104
+    ]
+  },
+  {
+    "start": 1,
+    "hz": 960,
+    "control": "intact",
+    "pass": true,
+    "chronological": true,
+    "exactPrefix": false,
+    "prefixPass": true,
+    "fourthS": 19.203125,
+    "readerS": 25.563541666666666,
+    "readerXYZmm": [
+      7.624718647236323,
+      11.589570058748,
+      0
+    ],
+    "readerV": [
+      -0.08017294853925705,
+      0.2857350707054138,
+      0.8446153402328491
+    ],
+    "looseReader": null,
+    "secondLane": "low",
+    "secondExitS": 27.065625,
+    "firstWord": 2,
+    "secondWord": 3,
+    "heldWord": 3,
+    "furthestWaypoint": "north",
+    "firstFallen": [
+      25.75,
+      0.07156361639499664,
+      0.09211739897727966,
+      0.10118772834539413,
+      -0.30731669068336487,
+      -0.433519572019577,
+      -0.022518321871757507,
+      3
+    ],
+    "last": [
+      -1.3449541330337524,
+      -0.06255193054676056,
+      0.10210234671831131
+    ]
+  },
+  {
+    "start": 2,
+    "hz": 960,
+    "control": "intact",
+    "pass": true,
+    "chronological": true,
+    "exactPrefix": true,
+    "prefixPass": true,
+    "fourthS": 17.20625,
+    "readerS": 23.573958333333334,
+    "readerXYZmm": [
+      7.640019914511035,
+      11.496290481982724,
+      0
+    ],
+    "readerV": [
+      -0.08018750697374344,
+      0.2688240706920624,
+      0.867591142654419
+    ],
+    "looseReader": null,
+    "secondLane": "high-right",
+    "secondExitS": 30.08020833333333,
+    "firstWord": 3,
+    "secondWord": 0,
+    "heldWord": 0,
+    "furthestWaypoint": "north",
+    "firstFallen": [
+      23.75,
+      0.09668735414743423,
+      0.10269583761692047,
+      0.10200068354606628,
+      0.23868341743946075,
+      -0.4842427968978882,
+      -2.9103830456733704e-11,
+      3
+    ],
+    "last": [
+      -1.308002233505249,
+      -0.057620275765657425,
+      0.09670485556125641
+    ]
+  },
+  {
+    "start": 3,
+    "hz": 960,
+    "control": "intact",
+    "pass": true,
+    "chronological": true,
+    "exactPrefix": false,
+    "prefixPass": true,
+    "fourthS": 22.204166666666666,
+    "readerS": 28.573958333333334,
+    "readerXYZmm": [
+      7.633829463427485,
+      11.347383830558472,
+      0
+    ],
+    "readerV": [
+      -0.07807698845863342,
+      0.2196556031703949,
+      0.8498954772949219
+    ],
+    "looseReader": null,
+    "secondLane": "low",
+    "secondExitS": 30.04895833333333,
+    "firstWord": 0,
+    "secondWord": 1,
+    "heldWord": 1,
+    "furthestWaypoint": "north",
+    "firstFallen": [
+      28.75,
+      0.07362435758113861,
+      0.09536074846982956,
+      0.10139501094818115,
+      -0.3227134644985199,
+      -0.35857024788856506,
+      -0.022910278290510178,
+      1
+    ],
+    "last": [
+      -1.344910979270935,
+      -0.06272827833890915,
+      0.10142412781715393
+    ]
+  },
+  {
+    "start": 0,
+    "hz": 960,
+    "control": "return-cut",
+    "pass": true,
+    "chronological": true,
+    "exactPrefix": true,
+    "prefixPass": true,
+    "fourthS": 17.20625,
+    "looseReader": null,
+    "firstWord": 1,
+    "heldWord": null,
+    "furthestWaypoint": "east",
+    "firstFallen": [
+      20.35,
+      -2.0248210430145264,
+      0.0395081453025341,
+      -0.300017774105072,
+      0.21724402904510498,
+      -1.7167147397994995,
+      0.0037950037512928247,
+      1
+    ],
+    "last": [
+      -1.9728362560272217,
+      -0.6534518599510193,
+      -0.2991129755973816
+    ]
+  },
+  {
+    "start": 1,
+    "hz": 960,
+    "control": "return-cut",
+    "pass": true,
+    "chronological": true,
+    "exactPrefix": false,
+    "prefixPass": true,
+    "fourthS": 19.203125,
+    "looseReader": null,
+    "firstWord": 2,
+    "heldWord": null,
+    "furthestWaypoint": "east",
+    "firstFallen": [
+      22.3,
+      -2.033413887023926,
+      0.10117246210575104,
+      -0.30018696188926697,
+      0.21854044497013092,
+      -1.3182071447372437,
+      0.003764602355659008,
+      2
+    ],
+    "last": [
+      -1.9720207452774048,
+      -0.653451681137085,
+      -0.2991287410259247
+    ]
+  },
+  {
+    "start": 2,
+    "hz": 960,
+    "control": "return-cut",
+    "pass": true,
+    "chronological": true,
+    "exactPrefix": true,
+    "prefixPass": true,
+    "fourthS": 17.20625,
+    "looseReader": null,
+    "firstWord": 3,
+    "heldWord": null,
+    "furthestWaypoint": "east",
+    "firstFallen": [
+      20.35,
+      -2.0248210430145264,
+      0.0395081453025341,
+      -0.300017774105072,
+      0.21724402904510498,
+      -1.7167147397994995,
+      0.0037950037512928247,
+      3
+    ],
+    "last": [
+      -1.9728362560272217,
+      -0.6534518599510193,
+      -0.2991129755973816
+    ]
+  },
+  {
+    "start": 3,
+    "hz": 960,
+    "control": "return-cut",
+    "pass": true,
+    "chronological": true,
+    "exactPrefix": false,
+    "prefixPass": true,
+    "fourthS": 22.204166666666666,
+    "looseReader": null,
+    "firstWord": 0,
+    "heldWord": null,
+    "furthestWaypoint": "east",
+    "firstFallen": [
+      25.3,
+      -2.034407138824463,
+      0.10524527728557587,
+      -0.30017760396003723,
+      0.2182805836200714,
+      -1.2875527143478394,
+      0.0039091091603040695,
+      0
+    ],
+    "last": [
+      -1.9727580547332764,
+      -0.653451681137085,
+      -0.2991075813770294
+    ]
+  },
+  {
+    "start": 0,
+    "hz": 1920,
+    "control": "intact",
+    "pass": true,
+    "chronological": true,
+    "exactPrefix": true,
+    "prefixPass": true,
+    "fourthS": 17.205729166666668,
+    "readerS": 23.5921875,
+    "readerXYZmm": [
+      7.627648523238481,
+      11.52954666745537,
+      0
+    ],
+    "readerV": [
+      -0.07807397097349167,
+      0.26223862171173096,
+      0.8381045460700989
+    ],
+    "looseReader": null,
+    "secondLane": "high-left",
+    "secondExitS": 27.154166666666665,
+    "firstWord": 1,
+    "secondWord": 2,
+    "heldWord": 2,
+    "furthestWaypoint": "north",
+    "firstFallen": [
+      23.8,
+      0.10632015764713287,
+      0.0940789207816124,
+      0.10200574994087219,
+      0.31427156925201416,
+      -0.3981238603591919,
+      -0.0000033047854230972007,
+      0
+    ],
+    "last": [
+      -1.3068082332611084,
+      -0.05739283934235573,
+      0.09711190313100815
+    ]
+  },
+  {
+    "start": 1,
+    "hz": 1920,
+    "control": "intact",
+    "pass": true,
+    "chronological": true,
+    "exactPrefix": false,
+    "prefixPass": true,
+    "fourthS": 19.20520833333333,
+    "readerS": 25.594791666666666,
+    "readerXYZmm": [
+      7.616344731822017,
+      11.689271661471906,
+      0
+    ],
+    "readerV": [
+      -0.07890384644269943,
+      0.2879757881164551,
+      0.8123828172683716
+    ],
+    "looseReader": null,
+    "secondLane": "low",
+    "secondExitS": 27.022916666666667,
+    "firstWord": 2,
+    "secondWord": 3,
+    "heldWord": 3,
+    "furthestWaypoint": "north",
+    "firstFallen": [
+      25.75,
+      0.08179458230733871,
+      0.10158014297485352,
+      0.10195082426071167,
+      -0.34891679883003235,
+      -0.11225711554288864,
+      -0.02028619684278965,
+      2
+    ],
+    "last": [
+      -1.344835877418518,
+      -0.06308729946613312,
+      0.10195450484752655
+    ]
+  },
+  {
+    "start": 2,
+    "hz": 1920,
+    "control": "intact",
+    "pass": true,
+    "chronological": true,
+    "exactPrefix": true,
+    "prefixPass": true,
+    "fourthS": 17.205729166666668,
+    "readerS": 23.5921875,
+    "readerXYZmm": [
+      7.627648523238481,
+      11.52954666745537,
+      0
+    ],
+    "readerV": [
+      -0.07807397097349167,
+      0.26223862171173096,
+      0.8381045460700989
+    ],
+    "looseReader": null,
+    "secondLane": "high-right",
+    "secondExitS": 29.474999999999998,
+    "firstWord": 3,
+    "secondWord": 0,
+    "heldWord": 0,
+    "furthestWaypoint": "north",
+    "firstFallen": [
+      23.8,
+      0.10632015764713287,
+      0.0940789207816124,
+      0.10200574994087219,
+      0.31427156925201416,
+      -0.3981238603591919,
+      -0.0000033047854230972007,
+      2
+    ],
+    "last": [
+      -1.3062492609024048,
+      -0.05729831010103226,
+      0.09660553187131882
+    ]
+  },
+  {
+    "start": 3,
+    "hz": 1920,
+    "control": "intact",
+    "pass": true,
+    "chronological": true,
+    "exactPrefix": true,
+    "prefixPass": true,
+    "fourthS": 22.2078125,
+    "readerS": 28.606770833333332,
+    "readerXYZmm": [
+      7.626769339677694,
+      11.559919246751733,
+      0
+    ],
+    "readerV": [
+      -0.07835709303617477,
+      0.2689875364303589,
+      0.8340700268745422
+    ],
+    "looseReader": null,
+    "secondLane": "low",
+    "secondExitS": 30.068749999999998,
+    "firstWord": 0,
+    "secondWord": 1,
+    "heldWord": 1,
+    "furthestWaypoint": "north",
+    "firstFallen": [
+      28.75,
+      0.08337745815515518,
+      0.10556451231241226,
+      0.10200260579586029,
+      -0.24205145239830017,
+      -0.49612411856651306,
+      -9.094947017729282e-13,
+      0
+    ],
+    "last": [
+      -1.3449890613555908,
+      -0.06222173199057579,
+      0.10573689639568329
+    ]
+  },
+  {
+    "start": 0,
+    "hz": 1920,
+    "control": "return-cut",
+    "pass": true,
+    "chronological": true,
+    "exactPrefix": true,
+    "prefixPass": true,
+    "fourthS": 17.205729166666668,
+    "looseReader": null,
+    "firstWord": 1,
+    "heldWord": null,
+    "furthestWaypoint": "east",
+    "firstFallen": [
+      20.35,
+      -2.0266404151916504,
+      0.04925055429339409,
+      -0.2999435365200043,
+      0.21576687693595886,
+      -1.6605740785598755,
+      0.004137510899454355,
+      1
+    ],
+    "last": [
+      -1.9738670587539673,
+      -0.6512420177459717,
+      -0.29893502593040466
+    ]
+  },
+  {
+    "start": 1,
+    "hz": 1920,
+    "control": "return-cut",
+    "pass": true,
+    "chronological": true,
+    "exactPrefix": false,
+    "prefixPass": true,
+    "fourthS": 19.20520833333333,
+    "looseReader": null,
+    "firstWord": 2,
+    "heldWord": null,
+    "furthestWaypoint": "east",
+    "firstFallen": [
+      22.35,
+      -2.027278184890747,
+      0.053542543202638626,
+      -0.2999783456325531,
+      0.21568883955478668,
+      -1.635025143623352,
+      0.003938851412385702,
+      2
+    ],
+    "last": [
+      -1.9739478826522827,
+      -0.6512417197227478,
+      -0.2989591062068939
+    ]
+  },
+  {
+    "start": 2,
+    "hz": 1920,
+    "control": "return-cut",
+    "pass": true,
+    "chronological": true,
+    "exactPrefix": true,
+    "prefixPass": true,
+    "fourthS": 17.205729166666668,
+    "looseReader": null,
+    "firstWord": 3,
+    "heldWord": null,
+    "furthestWaypoint": "east",
+    "firstFallen": [
+      20.35,
+      -2.0266404151916504,
+      0.04925055429339409,
+      -0.2999435365200043,
+      0.21576687693595886,
+      -1.6605740785598755,
+      0.004137510899454355,
+      3
+    ],
+    "last": [
+      -1.9738670587539673,
+      -0.6512420177459717,
+      -0.29893502593040466
+    ]
+  },
+  {
+    "start": 3,
+    "hz": 1920,
+    "control": "return-cut",
+    "pass": true,
+    "chronological": true,
+    "exactPrefix": true,
+    "prefixPass": true,
+    "fourthS": 22.2078125,
+    "looseReader": null,
+    "firstWord": 0,
+    "heldWord": null,
+    "furthestWaypoint": "east",
+    "firstFallen": [
+      25.35,
+      -2.0297887325286865,
+      0.07242751866579056,
+      -0.3000063896179199,
+      0.2156851440668106,
+      -1.5175000429153442,
+      0.004116599448025227,
+      0
+    ],
+    "last": [
+      -1.9738913774490356,
+      -0.6512416005134583,
+      -0.2989377975463867
+    ]
+  }
+]
