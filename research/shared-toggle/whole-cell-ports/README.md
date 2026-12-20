@@ -57,3 +57,13 @@ are now explicit; its interior timing is still unqualified.
 Run `node --test tests/cell-execution.test.js` for read-only inspection,
 stage boundaries, serialized reuse, rotation, and handoffs without
 loading physical geometry in the semantic engine.
+
+The TGate now declares the face and its physical attachment frame under
+one port name. `Circuit.port` resolves that name for both backends.
+Semantic execution uses it for its entry location; the collision
+observer attaches the same exit-face identity after observing a
+crossing. The [independence regression](../../../tests/semantic/shared-assembly.test.js)
+intentionally presents the observer with a synthetic crossing opposite
+the nominal branch. It must report what the samples show, not repair
+the discrepancy with a semantic prediction. This does not qualify the
+old endpoint-based aperture rule for a closed return.

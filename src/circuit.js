@@ -33,8 +33,7 @@ export class Circuit {
     for (const {from, to} of this.connections) {
       const a = this.port(from.component, from.port), b = this.port(to.component, to.port);
       if (a.direction !== 'output' || b.direction !== 'input') throw new Error('Connect an output to an input');
-      const outFace=this.cellPort(from.component,from.port), inFace=this.cellPort(to.component,to.port);
-      if(outFace&&inFace) requireFaceMating(outFace,inFace);
+      if(a.cellFace&&b.cellFace) requireFaceMating(a.cellFace,b.cellFace);
       const key = `${from.component}/${from.port}`;
       if (outputs.has(key)) throw new Error('An output cannot duplicate a marble');
       outputs.add(key);
@@ -143,6 +142,9 @@ export class Circuit {
     const instance = this.#instances.get(id);
     const port = instance?.component.ports[name];
     if (!port) throw new Error('Unknown port');
-    return {...port, position:add(yawVector(port.position,instance.yaw),instance.position).map(v=>v*this.scale),normal:yawVector(port.normal,instance.yaw),up:yawVector(port.up,instance.yaw)};
+    const cellFace=this.cellPort(id,name);
+    return {...port, ...(cellFace?{cellFace}:{}),
+      position:add(yawVector(port.position,instance.yaw),instance.position).map(v=>v*this.scale),
+      normal:yawVector(port.normal,instance.yaw),up:yawVector(port.up,instance.yaw)};
   }
 }

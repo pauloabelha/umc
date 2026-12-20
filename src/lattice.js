@@ -18,8 +18,16 @@ export function latticeComponent({size, cellSize = CELL_SIZE, ports, cellPorts =
       throw new Error('Lattice ports must lie on an outward-facing boundary, at whole or half-cell coordinates');
     }
   }
-  return new Component({...definition, lattice: {size, cellSize, ports, cellPorts, routes:compileCellLayout(size,ports,cellPorts,cellRoutes)},
-    ports: Object.fromEntries(Object.entries(ports).map(([name, port]) => [name, {...port, position: inMetres(port.position, cellSize)}]))});
+  const faces={...cellPorts};
+  const physical=Object.fromEntries(Object.entries(ports).map(([name,{face,...port}])=>{
+    if(face) {
+      if(Object.hasOwn(faces,name)) throw new Error('Duplicate declaration of lattice port face');
+      faces[name]={cell:face.cell,face:face.side};
+    }
+    return [name,{...port,position:inMetres(port.position,cellSize)}];
+  }));
+  return new Component({...definition, lattice: {size, cellSize, ports, cellPorts:faces,
+    routes:compileCellLayout(size,ports,faces,cellRoutes)}, ports:physical});
 }
 
 export function placeOnLattice(component, id, cell = [0, 0, 0], quarterTurns = 0) {

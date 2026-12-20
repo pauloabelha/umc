@@ -43,7 +43,8 @@ export function makeLatticeExperiment(entry,{scale=1,speed=1,expectedDuration=1,
         const distance=p=>p.reduce((sum,v,i)=>sum+(v-port.position[i])*port.normal[i],0);
         if(distance(previous.position)<0&&distance(current.position)>=0) {
           const inside=Math.abs(current.position[2]-port.position[2])<.025*scale&&current.position[1]>0&&current.position[1]<.05*scale;
-          return {status:inside?'exited':'escaped',output:inside?output:null,...current};
+          return {status:inside?'exited':'escaped',output:inside?output:null,...current,
+            ...(inside&&port.cellFace?{portCellFace:port.cellFace}:{})};
         }
       }
       if(current.position[1]<-.05*scale)return {status:'escaped',output:null,...current};
