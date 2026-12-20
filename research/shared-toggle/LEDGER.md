@@ -47,3 +47,19 @@ initial M bits and clear caller state. No geometry or symmetrization is used.
   stops A after M changed and C set the latch; B still works from a clean
   boundary. [Proof and audit](lean/SharedIncrement.lean). This is not the
   two-copy Fig. 15 implementation and not an N-bit incrementer.
+
+## Third cycle: capture and stop, tested separately
+- A **fixed** vane selects the correct side and clears the physical splitter
+  at both resolutions. 36/36 successes across state, speed and offset,
+  versus 0/36 with vane removed. This does not establish retention through a
+  selector impact or capture-before-actuation on a moving bit.
+  [Executable and all trials](mechanics/capture/README.md).
+- A hard stop is not necessary for reversal in this isolated model: with the
+  stop the four mirrored cases pass 4/4, 0/4, 4/4 at 960, 1920, 3840 Hz;
+  without the stop all 12 recross. The changing outcome under smaller steps
+  blocks qualification of this rocker. Removal can change contact geometry;
+  this is not evidence that stop dynamics never contribute.
+  [Protocol and all trial summaries](mechanics/stop/README.md).
+- Next: a dynamic vane and cam on one passive carrier; check geometric capture
+  strictly before first cam contact and that both entries leave a reused,
+  settled bit. Retain the fixed-vane and no-cam controls.
