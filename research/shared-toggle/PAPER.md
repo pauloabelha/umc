@@ -233,3 +233,13 @@ development; the ideal theorem is conditional on the supplied inscription.
 The physical work has separately recovered the historical through-going
 gravity T-gate as a credible alternative to a pocket. It must now gain
 a second independent entrance without losing passive release.
+
+The abstract final pass has a separate kernel-checked result: from a
+well-formed terminal inscription with the two sentinels and terminal
+padding, it halts after a specified number of pair steps. The strict
+pair decoder round-trips paired logical symbols. Unpaired data and
+deduplication yield counterexamples. This does not establish that every
+literal Minsky halt tape satisfies the hypothesis. On the mechanical
+side, a cheek-crossing blind axle has failed the registered preflight.
+Apertures removed the observed stall, not the contact-gate failure;
+doubling their width did not qualify that geometry.

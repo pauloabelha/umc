@@ -1,0 +1,42 @@
+{
+  "empty": [
+    {
+      "initial": "left",
+      "min": -0.39987702151481724,
+      "max": 0.4012658020493674,
+      "hits": [
+        "blind/back-cheek",
+        "blind/front-cheek/aperture-edge-0",
+        "blind/front-cheek/aperture-edge-1",
+        "blind/front-cheek/aperture-edge-3",
+        "gate/back-cheek/aperture-edge-0",
+        "gate/back-cheek/aperture-edge-1",
+        "gate/back-cheek/aperture-edge-2",
+        "gate/back-cheek/aperture-edge-3",
+        "gate/front-cheek",
+        "blind/front-cheek/aperture-edge-2"
+      ],
+      "pass": false
+    },
+    {
+      "initial": "right",
+      "min": -0.4012658020493674,
+      "max": 0.39987702151481724,
+      "hits": [
+        "blind/back-cheek",
+        "blind/front-cheek/aperture-edge-0",
+        "blind/front-cheek/aperture-edge-1",
+        "blind/front-cheek/aperture-edge-2",
+        "blind/front-cheek/aperture-edge-3",
+        "gate/back-cheek/aperture-edge-0",
+        "gate/back-cheek/aperture-edge-1",
+        "gate/back-cheek/aperture-edge-3",
+        "gate/front-cheek",
+        "gate/back-cheek/aperture-edge-2"
+      ],
+      "pass": false
+    }
+  ],
+  "branchPass": false,
+  "rows": []
+}

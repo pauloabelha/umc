@@ -12,6 +12,8 @@ pieces fit in a kit? Success in one column is not success in the others.
 | Common mechanical shaft | `mechanics/shared-shaft-write`: near-side loaded flip changes far-side read, 6/6 | Two fixture-supplied marbles; no unloaded write on this shaft |
 | Lighter common shaft | `mechanics/shaft-light`: 10/18 release, later stable unloaded | 0/18 meet the prespecified read-time gate; eight remain captive |
 | Powered transport | `mechanics/transport-audit`: 2 modeled stock-style laps | No docked writer, no retained identity after a merge |
+| Terminal scan | `tag-final-pass` | Abstract pairing and halt count, not the actual Minsky tape-level bridge |
+| Blind axle clearance | `t-gate-blind`, `t-gate-blind-slotted`, `t-gate-aperture-next` | Negative results under unaltered empty-preflight gate; no loaded qualification |
 | Practical cost | `coupled-bank-cost` and `shared-head-cost` explore where central storage or control could reduce replication | These are alternatives with new physical and routing obligations |
 
 From the repository root:

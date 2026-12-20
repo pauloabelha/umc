@@ -472,3 +472,22 @@ suite, not actual construction or shipping readiness.
   top-heavy rocker stays at its new stop. The external reentry
   fixture is acknowledged; this is one entrance and no shared
   blind actuator, physical kit, or closed-loop memory.
+
+## Thirtieth cycle: output-decoding lemma and crossed-cheek rejection
+- [Terminal pass](tag-final-pass/README.md): Lean verifies the abstract final
+  paired-output scan, padding parity, exact halt count and strict decoding.
+  It does not link every literal Minsky terminal tape to that invariant.
+- [Axle overlap](t-gate-blind/README.md): the first keyed-side layout jams
+  the original branch with an intersecting cheek. No blind success.
+- [6 mm apertures](t-gate-blind-slotted/README.md): both sweeps travel to the
+  expected stops, but fail the locked no-solver-contact gate. All observed
+  solver distances are positive, with zero stored manifold-point normal
+  impulses, which does not demonstrate obstruction in the perforated build.
+- [12 mm matched apertures](t-gate-aperture-next/PROTOCOL.md): increasing
+  nominal radial clearance by 3 mm alone again yields 0/2 against the same
+  gate. No loaded trials. Stop widening these apertures; the next candidate
+  should move the actuator outside the cheek envelope rather than tune
+  the same geometry, and must first pass the same empty sweep.
+
+Root reran the Lean audit and both original geometry receipts, the full
+observer-only distance trace, and both matched aperture widths.

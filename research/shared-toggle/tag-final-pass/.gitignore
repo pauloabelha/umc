@@ -1,0 +1,5 @@
+*.olean
+*.ilean
+*.ir
+log.txt
+__pycache__/
