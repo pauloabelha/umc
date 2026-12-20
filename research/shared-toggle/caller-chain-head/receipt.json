@@ -1,0 +1,427 @@
+{
+  "energyAssumptions": {
+    "grav": 9.81,
+    "radius": 0.011,
+    "declaredPortDatumM": 0.06,
+    "sameEntryDeckTangentHeightM": 0.07065378942578991,
+    "massKg": 0.005,
+    "noPositiveWorkPastObservation": true
+  },
+  "baselineExact": true,
+  "readToBlind": [
+    {
+      "initial": "left",
+      "oldBranch": "left",
+      "retained": "right",
+      "physicalHingeContacts": 227,
+      "outlet": {
+        "time": 0.8364583333333333,
+        "id": "marble",
+        "position": [
+          -0.0003096679283771664,
+          0.010933655314147472,
+          0.10450544953346252
+        ],
+        "velocity": [
+          -0.45558416843414307,
+          -0.03254171833395958,
+          -0.0000033217038435395807
+        ],
+        "angularVelocity": [
+          -0.32298487424850464,
+          4.468172550201416,
+          41.6678352355957
+        ],
+        "hinges": [
+          {
+            "id": "gate/rocker",
+            "position": [
+              0.09000000357627869,
+              0.02500000223517418,
+              0.09000000357627869
+            ],
+            "rotation": [
+              4.7016150972467585e-9,
+              -2.9290867509246254e-9,
+              0.19866931438446045,
+              0.9800665974617004
+            ]
+          }
+        ],
+        "heightM": 0.010933655314147472,
+        "translationHeadM": 0.010632818449082064,
+        "spinHeadUpperM": 0.010831272313198888,
+        "maximumHeightM": 0.032397746076428424,
+        "deficitToPortM": 0.027602253923571574,
+        "deficitToDeckM": 0.03825604334936149,
+        "canReachPortUnderPassiveEnergyBound": false
+      }
+    },
+    {
+      "initial": "right",
+      "oldBranch": "right",
+      "retained": "left",
+      "physicalHingeContacts": 228,
+      "outlet": {
+        "time": 0.8375,
+        "id": "marble",
+        "position": [
+          0.1802305430173874,
+          0.01093886885792017,
+          0.1045055016875267
+        ],
+        "velocity": [
+          0.4550442397594452,
+          -0.03250280022621155,
+          -0.0000026829475245904177
+        ],
+        "angularVelocity": [
+          -0.3109337389469147,
+          -4.299435138702393,
+          -41.61930465698242
+        ],
+        "hinges": [
+          {
+            "id": "gate/rocker",
+            "position": [
+              0.09000000357627869,
+              0.02500000223517418,
+              0.09000000357627869
+            ],
+            "rotation": [
+              -3.227842992892249e-10,
+              1.9964740971545325e-8,
+              -0.19866932928562164,
+              0.9800666570663452
+            ]
+          }
+        ],
+        "heightM": 0.01093886885792017,
+        "translationHeadM": 0.010607629570234183,
+        "spinHeadUpperM": 0.010797173773412324,
+        "maximumHeightM": 0.03234367220156668,
+        "deficitToPortM": 0.02765632779843332,
+        "deficitToDeckM": 0.038310117224223235,
+        "canReachPortUnderPassiveEnergyBound": false
+      }
+    }
+  ],
+  "blindToReader": [
+    {
+      "initial": "left",
+      "ferriesInstalled": false,
+      "intendedRotorContact": null,
+      "firstBlindExit": {
+        "time": 1.290625,
+        "id": "marble",
+        "position": [
+          -0.22750942409038544,
+          -0.10578332096338272,
+          0.4802502691745758
+        ],
+        "velocity": [
+          3.392528924450744e-9,
+          -0.20473161339759827,
+          0.8933727145195007
+        ],
+        "angularVelocity": [
+          29.07065773010254,
+          -7.368350982666016,
+          29.779958724975586
+        ],
+        "hinges": [
+          {
+            "id": "gate/rocker",
+            "position": [
+              0.09000000357627869,
+              0.02500000223517418,
+              0.09000000357627869
+            ],
+            "rotation": [
+              -1.7596861467961133e-10,
+              -3.311621199486581e-8,
+              0.19866932928562164,
+              0.9800666570663452
+            ]
+          }
+        ],
+        "heightM": -0.10578332096338272,
+        "translationHeadM": 0.04281497658370667,
+        "spinHeadUpperM": 0.011016067437605442,
+        "maximumHeightM": -0.05195227694207061,
+        "deficitToPortM": 0.1119522769420706,
+        "deficitToDeckM": 0.12260606636786052,
+        "canReachPortUnderPassiveEnergyBound": false
+      },
+      "firstFerryCrest": null,
+      "contacts": {
+        "blind/in-floor": 486,
+        "gate/rocker": 86,
+        "blind/back-cheek": 144,
+        "collector/floor": 319,
+        "collector/side-1": 210
+      }
+    },
+    {
+      "initial": "left",
+      "ferriesInstalled": true,
+      "intendedRotorContact": 1.3447916666666666,
+      "firstBlindExit": {
+        "time": 1.290625,
+        "id": "marble",
+        "position": [
+          -0.22750942409038544,
+          -0.10578332096338272,
+          0.4802502691745758
+        ],
+        "velocity": [
+          3.392528924450744e-9,
+          -0.20473161339759827,
+          0.8933727145195007
+        ],
+        "angularVelocity": [
+          29.07065773010254,
+          -7.368350982666016,
+          29.779958724975586
+        ],
+        "hinges": [
+          {
+            "id": "gate/rocker",
+            "position": [
+              0.09000000357627869,
+              0.02500000223517418,
+              0.09000000357627869
+            ],
+            "rotation": [
+              -1.7596861467961133e-10,
+              -3.311621199486581e-8,
+              0.19866932928562164,
+              0.9800666570663452
+            ]
+          }
+        ],
+        "heightM": -0.10578332096338272,
+        "translationHeadM": 0.04281497658370667,
+        "spinHeadUpperM": 0.011016067437605442,
+        "maximumHeightM": -0.05195227694207061,
+        "deficitToPortM": 0.1119522769420706,
+        "deficitToDeckM": 0.12260606636786052,
+        "canReachPortUnderPassiveEnergyBound": false
+      },
+      "firstFerryCrest": {
+        "time": 5.195833333333333,
+        "id": "marble",
+        "position": [
+          -0.2312447875738144,
+          -0.04616035893559456,
+          0.6600694060325623
+        ],
+        "velocity": [
+          -0.17240725457668304,
+          -0.06173119693994522,
+          0.33923688530921936
+        ],
+        "angularVelocity": [
+          31.437517166137695,
+          -7.809840202331543,
+          14.55604076385498
+        ],
+        "hinges": [
+          {
+            "id": "gate/rocker",
+            "position": [
+              0.09000000357627869,
+              0.02500000223517418,
+              0.09000000357627869
+            ],
+            "rotation": [
+              1.7647724392944042e-9,
+              -3.295638251188393e-8,
+              0.19866932928562164,
+              0.9800666570663452
+            ]
+          }
+        ],
+        "heightM": -0.04616035893559456,
+        "translationHeadM": 0.007574753642232821,
+        "spinHeadUpperM": 0.007777977517095609,
+        "maximumHeightM": -0.030807627776266132,
+        "deficitToPortM": 0.09080762777626614,
+        "deficitToDeckM": 0.10146141720205604,
+        "canReachPortUnderPassiveEnergyBound": false
+      },
+      "contacts": {
+        "blind/in-floor": 486,
+        "gate/rocker": 86,
+        "blind/back-cheek": 144,
+        "collector/floor": 318,
+        "collector/side-1": 211,
+        "dock-left/in-floor": 692,
+        "dock-left/in-wall-1": 319,
+        "dock-left/rotor": 3480,
+        "dock-left/in-wall1": 63,
+        "dock-left/retainer": 2727,
+        "dock-left/out-floor": 465,
+        "dock-left/out-wall-1": 109
+      }
+    },
+    {
+      "initial": "right",
+      "ferriesInstalled": false,
+      "intendedRotorContact": null,
+      "firstBlindExit": {
+        "time": 1.290625,
+        "id": "marble",
+        "position": [
+          0.4075096547603607,
+          -0.10578490048646927,
+          0.4802582561969757
+        ],
+        "velocity": [
+          -2.7895907805941533e-9,
+          -0.20473207533359528,
+          0.8933765292167664
+        ],
+        "angularVelocity": [
+          29.06099510192871,
+          7.375439167022705,
+          -29.780345916748047
+        ],
+        "hinges": [
+          {
+            "id": "gate/rocker",
+            "position": [
+              0.09000000357627869,
+              0.02500000223517418,
+              0.09000000357627869
+            ],
+            "rotation": [
+              -1.2536157667497605e-9,
+              -8.795942640915655e-9,
+              -0.19866932928562164,
+              0.9800666570663452
+            ]
+          }
+        ],
+        "heightM": -0.10578490048646927,
+        "translationHeadM": 0.042815333620071186,
+        "spinHeadUpperM": 0.011013390040732712,
+        "maximumHeightM": -0.05195617682566537,
+        "deficitToPortM": 0.11195617682566536,
+        "deficitToDeckM": 0.12260996625145529,
+        "canReachPortUnderPassiveEnergyBound": false
+      },
+      "firstFerryCrest": null,
+      "contacts": {
+        "blind/in-floor": 486,
+        "gate/rocker": 86,
+        "blind/back-cheek": 144,
+        "collector/floor": 319,
+        "collector/side1": 210
+      }
+    },
+    {
+      "initial": "right",
+      "ferriesInstalled": true,
+      "intendedRotorContact": 1.3447916666666666,
+      "firstBlindExit": {
+        "time": 1.290625,
+        "id": "marble",
+        "position": [
+          0.4075096547603607,
+          -0.10578490048646927,
+          0.4802582561969757
+        ],
+        "velocity": [
+          -2.7895907805941533e-9,
+          -0.20473207533359528,
+          0.8933765292167664
+        ],
+        "angularVelocity": [
+          29.06099510192871,
+          7.375439167022705,
+          -29.780345916748047
+        ],
+        "hinges": [
+          {
+            "id": "gate/rocker",
+            "position": [
+              0.09000000357627869,
+              0.02500000223517418,
+              0.09000000357627869
+            ],
+            "rotation": [
+              -1.2536157667497605e-9,
+              -8.795942640915655e-9,
+              -0.19866932928562164,
+              0.9800666570663452
+            ]
+          }
+        ],
+        "heightM": -0.10578490048646927,
+        "translationHeadM": 0.042815333620071186,
+        "spinHeadUpperM": 0.011013390040732712,
+        "maximumHeightM": -0.05195617682566537,
+        "deficitToPortM": 0.11195617682566536,
+        "deficitToDeckM": 0.12260996625145529,
+        "canReachPortUnderPassiveEnergyBound": false
+      },
+      "firstFerryCrest": {
+        "time": 5.205208333333333,
+        "id": "marble",
+        "position": [
+          0.4037734270095825,
+          -0.04616251960396767,
+          0.6600989699363708
+        ],
+        "velocity": [
+          -0.17361916601657867,
+          -0.062387365847826004,
+          0.3428403437137604
+        ],
+        "angularVelocity": [
+          31.766862869262695,
+          19.528663635253906,
+          19.64085578918457
+        ],
+        "hinges": [
+          {
+            "id": "gate/rocker",
+            "position": [
+              0.09000000357627869,
+              0.02500000223517418,
+              0.09000000357627869
+            ],
+            "rotation": [
+              6.908252858650599e-10,
+              -8.916102522960045e-9,
+              -0.19866932928562164,
+              0.9800666570663452
+            ]
+          }
+        ],
+        "heightM": -0.04616251960396767,
+        "translationHeadM": 0.007725550433409384,
+        "spinHeadUpperM": 0.010954542559829859,
+        "maximumHeightM": -0.027482426610728423,
+        "deficitToPortM": 0.08748242661072841,
+        "deficitToDeckM": 0.09813621603651834,
+        "canReachPortUnderPassiveEnergyBound": false
+      },
+      "contacts": {
+        "blind/in-floor": 486,
+        "gate/rocker": 86,
+        "blind/back-cheek": 144,
+        "collector/floor": 318,
+        "collector/side1": 211,
+        "dock-right/in-floor": 716,
+        "dock-right/in-wall-1": 418,
+        "dock-right/rotor": 3470,
+        "dock-right/in-wall1": 36,
+        "dock-right/retainer": 2697,
+        "dock-right/out-floor": 491,
+        "dock-right/out-wall-1": 179
+      }
+    }
+  ]
+}

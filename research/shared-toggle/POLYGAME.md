@@ -44,8 +44,10 @@ The next checked phases halve the work bitset, test its parity together
 with the residue, and either reach dispatch or complete one ordinary
 scan. The ordinary scan adds N to the count and restores N and the two
 working registers before reading another bit. The induction that finds
-the first eligible bit across the scan, the successful dispatch and the
-terminal cleanup have not been proved end to end. No fixed physical
+the first eligible bit across the scan has not been proved end to end.
+The two dispatch outcomes are checked separately: a non-sentinel
+selection restarts with the quotient, while the sentinel clears its
+scratch and stops at the original power of two. No fixed physical
 layout or hardware claim follows.
 
 ## Why this is a proof route, not a kit plan

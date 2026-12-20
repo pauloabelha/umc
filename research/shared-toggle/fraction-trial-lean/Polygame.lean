@@ -841,3 +841,510 @@ theorem ordinaryScan (s M B d q r N : Nat) (hM : B/2 ≤ M) (hr : r < d)
 
 #print axioms ordinaryScan
 end UMC.Polygame.Counter
+
+namespace UMC.Polygame.Counter
+open UMC
+open UMC.Polygame (table reference)
+open UMC.FractionProgram (iter iter_append)
+
+theorem resetEntry (s : Nat) (h : ControlClean s) (h5 : Nat.Coprime 5 s) (h19 : Nat.Coprime 19 s) :
+    FractionPriority.choose (7*s) 0 table = some (20,159*s) := by
+  have b0 := reject 583 559 7 43 s (by decide) (by decide) (by decide) (h 43 (by decide))
+  have b1 := reject 629 551 7 29 s (by decide) (by decide) (by decide) (h 29 (by decide))
+  have b2 := reject 437 527 7 31 s (by decide) (by decide) (by decide) (h 31 (by decide))
+  have b3 := reject 82 517 7 47 s (by decide) (by decide) (by decide) (h 47 (by decide))
+  have b4 := reject 615 329 7 47 s (by decide) (by decide) (by decide) (h 47 (by decide))
+  have b5 := reject 371 129 7 43 s (by decide) (by decide) (by decide) (h 43 (by decide))
+  have b6 := reject 1 115 7 23 s (by decide) (by decide) (by decide) (h 23 (by decide))
+  have b7 := reject 53 86 7 43 s (by decide) (by decide) (by decide) (h 43 (by decide))
+  have b8 := reject 43 53 7 53 s (by decide) (by decide) (by decide) (h 53 (by decide))
+  have b9 := reject 23 47 7 47 s (by decide) (by decide) (by decide) (h 47 (by decide))
+  have b10 := reject 341 46 7 23 s (by decide) (by decide) (by decide) (h 23 (by decide))
+  have b11 := reject 41 43 7 43 s (by decide) (by decide) (by decide) (h 43 (by decide))
+  have b12 := reject 47 41 7 41 s (by decide) (by decide) (by decide) (h 41 (by decide))
+  have b13 := reject 29 37 7 37 s (by decide) (by decide) (by decide) (h 37 (by decide))
+  have b14 := reject 37 31 7 31 s (by decide) (by decide) (by decide) (h 31 (by decide))
+  have b16 := reject 299 29 7 29 s (by decide) (by decide) (by decide) (h 29 (by decide))
+  have b17 := reject 47 23 7 23 s (by decide) (by decide) (by decide) (h 23 (by decide))
+  have b18 := reject 161 15 7 5 s (by decide) (by decide) (by decide) h5
+  have b19 := reject 527 19 7 19 s (by decide) (by decide) (by decide) h19
+  obtain ⟨yes,out⟩ := accept 159 7 7 159 s (by decide) (by decide)
+  simp only [table, FractionPriority.choose, FractionPriority.applies, UMC.Polygame.f, b0, b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b13, b14, b16, b17, b18, b19, yes, if_false, if_pos, out, Nat.reduceAdd]
+
+theorem resetReturn (s : Nat) (h : ControlClean s)  :
+    FractionPriority.choose (53*s) 0 table = some (8,43*s) := by
+  have b0 := reject 583 559 53 43 s (by decide) (by decide) (by decide) (h 43 (by decide))
+  have b1 := reject 629 551 53 29 s (by decide) (by decide) (by decide) (h 29 (by decide))
+  have b2 := reject 437 527 53 31 s (by decide) (by decide) (by decide) (h 31 (by decide))
+  have b3 := reject 82 517 53 47 s (by decide) (by decide) (by decide) (h 47 (by decide))
+  have b4 := reject 615 329 53 47 s (by decide) (by decide) (by decide) (h 47 (by decide))
+  have b5 := reject 371 129 53 43 s (by decide) (by decide) (by decide) (h 43 (by decide))
+  have b6 := reject 1 115 53 23 s (by decide) (by decide) (by decide) (h 23 (by decide))
+  have b7 := reject 53 86 53 43 s (by decide) (by decide) (by decide) (h 43 (by decide))
+  obtain ⟨yes,out⟩ := accept 43 53 53 43 s (by decide) (by decide)
+  simp only [table, FractionPriority.choose, FractionPriority.applies, UMC.Polygame.f, b0, b1, b2, b3, b4, b5, b6, b7, yes, if_false, if_pos, out, Nat.reduceAdd]
+
+theorem resetQuotient (s : Nat)   :
+    FractionPriority.choose (559*s) 0 table = some (0,583*s) := by
+  obtain ⟨yes,out⟩ := accept 583 559 559 583 s (by decide) (by decide)
+  simp only [table, FractionPriority.choose, FractionPriority.applies, UMC.Polygame.f, yes, if_pos, out]
+
+theorem resetRestore (s : Nat) (h : ControlClean s) (h13 : Nat.Coprime 13 s) :
+    FractionPriority.choose (129*s) 0 table = some (5,371*s) := by
+  have b0 := reject 583 559 129 13 s (by decide) (by decide) (by decide) h13
+  have b1 := reject 629 551 129 29 s (by decide) (by decide) (by decide) (h 29 (by decide))
+  have b2 := reject 437 527 129 31 s (by decide) (by decide) (by decide) (h 31 (by decide))
+  have b3 := reject 82 517 129 47 s (by decide) (by decide) (by decide) (h 47 (by decide))
+  have b4 := reject 615 329 129 47 s (by decide) (by decide) (by decide) (h 47 (by decide))
+  obtain ⟨yes,out⟩ := accept 371 129 129 371 s (by decide) (by decide)
+  simp only [table, FractionPriority.choose, FractionPriority.applies, UMC.Polygame.f, b0, b1, b2, b3, b4, yes, if_false, if_pos, out, Nat.reduceAdd]
+
+theorem resetClear2 (s : Nat) (h : ControlClean s) (h13 : Nat.Coprime 13 s) (h3 : Nat.Coprime 3 s) :
+    FractionPriority.choose (86*s) 0 table = some (7,53*s) := by
+  have b0 := reject 583 559 86 13 s (by decide) (by decide) (by decide) h13
+  have b1 := reject 629 551 86 29 s (by decide) (by decide) (by decide) (h 29 (by decide))
+  have b2 := reject 437 527 86 31 s (by decide) (by decide) (by decide) (h 31 (by decide))
+  have b3 := reject 82 517 86 47 s (by decide) (by decide) (by decide) (h 47 (by decide))
+  have b4 := reject 615 329 86 47 s (by decide) (by decide) (by decide) (h 47 (by decide))
+  have b5 := reject 371 129 86 3 s (by decide) (by decide) (by decide) h3
+  have b6 := reject 1 115 86 23 s (by decide) (by decide) (by decide) (h 23 (by decide))
+  obtain ⟨yes,out⟩ := accept 53 86 86 53 s (by decide) (by decide)
+  simp only [table, FractionPriority.choose, FractionPriority.applies, UMC.Polygame.f, b0, b1, b2, b3, b4, b5, b6, yes, if_false, if_pos, out, Nat.reduceAdd]
+
+theorem resetExit (s : Nat) (h : ControlClean s) (h13 : Nat.Coprime 13 s) (h3 : Nat.Coprime 3 s) (h2 : Nat.Coprime 2 s) :
+    FractionPriority.choose (43*s) 0 table = some (11,41*s) := by
+  have b0 := reject 583 559 43 13 s (by decide) (by decide) (by decide) h13
+  have b1 := reject 629 551 43 29 s (by decide) (by decide) (by decide) (h 29 (by decide))
+  have b2 := reject 437 527 43 31 s (by decide) (by decide) (by decide) (h 31 (by decide))
+  have b3 := reject 82 517 43 47 s (by decide) (by decide) (by decide) (h 47 (by decide))
+  have b4 := reject 615 329 43 47 s (by decide) (by decide) (by decide) (h 47 (by decide))
+  have b5 := reject 371 129 43 3 s (by decide) (by decide) (by decide) h3
+  have b6 := reject 1 115 43 23 s (by decide) (by decide) (by decide) (h 23 (by decide))
+  have b7 := reject 53 86 43 2 s (by decide) (by decide) (by decide) h2
+  have b8 := reject 43 53 43 53 s (by decide) (by decide) (by decide) (h 53 (by decide))
+  have b9 := reject 23 47 43 47 s (by decide) (by decide) (by decide) (h 47 (by decide))
+  have b10 := reject 341 46 43 23 s (by decide) (by decide) (by decide) (h 23 (by decide))
+  obtain ⟨yes,out⟩ := accept 41 43 43 41 s (by decide) (by decide)
+  simp only [table, FractionPriority.choose, FractionPriority.applies, UMC.Polygame.f, b0, b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, yes, if_false, if_pos, out, Nat.reduceAdd]
+
+theorem terminal17 (s : Nat) (h : ControlClean s) (h5 : Nat.Coprime 5 s) (h19 : Nat.Coprime 19 s) (h7 : Nat.Coprime 7 s) :
+    FractionPriority.choose (17*s) 0 table = some (21,1*s) := by
+  have b0 := reject 583 559 17 43 s (by decide) (by decide) (by decide) (h 43 (by decide))
+  have b1 := reject 629 551 17 29 s (by decide) (by decide) (by decide) (h 29 (by decide))
+  have b2 := reject 437 527 17 31 s (by decide) (by decide) (by decide) (h 31 (by decide))
+  have b3 := reject 82 517 17 47 s (by decide) (by decide) (by decide) (h 47 (by decide))
+  have b4 := reject 615 329 17 47 s (by decide) (by decide) (by decide) (h 47 (by decide))
+  have b5 := reject 371 129 17 43 s (by decide) (by decide) (by decide) (h 43 (by decide))
+  have b6 := reject 1 115 17 23 s (by decide) (by decide) (by decide) (h 23 (by decide))
+  have b7 := reject 53 86 17 43 s (by decide) (by decide) (by decide) (h 43 (by decide))
+  have b8 := reject 43 53 17 53 s (by decide) (by decide) (by decide) (h 53 (by decide))
+  have b9 := reject 23 47 17 47 s (by decide) (by decide) (by decide) (h 47 (by decide))
+  have b10 := reject 341 46 17 23 s (by decide) (by decide) (by decide) (h 23 (by decide))
+  have b11 := reject 41 43 17 43 s (by decide) (by decide) (by decide) (h 43 (by decide))
+  have b12 := reject 47 41 17 41 s (by decide) (by decide) (by decide) (h 41 (by decide))
+  have b13 := reject 29 37 17 37 s (by decide) (by decide) (by decide) (h 37 (by decide))
+  have b14 := reject 37 31 17 31 s (by decide) (by decide) (by decide) (h 31 (by decide))
+  have b16 := reject 299 29 17 29 s (by decide) (by decide) (by decide) (h 29 (by decide))
+  have b17 := reject 47 23 17 23 s (by decide) (by decide) (by decide) (h 23 (by decide))
+  have b18 := reject 161 15 17 5 s (by decide) (by decide) (by decide) h5
+  have b19 := reject 527 19 17 19 s (by decide) (by decide) (by decide) h19
+  have b20 := reject 159 7 17 7 s (by decide) (by decide) (by decide) h7
+  obtain ⟨yes,out⟩ := accept 1 17 17 1 s (by decide) (by decide)
+  simp only [table, FractionPriority.choose, FractionPriority.applies, UMC.Polygame.f, b0, b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b13, b14, b16, b17, b18, b19, b20, yes, if_false, if_pos, out, Nat.reduceAdd]
+
+theorem terminal13 (s : Nat) (h : ControlClean s) (h5 : Nat.Coprime 5 s) (h19 : Nat.Coprime 19 s) (h7 : Nat.Coprime 7 s) (h17 : Nat.Coprime 17 s) :
+    FractionPriority.choose (13*s) 0 table = some (22,1*s) := by
+  have b0 := reject 583 559 13 43 s (by decide) (by decide) (by decide) (h 43 (by decide))
+  have b1 := reject 629 551 13 29 s (by decide) (by decide) (by decide) (h 29 (by decide))
+  have b2 := reject 437 527 13 31 s (by decide) (by decide) (by decide) (h 31 (by decide))
+  have b3 := reject 82 517 13 47 s (by decide) (by decide) (by decide) (h 47 (by decide))
+  have b4 := reject 615 329 13 47 s (by decide) (by decide) (by decide) (h 47 (by decide))
+  have b5 := reject 371 129 13 43 s (by decide) (by decide) (by decide) (h 43 (by decide))
+  have b6 := reject 1 115 13 23 s (by decide) (by decide) (by decide) (h 23 (by decide))
+  have b7 := reject 53 86 13 43 s (by decide) (by decide) (by decide) (h 43 (by decide))
+  have b8 := reject 43 53 13 53 s (by decide) (by decide) (by decide) (h 53 (by decide))
+  have b9 := reject 23 47 13 47 s (by decide) (by decide) (by decide) (h 47 (by decide))
+  have b10 := reject 341 46 13 23 s (by decide) (by decide) (by decide) (h 23 (by decide))
+  have b11 := reject 41 43 13 43 s (by decide) (by decide) (by decide) (h 43 (by decide))
+  have b12 := reject 47 41 13 41 s (by decide) (by decide) (by decide) (h 41 (by decide))
+  have b13 := reject 29 37 13 37 s (by decide) (by decide) (by decide) (h 37 (by decide))
+  have b14 := reject 37 31 13 31 s (by decide) (by decide) (by decide) (h 31 (by decide))
+  have b16 := reject 299 29 13 29 s (by decide) (by decide) (by decide) (h 29 (by decide))
+  have b17 := reject 47 23 13 23 s (by decide) (by decide) (by decide) (h 23 (by decide))
+  have b18 := reject 161 15 13 5 s (by decide) (by decide) (by decide) h5
+  have b19 := reject 527 19 13 19 s (by decide) (by decide) (by decide) h19
+  have b20 := reject 159 7 13 7 s (by decide) (by decide) (by decide) h7
+  have b21 := reject 1 17 13 17 s (by decide) (by decide) (by decide) h17
+  obtain ⟨yes,out⟩ := accept 1 13 13 1 s (by decide) (by decide)
+  simp only [table, FractionPriority.choose, FractionPriority.applies, UMC.Polygame.f, b0, b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b13, b14, b16, b17, b18, b19, b20, b21, yes, if_false, if_pos, out, Nat.reduceAdd]
+
+theorem terminal3 (s : Nat) (h : ControlClean s) (h5 : Nat.Coprime 5 s) (h19 : Nat.Coprime 19 s) (h7 : Nat.Coprime 7 s) (h17 : Nat.Coprime 17 s) (h13 : Nat.Coprime 13 s) :
+    FractionPriority.choose (3*s) 0 table = some (23,1*s) := by
+  have b0 := reject 583 559 3 43 s (by decide) (by decide) (by decide) (h 43 (by decide))
+  have b1 := reject 629 551 3 29 s (by decide) (by decide) (by decide) (h 29 (by decide))
+  have b2 := reject 437 527 3 31 s (by decide) (by decide) (by decide) (h 31 (by decide))
+  have b3 := reject 82 517 3 47 s (by decide) (by decide) (by decide) (h 47 (by decide))
+  have b4 := reject 615 329 3 47 s (by decide) (by decide) (by decide) (h 47 (by decide))
+  have b5 := reject 371 129 3 43 s (by decide) (by decide) (by decide) (h 43 (by decide))
+  have b6 := reject 1 115 3 23 s (by decide) (by decide) (by decide) (h 23 (by decide))
+  have b7 := reject 53 86 3 43 s (by decide) (by decide) (by decide) (h 43 (by decide))
+  have b8 := reject 43 53 3 53 s (by decide) (by decide) (by decide) (h 53 (by decide))
+  have b9 := reject 23 47 3 47 s (by decide) (by decide) (by decide) (h 47 (by decide))
+  have b10 := reject 341 46 3 23 s (by decide) (by decide) (by decide) (h 23 (by decide))
+  have b11 := reject 41 43 3 43 s (by decide) (by decide) (by decide) (h 43 (by decide))
+  have b12 := reject 47 41 3 41 s (by decide) (by decide) (by decide) (h 41 (by decide))
+  have b13 := reject 29 37 3 37 s (by decide) (by decide) (by decide) (h 37 (by decide))
+  have b14 := reject 37 31 3 31 s (by decide) (by decide) (by decide) (h 31 (by decide))
+  have b16 := reject 299 29 3 29 s (by decide) (by decide) (by decide) (h 29 (by decide))
+  have b17 := reject 47 23 3 23 s (by decide) (by decide) (by decide) (h 23 (by decide))
+  have b18 := reject 161 15 3 5 s (by decide) (by decide) (by decide) h5
+  have b19 := reject 527 19 3 19 s (by decide) (by decide) (by decide) h19
+  have b20 := reject 159 7 3 7 s (by decide) (by decide) (by decide) h7
+  have b21 := reject 1 17 3 17 s (by decide) (by decide) (by decide) h17
+  have b22 := reject 1 13 3 13 s (by decide) (by decide) (by decide) h13
+  obtain ⟨yes,out⟩ := accept 1 3 3 1 s (by decide) (by decide)
+  simp only [table, FractionPriority.choose, FractionPriority.applies, UMC.Polygame.f, b0, b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b13, b14, b16, b17, b18, b19, b20, b21, b22, yes, if_false, if_pos, out, Nat.reduceAdd]
+
+
+/-- Repeat exact single-node drops, preserving their chosen source program. -/
+private theorem drain (p s n : Nat)
+    (stepDrop : ∀ j, reference (s*p^(j+1)) 1 = .ready (s*p^j)) :
+    reference (s*p^n) n = .ready s := by
+  induction n with
+  | zero => simp [reference, iter]
+  | succ n ih =>
+    rw [show n+1=1+n by omega]
+    -- Only the elapsed-time occurrence is changed above; retain the exponent.
+    have he : s*p^(1+n) = s*p^(n+1) := by rw [Nat.add_comm 1 n]
+    rw [he]
+    exact referenceAppend _ _ _ 1 n (stepDrop n) ih
+
+structure PureSide (s : Nat) : Prop where
+  control : ControlClean s
+  two : Nat.Coprime 2 s
+  three : Nat.Coprime 3 s
+  five : Nat.Coprime 5 s
+  seven : Nat.Coprime 7 s
+  eleven : Nat.Coprime 11 s
+  thirteen : Nat.Coprime 13 s
+  seventeen : Nat.Coprime 17 s
+  nineteen : Nat.Coprime 19 s
+
+private theorem copow (p a n : Nat) (h : Nat.Coprime p a) : Nat.Coprime p (a^n) :=
+  (h.symm.pow_left n).symm
+
+private theorem purePow2Clean (s N : Nat) (hs : PureSide s) :
+    ControlClean (s*2^N) :=
+  cleanMul hs.control (cleanPow 2 N (cleanSmall 2 (by decide)))
+
+private theorem terminalLeft (s N m q a : Nat) (hs : PureSide s) :
+    reference (s*2^N*3^m*13^q*17^a) (a+q+m) = .ready (s*2^N) := by
+  let K := s*2^N*3^m*13^q
+  have hK := cleanMul (cleanMul (purePow2Clean s N hs) (cleanPow 3 m (cleanSmall 3 (by decide))))
+    (cleanPow 13 q clean13)
+  have coprimeK (p : Nat) (hp : p.Coprime s)
+      (h2 : p.Coprime 2) (h3 : p.Coprime 3) (h13 : p.Coprime 13) : p.Coprime K :=
+    ((hp.mul_right (copow _ _ _ h2)).mul_right (copow _ _ _ h3)).mul_right (copow _ _ _ h13)
+  have hA : reference (K*17^a) a = .ready K := by
+    apply drain
+    intro j
+    have hi : K*17^(j+1) = 17*(K*17^j) := by rw [Nat.pow_succ]; ac_rfl
+    rw [hi]
+    simpa only [Nat.one_mul] using (refNext (terminal17 _ (cleanMul hK (cleanPow 17 j clean17))
+      ((coprimeK 5 hs.five (by decide) (by decide) (by decide)).mul_right (copow 5 17 j (by decide)))
+      ((coprimeK 19 hs.nineteen (by decide) (by decide) (by decide)).mul_right (copow 19 17 j (by decide)))
+      ((coprimeK 7 hs.seven (by decide) (by decide) (by decide)).mul_right (copow 7 17 j (by decide)))))
+  let L := s*2^N*3^m
+  have hL := cleanMul (purePow2Clean s N hs) (cleanPow 3 m (cleanSmall 3 (by decide)))
+  have coprimeL (p : Nat) (hp : p.Coprime s)
+      (h2 : p.Coprime 2) (h3 : p.Coprime 3) : p.Coprime L :=
+    (hp.mul_right (copow _ _ _ h2)).mul_right (copow _ _ _ h3)
+  have hQ : reference K q = .ready L := by
+    change reference (L*13^q) q = .ready L
+    apply drain
+    intro j
+    have hi : L*13^(j+1) = 13*(L*13^j) := by rw [Nat.pow_succ]; ac_rfl
+    rw [hi]
+    simpa only [Nat.one_mul] using (refNext (terminal13 _ (cleanMul hL (cleanPow 13 j clean13))
+      ((coprimeL 5 hs.five (by decide) (by decide)).mul_right (copow 5 13 j (by decide)))
+      ((coprimeL 19 hs.nineteen (by decide) (by decide)).mul_right (copow 19 13 j (by decide)))
+      ((coprimeL 7 hs.seven (by decide) (by decide)).mul_right (copow 7 13 j (by decide)))
+      ((coprimeL 17 hs.seventeen (by decide) (by decide)).mul_right (copow 17 13 j (by decide)))))
+  have hM : reference L m = .ready (s*2^N) := by
+    change reference ((s*2^N)*3^m) m = .ready (s*2^N)
+    apply drain
+    intro j
+    have hi : s*2^N*3^(j+1) = 3*(s*2^N*3^j) := by rw [Nat.pow_succ]; ac_rfl
+    rw [hi]
+    simpa only [Nat.one_mul] using (refNext (terminal3 _ (cleanMul (purePow2Clean s N hs) (cleanPow 3 j (cleanSmall 3 (by decide))))
+      ((hs.five.mul_right (copow 5 2 N (by decide))).mul_right (copow 5 3 j (by decide)))
+      ((hs.nineteen.mul_right (copow 19 2 N (by decide))).mul_right (copow 19 3 j (by decide)))
+      ((hs.seven.mul_right (copow 7 2 N (by decide))).mul_right (copow 7 3 j (by decide)))
+      ((hs.seventeen.mul_right (copow 17 2 N (by decide))).mul_right (copow 17 3 j (by decide)))
+      ((hs.thirteen.mul_right (copow 13 2 N (by decide))).mul_right (copow 13 3 j (by decide)))))
+  exact referenceAppend _ _ _ _ _ (referenceAppend _ _ _ _ _ hA hQ) hM
+
+#print axioms terminalLeft
+
+theorem terminalNoRule (s N : Nat) (h : PureSide s) :
+    FractionPriority.choose (s*2^N) 0 table = none := by
+  have clean := purePow2Clean s N h
+  have b0 := reject 583 559 1 43 (s*2^N) (by decide) (by decide) (by decide) (clean 43 (by decide))
+  have b1 := reject 629 551 1 29 (s*2^N) (by decide) (by decide) (by decide) (clean 29 (by decide))
+  have b2 := reject 437 527 1 31 (s*2^N) (by decide) (by decide) (by decide) (clean 31 (by decide))
+  have b3 := reject 82 517 1 47 (s*2^N) (by decide) (by decide) (by decide) (clean 47 (by decide))
+  have b4 := reject 615 329 1 47 (s*2^N) (by decide) (by decide) (by decide) (clean 47 (by decide))
+  have b5 := reject 371 129 1 43 (s*2^N) (by decide) (by decide) (by decide) (clean 43 (by decide))
+  have b6 := reject 1 115 1 23 (s*2^N) (by decide) (by decide) (by decide) (clean 23 (by decide))
+  have b7 := reject 53 86 1 43 (s*2^N) (by decide) (by decide) (by decide) (clean 43 (by decide))
+  have b8 := reject 43 53 1 53 (s*2^N) (by decide) (by decide) (by decide) (clean 53 (by decide))
+  have b9 := reject 23 47 1 47 (s*2^N) (by decide) (by decide) (by decide) (clean 47 (by decide))
+  have b10 := reject 341 46 1 23 (s*2^N) (by decide) (by decide) (by decide) (clean 23 (by decide))
+  have b11 := reject 41 43 1 43 (s*2^N) (by decide) (by decide) (by decide) (clean 43 (by decide))
+  have b12 := reject 47 41 1 41 (s*2^N) (by decide) (by decide) (by decide) (clean 41 (by decide))
+  have b13 := reject 29 37 1 37 (s*2^N) (by decide) (by decide) (by decide) (clean 37 (by decide))
+  have b14 := reject 37 31 1 31 (s*2^N) (by decide) (by decide) (by decide) (clean 31 (by decide))
+  have b16 := reject 299 29 1 29 (s*2^N) (by decide) (by decide) (by decide) (clean 29 (by decide))
+  have b17 := reject 47 23 1 23 (s*2^N) (by decide) (by decide) (by decide) (clean 23 (by decide))
+  have b18 := reject 161 15 1 3 (s*2^N) (by decide) (by decide) (by decide) (h.three.mul_right (copow 3 2 N (by decide)))
+  have b19 := reject 527 19 1 19 (s*2^N) (by decide) (by decide) (by decide) (h.nineteen.mul_right (copow 19 2 N (by decide)))
+  have b20 := reject 159 7 1 7 (s*2^N) (by decide) (by decide) (by decide) (h.seven.mul_right (copow 7 2 N (by decide)))
+  have b21 := reject 1 17 1 17 (s*2^N) (by decide) (by decide) (by decide) (h.seventeen.mul_right (copow 17 2 N (by decide)))
+  have b22 := reject 1 13 1 13 (s*2^N) (by decide) (by decide) (by decide) (h.thirteen.mul_right (copow 13 2 N (by decide)))
+  have b23 := reject 1 3 1 3 (s*2^N) (by decide) (by decide) (by decide) (h.three.mul_right (copow 3 2 N (by decide)))
+  simp only [Nat.one_mul] at b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 b10 b11 b12 b13 b14 b16 b17 b18 b19 b20 b21 b22 b23
+  simp only [table, FractionPriority.choose,FractionPriority.applies,UMC.Polygame.f,
+    b0, b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b13, b14, b16, b17, b18, b19, b20, b21, b22, b23,if_false]
+
+theorem sentinelCleanup (s N M q d : Nat) (hd : 0 < d) (hs : PureSide s) :
+    reference (scanState (s*2^N) M 1 d q 0) (1+(d-1+q+M)+1) =
+      .halt (s*2^N) := by
+  have hn := halveAndSelect (s*2^N) M 1 d q 0 (by simp) hd
+    (purePow2Clean s N hs) (hs.five.mul_right (copow 5 2 N (by decide)))
+  have hn' : reference (scanState (s*2^N) M 1 d q 0) 1 =
+      .ready (s*2^N*3^M*13^q*17^(d-1)) := by
+    simpa [buffered,payload] using hn
+  have hh : FractionPriority.refStep table (.ready (s*2^N)) = .halt (s*2^N) := by
+    simp [FractionPriority.refStep,terminalNoRule s N hs]
+  have hclean := terminalLeft s N M q (d-1) hs
+  unfold reference at *
+  rw [iter_append,iter_append,hn',hclean]
+  exact hh
+
+#print axioms sentinelCleanup
+
+private theorem movePowers (p z s a b : Nat)
+    (move : ∀ i j, reference (43*(s*z^i*p^(j+1))) 2 =
+      .ready (43*(s*z^(i+1)*p^j))) :
+    reference (43*(s*z^a*p^b)) (2*b) = .ready (43*(s*z^(a+b))) := by
+  induction b generalizing a with
+  | zero => simp [reference,iter]
+  | succ b ih =>
+    rw [show 2*(b+1)=2+2*b by omega]
+    rw [show a+(b+1)=a+1+b by omega]
+    exact referenceAppend _ _ _ _ _ (move a b) (ih (a+1))
+
+theorem resetMove13 (s a b : Nat) (hs : ControlClean s) :
+    reference (43*(s*11^a*13^b)) (2*b) = .ready (43*(s*11^(a+b))) := by
+  apply movePowers
+  intro i j
+  have h : ControlClean (s*11^i*13^j) :=
+    cleanMul (cleanMul hs (cleanPow 11 i (cleanSmall 11 (by decide)))) (cleanPow 13 j clean13)
+  have hi : 43*(s*11^i*13^(j+1)) = 559*(s*11^i*13^j) := by
+    rw [show 559=43*13 by decide,Nat.pow_succ]; ac_rfl
+  have ho : 583*(s*11^i*13^j) = 53*(s*11^(i+1)*13^j) := by
+    rw [show 583=53*11 by decide,Nat.pow_succ]; ac_rfl
+  rw [hi]
+  apply referenceAppend _ _ _ 1 1 (refNext (resetQuotient _))
+  rw [ho]
+  exact refNext (resetReturn _ (cleanMul (cleanMul hs
+    (cleanPow 11 (i+1) (cleanSmall 11 (by decide)))) (cleanPow 13 j clean13)))
+
+theorem resetMove3 (s a b : Nat) (hs : ControlClean s) (h13 : Nat.Coprime 13 s) :
+    reference (43*(s*7^a*3^b)) (2*b) = .ready (43*(s*7^(a+b))) := by
+  apply movePowers
+  intro i j
+  have h (i : Nat) : ControlClean (s*7^i*3^j) :=
+    cleanMul (cleanMul hs (cleanPow 7 i (cleanSmall 7 (by decide))))
+      (cleanPow 3 j (cleanSmall 3 (by decide)))
+  have hi : 43*(s*7^i*3^(j+1)) = 129*(s*7^i*3^j) := by
+    rw [show 129=43*3 by decide,Nat.pow_succ]; ac_rfl
+  have ho : 371*(s*7^i*3^j) = 53*(s*7^(i+1)*3^j) := by
+    rw [show 371=53*7 by decide,Nat.pow_succ]; ac_rfl
+  rw [hi]
+  apply referenceAppend _ _ _ 1 1 (refNext (resetRestore _ (h i)
+    ((h13.mul_right (copow 13 7 i (by decide))).mul_right (copow 13 3 j (by decide)))))
+  rw [ho]
+  exact refNext (resetReturn _ (h (i+1)))
+
+theorem resetDrain2 (s n : Nat) (hs : ControlClean s)
+    (h13 : Nat.Coprime 13 s) (h3 : Nat.Coprime 3 s) :
+    reference (43*(s*2^n)) (2*n) = .ready (43*s) := by
+  have hm : ∀ i j, reference (43*(s*1^i*2^(j+1))) 2 =
+      .ready (43*(s*1^(i+1)*2^j)) := by
+    intro i j
+    simp only [Nat.one_pow,Nat.mul_one]
+    have h := cleanMul hs (cleanPow 2 j (cleanSmall 2 (by decide)))
+    have hi : 43*(s*2^(j+1)) = 86*(s*2^j) := by
+      rw [show 86=43*2 by decide,Nat.pow_succ]; ac_rfl
+    rw [hi]
+    exact referenceAppend _ _ _ 1 1 (refNext (resetClear2 _ h
+      (h13.mul_right (copow 13 2 j (by decide))) (h3.mul_right (copow 3 2 j (by decide)))))
+      (refNext (resetReturn _ h))
+  simpa using movePowers 2 1 s 0 n hm
+
+#print axioms resetMove13
+#print axioms resetMove3
+#print axioms resetDrain2
+
+/-- Reset (as opposed to sentinel cleanup) starts with positive 7
+    buffer and no 5 or 19. M=m+1+u is the preserved catalogue bitset.
+    q becomes the new N, while the modulus register is restored. -/
+theorem resetCore (s N m u q a : Nat) (hs : PureSide s) :
+    ∃ t, 0 < t ∧
+      reference (s*17^a*2^N*3^m*7^(u+1)*13^q) t =
+        .ready (23*(s*17^a*2^q*15^(m+1+u))) := by
+  let B := s*17^a
+  have hB := cleanMul hs.control (cleanPow 17 a clean17)
+  have hBp (p : Nat) (hp : p.Coprime s) (hp17 : p.Coprime 17) : p.Coprime B :=
+    hp.mul_right (copow _ _ _ hp17)
+  let S := B*2^N*3^m*7^u*13^q
+  have hS : ControlClean S :=
+    cleanMul (cleanMul (cleanMul (cleanMul hB (cleanPow 2 N (cleanSmall 2 (by decide))))
+      (cleanPow 3 m (cleanSmall 3 (by decide)))) (cleanPow 7 u (cleanSmall 7 (by decide))))
+      (cleanPow 13 q clean13)
+  have hSp (p : Nat) (h : p.Coprime B) (h2 : p.Coprime 2) (h3 : p.Coprime 3)
+      (h7 : p.Coprime 7) (h13 : p.Coprime 13) : p.Coprime S :=
+    (((h.mul_right (copow _ _ _ h2)).mul_right (copow _ _ _ h3)).mul_right (copow _ _ _ h7)).mul_right
+      (copow _ _ _ h13)
+  have he := refNext (resetEntry S hS
+    (hSp 5 (hBp 5 hs.five (by decide)) (by decide) (by decide) (by decide) (by decide))
+    (hSp 19 (hBp 19 hs.nineteen (by decide)) (by decide) (by decide) (by decide) (by decide)))
+  have hi : 7*S = s*17^a*2^N*3^m*7^(u+1)*13^q := by
+    simp only [S,B,Nat.pow_succ]; ac_rfl
+  rw [hi] at he
+  have ht := refNext (resetReturn (3*S) (cleanMul (cleanSmall 3 (by decide)) hS))
+  have ht' : reference (159*S) 1 = .ready (43*(B*2^N*3^(m+1)*7^u*13^q)) := by
+    have hm : 159*S = 53*(3*S) := by
+      rw [show 159=53*3 by decide,Nat.mul_assoc]
+    have hn : 43*(3*S) = 43*(B*2^N*3^(m+1)*7^u*13^q) := by
+      simp only [S,Nat.pow_succ]; ac_rfl
+    rw [hm,←hn]
+    exact ht
+  let S13 := B*2^N*3^(m+1)*7^u
+  have hS13 : ControlClean S13 :=
+    cleanMul (cleanMul (cleanMul hB (cleanPow 2 N (cleanSmall 2 (by decide))))
+      (cleanPow 3 (m+1) (cleanSmall 3 (by decide)))) (cleanPow 7 u (cleanSmall 7 (by decide)))
+  have hq := resetMove13 S13 0 q hS13
+  simp only [Nat.pow_zero,Nat.mul_one,Nat.zero_add] at hq
+  let S3 := B*2^N*11^q
+  have hS3 : ControlClean S3 :=
+    cleanMul (cleanMul hB (cleanPow 2 N (cleanSmall 2 (by decide))))
+      (cleanPow 11 q (cleanSmall 11 (by decide)))
+  have hS3p (p : Nat) (h : p.Coprime B) (h2 : p.Coprime 2) (h11 : p.Coprime 11) :
+      p.Coprime S3 :=
+    (h.mul_right (copow _ _ _ h2)).mul_right (copow _ _ _ h11)
+  have hm := resetMove3 S3 u (m+1) hS3
+    (hS3p 13 (hBp 13 hs.thirteen (by decide)) (by decide) (by decide))
+  have hs3 : 43*(S3*7^u*3^(m+1)) = 43*(S13*11^q) := by
+    simp only [S3,S13]; ac_rfl
+  rw [hs3] at hm
+  let W := B*11^q*7^(m+1+u)
+  have hW : ControlClean W := cleanMul (cleanMul hB (cleanPow 11 q (cleanSmall 11 (by decide))))
+    (cleanPow 7 (m+1+u) (cleanSmall 7 (by decide)))
+  have hWp (p : Nat) (h : p.Coprime B) (h11 : p.Coprime 11) (h7 : p.Coprime 7) :
+      p.Coprime W := (h.mul_right (copow _ _ _ h11)).mul_right (copow _ _ _ h7)
+  have hW13 := hWp 13 (hBp 13 hs.thirteen (by decide)) (by decide) (by decide)
+  have hW3 := hWp 3 (hBp 3 hs.three (by decide)) (by decide) (by decide)
+  have hd := resetDrain2 W N hW hW13 hW3
+  have heq : 43*(W*2^N) = 43*(S3*7^(u+(m+1))) := by
+    rw [show u+(m+1)=m+1+u by omega]
+    simp only [W,S3]; ac_rfl
+  rw [heq] at hd
+  have hx := refNext (resetExit W hW hW13 hW3
+    (hWp 2 (hBp 2 hs.two (by decide)) (by decide) (by decide)))
+  have hy := refNext (restoreReturn W hW)
+  have hz := restoreAt47 B (m+1+u) q hB (hBp 11 hs.eleven (by decide)) (hBp 7 hs.seven (by decide))
+  have hz' : 47*W = 47*(B*7^(m+1+u)*11^q) := by simp only [W]; ac_rfl
+  rw [←hz'] at hz
+  refine ⟨1+(1+(2*q+(2*(m+1)+(2*N+(1+(1+(2*q+2*(m+1+u)+1))))))), by omega, ?_⟩
+  exact referenceAppend _ _ _ _ _ he (referenceAppend _ _ _ _ _ ht'
+    (referenceAppend _ _ _ _ _ hq (referenceAppend _ _ _ _ _ hm
+    (referenceAppend _ _ _ _ _ hd (referenceAppend _ _ _ _ _ hx
+    (referenceAppend _ _ _ _ _ hy hz))))))
+
+#print axioms resetCore
+
+/-- A non-sentinel selected bit resets to a clean scan, continuing
+    with catalogue bitset M and new N=q. -/
+theorem selectedReset (s N M B d q : Nat) (hM : B/2 ≤ M) (hd : 0 < d)
+    (hodd : B%2=1) (hB : 1 < B) (hs : PureSide s) :
+    ∃ t, 0 < t ∧ reference (scanState (s*2^N) M B d q 0) t =
+      .ready (scanState (s*2^q) M M d 0 0) := by
+  let u := B/2-1
+  let m := M-B/2
+  have hu : u+1=B/2 := by dsimp [u]; omega
+  have hmu : m+1+u=M := by dsimp [m]; omega
+  have ha := halveAndSelect (s*2^N) M B d q 0 hM hd
+    (purePow2Clean s N hs) (hs.five.mul_right (copow 5 2 N (by decide)))
+  dsimp only at ha
+  simp only [hodd,true_and, ↓reduceIte,Nat.add_zero,Nat.one_mul] at ha
+  obtain ⟨k,hk,he⟩ := resetCore s N m u q (d-1) hs
+  have hi : s*17^(d-1)*2^N*3^m*7^(u+1)*13^q = buffered (s*2^N) M B d q 0 := by
+    rw [hu]
+    simp only [buffered,payload,m,Nat.sub_zero,Nat.pow_zero,Nat.mul_one]; ac_rfl
+  rw [hi,hmu] at he
+  have ho : 23*(s*17^(d-1)*2^q*15^M) = scanState (s*2^q) M M d 0 0 := by
+    simp only [scanState,node23,payload,Nat.sub_zero,Nat.pow_zero,Nat.mul_one,
+      show 15=3*5 by decide,Nat.mul_pow]; ac_rfl
+  rw [ho] at he
+  exact ⟨2*(B/2)+1+k,by omega,referenceAppend _ _ _ _ _ ha he⟩
+
+theorem sentinelVsReset (s N M B d q : Nat) (hM : B/2 ≤ M) (hd : 0 < d)
+    (hodd : B%2=1) (hs : PureSide s) :
+    if B=1 then
+      ∃ t, 0 < t ∧ reference (scanState (s*2^N) M B d q 0) t = .halt (s*2^N)
+    else
+      ∃ t, 0 < t ∧ reference (scanState (s*2^N) M B d q 0) t =
+        .ready (scanState (s*2^q) M M d 0 0) := by
+  by_cases h : B=1
+  · subst B
+    exact ⟨_,by omega,sentinelCleanup s N M q d hd hs⟩
+  · simp only [if_neg h]
+    exact selectedReset s N M B d q hM hd hodd (by omega) hs
+
+/-- If a scan reaches a ready checkpoint, it cannot have been halted
+    earlier, since reference halt is absorbing. -/
+theorem noHaltBeforeReady (x y n k v : Nat) (hk : k ≤ n)
+    (he : reference x n = .ready y) : reference x k ≠ .halt v := by
+  intro hh
+  unfold reference at he hh
+  rw [show n=k+(n-k) by omega,iter_append,hh] at he
+  have fixed : FractionPriority.refStep table (.halt v) = .halt v := rfl
+  rw [FractionProgram.stays _ _ fixed] at he
+  cases he
+
+
+theorem pureOne : PureSide 1 := by
+  constructor
+  · intro p _
+    simp
+  all_goals decide
+
+theorem sentinelFirstHalt (s N M q d : Nat) (hd : 0 < d) (hs : PureSide s) :
+    (∀ k < 1+(d-1+q+M)+1, ∀ v, reference (scanState (s*2^N) M 1 d q 0) k ≠ .halt v) ∧
+    reference (scanState (s*2^N) M 1 d q 0) (1+(d-1+q+M)+1) = .halt (s*2^N) := by
+  have hn := halveAndSelect (s*2^N) M 1 d q 0 (by simp) hd
+    (purePow2Clean s N hs) (hs.five.mul_right (copow 5 2 N (by decide)))
+  have hn' : reference (scanState (s*2^N) M 1 d q 0) 1 =
+      .ready (s*2^N*3^M*13^q*17^(d-1)) := by
+    simpa [buffered,payload] using hn
+  have hReady := referenceAppend _ _ _ _ _ hn' (terminalLeft s N M q (d-1) hs)
+  exact ⟨fun k hk v => noHaltBeforeReady _ _ _ k v (by omega) hReady,
+    sentinelCleanup s N M q d hd hs⟩
+
+#print axioms sentinelFirstHalt
+#print axioms selectedReset
+#print axioms sentinelVsReset
+#print axioms noHaltBeforeReady
+end UMC.Polygame.Counter
