@@ -1,0 +1,39 @@
+{
+  "orientations": [
+    {
+      "degrees": 0,
+      "passesRelaxedNecessaryTest": true
+    },
+    {
+      "degrees": 90,
+      "passesRelaxedNecessaryTest": false
+    },
+    {
+      "degrees": 180,
+      "passesRelaxedNecessaryTest": false
+    },
+    {
+      "degrees": 270,
+      "passesRelaxedNecessaryTest": false
+    }
+  ],
+  "definitions": {
+    "fixed": [
+      "test/retainer",
+      "test/in-floor",
+      "test/in-wall-1",
+      "test/in-wall1",
+      "test/out-floor",
+      "test/out-wall-1",
+      "test/out-wall1"
+    ],
+    "interfaces": [],
+    "visualMotorBase": 1
+  },
+  "commonDatum": {
+    "allThreeInterfacesRequired": true,
+    "actualPinnedGeometry": false,
+    "disengagedThird": false,
+    "disengagedFourth": false
+  }
+}

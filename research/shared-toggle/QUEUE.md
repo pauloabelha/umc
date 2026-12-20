@@ -29,3 +29,7 @@ Next separate what the cycle needs from the untouched suffix and handle short wo
 
 The [drop-in seat](relief-seat-preflight/README.md) passes its modeled two-ferry interference screen.
 Next test orientation keying and a shared physical registration of the two floors and seat; use no loaded runs until preregistered admissibility.
+
+The [orientation sketch](registration-preflight/README.md) rejects exact wrong quarter turns, but the stock-inspired model has no solid motor base interface. Keep physics gated; design a tied housing or floor clamp with actual shared registration.
+
+The [short-word sweep](tag-boundaries/README.md) found no terminal checkpoint for singletons within 5,000 moves. Do not assume full-source compatibility; either find a terminal encoding/contract or justify a universal nonshrinking source restriction.

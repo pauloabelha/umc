@@ -736,3 +736,27 @@ over the stated translation model. A deliberately placed intruder shares
 the interior center of a rotor box at phase zero by construction. The
 square does not enforce orientation; a hypothetical rigid datum does not
 register the ferry floors. This is not a qualified mount or loaded return.
+
+## Fiftieth cycle: an orientation key does not locate the neighboring floors
+
+[Registration preflight](registration-preflight/README.md) reproduced the
+frozen results. A two-tab plan fits nominally and rejects the three exact
+wrong quarter turns even with relaxed independent lateral play. The current
+ferry definition still fixes separate chute/retainer boxes to the world;
+the apparent motor base is visual only. There is no shared mechanical
+interface in that model. The disengagement checks specify a requirement,
+not simulated physical disconnects. Do not qualify a loaded handoff from
+this sketch or transfer the bounds to a stock part.
+
+## Fifty-first cycle: short source words are an unresolved boundary
+
+The [341-row frozen sweep](tag-boundaries/README.md) replayed exactly:
+252 nonterminal starts of length 2–4 reached the expected first ready
+state and 84 explicit halt starts of length 2–4 reached an undefined
+table instruction. All four encodable singleton starts, including the
+halt letter, reached neither boundary in 5,000 table moves. Empty input
+was rejected by the encoder. This refutes treating accepted singleton
+inscriptions as having the same demonstrated terminal behavior; it does
+not show nontermination. A restriction to productions of length at least
+two prevents new short words, but universality and a faithful decoder under
+that restriction are not established.

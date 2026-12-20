@@ -74,3 +74,7 @@ and [solid/absent/sensor replays](tandem-plate-contact/README.md).
 [Pinned 7×4 table: three nonterminal source tag checkpoints](tag-cycle-invariant/README.md).
 
 [Drop-in seat: two-ferry static and rotor-envelope screen](relief-seat-preflight/README.md).
+
+[Orientation key and blocked shared datum: static preflight](registration-preflight/README.md).
+
+[Short-word and halt boundary sweep](tag-boundaries/README.md).
