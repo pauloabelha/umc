@@ -805,3 +805,22 @@ about arbitrary input lengths, the mirrored instruction or halt follows.
 Prior singleton counterexamples stand. Before adding a mechanical
 detector, try proving a phase-specific reachable-domain invariant for
 the inherited compiler.
+
+## Fifty-sixth cycle: solid visual housing is rejected
+
+[Housing replay](registered-housing/README.md) matched the frozen receipt.
+Filling the current visual housing produces 45 strict rotor-child center
+overlap witnesses out of 184 at phase zero, each persisting through the
+modeled ±0.50 mm translation cube. Removing the solid is not an alternate
+mount. A hollow housing needs a shaft datum and an explicit loaded keepout;
+the visual envelope alone cannot supply either. No integrated or loaded run.
+
+## Fifty-seventh cycle: arbitrary counters in the first tag pass
+
+[Lean source proof](minsky-parity-induction/README.md) replayed exactly.
+`MinskyParity.fullFirstPass` derives the first pass for arbitrary n,m,
+using only the four actual productions and `SafeRun`. It uses exactly
+n+m+2 deletions, with at least two symbols before each step.
+`fullFirstPass_output` bounds the final length below by three. This is
+source-level reachability, not a proof of parity selection, its
+simulation by the pinned 7×4 table, or source halting.

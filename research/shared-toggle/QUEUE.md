@@ -39,3 +39,5 @@ The [blank-ray result](tag-terminal-encoding/README.md) turns the four singleton
 The [common rail](common-rail-preflight/README.md) ties the modeled floors and socket; next establish registration to both housings and integrate orientation keying before loaded physics. The [local guard collisions](terminal-guard-obstruction/README.md) motivate an explicit checkpoint continuation, not an observer-based terminal signal.
 
 Prefer the [historical compiler domain](minsky-parity/README.md) as the next formal route: prove one write-right parity phase for arbitrary counter size, then compose with the other phases and the terminal contract. Do not retire route-level guard evidence.
+
+Next formal: use the [first-pass theorem](minsky-parity-induction/README.md) as the entry contract for the two arbitrary-counter parity-selection phases. Next mechanical: require a shaft/bearing datum and loaded marble keepout, not filling the [rejected visual box](registered-housing/README.md).

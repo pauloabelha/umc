@@ -86,3 +86,7 @@ and [solid/absent/sensor replays](tandem-plate-contact/README.md).
 [q2 local guard obstruction and cues outside the window](terminal-guard-obstruction/README.md).
 
 [Historical Minsky right-move parity fixtures](minsky-parity/README.md).
+
+[Rejected solid rendering-as-housing](registered-housing/README.md).
+
+[Arbitrary-counter source pass in Lean](minsky-parity-induction/README.md).

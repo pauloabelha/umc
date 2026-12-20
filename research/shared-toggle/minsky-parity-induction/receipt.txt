@@ -1,0 +1,2 @@
+'MinskyParity.fullFirstPass' depends on axioms: [propext, Quot.sound]
+'MinskyParity.fullFirstPass_output' depends on axioms: [propext, Quot.sound]

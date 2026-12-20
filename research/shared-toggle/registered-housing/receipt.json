@@ -1,0 +1,21 @@
+{
+  "candidate": "solid visual motor base",
+  "phase": 0,
+  "toleranceMM": 0.5,
+  "evaluatedChildren": 184,
+  "robustCommonInteriorCenters": 45,
+  "strongest": {
+    "index": 14,
+    "localMM": [
+      12.727922061357857,
+      -2.7279220613578645,
+      3.469446951953614e-15
+    ],
+    "nominalInteriorMM": 34.77207793864214,
+    "robustInteriorMM": 34.27207793864214,
+    "rotorChildInteriorMM": 2
+  },
+  "bothRigidCopiesRejected": true,
+  "removedCandidateHasNoHousingCollider": true,
+  "loadedTrial": false
+}

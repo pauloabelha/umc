@@ -314,3 +314,11 @@ finite entry certificates separately. On a finite array with enough room
 for the entry prefix, this continuation reaches capacity, not acceptance.
 A uniform construction must account for short source words explicitly or
 justify a universal source encoding that never enters this boundary.
+
+The historical write-zero/right construction provides a candidate
+reachable domain. At source level, `MinskyParity.fullFirstPass` proves
+that A a^(2n+1) B b^(2m+1) reaches C c^(4n+1) S s^m after n+m+2 tag
+steps, for arbitrary nonnegative n and m. The run relation certifies
+every deletion can take two symbols; the exit has length at least three.
+This [first-pass lemma](minsky-parity-induction/README.md) neither assumes
+a singleton can halt nor establishes the remainder of the compiler.

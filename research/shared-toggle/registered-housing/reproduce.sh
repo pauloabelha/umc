@@ -1,0 +1,8 @@
+#!/bin/bash
+set -euo pipefail
+D="$(cd "$(dirname "$0")" && pwd)"
+W=$(mktemp -d)
+trap 'rm -rf "$W"' EXIT
+cp -r "${1:?checkout}/src" "${1:?checkout}/package.json" "$W/"
+cp "$D/probe.mjs" "$W/"
+node "$W/probe.mjs"
