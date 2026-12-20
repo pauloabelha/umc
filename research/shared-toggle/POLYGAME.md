@@ -40,5 +40,25 @@ an explicit premise, not an axiom. The first checked §10 component is
 node-31 block reaches node 23 and advances the modular counter by one.
 It uses one selection without carry and 2r+3 selections on carry;
 the proof checks the first applicable fraction at each local step.
-The remaining scan, reset and cleanup invariants are not implied by
-this counter. No fixed physical layout or hardware claim follows.
+The next checked phases halve the work bitset, test its parity together
+with the residue, and either reach dispatch or complete one ordinary
+scan. The ordinary scan adds N to the count and restores N and the two
+working registers before reading another bit. The induction that finds
+the first eligible bit across the scan, the successful dispatch and the
+terminal cleanup have not been proved end to end. No fixed physical
+layout or hardware claim follows.
+
+## Why this is a proof route, not a kit plan
+
+[The size audit](cm2-size-audit-lean/README.md) counts 23,740 static
+control labels and 71,220 linear CM2 instructions for the exact
+fixed table. Our current literal caller-tag compiler therefore needs
+2,279,052 active leaf mechanisms before the payload banks or any
+tracks, lifts or supports are counted. This is a cost of this compiler,
+not a lower bound on other universal controllers. It explains why a
+mechanically economical construction is still a worthwhile second proof.
+
+The small 154-to-2 run also illustrates a less obvious cost: scratch
+register peaks occur while trying fractions that cannot be applied.
+Only the selected fractions count as FRACTRAN steps; the counter
+implementation must carry both the selected and the rejected trials.

@@ -1,0 +1,130 @@
+{
+  "literal_local_crosschecks": 1572,
+  "catalogue_77_zero": {
+    "source_path": [
+      154,
+      3498,
+      2838,
+      8162,
+      6622,
+      4081,
+      3311,
+      3157,
+      3619,
+      574,
+      658,
+      1230,
+      1410,
+      690,
+      6,
+      2
+    ],
+    "attempts": 187,
+    "cm2_target_steps": 883275728,
+    "minimum_no_overflow_widths": [
+      15,
+      23
+    ],
+    "witness_A": {
+      "source": 3311,
+      "index": 10,
+      "p": 341,
+      "q": 46,
+      "quotient": 24544,
+      "remainder": 27,
+      "peak_A": 24545,
+      "peak_B": 1129052,
+      "instructions": 9143852
+    },
+    "witness_B": {
+      "source": 8162,
+      "index": 1,
+      "p": 629,
+      "q": 551,
+      "quotient": 9317,
+      "remainder": 231,
+      "peak_A": 9318,
+      "peak_B": 5133899,
+      "instructions": 41141124
+    },
+    "sizes": {
+      "sum_p": 4565,
+      "sum_q": 3268,
+      "labels": 23740,
+      "cm2_instructions": 71220,
+      "leaves": 2279128,
+      "connectors": 284888,
+      "wire_rows": 7122272,
+      "leaves_before_payload_limbs": 2279052
+    }
+  },
+  "section10_empty_for_comparison": {
+    "source_path": [
+      10350,
+      90,
+      966,
+      7161,
+      8547,
+      6699,
+      69069,
+      141141,
+      22386,
+      25662,
+      47970,
+      54990,
+      26910,
+      234,
+      18,
+      6,
+      2
+    ],
+    "attempts": 248,
+    "cm2_target_steps": 8920202262,
+    "minimum_no_overflow_widths": [
+      20,
+      27
+    ],
+    "witness_A": {
+      "source": 69069,
+      "index": 16,
+      "p": 299,
+      "q": 29,
+      "quotient": 712125,
+      "remainder": 6,
+      "peak_A": 712126,
+      "peak_B": 20651632,
+      "instructions": 168337848
+    },
+    "witness_B": {
+      "source": 141141,
+      "index": 1,
+      "p": 629,
+      "q": 551,
+      "quotient": 161121,
+      "remainder": 18,
+      "peak_A": 161122,
+      "peak_B": 88777690,
+      "instructions": 711430584
+    },
+    "sizes": {
+      "sum_p": 4565,
+      "sum_q": 3268,
+      "labels": 23740,
+      "cm2_instructions": 71220,
+      "leaves": 2279146,
+      "connectors": 284888,
+      "wire_rows": 7122326,
+      "leaves_before_payload_limbs": 2279052
+    }
+  },
+  "half_static_crosscheck": {
+    "sum_p": 1,
+    "sum_q": 2,
+    "labels": 20,
+    "cm2_instructions": 60,
+    "leaves": 1936,
+    "connectors": 248,
+    "wire_rows": 6056,
+    "leaves_before_payload_limbs": 1932
+  }
+}

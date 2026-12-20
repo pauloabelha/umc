@@ -1,0 +1,8 @@
+name = "UMCCM2SizeAudit"
+version = "0.1.0"
+defaultTargets = ["SizeAudit"]
+[[require]]
+name = "UMCCM2CompilerBridge"
+path = "../cm2-compiler-bridge-lean"
+[[lean_lib]]
+name = "SizeAudit"
