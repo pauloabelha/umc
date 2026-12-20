@@ -283,3 +283,11 @@ control still exits the blind path but cannot lift. At that top outlet
 the marble is still about 119 mm below its starting center height, and
 the mirrored blind lane is outside that intake. Geometric compatibility
 with one ferry is not a returning circuit.
+
+With a second unmodified ferry at the opposite blind lane, both nominal
+initial detents now feed and lift the same marble out of their own
+ferry. Removing both ferries retains both blind exits and eliminates
+both lifts. These are duplicated physical routes, not a shared
+elevator or a way to remember a caller after a merge. The two motors
+run continuously on the original drive schedule; neither decides
+which route the marble takes.

@@ -1,0 +1,20 @@
+{
+  "start_COM_m": 0.073,
+  "input_COM_m": -0.10578332096338272,
+  "output_COM_m": -0.04616285488009453,
+  "actual_port_COM_gain_m": 0.05962046608328819,
+  "geometric_port_gain_m": 0.06,
+  "rotor_contact_to_output_m": 0.06860378012061119,
+  "peak_after_mouth_COM_m": -0.034206416457891464,
+  "remaining_height_m": 0.11916285488009452,
+  "optimistic_additional_tiers": 2,
+  "geometric_two_tier_slack_m": 0.0008371451199054719,
+  "nominal_COM_replication_two_tier_slack_m": 7.807728648186185e-05,
+  "outlet_translational_head_m": 0.007572160058781905,
+  "observed_input_matched_nonclearanced_next_origin_m": [
+    -0.25024517500400545,
+    -0.05764285488009453,
+    0.6598314750194549
+  ],
+  "arrived_rotor_phase_rad": 5.226988402027393
+}

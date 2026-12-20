@@ -573,3 +573,21 @@ Root reproduces the receipt byte-identically. Other initial bit approaches
 a mirrored lane 635 mm away against a 76 mm intake. Top outlet COM is
 still about 119 mm below starting COM: this is one handoff, not a
 return. Do not count the motor as an interpreter.
+
+## Thirty-seventh cycle: two independent first-stage lifts
+Both nominal blind detents now reach a dedicated powered ferry crest
+in a frozen matched trial; each hits only its intended rotor. No
+reinsertion. The unloaded negative controls preserve the blind mouth
+event at 1.290625 s and have no lift. Both rotor contacts begin at
+1.344792 s; the two crest times are 5.195833 and 5.205208 s.
+Root replay is byte-identical. Costs are two powered modules, 635.019 mm
+between their origins, and 16 added simulator bodies, not a price or
+power measurement. [Reproduce](mirrored-return/README.md).
+- [Conditional height audit](lift-height-budget/README.md) reads the actual
+  t-gate fixture and nominal contact receipt. First ferry port-to-port
+  COM gain is 59.620 mm; remaining 119.163 mm. Crediting no more than
+  60 mm per additional module and only non-rising connectors, one module
+  is insufficient; two leave 0.837 mm allowance with nominal geometry,
+  0.078 mm if observed gain repeats. Kinetic transfer could change
+  the accounting and no minimum connector drop was measured. This
+  explains why a direct stacked "closed loop" must not be declared.
