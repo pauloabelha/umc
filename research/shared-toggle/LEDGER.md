@@ -272,3 +272,19 @@ continuations plus Halt, not two control ports and a binary symbol.
   Pause this layout; a separate fixed outlet that sheds horizontal
   velocity is a discriminating next candidate rather than sliding the
   same unqualified ramp again.
+
+## Nineteenth cycle: real table arcs and transfer diagnosis
+- All four symbol cases of **Minsky q2** now run through 34 instances of
+  the original primitive, 102 literal fixed wires, 62–80 primitive
+  transits per call. Sixteen sequential calls verify every retained bit;
+  a literal cut fails. A separate audit checks the oracle against the
+  pinned table and identical topology in all four initializations.
+  This is one incoming state, not the seven-control cell.
+  [Compiler and traces](q2-compiler/README.md).
+- Opposed passive jaws reduce lateral velocity and reach the intended
+  moving floor in 54/54 versus 18/54 with sensor jaws. The fixed-cup
+  control is 54/54 vs 0/54. No moving trial passes the locked **center
+  window**. In six instrumented trials the marble instead settled
+  stably in a downhill corner. This is not evidence of escape or a
+  verified next flip: centering, usable drive, and passive release
+  require separate evidence. [Tests and correction](mechanics/capture-drop-min/README.md).

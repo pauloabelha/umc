@@ -1,0 +1,56 @@
+[
+  {
+    "bit": -1,
+    "hz": 960,
+    "min": -0.8149897328483602,
+    "max": 0.8205113317169409,
+    "contact": false,
+    "firstContact": null,
+    "pass": true
+  },
+  {
+    "bit": 1,
+    "hz": 960,
+    "min": -0.820517639175434,
+    "max": 0.8149897328483602,
+    "contact": false,
+    "firstContact": null,
+    "pass": true
+  },
+  {
+    "bit": -1,
+    "hz": 1920,
+    "min": -0.8149974733469922,
+    "max": 0.820550034540827,
+    "contact": false,
+    "firstContact": null,
+    "pass": true
+  },
+  {
+    "bit": 1,
+    "hz": 1920,
+    "min": -0.8205541032364816,
+    "max": 0.8149974733469922,
+    "contact": false,
+    "firstContact": null,
+    "pass": true
+  },
+  {
+    "bit": -1,
+    "hz": 3840,
+    "min": -0.8149993438065555,
+    "max": 0.8203409775380955,
+    "contact": false,
+    "firstContact": null,
+    "pass": true
+  },
+  {
+    "bit": 1,
+    "hz": 3840,
+    "min": -0.8203435300070269,
+    "max": 0.8149993438065555,
+    "contact": false,
+    "firstContact": null,
+    "pass": true
+  }
+]

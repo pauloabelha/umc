@@ -166,3 +166,12 @@ side, a fixed lateral chute with empty clearance did not keep the marble
 inside the moving pocket. Both boundary failures remain material to the
 meaning of a run: stopping is not sufficient if the data were lost, and
 touching a receiver is not sufficient if the marble escapes.
+
+The first actual interpreter state is now routed by the primitive:
+the four q2 arcs compile to 34 sites and 102 fixed wires. The port-level
+runner does not consult the interpreter table during a traversal; an
+independent oracle and a wire cut test the resulting outputs and bits.
+This meaningful cost baseline argues against judging the smallest toy
+solely by the count of logical control states. The next proof must
+allow another control state to access the same stored symbol, not a
+private clone of that symbol.
