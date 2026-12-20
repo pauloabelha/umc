@@ -58,3 +58,5 @@ Tandem follow-up: [terminal contact replay](tandem-stall-contact/README.md),
 and [solid/absent/sensor replays](tandem-plate-contact/README.md).
 
 [Third lift: full receipts for a failed prefix qualification](third-ferry/README.md).
+
+[Third-lift upstream timing isolation and checks against historical receipts](third-timing-audit/README.md).

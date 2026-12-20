@@ -642,3 +642,15 @@ the plate and 5 without it, beyond the prespecified one-tick window.
 Neither arm qualifies. Replay and clearance receipts matched exactly.
 Resolve the timing dependency with an observer and registered but
 collision-isolated bodies, not retuning or widening the old gate.
+
+## Forty-second cycle: added collisions are not needed for early timing drift
+
+The [observer and isolation replay](third-timing-audit/README.md)
+matches the original tandem prefix and both third-stage receipts.
+Collision isolation keeps the original extra shapes and registration
+but disables interaction. The earliest snapshot departure is exactly
+reproduced with isolation: tick 4542 with plate and 5212 without.
+The earliest sampled extra pair in the active runs is tick 8822.
+Thus contact with added parts is not needed for the early drift;
+the precise internal simulator mechanism remains open. The frozen
+third-lift qualification is still a failure.
