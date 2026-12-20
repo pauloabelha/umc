@@ -1,0 +1,13 @@
+'allArcs' depends on axioms: [propext, Quot.sound]
+'cellContract' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.embedded_step' depends on axioms: [propext]
+'FixedNeighbor.first_exit_substitution' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.minsky_inlet_inside' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.minsky_cell_frame' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.signed_transaction' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.signed_left_in_bounds' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.signed_right_in_bounds' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.signed_left_at_bound' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.signed_right_at_bound' depends on axioms: [propext, Quot.sound]
+14,994 exact equality checks on fixed wire destinations for [-1,1].
+Flat wire sequence SHA-256: 6c6f8bfc9b7267deb5b190059db95df7eeb33c5bf24f1ef7b96f6a7c3be2a21b

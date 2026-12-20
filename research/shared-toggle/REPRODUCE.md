@@ -1,0 +1,39 @@
+# Evidence guide
+
+This branch separates three questions: does the ideal wiring implement the
+target, can a ball actually execute the local mechanism, and can enough such
+pieces fit in a kit? Success in one column is not success in the others.
+
+| Question | Best positive evidence | Limitation |
+| --- | --- | --- |
+| Shared logical storage | Paired latch and six-copy nondestructive read in Lean; two-cell repeat write | Ideal wires only |
+| End-to-end fixed-wire execution | `minsky-array` reproduces the published halt; `minsky-array-terminal` decodes C from the actual stopped tape | Fixed finite instances; no general source compiler or universal-machine theorem |
+| Unloaded single pocket actuation | `mechanics/pocket-clearance`: 16/18 flip, exit, and unloaded settle | Preloaded, two traps; no qualified fixed inlet |
+| Common mechanical shaft | `mechanics/shared-shaft-write`: near-side loaded flip changes far-side read, 6/6 | Two fixture-supplied marbles; no unloaded write on this shaft |
+| Lighter common shaft | `mechanics/shaft-light`: 10/18 release, later stable unloaded | 0/18 meet the prespecified read-time gate; eight remain captive |
+| Powered transport | `mechanics/transport-audit`: 2 modeled stock-style laps | No docked writer, no retained identity after a merge |
+| Practical cost | `coupled-bank-cost` and `shared-head-cost` explore where central storage or control could reduce replication | These are alternatives with new physical and routing obligations |
+
+From the repository root:
+
+```sh
+npm ci
+npm test && npm run build
+node examples/paired-toggle-switches.js AAB 0
+node research/shared-toggle/counter/compiled-counter.mjs
+python3 research/shared-toggle/q2-compiler/audit.py
+python3 research/shared-toggle/minsky-array/experiment.py
+python3 research/shared-toggle/minsky-array-terminal/terminal_array.py
+```
+
+The two array scripts are ideal-route regressions with finite visit caps.
+The per-geometry READMEs pin the Rapier scripts, density and raw output.
+Every negative result in the ledger keeps its original gate. Where a
+large trace is omitted, its executable, complete per-trial receipts and
+raw-trace checksum provide the replay. No physical build is claimed.
+
+For Lean 4.24.0, start with the separate packages in `lean/`; each
+has commands and proof boundaries. The full serialized Minsky cell
+audit is in `minsky-cell-lean/`: `bash check.sh` runs the kernel
+checks separately per arc. The optional native audit prints compiler
+trust explicitly and is not used by the kernel theorem.

@@ -431,3 +431,26 @@ differ; relative placement alone cannot justify a joined experiment.
 A common lift has no memory of the path before a merge. Keep lanes
 separate or encode the identity before merging. No writer integration
 was attempted. [Replay and measured interfaces](mechanics/transport-audit/README.md).
+
+## Twenty-eighth cycle: exact cell and fixed-neighbor handoff in Lean
+All 28 transitions of the **literal** 1,666-site Minsky cell now pass
+kernel reduction separately, with no axioms on individual cases.
+The quantified cell contract uses Lean's standard propext and
+Quot.sound, not the optional native compiler check. It checks the
+first boundary within 1,500 leaf steps and exact final assignment of
+every retained bit. Independent export verifies the same wires and
+inlets and cross-checks ready-state bits and the 28-case fixture.
+[Full audit](minsky-cell-lean/README.md).
+
+A first-exit substitution theorem preserves every internal primitive
+step under an exact wire embedding and changes only the source cell.
+The prewired first output reaches the neighboring inlet or the correct
+signed boundary terminal; right/left overflows are distinct from halt
+and writes commit. An external three-cell comparison matches all
+14,994 fixed destinations of the Python array. A uniform construction
+and arbitrary-length finite-prefix induction are separate next proof
+obligations. [Neighbor proof](fixed-neighbor/README.md).
+
+Root reproduced both Lean audits, all 99 JavaScript tests, and local
+Vite build (existing large-chunk warning). This confirms the software
+suite, not actual construction or shipping readiness.

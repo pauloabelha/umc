@@ -212,3 +212,12 @@ as plainly not a kit candidate at 448,154 primitive sites. In the
 compact direction, a dynamic rigid shaft has supported two independent
 local collision reads without a state reset. The physical evidence
 stops before remote actuation and a subsequent unloaded read.
+
+The cell result is now kernel checked on the literal graph rather than
+inferred from executions. All twenty-eight rows reach their first
+public exit within 1,500 primitive visits and end with the specified
+assignment of all 1,666 retained bits. A separate locality lemma
+permits the last output wire to be a fixed adjacent-cell entrance
+without altering prior internal work or another cell's memory. The
+physical transport and the uniform finite-prefix proof are distinct
+next obligations.

@@ -1,0 +1,36 @@
+graph SHA-256 5902970fc39db95ac28ed8ffc29c661dfbde2b28c0521b3e2a6706d844e3a9a6
+'arc0' does not depend on any axioms
+'arc1' does not depend on any axioms
+'arc2' does not depend on any axioms
+'arc3' does not depend on any axioms
+'arc4' does not depend on any axioms
+'arc5' does not depend on any axioms
+'arc6' does not depend on any axioms
+'arc7' does not depend on any axioms
+'arc8' does not depend on any axioms
+'arc9' does not depend on any axioms
+'arc10' does not depend on any axioms
+'arc11' does not depend on any axioms
+'arc12' does not depend on any axioms
+'arc13' does not depend on any axioms
+'arc14' does not depend on any axioms
+'arc15' does not depend on any axioms
+'arc16' does not depend on any axioms
+'arc17' does not depend on any axioms
+'arc18' does not depend on any axioms
+'arc19' does not depend on any axioms
+'arc20' does not depend on any axioms
+'arc21' does not depend on any axioms
+'arc22' does not depend on any axioms
+'arc23' does not depend on any axioms
+'arc24' does not depend on any axioms
+'arc25' does not depend on any axioms
+'arc26' does not depend on any axioms
+'arc27' does not depend on any axioms
+'allArcs' depends on axioms: [propext, Quot.sound]
+'cellContract' depends on axioms: [propext, Quot.sound]
+'nativeAllArcs' depends on axioms: [Lean.ofReduceBool, Lean.trustCompiler]
+[true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true,
+ true, true, true, true, true, true, true, true]
+
+Full sharded build (success): wall 127.812 s; user CPU 117.001 s; system CPU 9.293 s.
