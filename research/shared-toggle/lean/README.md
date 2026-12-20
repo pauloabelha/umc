@@ -36,3 +36,11 @@ correctness, a browser UI test, or physics evidence.
   the same old bit, the two concrete latches must start in agreement.
 - `cut_entry_stops`: deleting a caller's entrance prevents its first
   primitive transit; there is no rescue by an observer.
+
+## Separate single-storage witness from the bounded search
+
+Build the base library and run `lake env lean SharedIncrement.lean`.
+The proof is in `UMCFormal.SharedIncrement`: three local transits per call,
+one change to M, correct return, and clean reusable latch under arbitrary
+orders. The cut case is a failed call, not a transactional rollback. The
+build log records the individual axiom audits.

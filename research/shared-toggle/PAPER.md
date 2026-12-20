@@ -79,3 +79,16 @@ latch; the next branch must then see the old state. Count geometry,
 supports, crossings, lift and junction hardware separately. Bench
 tolerances, settling, repeated return and physical reset remain tests,
 not consequences of the proof.
+
+The search witness is also a separate Lean construction. It uses one storage
+bit and one *caller* bit, with three entrances on the caller latch. Both
+callers reach storage M once, and the caller latch is clear at the next
+boundary. Removing the A-side latch-clear continuation does not undo the
+memory change; it produces an incomplete call. See
+`UMCFormal.SharedIncrement.a_path`, `b_path`, and `arbitrary_calls`.
+
+In the isolated contact experiment, four apparently successful coarse
+trials failed at finer resolution. Disabling collision with the opposite
+cam left the instrumented runs unchanged: the observed recross was
+contact-free. This is a constraint on the next mechanical design, not
+evidence that a different stop would necessarily fix the failure.

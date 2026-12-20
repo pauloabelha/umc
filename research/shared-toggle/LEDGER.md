@@ -32,3 +32,18 @@ initial M bits and clear caller state. No geometry or symmetrization is used.
    not merely gates. A noiseless ideal route win cannot settle the comparison.
 3. Formalize a next constructive reduction from the paired primitive to the
    compiler, preserving explicit ports, finite progress and capacity.
+
+## Second cycle: what caused the recross, and what can share one bit?
+- At 960 Hz the four selected centered high-speed cases pass; at 1920 Hz all
+  four recross about 24 ms after the last solver contact. Making the
+  opposite cam a sensor preserves inertia and leaves the recorded trajectories
+  unchanged. At fine resolution, energy at separation was 13.20 µJ versus
+  10.74 µJ in the model barrier. The opposite cam did not cause these failures.
+  The joint stop versus continued contact with the original cam is unresolved.
+  See [trace protocol](mechanics/diagnostic/README.md).
+- Lean now separately verifies the search witness with real shared abstract
+  storage: exactly three primitive transits for either caller, one M flip,
+  correct return, and cleared caller latch for any sequence. Cutting C0→G
+  stops A after M changed and C set the latch; B still works from a clean
+  boundary. [Proof and audit](lean/SharedIncrement.lean). This is not the
+  two-copy Fig. 15 implementation and not an N-bit incrementer.

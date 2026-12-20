@@ -1,0 +1,11 @@
+ℹ [2/3] Replayed UMCFormal
+info: UMCFormal.lean:125:0: 'UMCFormal.common_read_requires_coherence' depends on axioms: [propext, Quot.sound]
+info: UMCFormal.lean:126:0: 'UMCFormal.cut_entry_stops' depends on axioms: [propext]
+info: UMCFormal.lean:127:0: 'UMCFormal.call_contract' does not depend on any axioms
+info: UMCFormal.lean:128:0: 'UMCFormal.calls_refine_ideal' depends on axioms: [propext]
+Build completed successfully (3 jobs).
+'UMCFormal.SharedIncrement.a_path' does not depend on any axioms
+'UMCFormal.SharedIncrement.b_path' does not depend on any axioms
+'UMCFormal.SharedIncrement.call' does not depend on any axioms
+'UMCFormal.SharedIncrement.arbitrary_calls' depends on axioms: [propext]
+'UMCFormal.SharedIncrement.cut_g' does not depend on any axioms
