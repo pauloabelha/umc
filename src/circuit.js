@@ -1,3 +1,4 @@
+import {placeCell, placeFace, requireFaceMating, validateFixtureScale} from './lattice-layout.js';
 import {Composition} from './composition.js';
 import {add, yawVector, yawRotation, multiply, scaleShape} from './geometry/transforms.js';
 import {validateLattice} from './lattice.js';
@@ -7,6 +8,7 @@ import {passSemantically} from './backends/semantic.js';
 export class Circuit {
   #instances;
   #routes;
+  #cellRoutes = new Map();
   constructor(instances, {scale = 1, speed = 1, connections = [], cellSize = null, composition = null} = {}) {
     if (![scale, speed].every(v => Number.isFinite(v) && v > 0)) {
       throw new Error('Scale and speed must be positive and finite');
@@ -31,6 +33,8 @@ export class Circuit {
     for (const {from, to} of this.connections) {
       const a = this.port(from.component, from.port), b = this.port(to.component, to.port);
       if (a.direction !== 'output' || b.direction !== 'input') throw new Error('Connect an output to an input');
+      const outFace=this.cellPort(from.component,from.port), inFace=this.cellPort(to.component,to.port);
+      if(outFace&&inFace) requireFaceMating(outFace,inFace);
       const key = `${from.component}/${from.port}`;
       if (outputs.has(key)) throw new Error('An output cannot duplicate a marble');
       outputs.add(key);
@@ -42,6 +46,54 @@ export class Circuit {
       }
     }
     Object.freeze(this);
+  }
+
+  // Compute the integer placement from already validated lattice instances.
+  #cellPlacement(instance) {
+    return {origin:instance.position.map(x=>Math.round(x/instance.component.lattice.cellSize)),
+      turns:Math.round(instance.yaw/(Math.PI/2))};
+  }
+
+  cellPort(id,name) {
+    if (!this.lattice) return null;
+    const instance=this.#instances.get(id), local=instance?.component.lattice?.cellPorts?.[name];
+    if (!local) return null;
+    const {origin,turns}=this.#cellPlacement(instance);
+    return {cell:placeCell(local.cell,origin,turns),face:placeFace(local.face,turns)};
+  }
+
+  cellRoute(id,input,output,routeId) {
+    if (routeId===undefined) return null;
+    const instance=this.#instances.get(id), routes=instance?.component.lattice?.routes;
+    const route=this.lattice&&routes&&Object.hasOwn(routes,routeId)?routes[routeId]:null;
+    if (!route||route.input!==input||route.output!==output) throw new Error('Invalid selected cell route');
+    const key=JSON.stringify([id,routeId]);
+    if (!this.#cellRoutes.has(key)) {
+      const {origin,turns}=this.#cellPlacement(instance);
+      const steps=route.steps.map(({cell,startTick})=>Object.freeze({
+        cell:Object.freeze(placeCell(cell,origin,turns)),startTick}));
+      this.#cellRoutes.set(key,Object.freeze({id:routeId,total:route.total,steps:Object.freeze(steps)}));
+    }
+    return this.#cellRoutes.get(key);
+  }
+
+  // Introspection only: the runner never builds geometry or walks this tree.
+  describeAssembly({marbleDiameter}={}) {
+    if (marbleDiameter !== undefined) {
+      if (!this.lattice) throw new Error('A physical cell scale requires a lattice');
+      validateFixtureScale(this.lattice.cellSize*this.scale,marbleDiameter);
+    }
+    const bounds=new Map((this.lattice?.bounds??[]).map(box=>[box.id,box]));
+    const describe=node=>{
+      if (!node.instance) return {name:node.name,level:node.level,children:node.children.map(describe)};
+      const {id,component,position,yaw}=node.instance;
+      return {id,name:component.name,level:node.level,cellBounds:bounds.get(id)??null,
+        cellPorts:Object.fromEntries(Object.keys(component.lattice?.cellPorts??{}).map(name=>[name,this.cellPort(id,name)])),
+        // Local mechanism frames, shape hierarchy and joints, with a single
+        // instance transform. Bounds are reserved cells, not swept-volume proof.
+        geometry:{position:[...position],yaw,scale:this.scale,...component.physical(id)}};
+    };
+    return describe(this.composition);
   }
 
   componentName(id) {

@@ -44,8 +44,12 @@ export class SemanticExecution {
     }
     if (passage.marble.id !== marble.id) throw new Error('A passage must preserve marble identity');
     const position = port => port.position.map((v, i) => v + port.up[i] * this.#radii.get(marble.id) * this.#circuit.scale);
+    const route=this.#circuit.cellRoute(component,input,passage.output,passage.routeId);
+    if(route && !(passage.duration-(passage.wait??0)>0)) throw new Error('Timed cell routes need positive travel duration');
     this.#tracker.enter(marble.id, {component, input, output: passage.output, time: this.#time,
-      duration: passage.duration, from: position(this.#circuit.port(component, input)),
+      duration: passage.duration, wait: passage.wait ?? 0,
+      entryCell: this.#circuit.cellPort(component,input)?.cell,
+      route, from: position(this.#circuit.port(component, input)),
       to: position(this.#circuit.port(component, passage.output))});
     this.#events.push({time: this.#time + passage.duration, passage});
   }

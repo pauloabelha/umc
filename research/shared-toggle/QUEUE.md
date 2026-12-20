@@ -130,3 +130,9 @@ anchors in the semantic interface. Keep its physical scale and opening
 in the fixture adapter. The [whole-cell port check](whole-cell-ports/README.md)
 tests face mating and rotation independently of that adapter. Migrate the
 reader with explicit declarations and preserve the original physics receipts.
+
+The simulator now supports optional timed whole-cell routes and a
+recursive mechanism inspection view. Do not infer a missing reader
+cell route: compare a separately declared route with a same-body
+physical trace before claiming that correspondence. Keep the physical
+cell side independent of (but larger than) the selected ball.

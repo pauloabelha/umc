@@ -13,6 +13,8 @@ export function previewChannels(id, paths, cellSize, color = '#9b59c7') {
 export function tGate({cellSize = CELL_SIZE, expectedDuration = 1, initialState = 'left'} = {}) {
   if (!['left','right'].includes(initialState)) throw new Error('Invalid T-gate initial state');
   return latticeComponent({name:'TGate',elevation:'fall',size:[3,2,3],cellSize,initialState,expectedDuration,physicalSupported:true,
+    cellPorts:{in:{cell:[1,1,0],face:'north'},left:{cell:[0,0,1],face:'west'},
+      right:{cell:[2,0,1],face:'east'}},
     ports:{in:latticePort('input',[1.5,1,0],[0,0,-1]),
       left:latticePort('output',[0,0,1.5],[-1,0,0]),right:latticePort('output',[3,0,1.5],[1,0,0])},
     evidence:{status:'approximate',scope:'User-proposed passive seesaw with divider, upper inlet and two lower outlets. Two-level footprint; estimated geometry, not measured VTech dimensions.'},

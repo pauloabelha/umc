@@ -1,3 +1,5 @@
+import {locateRouteCell} from '../lattice-layout.js';
+
 // Occupancy is discrete. Live queries use maps; past queries binary-search visits.
 export class MarbleTracker {
   #visits = new Map();
@@ -10,7 +12,7 @@ export class MarbleTracker {
     this.#time = time;
   }
 
-  enter(id, {component, input, output, time, duration, from, to}) {
+  enter(id, {component, input, output, time, duration, from, to, route = null, wait = 0, entryCell = null}) {
     if (typeof id !== 'string' || !id || typeof component !== 'string' || !component ||
         !Number.isFinite(time) || time < this.#time || !Number.isFinite(duration) || duration < 0 ||
         ![from, to].every(p => Array.isArray(p) && p.length === 3 && p.every(Number.isFinite))) {
@@ -20,7 +22,7 @@ export class MarbleTracker {
     const previous = visits.at(-1);
     if (previous && (previous.exitedAt === null || time < previous.exitedAt)) throw new Error('Marble already occupies a component');
     const visit = {component, input, output, enteredAt: time, expectedExitAt: time + duration,
-      exitedAt: null, from: [...from], to: [...to]};
+      exitedAt: null, from: [...from], to: [...to], route, wait, entryCell};
     visits.push(visit);
     this.#visits.set(id, visits);
     this.#latest.set(id, visit);
@@ -56,7 +58,10 @@ export class MarbleTracker {
     }
     if (!visit || visit.enteredAt > time) return {id, time, status: 'not-entered', component: null};
     const exited = visit.exitedAt !== null && time >= visit.exitedAt;
-    return {id, time, status: exited ? 'exited' : 'inside', component: exited ? null : visit.component,
+    const startsAt=visit.enteredAt+visit.wait;
+    const cell=exited?null:locateRouteCell(visit.route,time,startsAt,visit.expectedExitAt-startsAt) ??
+      (time===visit.enteredAt && visit.entryCell ? [...visit.entryCell] : null);
+    return {id, time, cell, routeId:visit.route?.id??null, status: exited ? 'exited' : 'inside', component: exited ? null : visit.component,
       lastComponent: visit.component, input: visit.input, output: visit.output,
       enteredAt: visit.enteredAt, expectedExitAt: visit.expectedExitAt,
       elapsed: Math.min(time, visit.expectedExitAt) - visit.enteredAt,

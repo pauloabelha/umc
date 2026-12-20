@@ -25,3 +25,35 @@ experiments. This prototype does not yet replace the production adapter,
 declare a timed internal route, or prove physical return.
 
 Run from the repo root: `node --test research/shared-toggle/whole-cell-ports/ports.test.mjs`.
+
+## Implementation in the simulator
+
+The additive implementation keeps the same three existing layers.
+A reusable `Component` stores integer cell extents, port faces and
+optional named cell routes, each declaring its entry and exit alongside a separate physical
+mechanism factory. A `Composition` stores the recursive grouping of
+the placed instances. A `Circuit` validates neighbors and exposes
+`describeAssembly` for inspection of reserved cells, named ports and
+mechanism geometry, including nested shapes. Its physical fixture
+scale can be chosen independently of the marble; inspection rejects
+a supplied diameter at least as large as the realized cell side.
+Passing that inequality does not qualify a physical passage.
+
+A semantic cross returns its branch, state and optionally a route ID.
+Distinct routes can use the same pair of ports. The semantic backend
+uses the same events as before. It caches each
+rotated cell route per instance, stores a reference per visit, and
+binary-searches its declared stage starts for a time query. No cell
+events, mesh generation or contact solver are needed. Stage weights
+in ticks partition the component's semantic passage duration using
+half-open intervals; they are time weights, never fractions of a
+cell. If a declared route waits for a stateful component, its waiting
+position is the entry cell in this semantic model, not a demonstrated
+physical queue. At a handoff the receiver owns the marble at the
+boundary time. Missing routes are reported as unknown inside,
+not guessed from two anchors. The reader's whole-cell face mappings
+are now explicit; its interior timing is still unqualified.
+
+Run `node --test tests/cell-execution.test.js` for read-only inspection,
+stage boundaries, serialized reuse, rotation, and handoffs without
+loading physical geometry in the semantic engine.

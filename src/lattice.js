@@ -1,3 +1,4 @@
+import {compileCellLayout} from './lattice-layout.js';
 import {Component} from './component.js';
 import {yawVector} from './geometry/transforms.js';
 
@@ -6,7 +7,7 @@ export const CELL_SIZE = 0.06;
 const integer = n => Math.abs(n - Math.round(n)) < 1e-8;
 export const inMetres = (point, cellSize = CELL_SIZE) => point.map(n => n * cellSize);
 
-export function latticeComponent({size, cellSize = CELL_SIZE, ports, ...definition}) {
+export function latticeComponent({size, cellSize = CELL_SIZE, ports, cellPorts = {}, cellRoutes = {}, ...definition}) {
   if (!Number.isFinite(cellSize) || cellSize <= 0 || size.length !== 3 ||
       !size.every(n => Number.isInteger(n) && n > 0)) throw new Error('Invalid lattice dimensions');
   for (const port of Object.values(ports)) {
@@ -17,7 +18,7 @@ export function latticeComponent({size, cellSize = CELL_SIZE, ports, ...definiti
       throw new Error('Lattice ports must lie on an outward-facing boundary, at whole or half-cell coordinates');
     }
   }
-  return new Component({...definition, lattice: {size, cellSize, ports},
+  return new Component({...definition, lattice: {size, cellSize, ports, cellPorts, routes:compileCellLayout(size,ports,cellPorts,cellRoutes)},
     ports: Object.fromEntries(Object.entries(ports).map(([name, port]) => [name, {...port, position: inMetres(port.position, cellSize)}]))});
 }
 
