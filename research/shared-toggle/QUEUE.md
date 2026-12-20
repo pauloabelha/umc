@@ -149,3 +149,12 @@ reach the common base elevation with the same ball in 4/4 nominal
 runs; all matched ramp cuts block that dock. The lane is not a merge.
 Use measured high-output trajectories to place the other two feeds
 before choosing a single receiving aperture and a lift.
+
+All three independent lanes now reach the same discharge plane at base
+height in the [guide experiment](counter-guide/README.md), 8/8 loaded
+and 8/8 cuts at two rates. Preserve the unguided 6/8 comparison. The
+mouths remain separate: sampled centers span approximately 102–400 mm
+transverse in the physical fixture, with very different entrance speeds.
+Next design one receiving path with energy and clearance budgets for all
+three lanes, and a cut that leaves the receiver in place. Successful
+arrival at separate mouths is not a merge or lift capture.
