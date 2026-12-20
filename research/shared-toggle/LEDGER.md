@@ -233,3 +233,14 @@ the other complements and exits right. All four combinations and their
 first public boundaries are checked in Lean. This is a specific table,
 not arbitrary table synthesis or two physically connected cells.
 [Exact specification and transition proof](lean/tape-cell/README.md).
+
+## Sixteenth cycle: two connected tape cells; write, return, write again
+Twelve distinct primitive states and literal edges realize the original
+two-cell table. Lean compares all 16 cases with an independent oracle.
+A separately named one-wire variant shows a left-cell write, a right-cell
+read, and return to change the *same* left cell without resetting.
+The three next checkpoints are at 10, 22 and 32 primitive visits.
+Left escape is a distinct trap; right overflow preserves the just-written
+symbol, unlike the separate abstract capacity model's no-commit overflow.
+Use the shared in-bounds semantics only until edge conventions are aligned.
+[Two-cell proof and scope](lean/two-cell/README.md).

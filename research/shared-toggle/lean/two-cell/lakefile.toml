@@ -1,0 +1,9 @@
+name = "UMCTwoCell"
+version = "0.1.0"
+defaultTargets = ["TwoCell"]
+[[lean_lib]]
+name = "NondestructiveRead"
+[[lean_lib]]
+name = "TapeCell"
+[[lean_lib]]
+name = "TwoCell"

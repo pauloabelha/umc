@@ -137,3 +137,14 @@ boundaries are Lean-checked. This exhibit is not a universal table,
 a compilation algorithm, or a physically connected tape yet, but it
 closes the local gap for one supplied table rather than leaving every
 cell as an assumed black box.
+
+The first adjacent-cell experiment expands both cells to twelve
+primitive states with literal inter-cell links. The executable check
+matches sixteen local cases against an independent oracle. A single
+fixed inter-cell wire change gives a feedback trace: write left, read
+right, and return to change the same retained left storage without
+initializing again. This is ideal routing and does not discharge the
+physical transport obligation. The test array has a separate left trap
+and commits a write before reporting right overflow; the capacity lemma
+has different boundary conventions, so the results are joined only
+on in-bounds transitions for now.

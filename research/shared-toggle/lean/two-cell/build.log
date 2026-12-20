@@ -1,0 +1,18 @@
+ℹ [2/5] Replayed NondestructiveRead
+info: NondestructiveRead.lean:109:0: 'UMCFormal.NondestructiveRead.transition' does not depend on any axioms
+info: NondestructiveRead.lean:110:0: 'UMCFormal.NondestructiveRead.noEarlyExit' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3/5] Replayed TapeCell
+info: TapeCell.lean:52:0: 'UMCFormal.TapeCell.implements_table' does not depend on any axioms
+info: TapeCell.lean:53:0: 'UMCFormal.TapeCell.first_public_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [4/5] Built TwoCell (905ms)
+info: TwoCell.lean:98:0: 'UMCFormal.TwoCell.agrees' does not depend on any axioms
+info: TwoCell.lean:99:0: 'UMCFormal.TwoCell.trace8' does not depend on any axioms
+info: TwoCell.lean:100:0: 'UMCFormal.TwoCell.trace20' does not depend on any axioms
+info: TwoCell.lean:101:0: 'UMCFormal.TwoCell.trace30' does not depend on any axioms
+info: TwoCell.lean:102:0: 'UMCFormal.TwoCell.trace40' does not depend on any axioms
+info: TwoCell.lean:103:0: 'UMCFormal.TwoCell.overflowHeld' does not depend on any axioms
+info: TwoCell.lean:104:0: 'UMCFormal.TwoCell.distinctLeftTrap' does not depend on any axioms
+info: TwoCell.lean:140:0: 'UMCFormal.TwoCell.feedback_first_write' does not depend on any axioms
+info: TwoCell.lean:141:0: 'UMCFormal.TwoCell.feedback_back_to_written_cell' does not depend on any axioms
+info: TwoCell.lean:142:0: 'UMCFormal.TwoCell.feedback_second_write' does not depend on any axioms
+Build completed successfully (5 jobs).
