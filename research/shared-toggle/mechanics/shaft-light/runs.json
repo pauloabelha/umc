@@ -1,0 +1,2738 @@
+[
+  {
+    "hz": 1440,
+    "density": 1000,
+    "near": -1,
+    "shared": true,
+    "extractorActive": true,
+    "writerMass": 0.0030536276753991842,
+    "light": true,
+    "offset": -0.001,
+    "inertia": 0.000033055974647888114,
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": 1,
+        "block": false,
+        "seconds": 0.8347222222222195,
+        "vane": true
+      }
+    ],
+    "nearCross": 1,
+    "farCross": 1,
+    "firstNear": 0.4166666666666667,
+    "lastWriterTouch": 2.2,
+    "firstFinger": 0.5583333333333333,
+    "release": null,
+    "firstObstruction": null,
+    "unloaded": false,
+    "readPass": true,
+    "atRead": {
+      "near": 0.8199999744958658,
+      "far": 0.8199999744958658,
+      "nearVel": 0.000006190420663187979,
+      "farVel": 0.000006190420663187979
+    },
+    "pass": false
+  },
+  {
+    "hz": 1440,
+    "density": 1000,
+    "near": -1,
+    "shared": true,
+    "extractorActive": true,
+    "writerMass": 0.0030536276753991842,
+    "light": true,
+    "offset": 0,
+    "inertia": 0.000033055974647888114,
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": 1,
+        "block": false,
+        "seconds": 0.8388888888888861,
+        "vane": true
+      }
+    ],
+    "nearCross": 1,
+    "farCross": 1,
+    "firstNear": 0.41944444444444445,
+    "lastWriterTouch": 1.0986111111111112,
+    "firstFinger": 0.5618055555555556,
+    "release": 1.0993055555555555,
+    "firstObstruction": null,
+    "unloaded": true,
+    "readPass": false,
+    "atRead": {
+      "near": 0.7905847345818888,
+      "far": 0.7905847345818888,
+      "nearVel": -0.30465832352638245,
+      "farVel": -0.30465832352638245
+    },
+    "pass": false
+  },
+  {
+    "hz": 1440,
+    "density": 1000,
+    "near": -1,
+    "shared": true,
+    "extractorActive": true,
+    "writerMass": 0.0030536276753991842,
+    "light": true,
+    "offset": 0.001,
+    "inertia": 0.000033055974647888114,
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": 1,
+        "block": false,
+        "seconds": 0.8368055555555528,
+        "vane": true
+      }
+    ],
+    "nearCross": 1,
+    "farCross": 1,
+    "firstNear": 0.4201388888888889,
+    "lastWriterTouch": 1.1125,
+    "firstFinger": 0.5618055555555556,
+    "release": 1.1131944444444444,
+    "firstObstruction": null,
+    "unloaded": false,
+    "readPass": false,
+    "atRead": {
+      "near": 0.7920262138666475,
+      "far": 0.7920262138666475,
+      "nearVel": -0.30867964029312134,
+      "farVel": -0.30867964029312134
+    },
+    "pass": false
+  },
+  {
+    "hz": 1440,
+    "density": 1000,
+    "near": -1,
+    "shared": true,
+    "extractorActive": false,
+    "writerMass": 0.0030536276753991842,
+    "light": true,
+    "offset": -0.001,
+    "inertia": 0.000033055974647888114,
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": 1,
+        "block": false,
+        "seconds": 0.8347222222222195,
+        "vane": true
+      }
+    ],
+    "nearCross": 1,
+    "farCross": 1,
+    "firstNear": 0.4166666666666667,
+    "lastWriterTouch": 2.2,
+    "firstFinger": null,
+    "release": null,
+    "firstObstruction": null,
+    "unloaded": false,
+    "readPass": true,
+    "atRead": {
+      "near": 0.8199999341246644,
+      "far": 0.8199999341246644,
+      "nearVel": 0.00027477912954054773,
+      "farVel": 0.00027477912954054773
+    },
+    "pass": true
+  },
+  {
+    "hz": 1440,
+    "density": 1000,
+    "near": -1,
+    "shared": true,
+    "extractorActive": false,
+    "writerMass": 0.0030536276753991842,
+    "light": true,
+    "offset": 0,
+    "inertia": 0.000033055974647888114,
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": 1,
+        "block": false,
+        "seconds": 0.8347222222222195,
+        "vane": true
+      }
+    ],
+    "nearCross": 1,
+    "farCross": 1,
+    "firstNear": 0.41944444444444445,
+    "lastWriterTouch": 2.2,
+    "firstFinger": null,
+    "release": null,
+    "firstObstruction": null,
+    "unloaded": false,
+    "readPass": true,
+    "atRead": {
+      "near": 0.8200005211424206,
+      "far": 0.8200005211424206,
+      "nearVel": 0.001286958227865398,
+      "farVel": 0.001286958227865398
+    },
+    "pass": true
+  },
+  {
+    "hz": 1440,
+    "density": 1000,
+    "near": -1,
+    "shared": true,
+    "extractorActive": false,
+    "writerMass": 0.0030536276753991842,
+    "light": true,
+    "offset": 0.001,
+    "inertia": 0.000033055974647888114,
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": 1,
+        "block": false,
+        "seconds": 0.8347222222222195,
+        "vane": true
+      }
+    ],
+    "nearCross": 1,
+    "farCross": 1,
+    "firstNear": 0.4201388888888889,
+    "lastWriterTouch": 2.2,
+    "firstFinger": null,
+    "release": null,
+    "firstObstruction": null,
+    "unloaded": false,
+    "readPass": true,
+    "atRead": {
+      "near": 0.8199999816425932,
+      "far": 0.8199999816425932,
+      "nearVel": 0.00034796458203345537,
+      "farVel": 0.00034796458203345537
+    },
+    "pass": true
+  },
+  {
+    "hz": 1440,
+    "density": 1000,
+    "near": -1,
+    "shared": true,
+    "extractorActive": true,
+    "writerMass": 0.0030536276753991842,
+    "light": false,
+    "offset": -0.001,
+    "inertia": 0.000039060667938218504,
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": 1,
+        "block": false,
+        "seconds": 0.8347222222222195,
+        "vane": true
+      }
+    ],
+    "nearCross": 1,
+    "farCross": 1,
+    "firstNear": 0.47708333333333336,
+    "lastWriterTouch": 2.2,
+    "firstFinger": 0.6347222222222222,
+    "release": null,
+    "firstObstruction": null,
+    "unloaded": false,
+    "readPass": true,
+    "atRead": {
+      "near": 0.8192022282584499,
+      "far": 0.8192022282584499,
+      "nearVel": -0.00003298330193501897,
+      "farVel": -0.00003298330193501897
+    },
+    "pass": false
+  },
+  {
+    "hz": 1440,
+    "density": 1000,
+    "near": -1,
+    "shared": true,
+    "extractorActive": true,
+    "writerMass": 0.0030536276753991842,
+    "light": false,
+    "offset": 0,
+    "inertia": 0.000039060667938218504,
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": 1,
+        "block": false,
+        "seconds": 0.8361111111111084,
+        "vane": true
+      }
+    ],
+    "nearCross": 1,
+    "farCross": 1,
+    "firstNear": 0.47847222222222224,
+    "lastWriterTouch": 2.2,
+    "firstFinger": 0.6354166666666666,
+    "release": null,
+    "firstObstruction": null,
+    "unloaded": false,
+    "readPass": true,
+    "atRead": {
+      "near": 0.8185722837840241,
+      "far": 0.8185722837840241,
+      "nearVel": -0.00005871573375770822,
+      "farVel": -0.00005871573375770822
+    },
+    "pass": false
+  },
+  {
+    "hz": 1440,
+    "density": 1000,
+    "near": -1,
+    "shared": true,
+    "extractorActive": true,
+    "writerMass": 0.0030536276753991842,
+    "light": false,
+    "offset": 0.001,
+    "inertia": 0.000039060667938218504,
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": 1,
+        "block": false,
+        "seconds": 0.8361111111111084,
+        "vane": true
+      }
+    ],
+    "nearCross": 1,
+    "farCross": 1,
+    "firstNear": 0.4777777777777778,
+    "lastWriterTouch": 2.2,
+    "firstFinger": 0.6361111111111111,
+    "release": null,
+    "firstObstruction": null,
+    "unloaded": false,
+    "readPass": true,
+    "atRead": {
+      "near": 0.8200000291605272,
+      "far": 0.8200000291605272,
+      "nearVel": 0.0002639516314957291,
+      "farVel": 0.0002639516314957291
+    },
+    "pass": false
+  },
+  {
+    "hz": 1440,
+    "density": 1000,
+    "near": -1,
+    "shared": true,
+    "extractorActive": false,
+    "writerMass": 0.0030536276753991842,
+    "light": false,
+    "offset": -0.001,
+    "inertia": 0.000039060667938218504,
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": 1,
+        "block": false,
+        "seconds": 0.8361111111111084,
+        "vane": true
+      }
+    ],
+    "nearCross": 1,
+    "farCross": 1,
+    "firstNear": 0.47708333333333336,
+    "lastWriterTouch": 2.2,
+    "firstFinger": null,
+    "release": null,
+    "firstObstruction": null,
+    "unloaded": false,
+    "readPass": true,
+    "atRead": {
+      "near": 0.8200000291605272,
+      "far": 0.8200000291605272,
+      "nearVel": -0.00011399396316846833,
+      "farVel": -0.00011399396316846833
+    },
+    "pass": true
+  },
+  {
+    "hz": 1440,
+    "density": 1000,
+    "near": -1,
+    "shared": true,
+    "extractorActive": false,
+    "writerMass": 0.0030536276753991842,
+    "light": false,
+    "offset": 0,
+    "inertia": 0.000039060667938218504,
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": 1,
+        "block": false,
+        "seconds": 0.8361111111111084,
+        "vane": true
+      }
+    ],
+    "nearCross": 1,
+    "farCross": 1,
+    "firstNear": 0.47847222222222224,
+    "lastWriterTouch": 2.2,
+    "firstFinger": null,
+    "release": null,
+    "firstObstruction": null,
+    "unloaded": false,
+    "readPass": true,
+    "atRead": {
+      "near": 0.8199997701306911,
+      "far": 0.8199997701306911,
+      "nearVel": -0.0001189281465485692,
+      "farVel": -0.0001189281465485692
+    },
+    "pass": true
+  },
+  {
+    "hz": 1440,
+    "density": 1000,
+    "near": -1,
+    "shared": true,
+    "extractorActive": false,
+    "writerMass": 0.0030536276753991842,
+    "light": false,
+    "offset": 0.001,
+    "inertia": 0.000039060667938218504,
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": 1,
+        "block": false,
+        "seconds": 0.8361111111111084,
+        "vane": true
+      }
+    ],
+    "nearCross": 1,
+    "farCross": 1,
+    "firstNear": 0.4777777777777778,
+    "lastWriterTouch": 2.2,
+    "firstFinger": null,
+    "release": null,
+    "firstObstruction": null,
+    "unloaded": false,
+    "readPass": true,
+    "atRead": {
+      "near": 0.8199999744958658,
+      "far": 0.8199999744958658,
+      "nearVel": -0.00004089596768608317,
+      "farVel": -0.00004089596768608317
+    },
+    "pass": true
+  },
+  {
+    "hz": 1440,
+    "density": 1000,
+    "near": 1,
+    "shared": true,
+    "extractorActive": true,
+    "writerMass": 0.0030536276753991842,
+    "light": true,
+    "offset": -0.001,
+    "inertia": 0.00003305597100990931,
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": -1,
+        "block": false,
+        "seconds": 0.8347222222222195,
+        "vane": true
+      }
+    ],
+    "nearCross": 1,
+    "farCross": 1,
+    "firstNear": 0.41944444444444445,
+    "lastWriterTouch": 1.195138888888889,
+    "firstFinger": 0.5618055555555556,
+    "release": 1.1958333333333333,
+    "firstObstruction": null,
+    "unloaded": false,
+    "readPass": false,
+    "atRead": {
+      "near": -0.8157480658320385,
+      "far": -0.8157480658320385,
+      "nearVel": 0.19289878010749817,
+      "farVel": 0.19289878010749817
+    },
+    "pass": false
+  },
+  {
+    "hz": 1440,
+    "density": 1000,
+    "near": 1,
+    "shared": true,
+    "extractorActive": true,
+    "writerMass": 0.0030536276753991842,
+    "light": true,
+    "offset": 0,
+    "inertia": 0.00003305597100990931,
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": -1,
+        "block": false,
+        "seconds": 0.8361111111111084,
+        "vane": true
+      }
+    ],
+    "nearCross": 1,
+    "farCross": 1,
+    "firstNear": 0.41875,
+    "lastWriterTouch": 1.14375,
+    "firstFinger": 0.5611111111111111,
+    "release": 1.1444444444444444,
+    "firstObstruction": null,
+    "unloaded": false,
+    "readPass": false,
+    "atRead": {
+      "near": -0.8034405578605874,
+      "far": -0.8034405578605874,
+      "nearVel": 0.3047884702682495,
+      "farVel": 0.3047884702682495
+    },
+    "pass": false
+  },
+  {
+    "hz": 1440,
+    "density": 1000,
+    "near": 1,
+    "shared": true,
+    "extractorActive": true,
+    "writerMass": 0.0030536276753991842,
+    "light": true,
+    "offset": 0.001,
+    "inertia": 0.00003305597100990931,
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": -1,
+        "block": false,
+        "seconds": 0.8347222222222195,
+        "vane": true
+      }
+    ],
+    "nearCross": 1,
+    "farCross": 1,
+    "firstNear": 0.4166666666666667,
+    "lastWriterTouch": 2.2,
+    "firstFinger": 0.5597222222222222,
+    "release": null,
+    "firstObstruction": null,
+    "unloaded": false,
+    "readPass": true,
+    "atRead": {
+      "near": -0.8199999744958658,
+      "far": -0.8199999744958658,
+      "nearVel": -0.000040149698179448023,
+      "farVel": -0.000040149698179448023
+    },
+    "pass": false
+  },
+  {
+    "hz": 1440,
+    "density": 1000,
+    "near": 1,
+    "shared": true,
+    "extractorActive": false,
+    "writerMass": 0.0030536276753991842,
+    "light": true,
+    "offset": -0.001,
+    "inertia": 0.00003305597100990931,
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": -1,
+        "block": false,
+        "seconds": 0.8347222222222195,
+        "vane": true
+      }
+    ],
+    "nearCross": 1,
+    "farCross": 1,
+    "firstNear": 0.41944444444444445,
+    "lastWriterTouch": 2.2,
+    "firstFinger": null,
+    "release": null,
+    "firstObstruction": null,
+    "unloaded": false,
+    "readPass": true,
+    "atRead": {
+      "near": -0.8200003571484678,
+      "far": -0.8200003571484678,
+      "nearVel": -0.001156618702225387,
+      "farVel": -0.001156618702225387
+    },
+    "pass": true
+  },
+  {
+    "hz": 1440,
+    "density": 1000,
+    "near": 1,
+    "shared": true,
+    "extractorActive": false,
+    "writerMass": 0.0030536276753991842,
+    "light": true,
+    "offset": 0,
+    "inertia": 0.00003305597100990931,
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": -1,
+        "block": false,
+        "seconds": 0.8347222222222195,
+        "vane": true
+      }
+    ],
+    "nearCross": 1,
+    "farCross": 1,
+    "firstNear": 0.41875,
+    "lastWriterTouch": 2.2,
+    "firstFinger": null,
+    "release": null,
+    "firstObstruction": null,
+    "unloaded": false,
+    "readPass": true,
+    "atRead": {
+      "near": -0.8200004046664214,
+      "far": -0.8200004046664214,
+      "nearVel": -0.0011727429227903485,
+      "farVel": -0.0011727429227903485
+    },
+    "pass": true
+  },
+  {
+    "hz": 1440,
+    "density": 1000,
+    "near": 1,
+    "shared": true,
+    "extractorActive": false,
+    "writerMass": 0.0030536276753991842,
+    "light": true,
+    "offset": 0.001,
+    "inertia": 0.00003305597100990931,
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": -1,
+        "block": false,
+        "seconds": 0.8347222222222195,
+        "vane": true
+      }
+    ],
+    "nearCross": 1,
+    "farCross": 1,
+    "firstNear": 0.4166666666666667,
+    "lastWriterTouch": 2.2,
+    "firstFinger": null,
+    "release": null,
+    "firstObstruction": null,
+    "unloaded": false,
+    "readPass": true,
+    "atRead": {
+      "near": -0.8200010463488809,
+      "far": -0.8200010463488809,
+      "nearVel": -0.005328110884875059,
+      "farVel": -0.005328110884875059
+    },
+    "pass": true
+  },
+  {
+    "hz": 1440,
+    "density": 1000,
+    "near": 1,
+    "shared": true,
+    "extractorActive": true,
+    "writerMass": 0.0030536276753991842,
+    "light": false,
+    "offset": -0.001,
+    "inertia": 0.00003906066066226089,
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": -1,
+        "block": false,
+        "seconds": 0.8361111111111084,
+        "vane": true
+      }
+    ],
+    "nearCross": 1,
+    "farCross": 1,
+    "firstNear": 0.47638888888888886,
+    "lastWriterTouch": 2.2,
+    "firstFinger": 0.6347222222222222,
+    "release": null,
+    "firstObstruction": null,
+    "unloaded": false,
+    "readPass": true,
+    "atRead": {
+      "near": -0.8199999269779343,
+      "far": -0.8199999269779343,
+      "nearVel": -0.0000018415260001347633,
+      "farVel": -0.0000018415260001347633
+    },
+    "pass": false
+  },
+  {
+    "hz": 1440,
+    "density": 1000,
+    "near": 1,
+    "shared": true,
+    "extractorActive": true,
+    "writerMass": 0.0030536276753991842,
+    "light": false,
+    "offset": 0,
+    "inertia": 0.00003906066066226089,
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": -1,
+        "block": false,
+        "seconds": 0.8361111111111084,
+        "vane": true
+      }
+    ],
+    "nearCross": 1,
+    "farCross": 1,
+    "firstNear": 0.47847222222222224,
+    "lastWriterTouch": 2.2,
+    "firstFinger": 0.6361111111111111,
+    "release": null,
+    "firstObstruction": null,
+    "unloaded": false,
+    "readPass": true,
+    "atRead": {
+      "near": -0.8199999269779343,
+      "far": -0.8199999269779343,
+      "nearVel": -0.0000010185972314502578,
+      "farVel": -0.0000010185972314502578
+    },
+    "pass": false
+  },
+  {
+    "hz": 1440,
+    "density": 1000,
+    "near": 1,
+    "shared": true,
+    "extractorActive": true,
+    "writerMass": 0.0030536276753991842,
+    "light": false,
+    "offset": 0.001,
+    "inertia": 0.00003906066066226089,
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": -1,
+        "block": false,
+        "seconds": 0.8361111111111084,
+        "vane": true
+      }
+    ],
+    "nearCross": 1,
+    "farCross": 1,
+    "firstNear": 0.47638888888888886,
+    "lastWriterTouch": 2.2,
+    "firstFinger": 0.6326388888888889,
+    "release": null,
+    "firstObstruction": null,
+    "unloaded": false,
+    "readPass": true,
+    "atRead": {
+      "near": -0.8199999744958658,
+      "far": -0.8199999744958658,
+      "nearVel": -0.0000906658242456615,
+      "farVel": -0.0000906658242456615
+    },
+    "pass": false
+  },
+  {
+    "hz": 1440,
+    "density": 1000,
+    "near": 1,
+    "shared": true,
+    "extractorActive": false,
+    "writerMass": 0.0030536276753991842,
+    "light": false,
+    "offset": -0.001,
+    "inertia": 0.00003906066066226089,
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": -1,
+        "block": false,
+        "seconds": 0.8361111111111084,
+        "vane": true
+      }
+    ],
+    "nearCross": 1,
+    "farCross": 1,
+    "firstNear": 0.47638888888888886,
+    "lastWriterTouch": 2.2,
+    "firstFinger": null,
+    "release": null,
+    "firstObstruction": null,
+    "unloaded": false,
+    "readPass": true,
+    "atRead": {
+      "near": -0.8200002406724497,
+      "far": -0.8200002406724497,
+      "nearVel": -0.0007452293648384511,
+      "farVel": -0.0007452293648384511
+    },
+    "pass": true
+  },
+  {
+    "hz": 1440,
+    "density": 1000,
+    "near": 1,
+    "shared": true,
+    "extractorActive": false,
+    "writerMass": 0.0030536276753991842,
+    "light": false,
+    "offset": 0,
+    "inertia": 0.00003906066066226089,
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": -1,
+        "block": false,
+        "seconds": 0.8361111111111084,
+        "vane": true
+      }
+    ],
+    "nearCross": 1,
+    "farCross": 1,
+    "firstNear": 0.47847222222222224,
+    "lastWriterTouch": 2.2,
+    "firstFinger": null,
+    "release": null,
+    "firstObstruction": null,
+    "unloaded": false,
+    "readPass": true,
+    "atRead": {
+      "near": -0.8199999269779343,
+      "far": -0.8199999269779343,
+      "nearVel": -0.00020775375014636666,
+      "farVel": -0.00020775375014636666
+    },
+    "pass": true
+  },
+  {
+    "hz": 1440,
+    "density": 1000,
+    "near": 1,
+    "shared": true,
+    "extractorActive": false,
+    "writerMass": 0.0030536276753991842,
+    "light": false,
+    "offset": 0.001,
+    "inertia": 0.00003906066066226089,
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": -1,
+        "block": false,
+        "seconds": 0.8361111111111084,
+        "vane": true
+      }
+    ],
+    "nearCross": 1,
+    "farCross": 1,
+    "firstNear": 0.47638888888888886,
+    "lastWriterTouch": 2.2,
+    "firstFinger": null,
+    "release": null,
+    "firstObstruction": null,
+    "unloaded": false,
+    "readPass": true,
+    "atRead": {
+      "near": -0.8199997701306911,
+      "far": -0.8199997701306911,
+      "nearVel": -0.00003188439950463362,
+      "farVel": -0.00003188439950463362
+    },
+    "pass": true
+  },
+  {
+    "hz": 2880,
+    "density": 1000,
+    "near": -1,
+    "shared": true,
+    "extractorActive": true,
+    "writerMass": 0.0030536276753991842,
+    "light": true,
+    "offset": -0.001,
+    "inertia": 0.000033055974647888114,
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": 1,
+        "block": false,
+        "seconds": 0.8329861111111615,
+        "vane": true
+      }
+    ],
+    "nearCross": 1,
+    "farCross": 1,
+    "firstNear": 0.4184027777777778,
+    "lastWriterTouch": 2.2,
+    "firstFinger": 0.5597222222222222,
+    "release": null,
+    "firstObstruction": null,
+    "unloaded": false,
+    "readPass": true,
+    "atRead": {
+      "near": 0.8196116820297779,
+      "far": 0.8196116820297779,
+      "nearVel": 0.0002578022831585258,
+      "farVel": 0.0002578022831585258
+    },
+    "pass": false
+  },
+  {
+    "hz": 2880,
+    "density": 1000,
+    "near": -1,
+    "shared": true,
+    "extractorActive": true,
+    "writerMass": 0.0030536276753991842,
+    "light": true,
+    "offset": 0,
+    "inertia": 0.000033055974647888114,
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": 1,
+        "block": false,
+        "seconds": 0.8395833333333848,
+        "vane": true
+      }
+    ],
+    "nearCross": 1,
+    "farCross": 1,
+    "firstNear": 0.41909722222222223,
+    "lastWriterTouch": 1.0576388888888888,
+    "firstFinger": 0.5628472222222223,
+    "release": 1.057986111111111,
+    "firstObstruction": null,
+    "unloaded": true,
+    "readPass": false,
+    "atRead": {
+      "near": 0.7783133816625659,
+      "far": 0.7783133816625659,
+      "nearVel": -0.22595863044261932,
+      "farVel": -0.22595863044261932
+    },
+    "pass": false
+  },
+  {
+    "hz": 2880,
+    "density": 1000,
+    "near": -1,
+    "shared": true,
+    "extractorActive": true,
+    "writerMass": 0.0030536276753991842,
+    "light": true,
+    "offset": 0.001,
+    "inertia": 0.000033055974647888114,
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": 1,
+        "block": false,
+        "seconds": 0.8364583333333843,
+        "vane": true
+      }
+    ],
+    "nearCross": 1,
+    "farCross": 1,
+    "firstNear": 0.4201388888888889,
+    "lastWriterTouch": 1.1427083333333334,
+    "firstFinger": 0.5625,
+    "release": 1.1430555555555555,
+    "firstObstruction": null,
+    "unloaded": false,
+    "readPass": false,
+    "atRead": {
+      "near": 0.801312775469528,
+      "far": 0.801312775469528,
+      "nearVel": -0.31032732129096985,
+      "farVel": -0.31032732129096985
+    },
+    "pass": false
+  },
+  {
+    "hz": 2880,
+    "density": 1000,
+    "near": -1,
+    "shared": true,
+    "extractorActive": false,
+    "writerMass": 0.0030536276753991842,
+    "light": true,
+    "offset": -0.001,
+    "inertia": 0.000033055974647888114,
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": 1,
+        "block": false,
+        "seconds": 0.8329861111111615,
+        "vane": true
+      }
+    ],
+    "nearCross": 1,
+    "farCross": 1,
+    "firstNear": 0.4184027777777778,
+    "lastWriterTouch": 2.2,
+    "firstFinger": null,
+    "release": null,
+    "firstObstruction": null,
+    "unloaded": false,
+    "readPass": true,
+    "atRead": {
+      "near": 0.8199998651665392,
+      "far": 0.8199998651665392,
+      "nearVel": 0.00011042469122912735,
+      "farVel": 0.00011042469122912735
+    },
+    "pass": true
+  },
+  {
+    "hz": 2880,
+    "density": 1000,
+    "near": -1,
+    "shared": true,
+    "extractorActive": false,
+    "writerMass": 0.0030536276753991842,
+    "light": true,
+    "offset": 0,
+    "inertia": 0.000033055974647888114,
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": 1,
+        "block": false,
+        "seconds": 0.8329861111111615,
+        "vane": true
+      }
+    ],
+    "nearCross": 1,
+    "farCross": 1,
+    "firstNear": 0.41909722222222223,
+    "lastWriterTouch": 2.2,
+    "firstFinger": null,
+    "release": null,
+    "firstObstruction": null,
+    "unloaded": false,
+    "readPass": true,
+    "atRead": {
+      "near": 0.8199998651665392,
+      "far": 0.8199998651665392,
+      "nearVel": 0.00026798585895448923,
+      "farVel": 0.00026798585895448923
+    },
+    "pass": true
+  },
+  {
+    "hz": 2880,
+    "density": 1000,
+    "near": -1,
+    "shared": true,
+    "extractorActive": false,
+    "writerMass": 0.0030536276753991842,
+    "light": true,
+    "offset": 0.001,
+    "inertia": 0.000033055974647888114,
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": 1,
+        "block": false,
+        "seconds": 0.8329861111111615,
+        "vane": true
+      }
+    ],
+    "nearCross": 1,
+    "farCross": 1,
+    "firstNear": 0.4201388888888889,
+    "lastWriterTouch": 2.2,
+    "firstFinger": null,
+    "release": null,
+    "firstObstruction": null,
+    "unloaded": false,
+    "readPass": true,
+    "atRead": {
+      "near": 0.8200002003012158,
+      "far": 0.8200002003012158,
+      "nearVel": 0.0030844619031995535,
+      "farVel": 0.0030844619031995535
+    },
+    "pass": true
+  },
+  {
+    "hz": 2880,
+    "density": 1000,
+    "near": -1,
+    "shared": true,
+    "extractorActive": true,
+    "writerMass": 0.0030536276753991842,
+    "light": false,
+    "offset": -0.001,
+    "inertia": 0.000039060667938218504,
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": 1,
+        "block": false,
+        "seconds": 0.8333333333333838,
+        "vane": true
+      }
+    ],
+    "nearCross": 1,
+    "farCross": 1,
+    "firstNear": 0.47604166666666664,
+    "lastWriterTouch": 2.2,
+    "firstFinger": 0.6336805555555556,
+    "release": null,
+    "firstObstruction": null,
+    "unloaded": false,
+    "readPass": true,
+    "atRead": {
+      "near": 0.8199999744958658,
+      "far": 0.8199999744958658,
+      "nearVel": 0.0002597528218757361,
+      "farVel": 0.0002597528218757361
+    },
+    "pass": false
+  },
+  {
+    "hz": 2880,
+    "density": 1000,
+    "near": -1,
+    "shared": true,
+    "extractorActive": true,
+    "writerMass": 0.0030536276753991842,
+    "light": false,
+    "offset": 0,
+    "inertia": 0.000039060667938218504,
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": 1,
+        "block": false,
+        "seconds": 0.8333333333333838,
+        "vane": true
+      }
+    ],
+    "nearCross": 1,
+    "farCross": 1,
+    "firstNear": 0.47847222222222224,
+    "lastWriterTouch": 2.2,
+    "firstFinger": 0.6368055555555555,
+    "release": null,
+    "firstObstruction": null,
+    "unloaded": false,
+    "readPass": true,
+    "atRead": {
+      "near": 0.8199999744958658,
+      "far": 0.8199999744958658,
+      "nearVel": 0.0002850138698704541,
+      "farVel": 0.0002850138698704541
+    },
+    "pass": false
+  },
+  {
+    "hz": 2880,
+    "density": 1000,
+    "near": -1,
+    "shared": true,
+    "extractorActive": true,
+    "writerMass": 0.0030536276753991842,
+    "light": false,
+    "offset": 0.001,
+    "inertia": 0.000039060667938218504,
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": 1,
+        "block": false,
+        "seconds": 0.8333333333333838,
+        "vane": true
+      }
+    ],
+    "nearCross": 1,
+    "farCross": 1,
+    "firstNear": 0.47708333333333336,
+    "lastWriterTouch": 2.2,
+    "firstFinger": 0.634375,
+    "release": null,
+    "firstObstruction": null,
+    "unloaded": false,
+    "readPass": true,
+    "atRead": {
+      "near": 0.8198462136863935,
+      "far": 0.8198462136863935,
+      "nearVel": 0.0002015095087699592,
+      "farVel": 0.0002015095087699592
+    },
+    "pass": false
+  },
+  {
+    "hz": 2880,
+    "density": 1000,
+    "near": -1,
+    "shared": true,
+    "extractorActive": false,
+    "writerMass": 0.0030536276753991842,
+    "light": false,
+    "offset": -0.001,
+    "inertia": 0.000039060667938218504,
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": 1,
+        "block": false,
+        "seconds": 0.8340277777778283,
+        "vane": true
+      }
+    ],
+    "nearCross": 1,
+    "farCross": 1,
+    "firstNear": 0.47604166666666664,
+    "lastWriterTouch": 2.2,
+    "firstFinger": null,
+    "release": null,
+    "firstObstruction": null,
+    "unloaded": false,
+    "readPass": true,
+    "atRead": {
+      "near": 0.8200000291605272,
+      "far": 0.8200000291605272,
+      "nearVel": 0.000619346450548619,
+      "farVel": 0.000619346450548619
+    },
+    "pass": true
+  },
+  {
+    "hz": 2880,
+    "density": 1000,
+    "near": -1,
+    "shared": true,
+    "extractorActive": false,
+    "writerMass": 0.0030536276753991842,
+    "light": false,
+    "offset": 0,
+    "inertia": 0.000039060667938218504,
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": 1,
+        "block": false,
+        "seconds": 0.8333333333333838,
+        "vane": true
+      }
+    ],
+    "nearCross": 1,
+    "farCross": 1,
+    "firstNear": 0.47847222222222224,
+    "lastWriterTouch": 2.2,
+    "firstFinger": null,
+    "release": null,
+    "firstObstruction": null,
+    "unloaded": false,
+    "readPass": true,
+    "atRead": {
+      "near": 0.8199998723132741,
+      "far": 0.8199998723132741,
+      "nearVel": 0.0006043278845027089,
+      "farVel": 0.0006043278845027089
+    },
+    "pass": true
+  },
+  {
+    "hz": 2880,
+    "density": 1000,
+    "near": -1,
+    "shared": true,
+    "extractorActive": false,
+    "writerMass": 0.0030536276753991842,
+    "light": false,
+    "offset": 0.001,
+    "inertia": 0.000039060667938218504,
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": 1,
+        "block": false,
+        "seconds": 0.8333333333333838,
+        "vane": true
+      }
+    ],
+    "nearCross": 1,
+    "farCross": 1,
+    "firstNear": 0.47708333333333336,
+    "lastWriterTouch": 2.2,
+    "firstFinger": null,
+    "release": null,
+    "firstObstruction": null,
+    "unloaded": false,
+    "readPass": true,
+    "atRead": {
+      "near": 0.8199999744958658,
+      "far": 0.8199999744958658,
+      "nearVel": 0.0005474258796311915,
+      "farVel": 0.0005474258796311915
+    },
+    "pass": true
+  },
+  {
+    "hz": 2880,
+    "density": 1000,
+    "near": 1,
+    "shared": true,
+    "extractorActive": true,
+    "writerMass": 0.0030536276753991842,
+    "light": true,
+    "offset": -0.001,
+    "inertia": 0.00003305597100990931,
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": -1,
+        "block": false,
+        "seconds": 0.833680555555606,
+        "vane": true
+      }
+    ],
+    "nearCross": 1,
+    "farCross": 1,
+    "firstNear": 0.41805555555555557,
+    "lastWriterTouch": 2.2,
+    "firstFinger": 0.5607638888888888,
+    "release": null,
+    "firstObstruction": null,
+    "unloaded": false,
+    "readPass": true,
+    "atRead": {
+      "near": -0.8199999744958658,
+      "far": -0.8199999744958658,
+      "nearVel": -0.00003115152139798738,
+      "farVel": -0.00003115152139798738
+    },
+    "pass": false
+  },
+  {
+    "hz": 2880,
+    "density": 1000,
+    "near": 1,
+    "shared": true,
+    "extractorActive": true,
+    "writerMass": 0.0030536276753991842,
+    "light": true,
+    "offset": 0,
+    "inertia": 0.00003305597100990931,
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": -1,
+        "block": false,
+        "seconds": 0.8329861111111615,
+        "vane": true
+      }
+    ],
+    "nearCross": 1,
+    "farCross": 1,
+    "firstNear": 0.4204861111111111,
+    "lastWriterTouch": 2.2,
+    "firstFinger": 0.5631944444444444,
+    "release": null,
+    "firstObstruction": null,
+    "unloaded": false,
+    "readPass": true,
+    "atRead": {
+      "near": -0.8199999269779343,
+      "far": -0.8199999269779343,
+      "nearVel": -0.00001629914913792163,
+      "farVel": -0.00001629914913792163
+    },
+    "pass": false
+  },
+  {
+    "hz": 2880,
+    "density": 1000,
+    "near": 1,
+    "shared": true,
+    "extractorActive": true,
+    "writerMass": 0.0030536276753991842,
+    "light": true,
+    "offset": 0.001,
+    "inertia": 0.00003305597100990931,
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": -1,
+        "block": false,
+        "seconds": 0.8329861111111615,
+        "vane": true
+      }
+    ],
+    "nearCross": 1,
+    "farCross": 1,
+    "firstNear": 0.41875,
+    "lastWriterTouch": 2.2,
+    "firstFinger": 0.5600694444444444,
+    "release": null,
+    "firstObstruction": null,
+    "unloaded": false,
+    "readPass": true,
+    "atRead": {
+      "near": -0.8199999744958658,
+      "far": -0.8199999744958658,
+      "nearVel": -0.00031356600811704993,
+      "farVel": -0.00031356600811704993
+    },
+    "pass": false
+  },
+  {
+    "hz": 2880,
+    "density": 1000,
+    "near": 1,
+    "shared": true,
+    "extractorActive": false,
+    "writerMass": 0.0030536276753991842,
+    "light": true,
+    "offset": -0.001,
+    "inertia": 0.00003305597100990931,
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": -1,
+        "block": false,
+        "seconds": 0.8343750000000506,
+        "vane": true
+      }
+    ],
+    "nearCross": 1,
+    "farCross": 1,
+    "firstNear": 0.41805555555555557,
+    "lastWriterTouch": 2.2,
+    "firstFinger": null,
+    "release": null,
+    "firstObstruction": null,
+    "unloaded": false,
+    "readPass": true,
+    "atRead": {
+      "near": -0.8200001931545032,
+      "far": -0.8200001931545032,
+      "nearVel": -0.0026567219756543636,
+      "farVel": -0.0026567219756543636
+    },
+    "pass": true
+  },
+  {
+    "hz": 2880,
+    "density": 1000,
+    "near": 1,
+    "shared": true,
+    "extractorActive": false,
+    "writerMass": 0.0030536276753991842,
+    "light": true,
+    "offset": 0,
+    "inertia": 0.00003305597100990931,
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": -1,
+        "block": false,
+        "seconds": 0.8329861111111615,
+        "vane": true
+      }
+    ],
+    "nearCross": 1,
+    "farCross": 1,
+    "firstNear": 0.4204861111111111,
+    "lastWriterTouch": 2.2,
+    "firstFinger": null,
+    "release": null,
+    "firstObstruction": null,
+    "unloaded": false,
+    "readPass": true,
+    "atRead": {
+      "near": -0.8200000291605272,
+      "far": -0.8200000291605272,
+      "nearVel": -0.0007483743247576058,
+      "farVel": -0.0007483743247576058
+    },
+    "pass": true
+  },
+  {
+    "hz": 2880,
+    "density": 1000,
+    "near": 1,
+    "shared": true,
+    "extractorActive": false,
+    "writerMass": 0.0030536276753991842,
+    "light": true,
+    "offset": 0.001,
+    "inertia": 0.00003305597100990931,
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": -1,
+        "block": false,
+        "seconds": 0.8343750000000506,
+        "vane": true
+      }
+    ],
+    "nearCross": 1,
+    "farCross": 1,
+    "firstNear": 0.41875,
+    "lastWriterTouch": 2.2,
+    "firstFinger": null,
+    "release": null,
+    "firstObstruction": null,
+    "unloaded": false,
+    "readPass": true,
+    "atRead": {
+      "near": -0.8200000291605272,
+      "far": -0.8200000291605272,
+      "nearVel": -0.0005350109422579408,
+      "farVel": -0.0005350109422579408
+    },
+    "pass": true
+  },
+  {
+    "hz": 2880,
+    "density": 1000,
+    "near": 1,
+    "shared": true,
+    "extractorActive": true,
+    "writerMass": 0.0030536276753991842,
+    "light": false,
+    "offset": -0.001,
+    "inertia": 0.00003906066066226089,
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": -1,
+        "block": false,
+        "seconds": 0.8333333333333838,
+        "vane": true
+      }
+    ],
+    "nearCross": 1,
+    "farCross": 1,
+    "firstNear": 0.47465277777777776,
+    "lastWriterTouch": 2.2,
+    "firstFinger": 0.6326388888888889,
+    "release": null,
+    "firstObstruction": null,
+    "unloaded": false,
+    "readPass": true,
+    "atRead": {
+      "near": -0.8199999744958658,
+      "far": -0.8199999744958658,
+      "nearVel": -0.00006577304156962782,
+      "farVel": -0.00006577304156962782
+    },
+    "pass": false
+  },
+  {
+    "hz": 2880,
+    "density": 1000,
+    "near": 1,
+    "shared": true,
+    "extractorActive": true,
+    "writerMass": 0.0030536276753991842,
+    "light": false,
+    "offset": 0,
+    "inertia": 0.00003906066066226089,
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": -1,
+        "block": false,
+        "seconds": 0.8333333333333838,
+        "vane": true
+      }
+    ],
+    "nearCross": 1,
+    "farCross": 1,
+    "firstNear": 0.4809027777777778,
+    "lastWriterTouch": 2.2,
+    "firstFinger": 0.6385416666666667,
+    "release": null,
+    "firstObstruction": null,
+    "unloaded": false,
+    "readPass": true,
+    "atRead": {
+      "near": -0.8200000291605272,
+      "far": -0.8200000291605272,
+      "nearVel": -0.000394752889405936,
+      "farVel": -0.000394752889405936
+    },
+    "pass": false
+  },
+  {
+    "hz": 2880,
+    "density": 1000,
+    "near": 1,
+    "shared": true,
+    "extractorActive": true,
+    "writerMass": 0.0030536276753991842,
+    "light": false,
+    "offset": 0.001,
+    "inertia": 0.00003906066066226089,
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": -1,
+        "block": false,
+        "seconds": 0.8333333333333838,
+        "vane": true
+      }
+    ],
+    "nearCross": 1,
+    "farCross": 1,
+    "firstNear": 0.4774305555555556,
+    "lastWriterTouch": 2.2,
+    "firstFinger": 0.6357638888888889,
+    "release": null,
+    "firstObstruction": null,
+    "unloaded": false,
+    "readPass": true,
+    "atRead": {
+      "near": -0.8200000291605272,
+      "far": -0.8200000291605272,
+      "nearVel": -0.0005429936572909355,
+      "farVel": -0.0005429936572909355
+    },
+    "pass": false
+  },
+  {
+    "hz": 2880,
+    "density": 1000,
+    "near": 1,
+    "shared": true,
+    "extractorActive": false,
+    "writerMass": 0.0030536276753991842,
+    "light": false,
+    "offset": -0.001,
+    "inertia": 0.00003906066066226089,
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": -1,
+        "block": false,
+        "seconds": 0.8333333333333838,
+        "vane": true
+      }
+    ],
+    "nearCross": 1,
+    "farCross": 1,
+    "firstNear": 0.47465277777777776,
+    "lastWriterTouch": 2.2,
+    "firstFinger": null,
+    "release": null,
+    "firstObstruction": null,
+    "unloaded": false,
+    "readPass": true,
+    "atRead": {
+      "near": -0.8200002953371083,
+      "far": -0.8200002953371083,
+      "nearVel": -0.0031245695427060127,
+      "farVel": -0.0031245695427060127
+    },
+    "pass": true
+  },
+  {
+    "hz": 2880,
+    "density": 1000,
+    "near": 1,
+    "shared": true,
+    "extractorActive": false,
+    "writerMass": 0.0030536276753991842,
+    "light": false,
+    "offset": 0,
+    "inertia": 0.00003906066066226089,
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": -1,
+        "block": false,
+        "seconds": 0.8340277777778283,
+        "vane": true
+      }
+    ],
+    "nearCross": 1,
+    "farCross": 1,
+    "firstNear": 0.4809027777777778,
+    "lastWriterTouch": 2.2,
+    "firstFinger": null,
+    "release": null,
+    "firstObstruction": null,
+    "unloaded": false,
+    "readPass": true,
+    "atRead": {
+      "near": -0.8200002953371083,
+      "far": -0.8200002953371083,
+      "nearVel": -0.003104530507698655,
+      "farVel": -0.003104530507698655
+    },
+    "pass": true
+  },
+  {
+    "hz": 2880,
+    "density": 1000,
+    "near": 1,
+    "shared": true,
+    "extractorActive": false,
+    "writerMass": 0.0030536276753991842,
+    "light": false,
+    "offset": 0.001,
+    "inertia": 0.00003906066066226089,
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": -1,
+        "block": false,
+        "seconds": 0.8333333333333838,
+        "vane": true
+      }
+    ],
+    "nearCross": 1,
+    "farCross": 1,
+    "firstNear": 0.4774305555555556,
+    "lastWriterTouch": 2.2,
+    "firstFinger": null,
+    "release": null,
+    "firstObstruction": null,
+    "unloaded": false,
+    "readPass": true,
+    "atRead": {
+      "near": -0.8199999744958658,
+      "far": -0.8199999744958658,
+      "nearVel": -0.0005707519012503326,
+      "farVel": -0.0005707519012503326
+    },
+    "pass": true
+  },
+  {
+    "hz": 3840,
+    "density": 1000,
+    "near": -1,
+    "shared": true,
+    "extractorActive": true,
+    "writerMass": 0.0030536276753991842,
+    "light": true,
+    "offset": -0.001,
+    "inertia": 0.000033055974647888114,
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": 1,
+        "block": false,
+        "seconds": 0.8377604166666391,
+        "vane": true
+      }
+    ],
+    "nearCross": 1,
+    "farCross": 1,
+    "firstNear": 0.41822916666666665,
+    "lastWriterTouch": 1.03828125,
+    "firstFinger": 0.5604166666666667,
+    "release": 1.0385416666666667,
+    "firstObstruction": null,
+    "unloaded": true,
+    "readPass": false,
+    "atRead": {
+      "near": 0.7741952775183252,
+      "far": 0.7741952775183252,
+      "nearVel": -0.17388659715652466,
+      "farVel": -0.17388659715652466
+    },
+    "pass": false
+  },
+  {
+    "hz": 3840,
+    "density": 1000,
+    "near": -1,
+    "shared": true,
+    "extractorActive": true,
+    "writerMass": 0.0030536276753991842,
+    "light": true,
+    "offset": 0,
+    "inertia": 0.000033055974647888114,
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": 1,
+        "block": false,
+        "seconds": 0.8335937499999727,
+        "vane": true
+      }
+    ],
+    "nearCross": 1,
+    "farCross": 1,
+    "firstNear": 0.42161458333333335,
+    "lastWriterTouch": 2.2,
+    "firstFinger": 0.5630208333333333,
+    "release": null,
+    "firstObstruction": null,
+    "unloaded": false,
+    "readPass": true,
+    "atRead": {
+      "near": 0.8199999744958658,
+      "far": 0.8199999744958658,
+      "nearVel": 0.00007628735329490155,
+      "farVel": 0.00007628735329490155
+    },
+    "pass": false
+  },
+  {
+    "hz": 3840,
+    "density": 1000,
+    "near": -1,
+    "shared": true,
+    "extractorActive": true,
+    "writerMass": 0.0030536276753991842,
+    "light": true,
+    "offset": 0.001,
+    "inertia": 0.000033055974647888114,
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": 1,
+        "block": false,
+        "seconds": 0.8382812499999724,
+        "vane": true
+      }
+    ],
+    "nearCross": 1,
+    "farCross": 1,
+    "firstNear": 0.42109375,
+    "lastWriterTouch": 1.0177083333333334,
+    "firstFinger": 0.5640625,
+    "release": 1.01796875,
+    "firstObstruction": null,
+    "unloaded": true,
+    "readPass": false,
+    "atRead": {
+      "near": 0.7713427718857125,
+      "far": 0.7713427718857125,
+      "nearVel": -0.1226213127374649,
+      "farVel": -0.1226213127374649
+    },
+    "pass": false
+  },
+  {
+    "hz": 3840,
+    "density": 1000,
+    "near": -1,
+    "shared": true,
+    "extractorActive": false,
+    "writerMass": 0.0030536276753991842,
+    "light": true,
+    "offset": -0.001,
+    "inertia": 0.000033055974647888114,
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": 1,
+        "block": false,
+        "seconds": 0.8338541666666394,
+        "vane": true
+      }
+    ],
+    "nearCross": 1,
+    "farCross": 1,
+    "firstNear": 0.41822916666666665,
+    "lastWriterTouch": 2.2,
+    "firstFinger": null,
+    "release": null,
+    "firstObstruction": null,
+    "unloaded": false,
+    "readPass": true,
+    "atRead": {
+      "near": 0.8200002003012158,
+      "far": 0.8200002003012158,
+      "nearVel": 0.0028731485363096,
+      "farVel": 0.0028731485363096
+    },
+    "pass": true
+  },
+  {
+    "hz": 3840,
+    "density": 1000,
+    "near": -1,
+    "shared": true,
+    "extractorActive": false,
+    "writerMass": 0.0030536276753991842,
+    "light": true,
+    "offset": 0,
+    "inertia": 0.000033055974647888114,
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": 1,
+        "block": false,
+        "seconds": 0.8338541666666394,
+        "vane": true
+      }
+    ],
+    "nearCross": 1,
+    "farCross": 1,
+    "firstNear": 0.42161458333333335,
+    "lastWriterTouch": 2.2,
+    "firstFinger": null,
+    "release": null,
+    "firstObstruction": null,
+    "unloaded": false,
+    "readPass": true,
+    "atRead": {
+      "near": 0.8199999744958658,
+      "far": 0.8199999744958658,
+      "nearVel": 0.0007314542308449745,
+      "farVel": 0.0007314542308449745
+    },
+    "pass": true
+  },
+  {
+    "hz": 3840,
+    "density": 1000,
+    "near": -1,
+    "shared": true,
+    "extractorActive": false,
+    "writerMass": 0.0030536276753991842,
+    "light": true,
+    "offset": 0.001,
+    "inertia": 0.000033055974647888114,
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": 1,
+        "block": false,
+        "seconds": 0.8338541666666394,
+        "vane": true
+      }
+    ],
+    "nearCross": 1,
+    "farCross": 1,
+    "firstNear": 0.42109375,
+    "lastWriterTouch": 2.2,
+    "firstFinger": null,
+    "release": null,
+    "firstObstruction": null,
+    "unloaded": false,
+    "readPass": true,
+    "atRead": {
+      "near": 0.8199999744958658,
+      "far": 0.8199999744958658,
+      "nearVel": 0.0008125732420012355,
+      "farVel": 0.0008125732420012355
+    },
+    "pass": true
+  },
+  {
+    "hz": 3840,
+    "density": 1000,
+    "near": -1,
+    "shared": true,
+    "extractorActive": true,
+    "writerMass": 0.0030536276753991842,
+    "light": false,
+    "offset": -0.001,
+    "inertia": 0.000039060667938218504,
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": 1,
+        "block": false,
+        "seconds": 0.8338541666666394,
+        "vane": true
+      }
+    ],
+    "nearCross": 1,
+    "farCross": 1,
+    "firstNear": 0.4778645833333333,
+    "lastWriterTouch": 2.2,
+    "firstFinger": 0.6346354166666667,
+    "release": null,
+    "firstObstruction": null,
+    "unloaded": false,
+    "readPass": true,
+    "atRead": {
+      "near": 0.8199999744958658,
+      "far": 0.8199999744958658,
+      "nearVel": 0.00008652636461192742,
+      "farVel": 0.00008652636461192742
+    },
+    "pass": false
+  },
+  {
+    "hz": 3840,
+    "density": 1000,
+    "near": -1,
+    "shared": true,
+    "extractorActive": true,
+    "writerMass": 0.0030536276753991842,
+    "light": false,
+    "offset": 0,
+    "inertia": 0.000039060667938218504,
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": 1,
+        "block": false,
+        "seconds": 0.8338541666666394,
+        "vane": true
+      }
+    ],
+    "nearCross": 1,
+    "farCross": 1,
+    "firstNear": 0.48020833333333335,
+    "lastWriterTouch": 2.2,
+    "firstFinger": 0.6375,
+    "release": null,
+    "firstObstruction": null,
+    "unloaded": false,
+    "readPass": true,
+    "atRead": {
+      "near": 0.8199999269779343,
+      "far": 0.8199999269779343,
+      "nearVel": 0.00009477372805122286,
+      "farVel": 0.00009477372805122286
+    },
+    "pass": false
+  },
+  {
+    "hz": 3840,
+    "density": 1000,
+    "near": -1,
+    "shared": true,
+    "extractorActive": true,
+    "writerMass": 0.0030536276753991842,
+    "light": false,
+    "offset": 0.001,
+    "inertia": 0.000039060667938218504,
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": 1,
+        "block": false,
+        "seconds": 0.8338541666666394,
+        "vane": true
+      }
+    ],
+    "nearCross": 1,
+    "farCross": 1,
+    "firstNear": 0.48046875,
+    "lastWriterTouch": 2.2,
+    "firstFinger": 0.6380208333333334,
+    "release": null,
+    "firstObstruction": null,
+    "unloaded": false,
+    "readPass": true,
+    "atRead": {
+      "near": 0.8199999744958658,
+      "far": 0.8199999744958658,
+      "nearVel": 0.00038132816553115845,
+      "farVel": 0.00038132816553115845
+    },
+    "pass": false
+  },
+  {
+    "hz": 3840,
+    "density": 1000,
+    "near": -1,
+    "shared": true,
+    "extractorActive": false,
+    "writerMass": 0.0030536276753991842,
+    "light": false,
+    "offset": -0.001,
+    "inertia": 0.000039060667938218504,
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": 1,
+        "block": false,
+        "seconds": 0.8338541666666394,
+        "vane": true
+      }
+    ],
+    "nearCross": 1,
+    "farCross": 1,
+    "firstNear": 0.4778645833333333,
+    "lastWriterTouch": 2.2,
+    "firstFinger": null,
+    "release": null,
+    "firstObstruction": null,
+    "unloaded": false,
+    "readPass": true,
+    "atRead": {
+      "near": 0.8200001384898459,
+      "far": 0.8200001384898459,
+      "nearVel": 0.002161586657166481,
+      "farVel": 0.002161586657166481
+    },
+    "pass": true
+  },
+  {
+    "hz": 3840,
+    "density": 1000,
+    "near": -1,
+    "shared": true,
+    "extractorActive": false,
+    "writerMass": 0.0030536276753991842,
+    "light": false,
+    "offset": 0,
+    "inertia": 0.000039060667938218504,
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": 1,
+        "block": false,
+        "seconds": 0.8338541666666394,
+        "vane": true
+      }
+    ],
+    "nearCross": 1,
+    "farCross": 1,
+    "firstNear": 0.48020833333333335,
+    "lastWriterTouch": 2.2,
+    "firstFinger": null,
+    "release": null,
+    "firstObstruction": null,
+    "unloaded": false,
+    "readPass": true,
+    "atRead": {
+      "near": 0.8200002003012158,
+      "far": 0.8200002003012158,
+      "nearVel": 0.0023425924591720104,
+      "farVel": 0.0023425924591720104
+    },
+    "pass": true
+  },
+  {
+    "hz": 3840,
+    "density": 1000,
+    "near": -1,
+    "shared": true,
+    "extractorActive": false,
+    "writerMass": 0.0030536276753991842,
+    "light": false,
+    "offset": 0.001,
+    "inertia": 0.000039060667938218504,
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": 1,
+        "block": false,
+        "seconds": 0.8338541666666394,
+        "vane": true
+      }
+    ],
+    "nearCross": 1,
+    "farCross": 1,
+    "firstNear": 0.48046875,
+    "lastWriterTouch": 2.2,
+    "firstFinger": null,
+    "release": null,
+    "firstObstruction": null,
+    "unloaded": false,
+    "readPass": true,
+    "atRead": {
+      "near": 0.8200002003012158,
+      "far": 0.8200002003012158,
+      "nearVel": 0.0024774963967502117,
+      "farVel": 0.0024774963967502117
+    },
+    "pass": true
+  },
+  {
+    "hz": 3840,
+    "density": 1000,
+    "near": 1,
+    "shared": true,
+    "extractorActive": true,
+    "writerMass": 0.0030536276753991842,
+    "light": true,
+    "offset": -0.001,
+    "inertia": 0.00003305597100990931,
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": -1,
+        "block": false,
+        "seconds": 0.8369791666666392,
+        "vane": true
+      }
+    ],
+    "nearCross": 1,
+    "farCross": 1,
+    "firstNear": 0.42161458333333335,
+    "lastWriterTouch": 1.1151041666666666,
+    "firstFinger": 0.5651041666666666,
+    "release": 1.1153645833333334,
+    "firstObstruction": null,
+    "unloaded": false,
+    "readPass": false,
+    "atRead": {
+      "near": -0.7958009483772207,
+      "far": -0.7958009483772207,
+      "nearVel": 0.3136719763278961,
+      "farVel": 0.3136719763278961
+    },
+    "pass": false
+  },
+  {
+    "hz": 3840,
+    "density": 1000,
+    "near": 1,
+    "shared": true,
+    "extractorActive": true,
+    "writerMass": 0.0030536276753991842,
+    "light": true,
+    "offset": 0,
+    "inertia": 0.00003305597100990931,
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": -1,
+        "block": false,
+        "seconds": 0.8338541666666394,
+        "vane": true
+      }
+    ],
+    "nearCross": 1,
+    "farCross": 1,
+    "firstNear": 0.42135416666666664,
+    "lastWriterTouch": 2.2,
+    "firstFinger": 0.5622395833333333,
+    "release": null,
+    "firstObstruction": null,
+    "unloaded": false,
+    "readPass": true,
+    "atRead": {
+      "near": -0.8199999744958658,
+      "far": -0.8199999744958658,
+      "nearVel": -0.0004686490283347666,
+      "farVel": -0.0004686490283347666
+    },
+    "pass": false
+  },
+  {
+    "hz": 3840,
+    "density": 1000,
+    "near": 1,
+    "shared": true,
+    "extractorActive": true,
+    "writerMass": 0.0030536276753991842,
+    "light": true,
+    "offset": 0.001,
+    "inertia": 0.00003305597100990931,
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": -1,
+        "block": false,
+        "seconds": 0.8372395833333058,
+        "vane": true
+      }
+    ],
+    "nearCross": 1,
+    "farCross": 1,
+    "firstNear": 0.41328125,
+    "lastWriterTouch": 1.0315104166666667,
+    "firstFinger": 0.5559895833333334,
+    "release": 1.0317708333333333,
+    "firstObstruction": null,
+    "unloaded": true,
+    "readPass": false,
+    "atRead": {
+      "near": -0.7721845716472193,
+      "far": -0.7721845716472193,
+      "nearVel": 0.1395583301782608,
+      "farVel": 0.1395583301782608
+    },
+    "pass": false
+  },
+  {
+    "hz": 3840,
+    "density": 1000,
+    "near": 1,
+    "shared": true,
+    "extractorActive": false,
+    "writerMass": 0.0030536276753991842,
+    "light": true,
+    "offset": -0.001,
+    "inertia": 0.00003305597100990931,
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": -1,
+        "block": false,
+        "seconds": 0.8335937499999727,
+        "vane": true
+      }
+    ],
+    "nearCross": 1,
+    "farCross": 1,
+    "firstNear": 0.42161458333333335,
+    "lastWriterTouch": 2.2,
+    "firstFinger": null,
+    "release": null,
+    "firstObstruction": null,
+    "unloaded": false,
+    "readPass": true,
+    "atRead": {
+      "near": -0.8199999744958658,
+      "far": -0.8199999744958658,
+      "nearVel": -0.00048348543350584805,
+      "farVel": -0.00048348543350584805
+    },
+    "pass": true
+  },
+  {
+    "hz": 3840,
+    "density": 1000,
+    "near": 1,
+    "shared": true,
+    "extractorActive": false,
+    "writerMass": 0.0030536276753991842,
+    "light": true,
+    "offset": 0,
+    "inertia": 0.00003305597100990931,
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": -1,
+        "block": false,
+        "seconds": 0.8335937499999727,
+        "vane": true
+      }
+    ],
+    "nearCross": 1,
+    "farCross": 1,
+    "firstNear": 0.42135416666666664,
+    "lastWriterTouch": 2.2,
+    "firstFinger": null,
+    "release": null,
+    "firstObstruction": null,
+    "unloaded": false,
+    "readPass": true,
+    "atRead": {
+      "near": -0.8200000909719071,
+      "far": -0.8200000909719071,
+      "nearVel": -0.0021916995756328106,
+      "farVel": -0.0021916995756328106
+    },
+    "pass": true
+  },
+  {
+    "hz": 3840,
+    "density": 1000,
+    "near": 1,
+    "shared": true,
+    "extractorActive": false,
+    "writerMass": 0.0030536276753991842,
+    "light": true,
+    "offset": 0.001,
+    "inertia": 0.00003305597100990931,
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": -1,
+        "block": false,
+        "seconds": 0.8335937499999727,
+        "vane": true
+      }
+    ],
+    "nearCross": 1,
+    "farCross": 1,
+    "firstNear": 0.41328125,
+    "lastWriterTouch": 2.2,
+    "firstFinger": null,
+    "release": null,
+    "firstObstruction": null,
+    "unloaded": false,
+    "readPass": true,
+    "atRead": {
+      "near": -0.8200000838251871,
+      "far": -0.8200000838251871,
+      "nearVel": -0.0005337548791430891,
+      "farVel": -0.0005337548791430891
+    },
+    "pass": true
+  },
+  {
+    "hz": 3840,
+    "density": 1000,
+    "near": 1,
+    "shared": true,
+    "extractorActive": true,
+    "writerMass": 0.0030536276753991842,
+    "light": false,
+    "offset": -0.001,
+    "inertia": 0.00003906066066226089,
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": -1,
+        "block": false,
+        "seconds": 0.8338541666666394,
+        "vane": true
+      }
+    ],
+    "nearCross": 1,
+    "farCross": 1,
+    "firstNear": 0.48020833333333335,
+    "lastWriterTouch": 2.2,
+    "firstFinger": 0.6388020833333333,
+    "release": null,
+    "firstObstruction": null,
+    "unloaded": false,
+    "readPass": true,
+    "atRead": {
+      "near": -0.8199999269779343,
+      "far": -0.8199999269779343,
+      "nearVel": -0.00003054276021430269,
+      "farVel": -0.00003054276021430269
+    },
+    "pass": false
+  },
+  {
+    "hz": 3840,
+    "density": 1000,
+    "near": 1,
+    "shared": true,
+    "extractorActive": true,
+    "writerMass": 0.0030536276753991842,
+    "light": false,
+    "offset": 0,
+    "inertia": 0.00003906066066226089,
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": -1,
+        "block": false,
+        "seconds": 0.8338541666666394,
+        "vane": true
+      }
+    ],
+    "nearCross": 1,
+    "farCross": 1,
+    "firstNear": 0.48046875,
+    "lastWriterTouch": 2.2,
+    "firstFinger": 0.6375,
+    "release": null,
+    "firstObstruction": null,
+    "unloaded": false,
+    "readPass": true,
+    "atRead": {
+      "near": -0.8199999744958658,
+      "far": -0.8199999744958658,
+      "nearVel": -0.00003927153011318296,
+      "farVel": -0.00003927153011318296
+    },
+    "pass": false
+  },
+  {
+    "hz": 3840,
+    "density": 1000,
+    "near": 1,
+    "shared": true,
+    "extractorActive": true,
+    "writerMass": 0.0030536276753991842,
+    "light": false,
+    "offset": 0.001,
+    "inertia": 0.00003906066066226089,
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": -1,
+        "block": false,
+        "seconds": 0.8338541666666394,
+        "vane": true
+      }
+    ],
+    "nearCross": 1,
+    "farCross": 1,
+    "firstNear": 0.4778645833333333,
+    "lastWriterTouch": 2.2,
+    "firstFinger": 0.6364583333333333,
+    "release": null,
+    "firstObstruction": null,
+    "unloaded": false,
+    "readPass": true,
+    "atRead": {
+      "near": -0.8199999744958658,
+      "far": -0.8199999744958658,
+      "nearVel": -0.0002757775946520269,
+      "farVel": -0.0002757775946520269
+    },
+    "pass": false
+  },
+  {
+    "hz": 3840,
+    "density": 1000,
+    "near": 1,
+    "shared": true,
+    "extractorActive": false,
+    "writerMass": 0.0030536276753991842,
+    "light": false,
+    "offset": -0.001,
+    "inertia": 0.00003906066066226089,
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": -1,
+        "block": false,
+        "seconds": 0.8338541666666394,
+        "vane": true
+      }
+    ],
+    "nearCross": 1,
+    "farCross": 1,
+    "firstNear": 0.48020833333333335,
+    "lastWriterTouch": 2.2,
+    "firstFinger": null,
+    "release": null,
+    "firstObstruction": null,
+    "unloaded": false,
+    "readPass": true,
+    "atRead": {
+      "near": -0.8200002003012158,
+      "far": -0.8200002003012158,
+      "nearVel": -0.0026192807126790285,
+      "farVel": -0.0026192807126790285
+    },
+    "pass": true
+  },
+  {
+    "hz": 3840,
+    "density": 1000,
+    "near": 1,
+    "shared": true,
+    "extractorActive": false,
+    "writerMass": 0.0030536276753991842,
+    "light": false,
+    "offset": 0,
+    "inertia": 0.00003906066066226089,
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": -1,
+        "block": false,
+        "seconds": 0.8338541666666394,
+        "vane": true
+      }
+    ],
+    "nearCross": 1,
+    "farCross": 1,
+    "firstNear": 0.48046875,
+    "lastWriterTouch": 2.2,
+    "firstFinger": null,
+    "release": null,
+    "firstObstruction": null,
+    "unloaded": false,
+    "readPass": true,
+    "atRead": {
+      "near": -0.8200002003012158,
+      "far": -0.8200002003012158,
+      "nearVel": -0.002594427904114127,
+      "farVel": -0.002594427904114127
+    },
+    "pass": true
+  },
+  {
+    "hz": 3840,
+    "density": 1000,
+    "near": 1,
+    "shared": true,
+    "extractorActive": false,
+    "writerMass": 0.0030536276753991842,
+    "light": false,
+    "offset": 0.001,
+    "inertia": 0.00003906066066226089,
+    "clean": [
+      {
+        "i": 1,
+        "mass": 0.0030536276753991842,
+        "cross": false,
+        "receipt": -1,
+        "block": false,
+        "seconds": 0.8338541666666394,
+        "vane": true
+      }
+    ],
+    "nearCross": 1,
+    "farCross": 1,
+    "firstNear": 0.4778645833333333,
+    "lastWriterTouch": 2.2,
+    "firstFinger": null,
+    "release": null,
+    "firstObstruction": null,
+    "unloaded": false,
+    "readPass": true,
+    "atRead": {
+      "near": -0.8200002003012158,
+      "far": -0.8200002003012158,
+      "nearVel": -0.002454105531796813,
+      "farVel": -0.002454105531796813
+    },
+    "pass": true
+  }
+]

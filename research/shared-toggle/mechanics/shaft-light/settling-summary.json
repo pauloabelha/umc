@@ -1,0 +1,182 @@
+[
+  {
+    "hz": 1440,
+    "near": -1,
+    "offset": -0.001,
+    "release": null,
+    "lastWriterTouch": 2.2,
+    "settledThroughCutoffAt": null,
+    "releaseToSettledThroughCutoff": null,
+    "holdsForAtLeast250ms": false
+  },
+  {
+    "hz": 1440,
+    "near": -1,
+    "offset": 0,
+    "release": 1.0993055555555555,
+    "lastWriterTouch": 1.0986111111111112,
+    "settledThroughCutoffAt": 1.76875,
+    "releaseToSettledThroughCutoff": 0.6694444444444445,
+    "holdsForAtLeast250ms": true
+  },
+  {
+    "hz": 1440,
+    "near": -1,
+    "offset": 0.001,
+    "release": 1.1131944444444444,
+    "lastWriterTouch": 1.1125,
+    "settledThroughCutoffAt": 1.7340277777777777,
+    "releaseToSettledThroughCutoff": 0.6208333333333333,
+    "holdsForAtLeast250ms": true
+  },
+  {
+    "hz": 1440,
+    "near": 1,
+    "offset": -0.001,
+    "release": 1.1958333333333333,
+    "lastWriterTouch": 1.195138888888889,
+    "settledThroughCutoffAt": 1.7097222222222221,
+    "releaseToSettledThroughCutoff": 0.5138888888888888,
+    "holdsForAtLeast250ms": true
+  },
+  {
+    "hz": 1440,
+    "near": 1,
+    "offset": 0,
+    "release": 1.1444444444444444,
+    "lastWriterTouch": 1.14375,
+    "settledThroughCutoffAt": 1.7284722222222222,
+    "releaseToSettledThroughCutoff": 0.5840277777777778,
+    "holdsForAtLeast250ms": true
+  },
+  {
+    "hz": 1440,
+    "near": 1,
+    "offset": 0.001,
+    "release": null,
+    "lastWriterTouch": 2.2,
+    "settledThroughCutoffAt": null,
+    "releaseToSettledThroughCutoff": null,
+    "holdsForAtLeast250ms": false
+  },
+  {
+    "hz": 2880,
+    "near": -1,
+    "offset": -0.001,
+    "release": null,
+    "lastWriterTouch": 2.2,
+    "settledThroughCutoffAt": null,
+    "releaseToSettledThroughCutoff": null,
+    "holdsForAtLeast250ms": false
+  },
+  {
+    "hz": 2880,
+    "near": -1,
+    "offset": 0,
+    "release": 1.057986111111111,
+    "lastWriterTouch": 1.0576388888888888,
+    "settledThroughCutoffAt": 1.8003472222222223,
+    "releaseToSettledThroughCutoff": 0.7423611111111112,
+    "holdsForAtLeast250ms": true
+  },
+  {
+    "hz": 2880,
+    "near": -1,
+    "offset": 0.001,
+    "release": 1.1430555555555555,
+    "lastWriterTouch": 1.1427083333333334,
+    "settledThroughCutoffAt": 1.7440972222222222,
+    "releaseToSettledThroughCutoff": 0.6010416666666667,
+    "holdsForAtLeast250ms": true
+  },
+  {
+    "hz": 2880,
+    "near": 1,
+    "offset": -0.001,
+    "release": null,
+    "lastWriterTouch": 2.2,
+    "settledThroughCutoffAt": null,
+    "releaseToSettledThroughCutoff": null,
+    "holdsForAtLeast250ms": false
+  },
+  {
+    "hz": 2880,
+    "near": 1,
+    "offset": 0,
+    "release": null,
+    "lastWriterTouch": 2.2,
+    "settledThroughCutoffAt": null,
+    "releaseToSettledThroughCutoff": null,
+    "holdsForAtLeast250ms": false
+  },
+  {
+    "hz": 2880,
+    "near": 1,
+    "offset": 0.001,
+    "release": null,
+    "lastWriterTouch": 2.2,
+    "settledThroughCutoffAt": null,
+    "releaseToSettledThroughCutoff": null,
+    "holdsForAtLeast250ms": false
+  },
+  {
+    "hz": 3840,
+    "near": -1,
+    "offset": -0.001,
+    "release": 1.0385416666666667,
+    "lastWriterTouch": 1.03828125,
+    "settledThroughCutoffAt": 1.8135416666666666,
+    "releaseToSettledThroughCutoff": 0.7749999999999999,
+    "holdsForAtLeast250ms": true
+  },
+  {
+    "hz": 3840,
+    "near": -1,
+    "offset": 0,
+    "release": null,
+    "lastWriterTouch": 2.2,
+    "settledThroughCutoffAt": null,
+    "releaseToSettledThroughCutoff": null,
+    "holdsForAtLeast250ms": false
+  },
+  {
+    "hz": 3840,
+    "near": -1,
+    "offset": 0.001,
+    "release": 1.01796875,
+    "lastWriterTouch": 1.0177083333333334,
+    "settledThroughCutoffAt": 1.7859375,
+    "releaseToSettledThroughCutoff": 0.7679687499999999,
+    "holdsForAtLeast250ms": true
+  },
+  {
+    "hz": 3840,
+    "near": 1,
+    "offset": -0.001,
+    "release": 1.1153645833333334,
+    "lastWriterTouch": 1.1151041666666666,
+    "settledThroughCutoffAt": 1.5270833333333333,
+    "releaseToSettledThroughCutoff": 0.4117187499999999,
+    "holdsForAtLeast250ms": true
+  },
+  {
+    "hz": 3840,
+    "near": 1,
+    "offset": 0,
+    "release": null,
+    "lastWriterTouch": 2.2,
+    "settledThroughCutoffAt": null,
+    "releaseToSettledThroughCutoff": null,
+    "holdsForAtLeast250ms": false
+  },
+  {
+    "hz": 3840,
+    "near": 1,
+    "offset": 0.001,
+    "release": 1.0317708333333333,
+    "lastWriterTouch": 1.0315104166666667,
+    "settledThroughCutoffAt": 1.809375,
+    "releaseToSettledThroughCutoff": 0.7776041666666667,
+    "holdsForAtLeast250ms": true
+  }
+]

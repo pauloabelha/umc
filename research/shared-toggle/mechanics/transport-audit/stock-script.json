@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "results": [
+    {
+      "component": "closed-loop",
+      "mode": "cpu",
+      "scale": 1,
+      "bits": 4,
+      "passed": true,
+      "time": 10.833333333333334,
+      "laps": 2,
+      "instructions": 0,
+      "checks": []
+    }
+  ]
+}

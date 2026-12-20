@@ -407,3 +407,27 @@ still flips the rocker and reaches the extractor. The matched
 moment delays the crossing and tip contact toward the shared times.
 This is a simulator-only intervention, not a build prescription or
 proof inertia is the sole cause. [Reproduction](mechanics/shaft-inertia/README.md).
+
+## Twenty-seventh cycle: a lighter assembly helps release, not the full gate
+A positive effective-density same-shape shaft changes axial moment
+from 3.906e−5 to 3.306e−5 kg·m². Under held-out offsets and rates it
+releases 10/18 versus 0/18 for the heavier geometry, but **0/18
+pass** the full fixed 1.2 s read-and-settle criterion. An identical
+trace-only replay finds the ten released writers settle unloaded
+0.412–0.778 s after exit; eight never release by cutoff. A physical
+dwell could address only the first deficit, and is not built. No
+threshold, read time or control was changed to earn a pass. The
+effective density choice is not a strength or manufacturing claim.
+[Protocol and all outcomes](mechanics/shaft-light/README.md).
+
+## Transport control: power is explicit, docking is not yet done
+The existing stock-style CPU loop model passed two laps in 10.833 s.
+Solver contacts include rotor contacts. A kinematically driven wheel
+raises the ball 60 mm; this is not a passive loop or measured motor
+efficiency. Separate writer-exit trajectories are mostly downward
+whereas the tested ferry inlet has predominantly forward motion
+(about 0.81 m/s). The stock-loop and writer ball sizes/masses also
+differ; relative placement alone cannot justify a joined experiment.
+A common lift has no memory of the path before a merge. Keep lanes
+separate or encode the identity before merging. No writer integration
+was attempted. [Replay and measured interfaces](mechanics/transport-audit/README.md).

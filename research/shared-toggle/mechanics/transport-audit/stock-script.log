@@ -1,0 +1,3 @@
+cpu/closed-loop/1: 0.0 s, 0 laps, elevator
+cpu/closed-loop/1: 10.0 s, 1 laps, bend-2
+{"component":"closed-loop","mode":"cpu","scale":1,"bits":4,"passed":true,"time":10.833333333333334,"laps":2,"instructions":0}
