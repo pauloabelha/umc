@@ -1,0 +1,12 @@
+name = "UMCConditionalMemory"
+version = "0.1.0"
+defaultTargets = ["ConditionalMemory"]
+
+[[lean_lib]]
+name = "Wiring"
+[[lean_lib]]
+name = "ConditionalMemory"
+[[lean_lib]]
+name = "Routing"
+[[lean_lib]]
+name = "Certificates"

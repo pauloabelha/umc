@@ -168,6 +168,25 @@ boundary. Removing the A-side latch-clear continuation does not undo the
 memory change; it produces an incomplete call. See
 `UMCFormal.SharedIncrement.a_path`, `b_path`, and `arbitrary_calls`.
 
+A different assembly gives both callers access to either of two bits.
+Suppose the instruction is to set a bit to one and report its old value.
+We can join the old-zero and old-one tracks, but only after saving
+their difference: the marble leaves a one-hot caller/address mark and,
+on the old-one route, toggles a separate value latch. At the shared
+inlet, the payload is still untouched. The retained value, not the
+incoming track, now determines whether the continuation touches memory.
+The old-zero continuation follows the mark and sets the addressed bit;
+the old-one continuation touches no payload. Both clear the auxiliary
+state and return to the marked caller on its old-value exit.
+
+The [literal Lean check](conditional-lean/README.md), including
+`mergeInvariant`, `continuation` and `publicContract`, verifies this
+argument for all sixteen request/word combinations of the 188-leaf
+graph. It is a fixed conditional operation and not a programmable or
+expandable memory. It neither proves that the Minsky interpreter can
+start from every intended source inscription nor constructs a
+mechanical realization of its tape.
+
 In the isolated contact experiment, four apparently successful coarse
 trials failed at finer resolution. Disabling collision with the opposite
 cam left the instrumented runs unchanged: the observed recross was

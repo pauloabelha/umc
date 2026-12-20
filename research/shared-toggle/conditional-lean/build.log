@@ -1,0 +1,9 @@
+✔ [2/6] Built Wiring (1.5s)
+✔ [3/6] Built Routing (612ms)
+✔ [4/6] Built Certificates (19s)
+ℹ [5/6] Built ConditionalMemory (333ms)
+info: ConditionalMemory.lean:81:0: 'UMC.ConditionalMemory.mergeInvariant' depends on axioms: [propext]
+info: ConditionalMemory.lean:82:0: 'UMC.ConditionalMemory.continuation' depends on axioms: [propext]
+info: ConditionalMemory.lean:83:0: 'UMC.ConditionalMemory.publicContract' depends on axioms: [propext]
+info: ConditionalMemory.lean:84:0: 'UMC.ConditionalMemory.internalBeforeCheckpoint' depends on axioms: [propext, Quot.sound]
+Build completed successfully (6 jobs).
