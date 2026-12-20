@@ -90,7 +90,11 @@ The [single-fraction trial](fraction-trial-lean/README.md) now verifies a
 non-erasing hit or miss using only local counter operations and fixed
 control connections. The ordered scan now proves first-match selection,
 non-erasing halt and output reflection for finite FRACTRAN programs.
-Its exact linear CM2 lowering remains a separate obligation.
+A [checked lowering and bridge](cm2-compiler-bridge-lean/README.md)
+compile any already-numbered counter graph to a linear CM2 list
+and carry its finite halting output to the ideal board. Enumerating
+the nested FRACTRAN controller into that graph, and the fixed universal
+tape encoding above the controller, remain separate.
 
 For fixedness, start with a [verified fixed universal tape interpreter][univ].
 Its canonical input includes both the source machine description and
