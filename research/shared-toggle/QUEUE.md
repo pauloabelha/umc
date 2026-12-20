@@ -158,3 +158,11 @@ transverse in the physical fixture, with very different entrance speeds.
 Next design one receiving path with energy and clearance budgets for all
 three lanes, and a cut that leaves the receiver in place. Successful
 arrival at separate mouths is not a merge or lift capture.
+
+The [level collector](counter-passive-merge/README.md) passed only 2/8
+strict outlet trials. The [descending collector](counter-graded-merge/README.md)
+reached one common aperture in 8/8, with 8/8 approach cuts and 8/8
+collector-floor cuts preventing discharge. Its footprint is large and
+it spends one more cell of height. The next gate is capture of that
+same moving ball by the actual powered ferry, across all three
+approach trajectories, followed by delivery back to the reader.

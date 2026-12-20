@@ -1,0 +1,890 @@
+[
+  {
+    "initial": 0,
+    "hz": 960,
+    "control": "intact",
+    "pass": true,
+    "result": {
+      "status": "exited",
+      "component": "collector",
+      "output": "out",
+      "tick": 2029
+    },
+    "crossings": {
+      "low": {
+        "timeBracket": [
+          1.0864583333333333,
+          1.0875
+        ],
+        "offset": [
+          -1.5178830414797062e-18,
+          0.011308071033006824,
+          0.012020116185812578
+        ],
+        "velocity": [
+          -1.0683939456939697,
+          0.2344028204679489,
+          -0.001079779351130128
+        ],
+        "angularVelocity": [
+          -0.3008246421813965,
+          7.434978485107422,
+          50.58160400390625
+        ]
+      }
+    },
+    "laneState": 1,
+    "terminal": {
+      "timeBracket": [
+        2.1125,
+        2.1135416666666664
+      ],
+      "offset": [
+        0,
+        0.010918729938566685,
+        0.010322131244063204
+      ],
+      "velocity": [
+        -0.9212599992752075,
+        1.1350493878126144e-9,
+        -0.0017125321319326758
+      ],
+      "angularVelocity": [
+        -0.15626196563243866,
+        7.437793731689453,
+        84.06143188476562
+      ],
+      "state": 1
+    },
+    "held": 1,
+    "last": [
+      -1.4912395477294922,
+      -0.29574665427207947,
+      0.09989135712385178
+    ]
+  },
+  {
+    "initial": 1,
+    "hz": 960,
+    "control": "intact",
+    "pass": false,
+    "result": {
+      "status": "exited",
+      "component": "collector",
+      "output": "out",
+      "tick": 4353
+    },
+    "crossings": {
+      "high-left": {
+        "timeBracket": [
+          2.482291666666667,
+          2.4833333333333334
+        ],
+        "offset": [
+          -1.734723475976807e-18,
+          0.011047475813753246,
+          0.014352348040008824
+        ],
+        "velocity": [
+          -0.5471490025520325,
+          0.03789196163415909,
+          0.008572223596274853
+        ],
+        "angularVelocity": [
+          0.9976425170898438,
+          1.5101432800292969,
+          49.98297119140625
+        ]
+      }
+    },
+    "laneState": 2,
+    "terminal": null,
+    "held": null,
+    "last": [
+      -3.993300676345825,
+      -217.2017364501953,
+      0.07099825888872147
+    ]
+  },
+  {
+    "initial": 2,
+    "hz": 960,
+    "control": "intact",
+    "pass": true,
+    "result": {
+      "status": "exited",
+      "component": "collector",
+      "output": "out",
+      "tick": 2029
+    },
+    "crossings": {
+      "low": {
+        "timeBracket": [
+          1.0864583333333333,
+          1.0875
+        ],
+        "offset": [
+          -1.5178830414797062e-18,
+          0.011308071033006824,
+          0.012020116185812578
+        ],
+        "velocity": [
+          -1.0683939456939697,
+          0.2344028204679489,
+          -0.001079779351130128
+        ],
+        "angularVelocity": [
+          -0.3008246421813965,
+          7.434978485107422,
+          50.58160400390625
+        ]
+      }
+    },
+    "laneState": 3,
+    "terminal": {
+      "timeBracket": [
+        2.1125,
+        2.1135416666666664
+      ],
+      "offset": [
+        0,
+        0.010918729938566685,
+        0.010322131244063204
+      ],
+      "velocity": [
+        -0.9212599992752075,
+        1.1350493878126144e-9,
+        -0.0017125321319326758
+      ],
+      "angularVelocity": [
+        -0.15626196563243866,
+        7.437793731689453,
+        84.06143188476562
+      ],
+      "state": 3
+    },
+    "held": 3,
+    "last": [
+      -1.4912395477294922,
+      -0.29574665427207947,
+      0.09989135712385178
+    ]
+  },
+  {
+    "initial": 3,
+    "hz": 960,
+    "control": "intact",
+    "pass": false,
+    "result": null,
+    "crossings": {
+      "high-right": {
+        "timeBracket": [
+          4.482291666666667,
+          4.483333333333333
+        ],
+        "offset": [
+          -8.944667923005412e-19,
+          0.010999032060604968,
+          0.00728632191420857
+        ],
+        "velocity": [
+          -0.272591233253479,
+          -0.0005339742638170719,
+          -0.017687518149614334
+        ],
+        "angularVelocity": [
+          4.8991804122924805,
+          -8.694429397583008,
+          -40.52845001220703
+        ]
+      }
+    },
+    "laneState": 0,
+    "terminal": null,
+    "held": null,
+    "last": [
+      -0.7095325589179993,
+      0.010931545868515968,
+      0.19775035977363586
+    ]
+  },
+  {
+    "initial": 0,
+    "hz": 960,
+    "control": "approach-cut",
+    "pass": true,
+    "result": {
+      "status": "exited",
+      "component": "bit-0",
+      "output": "left",
+      "tick": 712
+    },
+    "crossings": {},
+    "laneState": null,
+    "terminal": null,
+    "held": null,
+    "last": [
+      -3.6040008068084717,
+      -369.1202697753906,
+      0.10200618952512741
+    ]
+  },
+  {
+    "initial": 1,
+    "hz": 960,
+    "control": "approach-cut",
+    "pass": true,
+    "result": {
+      "status": "exited",
+      "component": "bit-1",
+      "output": "left",
+      "tick": 1564
+    },
+    "crossings": {},
+    "laneState": null,
+    "terminal": null,
+    "held": null,
+    "last": [
+      -3.9340298175811768,
+      -333.728759765625,
+      0.2898813486099243
+    ]
+  },
+  {
+    "initial": 2,
+    "hz": 960,
+    "control": "approach-cut",
+    "pass": true,
+    "result": {
+      "status": "exited",
+      "component": "bit-0",
+      "output": "left",
+      "tick": 712
+    },
+    "crossings": {},
+    "laneState": null,
+    "terminal": null,
+    "held": null,
+    "last": [
+      -3.6040008068084717,
+      -369.1202697753906,
+      0.10200618952512741
+    ]
+  },
+  {
+    "initial": 3,
+    "hz": 960,
+    "control": "approach-cut",
+    "pass": true,
+    "result": {
+      "status": "exited",
+      "component": "bit-1",
+      "output": "right",
+      "tick": 1533
+    },
+    "crossings": {},
+    "laneState": null,
+    "terminal": null,
+    "held": null,
+    "last": [
+      4.545182704925537,
+      -335.0220947265625,
+      0.2920200824737549
+    ]
+  },
+  {
+    "initial": 0,
+    "hz": 960,
+    "control": "floor-cut",
+    "pass": true,
+    "result": {
+      "status": "escaped",
+      "component": "collector",
+      "output": null,
+      "tick": 1189
+    },
+    "crossings": {
+      "low": {
+        "timeBracket": [
+          1.0864583333333333,
+          1.0875
+        ],
+        "offset": [
+          -1.4094628242311558e-18,
+          0.010882425502191281,
+          0.01202227716458583
+        ],
+        "velocity": [
+          -1.1641185283660889,
+          -2.9103830456733704e-11,
+          0.00009869518544292077
+        ],
+        "angularVelocity": [
+          -0.562843918800354,
+          7.503753662109375,
+          44.311798095703125
+        ]
+      }
+    },
+    "laneState": 1,
+    "terminal": null,
+    "held": null,
+    "last": [
+      -8.911078453063965,
+      -355.3460693359375,
+      0.10266418755054474
+    ]
+  },
+  {
+    "initial": 1,
+    "hz": 960,
+    "control": "floor-cut",
+    "pass": true,
+    "result": {
+      "status": "escaped",
+      "component": "collector",
+      "output": null,
+      "tick": 2529
+    },
+    "crossings": {
+      "high-left": {
+        "timeBracket": [
+          2.482291666666667,
+          2.4833333333333334
+        ],
+        "offset": [
+          -1.734723475976807e-18,
+          0.010926631279289722,
+          0.014344534218531291
+        ],
+        "velocity": [
+          -0.5583065748214722,
+          3.2741809263825417e-11,
+          0.0054685696959495544
+        ],
+        "angularVelocity": [
+          1.6972410678863525,
+          1.4113826751708984,
+          49.52873992919922
+        ]
+      }
+    },
+    "laneState": 2,
+    "terminal": null,
+    "held": null,
+    "last": [
+      -4.255312442779541,
+      -299.40362548828125,
+      0.32318007946014404
+    ]
+  },
+  {
+    "initial": 2,
+    "hz": 960,
+    "control": "floor-cut",
+    "pass": true,
+    "result": {
+      "status": "escaped",
+      "component": "collector",
+      "output": null,
+      "tick": 1189
+    },
+    "crossings": {
+      "low": {
+        "timeBracket": [
+          1.0864583333333333,
+          1.0875
+        ],
+        "offset": [
+          -1.4094628242311558e-18,
+          0.010882425502191281,
+          0.01202227716458583
+        ],
+        "velocity": [
+          -1.1641185283660889,
+          -2.9103830456733704e-11,
+          0.00009869518544292077
+        ],
+        "angularVelocity": [
+          -0.562843918800354,
+          7.503753662109375,
+          44.311798095703125
+        ]
+      }
+    },
+    "laneState": 3,
+    "terminal": null,
+    "held": null,
+    "last": [
+      -8.911078453063965,
+      -355.3460693359375,
+      0.10266418755054474
+    ]
+  },
+  {
+    "initial": 3,
+    "hz": 960,
+    "control": "floor-cut",
+    "pass": true,
+    "result": {
+      "status": "escaped",
+      "component": "collector",
+      "output": null,
+      "tick": 4449
+    },
+    "crossings": {
+      "high-right": {
+        "timeBracket": [
+          4.482291666666667,
+          4.483333333333333
+        ],
+        "offset": [
+          -8.944667923005412e-19,
+          0.010927723720669746,
+          0.0072872922455307805
+        ],
+        "velocity": [
+          -0.28212329745292664,
+          2.546585164964199e-11,
+          -0.018210340291261673
+        ],
+        "angularVelocity": [
+          5.017299652099609,
+          -8.707130432128906,
+          -41.58148193359375
+        ]
+      }
+    },
+    "laneState": 0,
+    "terminal": null,
+    "held": null,
+    "last": [
+      -2.1056900024414062,
+      -219.2473907470703,
+      0.28074538707733154
+    ]
+  },
+  {
+    "initial": 0,
+    "hz": 1920,
+    "control": "intact",
+    "pass": false,
+    "result": {
+      "status": "exited",
+      "component": "collector",
+      "output": "out",
+      "tick": 3883
+    },
+    "crossings": {
+      "low": {
+        "timeBracket": [
+          1.0614583333333334,
+          1.0619791666666667
+        ],
+        "offset": [
+          -1.5043305143236374e-18,
+          0.01106555762396936,
+          0.012240844724331354
+        ],
+        "velocity": [
+          -1.1556613445281982,
+          0.11562053114175797,
+          0.0008595949620939791
+        ],
+        "angularVelocity": [
+          2.6538212299346924,
+          7.010585784912109,
+          49.45477294921875
+        ]
+      }
+    },
+    "laneState": 1,
+    "terminal": null,
+    "held": null,
+    "last": [
+      -8.298539161682129,
+      -317.87725830078125,
+      0.1090000718832016
+    ]
+  },
+  {
+    "initial": 1,
+    "hz": 1920,
+    "control": "intact",
+    "pass": false,
+    "result": {
+      "status": "exited",
+      "component": "collector",
+      "output": "out",
+      "tick": 8760
+    },
+    "crossings": {
+      "high-left": {
+        "timeBracket": [
+          2.428125,
+          2.4286458333333334
+        ],
+        "offset": [
+          -1.7618285302889447e-18,
+          0.011046940527324169,
+          0.014418758788666207
+        ],
+        "velocity": [
+          -0.5285259485244751,
+          0.03601360693573952,
+          0.010429994203150272
+        ],
+        "angularVelocity": [
+          1.3779475688934326,
+          -0.8432044982910156,
+          47.85525131225586
+        ]
+      }
+    },
+    "laneState": 2,
+    "terminal": null,
+    "held": null,
+    "last": [
+      -3.8809010982513428,
+      -216.15306091308594,
+      0.07099975645542145
+    ]
+  },
+  {
+    "initial": 2,
+    "hz": 1920,
+    "control": "intact",
+    "pass": false,
+    "result": {
+      "status": "exited",
+      "component": "collector",
+      "output": "out",
+      "tick": 3883
+    },
+    "crossings": {
+      "low": {
+        "timeBracket": [
+          1.0614583333333334,
+          1.0619791666666667
+        ],
+        "offset": [
+          -1.5043305143236374e-18,
+          0.01106555762396936,
+          0.012240844724331354
+        ],
+        "velocity": [
+          -1.1556613445281982,
+          0.11562053114175797,
+          0.0008595949620939791
+        ],
+        "angularVelocity": [
+          2.6538212299346924,
+          7.010585784912109,
+          49.45477294921875
+        ]
+      }
+    },
+    "laneState": 3,
+    "terminal": null,
+    "held": null,
+    "last": [
+      -8.298539161682129,
+      -317.87725830078125,
+      0.1090000718832016
+    ]
+  },
+  {
+    "initial": 3,
+    "hz": 1920,
+    "control": "intact",
+    "pass": false,
+    "result": null,
+    "crossings": {
+      "high-right": {
+        "timeBracket": [
+          4.183854166666666,
+          4.184375
+        ],
+        "offset": [
+          -1.2197274440461925e-18,
+          0.010999503539826273,
+          0.009997570478831734
+        ],
+        "velocity": [
+          -0.29899582266807556,
+          -0.0026566628366708755,
+          -0.014939460903406143
+        ],
+        "angularVelocity": [
+          6.8097429275512695,
+          -10.018760681152344,
+          -44.57806396484375
+        ]
+      }
+    },
+    "laneState": 0,
+    "terminal": null,
+    "held": null,
+    "last": [
+      -0.6918859481811523,
+      0.010933193378150463,
+      0.100304514169693
+    ]
+  },
+  {
+    "initial": 0,
+    "hz": 1920,
+    "control": "approach-cut",
+    "pass": true,
+    "result": {
+      "status": "exited",
+      "component": "bit-0",
+      "output": "left",
+      "tick": 1403
+    },
+    "crossings": {},
+    "laneState": null,
+    "terminal": null,
+    "held": null,
+    "last": [
+      -4.008393287658691,
+      -369.72784423828125,
+      0.1124168336391449
+    ]
+  },
+  {
+    "initial": 1,
+    "hz": 1920,
+    "control": "approach-cut",
+    "pass": true,
+    "result": {
+      "status": "exited",
+      "component": "bit-1",
+      "output": "left",
+      "tick": 2971
+    },
+    "crossings": {},
+    "laneState": null,
+    "terminal": null,
+    "held": null,
+    "last": [
+      -3.8210690021514893,
+      -337.0187683105469,
+      0.2965667247772217
+    ]
+  },
+  {
+    "initial": 2,
+    "hz": 1920,
+    "control": "approach-cut",
+    "pass": true,
+    "result": {
+      "status": "exited",
+      "component": "bit-0",
+      "output": "left",
+      "tick": 1403
+    },
+    "crossings": {},
+    "laneState": null,
+    "terminal": null,
+    "held": null,
+    "last": [
+      -4.008393287658691,
+      -369.72784423828125,
+      0.1124168336391449
+    ]
+  },
+  {
+    "initial": 3,
+    "hz": 1920,
+    "control": "approach-cut",
+    "pass": true,
+    "result": {
+      "status": "exited",
+      "component": "bit-1",
+      "output": "right",
+      "tick": 2903
+    },
+    "crossings": {},
+    "laneState": null,
+    "terminal": null,
+    "held": null,
+    "last": [
+      4.877720355987549,
+      -338.46905517578125,
+      0.3017065227031708
+    ]
+  },
+  {
+    "initial": 0,
+    "hz": 1920,
+    "control": "floor-cut",
+    "pass": true,
+    "result": {
+      "status": "escaped",
+      "component": "collector",
+      "output": null,
+      "tick": 2329
+    },
+    "crossings": {
+      "low": {
+        "timeBracket": [
+          1.0614583333333334,
+          1.0619791666666667
+        ],
+        "offset": [
+          -1.5043305143236374e-18,
+          0.010970369820632127,
+          0.012240555233855857
+        ],
+        "velocity": [
+          -1.183963418006897,
+          -1.4551915228366852e-11,
+          0.0004573086625896394
+        ],
+        "angularVelocity": [
+          2.744816303253174,
+          6.999809265136719,
+          46.48860549926758
+        ]
+      }
+    },
+    "laneState": 1,
+    "terminal": null,
+    "held": null,
+    "last": [
+      -9.057929992675781,
+      -356.2335205078125,
+      0.10595491528511047
+    ]
+  },
+  {
+    "initial": 1,
+    "hz": 1920,
+    "control": "floor-cut",
+    "pass": true,
+    "result": {
+      "status": "escaped",
+      "component": "collector",
+      "output": null,
+      "tick": 4953
+    },
+    "crossings": {
+      "high-left": {
+        "timeBracket": [
+          2.428125,
+          2.4286458333333334
+        ],
+        "offset": [
+          -1.7753810574450135e-18,
+          0.010929304175078869,
+          0.014406858228790011
+        ],
+        "velocity": [
+          -0.5412400364875793,
+          1.2732925824820995e-11,
+          0.005480276420712471
+        ],
+        "angularVelocity": [
+          2.4938671588897705,
+          -0.9997196197509766,
+          46.95634078979492
+        ]
+      }
+    },
+    "laneState": 2,
+    "terminal": null,
+    "held": null,
+    "last": [
+      -4.140202045440674,
+      -301.6651611328125,
+      0.3232939541339874
+    ]
+  },
+  {
+    "initial": 2,
+    "hz": 1920,
+    "control": "floor-cut",
+    "pass": true,
+    "result": {
+      "status": "escaped",
+      "component": "collector",
+      "output": null,
+      "tick": 2329
+    },
+    "crossings": {
+      "low": {
+        "timeBracket": [
+          1.0614583333333334,
+          1.0619791666666667
+        ],
+        "offset": [
+          -1.5043305143236374e-18,
+          0.010970369820632127,
+          0.012240555233855857
+        ],
+        "velocity": [
+          -1.183963418006897,
+          -1.4551915228366852e-11,
+          0.0004573086625896394
+        ],
+        "angularVelocity": [
+          2.744816303253174,
+          6.999809265136719,
+          46.48860549926758
+        ]
+      }
+    },
+    "laneState": 3,
+    "terminal": null,
+    "held": null,
+    "last": [
+      -9.057929992675781,
+      -356.2335205078125,
+      0.10595491528511047
+    ]
+  },
+  {
+    "initial": 3,
+    "hz": 1920,
+    "control": "floor-cut",
+    "pass": true,
+    "result": {
+      "status": "escaped",
+      "component": "collector",
+      "output": null,
+      "tick": 8323
+    },
+    "crossings": {
+      "high-right": {
+        "timeBracket": [
+          4.183854166666666,
+          4.184375
+        ],
+        "offset": [
+          -1.2197274440461925e-18,
+          0.010929913260042667,
+          0.009998969185565245
+        ],
+        "velocity": [
+          -0.30763277411460876,
+          -0.0000013555854820879176,
+          -0.015380274504423141
+        ],
+        "angularVelocity": [
+          6.9260454177856445,
+          -10.034021377563477,
+          -45.48548889160156
+        ]
+      }
+    },
+    "laneState": 0,
+    "terminal": null,
+    "held": null,
+    "last": [
+      -2.306529998779297,
+      -231.31971740722656,
+      0.3008144199848175
+    ]
+  }
+]
