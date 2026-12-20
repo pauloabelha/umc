@@ -1,0 +1,139 @@
+{
+  "thirdInM": [
+    -0.25398092591762544,
+    0.0019776112031936605,
+    0.8820000000000001
+  ],
+  "fourthInM": [
+    -0.25771667683124544,
+    0.06159807728648185,
+    1.0830000000000002
+  ],
+  "fourthOutM": [
+    -0.25771667683124544,
+    0.12159807728648185,
+    1.2630000000000001
+  ],
+  "fourthOutUnitHeading": [
+    0,
+    0,
+    1
+  ],
+  "readerLaunchCOMM": [
+    0.09,
+    0.073,
+    0.005
+  ],
+  "readerHeading": [
+    0,
+    0,
+    1
+  ],
+  "trials": [
+    {
+      "shiftMM": [
+        0,
+        0,
+        0
+      ],
+      "limiting": {
+        "id": "fourth/in-floor",
+        "signedAxisGapMM": 0.049353965104151354
+      },
+      "penetrating": []
+    },
+    {
+      "shiftMM": [
+        -0.5,
+        0,
+        0
+      ],
+      "limiting": {
+        "id": "fourth/in-floor",
+        "signedAxisGapMM": 0.049353965104151354
+      },
+      "penetrating": []
+    },
+    {
+      "shiftMM": [
+        0.5,
+        0,
+        0
+      ],
+      "limiting": {
+        "id": "fourth/in-floor",
+        "signedAxisGapMM": 0.049353965104151354
+      },
+      "penetrating": []
+    },
+    {
+      "shiftMM": [
+        0,
+        -0.5,
+        0
+      ],
+      "limiting": {
+        "id": "fourth/in-floor",
+        "signedAxisGapMM": -0.04016082160866741
+      },
+      "penetrating": [
+        {
+          "id": "fourth/in-floor",
+          "signedAxisGapMM": -0.04016082160866741
+        }
+      ]
+    },
+    {
+      "shiftMM": [
+        0,
+        0.5,
+        0
+      ],
+      "limiting": {
+        "id": "third/out-floor",
+        "signedAxisGapMM": -0.040160821608736796
+      },
+      "penetrating": [
+        {
+          "id": "third/out-floor",
+          "signedAxisGapMM": -0.040160821608736796
+        }
+      ]
+    },
+    {
+      "shiftMM": [
+        0,
+        0,
+        -0.5
+      ],
+      "limiting": {
+        "id": "third/out-floor",
+        "signedAxisGapMM": -0.4425678812898237
+      },
+      "penetrating": [
+        {
+          "id": "third/out-floor",
+          "signedAxisGapMM": -0.4425678812898237
+        }
+      ]
+    },
+    {
+      "shiftMM": [
+        0,
+        0,
+        0.5
+      ],
+      "limiting": {
+        "id": "fourth/in-floor",
+        "signedAxisGapMM": -0.44256788128975433
+      },
+      "penetrating": [
+        {
+          "id": "fourth/in-floor",
+          "signedAxisGapMM": -0.44256788128975433
+        }
+      ]
+    }
+  ],
+  "pass": false
+}

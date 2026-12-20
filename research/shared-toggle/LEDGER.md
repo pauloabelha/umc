@@ -680,3 +680,13 @@ one while the matched old zero continues. It costs 188 literal sites,
 564 wires and 148–308 transits per request. The first destructive-read
 and observer failures remain archived. This is one fixed operation in
 the ideal graph, not a programmable core or a collision run.
+
+## Forty-fifth cycle: another identical lift does not fix assembly tolerance
+
+[Static fourth-stage replay](fourth-return-preflight/README.md) matches
+the frozen receipt. The translated outlet gains geometric height but
+the old plate has only 0.04935 mm nominal clearance. Four of six
+±0.50 mm axial plate placements overlap a neighboring floor, up to
+0.44257 mm. No loaded run or return was attempted. The assembly
+does not qualify; use a different seating mechanism or lift rather
+than reporting the nominal elevation as a closed route.

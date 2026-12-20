@@ -1,0 +1,35 @@
+import {ferry} from './src/components/ferry.js';
+import {yawVector,yawRotation,multiply} from './src/geometry/transforms.js';
+const a=[-.24650942409038544,-.11726332096338272,.48], b=[-.25024517500400545,-.05764285488009453,.6598314750194549], yaw=-Math.PI/2;
+const mount=(origin,id)=>ferry().physical(id).bodies.filter(x=>x.motion==='fixed').map(x=>({...x,position:yawVector(x.position,yaw).map((v,i)=>v+origin[i]),rotation:multiply(yawRotation(yaw),x.rotation)}));
+const dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0);
+const cross=([a,b,c],[x,y,z])=>[b*z-c*y,c*x-a*z,a*y-b*x];
+const basis=q=>[0,1,2].map(i=>{
+ const t=[0,0,0,0]; t[i]=1;
+ return multiply(multiply(q,t),q.map((v,j)=>j===3?v:-v)).slice(0,3);
+});
+
+import {vertices as reference,faces} from './bridge.mjs';
+const b2=[b[0],b[1],.681], sub=(a,b)=>a.map((v,i)=>v-b[i]);
+let vertices=reference;
+const axes=faces.map(([a,b,c])=>cross(sub(vertices[b],vertices[a]),sub(vertices[c],vertices[a])));
+const edges=faces.flatMap(f=>f.map((q,i)=>sub(vertices[q],vertices[f[(i+1)%4]])));
+function gap(x){
+ const u=basis(x.rotation), nns=u.concat(axes,edges.flatMap(e=>u.map(k=>cross(e,k))));
+ const rad=(n)=>u.reduce((s,d,i)=>s+x.shape.size[i]*Math.abs(dot(d,n))/2,0);
+ return Math.max(...nns.filter(n=>Math.hypot(...n)>1e-10).map(n=>{
+  const a=Math.hypot(...n);n=n.map(v=>v/a); const p=vertices.map(v=>dot(v,n)),c=dot(x.position,n),r=rad(n);
+  return Math.max(c-r-Math.max(...p),Math.min(...p)-c-r);
+ }))*1000;
+}
+const delta=b2.map((v,i)=>v-a[i]);
+const third=b2.map((v,i)=>v+delta[i]), fourth=third.map((v,i)=>v+delta[i]);
+const parts=[...mount(third,'third'),...mount(fourth,'fourth')];
+const shifts=[[0,0,0],...[0,1,2].flatMap(d=>[-.0005,.0005].map(s=>[0,1,2].map(i=>i===d?s:0)))];
+const trials=shifts.map(shift=>{
+  vertices=reference.map(p=>p.map((v,i)=>v+2*delta[i]+shift[i]));
+  const byGap=parts.map(x=>({id:x.id,signedAxisGapMM:gap(x)})).sort((a,b)=>a.signedAxisGapMM-b.signedAxisGapMM);
+  return {shiftMM:shift.map(x=>1000*x),limiting:byGap[0],penetrating:byGap.filter(x=>x.signedAxisGapMM<0)};
+});
+const out=fourth.map((v,i)=>v+[0,.06,.18][i]);
+console.log(JSON.stringify({thirdInM:third,fourthInM:fourth,fourthOutM:out,fourthOutUnitHeading:[0,0,1],readerLaunchCOMM:[.09,.073,.005],readerHeading:[0,0,1],trials,pass:trials.every(t=>t.limiting.signedAxisGapMM>0)},null,2));

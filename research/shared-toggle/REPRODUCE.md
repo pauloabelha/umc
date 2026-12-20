@@ -64,3 +64,5 @@ and [solid/absent/sensor replays](tandem-plate-contact/README.md).
 [Ideal addressed read, shared continuation and same-address write-back](addressed-writeback/README.md).
 
 [Conditional addressed write and causal old-value capture cut](conditional-writeback/README.md).
+
+[Fourth-stage nominal geometry and failed assembly tolerance](fourth-return-preflight/README.md).
