@@ -17,9 +17,12 @@ reference path and `idealBoardResult` uses the ideal board refinement
 to reach its actual halt port and recover the two outputs. The width
 witness accounts for every CM2 instruction, including trampolines.
 
-The source here is already a numbered counter graph. This result
-does not enumerate the FRACTRAN controller, verify the fixed universal
-tape input/output encoding, or establish a mechanical embedding.
+The primary bridge takes an already-numbered counter graph. In
+`WorkedFraction.lean` the verified enumeration of the concrete
+`[1/2]` controller produces a 60-instruction program, and the ideal
+board is proved to halt with exactly `[3,0]` from `[12,0]`.
+This is not yet a fixed universal tape input/output encoding or a
+mechanical embedding.
 
 With Lean 4.24.0, run `lake build`. The proof audit uses only standard
 axioms and no native checker.

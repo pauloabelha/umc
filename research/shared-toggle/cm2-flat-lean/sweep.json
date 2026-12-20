@@ -1,0 +1,10 @@
+{
+  "runs": 2556,
+  "checkpoints": 8914,
+  "halt": 2174,
+  "capacity": 334,
+  "bounded": 48,
+  "zero": 2254,
+  "positive": 2742,
+  "inc": 1362
+}

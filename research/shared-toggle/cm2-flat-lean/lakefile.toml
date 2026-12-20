@@ -1,0 +1,10 @@
+name = "UMCCM2Flat"
+version = "0.1.0"
+defaultTargets = ["DispatcherObserve", "FlatWitness"]
+[[require]]
+name = "UMCCM2Dispatch"
+path = "../cm2-dispatch-lean"
+[[lean_lib]]
+name = "DispatcherObserve"
+[[lean_lib]]
+name = "FlatWitness"

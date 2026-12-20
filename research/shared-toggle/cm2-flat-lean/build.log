@@ -1,0 +1,52 @@
+✔ [8/22] Built TagWiring (447ms)
+ℹ [9/22] Built ThreeBlind (1.2s)
+info: ThreeBlind.lean:108:0: 'UMCFormal.ThreeBlind.transition' does not depend on any axioms
+info: ThreeBlind.lean:109:0: 'UMCFormal.ThreeBlind.noEarlyExit' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10/22] Built CounterLimbs (1.3s)
+info: CounterLimbs.lean:282:0: 'UMC.CounterLimbs.literalRipple' depends on axioms: [propext, Quot.sound]
+info: CounterLimbs.lean:283:0: 'UMC.CounterLimbs.successor' depends on axioms: [propext, Quot.sound]
+info: CounterLimbs.lean:284:0: 'UMC.CounterLimbs.predecessor' depends on axioms: [propext, Quot.sound]
+info: CounterLimbs.lean:285:0: 'UMC.CounterLimbs.incEdge_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CounterLimbs.lean:286:0: 'UMC.CounterLimbs.decEdge_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CounterLimbs.lean:287:0: 'UMC.CounterLimbs.noEarlyExit' depends on axioms: [propext]
+info: CounterLimbs.lean:288:0: 'UMC.CounterLimbs.zeroRollback' depends on axioms: [propext, Quot.sound]
+info: CounterLimbs.lean:289:0: 'UMC.CounterLimbs.ordinaryExtension' depends on axioms: [propext]
+info: CounterLimbs.lean:290:0: 'UMC.CounterLimbs.inBoundsInc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CounterLimbs.lean:291:0: 'UMC.CounterLimbs.positiveDec' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [11/22] Built CounterTagged (691ms)
+info: CounterTagged.lean:239:0: 'UMC.CounterTagged.bankSegment' depends on axioms: [propext]
+info: CounterTagged.lean:240:0: 'UMC.CounterTagged.tagSegment' depends on axioms: [propext]
+info: CounterTagged.lean:241:0: 'UMC.CounterTagged.increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CounterTagged.lean:242:0: 'UMC.CounterTagged.decrement' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CounterTagged.lean:243:0: 'UMC.CounterTagged.overflow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CounterTagged.lean:244:0: 'UMC.CounterTagged.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CounterTagged.lean:245:0: 'UMC.CounterTagged.noEarlyOutput' depends on axioms: [propext]
+ℹ [12/22] Built CallerTag (1.8s)
+info: CallerTag.lean:104:0: 'UMC.CallerTag.transition' does not depend on any axioms
+info: CallerTag.lean:105:0: 'UMC.CallerTag.armUnmarked' does not depend on any axioms
+info: CallerTag.lean:106:0: 'UMC.CallerTag.probeUnarmed' does not depend on any axioms
+info: CallerTag.lean:107:0: 'UMC.CallerTag.clearArmed' does not depend on any axioms
+✔ [13/22] Built TaggedTrace (348ms)
+✔ [14/22] Built CounterDispatch (935ms)
+ℹ [15/22] Built Scan (708ms)
+info: Scan.lean:131:0: 'UMC.CallerScan.segment' depends on axioms: [propext]
+info: Scan.lean:132:0: 'UMC.CallerScan.firstMark' depends on axioms: [propext, Quot.sound]
+info: Scan.lean:133:0: 'UMC.CallerScan.allClear' depends on axioms: [propext, Quot.sound]
+info: Scan.lean:134:0: 'UMC.CallerScan.noEarlierReturn' depends on axioms: [propext]
+✔ [16/22] Built CM2Dispatch (887ms)
+✔ [17/22] Built DispatcherObserve (392ms)
+ℹ [19/22] Built Checkpoint (3.9s)
+info: Checkpoint.lean:180:0: 'UMC.CM2Dispatch.returningStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Checkpoint.lean:181:0: 'UMC.CM2Dispatch.incInstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Checkpoint.lean:182:0: 'UMC.CM2Dispatch.decInstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Checkpoint.lean:183:0: 'UMC.CM2Dispatch.zeroInstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Checkpoint.lean:184:0: 'UMC.CM2Dispatch.capacityInstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Checkpoint.lean:185:0: 'UMC.CM2Dispatch.noEarlierCheckpoint' depends on axioms: [propext]
+ℹ [20/22] Built Example (1.4s)
+info: Example.lean:33:0: 'UMC.CM2Dispatch.aaB_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [21/22] Built FlatWitness (1.9s)
+info: FlatWitness.lean:419:0: 'UMC.CM2Flat.exact0' does not depend on any axioms
+info: FlatWitness.lean:420:0: 'UMC.CM2Flat.exact1' does not depend on any axioms
+info: FlatWitness.lean:421:0: 'UMC.CM2Flat.exact2' does not depend on any axioms
+info: FlatWitness.lean:422:0: 'UMC.CM2Dispatch.aaB_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (22 jobs).

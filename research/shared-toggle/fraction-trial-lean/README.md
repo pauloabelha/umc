@@ -40,3 +40,19 @@ physical headroom or hardware feasibility.
 
 With Lean 4.24.0, run `lake build` in this directory. The reported
 theorems use standard Lean axioms only, with no native checker.
+
+## The finite controller
+
+`FractionLayout.lean` gives the nested controller symbolic INC, DEC or
+connector instructions and enumerates their ports in a finite table.
+For a table passing the static closure check, `targetFinite` connects
+source steps to a flat CM2 program. The certificate checks labeled
+destinations when compiling, not while the registers run. `checkAll` proves that it passes for every finite positive fraction
+list. The theorem classifying terminal labels distinguishes halt from
+fault; a full reflected-halt theorem still needs to rule out fault from
+canonical input.
+
+For the concrete program `[1/2]`, the target has 60 instructions.
+From register word `[12,0]` its first exact halt is at tick 211 with
+`[3,0]`; the earlier ticks remain within executable code. This witness
+does not exercise universal tape input encoding.

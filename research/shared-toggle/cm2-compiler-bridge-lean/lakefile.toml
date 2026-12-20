@@ -1,6 +1,6 @@
 name = "UMCCM2CompilerBridge"
 version = "0.1.0"
-defaultTargets = ["CompilerBridge"]
+defaultTargets = ["CompilerBridge", "WorkedFraction"]
 [[require]]
 name = "UMCFractionTrial"
 path = "../fraction-trial-lean"
@@ -9,3 +9,6 @@ name = "UMCCM2Refinement"
 path = "../cm2-refinement-lean"
 [[lean_lib]]
 name = "CompilerBridge"
+
+[[lean_lib]]
+name = "WorkedFraction"

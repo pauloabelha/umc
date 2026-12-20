@@ -1,6 +1,6 @@
 name = "UMCFractionTrial"
 version = "0.1.0"
-defaultTargets = ["FractionTrial", "FractionPriority", "CM2Lower"]
+defaultTargets = ["FractionTrial", "FractionPriority", "CM2Lower", "FractionLayout"]
 [[lean_lib]]
 name = "FractionTrial"
 
@@ -9,3 +9,6 @@ name = "FractionPriority"
 
 [[lean_lib]]
 name = "CM2Lower"
+
+[[lean_lib]]
+name = "FractionLayout"

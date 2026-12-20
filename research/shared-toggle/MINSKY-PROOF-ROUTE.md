@@ -92,9 +92,12 @@ control connections. The ordered scan now proves first-match selection,
 non-erasing halt and output reflection for finite FRACTRAN programs.
 A [checked lowering and bridge](cm2-compiler-bridge-lean/README.md)
 compile any already-numbered counter graph to a linear CM2 list
-and carry its finite halting output to the ideal board. Enumerating
-the nested FRACTRAN controller into that graph, and the fixed universal
-tape encoding above the controller, remain separate.
+and carry its finite halting output to the ideal board. The nested FRACTRAN controller is now [enumerated](fraction-trial-lean/FractionLayout.lean)
+with a closure theorem for every finite positive fraction list. The
+[worked half-program](cm2-compiler-bridge-lean/WorkedFraction.lean) now
+reaches the ideal board’s halt with decoded result 3 from input 12.
+The general reflected halt still has to exclude the fault address; the
+fixed universal tape encoding remains separately unproved.
 
 For fixedness, start with a [verified fixed universal tape interpreter][univ].
 Its canonical input includes both the source machine description and
