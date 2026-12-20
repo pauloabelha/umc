@@ -337,3 +337,19 @@ continuations plus Halt, not two control ports and a binary symbol.
   the spherical extractor on the delivered assembly. Next compare a
   mechanically cam-opened support with passive closure rather than
   more arbitrary shifts of the sphere. [Joint test](mechanics/outlet-extractor/README.md).
+
+## Twenty-third cycle: cost challenger and a failed empty actuation gate
+- Replace logical replicas with two **proposed** mechanically coupled
+  shaft detents. Direct indexed high/low routing matches all 132
+  prior cases and seven inlet cuts. This still requires 21 keyed
+  selector positions, 10 separately addressed actuator stations,
+  and 52 routed outputs per cell, with 2–4 ideal bank contacts.
+  The fixed-width and shaft estimates are not a proven layout.
+  Does not yet demonstrate remote read, unloaded flip, torsion margin,
+  reliable joints, crossed paths or a kit. [Cost decomposition](coupled-bank-cost/README.md).
+- A genuinely pivoting lip, passively held and opened only by a
+  fixed cam, fails the **empty** fixture gate. At all three rates,
+  unintended contact and only 0.051–0.058 rad opening vs ≥0.25.
+  Sensor controls stay closed. No trial with a marble was admitted.
+  [The six cases](mechanics/cam-lip/README.md) count as a failed
+  candidate, not a valid release.

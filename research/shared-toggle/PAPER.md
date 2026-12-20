@@ -195,3 +195,12 @@ the correct-density marble succeeded through arrival, flip and extractor
 contact, but none of 54 balls left the pocket. These two results identify
 different remaining barriers: cost of a verified logical family and
 completion of the mechanical cycle.
+
+Mechanically coupling addresses rather than duplicating storage is a
+distinct proposal, not a reduction to two total physical parts. The
+same cell table can be expressed with two shared shaft detents, 21
+selector stations, 10 actuator stations and 52 logical output routes.
+The route-level behavior agrees, but this proposal transfers the burden
+to synchronized mechanics, actuation margin and spatial routing.
+A separated two-station shared-shaft experiment is needed before the
+part count means anything physically.
