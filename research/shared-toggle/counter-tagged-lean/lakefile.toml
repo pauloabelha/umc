@@ -1,0 +1,15 @@
+name = "UMCCounterTagged"
+version = "0.1.0"
+defaultTargets = ["CounterTagged", "TraceCheck"]
+[[require]]
+name = "UMCCounterLimbs"
+path = "../counter-limb-lean"
+[[require]]
+name = "UMCThreeBlind"
+path = "../lean/three-blind"
+[[lean_lib]]
+name = "CounterTagged"
+[[lean_lib]]
+name = "TaggedTrace"
+[[lean_lib]]
+name = "TraceCheck"
