@@ -40,8 +40,9 @@ port. Capacity exhaustion has its own port and is not a halt.
    Neither the simulator nor the proof may supply that identity from an
    external instruction scheduler.
    The [caller tag and its scan](counter-caller-tag-lean/README.md)
-   are checked separately; wiring those scans to arbitrary instruction
-   continuations is the remaining integration step.
+   are checked separately. The [general dispatcher](cm2-dispatch-lean/README.md)
+   now wires those scans to the instruction-specific continuations of
+   any finite CM2 program in the ideal connector model.
 
 For the full board theorem, relate an instruction checkpoint to the
 reference program counter and the two decoded integers. Each reference
@@ -51,6 +52,14 @@ temporary marks ready for reuse. State a separate capacity case, prove
 prefix preservation when high zero limbs are added, and check initialization,
 halt, and output. An arbitrary-width verified bank is not a proof of this
 whole-board theorem.
+
+The [finite-run refinement](cm2-refinement-lean/README.md) now supplies
+that statement for the ideal connector model: a supplied finite
+halting CM2 trace fits some width, and the ideal board returns both
+registers. A wider zero-extended board has the same ordinary decoded
+checkpoints, not necessarily the same number of local transits. A
+standalone flattened circuit and mechanical embedding of the general
+dispatcher have not yet been validated.
 
 ## The source side: preserve the result
 

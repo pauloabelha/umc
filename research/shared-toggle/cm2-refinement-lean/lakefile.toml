@@ -1,0 +1,8 @@
+name = "UMCCM2Refinement"
+version = "0.1.0"
+defaultTargets = ["CM2Refinement"]
+[[require]]
+name = "UMCCM2Dispatch"
+path = "../cm2-dispatch-lean"
+[[lean_lib]]
+name = "CM2Refinement"
