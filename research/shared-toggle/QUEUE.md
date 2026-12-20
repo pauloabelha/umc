@@ -80,3 +80,10 @@ The [annular seat](datum-attachment/README.md) intersects the discharge
 floor throughout modeled tolerance. A lobed or side-supported mount
 needs a real connection to the frame and an audited loaded transition
 envelope, not just removal of the offending witness.
+
+The [linked program now halts](linked-halt/README.md) in the pinned
+table and distinguishes capacity. Next audit the output decoder and
+finite-prefix theorem against the concrete terminal trace. A
+[right-first macro](left-instruction/README.md) supports an isolated
+left move; mixed direction still needs an actual block exchange or
+a different fixed-order macro, not a label substitution.

@@ -106,3 +106,7 @@ and [solid/absent/sensor replays](tandem-plate-contact/README.md).
 [Fixed two-instruction fixture and continuation swap](linked-writes/README.md).
 
 [Annular bearing-seat static failure and observer](datum-attachment/README.md).
+
+[Leftward move under explicit right-first encoding: oracle and Lean](left-instruction/README.md).
+
+[Actual linked halt and capacity control, archived capped encoding](linked-halt/README.md).

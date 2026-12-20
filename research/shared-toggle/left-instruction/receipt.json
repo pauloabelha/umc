@@ -1,0 +1,1 @@
+{"cases": 256, "min_queue": 3, "negative": {"expected": [0, 0, 1], "left": 1, "right": 0, "wrong": [2, 0, 0]}, "parities": [0, 1]}

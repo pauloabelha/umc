@@ -904,3 +904,24 @@ has positive-volume overlap with the real modeled discharge floor
 throughout the translation cube. Removing its upper sector only
 removes one witness. No valid material load path or dynamic handoff
 is established.
+
+## Sixty-sixth cycle: leftward motion requires an orientation boundary
+
+[Right-first source representation](left-instruction/README.md) matches
+an independent binary-tape oracle on 256 inputs and Lean proves
+write-zero/left for both read parities at arbitrary size. The fixed
+counterexample (left,right)=(1,0) shows that nominal right-first
+decoding cannot be omitted. Alias-only exits do not swap the two
+variable-length blocks, so a mixed-direction program is still open.
+
+## Sixty-seventh cycle: a linked program reaches actual halt
+
+[Linked terminal experiment](linked-halt/README.md) preserves two caps
+at 60 million table steps under the original inscription. A second,
+prospectively frozen inscription changes alphabet order, not the
+source productions, inputs, acceptance gate or budget. The same
+program stops at the undefined q3/0 transition on both inputs,
+decoding distinct outputs in 20,117,359 and 29,637,774 table moves.
+With only the initial cells allocated, the control reaches capacity,
+not halt. Finite observer-verified table result; no marble execution
+or general initialization, halt, or decoding proof.

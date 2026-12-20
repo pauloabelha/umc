@@ -1,0 +1,2 @@
+'MinskyParity.leftZeroEven' depends on axioms: [propext, Quot.sound]
+'MinskyParity.leftZeroOdd' depends on axioms: [propext, Quot.sound]

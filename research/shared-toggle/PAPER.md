@@ -355,3 +355,14 @@ encoding exchanges the selected instruction on the same input. The
 pinned 7×4 table agrees with the literal source at 39 positive
 checkpoints. These are finite runs bounded by second re-entry; no
 halting or universality theorem follows.
+
+A [terminal extension](linked-halt/README.md) tests the same linked
+writes with real halt, finite-capacity control, and distinct decoded
+outputs. The first alphabet order exhausted the experimental step
+allowance; a prospectively frozen order placing terminal symbols first
+reaches the actual undefined table entry for both inputs. Those are
+different inscriptions of one source program, not equal-cost
+realizations and not an isolation of any one code-length effect.
+Independently, [leftward motion](left-instruction/README.md) follows
+for right-first encoding, but ordinary continuation relabeling does not
+exchange the variable-length tape blocks at a direction change.
