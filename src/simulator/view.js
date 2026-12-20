@@ -147,7 +147,7 @@ export function createView(host) {
     load(description) {
       clearOutlines(); activeComponent = null;
       showCell(null);
-      activeCellSide=(description.lattice?.cellSize??0)*(description.scale??1);
+      activeCellSide=(description.physicalCellSize??description.lattice?.cellSize??0)*(description.scale??1);
       activeCell.scale.setScalar(activeCellSide);
       host.dataset.activeComponent = '';
       componentMeshes.clear(); baseMaterials.clear();
@@ -212,7 +212,7 @@ export function createView(host) {
       const box = new THREE.Box3().setFromObject(group).union(new THREE.Box3().setFromObject(decorations)), center = box.getCenter(new THREE.Vector3());
       cells.traverse(object=>{object.geometry?.dispose();object.material?.dispose();});
       cells.clear();
-      if(!box.isEmpty())cells.add(cellWireframe(box,(description.lattice?.cellSize??.06)*(description.scale??1)));
+      if(!box.isEmpty())cells.add(cellWireframe(box,(description.physicalCellSize??description.lattice?.cellSize??.06)*(description.scale??1)));
       const size = box.getSize(new THREE.Vector3()).length();
       controls.target.copy(center);
       fitWideScene=Boolean(description.cameraOffset);aspectFit=fitWideScene?Math.max(1,1.6/camera.aspect):1;

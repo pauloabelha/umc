@@ -7,6 +7,7 @@ import {multiply} from '../geometry/transforms.js';
 export async function createSession(experiment, mode, {client = gpuClient()} = {}) {
   const {instance, circuit, marble, observe} = experiment;
   if (mode !== 'semantic' && !circuit.physicalSupported) throw new Error('This lattice prototype supports semantic execution only; its physical mechanism is not implemented');
+  if(experiment.entry.modes&&!experiment.entry.modes.includes(mode)) throw new Error('Execution mode is unavailable for this experiment');
   const subdivisions = circuit.instances.some(i=>['TGate','FerryElevator'].includes(i.component.name)) ? 16 : 4;
   const timestep = Math.sqrt(circuit.scale) / (60 * subdivisions);
   let current = {id: marble.id, time: 0, position: marble.position.map(v => v * circuit.scale)};
@@ -70,7 +71,7 @@ export async function createSession(experiment, mode, {client = gpuClient()} = {
     },
     snapshot: () => structuredClone({
       current:{...current,cellSource:'physical',cell:result?null:
-        sampledCenterCell(current.position,(circuit.lattice?.cellSize??0)*circuit.scale)},
+        sampledCenterCell(current.position,(experiment.physicalCellSize??circuit.lattice?.cellSize??0)*circuit.scale)},
       result, marbles: [], nextEventTime: null,
       componentStates:componentStates()}),
     async step() {

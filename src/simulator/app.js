@@ -19,7 +19,7 @@ function readLocation() {
   const component=params.get('component');
   $('component').value=catalog.some(item=>item.id===component)?component:'closed-loop';
   const entry=catalog.find(item=>item.id===$('component').value);
-  const defaults={mode:entry?.modes?'semantic':defaultMode,scale:'1',speed:'1',playback:'follow'};
+  const defaults={mode:entry?.modes?.[0]??defaultMode,scale:'1',speed:'1',playback:'follow'};
   for(const [id,fallback] of Object.entries(defaults)) {
     const requested=params.get(id);
     $(id).value=[...$(id).options].some(option=>option.value===requested)?requested:fallback;
@@ -45,6 +45,7 @@ let lastFrame = 0, nextSemanticStepAt = 0;
 const canRepeatGate=()=>experiment?.entry.id==='t-gate'&&session?.snapshot().result?.status==='exited';
 function controls() {
   for (const id of inputs) $(id).disabled = running || busy;
+  $('scale').disabled ||= Boolean(experiment?.entry.fixedScale);
   $('playback').disabled = $('mode').value !== 'semantic';
   $('speed').disabled ||= $('mode').value !== 'semantic';
   $('duration').disabled ||= $('mode').value !== 'semantic';
@@ -116,6 +117,22 @@ $('download-log').onclick=()=>{
   const a=document.createElement('a');a.href=url;a.download='umc-computation.log';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 };
 $('inspect-time').oninput = () => showTracking(Number($('inspect-time').value), true);
+function showCounter(counter) {
+  const log=$('counter-events'),waiting=$('counter-waiting');
+  const label=counter?.waiting??'Start at 00. Watch the first collector crossing.';
+  if(waiting.textContent!==label)waiting.textContent=label;
+  const events=counter?.events??[], signature=JSON.stringify(events);
+  if(log.dataset.signature===signature)return;
+  log.dataset.signature=signature;
+  log.replaceChildren(...events.map(event=>{
+    const el=document.createElement('li'), heading=document.createElement('strong'),stamp=document.createElement('span');
+    el.dataset.event=event.kind;
+    heading.textContent=event.label;
+    stamp.textContent=`${event.time.toFixed(3)} s · ${event.word}`;
+    el.append(heading,stamp);
+    return el;
+  }));
+}
 function show(snapshot) {
   view.update({...snapshot.current,componentStates:snapshot.componentStates});
   $('gate-state').textContent=gateReadout(snapshot.componentStates);
@@ -129,11 +146,13 @@ function show(snapshot) {
     const instructions=[experiment.instance.id,...(experiment.transitions??[]).map(t=>t.to).filter(id=>/^i[1-7]$/.test(id))];
     renderProgram(snapshot.current.instruction??experiment.instance.id,false,instructions.at(-2),!!snapshot.result);
   }
+  if(experiment.counterCheckpointPanel)showCounter(snapshot.current.counter);
   $('elapsed').textContent = `${snapshot.current.time.toFixed(3)} s`;
-  $('output').textContent = experiment.entry.closed ? `${snapshot.current.laps ?? 0} ${(snapshot.current.laps ?? 0) === 1 ? 'lap' : 'laps'}` : snapshot.result?.output ?? '—';
+  $('output').textContent = experiment.counterCheckpointPanel ? `${snapshot.current.counter?.completed??0} of 8 confirmed` : experiment.entry.closed ? `${snapshot.current.laps ?? 0} ${(snapshot.current.laps ?? 0) === 1 ? 'lap' : 'laps'}` : snapshot.result?.output ?? '—';
   if (snapshot.result) {
     finished = true; running = false;
     const overflow=experiment.overflowPorts?.some(p=>p.component===snapshot.result.component&&p.port===snapshot.result.output);
+    if(experiment.counterCheckpointPanel)$('counter-waiting').textContent=snapshot.result.output;
     $('status').textContent = overflow?'Register overflow':snapshot.result.status === 'exited' ? 'Completed' : snapshot.result.status;
   } else $('status').textContent = running ? 'Running' : 'Paused';
 }
@@ -144,6 +163,7 @@ async function reset({historyMode='replace'}={}) {
     const entry=catalog.find(item=>item.id===$('component').value);
     for(const option of $('mode').options) option.disabled=!!entry?.modes&&!entry.modes.includes(option.value);
     if(entry?.modes&&!entry.modes.includes($('mode').value)) $('mode').value=entry.modes[0];
+    if(entry?.fixedScale) $('scale').value='1';
     if (!$('duration').checkValidity()) throw new Error('Expected duration must be between 0.1 and 30 seconds');
     experiment = makeExperiment({component: $('component').value, scale: Number($('scale').value),
       speed: Number($('speed').value), expectedDuration: Number($('duration').value)});
@@ -151,6 +171,9 @@ async function reset({historyMode='replace'}={}) {
     view.highlight(experiment.instance.id);
     renderComposition($('composition-tree'),experiment.circuit.composition,id=>view.highlight(id));
     finished = false;
+    $('physical-checkpoints').hidden=!experiment.counterCheckpointPanel;
+    if(experiment.counterCheckpointPanel)showCounter();
+    $('output-label').textContent=experiment.counterCheckpointPanel?'Confirmed increments':'Output port';
     $('tracking').hidden = $('mode').value !== 'semantic';
     renderProgram(experiment.instance.id);
     $('inspect-time').max = $('inspect-time').value = '0';
@@ -167,7 +190,7 @@ async function reset({historyMode='replace'}={}) {
     $('physics-availability').textContent='CPU/GPU are unavailable for this model because its physical mechanisms are unfinished. GPU service status is shown below.';
     $('status').textContent = !experiment.circuit.physicalSupported&&$('mode').value!=='semantic'?'Physical model unavailable':'Ready'; $('elapsed').textContent = '0.000 s'; $('output').textContent = '—';
     $('target').previousElementSibling.textContent=experiment.targetLabel??'Semantic target';
-    $('target').textContent = `${experiment.expectedDuration.toFixed(3)} s`;
+    $('target').textContent = experiment.counterCheckpointPanel?'≈25 s':`${experiment.expectedDuration.toFixed(3)} s`;
     $('stage-title').textContent = `${experiment.entry.label} · Level ${experimentLevel(experiment)}`;
     $('path-label').textContent = experiment.pathLabel ?? (experiment.circuit.instances.map(i=>i.id).join(' → ') + (experiment.entry.closed ? ' → elevator' : ' → out'));
     selectBrowser(experiment.entry.id);
@@ -306,7 +329,7 @@ function renderRegisters(states) {
   $('register-strip').replaceChildren(...Object.entries(banks).map(([name,ids])=>{
     const item=document.createElement('div'),label=document.createElement('span'),value=document.createElement('strong'),bits=document.createElement('code');
     const known=ids.every(id=>['left','right'].includes(states?.[id]));
-    label.textContent=`Register ${name}`;value.textContent=known?String(registerValue(ids,states)):'—';
+    label.textContent=experiment.counterCheckpointPanel?'Counter · live bits':`Register ${name}`;value.textContent=known?String(registerValue(ids,states)):'—';
     bits.textContent=known?ids.map(id=>Number(states[id]==='right')).reverse().join(''):'Awaiting state';
     item.append(label,value,bits);return item;
   }));

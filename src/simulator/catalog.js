@@ -4,6 +4,7 @@ import {makeLatticeMachineExperiment} from '../machine/lattice-machine.js';
 import {makeSharedRegisterExperiment} from '../machine/shared-register.js';
 import {makeIncrementExperiment} from '../machine/increment-register.js';
 import {makeJumpExperiment} from './jump-experiment.js';
+import {makePhysicalCounterExperiment} from './physical-counter-experiment.js';
 import {makeCounterExperiment} from './counter-experiment.js';
 import {makeLatticeExperiment} from './lattice-experiment.js';
 import {makeFerrisGateLoop} from './ferris-gate-loop.js';
@@ -20,6 +21,7 @@ export const componentCatalog = Object.freeze([
   {id:'two-bit-carry',label:'Two-Bit Carry',kind:'Assembly',count:3,step:3,description:'Watch 01 → 10. The same marble flips the low bit, carries into the high bit, and exits. No return.'},
   {id:'inc-register',label:'INC · four-bit register',kind:'Instruction assembly',count:7,description:'Four physical seesaws with level carry curves. Watch 7 become 8; the final right exit reports overflow.'},
   {id:'jump-machine',label:'Five-address routing demo',kind:'Archived concept',count:5,closed:true,modes:['semantic'],description:'Routing addresses, not INC/JUMP instructions. Uses an abstract lift; not VTech-buildable.'},
+  {id:'two-bit-counter-physical',label:'Closed Two-Bit Counter',kind:'Collision experiment',count:19,closed:true,modes:['cpu'],fixedScale:true,description:'Watch the original marble return through four powered ferries. Live CPU collision simulation, not a stock-kit build.'},
   {id:'two-bit-counter',label:'Two-bit counter',kind:'Abstract wiring',count:9,closed:true,modes:['semantic'],description:'Count 00 → 01 → 10 → 11 → 00. Uses an abstract return lift; not a physical VTech assembly.'},
   {id:'t-gate',label:'T-gate · two-level seesaw',kind:'Component',count:1,description:'A passive seesaw and divider alternate the lower exits. Occupies two levels; descends one level.'},
   {id:'toggle-loop',label:'One-Bit Loop',kind:'Assembly',count:16,step:2,closed:true,description:'A single marble returns and flips the same bit on each lap.'},
@@ -34,9 +36,9 @@ export const componentCatalog = Object.freeze([
 export const physicalCatalog = Object.freeze(componentCatalog.filter(entry=>!entry.modes));
 
 // Public builds advance from circulation to memory and open carry. The
-// closed two-bit counter is explicitly route-only; withdrawn demos stay out.
+// closed counter has a separate CPU collision prototype; withdrawn demos stay out.
 export const benchCatalog = Object.freeze(componentCatalog.filter(entry=>[
-  'closed-loop','toggle-loop','two-bit-carry','two-tracks','t-gate','straight-track','curve-track','ferry','ramp','two-bit-counter',
+  'closed-loop','toggle-loop','two-bit-carry','two-tracks','t-gate','straight-track','curve-track','ferry','ramp','two-bit-counter','two-bit-counter-physical',
 ].includes(entry.id)));
 
 
@@ -51,6 +53,7 @@ export function makeExperiment({component='straight-track',scale=1,speed=1,expec
   if(entry.id==='two-bit-carry')return makeIncrementExperiment(entry,{scale,speed,expectedDuration,bits:2,value:1n});
   if(entry.id==='inc-register')return makeIncrementExperiment(entry,{scale,speed,expectedDuration});
   if(entry.id==='jump-machine')return makeJumpExperiment(entry,{scale,speed,expectedDuration});
+  if(entry.id==='two-bit-counter-physical')return makePhysicalCounterExperiment(entry);
   if(entry.id==='two-bit-counter')return makeCounterExperiment(entry,{scale,speed,expectedDuration});
   if(entry.modes||entry.id==='t-gate') return makeLatticeExperiment(entry,{scale,speed,expectedDuration,initialState});
   const instances=[],connections=[];
@@ -128,9 +131,9 @@ export function makeExperiment({component='straight-track',scale=1,speed=1,expec
   return {instance,circuit,marble,end,observe,entry,resetObservation(time){stage=0;observationStart=time;},expectedDuration:instances.reduce((sum,i)=>sum+i.component.expectedDuration,0)/speed};
 }
 
-export function experimentScene({circuit,marble},timestep=1/240) {
+export function experimentScene({circuit,marble,physicalCellSize,cameraOffset},timestep=1/240) {
   const {scale}=circuit;
-  return {format:'umc-scene',version:1,scale,timestep,physicalSupported:circuit.physicalSupported,lattice:circuit.lattice,visuals:circuit.visuals(),gravity:[0,-9.81,0],bodies:[...circuit.bodies(),
+  return {format:'umc-scene',version:1,scale,timestep,physicalCellSize,cameraOffset,physicalSupported:circuit.physicalSupported,lattice:circuit.lattice,visuals:circuit.visuals(),gravity:[0,-9.81,0],bodies:[...circuit.bodies(),
     {id:marble.id,motion:'dynamic',shape:{kind:'sphere',radius:marble.radius*scale},position:marble.position.map(v=>v*scale),
       rotation:[0,0,0,1],mass:marble.mass*scale**3,velocity:(marble.velocity??[0,0,0]).map(v=>v*Math.sqrt(scale)),friction:MARBLE_FRICTION,restitution:0}]};
 }

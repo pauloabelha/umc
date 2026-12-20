@@ -10,8 +10,8 @@ export function experimentLevel({circuit}) {
 export const browserItems = [
   ...benchCatalog.map(item => ({id:item.id, label:item.label, description:item.description,
     level:experimentLevel(makeExperiment({component:item.id})),step:item.step??null,
-    category:item.step?'Build path':item.modes?'Route experiments':primitives.has(item.id)?'Simple parts':'Assemblies',
-    href:`/simulator/?component=${item.id}&mode=${item.modes?'semantic':'cpu'}`})),
+    category:item.step?'Build path':item.modes?.includes('cpu')?'Collision experiments':item.modes?'Route experiments':primitives.has(item.id)?'Simple parts':'Assemblies',
+    href:`/simulator/?component=${item.id}&mode=${item.modes?.[0]??'cpu'}`})),
 ].sort((a,b)=>(a.step??Infinity)-(b.step??Infinity)||b.level-a.level);
 
 export function mountComponentBrowser() {
@@ -27,7 +27,7 @@ export function mountComponentBrowser() {
     row.append(link);
   }
   const cards=[...row.children];
-  for(const category of ['All','Build path','Simple parts','Assemblies','Route experiments']) {
+  for(const category of ['All','Build path','Simple parts','Assemblies','Collision experiments','Route experiments']) {
     const button=document.createElement('button');button.type='button';button.textContent=category;
     button.setAttribute('aria-pressed',String(category==='All'));
     button.onclick=()=>{

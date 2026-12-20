@@ -7,7 +7,7 @@
 <section id="component-browser" aria-label="Browse all components"></section>
   <section class="intro"><div><p class="eyebrow">COMPOSE FROM PRIMITIVES</p><h1>Component simulator</h1><p>Start with a loop, add one bit of memory, then carry into a second bit.</p></div></section>
 
-  <section class="note" aria-label="Current build scope"><strong>Two kinds of experiments</strong><p>Numbered builds use approximate collision models. Two-Bit Carry is open: the ball exits after one increment. The closed two-bit counter remains route-only until a physical return works.</p></section>
+  <section class="note" aria-label="Current build scope"><strong>Two kinds of experiments</strong><p>Numbered builds use approximate collision models. Two-Bit Carry is open. The experimental closed counter runs live on CPU; a separate route-only card shows the abstract wiring.</p></section>
   <div class="workspace">
     <aside>
       <label for="component">Component</label><select id="component"></select>
@@ -28,12 +28,18 @@
 <div class="stage-top"><strong id="stage-title">Simple Loop</strong><span id="mode-label">Physical · CPU</span></div>
       <div id="viewport"></div>
       <section id="machine-dashboard" class="machine-dashboard" aria-label="Live machine state" hidden><div id="instruction-strip" aria-label="Instruction program"></div><div id="register-strip" aria-label="Live registers"></div><p>Live bit values · may be intermediate during carry. Bits read most significant first.</p></section>
+      <section id="physical-checkpoints" class="physical-checkpoints" aria-label="Observed counter checkpoints" hidden>
+        <h2>Observed checkpoints</h2>
+        <p>One marble. Four powered lifts. Live collisions, not a replay. The first return takes about 24 simulated seconds from release.</p>
+        <p id="counter-waiting" role="status"></p>
+        <ol id="counter-events" aria-label="Latest physical checkpoints"></ol>
+      </section>
       <div class="stage-bottom"><span id="path-label">in → out · no stored state</span><span>Drag to orbit · pinch or scroll to zoom</span></div>
     </section>
   </div>
   <section class="tracking composition-panel" aria-label="Component hierarchy"><h2>Component hierarchy</h2><p>Primitives are Level 0. Each composite is one level above its deepest child. This is composition depth, separate from physical height.</p><div id="composition-tree"></div></section>
   <p id="prototype-note" class="note" hidden>Semantic lattice prototype · The grid and channels show the proposed layout. Physical switching and elevator handoffs are not implemented. Cell sizing is a fixture setting, not part of the machine rules.</p>
-  <section class="readout" aria-label="Execution result"><div><span>Status</span><strong id="status" role="status">Ready</strong></div><div><span>Elapsed simulation time</span><strong id="elapsed">0.000 s</strong></div><div><span>Output port</span><strong id="output">—</strong></div><div><span>Route-model duration</span><strong id="target">1.000 s</strong></div></section>
+  <section class="readout" aria-label="Execution result"><div><span>Status</span><strong id="status" role="status">Ready</strong></div><div><span>Elapsed simulation time</span><strong id="elapsed">0.000 s</strong></div><div><span id="output-label">Output port</span><strong id="output">—</strong></div><div><span>Route-model duration</span><strong id="target">1.000 s</strong></div></section>
   <p class="gate-readout">Gate position (observed): <strong id="gate-state">—</strong></p>
   <section id="program" class="tracking" aria-label="Jump program" hidden>
     <div class="tracking-heading"><h2>Instruction program</h2><strong id="instruction-pointer" aria-live="polite"></strong></div>

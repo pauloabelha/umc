@@ -1,0 +1,137 @@
+{
+  "base": "d17a458",
+  "build": "production preview",
+  "browser": "Chromium 158.0.8127.0, SwiftShader, real RAF",
+  "browserChecks": [
+    {
+      "name": "desktop",
+      "events": [
+        {
+          "kind": "completed",
+          "label": "Increment 1 confirmed",
+          "meta": "1.948 s · 01"
+        },
+        {
+          "kind": "crest",
+          "label": "Fourth crest",
+          "meta": "17.206 s · 01"
+        },
+        {
+          "kind": "reentry",
+          "label": "Reader reentry",
+          "meta": "23.574 s · 01"
+        },
+        {
+          "kind": "completed",
+          "label": "Increment 2 confirmed",
+          "meta": "27.029 s · 10"
+        }
+      ],
+      "pausedAt": "27.433 s",
+      "wallSeconds": 66.88920640399999,
+      "viewport": [
+        1280,
+        900
+      ],
+      "screenshotSha256": "e881a6c8dc3a72a69801066596df0c697fc961e8b0672bf7cb1649ff7527e36e"
+    },
+    {
+      "name": "phone",
+      "events": [
+        {
+          "kind": "completed",
+          "label": "Increment 1 confirmed",
+          "meta": "1.948 s · 01"
+        },
+        {
+          "kind": "crest",
+          "label": "Fourth crest",
+          "meta": "17.206 s · 01"
+        },
+        {
+          "kind": "reentry",
+          "label": "Reader reentry",
+          "meta": "23.574 s · 01"
+        },
+        {
+          "kind": "completed",
+          "label": "Increment 2 confirmed",
+          "meta": "27.029 s · 10"
+        }
+      ],
+      "pausedAt": "27.450 s",
+      "wallSeconds": 57.80948564,
+      "viewport": [
+        390,
+        844
+      ],
+      "screenshotSha256": "0112ec801b11ae6b1e21f6b34e83c12737591cac898ad213a879eaea9a1964e2"
+    }
+  ],
+  "legacyMobileRegression": "PASS semantic and physical cell highlight on desktop and mobile",
+  "testSuite": {
+    "passed": 144,
+    "failed": 0
+  },
+  "buildSucceeded": true,
+  "fullLiveSession": {
+    "events": [
+      {
+        "kind": "completed",
+        "label": "Increment 1 confirmed",
+        "time": 1.9479166666666667,
+        "word": "01"
+      },
+      {
+        "kind": "completed",
+        "label": "Increment 2 confirmed",
+        "time": 27.029166666666665,
+        "word": "10"
+      },
+      {
+        "kind": "completed",
+        "label": "Increment 3 confirmed",
+        "time": 51.0125,
+        "word": "11"
+      },
+      {
+        "kind": "completed",
+        "label": "Increment 4 confirmed",
+        "time": 78.90416666666667,
+        "word": "00"
+      },
+      {
+        "kind": "completed",
+        "label": "Increment 5 confirmed",
+        "time": 101.99479166666667,
+        "word": "01"
+      },
+      {
+        "kind": "completed",
+        "label": "Increment 6 confirmed",
+        "time": 127.078125,
+        "word": "10"
+      },
+      {
+        "kind": "completed",
+        "label": "Increment 7 confirmed",
+        "time": 151.059375,
+        "word": "11"
+      },
+      {
+        "kind": "completed",
+        "label": "Increment 8 confirmed",
+        "time": 179.45625,
+        "word": "00"
+      }
+    ],
+    "result": {
+      "status": "exited",
+      "output": "Eight increments confirmed"
+    },
+    "physicalMode": "cpu",
+    "fixedSolverHz": 960,
+    "referenceIdentical": true
+  },
+  "untested": "Actual mobile hardware, Safari/WebKit, GPU (unsupported for this card), physical kit."
+}

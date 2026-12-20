@@ -3,9 +3,10 @@ import assert from 'node:assert/strict';
 import {physicalCatalog,benchCatalog,makeExperiment} from '../src/simulator/catalog.js';
 import {browserItems} from '../src/simulator/component-browser.js';
 
-test('the public shelf separates nine collision models from its sole route-only counter',()=>{
+test('the public shelf separates ten collision models from its sole route-only counter',()=>{
  assert.equal(physicalCatalog.length,11);
- assert.equal(browserItems.length,10);
+ assert.equal(browserItems.length,11);
+ assert.deepEqual(browserItems.filter(i=>i.category==='Collision experiments').map(i=>i.id),['two-bit-counter-physical']);
  const routes=browserItems.filter(i=>i.category==='Route experiments');
  assert.deepEqual(routes.map(i=>i.id),['two-bit-counter']);
  for(const item of browserItems) {

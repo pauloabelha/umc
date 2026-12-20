@@ -11,7 +11,8 @@ const tracks={
   MergeTrack:['left','right'],CompletionMerge:['branch','in'],
   CompletionTrack:['in'],LatticeElevator:['in'],ReturnTrack:['in'],
   Merge:['bypass','left','right'],Track:['in'],Bypass:['in'],
-  ReturnJunction:['left','right'],'Bare channel':['in']
+  ReturnJunction:['left','right'],'Bare channel':['in'],
+  PassiveCollector:['low','high-left','high-right'],BeveledFerrySeam:['in'],PinnedReturnRibbon:['in']
 };
 const contracts={
   ...Object.fromEntries(Object.entries(tracks).map(([name,inputs])=>[name,

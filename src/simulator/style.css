@@ -468,3 +468,11 @@ a.component-card[aria-disabled="true"] { opacity: .6; cursor: default; }
   .stage-bottom { flex-direction:row; flex-wrap:wrap; }
   .active-cell-readout { bottom:8px; left:8px; }
 }
+
+.physical-checkpoints {border-top:1px solid #dde7ec;padding:12px 16px;}
+.physical-checkpoints h2 {margin:0 0 4px;font-size:1rem;}
+.physical-checkpoints p {margin:0 0 8px;font-size:.875rem;line-height:1.4;}
+#counter-waiting {font-weight:600;}
+#counter-events {margin:0;padding:0;list-style:none;display:grid;gap:4px;}
+#counter-events li {display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;padding:4px 8px;background:#edf4f7;border-radius:4px;font-size:.875rem;}
+#counter-events li span {font-variant-numeric:tabular-nums;}
