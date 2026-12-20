@@ -600,3 +600,15 @@ the static receipt exactly. The simulator does not physically repair
 fixed-body overlap. No loaded run, no rotor test, no conclusion that
 a physically spaced tandem is impossible.
 [Reproduce](tandem-ferry-next/README.md).
+
+## Thirty-ninth cycle: clearanced tandem does not make a usable handoff
+The analytically spaced second ferry has 2.422 mm conservative separation
+including rotor phase envelope. Both arms preserve blind mouth and first
+rotor contact, and the first crest occurs within one tick of control.
+The installed second inlet floor is contacted but its port is never
+crossed, the second rotor is never contacted, and the ball has only
+0.130 mm/s speed at 12 s near z=670.583 mm (port z=681 mm). The removed
+arm crosses the virtual plane but falls; this is not a successful handoff.
+Root reproduced both receipts. Exact cause of the arrested ball not
+yet identified: first isolate the terminal contact pair and geometry
+before designing a new connector. [Reproduce](tandem-spaced-next/README.md).
