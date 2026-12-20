@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test tests/*.test.js",
+    "test": "node --test tests/*.test.js tests/semantic/*.test.js",
     "demo": "node examples/straight-track.js",
     "test:gpu-schema": "python3 -m unittest discover -s gpu -p \"test_*.py\"",
     "test:browser": "node scripts/test-browser.js && node scripts/test-machine-browser.js && node scripts/test-machine-overlay.js",
@@ -18,7 +18,8 @@
     "test:logic:physics": "node scripts/test-logic-physics.js",
     "test:logic:browser": "node scripts/test-logic-browser.js",
     "test:mobile": "node scripts/test-mobile.js",
-    "test:catalog:cpu": "node scripts/test-components.js --mode=cpu --report=artifacts/catalog-cpu.json && node scripts/test-logic-physics.js --mode=cpu --laps=3 --report=artifacts/catalog-gates-cpu.json && node scripts/test-physical-assemblies.js --mode=cpu --component=seven-instruction-lattice --report=artifacts/catalog-machine-cpu.json"
+    "test:catalog:cpu": "node scripts/test-components.js --mode=cpu --report=artifacts/catalog-cpu.json && node scripts/test-logic-physics.js --mode=cpu --laps=3 --report=artifacts/catalog-gates-cpu.json && node scripts/test-physical-assemblies.js --mode=cpu --component=seven-instruction-lattice --report=artifacts/catalog-machine-cpu.json",
+    "test:semantic": "node --test tests/semantic/*.test.js tests/cell-execution.test.js tests/marble-tracker.test.js tests/lattice-machine.test.js"
   },
   "dependencies": {
     "@dimforge/rapier3d-compat": "0.20.0",

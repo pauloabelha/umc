@@ -8,7 +8,7 @@ test('semantic passage preserves the marble and rejects an exit used as an entra
   const track = straightTrack().instantiate('a'), marble = {id: 'm', color: 'blue'};
   const result = passSemantically(track, marble);
   assert.equal(result.output, 'out'); assert.deepEqual(result.marble, marble);
-  assert.throws(() => passSemantically(track, marble, 'out'), /in port/);
+  assert.throws(() => passSemantically(track, marble, 'out'), /Unknown semantic input/);
   assert.throws(() => straightTrack({drop: .01}), /stay level/);
 });
 

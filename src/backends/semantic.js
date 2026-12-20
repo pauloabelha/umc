@@ -1,7 +1,14 @@
-// This initial runner models a completed passage, not continuous travel time.
+// A primitive may choose the result, not the identity of the passage.
 export function passSemantically(instance, marble, input = 'in', {speed = 1, state = instance.component.initialState} = {}) {
   if (!Number.isFinite(speed) || speed <= 0) throw new Error('Invalid execution speed');
-  const result = instance.component.semantic({input, marble, state: structuredClone(state)});
-  if (instance.component.ports[result.output]?.direction !== 'output') throw new Error('Unknown output');
-  return {mode: 'semantic', component: instance.id, input, duration: instance.component.expectedDuration / speed, ...result};
+  const {component}=instance;
+  if (component.ports[input]?.direction!=='input') throw new Error('Unknown semantic input');
+  if (typeof marble?.id!=='string'||!marble.id) throw new Error('Semantic passage requires an identified marble');
+  const id=marble.id;
+  const result=component.semantic({input,marble,state:structuredClone(state)});
+  if (result?.marble?.id!==id) throw new Error('A passage must preserve marble identity');
+  if (component.ports[result.output]?.direction!=='output') throw new Error('Unknown output');
+  const duration=result.duration===undefined?component.expectedDuration/speed:result.duration;
+  if (!Number.isFinite(duration)||duration<0) throw new Error('Invalid semantic passage duration');
+  return {...result,mode:'semantic',component:instance.id,input,duration};
 }

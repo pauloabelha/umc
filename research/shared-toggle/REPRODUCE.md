@@ -125,3 +125,8 @@ and [solid/absent/sensor replays](tandem-plate-contact/README.md).
 
 For the tall tray's observer-only center-cell receipt and disabled
 control, see [tall-lift-cell-audit](tall-lift-cell-audit/README.md).
+
+Run `npm run test:semantic` for the organized headless contracts in
+[the semantic test bench](../../tests/semantic/README.md). The optional
+mutation replay checks that deliberate wrong branches, wire repair,
+tie ordering, boundaries, and invalid passage ownership are caught.
