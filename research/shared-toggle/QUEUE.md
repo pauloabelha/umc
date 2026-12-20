@@ -166,3 +166,10 @@ collector-floor cuts preventing discharge. Its footprint is large and
 it spends one more cell of height. The next gate is capture of that
 same moving ball by the actual powered ferry, across all three
 approach trajectories, followed by delivery back to the reader.
+
+The [first real ferry tier](counter-ferry-feed/README.md) accepts the
+merged ball and reaches its crest in 8/8 nominal runs; 8/8 fixed-rotor
+controls cannot reach the crest. This is the same body from the open
+counter, not a staged elevator drop. At least two ideal one-cell rises
+remain. Check the next seam with measured lateral motion and swept
+geometry, then require actual reader entry and sustained increments.
