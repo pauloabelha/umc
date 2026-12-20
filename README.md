@@ -6,7 +6,7 @@ Start with one marble and one loop. A powered Ferris wheel lifts the marble,
 a ramp brings it down, and the same marble rolls back to the wheel. A machine
 that can keep going starts there.
 
-**[Run the marble loop](https://umc-rust.vercel.app/simulator/)** · [Research notes](UMC.md)
+**[Run the marble loop](https://umc-rust.vercel.app/simulator/)** · [Research constitution](CONSTITUTION.md) · [Research notes](UMC.md)
 
 [![The UMC simulator showing the Ferris-wheel lift and ramp of the marble return loop](docs/marble-loop.webp)](https://umc-rust.vercel.app/simulator/)
 
