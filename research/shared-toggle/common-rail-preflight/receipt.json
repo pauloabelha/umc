@@ -1,0 +1,133 @@
+{
+  "candidate": [
+    {
+      "id": "common-rail",
+      "position": [
+        -0.25747150182724005,
+        0.025,
+        1.0725000000000002
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "shape": {
+        "kind": "box",
+        "size": [
+          0.008,
+          0.008,
+          0.032
+        ]
+      }
+    },
+    {
+      "id": "leg-third/out-floor",
+      "position": [
+        -0.25747150182724005,
+        0.04153557403065454,
+        1.0605000000000002
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "shape": {
+        "kind": "box",
+        "size": [
+          0.008,
+          0.03307114806130907,
+          0.008
+        ]
+      }
+    },
+    {
+      "id": "leg-fourth/in-floor",
+      "position": [
+        -0.25747150182724005,
+        0.041186583734388466,
+        1.0845000000000002
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "shape": {
+        "kind": "box",
+        "size": [
+          0.008,
+          0.032373167468776935,
+          0.008
+        ]
+      }
+    }
+  ],
+  "joints": [
+    {
+      "a": "common-rail",
+      "b": "support",
+      "worstPenetrationMM": 8
+    },
+    {
+      "a": "leg-third/out-floor",
+      "b": "common-rail",
+      "worstPenetrationMM": 3.9999999999999964
+    },
+    {
+      "a": "leg-third/out-floor",
+      "b": "third/out-floor",
+      "worstPenetrationMM": 3.9642864004203853
+    },
+    {
+      "a": "leg-fourth/in-floor",
+      "b": "common-rail",
+      "worstPenetrationMM": 4.0000000000000036
+    },
+    {
+      "a": "leg-fourth/in-floor",
+      "b": "fourth/in-floor",
+      "worstPenetrationMM": 4.716118293703293
+    }
+  ],
+  "foreignWorst": [
+    {
+      "a": "leg-third/out-floor",
+      "b": "fourth/in-floor",
+      "gapMM": 17.192763412593457
+    },
+    {
+      "a": "leg-fourth/in-floor",
+      "b": "third/out-floor",
+      "gapMM": 19.05890558910179
+    },
+    {
+      "a": "leg-third/out-floor",
+      "b": "third/out-wall1",
+      "gapMM": 19.347417092020365
+    },
+    {
+      "a": "common-rail",
+      "b": "fourth/in-floor",
+      "gapMM": 22.61720693176703
+    },
+    {
+      "a": "common-rail",
+      "b": "third/out-floor",
+      "gapMM": 24.606861660888693
+    },
+    {
+      "a": "leg-fourth/in-floor",
+      "b": "fourth/in-wall-1",
+      "gapMM": 25.450129189940448
+    }
+  ],
+  "rotorMM": 47.99126882067867,
+  "positive": true,
+  "registeredWithCut": false,
+  "misregisteredMM": 4.799999999999802
+}

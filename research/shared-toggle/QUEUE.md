@@ -35,3 +35,5 @@ The [orientation sketch](registration-preflight/README.md) rejects exact wrong q
 The [short-word sweep](tag-boundaries/README.md) found no terminal checkpoint for singletons within 5,000 moves. Do not assume full-source compatibility; either find a terminal encoding/contract or justify a universal nonshrinking source restriction.
 
 The [blank-ray result](tag-terminal-encoding/README.md) turns the four singleton caps into explicit divergence counterexamples. Require a source encoding with a justified reachable domain and terminal contract; a reference to 2-tag universality alone is insufficient.
+
+The [common rail](common-rail-preflight/README.md) ties the modeled floors and socket; next establish registration to both housings and integrate orientation keying before loaded physics. The [local guard collisions](terminal-guard-obstruction/README.md) motivate an explicit checkpoint continuation, not an observer-based terminal signal.

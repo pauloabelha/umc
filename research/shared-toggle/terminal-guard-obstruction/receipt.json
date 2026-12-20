@@ -1,0 +1,271 @@
+{
+  "runs": 336,
+  "q2_samples": 33649,
+  "first_collision_by_radius": [
+    {
+      "word": [
+        0,
+        0
+      ],
+      "tick": 4,
+      "head": 35,
+      "view": "0",
+      "ray": [
+        0,
+        0
+      ],
+      "completed_tick": 152,
+      "completed_status": "ready"
+    },
+    {
+      "word": [
+        1,
+        0
+      ],
+      "tick": 16,
+      "head": 35,
+      "view": "A00",
+      "ray": [
+        0,
+        0
+      ],
+      "completed_tick": 812,
+      "completed_status": "ready"
+    },
+    {
+      "word": [
+        1,
+        0
+      ],
+      "tick": 32,
+      "head": 27,
+      "view": "AA000",
+      "ray": [
+        0,
+        0
+      ],
+      "completed_tick": 812,
+      "completed_status": "ready"
+    },
+    {
+      "word": [
+        1,
+        0
+      ],
+      "tick": 32,
+      "head": 27,
+      "view": "0AA0000",
+      "ray": [
+        0,
+        0
+      ],
+      "completed_tick": 812,
+      "completed_status": "ready"
+    },
+    {
+      "word": [
+        2,
+        0
+      ],
+      "tick": 120,
+      "head": 35,
+      "view": "AyAA00000",
+      "ray": [
+        1,
+        0
+      ],
+      "completed_tick": 337,
+      "completed_status": "ready"
+    },
+    {
+      "word": [
+        2,
+        0
+      ],
+      "tick": 159,
+      "head": 12,
+      "view": "10AAy000000",
+      "ray": [
+        0,
+        1
+      ],
+      "completed_tick": 337,
+      "completed_status": "ready"
+    },
+    {
+      "word": [
+        3,
+        0
+      ],
+      "tick": 252,
+      "head": 35,
+      "view": "yyAyAA0000000",
+      "ray": [
+        1,
+        0
+      ],
+      "completed_tick": 525,
+      "completed_status": "halt"
+    },
+    {
+      "word": [
+        3,
+        0,
+        0
+      ],
+      "tick": 546,
+      "head": 35,
+      "view": "00010AA00000000",
+      "ray": [
+        0,
+        0
+      ],
+      "completed_tick": 850,
+      "completed_status": "halt"
+    },
+    {
+      "word": [
+        3,
+        0,
+        0
+      ],
+      "tick": 546,
+      "head": 35,
+      "view": "000010AA000000000",
+      "ray": [
+        0,
+        0
+      ],
+      "completed_tick": 850,
+      "completed_status": "halt"
+    },
+    {
+      "word": [
+        3,
+        0,
+        0
+      ],
+      "tick": 546,
+      "head": 35,
+      "view": "1000010AA0000000000",
+      "ray": [
+        0,
+        0
+      ],
+      "completed_tick": 850,
+      "completed_status": "halt"
+    },
+    {
+      "word": [
+        3,
+        0,
+        0
+      ],
+      "tick": 546,
+      "head": 35,
+      "view": "11000010AA00000000000",
+      "ray": [
+        0,
+        0
+      ],
+      "completed_tick": 850,
+      "completed_status": "halt"
+    },
+    {
+      "word": [
+        3,
+        0,
+        1
+      ],
+      "tick": 634,
+      "head": 35,
+      "view": "0AAyyyyAyAA000000000000",
+      "ray": [
+        1,
+        0
+      ],
+      "completed_tick": 1730,
+      "completed_status": "halt"
+    },
+    {
+      "word": [
+        3,
+        0,
+        1
+      ],
+      "tick": 634,
+      "head": 35,
+      "view": "00AAyyyyAyAA0000000000000",
+      "ray": [
+        1,
+        0
+      ],
+      "completed_tick": 1730,
+      "completed_status": "halt"
+    },
+    {
+      "word": [
+        3,
+        0,
+        2
+      ],
+      "tick": 708,
+      "head": 35,
+      "view": "yyyAAyyyyAyAA00000000000000",
+      "ray": [
+        2,
+        0
+      ],
+      "completed_tick": 1069,
+      "completed_status": "halt"
+    },
+    {
+      "word": [
+        3,
+        0,
+        2
+      ],
+      "tick": 772,
+      "head": 35,
+      "view": "AyyyAAyyyyAyAA000000000000000",
+      "ray": [
+        2,
+        0
+      ],
+      "completed_tick": 1069,
+      "completed_status": "halt"
+    },
+    {
+      "word": [
+        3,
+        0,
+        2
+      ],
+      "tick": 854,
+      "head": 35,
+      "view": "yAyyyAAyyyyAyAA0000000000000000",
+      "ray": [
+        2,
+        0
+      ],
+      "completed_tick": 1069,
+      "completed_status": "halt"
+    },
+    {
+      "word": [
+        3,
+        0,
+        3
+      ],
+      "tick": 950,
+      "head": 35,
+      "view": "yyAyyyAAyyyyAyAA00000000000000000",
+      "ray": [
+        2,
+        0
+      ],
+      "completed_tick": 1302,
+      "completed_status": "halt"
+    }
+  ]
+}

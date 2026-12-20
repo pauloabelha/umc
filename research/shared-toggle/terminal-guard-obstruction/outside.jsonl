@@ -1,0 +1,3 @@
+{"word": [0, 0], "radius": 0, "left": null, "right": [1, "0", "A"]}
+{"word": [2, 0], "radius": 5, "left": [-6, "0", "1"], "right": [6, "0", "1"]}
+{"word": [3, 0, 3], "radius": 16, "left": [-27, "0", "y"], "right": [17, "0", "A"]}

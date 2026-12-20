@@ -773,3 +773,23 @@ A finite ideal array with enough room for entry instead reaches capacity
 under the existing finite-prefix correspondence. This closes the
 particular capped observation as a genuine mismatch, not the problem
 of compiling a universal source or of demonstrating physical transport.
+
+## Fifty-third cycle: shared material path for floor registration
+
+[Common-rail replay](common-rail-preflight/README.md) passed exactly.
+A custom material union connects both trimmed floors to the seat pillar;
+removing one leg breaks the intended attachment graph. A deliberately
+opened seam fails the geometric span limit. The additions clear the
+modeled neighboring fixed and moving geometry, but the rotor housings
+and walls do not inherit registration and the asymmetric key is not
+integrated. No loaded test or stock kit claim.
+
+## Fifty-fourth cycle: local blank does not determine source termination
+
+[Guard obstruction replay](terminal-guard-obstruction/README.md) found
+collisions between singleton-ray and valid in-flight q2 observations at
+every sampled radius from zero to sixteen. The radius-16 pair shares
+head address and window but the valid run still reaches a real halt.
+The radius-5 pair instead has a correctly completed ordinary successor.
+This excludes immediate decisions on those observations, not a deferred
+guard, larger windows generally, or an explicit phase carried by wiring.
