@@ -98,3 +98,5 @@ and [solid/absent/sensor replays](tandem-plate-contact/README.md).
 [Full write-zero, move-right source trace in Lean](minsky-parity-third/README.md).
 
 [Nonzero-left interpreter re-entry checks](nonzero-left-interpreter/README.md).
+
+[Rear retainer bore tolerance and exclusion checks](retainer-bore/README.md).

@@ -1,0 +1,64 @@
+{
+  "railsMM": [
+    {
+      "center": [
+        -44.5,
+        -28,
+        -24
+      ],
+      "size": [
+        71,
+        92,
+        8
+      ]
+    },
+    {
+      "center": [
+        44.5,
+        -28,
+        -24
+      ],
+      "size": [
+        71,
+        92,
+        8
+      ]
+    },
+    {
+      "center": [
+        0,
+        -41.5,
+        -24
+      ],
+      "size": [
+        18,
+        65,
+        8
+      ]
+    },
+    {
+      "center": [
+        0,
+        13.5,
+        -24
+      ],
+      "size": [
+        18,
+        9,
+        8
+      ]
+    }
+  ],
+  "rotorChildren": 184,
+  "bearingSideGap": 0,
+  "rotorBearingAxialGap": 0.5,
+  "maxBoreWidth": 19,
+  "worstConditionalPocketGap": 13.85786437626905,
+  "negative": {
+    "sealedBearingWitnessDepth": 3.5,
+    "wideNominalBallGap": 2
+  },
+  "loadedTrial": false,
+  "accepted": false,
+  "reason": "No positive bearing-side clearance across frozen tolerance"
+}

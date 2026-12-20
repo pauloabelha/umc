@@ -58,3 +58,9 @@ orientation mapping from genuinely different instructions and
 prove re-entry for the next reachable cases. Matching a source
 trace is still a different obligation from compiling it to the
 literal 7×4 interpreter and the physical graph.
+
+[Static bore result](retainer-bore/README.md): do not promote the
+rejected 18 mm lead or use the inequality window as a clearance
+certification. A next candidate should tie a positive-clearance
+bearing datum to the actual assembly while checking both loaded
+handoffs, not just substitute a slightly wider empty aperture.

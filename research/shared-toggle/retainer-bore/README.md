@@ -1,0 +1,9 @@
+# Bored retainer: 18 mm candidate fails its bearing clearance gate
+
+The frozen candidate removes an 18 mm square from the existing 160 × 92 × 8 mm rear retainer; the four boxes in the receipt are one monolithic plate. The actual ferry defines all 184 rotor boxes in its axial slab ending at z = −19 mm. The translated bearing reaches z = −19.5 mm at worst, leaving 0.5 mm from that slab at every rotor phase. This does not say anything about the shaft through the rotor itself.
+
+The worst matching bore face lies 8.5 mm from the original axis and the displaced bearing reaches exactly 8.5 mm. Thus the frozen minimum side clearance is zero and the candidate is **rejected** despite a 1 mm nominal radial gap. The sealed control has the known robust 3.5 mm rear bearing interior witness. For the ball, a center crossing the plate midplane must fit its full circular cross-section: the 18 mm candidate's width stays at most 19 mm, below the nominal 22 mm diameter; the 24 mm control admits that nominal cross-section. These statements only concern passage through the aperture, not around the plate or on other trajectories. Under the carry-only radius assumptions in the protocol, the ball and removed patch stay at least 13.86 mm apart in projection, so removing it cannot change those plate contacts. No measurement establishes that bound during feed or discharge.
+
+The tolerances imply a nominal aperture width strictly between 18 and 21 mm for these two clearance inequalities alone. This is a design window, not a qualified alternative. The bearing-to-frame material connection, rotating shaft, transfer trajectory and support/contact behavior are not qualified. No dynamics or physical fit claim.
+
+`sha256sum -c frozen.sha256 && bash -o pipefail -c 'bash reproduce.sh /path/to/umc | cmp - receipt.json'`

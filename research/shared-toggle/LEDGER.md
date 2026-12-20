@@ -865,3 +865,13 @@ the same rules and observed first structural checkpoints with n=1,
 m=0/1. Both runs completed the new left-counter sweep; 23 positive
 checkpoints match and both stop at source re-entry, not machine halt.
 These are two finite traces, not lifting the Lean theorem to the table.
+
+## Sixty-second cycle: the 18 mm retainer bore has no tolerance margin
+
+[Static bore screen](retainer-bore/README.md) rejects a tested nominal
+18 mm square bore: allowable face and bearing translations can put
+them in contact. The two inequalities alone leave a strict nominal
+window of 18–21 mm for positive bearing clearance and exclusion of
+a nominal 22 mm sphere. No width in that interval has qualified.
+Rotor slab separation in the model does not establish shaft or frame
+attachment. The ball envelope still excludes the transition paths.
