@@ -1,0 +1,194 @@
+[
+  {
+    "initial": 0,
+    "hz": 960,
+    "control": "intact",
+    "pass": true,
+    "chronological": true,
+    "ballId": "counter-ball",
+    "millisInlet": [
+      23573.958,
+      49565.625,
+      72570.833,
+      100564.583,
+      123571.875,
+      149584.375,
+      172572.917
+    ],
+    "lastCompletedReturn": 7,
+    "completed": [
+      {
+        "word": 1,
+        "t": 1.9479166666666667,
+        "lane": "low",
+        "tLane": 1.0875,
+        "hold": 1,
+        "ordinal": 1,
+        "expected": 1,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      },
+      {
+        "word": 2,
+        "t": 27.029166666666665,
+        "lane": "high-left",
+        "tLane": 25.686458333333334,
+        "hold": 2,
+        "ordinal": 2,
+        "expected": 2,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      },
+      {
+        "word": 3,
+        "t": 51.0125,
+        "lane": "low",
+        "tLane": 50.19479166666667,
+        "hold": 3,
+        "ordinal": 3,
+        "expected": 3,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      },
+      {
+        "word": 0,
+        "t": 78.90416666666667,
+        "lane": "high-right",
+        "tLane": 76.73958333333333,
+        "hold": 0,
+        "ordinal": 4,
+        "expected": 0,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      },
+      {
+        "word": 1,
+        "t": 101.99479166666667,
+        "lane": "low",
+        "tLane": 101.18333333333334,
+        "hold": 1,
+        "ordinal": 5,
+        "expected": 1,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      },
+      {
+        "word": 2,
+        "t": 127.078125,
+        "lane": "high-left",
+        "tLane": 125.69375,
+        "hold": 2,
+        "ordinal": 6,
+        "expected": 2,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      },
+      {
+        "word": 3,
+        "t": 151.059375,
+        "lane": "low",
+        "tLane": 150.23645833333333,
+        "hold": 3,
+        "ordinal": 7,
+        "expected": 3,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      },
+      {
+        "word": 0,
+        "t": 179.45625,
+        "lane": "high-right",
+        "tLane": 177.259375,
+        "hold": 0,
+        "ordinal": 8,
+        "expected": 0,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      }
+    ],
+    "firstMiss": null,
+    "last": [
+      -1.3062556982040405,
+      -0.05732141435146332,
+      0.0963752269744873
+    ]
+  },
+  {
+    "initial": 0,
+    "hz": 960,
+    "control": "return-cut",
+    "pass": true,
+    "chronological": true,
+    "ballId": "counter-ball",
+    "millisInlet": [],
+    "lastCompletedReturn": 0,
+    "completed": [
+      {
+        "word": 1,
+        "t": 1.9479166666666667,
+        "lane": "low",
+        "tLane": 1.0875,
+        "hold": 1,
+        "ordinal": 1,
+        "expected": 1,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      }
+    ],
+    "firstMiss": {
+      "why": "fall",
+      "time": 20.589583333333334,
+      "stage": "eastern-end",
+      "last": [
+        -1.9728362560272217,
+        -0.6534518599510193,
+        -0.2991129755973816
+      ]
+    },
+    "lastReturnWaypoint": "east",
+    "last": [
+      -1.9728362560272217,
+      -0.6534518599510193,
+      -0.2991129755973816
+    ]
+  },
+  {
+    "initial": 0,
+    "hz": 1920,
+    "control": "return-cut",
+    "pass": true,
+    "chronological": true,
+    "ballId": "counter-ball",
+    "millisInlet": [],
+    "lastCompletedReturn": 0,
+    "completed": [
+      {
+        "word": 1,
+        "t": 1.9151041666666666,
+        "lane": "low",
+        "tLane": 1.0619791666666667,
+        "hold": 1,
+        "ordinal": 1,
+        "expected": 1,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      }
+    ],
+    "firstMiss": {
+      "why": "fall",
+      "time": 20.594791666666666,
+      "stage": "eastern-end",
+      "last": [
+        -1.9738670587539673,
+        -0.6512420177459717,
+        -0.29893502593040466
+      ]
+    },
+    "lastReturnWaypoint": "east",
+    "last": [
+      -1.9738670587539673,
+      -0.6512420177459717,
+      -0.29893502593040466
+    ]
+  }
+]

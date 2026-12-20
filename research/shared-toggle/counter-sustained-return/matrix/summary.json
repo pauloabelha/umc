@@ -1,0 +1,1226 @@
+[
+  {
+    "initial": 0,
+    "hz": 960,
+    "control": "intact",
+    "pass": true,
+    "chronological": true,
+    "ballId": "counter-ball",
+    "millisInlet": [
+      23573.958,
+      49565.625,
+      72570.833,
+      100564.583,
+      123571.875,
+      149584.375,
+      172572.917
+    ],
+    "lastCompletedReturn": 7,
+    "completed": [
+      {
+        "word": 1,
+        "t": 1.9479166666666667,
+        "lane": "low",
+        "tLane": 1.0875,
+        "hold": 1,
+        "ordinal": 1,
+        "expected": 1,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      },
+      {
+        "word": 2,
+        "t": 27.029166666666665,
+        "lane": "high-left",
+        "tLane": 25.686458333333334,
+        "hold": 2,
+        "ordinal": 2,
+        "expected": 2,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      },
+      {
+        "word": 3,
+        "t": 51.0125,
+        "lane": "low",
+        "tLane": 50.19479166666667,
+        "hold": 3,
+        "ordinal": 3,
+        "expected": 3,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      },
+      {
+        "word": 0,
+        "t": 78.90416666666667,
+        "lane": "high-right",
+        "tLane": 76.73958333333333,
+        "hold": 0,
+        "ordinal": 4,
+        "expected": 0,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      },
+      {
+        "word": 1,
+        "t": 101.99479166666667,
+        "lane": "low",
+        "tLane": 101.18333333333334,
+        "hold": 1,
+        "ordinal": 5,
+        "expected": 1,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      },
+      {
+        "word": 2,
+        "t": 127.078125,
+        "lane": "high-left",
+        "tLane": 125.69375,
+        "hold": 2,
+        "ordinal": 6,
+        "expected": 2,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      },
+      {
+        "word": 3,
+        "t": 151.059375,
+        "lane": "low",
+        "tLane": 150.23645833333333,
+        "hold": 3,
+        "ordinal": 7,
+        "expected": 3,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      },
+      {
+        "word": 0,
+        "t": 179.45625,
+        "lane": "high-right",
+        "tLane": 177.259375,
+        "hold": 0,
+        "ordinal": 8,
+        "expected": 0,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      }
+    ],
+    "firstMiss": null,
+    "last": [
+      -1.3062556982040405,
+      -0.05732141435146332,
+      0.0963752269744873
+    ]
+  },
+  {
+    "initial": 0,
+    "hz": 960,
+    "control": "return-cut",
+    "pass": true,
+    "chronological": true,
+    "ballId": "counter-ball",
+    "millisInlet": [],
+    "lastCompletedReturn": 0,
+    "completed": [
+      {
+        "word": 1,
+        "t": 1.9479166666666667,
+        "lane": "low",
+        "tLane": 1.0875,
+        "hold": 1,
+        "ordinal": 1,
+        "expected": 1,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      }
+    ],
+    "firstMiss": {
+      "why": "fall",
+      "time": 20.589583333333334,
+      "stage": "eastern-end",
+      "last": [
+        -1.9728362560272217,
+        -0.6534518599510193,
+        -0.2991129755973816
+      ]
+    },
+    "lastReturnWaypoint": "east",
+    "last": [
+      -1.9728362560272217,
+      -0.6534518599510193,
+      -0.2991129755973816
+    ]
+  },
+  {
+    "initial": 0,
+    "hz": 1920,
+    "control": "intact",
+    "pass": true,
+    "chronological": true,
+    "ballId": "counter-ball",
+    "millisInlet": [
+      23592.188,
+      49589.063,
+      72594.271,
+      101593.75,
+      124594.792,
+      149593.229,
+      172597.917
+    ],
+    "lastCompletedReturn": 7,
+    "completed": [
+      {
+        "word": 1,
+        "t": 1.9151041666666666,
+        "lane": "low",
+        "tLane": 1.0619791666666667,
+        "hold": 1,
+        "ordinal": 1,
+        "expected": 1,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      },
+      {
+        "word": 2,
+        "t": 27.154166666666665,
+        "lane": "high-left",
+        "tLane": 25.75989583333333,
+        "hold": 2,
+        "ordinal": 2,
+        "expected": 2,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      },
+      {
+        "word": 3,
+        "t": 51.046875,
+        "lane": "low",
+        "tLane": 50.235416666666666,
+        "hold": 3,
+        "ordinal": 3,
+        "expected": 3,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      },
+      {
+        "word": 0,
+        "t": 79.15052083333333,
+        "lane": "high-right",
+        "tLane": 76.96354166666667,
+        "hold": 0,
+        "ordinal": 4,
+        "expected": 0,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      },
+      {
+        "word": 1,
+        "t": 103.03958333333333,
+        "lane": "low",
+        "tLane": 102.23645833333333,
+        "hold": 1,
+        "ordinal": 5,
+        "expected": 1,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      },
+      {
+        "word": 2,
+        "t": 128.00208333333333,
+        "lane": "high-left",
+        "tLane": 126.66302083333333,
+        "hold": 2,
+        "ordinal": 6,
+        "expected": 2,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      },
+      {
+        "word": 3,
+        "t": 151.0015625,
+        "lane": "low",
+        "tLane": 150.2109375,
+        "hold": 3,
+        "ordinal": 7,
+        "expected": 3,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      },
+      {
+        "word": 0,
+        "t": 178.72083333333333,
+        "lane": "high-right",
+        "tLane": 176.57552083333334,
+        "hold": 0,
+        "ordinal": 8,
+        "expected": 0,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      }
+    ],
+    "firstMiss": null,
+    "last": [
+      -1.316667079925537,
+      -0.05914894863963127,
+      0.08788527548313141
+    ]
+  },
+  {
+    "initial": 0,
+    "hz": 1920,
+    "control": "return-cut",
+    "pass": true,
+    "chronological": true,
+    "ballId": "counter-ball",
+    "millisInlet": [],
+    "lastCompletedReturn": 0,
+    "completed": [
+      {
+        "word": 1,
+        "t": 1.9151041666666666,
+        "lane": "low",
+        "tLane": 1.0619791666666667,
+        "hold": 1,
+        "ordinal": 1,
+        "expected": 1,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      }
+    ],
+    "firstMiss": {
+      "why": "fall",
+      "time": 20.594791666666666,
+      "stage": "eastern-end",
+      "last": [
+        -1.9738670587539673,
+        -0.6512420177459717,
+        -0.29893502593040466
+      ]
+    },
+    "lastReturnWaypoint": "east",
+    "last": [
+      -1.9738670587539673,
+      -0.6512420177459717,
+      -0.29893502593040466
+    ]
+  },
+  {
+    "initial": 1,
+    "hz": 960,
+    "control": "intact",
+    "pass": true,
+    "chronological": true,
+    "ballId": "counter-ball",
+    "millisInlet": [
+      25563.542,
+      48575,
+      76579.167,
+      99560.417,
+      124591.667,
+      147566.667,
+      175575
+    ],
+    "lastCompletedReturn": 7,
+    "completed": [
+      {
+        "word": 2,
+        "t": 3.826041666666667,
+        "lane": "high-left",
+        "tLane": 2.4833333333333334,
+        "hold": 2,
+        "ordinal": 1,
+        "expected": 2,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      },
+      {
+        "word": 3,
+        "t": 27.065625,
+        "lane": "low",
+        "tLane": 26.223958333333332,
+        "hold": 3,
+        "ordinal": 2,
+        "expected": 3,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      },
+      {
+        "word": 0,
+        "t": 54.64375,
+        "lane": "high-right",
+        "tLane": 52.512499999999996,
+        "hold": 0,
+        "ordinal": 3,
+        "expected": 0,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      },
+      {
+        "word": 1,
+        "t": 78.04479166666667,
+        "lane": "low",
+        "tLane": 77.22083333333333,
+        "hold": 1,
+        "ordinal": 4,
+        "expected": 1,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      },
+      {
+        "word": 2,
+        "t": 102.90729166666667,
+        "lane": "high-left",
+        "tLane": 101.55520833333333,
+        "hold": 2,
+        "ordinal": 5,
+        "expected": 2,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      },
+      {
+        "word": 3,
+        "t": 126.05208333333333,
+        "lane": "low",
+        "tLane": 125.22291666666666,
+        "hold": 3,
+        "ordinal": 6,
+        "expected": 3,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      },
+      {
+        "word": 0,
+        "t": 153.428125,
+        "lane": "high-right",
+        "tLane": 151.29895833333333,
+        "hold": 0,
+        "ordinal": 7,
+        "expected": 0,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      },
+      {
+        "word": 1,
+        "t": 177.07291666666666,
+        "lane": "low",
+        "tLane": 176.23958333333334,
+        "hold": 1,
+        "ordinal": 8,
+        "expected": 1,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      }
+    ],
+    "firstMiss": null,
+    "last": [
+      -1.3449679613113403,
+      -0.062450360506772995,
+      0.10506342351436615
+    ]
+  },
+  {
+    "initial": 1,
+    "hz": 960,
+    "control": "return-cut",
+    "pass": true,
+    "chronological": true,
+    "ballId": "counter-ball",
+    "millisInlet": [],
+    "lastCompletedReturn": 0,
+    "completed": [
+      {
+        "word": 2,
+        "t": 3.826041666666667,
+        "lane": "high-left",
+        "tLane": 2.4833333333333334,
+        "hold": 2,
+        "ordinal": 1,
+        "expected": 2,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      }
+    ],
+    "firstMiss": {
+      "why": "fall",
+      "time": 22.58020833333333,
+      "stage": "eastern-end",
+      "last": [
+        -1.9720207452774048,
+        -0.653451681137085,
+        -0.2991287410259247
+      ]
+    },
+    "lastReturnWaypoint": "east",
+    "last": [
+      -1.9720207452774048,
+      -0.653451681137085,
+      -0.2991287410259247
+    ]
+  },
+  {
+    "initial": 1,
+    "hz": 1920,
+    "control": "intact",
+    "pass": true,
+    "chronological": true,
+    "ballId": "counter-ball",
+    "millisInlet": [
+      25594.792,
+      48595.833,
+      77596.875,
+      100598.438,
+      126598.438,
+      149604.167,
+      178598.438
+    ],
+    "lastCompletedReturn": 7,
+    "completed": [
+      {
+        "word": 2,
+        "t": 3.7963541666666667,
+        "lane": "high-left",
+        "tLane": 2.4286458333333334,
+        "hold": 2,
+        "ordinal": 1,
+        "expected": 2,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      },
+      {
+        "word": 3,
+        "t": 27.022916666666667,
+        "lane": "low",
+        "tLane": 26.227083333333333,
+        "hold": 3,
+        "ordinal": 2,
+        "expected": 3,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      },
+      {
+        "word": 0,
+        "t": 55.04635416666667,
+        "lane": "high-right",
+        "tLane": 52.86666666666667,
+        "hold": 0,
+        "ordinal": 3,
+        "expected": 0,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      },
+      {
+        "word": 1,
+        "t": 79.0265625,
+        "lane": "low",
+        "tLane": 78.2265625,
+        "hold": 1,
+        "ordinal": 4,
+        "expected": 1,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      },
+      {
+        "word": 2,
+        "t": 104.1296875,
+        "lane": "high-left",
+        "tLane": 102.75260416666667,
+        "hold": 2,
+        "ordinal": 5,
+        "expected": 2,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      },
+      {
+        "word": 3,
+        "t": 128.05052083333334,
+        "lane": "low",
+        "tLane": 127.25,
+        "hold": 3,
+        "ordinal": 6,
+        "expected": 3,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      },
+      {
+        "word": 0,
+        "t": 156.22916666666666,
+        "lane": "high-right",
+        "tLane": 154.03385416666666,
+        "hold": 0,
+        "ordinal": 7,
+        "expected": 0,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      },
+      {
+        "word": 1,
+        "t": 180.0234375,
+        "lane": "low",
+        "tLane": 179.22864583333333,
+        "hold": 1,
+        "ordinal": 8,
+        "expected": 1,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      }
+    ],
+    "firstMiss": null,
+    "last": [
+      -1.3448538780212402,
+      -0.06296474486589432,
+      0.10272787511348724
+    ]
+  },
+  {
+    "initial": 1,
+    "hz": 1920,
+    "control": "return-cut",
+    "pass": true,
+    "chronological": true,
+    "ballId": "counter-ball",
+    "millisInlet": [],
+    "lastCompletedReturn": 0,
+    "completed": [
+      {
+        "word": 2,
+        "t": 3.7963541666666667,
+        "lane": "high-left",
+        "tLane": 2.4286458333333334,
+        "hold": 2,
+        "ordinal": 1,
+        "expected": 2,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      }
+    ],
+    "firstMiss": {
+      "why": "fall",
+      "time": 22.597395833333334,
+      "stage": "eastern-end",
+      "last": [
+        -1.9739478826522827,
+        -0.6512417197227478,
+        -0.2989591062068939
+      ]
+    },
+    "lastReturnWaypoint": "east",
+    "last": [
+      -1.9739478826522827,
+      -0.6512417197227478,
+      -0.2989591062068939
+    ]
+  },
+  {
+    "initial": 2,
+    "hz": 960,
+    "control": "intact",
+    "pass": true,
+    "chronological": true,
+    "ballId": "counter-ball",
+    "millisInlet": [
+      23573.958,
+      52562.5,
+      75556.25,
+      101545.833,
+      124576.042,
+      152559.375,
+      175563.542
+    ],
+    "lastCompletedReturn": 7,
+    "completed": [
+      {
+        "word": 3,
+        "t": 1.9479166666666667,
+        "lane": "low",
+        "tLane": 1.0875,
+        "hold": 3,
+        "ordinal": 1,
+        "expected": 3,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      },
+      {
+        "word": 0,
+        "t": 30.08020833333333,
+        "lane": "high-right",
+        "tLane": 27.901041666666668,
+        "hold": 0,
+        "ordinal": 2,
+        "expected": 0,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      },
+      {
+        "word": 1,
+        "t": 54.014583333333334,
+        "lane": "low",
+        "tLane": 53.190625,
+        "hold": 1,
+        "ordinal": 3,
+        "expected": 1,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      },
+      {
+        "word": 2,
+        "t": 79.115625,
+        "lane": "high-left",
+        "tLane": 77.71979166666667,
+        "hold": 2,
+        "ordinal": 4,
+        "expected": 2,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      },
+      {
+        "word": 3,
+        "t": 103.01875,
+        "lane": "low",
+        "tLane": 102.18645833333333,
+        "hold": 3,
+        "ordinal": 5,
+        "expected": 3,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      },
+      {
+        "word": 0,
+        "t": 130.75104166666665,
+        "lane": "high-right",
+        "tLane": 128.60520833333334,
+        "hold": 0,
+        "ordinal": 6,
+        "expected": 0,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      },
+      {
+        "word": 1,
+        "t": 154.034375,
+        "lane": "low",
+        "tLane": 153.20208333333332,
+        "hold": 1,
+        "ordinal": 7,
+        "expected": 1,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      },
+      {
+        "word": 2,
+        "t": 178.99166666666667,
+        "lane": "high-left",
+        "tLane": 177.64375,
+        "hold": 2,
+        "ordinal": 8,
+        "expected": 2,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      }
+    ],
+    "firstMiss": null,
+    "last": [
+      -1.3447927236557007,
+      -0.06334216892719269,
+      0.10102009773254395
+    ]
+  },
+  {
+    "initial": 2,
+    "hz": 960,
+    "control": "return-cut",
+    "pass": true,
+    "chronological": true,
+    "ballId": "counter-ball",
+    "millisInlet": [],
+    "lastCompletedReturn": 0,
+    "completed": [
+      {
+        "word": 3,
+        "t": 1.9479166666666667,
+        "lane": "low",
+        "tLane": 1.0875,
+        "hold": 3,
+        "ordinal": 1,
+        "expected": 3,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      }
+    ],
+    "firstMiss": {
+      "why": "fall",
+      "time": 20.589583333333334,
+      "stage": "eastern-end",
+      "last": [
+        -1.9728362560272217,
+        -0.6534518599510193,
+        -0.2991129755973816
+      ]
+    },
+    "lastReturnWaypoint": "east",
+    "last": [
+      -1.9728362560272217,
+      -0.6534518599510193,
+      -0.2991129755973816
+    ]
+  },
+  {
+    "initial": 2,
+    "hz": 1920,
+    "control": "intact",
+    "pass": true,
+    "chronological": true,
+    "ballId": "counter-ball",
+    "millisInlet": [
+      23592.188,
+      51603.125,
+      74573.438,
+      100604.167,
+      124616.667,
+      152598.958,
+      175601.563
+    ],
+    "lastCompletedReturn": 7,
+    "completed": [
+      {
+        "word": 3,
+        "t": 1.9151041666666666,
+        "lane": "low",
+        "tLane": 1.0619791666666667,
+        "hold": 3,
+        "ordinal": 1,
+        "expected": 3,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      },
+      {
+        "word": 0,
+        "t": 29.474999999999998,
+        "lane": "high-right",
+        "tLane": 27.351041666666667,
+        "hold": 0,
+        "ordinal": 2,
+        "expected": 0,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      },
+      {
+        "word": 1,
+        "t": 53.0453125,
+        "lane": "low",
+        "tLane": 52.244791666666664,
+        "hold": 1,
+        "ordinal": 3,
+        "expected": 1,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      },
+      {
+        "word": 2,
+        "t": 78.08385416666667,
+        "lane": "high-left",
+        "tLane": 76.6875,
+        "hold": 2,
+        "ordinal": 4,
+        "expected": 2,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      },
+      {
+        "word": 3,
+        "t": 102.10416666666667,
+        "lane": "low",
+        "tLane": 101.284375,
+        "hold": 3,
+        "ordinal": 5,
+        "expected": 3,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      },
+      {
+        "word": 0,
+        "t": 130.84375,
+        "lane": "high-right",
+        "tLane": 128.6828125,
+        "hold": 0,
+        "ordinal": 6,
+        "expected": 0,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      },
+      {
+        "word": 1,
+        "t": 154.0453125,
+        "lane": "low",
+        "tLane": 153.24010416666667,
+        "hold": 1,
+        "ordinal": 7,
+        "expected": 1,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      },
+      {
+        "word": 2,
+        "t": 179.04427083333334,
+        "lane": "high-left",
+        "tLane": 177.69635416666665,
+        "hold": 2,
+        "ordinal": 8,
+        "expected": 2,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      }
+    ],
+    "firstMiss": null,
+    "last": [
+      -1.305710792541504,
+      -0.0571928545832634,
+      0.09748230874538422
+    ]
+  },
+  {
+    "initial": 2,
+    "hz": 1920,
+    "control": "return-cut",
+    "pass": true,
+    "chronological": true,
+    "ballId": "counter-ball",
+    "millisInlet": [],
+    "lastCompletedReturn": 0,
+    "completed": [
+      {
+        "word": 3,
+        "t": 1.9151041666666666,
+        "lane": "low",
+        "tLane": 1.0619791666666667,
+        "hold": 3,
+        "ordinal": 1,
+        "expected": 3,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      }
+    ],
+    "firstMiss": {
+      "why": "fall",
+      "time": 20.594791666666666,
+      "stage": "eastern-end",
+      "last": [
+        -1.9738670587539673,
+        -0.6512420177459717,
+        -0.29893502593040466
+      ]
+    },
+    "lastReturnWaypoint": "east",
+    "last": [
+      -1.9738670587539673,
+      -0.6512420177459717,
+      -0.29893502593040466
+    ]
+  },
+  {
+    "initial": 3,
+    "hz": 960,
+    "control": "intact",
+    "pass": true,
+    "chronological": true,
+    "ballId": "counter-ball",
+    "millisInlet": [
+      28573.958,
+      51576.042,
+      77564.583,
+      100572.917,
+      128564.583,
+      151561.458,
+      176559.375
+    ],
+    "lastCompletedReturn": 7,
+    "completed": [
+      {
+        "word": 0,
+        "t": 6.638541666666667,
+        "lane": "high-right",
+        "tLane": 4.483333333333333,
+        "hold": 0,
+        "ordinal": 1,
+        "expected": 0,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      },
+      {
+        "word": 1,
+        "t": 30.04895833333333,
+        "lane": "low",
+        "tLane": 29.222916666666666,
+        "hold": 1,
+        "ordinal": 2,
+        "expected": 1,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      },
+      {
+        "word": 2,
+        "t": 55.108333333333334,
+        "lane": "high-left",
+        "tLane": 53.71458333333333,
+        "hold": 2,
+        "ordinal": 3,
+        "expected": 2,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      },
+      {
+        "word": 3,
+        "t": 79.02708333333334,
+        "lane": "low",
+        "tLane": 78.20208333333333,
+        "hold": 3,
+        "ordinal": 4,
+        "expected": 3,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      },
+      {
+        "word": 0,
+        "t": 106.47395833333333,
+        "lane": "high-right",
+        "tLane": 104.35312499999999,
+        "hold": 0,
+        "ordinal": 5,
+        "expected": 0,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      },
+      {
+        "word": 1,
+        "t": 130.0375,
+        "lane": "low",
+        "tLane": 129.2,
+        "hold": 1,
+        "ordinal": 6,
+        "expected": 1,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      },
+      {
+        "word": 2,
+        "t": 154.99479166666666,
+        "lane": "high-left",
+        "tLane": 153.63645833333334,
+        "hold": 2,
+        "ordinal": 7,
+        "expected": 2,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      },
+      {
+        "word": 3,
+        "t": 178.04895833333333,
+        "lane": "low",
+        "tLane": 177.209375,
+        "hold": 3,
+        "ordinal": 8,
+        "expected": 3,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      }
+    ],
+    "firstMiss": null,
+    "last": [
+      -1.344927430152893,
+      -0.06265655905008316,
+      0.10142457485198975
+    ]
+  },
+  {
+    "initial": 3,
+    "hz": 960,
+    "control": "return-cut",
+    "pass": true,
+    "chronological": true,
+    "ballId": "counter-ball",
+    "millisInlet": [],
+    "lastCompletedReturn": 0,
+    "completed": [
+      {
+        "word": 0,
+        "t": 6.638541666666667,
+        "lane": "high-right",
+        "tLane": 4.483333333333333,
+        "hold": 0,
+        "ordinal": 1,
+        "expected": 0,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      }
+    ],
+    "firstMiss": {
+      "why": "fall",
+      "time": 25.583333333333332,
+      "stage": "eastern-end",
+      "last": [
+        -1.9727580547332764,
+        -0.653451681137085,
+        -0.2991075813770294
+      ]
+    },
+    "lastReturnWaypoint": "east",
+    "last": [
+      -1.9727580547332764,
+      -0.653451681137085,
+      -0.2991075813770294
+    ]
+  },
+  {
+    "initial": 3,
+    "hz": 1920,
+    "control": "intact",
+    "pass": true,
+    "chronological": true,
+    "ballId": "counter-ball",
+    "millisInlet": [
+      28606.771,
+      51595.313,
+      77602.083,
+      100597.396,
+      129605.729,
+      152601.042,
+      178582.292
+    ],
+    "lastCompletedReturn": 7,
+    "completed": [
+      {
+        "word": 0,
+        "t": 6.330729166666667,
+        "lane": "high-right",
+        "tLane": 4.184375,
+        "hold": 0,
+        "ordinal": 1,
+        "expected": 0,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      },
+      {
+        "word": 1,
+        "t": 30.068749999999998,
+        "lane": "low",
+        "tLane": 29.258333333333333,
+        "hold": 1,
+        "ordinal": 2,
+        "expected": 1,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      },
+      {
+        "word": 2,
+        "t": 55.08020833333333,
+        "lane": "high-left",
+        "tLane": 53.728125,
+        "hold": 2,
+        "ordinal": 3,
+        "expected": 2,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      },
+      {
+        "word": 3,
+        "t": 79.03385416666667,
+        "lane": "low",
+        "tLane": 78.23333333333333,
+        "hold": 3,
+        "ordinal": 4,
+        "expected": 3,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      },
+      {
+        "word": 0,
+        "t": 107.17395833333333,
+        "lane": "high-right",
+        "tLane": 104.984375,
+        "hold": 0,
+        "ordinal": 5,
+        "expected": 0,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      },
+      {
+        "word": 1,
+        "t": 131.09739583333334,
+        "lane": "low",
+        "tLane": 130.27239583333332,
+        "hold": 1,
+        "ordinal": 6,
+        "expected": 1,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      },
+      {
+        "word": 2,
+        "t": 156.215625,
+        "lane": "high-left",
+        "tLane": 154.80833333333334,
+        "hold": 2,
+        "ordinal": 7,
+        "expected": 2,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      },
+      {
+        "word": 3,
+        "t": 180.04947916666666,
+        "lane": "low",
+        "tLane": 179.24114583333332,
+        "hold": 3,
+        "ordinal": 8,
+        "expected": 3,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      }
+    ],
+    "firstMiss": null,
+    "last": [
+      -1.3448728322982788,
+      -0.06287490576505661,
+      0.10296407341957092
+    ]
+  },
+  {
+    "initial": 3,
+    "hz": 1920,
+    "control": "return-cut",
+    "pass": true,
+    "chronological": true,
+    "ballId": "counter-ball",
+    "millisInlet": [],
+    "lastCompletedReturn": 0,
+    "completed": [
+      {
+        "word": 0,
+        "t": 6.330729166666667,
+        "lane": "high-right",
+        "tLane": 4.184375,
+        "hold": 0,
+        "ordinal": 1,
+        "expected": 0,
+        "match": true,
+        "noHingeEdgeDuringHold": true
+      }
+    ],
+    "firstMiss": {
+      "why": "fall",
+      "time": 25.609375,
+      "stage": "eastern-end",
+      "last": [
+        -1.9738913774490356,
+        -0.6512416005134583,
+        -0.2989377975463867
+      ]
+    },
+    "lastReturnWaypoint": "east",
+    "last": [
+      -1.9738913774490356,
+      -0.6512416005134583,
+      -0.2989377975463867
+    ]
+  }
+]
