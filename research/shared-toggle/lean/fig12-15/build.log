@@ -1,0 +1,4 @@
+ℹ [2/3] Built MergedPayload (707ms)
+info: MergedPayload.lean:94:0: 'UMCFormal.MergedPayload.transition' does not depend on any axioms
+info: MergedPayload.lean:95:0: 'UMCFormal.MergedPayload.noEarlyExit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3 jobs).

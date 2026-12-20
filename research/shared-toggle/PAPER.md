@@ -108,3 +108,11 @@ cut lemmas and wrong-initialization witness qualify that contract. A
 payload is explicitly a parameter here; composing the actual primitive
 circuits and checking the resulting switch-plus-lines contract remain
 separate work.
+
+The first forward substitution is now explicit: four copies of the
+primitive recover one read-and-flip entrance and two distinct flip-only
+lines over one logical bit. The local theorem uses literal wires, not
+a simulated macro call. The physical handoff still needs a different
+argument: the orthogonal same-shaft vane selects the correct raised side,
+but the fixed receipt at roughly 40 mm does not reach the moving pocket
+at roughly 113 mm. A valid module must satisfy both contracts at once.

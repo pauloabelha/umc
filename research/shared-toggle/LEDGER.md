@@ -193,3 +193,17 @@ and port: no stateless wire can separate them. Adding a separate **ideal**
 four-entrance caller latch recovers distinct exits; 224/224 calls and three
 cut failures verified. This is a new compiler/part obligation, not a
 complete two-counter machine. [Executable](counter/README.md).
+
+## Thirteenth cycle: close a logical composition, reject another physical join
+- The composition of Fig. 12 and Fig. 15 has **four actual primitives**
+  and fixed wires. Lean verifies a branching entry, and **two**
+  independently addressable flip-only entries, all operating on one
+  logical bit and restoring auxiliary state. The branching entry uses
+  two local steps, either blind line six, without earlier public exits.
+  The transition theorem uses no axioms. No geometry claim.
+  [Exact wiring](lean/fig12-15/README.md).
+- Replacing the fixed catch wells with actual raised cups on the
+  same shaft fails: 0/54 active captures. At cup-floor height the
+  sphere lands 40–43 mm from center; the pocket floor center is
+  113 mm out. The fixed wells did not represent that handoff.
+  [Replay](mechanics/raised-direct-fit/README.md).

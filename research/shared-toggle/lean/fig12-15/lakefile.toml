@@ -1,0 +1,5 @@
+name = "UMCMergedPayload"
+version = "0.1.0"
+defaultTargets = ["MergedPayload"]
+[[lean_lib]]
+name = "MergedPayload"
