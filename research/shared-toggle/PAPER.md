@@ -291,3 +291,13 @@ both lifts. These are duplicated physical routes, not a shared
 elevator or a way to remember a caller after a merge. The two motors
 run continuously on the original drive schedule; neither decides
 which route the marble takes.
+
+The tandem case reveals that a geometry check and a working handoff
+are different claims. The clearanced but unbridged join stops the
+ball between two floor edges. In one frozen nominal condition,
+the same marble reaches a second rotor and its upper exit only
+with a collision-enabled plate, not with the plate absent or its
+identical geometry configured as a sensor. Its upper exit remains
+59.583 mm below its original center height. The plate's minimum
+nominal fixed-body clearance is about 0.049 mm, not a manufacturing
+tolerance. See the [paired experiment](tandem-plate-contact/README.md).

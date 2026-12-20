@@ -51,3 +51,8 @@ has commands and proof boundaries. The full serialized Minsky cell
 audit is in `minsky-cell-lean/`: `bash check.sh` runs the kernel
 checks separately per arc. The optional native audit prints compiler
 trust explicitly and is not used by the kernel theorem.
+
+Tandem follow-up: [terminal contact replay](tandem-stall-contact/README.md),
+[rejected preflight](tandem-edge-bridge/README.md),
+[prospective exact preflight and loaded replay](tandem-exact-clearance/README.md),
+and [solid/absent/sensor replays](tandem-plate-contact/README.md).

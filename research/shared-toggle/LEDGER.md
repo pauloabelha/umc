@@ -612,3 +612,21 @@ arm crosses the virtual plane but falls; this is not a successful handoff.
 Root reproduced both receipts. Exact cause of the arrested ball not
 yet identified: first isolate the terminal contact pair and geometry
 before designing a new connector. [Reproduce](tandem-spaced-next/README.md).
+
+## Fortieth cycle: the tandem gap, and a frozen one-case bridge
+
+The [unchanged stall observer](tandem-stall-contact/README.md) reports
+both floor edges in all 480 terminal samples. The candidate bridge
+spans the measured 21 mm gap. Its [original conservative gate](tandem-edge-bridge/README.md)
+rejected it; no loaded run was made under that gate. The later
+[prospective exact rotor-clearance check](tandem-exact-clearance/README.md)
+admitted the same geometry, with only 0.049 mm minimum fixed-body
+clearance. The same ball reaches a second rotor and its crest at
+9.205208 s in the solid-plate arm; the absent and
+[same-geometry sensor arms](tandem-plate-contact/README.md) both stall.
+The sensor intervention establishes a need for collision-enabled
+status in this run, not a measured support force: despite manifold
+records, no sampled solver point was available for that pair. Root
+replayed all four receipts byte-for-byte. The ball is still 59.583 mm
+below the original center height. No return, continuous tolerance,
+or toy-scale fit has been demonstrated.
