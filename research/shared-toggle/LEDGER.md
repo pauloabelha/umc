@@ -288,3 +288,34 @@ continuations plus Halt, not two control ports and a binary symbol.
   stably in a downhill corner. This is not evidence of escape or a
   verified next flip: centering, usable drive, and passive release
   require separate evidence. [Tests and correction](mechanics/capture-drop-min/README.md).
+
+## Twentieth cycle: two shared controls and a physics integrity correction
+- Literal configurable read/flip bus tested for five sizes. q2 and q3
+  use the same two logical stored symbol bits (replicas are explicitly
+  kept coherent), 144 sites, 432 fixed wires. All eight rows, 55
+  interleaved/persistent calls and two inlet cuts verified.
+  [Reusable bus, tests and cost](shared-bus/README.md).
+- The source audit found a **1000× marble mass mismatch** between
+  several diagnostic delivery experiments and the sustained-actuation
+  model. Preserve the simulation results, but do not interpret their
+  performance difference as an effect of the chute. See the
+  [density audit](mechanics/DENSITY-AUDIT.md). Matched reruns on the
+  same geometry are separate work; any protocol change remains labeled.
+
+## Twenty-first cycle: a full interpreter cell in ideal routes; a flip by actual delivery
+- A static seven-control/four-symbol Minsky cell executes all 28
+  cases including halt. Same symbol storage is accessed by all controls;
+  static layouts across initial symbols are identical. The route-only
+  cost is **1,666 leaves and 4,998 wires per cell**, 832–1,434 leaf
+  visits, with 916 for the halt transition. 132 observed calls and
+  seven inlet cuts. This is a decisive practical negative for *this*
+  design as a kit before charging layout/transport, not a lower bound.
+  A connected array and universal-program interpretation have not yet
+  been executed with this graph. [Full compiler and receipts](minsky-cell/README.md).
+- At the same fixed geometry and input grid, declaring 1000 kg/m³
+  instead of the backend's default 1 gives 54/54 intact deliveries
+  with exactly one flip (0/54 with sensor jaws). Explicit 1 reproduces
+  original implicit-density receipts byte-for-byte. This controls mass
+  without altering the chute, not a favorable geometry retune.
+  The marble remains loaded in all 54, no unloaded hold/reusable exit.
+  [Density intervention](mechanics/corner-preload/README.md).

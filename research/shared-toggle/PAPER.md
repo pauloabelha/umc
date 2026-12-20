@@ -175,3 +175,13 @@ This meaningful cost baseline argues against judging the smallest toy
 solely by the count of logical control states. The next proof must
 allow another control state to access the same stored symbol, not a
 private clone of that symbol.
+
+The same static method now compiles one complete seven-control/four-symbol
+Minsky cell. It costs 1,666 copies of one primitive and 4,998 wires,
+before any crossing, lift, support or return infrastructure. We retain
+it as a checked construction and reject it as a practical kit baseline;
+it does not bound the best implementation. Separately, correcting a
+backend density default changed the actual delivery experiment from
+zero flips to 54 of 54 with the intact jaws, without addressing passive
+release. Construction, cost, and qualified mechanical operation are
+three distinct claims.
