@@ -122,3 +122,6 @@ and [solid/absent/sensor replays](tandem-plate-contact/README.md).
 [Staged tall-tray transport and disabled-drive control](tall-lift/README.md).
 
 [Reader lattice datum, staged test conditions and entry headroom](lift-dock-envelope/README.md).
+
+For the tall tray's observer-only center-cell receipt and disabled
+control, see [tall-lift-cell-audit](tall-lift-cell-audit/README.md).

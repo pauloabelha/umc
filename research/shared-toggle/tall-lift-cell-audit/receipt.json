@@ -1,0 +1,107 @@
+{
+  "cellMm": 60,
+  "sampleHz": 960,
+  "archivedReceiptUnchanged": true,
+  "powered": {
+    "lastTick": 2768,
+    "maxSampleStepMm": 1.0669829844046383,
+    "multiFaceSamplePairs": 0,
+    "changes": [
+      {
+        "tick": 0,
+        "cell": [
+          -4,
+          -2,
+          8
+        ]
+      },
+      {
+        "tick": 86,
+        "cell": [
+          -4,
+          -2,
+          9
+        ]
+      },
+      {
+        "tick": 989,
+        "cell": [
+          -4,
+          -1,
+          9
+        ]
+      },
+      {
+        "tick": 1380,
+        "cell": [
+          -4,
+          0,
+          9
+        ]
+      },
+      {
+        "tick": 1785,
+        "cell": [
+          -4,
+          1,
+          9
+        ]
+      },
+      {
+        "tick": 2476,
+        "cell": [
+          -4,
+          2,
+          9
+        ]
+      },
+      {
+        "tick": 2608,
+        "cell": [
+          -4,
+          2,
+          8
+        ]
+      },
+      {
+        "tick": 2667,
+        "cell": [
+          -4,
+          1,
+          8
+        ]
+      },
+      {
+        "tick": 2723,
+        "cell": [
+          -4,
+          1,
+          7
+        ]
+      }
+    ]
+  },
+  "disabled": {
+    "lastTick": 4200,
+    "maxSampleStepMm": 0.9729036010334063,
+    "multiFaceSamplePairs": 0,
+    "changes": [
+      {
+        "tick": 0,
+        "cell": [
+          -4,
+          -2,
+          8
+        ]
+      },
+      {
+        "tick": 86,
+        "cell": [
+          -4,
+          -2,
+          9
+        ]
+      }
+    ]
+  }
+}

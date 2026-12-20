@@ -994,3 +994,9 @@ backend samples the body center. The paper now separates these two
 observations, and the next connector gate requires an explicit
 timed route for internal-cell claims. Focused existing tracker,
 lattice-machine, and lattice tests passed 19/19.
+
+- Tall-tray [center-cell replay](tall-lift-cell-audit/README.md): the
+  powered 960 Hz run changed signed 60 mm center cells eight times;
+  disabled capture changed once. The mechanical receipts are unchanged.
+  Same simulated body within each isolated run; no installed return or
+  measured continuous-time position claim.
