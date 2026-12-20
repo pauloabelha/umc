@@ -432,3 +432,39 @@ a.component-card[aria-disabled="true"] { opacity: .6; cursor: default; }
 @media(max-width:720px) { header { gap:4px 12px; } .readme-link { font-size:12px; padding:0; } }
 
 .browser-level-guide { font-size:14px; line-height:1.5; color:#566976; margin:8px 0 12px; max-width:85ch; }
+
+
+.active-cell-readout {
+  position: absolute;
+  z-index: 2;
+  bottom: 10px;
+  left: 10px;
+  padding: 4px 8px;
+  border: 1px solid #d6b897;
+  border-radius: 7px;
+  background: #fffaf3f2;
+  color: #673712;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+
+.advanced-settings {
+  border-top: 1px solid #dbe3e8;
+  padding-top: 6px;
+}
+.advanced-settings summary {
+  min-height: 44px;
+  align-content: center;
+  cursor: pointer;
+  color: #126d7a;
+  font-size: 14px;
+  font-weight: 600;
+}
+.advanced-settings[open] summary { margin-bottom: 8px; }
+@media(max-width:720px) {
+  .browser-filters button { min-height:44px; }
+  .stage-bottom { flex-direction:row; flex-wrap:wrap; }
+  .active-cell-readout { bottom:8px; left:8px; }
+}

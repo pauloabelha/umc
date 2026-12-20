@@ -1,3 +1,4 @@
+import {sampledCenterCell} from './active-cell.js';
 import {SemanticExecution} from './semantic-execution.js';
 import {gpuClient} from '../backends/gpu.js';
 import {experimentScene} from './catalog.js';
@@ -14,7 +15,7 @@ export async function createSession(experiment, mode, {client = gpuClient()} = {
     const execution = new SemanticExecution(circuit, [{marble: {id: marble.id}, component: instance.id, radius: marble.radius}]);
     const snapshot = () => {
       const state = execution.snapshot();
-      return {current: {...state.marbles[0],laps:experiment.entry.closed?execution.completedPassages(marble.id, experiment.lapComponent ?? circuit.instances.at(-1).id):0}, result: state.results[0] ?? null,
+      return {current: {...state.marbles[0],cellSource:'semantic',laps:experiment.entry.closed?execution.completedPassages(marble.id, experiment.lapComponent ?? circuit.instances.at(-1).id):0}, result: state.results[0] ?? null,
         componentStates: state.componentStates, marbles: state.marbles, nextEventTime: state.nextEventTime};
     };
     return {
@@ -28,7 +29,7 @@ export async function createSession(experiment, mode, {client = gpuClient()} = {
       traceEvents: options=>execution.traceEvents(options),
       traceText: options=>execution.traceText(options),
       locateMarble: (id, time) => execution.locateMarble(id, time),
-      marbleHistory: id => execution.marbleHistory(id),
+      marbleHistory: (id,options) => execution.marbleHistory(id,options),
       occupants: component => execution.occupants(component),
       async step() {
         if (closed) throw new Error('Session closed');
@@ -67,7 +68,10 @@ export async function createSession(experiment, mode, {client = gpuClient()} = {
       else observe.reset?.(current.time);
       return this.snapshot();
     },
-    snapshot: () => structuredClone({current, result, marbles: [], nextEventTime: null,
+    snapshot: () => structuredClone({
+      current:{...current,cellSource:'physical',cell:result?null:
+        sampledCenterCell(current.position,(circuit.lattice?.cellSize??0)*circuit.scale)},
+      result, marbles: [], nextEventTime: null,
       componentStates:componentStates()}),
     async step() {
       if (closed) throw new Error('Session closed');

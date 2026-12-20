@@ -39,6 +39,7 @@ function syncLocation(historyMode='replace') {
 readLocation();
 const inputs = ['component', 'mode', 'scale', 'speed', 'duration'];
 const client = gpuClient();
+$('advanced-settings').open=!matchMedia('(max-width: 720px)').matches;
 let view, experiment, session, running = false, busy = false, finished = false;
 let lastFrame = 0, nextSemanticStepAt = 0;
 const canRepeatGate=()=>experiment?.entry.id==='t-gate'&&session?.snapshot().result?.status==='exited';
@@ -61,14 +62,14 @@ function fail(error) {
   $('status').textContent = 'Error';
   finished = true;
 }
+const instructionComponents=new Set(['i1','i2','i3','i4','i5','i6','i7']);
 function showTracking(time, inspecting = false) {
   if (!session || $('mode').value !== 'semantic') return;
   const marble = session.locateMarble(experiment.marble.id, time);
   view.highlight(marble.component);
-  const instruction=experiment.registerBanks
-    ?session.marbleHistory(marble.id).findLast(visit=>visit.enteredAt<=time&&/^i[1-7]$/.test(visit.component))?.component
-    :marble.component;
-  const instructions=session.marbleHistory(marble.id).filter(visit=>visit.enteredAt<=time&&/^i[1-7]$/.test(visit.component));
+  const instructions=experiment.registerBanks
+    ?session.marbleHistory(marble.id,{time,limit:2,components:instructionComponents}):[];
+  const instruction=experiment.registerBanks?instructions.at(-1)?.component:marble.component;
   renderProgram(instruction,inspecting,instructions.at(-2)?.component,marble.status==='exited');
   $('tracking-clock').textContent = `${inspecting ? 'Inspecting' : 'Live'} · ${time.toFixed(3)} s`;
   const row = document.createElement('tr');
@@ -76,7 +77,7 @@ function showTracking(time, inspecting = false) {
     const cell = document.createElement('td'); cell.textContent = value; row.append(cell);
   }
   $('marble-rows').replaceChildren(row);
-  const rows = session.marbleHistory(marble.id).map(visit => {
+  const rows = session.marbleHistory(marble.id,{time,limit:80}).map(visit => {
     const row = document.createElement('tr');
     for (const value of [`${experiment.circuit.componentName(visit.component)}.${visit.component}`, `${visit.enteredAt.toFixed(3)} s`, visit.exitedAt === null ? '—' : `${visit.exitedAt.toFixed(3)} s`]) {
       const cell = document.createElement('td'); cell.textContent = value; row.append(cell);
@@ -85,7 +86,7 @@ function showTracking(time, inspecting = false) {
   });
   $('visit-rows').replaceChildren(...rows);
   renderLog();
-  if (inspecting) view.update(marble);
+  if (inspecting) view.update({...marble,cellSource:'semantic'});
 }
 function renderLog() {
   if(!session?.traceEvents)return;
@@ -141,7 +142,8 @@ async function reset({historyMode='replace'}={}) {
   try {
     await session?.dispose(); session = null;
     const entry=catalog.find(item=>item.id===$('component').value);
-    for(const option of $('mode').options)option.disabled=false;
+    for(const option of $('mode').options) option.disabled=!!entry?.modes&&!entry.modes.includes(option.value);
+    if(entry?.modes&&!entry.modes.includes($('mode').value)) $('mode').value=entry.modes[0];
     if (!$('duration').checkValidity()) throw new Error('Expected duration must be between 0.1 and 30 seconds');
     experiment = makeExperiment({component: $('component').value, scale: Number($('scale').value),
       speed: Number($('speed').value), expectedDuration: Number($('duration').value)});

@@ -34,8 +34,8 @@ export const physicalCatalog = Object.freeze(componentCatalog.filter(entry=>!ent
 
 // Public bench scope: parts and the basic loop. Experimental computing models
 // remain in source, but are not claims about established machine capabilities.
-export const benchCatalog = Object.freeze(physicalCatalog.filter(entry=>[
-  'closed-loop','two-tracks','t-gate','straight-track','curve-track','ferry','ramp',
+export const benchCatalog = Object.freeze(componentCatalog.filter(entry=>[
+  'closed-loop','two-tracks','t-gate','straight-track','curve-track','ferry','ramp','two-bit-counter',
 ].includes(entry.id)));
 
 

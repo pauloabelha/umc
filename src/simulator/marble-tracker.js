@@ -1,5 +1,17 @@
 import {locateRouteCell} from '../lattice-layout.js';
 
+// First visit entered strictly after the query (same-time handoffs go to
+// the receiver). Used by both point queries and bounded history windows.
+function upperBound(visits,time) {
+  let low=0,high=visits.length;
+  while(low<high) {
+    const mid=Math.floor((low+high)/2);
+    if(visits[mid].enteredAt<=time) low=mid+1;
+    else high=mid;
+  }
+  return low;
+}
+
 // Occupancy is discrete. Live queries use maps; past queries binary-search visits.
 export class MarbleTracker {
   #visits = new Map();
@@ -47,15 +59,7 @@ export class MarbleTracker {
     if (!visits) throw new Error('Unknown marble');
     let visit;
     if (time === this.#time) visit = this.#latest.get(id); // O(1) live lookup
-    else {
-      let low = 0, high = visits.length;
-      while (low < high) {
-        const mid = (low + high) >>> 1;
-        if (visits[mid].enteredAt <= time) low = mid + 1;
-        else high = mid;
-      }
-      visit = visits[low - 1];
-    }
+    else visit=visits[upperBound(visits,time)-1];
     if (!visit || visit.enteredAt > time) return {id, time, status: 'not-entered', component: null};
     const exited = visit.exitedAt !== null && time >= visit.exitedAt;
     const startsAt=visit.enteredAt+visit.wait;
@@ -69,8 +73,17 @@ export class MarbleTracker {
   }
 
   all(time = this.#time) {return [...this.#visits.keys()].map(id => this.locate(id, time));}
-  history(id) {
-    if (!this.#visits.has(id)) throw new Error('Unknown marble');
-    return structuredClone(this.#visits.get(id));
+  history(id,{time=this.#time,limit=Infinity,components=null}={}) {
+    const visits=this.#visits.get(id);
+    if (!visits) throw new Error('Unknown marble');
+    if(!Number.isFinite(time)||time<0||time>this.#time||
+      !(limit===Infinity||Number.isSafeInteger(limit)&&limit>=0)) throw new Error('Invalid history window');
+    const end=time===this.#time?visits.length:upperBound(visits,time);
+    if(!components) return structuredClone(visits.slice(Math.max(0,end-limit),end));
+    const matches=[];
+    for(let i=end-1;i>=0&&matches.length<limit;i--) {
+      if(components.has(visits[i].component)) matches.push(visits[i]);
+    }
+    return structuredClone(matches.reverse());
   }
 }

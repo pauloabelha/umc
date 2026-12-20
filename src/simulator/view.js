@@ -26,13 +26,38 @@ export function createView(host) {
   const group = new THREE.Group(); scene.add(group);
   const decorations = new THREE.Group(); scene.add(decorations);
   const cells = new THREE.Group(); cells.visible=false; scene.add(cells);
+  const unitBox=new THREE.BoxGeometry(1,1,1);
+  const activeCellGeometry=new THREE.EdgesGeometry(unitBox); unitBox.dispose();
+  const activeCell=new THREE.LineSegments(activeCellGeometry,
+    new THREE.LineBasicMaterial({color:'#a34606',depthTest:false,depthWrite:false}));
+  activeCell.visible=false; activeCell.renderOrder=21; scene.add(activeCell);
+  const cellReadout=document.createElement('div');
+  cellReadout.className='active-cell-readout';
+  cellReadout.hidden=true;
+  host.append(cellReadout);
+  let activeCellSide=0, shownCell=null, shownSource=null;
+  function showCell(cell,source) {
+    const available=activeCellSide>0&&Array.isArray(cell)&&cell.length===3;
+    if(!available) {
+      if(shownCell) {activeCell.visible=false; host.dataset.activeCell=''; host.dataset.activeCellSource='';}
+      shownCell=null; shownSource=null; cellReadout.hidden=true;
+      return;
+    }
+    if(source===shownSource&&shownCell&&cell.every((n,i)=>n===shownCell[i])) return;
+    shownCell=[...cell]; shownSource=source;
+    activeCell.position.set((cell[0]+.5)*activeCellSide,(cell[1]+.5)*activeCellSide,(cell[2]+.5)*activeCellSide);
+    host.dataset.activeCell=cell.join(',');
+    host.dataset.activeCellSource=source??'semantic';
+    cellReadout.textContent=`${source==='physical'?'Center sample':'Route cell'} · ${cell.join(', ')}`;
+    cellReadout.hidden=false; activeCell.visible=true;
+  }
   const cellToggle=document.createElement('button');
   cellToggle.id='toggle-cells';cellToggle.type='button';cellToggle.className='viewport-toggle';
   cellToggle.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7Z M3 7l9 5 9-5 M12 12v10 M7.5 4.5l9 5v10 M16.5 4.5l-9 5v10 M3 12l9 5 9-5"/></svg>';
   function updateCellToggle() {
     cellToggle.setAttribute('aria-pressed',String(cells.visible));
     cellToggle.setAttribute('aria-label','Cell wireframe');
-    cellToggle.title=`${cells.visible?'Hide':'Show'} cell wireframe · 60 mm cells at reference scale`;
+    cellToggle.title=`${cells.visible?'Hide':'Show'} cell wireframe`;
   }
   updateCellToggle();
   cellToggle.onclick=()=>{cells.visible=!cells.visible;updateCellToggle();render();};
@@ -121,6 +146,9 @@ export function createView(host) {
   return {
     load(description) {
       clearOutlines(); activeComponent = null;
+      showCell(null);
+      activeCellSide=(description.lattice?.cellSize??0)*(description.scale??1);
+      activeCell.scale.setScalar(activeCellSide);
       host.dataset.activeComponent = '';
       componentMeshes.clear(); baseMaterials.clear();
       marble = null;
@@ -213,8 +241,9 @@ export function createView(host) {
       trackMarble();
       if (snapshot.rotation) marble.quaternion.fromArray(snapshot.rotation);
       if ('component' in snapshot) setHighlight(snapshot.component);
+      showCell(snapshot.cell,snapshot.cellSource);
       render();
     },
-    dispose() {resize.disconnect(); controls.dispose(); clearOutlines(); outlineMaterial.dispose(); cells.traverse(object=>{object.geometry?.dispose();object.material?.dispose();});cellToggle.remove(); halo.remove(); renderer.dispose();},
+    dispose() {resize.disconnect(); controls.dispose(); clearOutlines(); outlineMaterial.dispose(); activeCell.geometry.dispose(); activeCell.material.dispose(); cells.traverse(object=>{object.geometry?.dispose();object.material?.dispose();});cellToggle.remove(); cellReadout.remove(); halo.remove(); renderer.dispose();},
   };
 }

@@ -10,8 +10,8 @@ export function experimentLevel({circuit}) {
 export const browserItems = [
   ...benchCatalog.map(item => ({id:item.id, label:item.label, description:item.description,
     level:experimentLevel(makeExperiment({component:item.id})),
-    category:primitives.has(item.id) ? 'Simple parts' : 'Assemblies',
-    href:`/simulator/?component=${item.id}&mode=cpu`})),
+    category:item.modes ? 'Route experiments' : primitives.has(item.id) ? 'Simple parts' : 'Assemblies',
+    href:`/simulator/?component=${item.id}&mode=${item.modes?'semantic':'cpu'}`})),
 ].sort((a,b)=>b.level-a.level); // Stable: equal-depth components remain peers.
 
 export function mountComponentBrowser() {
@@ -27,7 +27,7 @@ export function mountComponentBrowser() {
     row.append(link);
   }
   const cards=[...row.children];
-  for(const category of ['All','Simple parts','Assemblies']) {
+  for(const category of ['All','Simple parts','Assemblies','Route experiments']) {
     const button=document.createElement('button');button.type='button';button.textContent=category;
     button.setAttribute('aria-pressed',String(category==='All'));
     button.onclick=()=>{

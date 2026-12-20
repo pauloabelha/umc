@@ -79,7 +79,7 @@ export class SemanticExecution {
   get time() {return this.#time;}
   get nextEventTime() {return this.#events.peek()?.time ?? null;}
   locateMarble(id, time) {return this.#tracker.locate(id, time);}
-  marbleHistory(id) {return this.#tracker.history(id);}
+  marbleHistory(id,options) {return this.#tracker.history(id,options);}
   occupants(component) {return this.#tracker.occupants(component);}
   snapshot() {
     return {componentStates: structuredClone(Object.fromEntries(this.#states)), time: this.#time, nextEventTime: this.nextEventTime, marbles: this.#tracker.all(),

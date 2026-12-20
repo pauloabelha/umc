@@ -30,3 +30,12 @@ not a project-wide mutation score. None of these tests upgrades a
 semantic result to evidence of physical operation or universality.
 
 [mutation]: https://research.google/pubs/state-of-mutation-testing-at-google/
+
+The panel shows a single reused active-cell outline. It uses a declared
+discrete route in semantic mode and the signed center bin in physical
+mode, hiding the outline when the location is unknown or execution has
+exited. The history table displays at most 80 recorded visits; the
+complete trace remains available from the execution and the log download.
+For the desktop and mobile browser regression, start Vite and run
+`node scripts/test-mobile.js`. Use `BASE_URL` and
+`CHROMIUM_BIN` if testing against a different server or Chromium binary.
