@@ -48,9 +48,10 @@ connector instructions and enumerates their ports in a finite table.
 For a table passing the static closure check, `targetFinite` connects
 source steps to a flat CM2 program. The certificate checks labeled
 destinations when compiling, not while the registers run. `checkAll` proves that it passes for every finite positive fraction
-list. The theorem classifying terminal labels distinguishes halt from
-fault; a full reflected-halt theorem still needs to rule out fault from
-canonical input.
+list. The [result theorem](FractionCM2Result.lean) rules out fault from
+canonical input. Every observed linear CM2 terminal is the designated
+halt with the exact reference result in the first counter and zero
+in the second.
 
 For the concrete program `[1/2]`, the target has 60 instructions.
 From register word `[12,0]` its first exact halt is at tick 211 with

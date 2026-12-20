@@ -96,8 +96,12 @@ and carry its finite halting output to the ideal board. The nested FRACTRAN cont
 with a closure theorem for every finite positive fraction list. The
 [worked half-program](cm2-compiler-bridge-lean/WorkedFraction.lean) now
 reaches the ideal board’s halt with decoded result 3 from input 12.
-The general reflected halt still has to exclude the fault address; the
-fixed universal tape encoding remains separately unproved.
+The [general FRACTRAN-to-CM2 result](fraction-trial-lean/FractionCM2Result.lean)
+now excludes the fault address from canonical inputs and reflects
+halt and output. [The board theorem](cm2-compiler-bridge-lean/FractionBoard.lean)
+realizes any such finite halting execution with enough limbs. Reflecting
+an arbitrary ideal-board halt and proving one fixed universal source
+interpreter remain separate obligations.
 
 For fixedness, start with a [verified fixed universal tape interpreter][univ].
 Its canonical input includes both the source machine description and
