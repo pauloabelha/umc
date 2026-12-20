@@ -1,0 +1,7 @@
+name = "UMCCounterLimbs"
+version = "0.1.0"
+defaultTargets = ["CounterLimbs", "TraceCheck"]
+[[lean_lib]]
+name = "CounterLimbs"
+[[lean_lib]]
+name = "TraceCheck"

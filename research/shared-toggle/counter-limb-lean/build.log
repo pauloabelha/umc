@@ -1,0 +1,13 @@
+ℹ [2/5] Built CounterLimbs (1.1s)
+info: CounterLimbs.lean:282:0: 'UMC.CounterLimbs.literalRipple' depends on axioms: [propext, Quot.sound]
+info: CounterLimbs.lean:283:0: 'UMC.CounterLimbs.successor' depends on axioms: [propext, Quot.sound]
+info: CounterLimbs.lean:284:0: 'UMC.CounterLimbs.predecessor' depends on axioms: [propext, Quot.sound]
+info: CounterLimbs.lean:285:0: 'UMC.CounterLimbs.incEdge_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CounterLimbs.lean:286:0: 'UMC.CounterLimbs.decEdge_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CounterLimbs.lean:287:0: 'UMC.CounterLimbs.noEarlyExit' depends on axioms: [propext]
+info: CounterLimbs.lean:288:0: 'UMC.CounterLimbs.zeroRollback' depends on axioms: [propext, Quot.sound]
+info: CounterLimbs.lean:289:0: 'UMC.CounterLimbs.ordinaryExtension' depends on axioms: [propext]
+info: CounterLimbs.lean:290:0: 'UMC.CounterLimbs.inBoundsInc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CounterLimbs.lean:291:0: 'UMC.CounterLimbs.positiveDec' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [4/5] Built TraceCheck (489ms)
+Build completed successfully (5 jobs).
