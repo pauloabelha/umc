@@ -1,0 +1,7 @@
+5e4b9ee223a3c8d4fe732266dfb4078a8838d21c5def35f41079a5e1d27f0173  PROTOCOL.md
+20f97dd6532fd6ec321c37099cf4c986f62f9b36768678572402d613c20b95e1  fixture.mjs
+b1d7ee35c0f1a95922ffb54258a65122f2890c67d96cfd88d8ac7be0105a859b  replay.mjs
+65285f8a9fab4f171f757a84bfc1cd3a78a1394b03ab9de0d7fe7d007a34e14b  ../counter-first-return-taper/route.mjs
+4c91eb4ec60a1418ee26c924dbfa62786d5f2a1cf6942eb0ecb1e516cc80caf5  ../counter-first-return-taper/replay.mjs
+91a21021bed46511bb34b906c7938d6b8798f49757b843dda569d52e9f4d0fe2  ../counter-first-return-taper/receipt.json.gz
+b80a14255b2c88670d3d09dcddf71b5ad8f0a2ca03a72c4197cf6bc89a05d94e  ../counter-first-return-taper/clearance.json

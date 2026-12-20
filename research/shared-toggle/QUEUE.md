@@ -12,9 +12,10 @@ completion; stop or amend prospectively if evidence rules out a design.
 | 4 | End-to-end ideal proof completed | [Two Lean constructions](universality/README.md) now cover initialization, execution, halt reflection, divergence and readout. Reproduce independently and test the [shared-switch requirement](STOCK.md) on candidate hardware. |
 | 5 | A child-built finite example matches the proof | Freeze age, adult-help, part and size budgets before construction. Rebuild from drawings; count attempts, jams, parts, and explainable decisions. Run two programs on identical input and one program on distinct inputs without rewiring. |
 
-The [counter experiment](counter-first-return-taper/README.md) demonstrated
-one autonomous return in a separate simulation fixture. Priority 2 still
-requires the shared two-inlet mechanism to feed an actual reader.
+The [counter experiment](counter-eight/README.md) now meets its bounded
+eight-increment gate in CPU collision simulation. It uses ordinary
+one-inlet gates. Priority 2 still requires the shared two-inlet mechanism
+to feed an actual reader.
 
 ## Experiment history
 

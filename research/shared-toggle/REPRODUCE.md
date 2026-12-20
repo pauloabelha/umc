@@ -7,6 +7,7 @@ pieces fit in a kit? Success in one column is not success in the others.
 
 | Question | Best positive evidence | Limitation |
 | --- | --- | --- |
+| [Closed two-bit counter](counter-eight/README.md) | Eight increments from all four starts at 960 and 1920 Hz, with eight matched floor cuts | Separate CPU simulation fixture, one-inlet gates, nominal launches |
 | Shared logical storage | Paired latch and six-copy nondestructive read in Lean; two-cell repeat write | Ideal wires only |
 | [Fixed interpreter](universality/Full.lean) | `Seven.universal` and `Seven.finite_universal` establish termination and output for arbitrary binary machines on finite inscriptions | Extensible ideal line, relative tape output |
 | [Direct compilation](universality/Direct.lean) | `Direct.universal` and `Direct.divergence` preserve the tape, absolute head and halting behavior | The transition table determines the wiring |

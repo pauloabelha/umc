@@ -44,14 +44,13 @@ The public lab demonstrates circulation, one-bit memory, and a physical
 two-bit carry in separate lessons. The public **closed Two-Bit Counter**
 is still route-model only.
 
-In a separate [CPU collision experiment](research/shared-toggle/counter-first-return-taper/README.md),
-the same marble completed an increment, climbed four powered lift tiers,
-returned through the original inlet, and completed a second increment:
-8/8 trials across all four initial states at 960 and 1920 Hz. All eight
-matched cuts to the return floor blocked the second increment. This is
-evidence of one autonomous return, not sustained cycling, manufacture,
-or a physical toy build. The research fixture is not exposed as a lesson
-in the public simulator.
+In a separate [CPU collision experiment](research/shared-toggle/counter-eight/README.md),
+**one marble counted through two full cycles**. Each of the four starting
+states worked at both 960 and 1920 Hz. All eight runs reached eight
+increments, including seven unassisted trips back to the first gate.
+Removing one return floor stopped every control before increment two.
+This is a bounded simulation with estimated geometry. The fixture has
+not been built or exposed as a public lesson.
 
 Earlier versions explored logic gates, a half-adder, and a finite seven-instruction
 INC/JUMP circuit. Those demos were withdrawn from the public lab. The

@@ -1,0 +1,546 @@
+[
+  {
+    "initial": 0,
+    "hz": 960,
+    "control": "intact",
+    "pass": true,
+    "prefix": true,
+    "errors": [],
+    "words": [
+      1,
+      2,
+      3,
+      0,
+      1,
+      2,
+      3,
+      0
+    ],
+    "exitTicks": [
+      1870,
+      25948,
+      48972,
+      75748,
+      97915,
+      121995,
+      145017,
+      172278
+    ],
+    "readerTicks": [
+      22631,
+      47583,
+      69668,
+      96542,
+      118629,
+      143601,
+      165670
+    ],
+    "readerXmm": [
+      7.640019914511035,
+      7.635480616734788,
+      7.637273196485495,
+      7.625429922175061,
+      7.620848926399179,
+      7.625875479832761,
+      7.636116937281557
+    ],
+    "nearEdges": [],
+    "reason": "eighth-hold",
+    "finalTime": 179.70625
+  },
+  {
+    "initial": 1,
+    "hz": 960,
+    "control": "intact",
+    "pass": true,
+    "prefix": true,
+    "errors": [],
+    "words": [
+      2,
+      3,
+      0,
+      1,
+      2,
+      3,
+      0,
+      1
+    ],
+    "exitTicks": [
+      3673,
+      25983,
+      52458,
+      74923,
+      98791,
+      121010,
+      147291,
+      169990
+    ],
+    "readerTicks": [
+      24541,
+      46632,
+      73516,
+      95578,
+      119608,
+      141664,
+      168552
+    ],
+    "readerXmm": [
+      7.624718647236323,
+      7.625499383515089,
+      7.621540398796367,
+      7.649318719399126,
+      7.639733132794688,
+      7.639736608061706,
+      7.627975366793952
+    ],
+    "nearEdges": [],
+    "reason": "eighth-hold",
+    "finalTime": 177.32291666666666
+  },
+  {
+    "initial": 2,
+    "hz": 960,
+    "control": "intact",
+    "pass": true,
+    "prefix": true,
+    "errors": [],
+    "words": [
+      3,
+      0,
+      1,
+      2,
+      3,
+      0,
+      1,
+      2
+    ],
+    "exitTicks": [
+      1870,
+      28877,
+      51854,
+      75951,
+      98898,
+      125521,
+      147873,
+      171832
+    ],
+    "readerTicks": [
+      22631,
+      50460,
+      72534,
+      97484,
+      119593,
+      146457,
+      168541
+    ],
+    "readerXmm": [
+      7.640019914511035,
+      7.639748334708554,
+      7.647816022312057,
+      7.636656955975263,
+      7.601100188340163,
+      7.636313234178196,
+      7.630685584048392
+    ],
+    "nearEdges": [],
+    "reason": "eighth-hold",
+    "finalTime": 179.24166666666667
+  },
+  {
+    "initial": 3,
+    "hz": 960,
+    "control": "intact",
+    "pass": true,
+    "prefix": true,
+    "errors": [],
+    "words": [
+      0,
+      1,
+      2,
+      3,
+      0,
+      1,
+      2,
+      3
+    ],
+    "exitTicks": [
+      6373,
+      28847,
+      52904,
+      75866,
+      102215,
+      124836,
+      148795,
+      170927
+    ],
+    "readerTicks": [
+      27431,
+      49513,
+      74462,
+      96550,
+      123422,
+      145499,
+      169497
+    ],
+    "readerXmm": [
+      7.633829463427485,
+      7.621487209476474,
+      7.640670932973034,
+      7.63953885811873,
+      7.630368950103953,
+      7.635198640234861,
+      7.629318466352286
+    ],
+    "nearEdges": [],
+    "reason": "eighth-hold",
+    "finalTime": 178.29895833333333
+  },
+  {
+    "initial": 0,
+    "hz": 1920,
+    "control": "intact",
+    "pass": true,
+    "prefix": true,
+    "errors": [],
+    "words": [
+      1,
+      2,
+      3,
+      0,
+      1,
+      2,
+      3,
+      0
+    ],
+    "exitTicks": [
+      3677,
+      52136,
+      98010,
+      151969,
+      197836,
+      245764,
+      289923,
+      343144
+    ],
+    "readerTicks": [
+      45297,
+      95211,
+      139381,
+      195060,
+      239222,
+      287219,
+      331388
+    ],
+    "readerXmm": [
+      7.627648523238481,
+      7.62626187910978,
+      7.620113531263447,
+      7.6158810852471195,
+      7.615765529810664,
+      7.627226281913396,
+      7.61925923359448
+    ],
+    "nearEdges": [],
+    "reason": "eighth-hold",
+    "finalTime": 178.97083333333333
+  },
+  {
+    "initial": 1,
+    "hz": 1920,
+    "control": "intact",
+    "pass": true,
+    "prefix": true,
+    "errors": [],
+    "words": [
+      2,
+      3,
+      0,
+      1,
+      2,
+      3,
+      0,
+      1
+    ],
+    "exitTicks": [
+      7289,
+      51884,
+      105689,
+      151731,
+      199929,
+      245857,
+      299960,
+      345645
+    ],
+    "readerTicks": [
+      49142,
+      93304,
+      148986,
+      193149,
+      243069,
+      287240,
+      342909
+    ],
+    "readerXmm": [
+      7.616344731822017,
+      7.620449527168727,
+      7.623979777224704,
+      7.622074093933673,
+      7.618760325033739,
+      7.623267937497569,
+      7.62350049021196
+    ],
+    "nearEdges": [],
+    "reason": "eighth-hold",
+    "finalTime": 180.2734375
+  },
+  {
+    "initial": 2,
+    "hz": 1920,
+    "control": "intact",
+    "pass": true,
+    "prefix": true,
+    "errors": [],
+    "words": [
+      3,
+      0,
+      1,
+      2,
+      3,
+      0,
+      1,
+      2
+    ],
+    "exitTicks": [
+      3677,
+      56592,
+      101847,
+      149921,
+      196040,
+      251220,
+      295767,
+      343765
+    ],
+    "readerTicks": [
+      45297,
+      99078,
+      143181,
+      193160,
+      239264,
+      292990,
+      337155
+    ],
+    "readerXmm": [
+      7.627648523238481,
+      7.6174186882303205,
+      7.62482181927128,
+      7.6157514352032525,
+      7.620496438023039,
+      7.606598985420154,
+      7.620991870639915
+    ],
+    "nearEdges": [],
+    "reason": "eighth-hold",
+    "finalTime": 179.29427083333334
+  },
+  {
+    "initial": 3,
+    "hz": 1920,
+    "control": "intact",
+    "pass": true,
+    "prefix": true,
+    "errors": [],
+    "words": [
+      0,
+      1,
+      2,
+      3,
+      0,
+      1,
+      2,
+      3
+    ],
+    "exitTicks": [
+      12155,
+      57732,
+      105754,
+      151745,
+      205774,
+      251707,
+      299934,
+      345695
+    ],
+    "readerTicks": [
+      54925,
+      99063,
+      148996,
+      193147,
+      248843,
+      292994,
+      342878
+    ],
+    "readerXmm": [
+      7.626769339677694,
+      7.617000146671826,
+      7.615121281828855,
+      7.611681093442998,
+      7.630502896164862,
+      7.617376096343081,
+      7.610234111208841
+    ],
+    "nearEdges": [],
+    "reason": "eighth-hold",
+    "finalTime": 180.29947916666666
+  },
+  {
+    "initial": 0,
+    "hz": 960,
+    "control": "return-cut",
+    "pass": true,
+    "prefix": true,
+    "errors": [],
+    "words": [
+      1
+    ],
+    "exitTicks": [
+      1870
+    ],
+    "readerTicks": [],
+    "readerXmm": [],
+    "nearEdges": [],
+    "reason": "fall",
+    "finalTime": 20.589583333333334
+  },
+  {
+    "initial": 1,
+    "hz": 960,
+    "control": "return-cut",
+    "pass": true,
+    "prefix": true,
+    "errors": [],
+    "words": [
+      2
+    ],
+    "exitTicks": [
+      3673
+    ],
+    "readerTicks": [],
+    "readerXmm": [],
+    "nearEdges": [],
+    "reason": "fall",
+    "finalTime": 22.58020833333333
+  },
+  {
+    "initial": 2,
+    "hz": 960,
+    "control": "return-cut",
+    "pass": true,
+    "prefix": true,
+    "errors": [],
+    "words": [
+      3
+    ],
+    "exitTicks": [
+      1870
+    ],
+    "readerTicks": [],
+    "readerXmm": [],
+    "nearEdges": [],
+    "reason": "fall",
+    "finalTime": 20.589583333333334
+  },
+  {
+    "initial": 3,
+    "hz": 960,
+    "control": "return-cut",
+    "pass": true,
+    "prefix": true,
+    "errors": [],
+    "words": [
+      0
+    ],
+    "exitTicks": [
+      6373
+    ],
+    "readerTicks": [],
+    "readerXmm": [],
+    "nearEdges": [],
+    "reason": "fall",
+    "finalTime": 25.583333333333332
+  },
+  {
+    "initial": 0,
+    "hz": 1920,
+    "control": "return-cut",
+    "pass": true,
+    "prefix": true,
+    "errors": [],
+    "words": [
+      1
+    ],
+    "exitTicks": [
+      3677
+    ],
+    "readerTicks": [],
+    "readerXmm": [],
+    "nearEdges": [],
+    "reason": "fall",
+    "finalTime": 20.594791666666666
+  },
+  {
+    "initial": 1,
+    "hz": 1920,
+    "control": "return-cut",
+    "pass": true,
+    "prefix": true,
+    "errors": [],
+    "words": [
+      2
+    ],
+    "exitTicks": [
+      7289
+    ],
+    "readerTicks": [],
+    "readerXmm": [],
+    "nearEdges": [],
+    "reason": "fall",
+    "finalTime": 22.597395833333334
+  },
+  {
+    "initial": 2,
+    "hz": 1920,
+    "control": "return-cut",
+    "pass": true,
+    "prefix": true,
+    "errors": [],
+    "words": [
+      3
+    ],
+    "exitTicks": [
+      3677
+    ],
+    "readerTicks": [],
+    "readerXmm": [],
+    "nearEdges": [],
+    "reason": "fall",
+    "finalTime": 20.594791666666666
+  },
+  {
+    "initial": 3,
+    "hz": 1920,
+    "control": "return-cut",
+    "pass": true,
+    "prefix": true,
+    "errors": [],
+    "words": [
+      0
+    ],
+    "exitTicks": [
+      12155
+    ],
+    "readerTicks": [],
+    "readerXmm": [],
+    "nearEdges": [],
+    "reason": "fall",
+    "finalTime": 25.609375
+  }
+]
