@@ -1,0 +1,81 @@
+# Follow the marble: from a shared latch to a universal family
+
+## Abstract
+A marble-run computer worthy of a kit must make every memory change and
+routing decision legible in the moving parts. We examine a repeatable
+shared latch with a read-and-flip entrance and an independent flip-through
+entrance. Two such parts implement an order-independent two-caller
+test-and-flip operation at the level of exact routes. We prove the
+boundary contract in Lean and use a separate bounded search to expose why
+fresh resets and alternating calls can make the wrong return mechanism
+look correct. We identify the remaining physical and formal obligations;
+this is not a report of a mechanically working universal computer.
+
+## 1. A branch that another entrance can change
+Let a marble enter S. It takes exit S0 or S1 according to the
+old state, then complements the latch. A marble entering T also complements
+that latch but exits by T, independently of the old state. In both cases
+the ball is the only token. There are no signals entering from the observer.
+This is Ani et al.'s [toggle switch/toggle line, Fig. 3(e)](https://erikdemaine.org/papers/GadgetsIO_TCS/paper.pdf),
+not a new universality gadget. The point is to test whether its mechanical
+obligations can be made visible and reliable at kit scale.
+
+## 2. Two callers without an alternating clock
+Wire two copies A and B as in Fig. 15:
+
+```text
+caller A → B.T → A.S → A0 or A1
+caller B → A.T → B.S → B0 or B1
+```
+
+Start at (b,b). In an A call, B moves first, so the midpoint is
+(b,¬b). A's branch samples b, so the exit is Ab, and the final state
+is (¬b,¬b). Swap component names for a B call. The output identifies
+the caller and the old logical bit. Apply the same argument inductively
+at each next public exit. Agreement of the two carriers is a boundary
+invariant, not a property of arbitrary intermediate states. Starting
+in disagreement cannot be repaired by repeated paired flips alone.
+See `UMCFormal.call_contract`, `UMCFormal.calls_refine_ideal`,
+and `UMCFormal.common_read_requires_coherence`.
+
+The design replicates the storage of one bit. It is not a single physical
+register shared by arbitrary routines. In the route simulator, the user
+supplies the next public entry only after completion. There is no
+physical in-flight return, power lift or scheduler implicit in this test.
+
+## 3. A different problem: a single shared incrementer
+After a common return merge, the caller must reside somewhere other
+than the marble's incoming track. For one ideal increment bit M and one
+caller latch, the bounded enumeration in the ledger considers arbitrary
+fixed wires and repeated callers. The two-entry latch can fool a
+fresh-reset validation but cannot serve this exact topology indefinitely.
+A second flip-through entry is enough in this scope: A takes M then
+branches on the initially clear caller bit; its branch's independent
+flip-through clears it. B tags the bit before M and the same branch clears
+it on the return. Four labeled wirings satisfy the search contract.
+Neither this small impossibility result nor its witness generalizes to
+unrestricted parts counts, geometry, or all encodings.
+
+## 4. Toward a universal family
+Ani et al., Cor. 2.10, gives an abstract compiler for deterministic
+finite input/output gadgets from this repeatable two-state component.
+Use a fixed universal one-tape interpreter, one compiled cell per tape
+position, a cell state for its symbol, and a marble entry port for the
+incoming machine state and direction. The local machine transition
+writes the symbol and selects the neighbor's appropriate port, Halt,
+or boundary Overflow. A finite successful source prefix uses finitely
+many cells. A fixed finite board is not universal; it is the uniformly
+extensible family that may simulate any finite prefix with enough cells.
+The repository does not yet formalize this compiler, the initialization,
+output decoding or the theorem that added blank cells preserve prefixes.
+
+## 5. Where the physics enters
+A moving ball must commit to the branch appropriate to the pre-actuation
+state, drive a common bistable mechanism across its energy barrier,
+and exit without dragging it back. Independent channels must not share
+the ball's path simply because they share the latch. A negative control
+keeps the blind channel traversable but removes its contact with the
+latch; the next branch must then see the old state. Count geometry,
+supports, crossings, lift and junction hardware separately. Bench
+tolerances, settling, repeated return and physical reset remain tests,
+not consequences of the proof.

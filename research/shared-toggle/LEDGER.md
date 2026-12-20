@@ -1,0 +1,34 @@
+# UMC overnight research ledger · 2026-12-20
+
+Base: `15acd04af8b08935445ec867f56fbfa06d958d6a`. Constitution read
+first. No hardware trial conducted. This branch does not reactivate
+withdrawn demonstration screens.
+
+| Gate | Finding | Evidence / limitation |
+|---|---|---|
+| Historical audit | Public demo narrowed to elementary parts and return loop in `13c1fc6`. | Historical 51-instruction CPU/GPU trace forced A/B calls. An alternating return is wrong for AA or BB; the test cannot establish a general caller contract. |
+| Prior art | Fig. 3(e) supplies exactly the candidate. Cor. 2.10 applies in the ideal gadget model. | [Final TCS paper](https://erikdemaine.org/papers/GadgetsIO_TCS/paper.pdf); Fig. 15 is the two-copy construction reproduced here. |
+| Exact route | Paired switch/line composition returns via caller and old bit; both copies end flipped. | Test both initial states; AA, AB, BA, BB plus a mixed sequence and directed cuts. Virtual frames only; physical backend explicitly unsupported. |
+| Lean | Local contract, arbitrary sequences, required coherent entry, cut entrance. | See [Lean README](lean/README.md) and [build receipt](lean/build.log). All 254 CSV rows match the actual route engine for caller words of length 0–6, including both initial states. Does not prove full universality. |
+| Exhaustive local search | One ideal increment bit with one caller latch. 0/78,125 branch + one blind flip wirings support all reachable calls; 2 pass only fresh reset. One further blind entrance yields 4/1,679,616. | [Search](search/return-search.mjs), [raw results](search/results.jsonl). Fixed mappings, one increment passage, both initial bits, cycles rejected. Complete only for the declared family. |
+| Mechanics | Single captured rocker, separate branch and flip-only passages. | [Concept and rejection plan](mechanics/README.md). Rapier contact screen grants the selected throat: baseline 8/36, 16/36, 16/36 at 480/960/1920 Hz; exploratory damping 32/36, 36/36, 32/36. The fine step exposes four double reversals. Across both runs the 24 no-cam controls do not cross. No full gate or hardware demonstrated. |
+| Independent criticism | Agreement is an initialization/return obligation; copies do not confer recovery from interrupted calls. | [Referee note](referee.md). |
+
+Reproduce exact route and regression with `npm ci`, `npm test`,
+`npm run build`; search with `node research/shared-toggle/search/return-search.mjs`.
+For search completeness, all source and output ports map independently to
+declared inputs or absorbing exits. Dangling edges cannot recover a reachable
+failure, and any successful partial map can be completed on unused edges.
+The repeated-call checker explores every reachable boundary state, from both
+initial M bits and clear caller state. No geometry or symmetrization is used.
+
+## Prioritized queue
+1. Prioritize contact, not a full board. Lock a single-body four-transition
+   gate: both entrances × both bit states, sequential calls without resetting,
+   and readable capture before flip. Add intact channel / disconnected latch
+   negative control and report every attempt.
+2. Compare that candidate with a three-entry latch or the two-copy construction
+   at equal task contracts; count full transport, reset and joules/lift needs,
+   not merely gates. A noiseless ideal route win cannot settle the comparison.
+3. Formalize a next constructive reduction from the paired primitive to the
+   compiler, preserving explicit ports, finite progress and capacity.

@@ -1,0 +1,6 @@
+name = "UMCFormal"
+version = "0.1.0"
+defaultTargets = ["UMCFormal"]
+
+[[lean_lib]]
+name = "UMCFormal"

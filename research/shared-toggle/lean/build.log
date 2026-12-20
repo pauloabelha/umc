@@ -1,0 +1,6 @@
+ℹ [2/3] Built UMCFormal (1.4s)
+info: UMCFormal.lean:125:0: 'UMCFormal.common_read_requires_coherence' depends on axioms: [propext, Quot.sound]
+info: UMCFormal.lean:126:0: 'UMCFormal.cut_entry_stops' depends on axioms: [propext]
+info: UMCFormal.lean:127:0: 'UMCFormal.call_contract' does not depend on any axioms
+info: UMCFormal.lean:128:0: 'UMCFormal.calls_refine_ideal' depends on axioms: [propext]
+Build completed successfully (3 jobs).

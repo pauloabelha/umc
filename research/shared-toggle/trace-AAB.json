@@ -1,0 +1,157 @@
+{
+  "scope": "ideal route only",
+  "word": "AAB",
+  "initial": "0",
+  "outputs": [
+    {
+      "caller": "A",
+      "output": "zero"
+    },
+    {
+      "caller": "A",
+      "output": "one"
+    },
+    {
+      "caller": "B",
+      "output": "zero"
+    }
+  ],
+  "events": [
+    {
+      "time": 0,
+      "marble": "m",
+      "from": null,
+      "to": {
+        "component": "B",
+        "name": "Toggle line / toggle switch",
+        "port": "lineIn"
+      }
+    },
+    {
+      "time": 1,
+      "marble": "m",
+      "duration": 1,
+      "transition": {
+        "before": false,
+        "after": true
+      },
+      "from": {
+        "component": "B",
+        "name": "Toggle line / toggle switch",
+        "port": "lineOut"
+      },
+      "to": {
+        "component": "A",
+        "port": "switchIn",
+        "name": "Toggle line / toggle switch"
+      }
+    },
+    {
+      "time": 2,
+      "marble": "m",
+      "duration": 1,
+      "transition": {
+        "before": false,
+        "after": true
+      },
+      "from": {
+        "component": "A",
+        "name": "Toggle line / toggle switch",
+        "port": "zero"
+      },
+      "to": null
+    },
+    {
+      "time": 2,
+      "marble": "m",
+      "from": null,
+      "to": {
+        "component": "B",
+        "name": "Toggle line / toggle switch",
+        "port": "lineIn"
+      }
+    },
+    {
+      "time": 3,
+      "marble": "m",
+      "duration": 1,
+      "transition": {
+        "before": true,
+        "after": false
+      },
+      "from": {
+        "component": "B",
+        "name": "Toggle line / toggle switch",
+        "port": "lineOut"
+      },
+      "to": {
+        "component": "A",
+        "port": "switchIn",
+        "name": "Toggle line / toggle switch"
+      }
+    },
+    {
+      "time": 4,
+      "marble": "m",
+      "duration": 1,
+      "transition": {
+        "before": true,
+        "after": false
+      },
+      "from": {
+        "component": "A",
+        "name": "Toggle line / toggle switch",
+        "port": "one"
+      },
+      "to": null
+    },
+    {
+      "time": 4,
+      "marble": "m",
+      "from": null,
+      "to": {
+        "component": "A",
+        "name": "Toggle line / toggle switch",
+        "port": "lineIn"
+      }
+    },
+    {
+      "time": 5,
+      "marble": "m",
+      "duration": 1,
+      "transition": {
+        "before": false,
+        "after": true
+      },
+      "from": {
+        "component": "A",
+        "name": "Toggle line / toggle switch",
+        "port": "lineOut"
+      },
+      "to": {
+        "component": "B",
+        "port": "switchIn",
+        "name": "Toggle line / toggle switch"
+      }
+    },
+    {
+      "time": 6,
+      "marble": "m",
+      "duration": 1,
+      "transition": {
+        "before": false,
+        "after": true
+      },
+      "from": {
+        "component": "B",
+        "name": "Toggle line / toggle switch",
+        "port": "zero"
+      },
+      "to": null
+    }
+  ],
+  "final": {
+    "A": true,
+    "B": true
+  }
+}
