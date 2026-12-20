@@ -491,3 +491,17 @@ suite, not actual construction or shipping readiness.
 
 Root reran the Lean audit and both original geometry receipts, the full
 observer-only distance trace, and both matched aperture widths.
+
+## Thirty-first cycle: exterior coupling clears the swing, loses the marble
+
+The [open-gap prototype](t-gate-external-actuator/PROTOCOL.md) puts no fixed
+cheek across the axle. The two empty sweeps pass the unchanged gate with
+zero reported solver contacts. In the loaded gate the first branch trial
+for each initial bit and coupled/split condition flips the rocker but
+escapes with no output (0/4); none reaches the repeat-case or blind tests.
+This separates clearance from guidance. At escape, z is 140.3–143.4 mm,
+past the original rear cheek at z = 115 mm. That is consistent with
+losing the original lateral guide, but the intervention changed
+multiple cheek positions and does not isolate causality. The next design
+must retain lateral guidance without occupying the rocker/axle swept
+volume. A matched guide-only intervention should be frozen before use.

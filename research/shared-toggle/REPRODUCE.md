@@ -14,6 +14,7 @@ pieces fit in a kit? Success in one column is not success in the others.
 | Powered transport | `mechanics/transport-audit`: 2 modeled stock-style laps | No docked writer, no retained identity after a merge |
 | Terminal scan | `tag-final-pass` | Abstract pairing and halt count, not the actual Minsky tape-level bridge |
 | Blind axle clearance | `t-gate-blind`, `t-gate-blind-slotted`, `t-gate-aperture-next` | Negative results under unaltered empty-preflight gate; no loaded qualification |
+| External coupling | `t-gate-external-actuator` | Both empty sweeps pass; first 4/4 loaded branch attempts escape after a flip |
 | Practical cost | `coupled-bank-cost` and `shared-head-cost` explore where central storage or control could reduce replication | These are alternatives with new physical and routing obligations |
 
 From the repository root:

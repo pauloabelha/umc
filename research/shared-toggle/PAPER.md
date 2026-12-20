@@ -243,3 +243,8 @@ literal Minsky halt tape satisfies the hypothesis. On the mechanical
 side, a cheek-crossing blind axle has failed the registered preflight.
 Apertures removed the observed stall, not the contact-gate failure;
 doubling their width did not qualify that geometry.
+
+Moving both whole inner cheeks out of the inter-rotor gap clears both
+empty swings with the unchanged rule. Yet four actual incoming marbles
+all flip and escape, in both coupled and split variants. Free motion and
+retained bit transitions are not a through-going mechanical contract.
