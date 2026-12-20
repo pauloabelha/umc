@@ -1,0 +1,1 @@
+Freeze: apply the literal historical productions C→D1 D0, c→d1 d0, S→T1 T0, s→t1 t0. For m=2k+1, output D1 D0 (d1 d0)^(2n) T1 T0 (t1 t0)^k. For m=2k, remove only the leading D1 from that output. Exactly 2n+k+2 steps each, every deletion has two symbols, final queue has at least three. No claims about the later selection pass, table, halt or hardware. Preserve first-pass contract.

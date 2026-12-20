@@ -92,3 +92,5 @@ and [solid/absent/sensor replays](tandem-plate-contact/README.md).
 [Arbitrary-counter source pass in Lean](minsky-parity-induction/README.md).
 
 [Rear shaft and bearing interference witnesses](ferry-datum-audit/README.md).
+
+[Arbitrary-counter parity separation and first-to-second seam in Lean](minsky-parity-second/README.md).

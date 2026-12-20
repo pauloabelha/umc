@@ -835,3 +835,15 @@ witnesses, not all interference. A carried-ball radial estimate depends
 on assumed pocket radius and does not cover feed or discharge. No loaded
 run. Neither the modeled axis nor removal of the retainer supplies a
 bearing attached to the rail.
+
+## Fifty-ninth cycle: the first two historical tag passes compose
+
+[Lean parity-separation proof](minsky-parity-second/README.md) derives the
+arbitrary-size second pass and composes it with the first for each parity.
+The two exact resulting words differ by a single leading marker. Lean
+checks that every step has at least two symbols to delete and both outputs
+have at least three. At zero, S itself removes the marker; on a positive
+even counter the last s removes it. An independent literal replay for
+n,m in 0–11 agrees with the full fixture's expected re-entry and step
+count; that finite check is not a third-pass proof. No table or motion
+claim follows.

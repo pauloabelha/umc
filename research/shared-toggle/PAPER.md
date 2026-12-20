@@ -322,3 +322,11 @@ steps, for arbitrary nonnegative n and m. The run relation certifies
 every deletion can take two symbols; the exit has length at least three.
 This [first-pass lemma](minsky-parity-induction/README.md) neither assumes
 a singleton can halt nor establishes the remainder of the compiler.
+
+The source-level scope extends to parity separation:
+`firstThenSecondEven` and `firstThenSecondOdd` in
+[Phase2.lean](minsky-parity-second/Phase2.lean) compose the first two
+passes for arbitrary counters. The resulting odd queue begins with
+`D1 D0`; the even queue has only `D0` before the same suffix. The
+final selection pass and its correspondence with pinned-table execution
+remain separate obligations.

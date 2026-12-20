@@ -46,3 +46,8 @@ The [bilateral datum sketch](ferry-datum-audit/README.md) intersects the
 rear retainer. Before loaded work, specify an actual retainer opening and
 bearing-to-frame attachment, then test the entire ball envelope including
 feed and discharge. The retainer deletion is a control, not a proposal.
+
+[Lean now covers parity separation](minsky-parity-second/README.md).
+Prove the third pass for both outputs, including empty homogeneous blocks,
+then link re-entry to the next actual source instruction without assuming
+that every abstract tag program fits the interpreter's terminal contract.

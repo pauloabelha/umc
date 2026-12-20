@@ -1,0 +1,6 @@
+'MinskyParity.firstThenSecondEven' depends on axioms: [propext, Quot.sound]
+'MinskyParity.firstThenSecondOdd' depends on axioms: [propext, Quot.sound]
+'MinskyParity.fullFirstPass' depends on axioms: [propext, Quot.sound]
+'MinskyParity.fullSecondOdd' depends on axioms: [propext, Quot.sound]
+'MinskyParity.fullSecondEven' depends on axioms: [propext, Quot.sound]
+'MinskyParity.secondOutput' depends on axioms: [propext, Quot.sound]
