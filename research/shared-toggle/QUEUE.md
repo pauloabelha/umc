@@ -136,3 +136,10 @@ recursive mechanism inspection view. Do not infer a missing reader
 cell route: compare a separately declared route with a same-body
 physical trace before claiming that correspondence. Keep the physical
 cell side independent of (but larger than) the selected ball.
+
+For the public two-bit counter, the [open physical increment prefix](counter-physical-frontier/README.md)
+passes all four initial states at two timesteps, with a carry-removal
+control. Next collect the three real exits into one lift path and
+require the same body to make at least two full modulo-four cycles
+with matched cut. The public abstract counter remains route-only until
+this is demonstrated; it is not licensed by the open prefix.

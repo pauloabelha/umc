@@ -1000,3 +1000,8 @@ lattice-machine, and lattice tests passed 19/19.
   disabled capture changed once. The mechanical receipts are unchanged.
   Same simulated body within each isolated run; no installed return or
   measured continuous-time position claim.
+
+- [Two-bit open register](counter-physical-frontier/README.md): 8/8
+  nominal Rapier runs and 4/4 carry-removal controls. Verified low/high
+  branch, hinge state and 250 ms hold. The ball did not return; this
+  does not change the public counter's route-only label.

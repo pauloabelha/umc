@@ -1,0 +1,182 @@
+[
+  {
+    "initial": 0,
+    "hz": 960,
+    "cut": false,
+    "leftBit0": false,
+    "result": {
+      "status": "exited",
+      "component": "bit-0",
+      "output": "left",
+      "tick": 712,
+      "state": 1
+    },
+    "heldState": 1,
+    "pass": true
+  },
+  {
+    "initial": 1,
+    "hz": 960,
+    "cut": false,
+    "leftBit0": true,
+    "result": {
+      "status": "exited",
+      "component": "bit-1",
+      "output": "left",
+      "tick": 1564,
+      "state": 2
+    },
+    "heldState": 2,
+    "pass": true
+  },
+  {
+    "initial": 2,
+    "hz": 960,
+    "cut": false,
+    "leftBit0": false,
+    "result": {
+      "status": "exited",
+      "component": "bit-0",
+      "output": "left",
+      "tick": 712,
+      "state": 3
+    },
+    "heldState": 3,
+    "pass": true
+  },
+  {
+    "initial": 3,
+    "hz": 960,
+    "cut": false,
+    "leftBit0": true,
+    "result": {
+      "status": "exited",
+      "component": "bit-1",
+      "output": "right",
+      "tick": 1533,
+      "state": 0
+    },
+    "heldState": 0,
+    "pass": true
+  },
+  {
+    "initial": 1,
+    "hz": 960,
+    "cut": true,
+    "leftBit0": false,
+    "result": {
+      "status": "exited",
+      "component": "bit-0",
+      "output": "right",
+      "tick": 712,
+      "state": 0
+    },
+    "heldState": 0,
+    "pass": true
+  },
+  {
+    "initial": 3,
+    "hz": 960,
+    "cut": true,
+    "leftBit0": false,
+    "result": {
+      "status": "exited",
+      "component": "bit-0",
+      "output": "right",
+      "tick": 712,
+      "state": 2
+    },
+    "heldState": 2,
+    "pass": true
+  },
+  {
+    "initial": 0,
+    "hz": 1920,
+    "cut": false,
+    "leftBit0": false,
+    "result": {
+      "status": "exited",
+      "component": "bit-0",
+      "output": "left",
+      "tick": 1403,
+      "state": 1
+    },
+    "heldState": 1,
+    "pass": true
+  },
+  {
+    "initial": 1,
+    "hz": 1920,
+    "cut": false,
+    "leftBit0": true,
+    "result": {
+      "status": "exited",
+      "component": "bit-1",
+      "output": "left",
+      "tick": 2971,
+      "state": 2
+    },
+    "heldState": 2,
+    "pass": true
+  },
+  {
+    "initial": 2,
+    "hz": 1920,
+    "cut": false,
+    "leftBit0": false,
+    "result": {
+      "status": "exited",
+      "component": "bit-0",
+      "output": "left",
+      "tick": 1403,
+      "state": 3
+    },
+    "heldState": 3,
+    "pass": true
+  },
+  {
+    "initial": 3,
+    "hz": 1920,
+    "cut": false,
+    "leftBit0": true,
+    "result": {
+      "status": "exited",
+      "component": "bit-1",
+      "output": "right",
+      "tick": 2903,
+      "state": 0
+    },
+    "heldState": 0,
+    "pass": true
+  },
+  {
+    "initial": 1,
+    "hz": 1920,
+    "cut": true,
+    "leftBit0": false,
+    "result": {
+      "status": "exited",
+      "component": "bit-0",
+      "output": "right",
+      "tick": 1403,
+      "state": 0
+    },
+    "heldState": 0,
+    "pass": true
+  },
+  {
+    "initial": 3,
+    "hz": 1920,
+    "cut": true,
+    "leftBit0": false,
+    "result": {
+      "status": "exited",
+      "component": "bit-0",
+      "output": "right",
+      "tick": 1403,
+      "state": 2
+    },
+    "heldState": 2,
+    "pass": true
+  }
+]
