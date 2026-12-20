@@ -157,3 +157,12 @@ published terminal-alphabet correction and independent output checking.
 The cell translation must cover the full 28-case table and up to nine
 direction/state continuation combinations, including signed tape. The
 two-cell binary witness cannot substitute for that compilation.
+
+A bounded terminal-decoding screen now matches the independently executed
+tag outputs for three finite protected programs, while matched corruption
+changes all three. We report the decoder for the observed stopped-tape
+format only, not a proof over arbitrary source programs. On the mechanics
+side, a fixed lateral chute with empty clearance did not keep the marble
+inside the moving pocket. Both boundary failures remain material to the
+meaning of a run: stopping is not sufficient if the data were lost, and
+touching a receiver is not sufficient if the marble escapes.

@@ -255,3 +255,20 @@ A published terminal-alphabet correction is the next test, not assumed.
 This fixes an honest local compilation target: 28 cases and nine directed
 continuations plus Halt, not two control ports and a binary symbol.
 [Table, executable and decode gate](interpreter/README.md).
+
+## Eighteenth cycle: preserved halt data and failed guided transfer
+- Margenstern terminal-letter/padding construction tested against actual
+  q3/0 stops for three finite tag programs. The bounded posthalt decoder
+  agrees with the independent tag rule model on all three; a matched
+  terminal-rewrite control changes all three outputs. The parser is
+  specific to observed output shapes and does not prove arbitrary source
+  compilation or halt equivalence. [Test](interpreter/terminal/README.md).
+- A raised fixed chute reaches geometrically beyond the direct drop and
+  passes all six articulated empty sweeps at the established length unit,
+  but none of 54 active gravity drops stays in the raised moving cup.
+  Some sensor controls catch by bypass, so the new guide is not useful as
+  built. Default-scale early solver contacts and insufficient early sweep
+  attempts remain archived. [Physics](mechanics/raised-transfer/README.md).
+  Pause this layout; a separate fixed outlet that sheds horizontal
+  velocity is a discriminating next candidate rather than sliding the
+  same unqualified ramp again.

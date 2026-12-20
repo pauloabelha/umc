@@ -1,0 +1,6 @@
+{'input': (1, 1, 2, 2), 'protected': True, 'ticks': 92140, 'decoded': (1, 2), 'expected': (1, 2), 'tags': (3, 1, 1, 2, 2), 'halt_residue': 'yAyyyyyyyyyyyyAyyyyyyyyyyyyAyyyyyyyyAyyyyyyyyAyyyyyyyyyyAyyyyyyyyyyA'}
+{'input': (1, 1, 2, 2), 'protected': False, 'ticks': 84862, 'decoded': (1, 1), 'expected': (1, 2), 'tags': (3, 1, 1, 1, 1), 'halt_residue': 'yAyyyyyyyyyyyyAyyyyyyyyyyyyAyyyyyyyyAyyyyyyyyAyyyyyyyyAyyyyyyyyA'}
+{'input': (1, 1, 2, 2, 1), 'protected': True, 'ticks': 126525, 'decoded': (1, 2, 1), 'expected': (1, 2, 1), 'tags': (1, 1, 2, 2, 1, 1), 'halt_residue': 'yAAyyyyyyyyyAyyyyyyyyyAyyyyyyyyyyyAyyyyyyyyyyyAyyyyyyyyyAyyyyyyyyyA'}
+{'input': (1, 1, 2, 2, 1), 'protected': False, 'ticks': 118157, 'decoded': (1, 1, 1), 'expected': (1, 2, 1), 'tags': (1, 1, 1, 1, 1, 1), 'halt_residue': 'yAAyyyyyyyyyAyyyyyyyyyAyyyyyyyyyAyyyyyyyyyAyyyyyyyyyAyyyyyyyyyA'}
+{'input': (2, 2), 'protected': True, 'ticks': 38074, 'decoded': (2,), 'expected': (2,), 'tags': (3, 2, 2), 'halt_residue': 'yAyyyyyyyyyyAyyyyyyyyyyAyyyyyyyyAyyyyyyyyA'}
+{'input': (2, 2), 'protected': False, 'ticks': 33304, 'decoded': (1,), 'expected': (2,), 'tags': (3, 1, 1), 'halt_residue': 'yAyyyyyyyyyyAyyyyyyyyyyAyyyyyyAyyyyyyA'}
