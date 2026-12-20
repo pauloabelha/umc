@@ -185,3 +185,13 @@ backend density default changed the actual delivery experiment from
 zero flips to 54 of 54 with the intact jaws, without addressing passive
 release. Construction, cost, and qualified mechanical operation are
 three distinct claims.
+
+A finite flat array now runs Minsky's published example through the
+actual ideal primitive graph: 1,929 reference moves and a halt, exact
+final projected tape, 2,073,948 leaf passages. The board uses 121,618
+instances and 364,854 fixed wires before transport hardware, a clear
+negative for this design as a buildable kit. A matched physical test on
+the correct-density marble succeeded through arrival, flip and extractor
+contact, but none of 54 balls left the pocket. These two results identify
+different remaining barriers: cost of a verified logical family and
+completion of the mechanical cycle.

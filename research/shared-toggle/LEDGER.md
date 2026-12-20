@@ -319,3 +319,21 @@ continuations plus Halt, not two control ports and a binary symbol.
   without altering the chute, not a favorable geometry retune.
   The marble remains loaded in all 54, no unloaded hold/reusable exit.
   [Density intervention](mechanics/corner-preload/README.md).
+
+## Twenty-second cycle: full finite ideal execution; mechanical extraction fails
+- **The actual fixed-wire ideal machine executes the published program.**
+  A board of 73 cells (addresses −8..64) and 121,618 leaf sites,
+  364,854 wires, runs 2,073,948 primitive passages. It matches all 1,930
+  reference checkpoints (1,929 moves and halt), including final tape.
+  Distinct overflows and a cut in the first inter-cell wire are tested
+  separately. This finite run establishes no general compilation proof,
+  physical construction or child-kit feasibility. Its size explicitly
+  rejects this compiler as the practical design.
+  [Array evaluator and all receipts](minsky-array/README.md).
+- On real density, intact outlet + spherical finger gives correct
+  floor, then exactly one flip, then finger contact, 54/54; but 0/54
+  release and none demonstrates unloaded persistence. Empty geometry
+  clears 6/6. Sensor extractor also gives 0/54 exits. This rejects
+  the spherical extractor on the delivered assembly. Next compare a
+  mechanically cam-opened support with passive closure rather than
+  more arbitrary shifts of the sphere. [Joint test](mechanics/outlet-extractor/README.md).
