@@ -68,3 +68,5 @@ and [solid/absent/sensor replays](tandem-plate-contact/README.md).
 [Fourth-stage nominal geometry and failed assembly tolerance](fourth-return-preflight/README.md).
 
 [Relief-cut join: axial fit replay, not return](keyed-relief-preflight/README.md).
+
+[Relief-cut join: continuous combined translation screen](relief-cube-preflight/README.md).

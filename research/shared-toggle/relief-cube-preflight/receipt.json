@@ -1,0 +1,572 @@
+{
+  "old": {
+    "allFixedPairsCertified": false,
+    "centerLaneCertified": true,
+    "maxSpanMM": 0.5499999999998284,
+    "maxAbsStepMM": 0.5009036521826451,
+    "maxSagMM": 0.003438037277286199,
+    "separatingPlaneBounds": [
+      {
+        "id": "fourth/in-floor",
+        "worstCaseGapLowerBoundMM": -0.5320826680028239
+      },
+      {
+        "id": "third/out-floor",
+        "worstCaseGapLowerBoundMM": -0.5320826680026711
+      },
+      {
+        "id": "third/out-wall1",
+        "worstCaseGapLowerBoundMM": 0.4544579030367543
+      },
+      {
+        "id": "third/out-wall-1",
+        "worstCaseGapLowerBoundMM": 6.328568911249638
+      },
+      {
+        "id": "fourth/in-wall-1",
+        "worstCaseGapLowerBoundMM": 8.509005182742698
+      },
+      {
+        "id": "fourth/in-wall1",
+        "worstCaseGapLowerBoundMM": 8.97419204554148
+      },
+      {
+        "id": "third/retainer",
+        "worstCaseGapLowerBoundMM": 62.81800762830955
+      },
+      {
+        "id": "third/in-floor",
+        "worstCaseGapLowerBoundMM": 90.81800762830969
+      },
+      {
+        "id": "fourth/retainer",
+        "worstCaseGapLowerBoundMM": 94.46791733199709
+      },
+      {
+        "id": "fourth/out-wall-1",
+        "worstCaseGapLowerBoundMM": 97.08454509696593
+      },
+      {
+        "id": "fourth/out-wall1",
+        "worstCaseGapLowerBoundMM": 97.08454509696594
+      },
+      {
+        "id": "fourth/out-floor",
+        "worstCaseGapLowerBoundMM": 98.4679173319971
+      },
+      {
+        "id": "third/in-wall-1",
+        "worstCaseGapLowerBoundMM": 105.18555209627597
+      },
+      {
+        "id": "third/in-wall1",
+        "worstCaseGapLowerBoundMM": 105.18555209627597
+      }
+    ],
+    "cornersAndNominal": [
+      {
+        "shiftMM": [
+          0,
+          0,
+          0
+        ],
+        "limiting": {
+          "id": "fourth/in-floor",
+          "signedAxisGapMM": 0.049353965104151354
+        },
+        "penetrating": [],
+        "floorToPlateSpanMM": [
+          0.04999999999988347,
+          0.04999999999988347
+        ],
+        "floorTopStepMM": [
+          -0.0009036521826447097,
+          -0.0009036521826447097
+        ],
+        "sagMM": 0.00002840912759438652,
+        "pass": true
+      },
+      {
+        "shiftMM": [
+          -0.5,
+          -0.5,
+          -0.5
+        ],
+        "limiting": {
+          "id": "third/out-floor",
+          "signedAxisGapMM": -0.35305309457700496
+        },
+        "penetrating": [
+          {
+            "id": "third/out-floor",
+            "signedAxisGapMM": -0.35305309457700496
+          }
+        ],
+        "floorToPlateSpanMM": [
+          -0.45000000000006146,
+          0.5499999999998284
+        ],
+        "floorTopStepMM": [
+          -0.5009036521826451,
+          0.49909634781735573
+        ],
+        "sagMM": 0.003438037277286199,
+        "pass": false
+      },
+      {
+        "shiftMM": [
+          -0.5,
+          -0.5,
+          0.5
+        ],
+        "limiting": {
+          "id": "fourth/in-floor",
+          "signedAxisGapMM": -0.5320826680025731
+        },
+        "penetrating": [
+          {
+            "id": "fourth/in-floor",
+            "signedAxisGapMM": -0.5320826680025731
+          }
+        ],
+        "floorToPlateSpanMM": [
+          0.5499999999998284,
+          -0.45000000000006146
+        ],
+        "floorTopStepMM": [
+          -0.5009036521826451,
+          0.49909634781735573
+        ],
+        "sagMM": 0.003438037277286199,
+        "pass": false
+      },
+      {
+        "shiftMM": [
+          -0.5,
+          0.5,
+          -0.5
+        ],
+        "limiting": {
+          "id": "third/out-floor",
+          "signedAxisGapMM": -0.5320826680026425
+        },
+        "penetrating": [
+          {
+            "id": "third/out-floor",
+            "signedAxisGapMM": -0.5320826680026425
+          }
+        ],
+        "floorToPlateSpanMM": [
+          -0.45000000000006146,
+          0.5499999999998284
+        ],
+        "floorTopStepMM": [
+          0.49909634781735573,
+          -0.5009036521826451
+        ],
+        "sagMM": 0.003438037277286199,
+        "pass": false
+      },
+      {
+        "shiftMM": [
+          -0.5,
+          0.5,
+          0.5
+        ],
+        "limiting": {
+          "id": "fourth/in-floor",
+          "signedAxisGapMM": -0.35305309457693557
+        },
+        "penetrating": [
+          {
+            "id": "fourth/in-floor",
+            "signedAxisGapMM": -0.35305309457693557
+          }
+        ],
+        "floorToPlateSpanMM": [
+          0.5499999999998284,
+          -0.45000000000006146
+        ],
+        "floorTopStepMM": [
+          0.49909634781735573,
+          -0.5009036521826451
+        ],
+        "sagMM": 0.003438037277286199,
+        "pass": false
+      },
+      {
+        "shiftMM": [
+          0.5,
+          -0.5,
+          -0.5
+        ],
+        "limiting": {
+          "id": "third/out-floor",
+          "signedAxisGapMM": -0.35305309457700496
+        },
+        "penetrating": [
+          {
+            "id": "third/out-floor",
+            "signedAxisGapMM": -0.35305309457700496
+          }
+        ],
+        "floorToPlateSpanMM": [
+          -0.45000000000006146,
+          0.5499999999998284
+        ],
+        "floorTopStepMM": [
+          -0.5009036521826451,
+          0.49909634781735573
+        ],
+        "sagMM": 0.003438037277286199,
+        "pass": false
+      },
+      {
+        "shiftMM": [
+          0.5,
+          -0.5,
+          0.5
+        ],
+        "limiting": {
+          "id": "fourth/in-floor",
+          "signedAxisGapMM": -0.5320826680025731
+        },
+        "penetrating": [
+          {
+            "id": "fourth/in-floor",
+            "signedAxisGapMM": -0.5320826680025731
+          }
+        ],
+        "floorToPlateSpanMM": [
+          0.5499999999998284,
+          -0.45000000000006146
+        ],
+        "floorTopStepMM": [
+          -0.5009036521826451,
+          0.49909634781735573
+        ],
+        "sagMM": 0.003438037277286199,
+        "pass": false
+      },
+      {
+        "shiftMM": [
+          0.5,
+          0.5,
+          -0.5
+        ],
+        "limiting": {
+          "id": "third/out-floor",
+          "signedAxisGapMM": -0.5320826680026425
+        },
+        "penetrating": [
+          {
+            "id": "third/out-floor",
+            "signedAxisGapMM": -0.5320826680026425
+          }
+        ],
+        "floorToPlateSpanMM": [
+          -0.45000000000006146,
+          0.5499999999998284
+        ],
+        "floorTopStepMM": [
+          0.49909634781735573,
+          -0.5009036521826451
+        ],
+        "sagMM": 0.003438037277286199,
+        "pass": false
+      },
+      {
+        "shiftMM": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "limiting": {
+          "id": "fourth/in-floor",
+          "signedAxisGapMM": -0.35305309457693557
+        },
+        "penetrating": [
+          {
+            "id": "fourth/in-floor",
+            "signedAxisGapMM": -0.35305309457693557
+          }
+        ],
+        "floorToPlateSpanMM": [
+          0.5499999999998284,
+          -0.45000000000006146
+        ],
+        "floorTopStepMM": [
+          0.49909634781735573,
+          -0.5009036521826451
+        ],
+        "sagMM": 0.003438037277286199,
+        "pass": false
+      }
+    ]
+  },
+  "relieved": {
+    "allFixedPairsCertified": true,
+    "centerLaneCertified": true,
+    "maxSpanMM": 1.7999999999998018,
+    "maxAbsStepMM": 0.5009036521826451,
+    "maxSagMM": 0.03688000612963371,
+    "separatingPlaneBounds": [
+      {
+        "id": "fourth/in-floor",
+        "worstCaseGapLowerBoundMM": 0.0828196399898358
+      },
+      {
+        "id": "third/out-floor",
+        "worstCaseGapLowerBoundMM": 0.08281963998998856
+      },
+      {
+        "id": "third/out-wall1",
+        "worstCaseGapLowerBoundMM": 0.4544579030367543
+      },
+      {
+        "id": "third/out-wall-1",
+        "worstCaseGapLowerBoundMM": 6.328568911249638
+      },
+      {
+        "id": "fourth/in-wall-1",
+        "worstCaseGapLowerBoundMM": 8.509005182742698
+      },
+      {
+        "id": "fourth/in-wall1",
+        "worstCaseGapLowerBoundMM": 8.97419204554148
+      },
+      {
+        "id": "third/retainer",
+        "worstCaseGapLowerBoundMM": 62.81800762830955
+      },
+      {
+        "id": "third/in-floor",
+        "worstCaseGapLowerBoundMM": 90.81800762830969
+      },
+      {
+        "id": "fourth/retainer",
+        "worstCaseGapLowerBoundMM": 94.46791733199709
+      },
+      {
+        "id": "fourth/out-wall-1",
+        "worstCaseGapLowerBoundMM": 97.08454509696593
+      },
+      {
+        "id": "fourth/out-wall1",
+        "worstCaseGapLowerBoundMM": 97.08454509696594
+      },
+      {
+        "id": "fourth/out-floor",
+        "worstCaseGapLowerBoundMM": 98.4679173319971
+      },
+      {
+        "id": "third/in-wall-1",
+        "worstCaseGapLowerBoundMM": 105.18555209627597
+      },
+      {
+        "id": "third/in-wall1",
+        "worstCaseGapLowerBoundMM": 105.18555209627597
+      }
+    ],
+    "cornersAndNominal": [
+      {
+        "shiftMM": [
+          0,
+          0,
+          0
+        ],
+        "limiting": {
+          "id": "fourth/in-floor",
+          "signedAxisGapMM": 0.664256273096811
+        },
+        "penetrating": [],
+        "floorToPlateSpanMM": [
+          1.2999999999998568,
+          1.2999999999998568
+        ],
+        "floorTopStepMM": [
+          -0.0009036521826447097,
+          -0.0009036521826447097
+        ],
+        "sagMM": 0.0192213390852789,
+        "pass": true
+      },
+      {
+        "shiftMM": [
+          -0.5,
+          -0.5,
+          -0.5
+        ],
+        "limiting": {
+          "id": "third/out-floor",
+          "signedAxisGapMM": 0.2618492134157588
+        },
+        "penetrating": [],
+        "floorToPlateSpanMM": [
+          0.7999999999999119,
+          1.7999999999998018
+        ],
+        "floorTopStepMM": [
+          -0.5009036521826451,
+          0.49909634781735573
+        ],
+        "sagMM": 0.03688000612963371,
+        "pass": true
+      },
+      {
+        "shiftMM": [
+          -0.5,
+          -0.5,
+          0.5
+        ],
+        "limiting": {
+          "id": "fourth/in-floor",
+          "signedAxisGapMM": 0.08281963999008657
+        },
+        "penetrating": [],
+        "floorToPlateSpanMM": [
+          1.7999999999998018,
+          0.7999999999999119
+        ],
+        "floorTopStepMM": [
+          -0.5009036521826451,
+          0.49909634781735573
+        ],
+        "sagMM": 0.03688000612963371,
+        "pass": true
+      },
+      {
+        "shiftMM": [
+          -0.5,
+          0.5,
+          -0.5
+        ],
+        "limiting": {
+          "id": "third/out-floor",
+          "signedAxisGapMM": 0.08281963999001718
+        },
+        "penetrating": [],
+        "floorToPlateSpanMM": [
+          0.7999999999999119,
+          1.7999999999998018
+        ],
+        "floorTopStepMM": [
+          0.49909634781735573,
+          -0.5009036521826451
+        ],
+        "sagMM": 0.03688000612963371,
+        "pass": true
+      },
+      {
+        "shiftMM": [
+          -0.5,
+          0.5,
+          0.5
+        ],
+        "limiting": {
+          "id": "fourth/in-floor",
+          "signedAxisGapMM": 0.2618492134157241
+        },
+        "penetrating": [],
+        "floorToPlateSpanMM": [
+          1.7999999999998018,
+          0.7999999999999119
+        ],
+        "floorTopStepMM": [
+          0.49909634781735573,
+          -0.5009036521826451
+        ],
+        "sagMM": 0.03688000612963371,
+        "pass": true
+      },
+      {
+        "shiftMM": [
+          0.5,
+          -0.5,
+          -0.5
+        ],
+        "limiting": {
+          "id": "third/out-floor",
+          "signedAxisGapMM": 0.2618492134157588
+        },
+        "penetrating": [],
+        "floorToPlateSpanMM": [
+          0.7999999999999119,
+          1.7999999999998018
+        ],
+        "floorTopStepMM": [
+          -0.5009036521826451,
+          0.49909634781735573
+        ],
+        "sagMM": 0.03688000612963371,
+        "pass": true
+      },
+      {
+        "shiftMM": [
+          0.5,
+          -0.5,
+          0.5
+        ],
+        "limiting": {
+          "id": "fourth/in-floor",
+          "signedAxisGapMM": 0.08281963999008657
+        },
+        "penetrating": [],
+        "floorToPlateSpanMM": [
+          1.7999999999998018,
+          0.7999999999999119
+        ],
+        "floorTopStepMM": [
+          -0.5009036521826451,
+          0.49909634781735573
+        ],
+        "sagMM": 0.03688000612963371,
+        "pass": true
+      },
+      {
+        "shiftMM": [
+          0.5,
+          0.5,
+          -0.5
+        ],
+        "limiting": {
+          "id": "third/out-floor",
+          "signedAxisGapMM": 0.08281963999001718
+        },
+        "penetrating": [],
+        "floorToPlateSpanMM": [
+          0.7999999999999119,
+          1.7999999999998018
+        ],
+        "floorTopStepMM": [
+          0.49909634781735573,
+          -0.5009036521826451
+        ],
+        "sagMM": 0.03688000612963371,
+        "pass": true
+      },
+      {
+        "shiftMM": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "limiting": {
+          "id": "fourth/in-floor",
+          "signedAxisGapMM": 0.2618492134157241
+        },
+        "penetrating": [],
+        "floorToPlateSpanMM": [
+          1.7999999999998018,
+          0.7999999999999119
+        ],
+        "floorTopStepMM": [
+          0.49909634781735573,
+          -0.5009036521826451
+        ],
+        "sagMM": 0.03688000612963371,
+        "pass": true
+      }
+    ]
+  }
+}

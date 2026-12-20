@@ -20,3 +20,6 @@ mathematical paths and collision witnesses separately.
 Before another loaded return trial, challenge the [relieved join](keyed-relief-preflight/README.md)
 with combined translation tolerances, then qualify a real seat and the
 moving envelope. An axial static fit alone does not admit a loaded trial.
+
+The [combined translation screen](relief-cube-preflight/README.md) passed for fixed bodies.
+Next: design the seat and qualify the moving envelope before a loaded trial.

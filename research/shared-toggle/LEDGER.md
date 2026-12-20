@@ -701,3 +701,14 @@ separation. The largest seam is 1.8 mm and the largest absolute height
 step is 0.501 mm. A small level-seam sag is not evidence that a slow marble
 can climb an uphill seam. Neither a mounting cradle, correlated tolerances,
 the moving envelope, nor a loaded handoff has been qualified.
+
+## Forty-seventh cycle: fixed-body clearance across combined shifts
+
+[Continuous translation screen](relief-cube-preflight/README.md) reproduced
+the frozen receipt exactly and uses the identical plate. On the unrelieved
+floors all eight corners have a fixed-body intersection. With the relief,
+each plate/box pair has a separating plane over the complete simultaneous
+±0.50 mm translation cube, with a smallest floating-point lower bound of
+0.08282 mm. The seam and height bounds did not worsen. This still assumes
+no rotation or error in the other parts and proves neither moving-body
+clearance nor a loaded handoff. No new physics run.
