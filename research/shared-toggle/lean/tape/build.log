@@ -1,0 +1,4 @@
+ℹ [2/3] Built TapeCapacity (567ms)
+info: TapeCapacity.lean:89:0: 'UMCFormal.TapeCapacity.advance_projects' depends on axioms: [propext, Quot.sound]
+info: TapeCapacity.lean:90:0: 'UMCFormal.TapeCapacity.prefix_fits' depends on axioms: [propext, Quot.sound]
+Build completed successfully (3 jobs).

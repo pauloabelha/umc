@@ -1,0 +1,7 @@
+ℹ [2/3] Built EdgeDuplicator (427ms)
+info: EdgeDuplicator.lean:64:0: 'UMCFormal.EdgeDuplicator.route' does not depend on any axioms
+info: EdgeDuplicator.lean:65:0: 'UMCFormal.EdgeDuplicator.firstIntermediates' does not depend on any axioms
+info: EdgeDuplicator.lean:66:0: 'UMCFormal.EdgeDuplicator.upperCut' does not depend on any axioms
+info: EdgeDuplicator.lean:67:0: 'UMCFormal.EdgeDuplicator.lowerCut' does not depend on any axioms
+info: EdgeDuplicator.lean:68:0: 'UMCFormal.EdgeDuplicator.wrongInit' does not depend on any axioms
+Build completed successfully (3 jobs).

@@ -1,0 +1,5 @@
+name = "UMCEdgeDuplicator"
+version = "0.1.0"
+defaultTargets = ["EdgeDuplicator"]
+[[lean_lib]]
+name = "EdgeDuplicator"

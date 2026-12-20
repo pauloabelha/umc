@@ -1,0 +1,6 @@
+name = "UMCTape"
+version = "0.1.0"
+defaultTargets = ["TapeCapacity"]
+
+[[lean_lib]]
+name = "TapeCapacity"

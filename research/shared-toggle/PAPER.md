@@ -92,3 +92,19 @@ trials failed at finer resolution. Disabling collision with the opposite
 cam left the instrumented runs unchanged: the observed recross was
 contact-free. This is a constraint on the next mechanical design, not
 evidence that a different stop would necessarily fix the failure.
+
+The capacity implication is now formalized independently of the missing
+local compiler, as `UMCFormal.TapeCapacity.prefix_fits`. Given a legal
+finite execution of a supplied deterministic tape table, its maximum
+visited head address plus one is an explicit sufficient capacity. The
+theorem does not build these cells from the marble primitives. It isolates
+the remaining proof to a checked transition implementation, initialization
+and decoding of a specific interpreter, and physical realizability.
+
+The next forward paper reduction now has a local Lean check:
+`UMCFormal.EdgeDuplicator.route` verifies both entries of Fig. 12, with
+one traversal of the named payload and the auxiliary bit restored. The
+cut lemmas and wrong-initialization witness qualify that contract. A
+payload is explicitly a parameter here; composing the actual primitive
+circuits and checking the resulting switch-plus-lines contract remain
+separate work.

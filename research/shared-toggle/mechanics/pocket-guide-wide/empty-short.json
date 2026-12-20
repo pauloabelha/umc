@@ -1,0 +1,53 @@
+{
+  "clearance": 0.002689195297241379,
+  "rows": [
+    {
+      "hz": 960,
+      "dir": -1,
+      "min": -0.7716080259611737,
+      "max": 0.8249994556714401,
+      "firstContact": null,
+      "pass": false
+    },
+    {
+      "hz": 960,
+      "dir": 1,
+      "min": -0.8249994556714401,
+      "max": 0.7715898856164584,
+      "firstContact": null,
+      "pass": false
+    },
+    {
+      "hz": 1920,
+      "dir": -1,
+      "min": -0.7719914164822619,
+      "max": 0.8249998788842108,
+      "firstContact": null,
+      "pass": false
+    },
+    {
+      "hz": 1920,
+      "dir": 1,
+      "min": -0.8249998788842108,
+      "max": 0.7719885829174533,
+      "firstContact": null,
+      "pass": false
+    },
+    {
+      "hz": 3840,
+      "dir": -1,
+      "min": -0.7728981466719298,
+      "max": 0.8249999880944007,
+      "firstContact": null,
+      "pass": false
+    },
+    {
+      "hz": 3840,
+      "dir": 1,
+      "min": -0.8249999880944007,
+      "max": 0.7728263342805561,
+      "firstContact": null,
+      "pass": false
+    }
+  ]
+}

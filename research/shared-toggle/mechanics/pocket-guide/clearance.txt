@@ -1,0 +1,1 @@
+{ minAxialClearanceM: 0.0016891952972413792, gateM: 0.0016 }

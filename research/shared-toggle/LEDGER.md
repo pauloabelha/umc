@@ -122,3 +122,54 @@ remained captive. Non-colliding finger controls: 0/18 release; all flip.
 This is a single-operation collision witness, not a ready component:
 starts preloaded, no common entrance or exit track, and two failures
 prevent qualification. [Evidence](mechanics/pocket-clearance/README.md).
+
+## Formal capacity bridge (parallel)
+Lean proves `prefix_fits` for a supplied deterministic tape table:
+any finite legal trace projects to every board past its finite maximum
+head position. Halt and right-end overflow are distinct; unrelated cells
+are preserved. This is a **table-level** theorem, not a physical cell
+compiler or a chosen universal interpreter. See [scope and replay](lean/tape/README.md).
+
+## Tenth cycle: directed exit guide fails the clearance control
+On 180 runs including fresh longitudinal and axial offsets, the active
+guide's raw release-and-hold counts are 15/30, 27/30, 30/30 at
+960/1920/3840 Hz. Every active case has arm/guide solver contact on the
+first step, long before intended ball touch, so **zero pass the
+preregistered geometry gate**. Do not credit the apparent 3840 Hz win.
+Next qualify the empty articulated carrier against the guide before
+collecting loaded runs. [All results](mechanics/pocket-guide/README.md).
+
+## Eleventh cycle: fit repaired, release still short
+A wider 14 mm slot gives 2.689 mm nominal clearance for the guide.
+All six driven **empty test-only** sweeps traverse the required angle
+without solver contact. The loaded runs add no hinge drive. On the unchanged
+held-out grid, 21/30, 24/30, 24/30 release and settle unloaded at the
+three resolutions. None of the matched sensor controls released.
+There are no arm/guide contacts in any of these cases. All 21 failures
+are retained balls, not incorrect flips. Thus the fit correction is
+a real improvement, but neither reliability nor a common inlet has
+been demonstrated. [Raw grid and limits](mechanics/pocket-guide-wide/README.md).
+
+## Next forward step from Ani: Fig. 12
+The new Lean wiring verifies an **edge duplicator**: call a one-output
+payload once, return to the right caller, and restore its auxiliary bit.
+It includes the first-intermediate and cut contracts and a counterexample
+for mismatched initialization. These results are axiom-free in their
+ideal route model. Fig. 16 is a reverse reduction and is not assumed to be
+a forward compiler. [Exact declaration scope](lean/fig12/README.md).
+
+## Independent competitors
+- [Turing Tumble](https://www.upperstory.com/en/turingtumble/): use the
+  visible modular mechanics and gear-bit coupling as product precedents.
+  A supply of sequentially released marbles is not the same obligation as
+  one control marble returning under UMC's current Constitution.
+- [Cocke–Minsky tag system with deletion number two](https://dspace.mit.edu/entities/publication/a091b145-6630-437d-8333-367a19529665):
+  read the head, discard two, append a symbol-dependent word. A fair
+  implementation must charge for reading, maintaining FIFO order,
+  variable-length append, capacity and separate halt. Do not hide those in
+  a software queue. This remains a comparison architecture.
+- Two-counter Minsky-style alternative: the first differentiating
+  operation is in-place conditional decrement with unchanged zero and
+  two separate exits. Compare with the old increment corridor under
+  equal geometry and transport accounting. No pivot unless it removes
+  a demonstrated obligation at lower kit cost.
