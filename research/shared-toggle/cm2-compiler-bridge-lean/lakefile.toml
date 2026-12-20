@@ -1,12 +1,15 @@
 name = "UMCCM2CompilerBridge"
 version = "0.1.0"
-defaultTargets = ["CompilerBridge", "WorkedFraction", "FractionBoard"]
+defaultTargets = ["CompilerBridge", "WorkedFraction", "FractionBoard", "PolygameBoard"]
 [[require]]
 name = "UMCFractionTrial"
 path = "../fraction-trial-lean"
 [[require]]
 name = "UMCCM2Refinement"
 path = "../cm2-refinement-lean"
+[[require]]
+name = "UMCCM2HaltReflection"
+path = "../cm2-halt-reflection-lean"
 [[lean_lib]]
 name = "CompilerBridge"
 
@@ -15,3 +18,6 @@ name = "WorkedFraction"
 
 [[lean_lib]]
 name = "FractionBoard"
+
+[[lean_lib]]
+name = "PolygameBoard"

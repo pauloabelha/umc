@@ -77,6 +77,24 @@ theorem halt (code : List CM2Lower.Instr) (s : CM2Lower.State) :
   rw [refStep]
   simp [CM2Lower.targetHalted]
 
+/-- Convert the board-reference instruction path back to the compiler
+    machine without inventing ticks after an absent instruction. -/
+theorem ticksOfPath (code : List CM2Lower.Instr) {c dest : CM2Refinement.Config}
+    {path : List CM2Refinement.Config}
+    (walk : CM2Refinement.SourcePath (program code) c path dest)
+    (s : CM2Lower.State) (start : config s = c) :
+    config (CM2Lower.iter (CM2Lower.tgtStep code) path.length s) = dest := by
+  induction walk generalizing s with
+  | nil => exact start
+  | @cons c mid rest dest next _ ih =>
+    rw [← start, refStep] at next
+    cases slot : code[s.pc]? with
+    | none => simp [slot] at next
+    | some i =>
+      have midEq : config (CM2Lower.tgtAtomic i s) = mid := by simpa [slot] using next
+      simpa only [List.length_cons, CM2Lower.iter, CM2Lower.tgtStep, slot] using
+        ih (CM2Lower.tgtAtomic i s) midEq
+
 /-- A padding-insensitive run of the compiler reaches a genuine
     reference path. Padding at a halted state adds no fake instruction. -/
 theorem pathOfTicks (code : List CM2Lower.Instr) (n : Nat) (s : CM2Lower.State) :
@@ -136,6 +154,7 @@ theorem idealBoardResult (graph : List CM2Lower.Edge) (start : CM2Lower.State)
 
 #print axioms refStep
 #print axioms halt
+#print axioms ticksOfPath
 #print axioms pathOfTicks
 #print axioms loweredHaltingPath
 #print axioms idealBoardResult

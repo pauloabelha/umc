@@ -3,6 +3,13 @@
  "packages":
  [{"type": "path",
    "scope": "",
+   "name": "UMCCM2HaltReflection",
+   "manifestFile": "lake-manifest.json",
+   "inherited": false,
+   "dir": "../cm2-halt-reflection-lean",
+   "configFile": "lakefile.toml"},
+  {"type": "path",
+   "scope": "",
    "name": "UMCCM2Refinement",
    "manifestFile": "lake-manifest.json",
    "inherited": false,
@@ -20,7 +27,8 @@
    "name": "UMCCM2Dispatch",
    "manifestFile": "lake-manifest.json",
    "inherited": true,
-   "dir": "../cm2-refinement-lean/../cm2-dispatch-lean",
+   "dir":
+   "../cm2-halt-reflection-lean/../cm2-refinement-lean/../cm2-dispatch-lean",
    "configFile": "lakefile.toml"},
   {"type": "path",
    "scope": "",
@@ -28,7 +36,7 @@
    "manifestFile": "lake-manifest.json",
    "inherited": true,
    "dir":
-   "../cm2-refinement-lean/../cm2-dispatch-lean/../counter-caller-tag-lean",
+   "../cm2-halt-reflection-lean/../cm2-refinement-lean/../cm2-dispatch-lean/../counter-caller-tag-lean",
    "configFile": "lakefile.toml"},
   {"type": "path",
    "scope": "",
@@ -36,7 +44,7 @@
    "manifestFile": "lake-manifest.json",
    "inherited": true,
    "dir":
-   "../cm2-refinement-lean/../cm2-dispatch-lean/../counter-dispatch-lean",
+   "../cm2-halt-reflection-lean/../cm2-refinement-lean/../cm2-dispatch-lean/../counter-dispatch-lean",
    "configFile": "lakefile.toml"},
   {"type": "path",
    "scope": "",
@@ -44,7 +52,7 @@
    "manifestFile": "lake-manifest.json",
    "inherited": true,
    "dir":
-   "../cm2-refinement-lean/../cm2-dispatch-lean/../counter-dispatch-lean/../counter-tagged-lean",
+   "../cm2-halt-reflection-lean/../cm2-refinement-lean/../cm2-dispatch-lean/../counter-dispatch-lean/../counter-tagged-lean",
    "configFile": "lakefile.toml"},
   {"type": "path",
    "scope": "",
@@ -52,7 +60,7 @@
    "manifestFile": "lake-manifest.json",
    "inherited": true,
    "dir":
-   "../cm2-refinement-lean/../cm2-dispatch-lean/../counter-dispatch-lean/../counter-tagged-lean/../lean/three-blind",
+   "../cm2-halt-reflection-lean/../cm2-refinement-lean/../cm2-dispatch-lean/../counter-dispatch-lean/../counter-tagged-lean/../lean/three-blind",
    "configFile": "lakefile.toml"},
   {"type": "path",
    "scope": "",
@@ -60,7 +68,7 @@
    "manifestFile": "lake-manifest.json",
    "inherited": true,
    "dir":
-   "../cm2-refinement-lean/../cm2-dispatch-lean/../counter-dispatch-lean/../counter-tagged-lean/../counter-limb-lean",
+   "../cm2-halt-reflection-lean/../cm2-refinement-lean/../cm2-dispatch-lean/../counter-dispatch-lean/../counter-tagged-lean/../counter-limb-lean",
    "configFile": "lakefile.toml"}],
  "name": "UMCCM2CompilerBridge",
  "lakeDir": ".lake"}

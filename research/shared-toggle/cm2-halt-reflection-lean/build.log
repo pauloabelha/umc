@@ -1,0 +1,70 @@
+✔ [9/23] Built TagWiring (497ms)
+ℹ [10/23] Built ThreeBlind (1.4s)
+info: ThreeBlind.lean:108:0: 'UMCFormal.ThreeBlind.transition' does not depend on any axioms
+info: ThreeBlind.lean:109:0: 'UMCFormal.ThreeBlind.noEarlyExit' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [11/23] Built CounterLimbs (1.5s)
+info: CounterLimbs.lean:282:0: 'UMC.CounterLimbs.literalRipple' depends on axioms: [propext, Quot.sound]
+info: CounterLimbs.lean:283:0: 'UMC.CounterLimbs.successor' depends on axioms: [propext, Quot.sound]
+info: CounterLimbs.lean:284:0: 'UMC.CounterLimbs.predecessor' depends on axioms: [propext, Quot.sound]
+info: CounterLimbs.lean:285:0: 'UMC.CounterLimbs.incEdge_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CounterLimbs.lean:286:0: 'UMC.CounterLimbs.decEdge_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CounterLimbs.lean:287:0: 'UMC.CounterLimbs.noEarlyExit' depends on axioms: [propext]
+info: CounterLimbs.lean:288:0: 'UMC.CounterLimbs.zeroRollback' depends on axioms: [propext, Quot.sound]
+info: CounterLimbs.lean:289:0: 'UMC.CounterLimbs.ordinaryExtension' depends on axioms: [propext]
+info: CounterLimbs.lean:290:0: 'UMC.CounterLimbs.inBoundsInc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CounterLimbs.lean:291:0: 'UMC.CounterLimbs.positiveDec' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [12/23] Built CounterTagged (761ms)
+info: CounterTagged.lean:239:0: 'UMC.CounterTagged.bankSegment' depends on axioms: [propext]
+info: CounterTagged.lean:240:0: 'UMC.CounterTagged.tagSegment' depends on axioms: [propext]
+info: CounterTagged.lean:241:0: 'UMC.CounterTagged.increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CounterTagged.lean:242:0: 'UMC.CounterTagged.decrement' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CounterTagged.lean:243:0: 'UMC.CounterTagged.overflow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CounterTagged.lean:244:0: 'UMC.CounterTagged.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CounterTagged.lean:245:0: 'UMC.CounterTagged.noEarlyOutput' depends on axioms: [propext]
+ℹ [13/23] Built CallerTag (1.9s)
+info: CallerTag.lean:104:0: 'UMC.CallerTag.transition' does not depend on any axioms
+info: CallerTag.lean:105:0: 'UMC.CallerTag.armUnmarked' does not depend on any axioms
+info: CallerTag.lean:106:0: 'UMC.CallerTag.probeUnarmed' does not depend on any axioms
+info: CallerTag.lean:107:0: 'UMC.CallerTag.clearArmed' does not depend on any axioms
+ℹ [14/23] Built Scan (839ms)
+info: Scan.lean:131:0: 'UMC.CallerScan.segment' depends on axioms: [propext]
+info: Scan.lean:132:0: 'UMC.CallerScan.firstMark' depends on axioms: [propext, Quot.sound]
+info: Scan.lean:133:0: 'UMC.CallerScan.allClear' depends on axioms: [propext, Quot.sound]
+info: Scan.lean:134:0: 'UMC.CallerScan.noEarlierReturn' depends on axioms: [propext]
+✔ [15/23] Built CounterDispatch (1.1s)
+✔ [16/23] Built CM2Dispatch (905ms)
+ℹ [17/23] Built Checkpoint (4.3s)
+info: Checkpoint.lean:180:0: 'UMC.CM2Dispatch.returningStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Checkpoint.lean:181:0: 'UMC.CM2Dispatch.incInstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Checkpoint.lean:182:0: 'UMC.CM2Dispatch.decInstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Checkpoint.lean:183:0: 'UMC.CM2Dispatch.zeroInstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Checkpoint.lean:184:0: 'UMC.CM2Dispatch.capacityInstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Checkpoint.lean:185:0: 'UMC.CM2Dispatch.noEarlierCheckpoint' depends on axioms: [propext]
+ℹ [18/23] Built CM2Refinement (1.3s)
+info: CM2Refinement.lean:428:0: 'UMC.CM2Refinement.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CM2Refinement.lean:429:0: 'UMC.CM2Refinement.stop_iff' depends on axioms: [propext]
+info: CM2Refinement.lean:430:0: 'UMC.CM2Refinement.fullInc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CM2Refinement.lean:431:0: 'UMC.CM2Refinement.prefixLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CM2Refinement.lean:432:0: 'UMC.CM2Refinement.Lifted.executes' depends on axioms: [propext]
+info: CM2Refinement.lean:433:0: 'UMC.CM2Refinement.prefixHalts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CM2Refinement.lean:434:0: 'UMC.CM2Refinement.extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CM2Refinement.lean:435:0: 'UMC.CM2Refinement.digits_value' depends on axioms: [propext, Quot.sound]
+info: CM2Refinement.lean:436:0: 'UMC.CM2Refinement.finiteTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CM2Refinement.lean:437:0: 'UMC.CM2Refinement.finiteHaltingTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CM2Refinement.lean:438:0: 'UMC.CM2Refinement.noSkipped' depends on axioms: [propext, Quot.sound]
+info: CM2Refinement.lean:439:0: 'UMC.CM2Refinement.preciseExtension' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19/23] Built Example (1.4s)
+info: Example.lean:33:0: 'UMC.CM2Dispatch.aaB_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [20/23] Built HaltReflection (818ms)
+info: HaltReflection.lean:204:0: 'UMC.CM2HaltReflection.rejected' depends on axioms: [propext, Quot.sound]
+info: HaltReflection.lean:205:0: 'UMC.CM2HaltReflection.haltNoSuffix' depends on axioms: [propext]
+info: HaltReflection.lean:206:0: 'UMC.CM2HaltReflection.haltAfterFirst' depends on axioms: [propext, Quot.sound]
+info: HaltReflection.lean:207:0: 'UMC.CM2HaltReflection.capacityCannotHalt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HaltReflection.lean:208:0: 'UMC.CM2HaltReflection.reflects' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HaltReflection.lean:209:0: 'UMC.CM2HaltReflection.canonicalHalt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HaltReflection.lean:210:0: 'UMC.CM2HaltReflection.reflectsReadback' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HaltReflection.lean:211:0: 'UMC.CM2HaltReflection.familyHaltIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [22/23] Built ReflectionWitness (396ms)
+info: ReflectionWitness.lean:37:0: 'UMC.CM2HaltReflection.aaB_readback' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ReflectionWitness.lean:38:0: 'UMC.CM2HaltReflection.unitOverflow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (23 jobs).

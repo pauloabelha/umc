@@ -99,9 +99,8 @@ reaches the ideal board’s halt with decoded result 3 from input 12.
 The [general FRACTRAN-to-CM2 result](fraction-trial-lean/FractionCM2Result.lean)
 now excludes the fault address from canonical inputs and reflects
 halt and output. [The board theorem](cm2-compiler-bridge-lean/FractionBoard.lean)
-realizes any such finite halting execution with enough limbs. Reflecting
-an arbitrary ideal-board halt and proving one fixed universal source
-interpreter remain separate obligations.
+realizes any such finite halting execution with enough limbs. [Ideal-board halt reflection](cm2-halt-reflection-lean/README.md)
+now excludes capacity or a modeled broken wire from acceptance.
 
 For fixedness, start with a [verified fixed universal tape interpreter][univ].
 Its canonical input includes both the source machine description and
@@ -110,6 +109,9 @@ code to that tape representation, and a fixed adapter from the designated
 terminal source tape to the natural output. Only then compile that one
 interpreter-and-adapters program. The finite UMC board may vary in how
 many blank limbs it has, not in how it decides the next instruction.
+
+[The POLYGAME route](POLYGAME.md) fixes one published fraction table; the full
+Lean port of its catalogue theorem is still open.
 
 ## Why two theorems, rather than one slogan?
 
