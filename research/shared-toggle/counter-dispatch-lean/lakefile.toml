@@ -1,0 +1,14 @@
+name = "UMCCounterDispatch"
+version = "0.1.0"
+defaultTargets = ["CounterDispatch", "Transfer", "TraceCheck"]
+[[require]]
+name = "UMCCounterTagged"
+path = "../counter-tagged-lean"
+[[lean_lib]]
+name = "CounterDispatch"
+[[lean_lib]]
+name = "Transfer"
+[[lean_lib]]
+name = "DispatchTrace"
+[[lean_lib]]
+name = "TraceCheck"
