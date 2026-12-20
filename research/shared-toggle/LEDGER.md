@@ -654,3 +654,16 @@ The earliest sampled extra pair in the active runs is tick 8822.
 Thus contact with added parts is not needed for the early drift;
 the precise internal simulator mechanism remains open. The frozen
 third-lift qualification is still a failure.
+
+## Forty-third cycle: local memory can recover address and caller after a merge
+
+A [fixed ideal read-and-invert circuit](addressed-writeback/README.md)
+uses 72 literal shared-toggle sites and 216 wires. It restores the
+read bit before the common continuation, recovers the address and
+caller from retained tags, writes the inverse at the same address,
+and returns to the appropriate caller. All 32 persistent requests
+over four starting words pass, including repeated callers and
+addresses. Cutting scan-to-write stops at the missing edge. The
+operation is fixed: the old value need not persist beyond the merge,
+and no programmable shared transition controller or physical route
+has thereby been demonstrated.
