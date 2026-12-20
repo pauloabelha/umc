@@ -26,3 +26,6 @@ Next: design the seat and qualify the moving envelope before a loaded trial.
 
 For priority 4 the [three-cycle trace](tag-cycle-invariant/README.md) supplies exact sample boundaries, not a proof.
 Next separate what the cycle needs from the untouched suffix and handle short words and halt explicitly.
+
+The [drop-in seat](relief-seat-preflight/README.md) passes its modeled two-ferry interference screen.
+Next test orientation keying and a shared physical registration of the two floors and seat; use no loaded runs until preregistered admissibility.

@@ -724,3 +724,15 @@ The observer accepts a different well-formed queue, so checkpoint
 recognition does not depend on the expected successor. This is a finite
 nonterminal source-to-table witness, not the uniform invariant, general
 halt decoder, a new Lean theorem, or a mechanical execution.
+
+## Forty-ninth cycle: a drop-in seat clears the modeled ferry pair
+
+[Seat preflight](relief-seat-preflight/README.md) reproduced the frozen
+receipt exactly. The custom 8 mm square keel and 8.8 mm socket leave
+±0.4 mm nominal horizontal play. A world-z projection bounds rotor
+clearance continuously over the full drive phase; the seated assembly
+keeps 53.541 mm to the two rotors and 0.08282 mm to adjacent fixed bodies
+over the stated translation model. A deliberately placed intruder shares
+the interior center of a rotor box at phase zero by construction. The
+square does not enforce orientation; a hypothetical rigid datum does not
+register the ferry floors. This is not a qualified mount or loaded return.

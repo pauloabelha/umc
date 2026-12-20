@@ -72,3 +72,5 @@ and [solid/absent/sensor replays](tandem-plate-contact/README.md).
 [Relief-cut join: continuous combined translation screen](relief-cube-preflight/README.md).
 
 [Pinned 7×4 table: three nonterminal source tag checkpoints](tag-cycle-invariant/README.md).
+
+[Drop-in seat: two-ferry static and rotor-envelope screen](relief-seat-preflight/README.md).
