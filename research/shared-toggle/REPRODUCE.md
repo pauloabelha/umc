@@ -110,3 +110,7 @@ and [solid/absent/sensor replays](tandem-plate-contact/README.md).
 [Leftward move under explicit right-first encoding: oracle and Lean](left-instruction/README.md).
 
 [Actual linked halt and capacity control, archived capped encoding](linked-halt/README.md).
+
+[Single source-macro kernel for both write bits](clean-source-lean/README.md).
+
+[Clean build of eight Lake packages](lean-audit/README.md).

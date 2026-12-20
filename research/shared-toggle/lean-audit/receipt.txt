@@ -1,0 +1,71 @@
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+
+== . ==
+ℹ [2/3] Built UMCFormal
+info: UMCFormal.lean:125:0: 'UMCFormal.common_read_requires_coherence' depends on axioms: [propext, Quot.sound]
+info: UMCFormal.lean:126:0: 'UMCFormal.cut_entry_stops' depends on axioms: [propext]
+info: UMCFormal.lean:127:0: 'UMCFormal.call_contract' does not depend on any axioms
+info: UMCFormal.lean:128:0: 'UMCFormal.calls_refine_ideal' depends on axioms: [propext]
+Build completed successfully (3 jobs).
+
+== fig12 ==
+ℹ [2/3] Built EdgeDuplicator
+info: EdgeDuplicator.lean:64:0: 'UMCFormal.EdgeDuplicator.route' does not depend on any axioms
+info: EdgeDuplicator.lean:65:0: 'UMCFormal.EdgeDuplicator.firstIntermediates' does not depend on any axioms
+info: EdgeDuplicator.lean:66:0: 'UMCFormal.EdgeDuplicator.upperCut' does not depend on any axioms
+info: EdgeDuplicator.lean:67:0: 'UMCFormal.EdgeDuplicator.lowerCut' does not depend on any axioms
+info: EdgeDuplicator.lean:68:0: 'UMCFormal.EdgeDuplicator.wrongInit' does not depend on any axioms
+Build completed successfully (3 jobs).
+
+== fig12-15 ==
+ℹ [2/3] Built MergedPayload
+info: MergedPayload.lean:94:0: 'UMCFormal.MergedPayload.transition' does not depend on any axioms
+info: MergedPayload.lean:95:0: 'UMCFormal.MergedPayload.noEarlyExit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3 jobs).
+
+== nondestructive-read ==
+ℹ [2/3] Built NondestructiveRead
+info: NondestructiveRead.lean:109:0: 'UMCFormal.NondestructiveRead.transition' does not depend on any axioms
+info: NondestructiveRead.lean:110:0: 'UMCFormal.NondestructiveRead.noEarlyExit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3 jobs).
+
+== three-blind ==
+ℹ [2/3] Built ThreeBlind
+info: ThreeBlind.lean:108:0: 'UMCFormal.ThreeBlind.transition' does not depend on any axioms
+info: ThreeBlind.lean:109:0: 'UMCFormal.ThreeBlind.noEarlyExit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3 jobs).
+
+== tape-cell ==
+ℹ [2/4] Built NondestructiveRead
+info: NondestructiveRead.lean:109:0: 'UMCFormal.NondestructiveRead.transition' does not depend on any axioms
+info: NondestructiveRead.lean:110:0: 'UMCFormal.NondestructiveRead.noEarlyExit' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3/4] Built TapeCell
+info: TapeCell.lean:52:0: 'UMCFormal.TapeCell.implements_table' does not depend on any axioms
+info: TapeCell.lean:53:0: 'UMCFormal.TapeCell.first_public_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (4 jobs).
+
+== two-cell ==
+ℹ [2/5] Built NondestructiveRead
+info: NondestructiveRead.lean:109:0: 'UMCFormal.NondestructiveRead.transition' does not depend on any axioms
+info: NondestructiveRead.lean:110:0: 'UMCFormal.NondestructiveRead.noEarlyExit' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3/5] Built TapeCell
+info: TapeCell.lean:52:0: 'UMCFormal.TapeCell.implements_table' does not depend on any axioms
+info: TapeCell.lean:53:0: 'UMCFormal.TapeCell.first_public_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [4/5] Built TwoCell
+info: TwoCell.lean:98:0: 'UMCFormal.TwoCell.agrees' does not depend on any axioms
+info: TwoCell.lean:99:0: 'UMCFormal.TwoCell.trace8' does not depend on any axioms
+info: TwoCell.lean:100:0: 'UMCFormal.TwoCell.trace20' does not depend on any axioms
+info: TwoCell.lean:101:0: 'UMCFormal.TwoCell.trace30' does not depend on any axioms
+info: TwoCell.lean:102:0: 'UMCFormal.TwoCell.trace40' does not depend on any axioms
+info: TwoCell.lean:103:0: 'UMCFormal.TwoCell.overflowHeld' does not depend on any axioms
+info: TwoCell.lean:104:0: 'UMCFormal.TwoCell.distinctLeftTrap' does not depend on any axioms
+info: TwoCell.lean:140:0: 'UMCFormal.TwoCell.feedback_first_write' does not depend on any axioms
+info: TwoCell.lean:141:0: 'UMCFormal.TwoCell.feedback_back_to_written_cell' does not depend on any axioms
+info: TwoCell.lean:142:0: 'UMCFormal.TwoCell.feedback_second_write' does not depend on any axioms
+Build completed successfully (5 jobs).
+
+== tape ==
+ℹ [2/3] Built TapeCapacity
+info: TapeCapacity.lean:89:0: 'UMCFormal.TapeCapacity.advance_projects' depends on axioms: [propext, Quot.sound]
+info: TapeCapacity.lean:90:0: 'UMCFormal.TapeCapacity.prefix_fits' depends on axioms: [propext, Quot.sound]
+Build completed successfully (3 jobs).

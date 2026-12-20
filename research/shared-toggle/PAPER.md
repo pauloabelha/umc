@@ -1,84 +1,149 @@
-# Follow the marble: from a shared latch to a universal family
+# Follow the marble: building computation from a shared latch
 
 ## Abstract
-A marble-run computer worthy of a kit must make every memory change and
-routing decision legible in the moving parts. We examine a repeatable
-shared latch with a read-and-flip entrance and an independent flip-through
-entrance. Two such parts implement an order-independent two-caller
-test-and-flip operation at the level of exact routes. We prove the
-boundary contract in Lean and use a separate bounded search to expose why
-fresh resets and alternating calls can make the wrong return mechanism
-look correct. We identify the remaining physical and formal obligations;
-this is not a report of a mechanically working universal computer.
 
-## 1. A branch that another entrance can change
-Let a marble enter S. It takes exit S0 or S1 according to the
-old state, then complements the latch. A marble entering T also complements
-that latch but exits by T, independently of the old state. In both cases
-the ball is the only token. There are no signals entering from the observer.
-This is Ani et al.'s [toggle switch/toggle line, Fig. 3(e)](https://erikdemaine.org/papers/GadgetsIO_TCS/paper.pdf),
-not a new universality gadget. The point is to test whether its mechanical
-obligations can be made visible and reliable at kit scale.
+A marble computer should make its decisions visible: a reader should be
+able to follow the ball and point to the part that remembers a bit. We
+begin with a two-entrance latch, show how two copies answer repeated
+callers without confusing their return paths, and identify the boundary
+invariant that lets us reuse the assembly. We then distinguish three
+results: proofs about ideal routes, collision trials with a staged
+marble, and the still open demonstration of a working kit. The ideal
+routes implement the individual transitions of a fixed tape interpreter.
+A separate run of that interpreter halts on two inputs with different
+decoded outputs. Neither result establishes a physically universal
+marble computer.
 
-## 2. Two callers without an alternating clock
-Wire two copies A and B as in Fig. 15:
+## 1. One part: branch on the old bit
+
+Imagine a marble approaching a fork with a latch in state 0. It takes
+the 0 exit, then leaves the latch in state 1. Now imagine a second
+entrance. A marble entering there also turns the latch over, but it
+leaves by its own exit regardless of the state. There is only one
+stored bit: using the second entrance changes what the first one
+will read next.
+
+| Entrance | Exit if the latch starts at 0 | Exit if it starts at 1 | State at exit |
+| --- | --- | --- | --- |
+| S, read and flip | S0 | S1 | Complement of the entry state |
+| T, flip through | T-out | T-out | Complement of the entry state |
+
+This table is the ideal contract, not an exploded mechanical view. It
+specifies Ani et al.'s [toggle switch/toggle line, Fig. 3(e)](https://erikdemaine.org/papers/GadgetsIO_TCS/paper.pdf).
+The exit from S must record the *old* bit. In a mechanism the ball
+must therefore commit to a branch before the latch changes which branch
+an arriving ball would take. Both entrances must then change the same
+retained state and release the ball. No observer may select the exit or
+restore the latch. The four ideal cases are given by
+[`UMCFormal.primitive`](lean/UMCFormal.lean).
+
+## 2. Two parts: return to the caller
+
+A caller needs two answers: which bit was read, and where its own
+execution should resume. A common exit could lose the second answer.
+Instead, take two copies of the latch, A and B. Each caller passes
+through the *other* latch blindly, then reads its *own* latch:
 
 ```text
-caller A → B.T → A.S → A0 or A1
-caller B → A.T → B.S → B0 or B1
+caller A ── B.T ── A.S ── A0 or A1
+caller B ── A.T ── B.S ── B0 or B1
 ```
 
-Start at (b,b). In an A call, B moves first, so the midpoint is
-(b,¬b). A's branch samples b, so the exit is Ab, and the final state
-is (¬b,¬b). Swap component names for a B call. The output identifies
-the caller and the old logical bit. Apply the same argument inductively
-at each next public exit. Agreement of the two carriers is a boundary
-invariant, not a property of arbitrary intermediate states. Starting
-in disagreement cannot be repaired by repeated paired flips alone.
-See `UMCFormal.call_contract`, `UMCFormal.calls_refine_ideal`,
-and `UMCFormal.common_read_requires_coherence`.
+Initialize both latches to the same value. Follow three calls, starting
+from zero:
 
-The design replicates the storage of one bit. It is not a single physical
-register shared by arbitrary routines. In the route simulator, the user
-supplies the next public entry only after completion. There is no
-physical in-flight return, power lift or scheduler implicit in this test.
+| Call | Entry state (A,B) | After the other latch flips | Exit | State at exit |
+| --- | --- | --- | --- | --- |
+| A | (0,0) | (0,1) | A0 | (1,1) |
+| A | (1,1) | (1,0) | A1 | (0,0) |
+| B | (0,0) | (1,0) | B0 | (1,1) |
 
-## 3. A different problem: a single shared incrementer
-After a common return merge, the caller must reside somewhere other
-than the marble's incoming track. For one ideal increment bit M and one
-caller latch, the bounded enumeration in the ledger considers arbitrary
-fixed wires and repeated callers. The two-entry latch can fool a
-fresh-reset validation but cannot serve this exact topology indefinitely.
-A second flip-through entry is enough in this scope: A takes M then
-branches on the initially clear caller bit; its branch's independent
-flip-through clears it. B tags the bit before M and the same branch clears
-it on the return. Four labeled wirings satisfy the search contract.
-Neither this small impossibility result nor its witness generalizes to
-unrestricted parts counts, geometry, or all encodings.
+The first flip leaves the caller's latch untouched. The second
+therefore branches on the common entry bit and restores agreement
+at the exit, now on its complement. This is the invariant:
+**the latches agree at public boundaries, not everywhere along the
+route.** At the next call we can use the same argument without knowing
+which caller came before. [`call_contract`](lean/UMCFormal.lean)
+states the single transit; `calls_refine_ideal` uses the restored
+agreement to compose any finite list of calls. The
+[A,A,B trace](trace-AAB.json) lets a reader check the intermediate
+events. Alternation alone would not test a repeated A. The
+`cut_entry_stops` check instead removes an entry route and verifies
+that the named entry cannot make even its first transition. The
+next call in the list is staged at a public boundary; this theorem
+does not return the same marble there.
 
-## 4. Toward a universal family
-Ani et al., Cor. 2.10, gives an abstract compiler for deterministic
-finite input/output gadgets from this repeatable two-state component.
-Use a fixed universal one-tape interpreter, one compiled cell per tape
-position, a cell state for its symbol, and a marble entry port for the
-incoming machine state and direction. The local machine transition
-writes the symbol and selects the neighbor's appropriate port, Halt,
-or boundary Overflow. A finite successful source prefix uses finitely
-many cells. A fixed finite board is not universal; it is the uniformly
-extensible family that may simulate any finite prefix with enough cells.
-The repository does not yet formalize this compiler, the initialization,
-output decoding or the theorem that added blank cells preserve prefixes.
+The agreement represents one *logical* bit stored twice. It does not
+give two callers a single physical storage element. To share one
+incrementer, a different assembly stores the caller in a separate
+latch before merging paths and clears it before return. In that
+assembly, cutting the clearing continuation can leave the memory
+changed without completing the call. This makes the distinction
+between a local write and a completed instruction observable. See
+[`SharedIncrement.arbitrary_calls` and `cut_g`](lean/SharedIncrement.lean).
 
-## 5. Where the physics enters
-A moving ball must commit to the branch appropriate to the pre-actuation
-state, drive a common bistable mechanism across its energy barrier,
-and exit without dragging it back. Independent channels must not share
-the ball's path simply because they share the latch. A negative control
-keeps the blind channel traversable but removes its contact with the
-latch; the next branch must then see the old state. Count geometry,
-supports, crossings, lift and junction hardware separately. Bench
-tolerances, settling, repeated return and physical reset remain tests,
-not consequences of the proof.
+## 3. Assemble one cell before claiming a tape
+
+The next boundary is a tape-cell transaction. At entry, the marble's
+port records the interpreter state and the cell retains its tape
+symbol. On completion, the cell has made exactly the specified write
+and the outgoing port reports the next machine action. A fixed
+neighbor connection then takes the marble to the next cell. At a
+finite boundary it may instead leave by a capacity exit. That exit
+is not a halt instruction.
+
+The [serialized cell](minsky-cell-lean/README.md) checks all 28
+rows of Minsky's seven-state, four-symbol table.
+The [signed-array proof](signed-prefix/README.md) composes those
+transactions along finite prefixes that fit the supplied array.
+This shows how local contracts become a tape execution in the ideal
+route model. It does not show that every source program has a correct
+encoding and decoder for this interpreter. The
+[linked-program experiment](linked-halt/README.md) establishes a narrower
+fact: one fixed inscription halts in the literal table for two inputs
+and yields different decoded outputs; its short-memory control exits
+by capacity instead. Nor does the large serialized cell establish a
+toy-scale parts budget.
+
+The proof obligation is not to fit an infinite tape on a table. It is
+to give one uniform rule for extending a finite board with blank
+cells, and to show that the extension does not change any prefix that
+already fits. Ani et al.'s Corollary 2.10 supplies an ideal gadget
+construction, not a lift or a kit. To use it here we still need a
+uniform input and output correspondence with a universal source,
+and a physical realization whose behavior satisfies the ideal
+contracts.
+
+On the source side, the [shared Lean kernel](clean-source-lean/README.md)
+makes the entry and re-entry inscriptions explicit. For a rightward
+write, let the stack counts be n and 2k+p, with p the bit we are
+about to read, and let w be the bit written. The output counts are
+2n+w and k, and p chooses the next headers. First transfer the old
+current cell to the left stack with the new bit. Then separate the
+parities of the right stack. Finally consume the selected branch
+and return to a normal-form inscription. The two formal declarations
+`UMC.SourceMacro.writeRightEven` and `writeRightOdd` check this
+three-pass *source* trace. The symbol-level deletions are not
+marble traversals or 7×4 interpreter moves.
+
+## 4. The boundary between proof and build
+
+| Layer | Established here | Not established by that result |
+| --- | --- | --- |
+| Exact route semantics | Repeated calls preserve the boundary invariant; serialized cell and finite-prefix results under stated hypotheses | Reliable collisions, autonomous transport, or a general source compiler |
+| Literal interpreter | Two linked-program halts with distinct outputs, and an explicit capacity control | Execution of those inscriptions with moving marbles |
+| Collision model | The [two-port tolerance screen](two-port-tolerance-next/README.md) tests loaded, externally staged entries and the shared retained state | End-to-end recirculation, manufacturing tolerance or a child-built kit |
+
+The first decisive mechanical composition is small: send the same
+marble from the blind exit back to the reader, without reinserting it.
+Its exit must report the bit that the blind entrance left there.
+Interrupt that return path and check that the next read does not occur.
+A motor may restore height, but it cannot supply the branch decision.
+Only after that composition works can we test larger assemblies on
+the same terms as the proof, following each marble from its entry to
+the boundary where the next call can safely begin.
+
+## Detailed results
 
 The search witness is also a separate Lean construction. It uses one storage
 bit and one *caller* bit, with three entrances on the caller latch. Both

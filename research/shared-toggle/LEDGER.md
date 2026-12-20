@@ -925,3 +925,20 @@ decoding distinct outputs in 20,117,359 and 29,637,774 table moves.
 With only the initial cells allocated, the control reaches capacity,
 not halt. Finite observer-verified table result; no marble execution
 or general initialization, halt, or decoding proof.
+
+## Sixty-eighth cycle: one proof kernel and a component-first reading path
+
+The paper now begins with the one-bit part, follows A,A,B through the
+two-latch assembly, and states where the storage agreement has been
+restored. It ties that boundary to the cell and tape contracts, without
+promoting a staged simulation to autonomous operation. The detailed
+record below the opening is preserved.
+
+[SourceMacro](clean-source-lean/README.md) unifies the separately
+archived rightward-write proofs: one rule function parameterized by
+the written bit, the same step and trace semantics, and one shared
+separation/selection argument. Both parities retain exact step counts.
+The literal source row comparison and 576 Lean regression cases pass.
+All eight existing Lake packages build without cache through the
+[clean audit](lean-audit/README.md). There is no mixed-direction or
+mechanical proof in this refactor.

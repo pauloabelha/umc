@@ -1,0 +1,5 @@
+true
+'UMC.SourceMacro.literalZeroRows' does not depend on any axioms
+'UMC.SourceMacro.literalOneRows' does not depend on any axioms
+'UMC.SourceMacro.writeRightEven' depends on axioms: [propext, Quot.sound]
+'UMC.SourceMacro.writeRightOdd' depends on axioms: [propext, Quot.sound]
