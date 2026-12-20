@@ -847,3 +847,13 @@ even counter the last s removes it. An independent literal replay for
 n,m in 0–11 agrees with the full fixture's expected re-entry and step
 count; that finite check is not a third-pass proof. No table or motion
 claim follows.
+
+## Sixtieth cycle: one entire historical source instruction is proved
+
+[Lean selection and composition](minsky-parity-third/README.md) proves
+all three source passes of the historical write-zero, move-right
+instruction for arbitrary counters. Both parities, including zero
+blocks, reach the expected next headers with the exact step count.
+All sixteen source rules match the tested fixture. This does not
+prove any other source instruction, simulation by the pinned table
+on arbitrary inputs, halt compatibility, or a physical return.

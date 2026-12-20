@@ -1,0 +1,4 @@
+'MinskyParity.fullThirdEven' depends on axioms: [propext, Quot.sound]
+'MinskyParity.fullThirdOdd' depends on axioms: [propext, Quot.sound]
+'MinskyParity.fullWriteRightEven' depends on axioms: [propext, Quot.sound]
+'MinskyParity.fullWriteRightOdd' depends on axioms: [propext, Quot.sound]

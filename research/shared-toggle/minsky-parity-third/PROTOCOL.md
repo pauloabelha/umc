@@ -1,0 +1,1 @@
+Frozen target: literal D,d,T,t productions from minsky-parity/verify.py. From dTail n ++ tTail k, or D1 prefixed to it, execute 2n+k+2 steps to A_p a_p^(4n+1) B_p b_p^(2k+1). Compose earlier phases to exact total 5n+4k+p+6. SafeRun requires two symbols at every deletion. Zero cases must be included. No arbitrary instruction, table simulation, halt, or hardware assertion.

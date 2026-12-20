@@ -51,3 +51,10 @@ feed and discharge. The retainer deletion is a control, not a proposal.
 Prove the third pass for both outputs, including empty homogeneous blocks,
 then link re-entry to the next actual source instruction without assuming
 that every abstract tag program fits the interpreter's terminal contract.
+
+[The third pass is now proved](minsky-parity-third/README.md) for
+write-zero, move-right. Next separate the historical left/right
+orientation mapping from genuinely different instructions and
+prove re-entry for the next reachable cases. Matching a source
+trace is still a different obligation from compiling it to the
+literal 7×4 interpreter and the physical graph.

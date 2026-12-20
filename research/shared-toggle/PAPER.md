@@ -330,3 +330,12 @@ passes for arbitrary counters. The resulting odd queue begins with
 `D1 D0`; the even queue has only `D0` before the same suffix. The
 final selection pass and its correspondence with pinned-table execution
 remain separate obligations.
+
+`fullWriteRightEven` and `fullWriteRightOdd` in
+[Phase3.lean](minsky-parity-third/Phase3.lean) now complete the third
+(source selection) pass for this one instruction. Write the right
+counter as 2k+p. The three passes re-enter at
+A_p a_p^(4n+1) B_p b_p^(2k+1) in exactly 5n+4k+p+6 tag steps, with
+at least two symbols at each deletion. This narrow source theorem
+does not close either the general compiler or the interpreter-to-parts
+correspondence.
