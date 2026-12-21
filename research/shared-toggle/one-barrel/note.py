@@ -1,4 +1,4 @@
-"""Render the vector diagrams and compile the fifth edition of Universal Computation in a Marble Run."""
+"""Render the vector diagrams and compile Universal Computation in a Marble Run."""
 
 import re
 import sys

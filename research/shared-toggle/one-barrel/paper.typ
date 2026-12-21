@@ -11,7 +11,13 @@
 #set page(width: 568pt, height: 786pt, margin: (x: 60pt, top: 58pt, bottom: 58pt),
   header: context if counter(page).get().first() > 1 [
     #set text(font: sans,size: 9.2pt, fill: gray)
-    #smallcaps[Universal Computation in a Marble Run]#h(1fr)#emph[Universal Marble Computer]
+    #smallcaps[Universal Computation in a Marble Run]#h(1fr)#emph[
+      #let labels = ("", "Introduction", "The counter", "A conservation bound", "The shared switch", "Direct simulation", "The fixed interpreter", "Physical assumptions")
+      #let sections = query(heading.where(level:1)).filter(h => h.location().page() <= here().page())
+      #let section = sections.filter(h => h.numbering != none).len()
+      #let appendix = sections.len() - section
+      #if appendix > 0 [Appendix #numbering("A",appendix)] else [§#section #h(2pt) #labels.at(section)]
+    ]
     #v(-3pt)
     #line(length: 100%,stroke: 0.45pt + mist)
   ], footer: context [
@@ -28,7 +34,7 @@
 ]
 #show heading.where(level:2): it => block(above: 13pt,below: 6pt,sticky: true)[
   #set text(size: 13.2pt,weight:"bold")
-  #it.body
+  #if it.numbering != none [#text(teal,counter(heading).display())#h(8pt)]#it.body
   #v(1pt)
 ]
 #show link: set text(fill: teal)
@@ -59,7 +65,12 @@
   text(size:15.4pt,fill:teal)[Two meetings at a barrel and the problem of shared memory]
   v(8pt)
 }
-#paper([Universal computation in a marble run], "Universal Marble Computer", [Fifth edition #h(4pt) · #h(4pt) December 2026])
+#paper([Universal computation in a marble run], "Universal Marble Computer", [Sixth edition #h(4pt) · #h(4pt) December 2026])
+#let synopsis(body) = block(inset:(x:14pt),above:3pt,below:10pt)[
+  #set text(size:10.65pt)
+  #set par(leading:0.56em)
+  *Abstract.* #body
+]
 #let strip(label,content) = block(width: 100%, inset:(x:12pt,y:8pt), above:10pt,below:10pt,fill:rgb("#edf4f4"),breakable:false)[
   #set text(font:sans, size:10.3pt)
   #set par(leading:.55em, justify:false)
@@ -67,7 +78,7 @@
   #v(3pt)
   #content
 ]
-#let routes() = strip([What does the pair remember when X finishes?])[
+#let routes() = strip([Two routes through X with distinct returns])[
   #grid(columns:(24%,43%,33%),row-gutter:7pt,align:left+horizon,
     [Enter at X],[$X arrow.r U_1 arrow.r V_0$],[Leave by #text(teal)[$V_0$]],
     [Enter at V],[$V_1 arrow.r X arrow.r U_0$],[Leave by #text(ember)[$U_0$]])
@@ -102,421 +113,441 @@
     [$T T S$],[Through · through · left],[1])
 ]
 
-Imagine a marble run that stretches the length of a room, with a red arrow marking the spot where you drop in the marble. Yesterday you clipped the last section into place. Today a friend arrives with a program she wrote this morning.
+#let levels() = strip([Four descriptions of the same computation])[
+  #grid(columns:(26%,50%,24%), row-gutter:6pt,
+    [*Level*],[*How the program is represented*],[*One step*],
+    [Binary machine],[An instruction for each state and bit],[An instruction],
+    [Tag system],[A rule for each letter],[A pair deletion],
+    [Minsky’s machine],[A book of rules on a four-symbol tape],[A table move],
+    [Marble run],[Initial lever settings in identical cells],[A room call])
+]
 
-She is welcome to set the little green levers. She may extend the row with as many blank sections as she needs. Once she drops the marble, though, she has to take her hands away.
+#synopsis[We construct a universal computer in a discrete model of a marble run inspired by VTech Marble Rush. A fixed arrangement of tracks interprets a program and its input, both encoded in the initial positions of levers. The central problem is to let several instructions use the same bit of memory when its lever has only one entrance. We prove a limitation on circuits of alternating levers and give a construction that overcomes it using two kinds of marble and a tipping barrel. We verify in Lean both the direct simulation of a given binary Turing machine and the construction of the fixed interpreter. The physical behaviour required of the commercial parts remains to be established.]
 
-What would persuade you that the machine in front of you was a universal computer?
+= Introduction
+A universal computer can be built before anyone has decided what to compute with it. The reason is that a description of a machine can itself serve as input to another machine. If the second machine knows how to interpret such descriptions, its designer can fix the mechanism once and leave the choice of computation to the programmer.
 
-#pic("programs","Three programs for the same track. Each starts at the arrow with the same blank input. The lengths count symbols in the encoding, drawn schematically. The two boxes show the final bit under the simulated head and its neighbour on the right.",w:99%)
+In a mechanical computer the distinction between mechanism and program is particularly tangible. The builder decides which parts to use and how to connect them. The programmer chooses the initial settings of the movable parts. What requires explanation is how those positions come to govern the subsequent motion of the machine. A drawing that labels a junction “take the branch specified by the program” leaves precisely that part of the computation unexplained.
 
-Let her try three programs. The first starts on a blank tape. It writes a one, moves one square to the right, writes a zero and returns to the first square to halt. The second differs only in what it writes on the right. The third writes ones as it moves to the right forever.
+This paper studies the question in a model of a marble run. The track consists of a row of identical cells, each containing a finite assembly of parts that can be used repeatedly. A travelling marble moves from cell to cell. Its position tells us which cell is active, and the settings of the levers in the cells constitute the memory. More memory is available by extending either end of the row with blank cells of the same design.
 
-Suppose you arrange for a bell to ring when the computation finishes. It must ring for the first two programs and remain silent for the third, however much track we supply. Now put a window over the square where the read–write head comes to rest. Could you tell which of the first two programs ran if the window also showed you the machine’s final state?
+The appeal of this model is that the simplest part already seems to do everything one could ask of a bit. A green lever has two stable positions. Each passing marble changes the position, and the side on which it leaves tells us the previous position. Yet the lever has only one entrance. If two instructions consult the same lever, their approach tracks must merge. Unless the marble leaves some trace of its approach before the junction, its exit will tell us the bit it read while giving us no way to identify the instruction that asked for it.
 
-Both programs halt in the same state, looking at the same bit in the same place. The answers differ only on a square the head has already left. Read the two squares together and you get $10$ in one case and $11$ in the other.
-
-Look back at the arrow. The tracks to its left and right are identical. Somehow the lever settings on the left have to act as instructions for what to do with the settings on the right. The green lever that gives us this memory has just one entrance. Any tracks that lead to it must first merge.
-
-How could a marble run with fixed tracks execute a program written after it was built? And why should that single entrance make even a counter that goes both up and down seem impossible?
+We shall see that this difficulty arises even in a counter with just two operations. Understanding why it arises, and exactly what would suffice to remove it, leads to the construction of a programmable machine.
 
 #pagebreak(weak:true)
-= Universality in a physical system
-The program can arrive after the machine is built because the machine has memory. The difficulty in a physical system is to explain how a setting of that memory can control what happens next. If a drawing shows two tracks leaving a junction and says “take the one the program specifies”, the hardest part of the computer is still missing from the drawing.
+== The meaning of universality
+We take a deterministic binary Turing machine as our standard of computation. Its tape extends in both directions and holds one bit per square. At each step the machine consults its current state and the bit under its head. The corresponding instruction either halts or specifies a bit to write, a move of one square to the left or right, and a new state. A finite input specifies the initial state, the head position and the contents of a finite interval outside which the tape is blank.
 
-*Our result in plain language.* In a discrete model inspired by VTech Marble Rush, one repeating design can run any program for a binary Turing machine. We set the levers, release the same control marble at the same place and let the apparatus run. Whenever the program finishes, we can read back the answer, including every square it has left behind. The proof is formalised in Lean. Whether unmodified parts satisfy the component laws is open.
-
-A binary Turing machine has finitely many states and a tape of zeros and ones extending in both directions. Its head scans one square. The state and scanned bit determine whether to halt or to write a bit, move one square and enter a new state.
-
-Let $R(C,M)$ mean that circuit $C$ simulates machine $M$ on every finite input. Two claims that sound much alike have quite different consequences for the builder.
+Let $R(C,M)$ mean that a circuit $C$ simulates a machine $M$ on every such input. There are two natural claims one can make about a collection of mechanical parts.
 $ forall M thin exists C quad R(C,M) quad "and" quad exists C thin forall M quad R(C,M). $
-In the first, the instructions may determine how we connect the tracks. In the second, the tracks belong to an interpreter. We also require one effective procedure for loading any machine and input, without knowing the outcome in advance.
+The first allows a new circuit for each instruction table. The second requires a single circuit that can interpret all the tables. We require in addition a uniform algorithm for loading that circuit and a single procedure for reading its answer. Neither procedure may depend on knowing in advance how long the computation will take.
 
 #claim([Main theorem (fixed interpreter)])[Under the component laws of §4, there is a fixed, extensible line of identical cells with a fixed start and a uniform decoder. For every deterministic binary Turing machine and every initial configuration with finitely many nonzero squares, we can effectively set finitely many levers so that for every admissible order of arrivals the control marble reaches the halt exit if and only if the machine halts. On halting we recover its final state and its entire tape relative to the head.]
 
-As in Pitt’s construction for Turing Tumble [4], we can realise any finite part of a computation on a sufficiently long finite strip. Running out of track has its own exit. A longer strip may let the same program continue. No fixed finite toy has unlimited memory.
+The qualification about the final head matters. A complete answer identifies the bit at the head and the bits at every distance on either side. Even two computations that halt in the same state over the same bit can therefore give different answers.
 
-#pic("merge","Two tracks encode different machine states. After the junction, the marble takes the same exit in either case. How will the circuit know which instruction to finish?",w:81%)
+#pic("programs","Three programs for the same track. Each starts at the arrow with the same blank input. The lengths count symbols in the encoding, drawn schematically. The two boxes show the final bit under the simulated head and its neighbour on the right.",w:99%)
 
-In Chalcraft and Greene’s train sets [1], a train can set a point by crossing it from the other direction. Our lever behaves like a vertex in the switching graphs of #smallcaps[Arrival] [2]. It simply alternates. Before we try to preserve a whole machine state at a junction, can we preserve just the choice between addition and subtraction?
+The first program in Figure 1 starts on a blank tape, writes a one, moves right, writes a zero and returns to halt over the one. The second changes only what it writes on the right. To tell their answers apart we must recover a square the head has already left. The third program writes ones while moving right indefinitely. It tests the other half of the theorem, since the interpreter must never report a halt for it.
 
 #pagebreak(weak:true)
-= From one lever to a three-bit counter
-We can see exactly where the choice gets lost by building a counter that only adds. Drop a marble into the pit of a green lever. If the previous marble went left, this one tips the lever to the right and leaves on the right. The next goes left. Label the lever by the side the _next_ marble will take, zero for left and one for right.
+== The problem of shared memory
+To understand what the apparatus has to do, consider a single transition of the simulated machine. Suppose that each tape square has a cell of its own and that each state has an approach track into that cell. A marble entering on track $q$ represents the head in state $q$. If the stored bit is $b$, the circuit has to select the instruction for the pair $(q,b)$. Once it has done so, the next state can be conveyed simply by connecting the outgoing track to the appropriate entrance of the neighbouring cell.
 
-Starting at zero, the lever records the parity of the number of arrivals. It also tells the departing marble the bit’s old value. We shall call this operation _sense_, or $S$. There is a useful inconvenience about sensing a bit this way. By the time we know what it was, it has changed.
+The difficulty is in forming that pair. Suppose states A and B both read zero, but one must move left and the other right. If the two approach tracks meet at the lever, the marble reaches the same place with the same lever setting in either case. Any deterministic continuation from that point will make the same decision twice.
 
-== Counting up
-Connect exit 1 to a second lever, and its exit 1 to a third. Every exit 0 finishes the operation. A marble reaches the second lever on every second drop and the third on every fourth. Read the three bits in reverse order, with the first lever on the right.
+#pic("merge","Two states share a single memory bit. The outlet identifies the old bit, but the junction has discarded the distinction between states A and B.",w:81%)
 
-Follow the fourth drop. The count is three, written $011$. The marble turns the rightmost one into a zero and carries on. The same thing happens at the next lever. At the third it turns a zero into a one and finishes. The successive settings are
+Mechanical models differ in the ways they allow a moving object to leave information behind. In the train sets of Chalcraft and Greene [1], a train can set a point by crossing it from the other direction. Our lever has only the alternation rule familiar from the switching graphs of #smallcaps[Arrival] [2]. As in Pitt’s construction for Turing Tumble [4], we allow the supply of memory to grow with the computation. The problem here concerns access to a single bit even when ample space is available.
+
+== Structure of the proof
+Sections 2 and 3 isolate this problem by replacing the machine state with a choice between addition and subtraction. A conservation argument shows why extra tracks and levers alone cannot give the required counter a reliable overflow exit. Section 4 uses the limitation to identify a sufficient additional operation. A second marble can change a shared bit on behalf of the travelling marble, provided the two can meet again before the change is used.
+
+The resulting switch supports two constructions. Section 5 shows how to build an arbitrary binary instruction table into the wiring. Section 6 uses the same switch to build one particular interpreter and supplies the encoding and decoding needed for the main theorem. The first construction explains how to implement an instruction. The second makes the instructions themselves programmable.
+
+Section 7 returns to the mechanical assumptions. It shows how a barrel that needs a heavier load can serve the same purpose and states what remains to be tested with unmodified Marble Rush parts.
+
+#pagebreak(weak:true)
+= A counter as a test of shared memory
+A counter has the useful property that we already know how to build half of it. In a binary counter that only adds one, each digit has a single job. When it receives a carry, it changes its value and passes the carry on if its old value was one. The green lever performs exactly this operation.
+
+To see the correspondence, label a lever by the side on which the _next_ marble will leave, zero for left and one for right. If the last marble went left, the lever rests on the left. The next marble tips it to the right and leaves on the right. Thus a lever holding $b$ sends the marble to exit $b$ and comes to rest holding $1-b$. We call this operation _sense_, abbreviated $S$. Starting at zero, a single lever records the parity of the number of arrivals.
+
+In a three-bit counter the least significant lever receives every marble. Its exit 1 feeds the next lever, whose exit 1 in turn feeds the third. An exit 0 at any stage finishes the addition. For example, the fourth marble encounters the number three, written $011$ with the least significant digit on the right. Its passage produces the successive settings
 $ 011 arrow.r 010 arrow.r 000 arrow.r 100. $
-There is no extra piece of apparatus to calculate the carry. The marble that turned the first digit _is_ the carry for as long as it keeps finding ones.
+The same marble that turns a one into a zero carries the addition to the next digit. On the eighth addition all three digits change to zero and the marble leaves through exit 1 of the last lever. A cup under this exit gives a permanent record of _positive overflow_.
 
-The eighth drop finds three ones and turns them all to zero. Give the last carry a cup of its own. A marble in this cup reports _positive overflow_.
-
-== Where should the subtraction track join?
-To subtract one, reverse the rule for continuing. A zero becomes one and passes a borrow to the next digit. A one becomes zero and finishes the job. Either way the first lever must turn.
+== Two operations on the same digits
+Subtraction requires the same changes to the digits but the opposite rule for continuing. A zero becomes one and passes a borrow to the next digit, whereas a one becomes zero and ends the operation. The distinction matters as early as the first turn.
 
 #pic("counter","At five, the first turn gives 100 in both cases. Addition must now continue to six. Subtraction has already reached four.",w:87%)
 
-At the junction in Figure 2, call the two incoming tracks plus and minus. Once they merge, the same marble leaves by the same outlet. Giving each operation its own row of digits merely postpones the difficulty. Who will keep the two rows in agreement?
+In the example both requests must change the rightmost bit of five. The marble leaves the first lever on the right in either case, with the counter now showing four. From this point a subtraction is complete, while an addition must continue. The two incoming tracks play exactly the role of states A and B in Figure 2. To choose the next track the device must have preserved some record of the request.
+
+This observation explains why simply adding another inlet to the counter fails. It leaves open the possibility that a more elaborate arrangement of levers could preserve the missing information. To test that possibility we need a consequence of correct counting that is independent of how the digits are stored.
 
 #pagebreak(weak:true)
-== An experiment with an overflow cup
-Perhaps another dozen levers could do the bookkeeping. Before looking for such a circuit, let us decide how to recognise one when we see it. We can do this without looking at a single digit.
+= A bound on the effect of reordering
+The overflow cup gives us such a test. We require the counter to represent the numbers from zero to seven, with subtraction from zero wrapping to seven and addition to seven wrapping to zero. Only the latter event puts a marble in the cup. We send one marble per request, allowing each operation to finish before starting the next.
 
-Start the counter at zero. Imagine that we send one marble for each request, waiting for the preceding operation to finish. Subtraction from zero should wrap to seven. We keep the cup under the positive overflow exit, so a wrap in the other direction puts nothing in the cup.
+Starting at zero, perform one addition and one subtraction. Now consider the same requests in the opposite order. Both trials return the counter to zero, so they can be repeated indefinitely. The difference between them lies entirely in the route back to zero.
 
 #pic("wraps","The digits finish where they started. Only the lower experiment contains an addition at seven, so only that experiment puts a marble in the cup.",w:96%)
 
-Repeat the upper experiment a hundred times. Empty the cup and repeat the lower one a hundred times. Each trial has used a hundred marbles at each entrance, and the digits agree at the end. Yet the first trial should leave the cup empty and the second should put a hundred marbles in it.
+After a hundred repetitions, each trial has used a hundred marbles at each inlet. Yet one cup must be empty and the other must contain a hundred marbles. A device that can hold a few marbles back might conceivably create a small discrepancy between the counts. What it would have to explain here is a discrepancy that grows without bound, with no difference at all in the number supplied to either inlet.
 
-A clever circuit might have a place to hold a few marbles back. We can always repeat the experiment more often. Can a finite arrangement of levers convert a difference in the _order_ of the requests into an arbitrarily large difference in the _number_ of marbles at one exit?
-
-= Why extra wiring cannot save the counter
-It cannot, provided each part has a fixed sequence of destinations and the device can retain only a bounded stock of marbles. To see the reason, put an observer at a single lever and ask her to write down the destinations of successive departures. She can write the list before the experiment begins.
+== Parts with predetermined destinations
+An alternating lever has a restrictive property that becomes apparent when we consider all its departures together. Once we know its initial setting, we can write down the destination of the first marble to leave, the second, and so on, before any marble has arrived. The same is true of a tipping barrel with one spout. The barrel may change the times of departures and even the order of the marbles, but the destination of each departure is fixed.
 
 #pic("prefix","The first four departures cancel in pairs. The three extra departures in the first trial can account for at most three extra arrivals downstream.",w:86%)
 
-Even a barrel that holds back a whole batch has a predictable list if it has only one spout. It can change the times at which departures occur. It cannot change where departure number five goes. The interesting question is whether feedback can magnify a small excess by sending the same marble through many levers.
+For any part with this property, the shorter of two departure lists agrees with the beginning of the longer one. After we cancel this common prefix, every extra departure can account for at most one extra arrival downstream. A loop can make a marble depart many times, but each trip round the loop also accounts for an arrival _inside_ the device. The following bound expresses what is left when we account for both.
 
 #pagebreak(weak:true)
-== Counting a trip round a loop
-Consider any finite collection of parts joined by fixed tracks. Treat a stretch of track as a part with one outlet, so that even a marble in transit belongs to the inventory. For each part $v$ fix a list
+Let the device consist of finitely many parts joined by fixed tracks. We can treat a stretch of track as a part with one outlet, so that a marble in transit is always included in the inventory. Each part $v$ conserves marbles and has a fixed list
 $ d_v (1), d_v (2), d_v (3), dots $
-giving the destination of its first departure, its second and so on. A part may choose when to let a marble go, which marble to release first and how many to release together. We require only conservation of marbles and agreement with the list. The list may even be infinite and nonperiodic.
+of successive destinations. A part may choose when to release a marble, which marble to release first and how many to release together. The list need not be periodic.
 
 #claim([Lemma 1 (excess at an exit)])[Start two trials with the same inventory and the same destination lists. Supply the same number of marbles to each inlet in both trials, in any order. At any chosen exit, the first trial can have delivered at most $H$ more marbles than the second, where $H$ is the number still inside the device in the second trial.]
 
-_Proof._ Imagine colouring the first trial’s excess trips red. Every extra trip round a loop creates an extra departure, but it also creates an extra arrival inside the device. To put a marble in the cup we must eventually pay for a departure that has no corresponding internal arrival.
+_Proof._ At each part subtract the number of departures in the second trial from the number in the first. Keep only the positive part of this difference and sum over all parts to obtain $D$. Define $I$ in the same way for arrivals from internal tracks, and let $X$ be the positive part of the difference at the chosen exit.
 
-For each part take its number of departures in the first trial minus its number in the second, replacing negative differences by zero. Let $D$ be the sum of these positive parts. Define $I$ in the same way for arrivals from internal tracks. Write $X$ for the positive part of the difference at the chosen exit.
+We first count the extra departures by their destinations. Cancelling the common prefixes as in Figure 5 leaves $D$ departures of the first trial. Each can contribute at most one extra arrival, either at a part or at an exit. Where tracks meet, a surplus on one track may cancel a deficit on another. Consequently $X+I<=D$.
 
-At each part the two lists of actual departures agree up to the end of the shorter list. Cancel these common prefixes as in Figure 5. Each remaining departure in the first trial accounts for at most one extra arrival. Where tracks meet, an excess on one can cancel a deficit on another. Hence $X+I<=D$.
-
-For the other inequality, the initial inventories and external supplies cancel at each part. A part that sent out more marbles in the first trial must have received more internally or drawn on stock still held there in the second. Summing gives
+Now count the same departures by their origins. At each part the initial stock and external supply agree in the two trials. Any excess of departures in the first trial must therefore have come from extra internal arrivals or from stock that the second trial still holds. Summing over the parts gives $D<=I+H$. Combining the two estimates eliminates the internal traffic,
 $ X+I <= D <= I+H, quad "so" quad X<=H. $
-Every internal trip has now been charged on both sides, however many times it went round the loop. #qed
+The bound is independent of the number of journeys made inside the device. #qed
 
 #claim([Theorem 1 (the counter obstruction)])[No finite device of this kind with bounded retained stock can count both ways on $0,dots,K$ for $K>=1$ and correctly report positive overflow for every sequence of requests.]
 
-_Proof._ Start at zero. Repeat minus then plus $r$ times. Each pair visits $K$ and puts one marble in the cup. Reversing each pair visits one and puts none in the cup. Take $r$ larger than the bound on retained stock and apply Lemma 1. #qed
+_Proof._ Starting at zero, repeat subtraction followed by addition $r$ times. Each pair visits $K$ and produces one positive overflow. Reversing each pair takes the count through one and produces none. Both trials have the same supply at each inlet. Choosing $r$ larger than the bound on retained stock contradicts Lemma 1. #qed
 
-The proof never asked how the device represented a number. It did depend on counting _all_ marbles alike. If one leaves on each side of a lever, what might we learn by asking _which_ marble went left?
+The scope of the theorem is quite specific. We used the overflow exit to observe the effect of reordering, so the argument leaves open what a different representation of the answer might allow. For our purposes, the most useful feature of the proof is the cancellation in Figure 5. If a part can choose a destination according to the _kind_ of marble arriving, even the first departures of two trials may go to different places.
 
 #pagebreak(weak:true)
 = Two meetings at the same barrel
-The identity of the marble on the left can reveal which request came first. To see how, shrink our counter to a single bit. Modulo two, adding one and subtracting one do exactly the same arithmetic. Both turn the bit over. Only addition has to tell us whether it crossed the upper limit.
+Consider the smallest counter covered by Theorem 1. Modulo two, adding one and subtracting one have the same effect on the stored value. The difference is in the information required at the exit. Addition must report whether the old bit was one, in which case it overflowed. For subtraction the test in §3 requires no report at all.
 
-Use our sense entrance $S$ for addition. Subtraction needs a second entrance $T$, for _through_, whose exit is independent of the old value. Writing the new bit first and the exit second gives
+Thus our first goal is a single bit with two entrances. A marble entering at $S$ senses the old bit as in §2. A marble entering at $T$ takes a fixed _through_ exit. Both visits invert the same bit. Writing the new bit first and the destination second, we require
 $ S(b) = (1-b, "exit " b), quad T(b) = (1-b, "through exit"). $
-This is the toggle switch coupled to a toggle line studied by Ani, Demaine, Hendrickson and Lynch [3]. We call it a _shared switch_ and call the apparatus implementing one switch a _room_.
+This is the toggle switch coupled to a toggle line studied by Ani, Demaine, Hendrickson and Lynch [3]. We call the combined operation a _shared switch_ and the assembly implementing it a _room_. For the counter test, we can put the overflow cup under sense exit one. In the computer we connect each exit to the next operation so that the same marble can continue.
 
 #pic("lever","The data lever D already implements S. The bit names the next exit. A lever resting to the right therefore stores zero.",w:70%)
 
-Suppose the travelling marble, which we shall call the _control_, can send a local _helper_ through $D$ on its behalf. On $S$ the control goes through $D$ itself. On $T$ the helper goes instead, leaving the control free to take a separate path.
+We can preserve the single entrance of the data lever $D$ by assigning the two visits to different marbles. The marble travelling through the computer, the _control_, passes through $D$ on a sense call. On a through call it sends a second marble, the _helper_, through $D$ in its place. The helper belongs permanently to this room.
 
 #pic("identity","Start at zero and read each panel from top to bottom. D sends one marble to each side. Cover the colours and stripes and the distinction between the two experiments disappears.",w:90%)
 
-In $S T$ the striped control takes the left arm. In $T S$ it takes the right. A cup on either arm still collects one marble per experiment, just as Lemma 1 predicts. Give the marbles different materials, however, and a passive sorter on each arm can send the control to that arm’s exit and the helper home. At the sorter the next destination depends on which marble arrives. That is precisely where our proof about fixed lists ceases to apply.
+In either order one marble takes each arm, but the order determines which marble it is. Give the marbles different materials and put a passive sorter on each arm. Each sorter sends the control to the corresponding sense exit and the helper home. The hypothesis of Lemma 1 fails at the sorter, where the first destination depends on what arrives.
 
 #pagebreak(weak:true)
-== How long should the control wait?
-Place the helper in a barrel that tips when it contains two marbles. On a through call, send the control into the barrel. Both marbles tumble out. A sorter sends the helper to the data lever and the control down a long winding track. The hope is that by the time the control reaches the exit the helper will have turned the lever.
+== Synchronising the two visits
+The distinction between the marbles settles where each should go. We still have to ensure that the helper has changed the bit by the time the control can use it again. This is a problem of synchronisation, because the two marbles now follow different tracks.
 
-Try $T S$ on the same room, starting from zero. If the helper stalls for long enough, the control leaves, comes straight back on $S$ and reads zero. It should have read one. For any length of track we choose, the proof would need an upper bound on the helper’s delay.
+Suppose the helper waits in a barrel that tips under the weight of two marbles. The arrival of the control releases both. A sorter then sends the helper to $D$ and the control along a winding track to the through exit. A long enough track may let the helper finish first in a particular trial, but the design now depends on the relative speeds of two marbles.
 
-We can make the control wait for something we can actually observe. The helper must come back from $D$. And the one piece of apparatus capable of waiting for a second marble has just emptied.
+Consider two successive calls $T S$ to this room, initially storing zero. If the control reaches the exit and returns on $S$ before the helper gets to $D$, it reads zero where it should read one. For any fixed delay track the same error remains possible unless we impose a bound on the helper’s travel time.
 
-Send both marbles back to the _same barrel_, the helper by way of $D$. Whichever arrives first has to wait. Now the second release certifies that the turn has taken place.
+The helper’s return provides a better test of completion. Since its only way home passes through $D$, its presence back at the barrel is evidence that the turn has occurred. The very barrel that released the pair is now empty. If we route the control back there too, the barrel can test for this evidence simply by waiting for both marbles to arrive.
 
 #pic("room","The complete room. All four dark circles labelled B return to the one barrel at the upper left. X, L and R sort by material. C and H alternate between the routes marked first and second. Lifts, supports and crossings are implicit.",w:91%)
 
-There remains the small matter of getting out. If we repeat the routes, the marbles will keep meeting forever. Each needs to distinguish its first departure from its second. This is exactly the parity problem of §2. Put a green lever on each path out of sorter $X$. On the second departure $C$ sends the control out, while $H$ sends the helper straight back to $B$.
+The two discharges have different purposes. The first starts the operation and the second allows the control to leave. To distinguish them we use the parity circuit of §2 on each path out of sorter $X$. Lever $C$ sends the control back to the barrel on its first visit and to the through exit on its second. Lever $H$ sends the helper by way of $D$ on its first visit and directly home on its second.
 
 #pagebreak(weak:true)
-== When is the room ready again?
-We specify the component laws so that no timing assumption is hidden in the drawing. Tracks have fixed destinations, may merge and may include lifts. Each transit finishes in finite time without loss. A lever processes arrivals one at a time and retains its new tilt. A sorter routes each marble by material even in a burst. The barrel holds either marble alone, discharges both when full, empties completely and resets automatically.
+== Component laws and immediate reuse
+The proof uses the following discrete model. Tracks have fixed destinations, may merge and may include lifts. Every transit finishes in finite time without loss. A lever processes arrivals one at a time and retains its new tilt. A sorter routes each marble according to its material even when two arrive in rapid succession. The barrel holds either marble alone, releases both when full, empties completely and resets automatically.
 
-Initially the helper waits in $B$. The first turn of $C$ leads back to $B$ and the first turn of $H$ leads to $D$. The next exit of $D$ is the stored bit. A _contact_ is a lever turn, a passage through a sorter or a barrel discharge. An admissible schedule resolves the order of available contacts and eventually delivers every enabled transit.
+A _contact_ is one turn of a lever, one passage through a sorter or one discharge of the barrel. An admissible schedule resolves the order of available contacts and eventually delivers every enabled transit. Initially the helper waits in $B$, the next turns of $C$ and $H$ lead to $B$ and $D$ respectively, and the next arm of $D$ is the stored bit. A call ends when the control first reaches an exit of the room.
 
 #claim([Theorem 2 (local realisation)])[Starting from either bit, the room implements $S$ and $T$ for every admissible schedule. On $T$ the helper turns $D$ exactly once, strictly between the two releases of $B$. A new call may begin as soon as the control leaves the room.]
 
 #pic("meetings","Two discharges of the same barrel. Between them, the helper must cross D. The lengths of the horizontal lines carry no timing information.",w:90%)
 
-_Proof._ On $S$ the control turns $D$ and passes through the sorter on the selected arm. On $T$ the first discharge sends both marbles through $X$. The control turns $C$ and returns to $B$. The helper turns $H$, then $D$, and returns through the sorter on whichever arm it took. The second discharge requires both returns. Thus the helper turns $D$ exactly once between discharges. Checking only the final bit would also have admitted three turns.
+_Proof._ On $S$ the control turns $D$ and follows the selected arm through its sorter. On $T$ the first discharge sends both marbles through $X$. The control turns $C$ and returns to $B$. The helper turns $H$, then $D$, and returns through the sorter on the selected arm. Since the second discharge requires both returns, the helper has turned $D$ exactly once between the two discharges.
 
-After the second discharge $C$ lets the control out. Freeze the room at that instant. The helper may still be at $X$, may have reached $H$, or may already be back at $B$. In every case its remaining route avoids $D$. A new $S$ can read immediately. A new $T$ arrives at $B$, where it must wait for the helper if necessary. By the time both are present, $H$ has also regained its initial setting.
+The issue for reuse is that after the second discharge $C$ may let the control out before the helper is home. At that instant the helper may still be at $X$, may have reached $H$, or may already be at $B$. From each of these positions its remaining route avoids $D$, so a new $S$ can read immediately. A new $T$ leads to $B$, where the control must wait for the helper if necessary. By the time both marbles are present, $H$ has regained its initial setting.
 
-The three return positions and the two data values give six possible states between calls. The argument works from every one of them, so induction covers immediate reuse for any sequence of calls. #qed
+These three return positions and the two possible data values describe six states between calls. We have shown that a call from any of the six gives the required exit and ends in one of the six again. Induction proves the assertion for any succession of calls. #qed
 
 #pagebreak(weak:true)
-== The work left on the way home
-Count a through call from a parked helper to a parked helper. Each release costs five contacts, one at $B$, two at $X$ and one each at $C$ and $H$. Add the turn of $D$ and the passage through an arm sorter. The total is twelve. Yet the first two through calls in an actual trace can take ten and fourteen.
+== From a room to a network
+An unfinished return affects the amount of work done during the next call, even though it cannot affect the answer. It is worth keeping these two observations separate, since we shall use one to interpret the measurements and the other to justify the rest of the proof.
+
+With the helper initially and finally at rest in $B$, a through call costs twelve contacts. Each discharge accounts for five, one at $B$, two at $X$ and one each at $C$ and $H$. The visit to $D$ and the passage through its arm sorter account for the other two. If we stop counting as soon as the control leaves, however, the same circuit can give the following trace.
 
 #pic("cost","Two consecutive calls on the same room. B denotes a discharge. Each striped or plain circle is a contact by the control or helper. The first two contacts in the lower row finish the upper row’s work.")
 
-Assign a potential $d$ to the helper, equal to the number of contacts it still owes. At $X$ it owes two, at $H$ one and at $B$ none. If we count $n$ contacts between the start of a call and the control’s exit, we have to include any work inherited from the last call and allow for whatever remains. Thus
+Assign the helper a potential $d$ equal to the number of contacts left on its way home. This is two at $X$, one at $H$ and zero at $B$. A call must perform any work it inherits as well as its own, except for what remains at the next exit. Its actual count $n$ therefore satisfies
 $ n+d_"end" = c+d_"start", quad c(S)=2, quad c(T)=12. $
-In Figure 10, the first call leaves two contacts unpaid, so $10+2=12+0$. The next pays both, giving $14+0=12+2$. Since $d$ ranges from zero to two, no call needs more than fourteen contacts in this model.
+In Figure 10 the first call leaves two contacts for the second, giving $10+2=12+0$ and $14+0=12+2$. The intermediate terms cancel under immediate reuse. Returns completed while the control is elsewhere cost exactly the corresponding drop in potential. In particular, a call in this room takes at most fourteen contacts.
 
-The intermediate potentials cancel on immediate reuse. If the helper finishes a return while the control is elsewhere, we charge those contacts to the corresponding decrease in potential. This distinction will matter when we stop the interpreter with more than two hundred thousand contacts still to come.
-
-== What the next caller can observe
-The same argument lets us remove the helpers from every subsequent circuit diagram. Observe the system just as the control exits a room. Keep its next port and every data bit. Forget the stages of the helpers’ return trips. Write $pi$ for this projection.
-
-Let $F$ advance an ideal network of shared switches by one call. Let $F_sigma$ run the corresponding physical model to the next control exit under an admissible schedule $sigma$. On the states just described,
+For the logical effect of a call we can forget the return positions altogether. Let $pi$ retain the next port of the control and the value at every data lever. Let $F$ advance a network of ideal shared switches by one call, and let $F_sigma$ advance the assembly of rooms to the next control exit under schedule $sigma$. At each call boundary we have
 $ pi(F_sigma (x)) = F(pi(x)). $
-A helper in any other room can only finish its return. In the active room Theorem 2 gives the same new bit and the same outlet as $F$. The fixed wire at that outlet determines the next port. Induction therefore preserves the whole memory and the control’s position at every call, even if it returns immediately to the room it has just left.
+Indeed, a helper in an inactive room can only finish its return. In the active room Theorem 2 fixes both the new bit and the exit, and the wire attached to that exit determines the next port. Iterating this identity preserves the entire sequence of ports and memory contents, including in a circuit with feedback.
 
-We can now treat $S$ and $T$ as building blocks. Recall the two counters that fell out of agreement as soon as we used one of them. Can we turn both copies of a digit and still know whether we came to add or subtract?
+We can consequently design the rest of the computer using just $S$ and $T$. Every circuit we give in these terms specifies an assembly of rooms, with no timing choices left to its designer.
 
 #pagebreak(weak:true)
-= A counter, then a Turing machine
-Give each digit two rooms, $P$ and $M$, and let them agree when a request begins. For addition, turn $M$ through its $T$ entrance, then sense $P$. For subtraction, turn $P$ through its $T$ entrance, then sense $M$.
+= Shared memory and direct simulation
+Our aim in this section is to implement the transition of a binary Turing machine. The essential operation is a read that returns both the identity of the caller and the old value of the bit. The counter of §2 requires this operation with just two callers, addition and subtraction. Its solution will also give us a way to return to any finite number of callers.
 
-The second room still contains the old digit when we reach it. As we leave, the two copies agree again. We can tell which operation brought us here by looking at _which room we are leaving_.
+== A digit with two callers
+Suppose we give addition its own room $P$ and subtraction its own room $M$. Each operation can then sense its own copy of the digit and use its own exit tracks. The difficulty is to keep the two copies equal. Whenever one is about to be read, we use the through entrance of the other to bring about the change that the read will make.
 
 #pic("copies","The same two rooms, initially both one. The last sense call is at P for addition and at M for subtraction. The dark branch is the one taken.",w:97%)
 
-Wire exit 1 of $P$ to the plus entrance of the next digit, and exit 0 of $M$ to its minus entrance. The other two exits finish the operation. At the last digit the two continuing wires report positive overflow and underflow.
+In detail, addition enters $T$ at $M$ and then $S$ at $P$. Subtraction enters $T$ at $P$ and then $S$ at $M$. If the copies agree on entry, the second room still holds the old digit when it is sensed. Both copies have then changed and agree once more. The last room visited identifies the operation and the outlet identifies the digit.
+
+To propagate the result, connect exit 1 of $P$ to the plus entrance of the next digit and exit 0 of $M$ to its minus entrance. The other two exits finish the operation. Beyond the last digit the two continuing tracks report overflow and underflow.
 
 #claim([Theorem 3 (counting in both directions)])[For every $k>=1$, a circuit of $2k$ rooms adds or subtracts one modulo $2^k$ and reports both kinds of wrap. The result, exit and number of room calls are independent of the schedule. Each request uses at most $2k$ calls.]
 
-_Proof._ Write the old value as $x=2u+b$. Each visit to a digit inverts both copies. For addition, if $b=0$ the result is $2u+1$. If $b=1$ the digit becomes zero and the remaining digits add one to $u$. For subtraction, if $b=1$ the result is $2u$. If $b=0$ the digit becomes one and the remaining digits subtract one from $u$.
+_Proof._ Write the initial value as $x=2u+b$. For addition, if $b=0$ the result is $2u+1$. If $b=1$ the low bit becomes zero and the remaining digits add one to $u$. For subtraction the result is $2u$ if $b=1$. If $b=0$ the low bit becomes one and the remaining digits subtract one from $u$.
 
-Induct on the number of digits, counting propagation past the last one as a wrap. For the new value $y$ and wrap indicator $w in {0,1}$ the resulting equations are
+Induction on the number of digits, counting propagation past the last digit as a wrap, gives the following equations for the new value $y$ and wrap indicator $w in {0,1}$.
 $ x+1=y+w 2^k quad "(add)", quad y+1=x+w 2^k quad "(subtract)". $
-The old digits determine a nonempty initial segment visited twice per digit. All other digits remain untouched. The projection in §4 gives this same path under every schedule. #qed
-
-Return to five in Figure 3. After the first pair of calls, both operations have left $100$ in memory. In one case the control is leaving $P$, with a carry to propagate. In the other it is leaving $M$, with the answer already complete. The operation survives in the choice of the last room, even when the two copies of every digit agree.
+The old digits determine a nonempty initial segment visited twice per digit. All other digits remain untouched. The projection of §4 gives this path under every schedule. #qed
 
 #pagebreak(weak:true)
-== Where to put a return address
-For a Turing machine, the question at the junction is harder. A hundred different states might all need to consult the very same square. We could keep a hundred copies of its bit. To make a change, though, we would have to visit the other ninety-nine copies and still find our way back to the right instruction.
+In the example of Figure 3, both operations leave $100$ in memory after visiting the first digit. The difference is that addition leaves this digit at $P$, with a carry to propagate, whereas subtraction leaves it at $M$, with the answer already complete. The control’s location can distinguish two computations even at an instant when the entire contents of their memories agree.
 
-Before trying that solution, consider how briefly we need a return address. Just before the tracks merge, the approach track still tells us which instruction is asking. Just after the read, we shall know the symbol. If we can keep the question alive for the duration of that one read, we can put the two pieces together.
+== Returning to the instruction that requested a read
+A tape square in a Turing machine can be read in any of the machine’s states. We could extend the counter design by making a copy for every state, provided we could arrange a private path through the other copies for each reader. In §6 we shall do just that. For the direct simulation there is a simpler way to separate the two quantities involved in a read.
 
-Number the approach tracks from zero and call them _callers_. Give each a little memory called a _flag_. Caller $i$ sets flag $i$ before entering the one data room through $S$. The two sense exits feed two lanes running past the flags in order. The lane records the bit that was read.
+The tape bit must persist between visits to the square. The identity of a caller, on the other hand, need survive only from the moment the approach tracks merge until the answer can be routed back. We therefore keep a single data room for the bit and provide each approach track with a temporary mark, called a _return flag_.
+
+Number the callers from zero. Initially every flag is clear. Caller $i$ sets flag $i$ before sensing the data room. The two sense exits lead along separate tracks, called lanes zero and one, past the flags in increasing order. The lane carries the old bit $b$. Passing a clear flag gives a _miss_ and continues in the same lane. Reaching a set flag gives a _hit_, clears it and takes the exit for that flag and lane.
 
 #pic("caller","Caller 2 marks flag 2. The data bit was zero, so the control returns along lane zero, passes flags 0 and 1 and finds the mark at 2. The resulting wire names both the caller and the bit.",w:98%)
 
-A clear flag gives a _miss_ and sends the control along the same lane to the next flag. A set flag gives a _hit_, clears itself and sends the control out of the row. Since only the caller’s own flag was set, the first hit must be at $i$. There is now a distinct wire for each answer $(i,b)$, even though every question passed through the same inlet.
+Because precisely one flag is set, the control encounters exactly $i$ misses followed by one hit. It reaches a wire that identifies the pair $(i,b)$ and leaves every flag clear. In particular, even a call that immediately follows another starts from the same flag configuration.
 
-== Why a flag needs more than a bit
-As in the counter, keep two copies of the mark, one for each lane. To set a clear flag, turn both copies through $T$. On a query, sense the copy for the incoming lane. If it was zero, the read has accidentally set it. Undo the turn on that same copy and continue. If it was one, the read has already cleared it. Clear the _other_ copy and take the hit exit.
-
-Consider what happens at the through entrance of copy zero. Three quite different routes must all use it.
+To implement a flag, keep two copies of its mark, one for each lane. Setting a clear flag turns both copies through $T$. A query senses its own copy. On a miss the query has inadvertently turned a zero into a one, so it must turn that copy back. On a hit it has already cleared one copy and must clear the other. These operations place three distinct demands on the same through path.
 
 #reasons()
 
-All three uses turn the same lever. The turn tells us nothing about where the control should go next. With only a single exit from $T$, have we just recreated the original problem?
-
 #pagebreak(weak:true)
-== Three ways back from one path
-The counter pair lets us give a path a second return address. Call the path $X$ and take a fresh pair of rooms, initially both one. Label the two operations on the pair $U$ and $V$. Each consists of a through call followed by a sense call, as in Figure 11. The subscript on $U$ or $V$ records the old bit reported by that operation.
+== Providing several returns from a single path
+The through entrance has only one exit. Arranging a choice of three continuations after passing through it may therefore seem to require another return flag of the very kind we are trying to construct. The two-room digit lets us break this apparent circularity.
 
-Connect the end of $X$ to $U$, connect $U_1$ to $V$, and connect $V_1$ to the start of $X$. Leave the two zero exits free. Now try entering at $X$ and then, in a separate trial, at $V$.
+Let $X$ be a path that already performs the desired operation and has one return. We shall provide two ways of using $X$, each with a separate return. Take a fresh copy of the pair in Figure 11, initially storing one. Call its two operations $U$ and $V$. Each reports the old bit and inverts both copies. A subscript denotes the reported value.
+
+Connect the end of $X$ to $U$, the outlet $U_1$ to $V$, and the outlet $V_1$ to the beginning of $X$. This leaves the two zero outlets available as returns. The first caller enters $X$ directly. The second first passes through $V$, thereby marking its approach before it joins $X$.
 
 #routes()
 
-On the first route the pair is still one when $X$ finishes. On the second it is already zero. That one bit of history decides which exit to take. Both routes use $X$ exactly once, operate on the pair twice and leave it at one. This is the edge duplication construction of Ani et al. [3].
+When $X$ finishes, the pair is still one in the first case and already zero in the second. Thus $U$ can distinguish the two callers. The first path restores the pair by visiting $V$ after $U$, and the second restores it on $U$ itself. Both perform $X$ once. This is the edge duplication construction of Ani et al. [3].
 
-== What the eight auxiliary rooms do
-Apply this construction to the through path of one mark copy. Reserve one of the resulting paths for clearing after a hit. Split the other again to separate setting from undoing a miss. Each split costs two auxiliary rooms. With two splits on each of two copies, the flag uses two mark rooms and eight auxiliary rooms. The auxiliaries store only a temporary choice of return path. They are back at one when the caller sees the result. Appendix A follows a hit through the actual wiring.
+Applied once to a mark copy’s through path, this construction gives two routes. We reserve one for clearing the copy after a hit and split the other again to separate setting from undoing a miss. Each of the two mark copies uses two auxiliary pairs. The resulting flag contains ten rooms, two for the mark and eight for the temporary choices of return path. Appendix A gives the wiring and traces a query.
 
-Each split also adds four calls, two for each operation on the pair. A through path therefore takes five calls on the short branch and nine on either long branch. Setting costs $9+9=18$, a miss $1+9=10$, and a hit $1+5=6$. Caller $i$ sets one flag, senses the data once, misses $i$ times and hits once, for a total of
+Each split adds four calls, since it uses the auxiliary pair twice. The paths therefore cost five calls on the short branch and nine on the two longer branches. A set takes $9+9=18$, a miss $1+9=10$ and a hit $1+5=6$. Adding the call to the data room gives the total cost for caller $i$,
 $ 18+1+10i+6=25+10i. $
-
-For example, the marble in Figure 12 pays for two misses. The $45$ calls buy us a very specific answer. We know that caller 2 read a zero. We also know that the square now holds a one.
-
-== How a read does half the writing
-If that instruction wanted to write one, our work is done. If it wanted to leave the square alone, we must visit it again. The second visit is itself a read and will return an answer. How can the return track tell a correction from the start of a new instruction?
+The price of recovering the pair $(i,b)$ includes a change to the tape. The data room now holds $1-b$. Whether we must make a second visit depends on the instruction that has just been identified.
 
 #pagebreak(weak:true)
-== Compiling the instruction table
-For each state $q$, numbered from zero, reserve caller $2q$ for the first read and caller $2q+1$ for a correction. If the first read took lane $b$, a correction must take lane $1-b$. The correction’s return wire therefore still tells us both $q$ and the original $b$. We can decide where to connect that wire when we lay the tracks. A halt requires the correction too, since halting must leave the scanned square unchanged.
+== Reading, writing and moving the head
+If the instruction asks for $1-b$, the read has already performed the write. To leave $b$ in place we must read a second time. This second visit must itself have a distinct return address, so for each state $q$ we reserve caller $2q$ for the original read and caller $2q+1$ for the correction. A correction returns on lane $1-b$, from which we can still recover $b$. Even a halt requires the correction, since the machine must leave the scanned square intact.
 
 #claim([Theorem 4 (direct simulation)])[For a binary machine with $n$ states there is a repeated circuit of $20n+1$ rooms per square that simulates it. The circuit halts exactly when the machine does. Its terminal identifies the absolute head position and state, and the data rooms give the final tape.]
 
-_Proof._ Install one data room and ten rooms for each of the $2n$ flags. Whenever a write is complete, connect its return wire to the first caller for the new state in the appropriate neighbouring square. For a halt, connect the corrected return to the terminal for the current square and state.
+_Proof._ Each square needs one data room and ten rooms for each of the $2n$ callers. When the required write is complete, connect the return wire to the first caller for the new state in the appropriate neighbouring square. For a halt, connect the corrected return to the terminal for the current square and state.
 
-Starting with all flags clear, one instruction follows a nonempty finite path. It leaves the required bit on the scanned square, every other square untouched and all temporary bits restored. Its last wire records the prescribed move or halt. Concatenation gives a simulation of every finite source run.
+Starting with the flags clear, one instruction follows a nonempty finite path, changing only the scanned square as prescribed and restoring all temporary bits. Its last wire specifies the correct move or halt. Concatenating these paths simulates every finite source run.
 
-Conversely, a path to a terminal must contain its entire first instruction path. Every proper prefix still has a prescribed successor. Removing that path shortens the run. Induction on the remaining length shows that the terminal can only represent a genuine halt. The positive path lengths give arbitrarily long prefixes when the source runs forever. #qed
+Conversely, a path to a terminal must include the entire first instruction path, since every proper prefix has a prescribed successor. Removing the first path shortens the run. Induction on the remaining length shows that a terminal can arise only from a source halt. The positive path lengths give arbitrarily long prefixes when the source runs forever. #qed
 
 #pic("writers","The two writers from Figure 1, here compiled into different tracks. The outline follows the head. Writing one in the second square saves a correction by caller 3.",w:96%)
 
-Each writer uses two states and 41 rooms per square. In state zero it writes one and moves right into state one. There it reads zero, writes the chosen bit and moves left, still in state one. Now it sees one and halts.
+The two writers of Figure 1 have two states and use 41 rooms per square. State zero writes one and moves right into state one. On a zero, state one writes the chosen bit and moves left, remaining in state one. It now reads a one and halts. The lower row costs $25+45+100=170$ calls, including the halt test. The upper row also needs caller 3 to restore the zero on the right. That costs 55 more calls, bringing the total to 225.
 
-The lower row costs $25+45+100=170$ calls, including the final halt test. The upper row also has to restore the zero on the right. Caller 3 costs $25+30=55$ calls, bringing the total to 225. On a blank square it is cheaper to write a one than to leave the square alone.
-
-To change the first writer into the second, we need only reroute the wire for state one reading zero so that it skips the correction. Our friend at the starting arrow agreed to leave all the tracks in place. How can she make the choice by setting levers?
+Here the difference between programs is a connection. The wire for state one reading zero either passes through the correction or bypasses it. This is precisely the freedom allowed by the first order of quantifiers in §1. To fix every connection permanently, we must arrange for the choice to be represented on the tape.
 
 #pagebreak(weak:true)
 = One fixed circuit for all programs
-She can write the instructions on the tape, provided we choose a machine whose job is to read them. We shall build just one instruction table into the tracks, that of Minsky’s seven-state, four-symbol interpreter [6]. What varies from program to program is a list of rules for a little language called a _tag system_.
+Theorem 4 allows the source machine to determine the wiring. To remove that dependence, we choose a single machine that interprets descriptions of other machines and build its instruction table into the track. Thereafter, changing the program amounts to changing part of the initial tape.
 
-A tag program operates on a word. Its first letter selects a rule. Delete the first two letters, append the word prescribed by the rule and repeat. A designated first letter requests a halt. The words in the simulation always have the required pair when a deletion is called for.
+The connection between an arbitrary binary machine and our fixed circuit is a simple model of computation called a _tag system_. Cocke and Minsky [5] showed how to translate a binary machine into a tag system. Minsky [6] gave a seven-state machine that interprets tag systems. The translation will show where the states of the original machine go. The remaining work is to implement the seven-state machine, which uses four tape symbols, with rooms that each store one bit.
 
-#pic("tags","A tag program from Minsky [6]. Starting at 222, apply the rule for 2 twice. Of the two letters appended at the first step, the 3 survives the next deletion and now requests a halt.",w:79%)
+#levels()
 
-== How can deleting two letters read a bit?
-Read the tape on either side of the head as two binary integers $l$ and $r$, the nearest square on each side worth one. Keep the state and scanned bit separately. Writing $w$ and moving right makes the old head square the nearest square on the left. The nearest square on the right comes under the head. Hence
-$ (l,r) arrow.r (2l+w, floor(r/2)), quad "new bit" = r mod 2. $
+A single source instruction takes a sequence of deletions, each deletion a sequence of interpreter moves, and each move a sequence of room calls. At each level the simulation must leave the machine ready to continue.
 
-Cocke and Minsky [5] represent each integer by a block of that many copies of a letter. Doubling is easy to picture. Append two copies for each old copy and use the header to add one more if $w=1$. Division is more interesting. Where can we find the remainder if every deletion has size two?
+== Programs that operate on words
+A tag system consists of a finite alphabet and a rule for each letter. The current word contains all the information needed to continue. Its first letter selects a word to append. The system deletes the first two letters, appends the selected word and repeats. A designated first letter requests a halt. The words encountered in our simulation have the required pair whenever a deletion is called for.
 
-At the crucial stage the word starts with a header $S$, then $r$ copies of $s$, then a pair $D_1 D_0$. Here the letters are tag symbols. Parentheses show the pairs that disappear.
-$ mat(delim: #none, r=2, (S s) (s D_1), bold(D_0) dots; r=3, (S s) (s s), bold(D_1) D_0 dots). $
-Write $r=2j+e$, where $e in {0,1}$. Exactly $j$ copies of $s$ begin a deleted pair, so their rules supply the quotient. The next letter to select a rule is $D_e$, which supplies the remainder. Even at $r=0$ the first pair is $(S D_1)$, exposing $D_0$.
+#pic("tags","A tag program from Minsky [6]. Starting at 222, apply the rule for 2 twice. Of the two letters appended at the first step, the 3 survives the next deletion and now requests a halt.",w:73%)
+
+In Figure 14 the rule for 2 appends $23$, taking $222$ to $223$ and then to $323$. Of the two letters appended on the first step, only the second survives the next deletion. We shall use this dependence on position to read a bit from a Turing tape.
 
 #pagebreak(weak:true)
-== From a word to a row of levers
-The alignment persists beyond that first letter. Behind $D_1 D_0$ come pairs $d_1 d_0$, one per unit of the new left integer. Each pair presents the same subscript $e$ for the next deletion. In the complete construction a padding letter compensates for the shift at the end of the pass. The new blocks carry the next state and the bit $e$ throughout. A left move exchanges the roles of the two sides and rotates the blocks back into order.
+== Encoding a binary tape and its machine state
+A binary tape with finitely many ones can be specified relative to the head by two natural numbers $l$ and $r$, together with the bit under the head. Read the squares on each side as a binary expansion in which the nearest square has weight one. If the head writes $w$ and moves right, the square just written becomes the nearest square on the left. The old left digits move one place farther away and the nearest square on the right becomes the scanned square. Consequently
+$ (l,r) arrow.r (2l+w, floor(r/2)), quad "new bit" = r mod 2. $
 
-The alignment calculation is the part of the compilation that reads a bit. We use two simulation results proved in the companion paper [8, §§8–12]. Each binary instruction takes a positive finite sequence of tag deletions. A halt prepares a stop pair followed by a protected copy of the answer. In turn, Minsky’s machine performs each deletion in a positive finite sequence of table moves and carries out a final sweep on the stop instruction.
+For example, if $r=5$, the nearest three squares on the right hold one, zero and one, in that order. Moving right brings the head over a one and leaves the digits zero and one on its right. The new right integer is two.
 
-How does it find the rule to apply? Its tape alphabet is $0,y,1,A$. At an instruction boundary a tag letter $a$ has code $A y^(c(a))$, where $c(a)$ is one plus the total length of the outputs of earlier rules, counting the stop entry as three places. The length of the run of $y$’s thus doubles as an address. The interpreter counts back into the rule book on the left, copies the selected production to the end of the word on the right and returns to the next instruction boundary.
+The tag system must carry out the same arithmetic by deleting pairs of letters. To see how, write the configuration at the beginning of an instruction as
+$ A p (a p)^l quad B p (b p)^r. $
+Here $A$ and $B$ begin the two blocks. Each $a$ contributes one unit to the left count and each $b$ one unit to the right. The padding letter $p$ places each of these letters at the head of a pair when we first read the word. A blank tape gives the four letters $A p B p$.
+
+There is a distinct version of $A,a,B,b$ for each combination of source state and scanned bit. We have suppressed this common index in the formula. It tells us which rules will process the blocks, so we can give the source machine as many states as we please by enlarging the tag alphabet. The interpreter still needs only seven states.
+
+To double the left integer, each $a$ produces two new units and the header $A$ contributes one more if $w=1$. On the right, $B$ produces $S$ and each $b$ produces one $s$, now without padding. A pass over the new left block replaces its header by $D_1 D_0$ and each unit by $d_1 d_0$. The word now starts with $S$, then $r$ copies of $s$, then $D_1 D_0$. Parentheses below group the two letters removed at each step.
+$ mat(delim: #none, r=2, (S s) (s D_1), bold(D_0) dots; r=3, (S s) (s s), bold(D_1) D_0 dots). $
+Writing $r=2j+e$ with $e in {0,1}$, we see that exactly $j$ copies of $s$ head a deleted pair. The number of applications of their rule supplies the quotient. Meanwhile, the next letter to head a pair is $D_e$, so its identity supplies the remainder. Even at $r=0$, the deletion of $(S D_1)$ exposes $D_0$.
+
+The alignment that exposed $D_e$ also selects $d_e$ from each following pair. Meanwhile $S$ and the $j$ selected copies of $s$ have appended $T_1 T_0 (t_1 t_0)^j$. The same alignment selects $T_e$ and $t_e$ there. In the even case the rule for $D_0$ adds a spare padding letter to absorb the shift at the end. The two blocks now carry the new state and bit $e$. For a left move we exchange the roles of the two sides and rotate the blocks back into order.
+
+The full simulation proof [8, §9] shows that each binary instruction takes a positive finite sequence of deletions and restores the form of the word just described. A halt instead prepares a stop pair followed by a protected copy of the answer.
+
+#pagebreak(weak:true)
+== Encoding the rules on a four-symbol tape
+The alphabet of the tag system can grow with the source program. Minsky’s interpreter must nevertheless use the same four symbols $0,y,1,A$ for every program. It does this by giving each tag letter a numerical code. The choice of code also tells the interpreter where to find the rule for that letter.
+
+At the boundary between tag steps a letter $a$ has code $A y^(c(a))$, where $c(a)$ is one plus the total length of the outputs of the preceding rules, counting the stop entry as three places. In Figure 14 the first two rules append one and two letters respectively, so the codes for the three letters have lengths of one, two and four $y$’s. The word $222$ is represented by three runs of two $y$’s. A rule producing a 3 must arrange to append a run of four. The $A$ marking the beginning of a run belongs to the interpreter alphabet. Even a tag letter named $A$ in §6.2 needs a full run to encode it.
+
+The interpreter can now use the length of the first run as an address. It counts back into the book of rules to the left of the data, copies the selected production to the end of the word on the right and returns to the next instruction boundary. The companion proof [8, §§8–12] verifies the finite sequence of moves for each deletion and the final sweep that preserves the answer when a stop is reached.
+
+To locate the start precisely, we number the entrances of room $i$ in each cell $2i$ for sense and $2i+1$ for through. Port 13 in Figure 15 therefore leads to the through entrance of room 6.
 
 #pic("window","Ten cells from the first program of Figure 1. Its last program symbol is at −1. All three programs start at cell 0 in state q₇, at port 13, reading A.",w:95%)
 
-== Why two bits need different numbers of readers
-The direct construction used $20n+1$ rooms per binary square. Substituting seven for $n$ would give a cell with seven states and only _two_ possible symbols. Minsky’s table has four. We encode $0,y,1,A$ by $00,01,10,11$, respectively.
+== Implementing one interpreter cell
+The rest of the construction has a fixed task. In every cell we must realise the same table with seven states and four symbols. Substituting seven for $n$ in Theorem 4 would still give us a cell with a binary alphabet. Instead, we use the paired rooms of §5 to build a cell for the four codes $00,01,10,11$, representing $0,y,1,A$ respectively.
 
-A cell first reads the high bit $h$. At this point the incoming state $q$ is one of seven possibilities. To read the low bit we must remember both $q$ and $h$. That gives fourteen ways to ask the second question. The answers identify the 28 entries of the table.
+The first read determines the high bit $h$. There are seven possible incoming states $q$, so this bit needs seven readers. To consult the low bit we must remember both $q$ and $h$, giving fourteen readers. After the second read, the track identifies the state and both bits, which together specify one of the 28 table entries.
 
-Think of the track as spelling out the question as it goes. At first the track says $q$. After the first read it says $(q,h)$. After the second it says $(q,h,b)$, where $b$ is the low bit. We can wire this last track directly to the required writes and the destination in the neighbouring cell.
-
-The return flags of §5 would give us one way of keeping those distinctions. The fixed circuit uses another. It takes up the idea we set aside at the start of §5, keeping a copy for every reader. We now know how to give a shared path several ways back.
+In §5 a flag preserved the return address while all readers consulted the same copy. Here we use the alternative suggested there. Each reader has its own copy and a private path for keeping the other copies in agreement. We next count the rooms needed to provide those paths.
 
 #pagebreak(weak:true)
-== Accounting for all 1,666 rooms
-To serve $r$ readers, make $r$ groups of rooms storing the same bit. Reader $i$ uses $T$ paths to turn all groups except $i$, then uses $S$ on group $i$. Each group now holds the complement of the original bit. The exit identifies the reader and its answer. A separate return path for that answer turns _every_ group back. A write that changes the bit needs just one pass turning every group.
+For a bit with $r$ readers, make $r$ groups of rooms storing the same bit. Reader $i$ uses through paths to turn every group except $i$, then senses its own group. The last group still holds the old value when it is read. All groups now hold its complement. To finish a read without changing the data, the wire for each possible answer turns every group back. A write that changes the bit needs only one pass through the groups.
 
-A single group therefore needs $r-1$ through paths for the other readers, $2r$ for restoring the two possible answers of each reader, and $k$ for writes with different continuations. Distinct paths are necessary in this design because the wire at the far end must know where to go next.
+Each group consequently needs $r-1$ through paths for the other readers, $2r$ for restoring the two possible answers of each reader, and $k$ for writes with distinct continuations. The total is $p=(r-1)+2r+k$. The actual wiring starts each group with one counter pair. It keeps the sense exits of one operation and joins the two answers of the other to give a first through path. As in §5.3, each additional path costs one auxiliary pair, giving $2+2(p-1)=2p$ rooms per group.
 
-In §5 each mark copy began as a single room. This circuit starts each group with a pair as in Figure 11. It keeps one operation for sensing and joins the two answers of the other to make a through path. Each extra through path costs an auxiliary pair by the same duplication trick as before. With $p=(r-1)+2r+k$ paths the group costs $2+2(p-1)=2p$ rooms.
-
-When both bits change, write the high bit first. Its return must remember the destination and whether the low bit still needs changing. The table gives three cases, $L_3$ and $R_2$ with a low write pending, and $R_6$ with none. Here $R_2$ means enter state 2 in the right neighbour. Low writes finish the job and have seven destinations, $L_1,L_3,L_4,R_2,R_5,R_6,R_7$.
+The number $k$ comes from the instruction table. When both bits change, the high bit is written first. Its return path must record the destination and whether a low write is still due. There are three possibilities, $L_3$ and $R_2$ with a low write pending, and $R_6$ with none. Here $R_2$ means arrival in state 2 in the right neighbour. The low write is always last and has seven possible destinations, $L_1,L_3,L_4,R_2,R_5,R_6,R_7$.
 
 #banks()
 
-== The two paths that agree after 1,070 calls
-Follow the actual start in Figure 15, $q_7$ reading $A=11$. For comparison, start a second trial in $q_2$ on that same symbol. Each spends 264 calls reading and restoring the high bit, 652 reading and restoring the low bit, then 154 turning the high bit. After 1,070 calls all 1,666 bits in each trial are in the ready configuration for $y=01$.
+Of these 1,666 rooms, fourteen carry copies of the high bit and 28 carry copies of the low bit. The remaining 1,624 are auxiliaries. We call a cell _ready_ for a symbol when every copy has the corresponding value and every auxiliary is one.
 
-The $q_2$ trial has already left for $R_6$. In the $q_7$ trial the control is still inside, at port 689. It spends 364 more calls changing the low bit, then leaves for $R_2$ with the cell storing zero.
+The first move of the programs in Figure 1 illustrates why a write needs its own return path. In the initial state $q_7$ the interpreter must replace $A=11$ by $0=00$ and leave by $R_2$. On the same $A$ in state $q_2$ it must write $y=01$ and leave by $R_6$. The two instructions agree up to and including the high write. Each path spends 264 calls reading and restoring the high bit, 652 reading and restoring the low bit and 154 turning the high bit. At call 1,070 the two cells agree in all 1,666 positions.
 
 #paths()
 
-Look back at Figure 3. Starting from five, addition and subtraction both reached four. The location of the marble told us whether the operation was over.
+As in the transition from five to four in Figure 3, the contents of memory alone do not tell us whether the operation is complete. The $q_2$ path has already left. The $q_7$ path is at port 689, from which another 364 calls change the low bit and complete the move.
 
 #pagebreak(weak:true)
 == Proof of the main theorem
-*The local invariant.* Fourteen rooms carry the high bit and 28 the low bit. The other 1,624 are auxiliaries, all initially one. A cell is _ready_ for a symbol when every one of these bits has its prescribed value. Only four of the bank’s $2^1666$ possible settings are ready.
+We now have descriptions of the same computation at the four levels distinguished at the start of this section. To compose them, we need a guarantee that the last step at each level leaves a configuration from which the next simulation can begin.
 
-Starting from each ready bank at each of the seven inlets, follow the fixed wires to the first external exit. The Lean check compares that exit and the _entire_ resulting bank with the table entry. Each of the 28 paths uses between one and 1,500 room calls. The check is on the literal graph, so the proof does not have to trust the program that generated its wires. Whenever we revisit a cell, we find exactly the configuration of a fresh cell carrying the last symbol written there.
+*The cell invariant.* Starting with each of the four ready configurations at each of the seven inlets, follow the fixed wires to the first external exit. The Lean proof checks the exit and the _entire_ resulting bank against the corresponding instruction. Every path takes between one and 1,500 room calls. The check uses the literal graph, so its correctness does not depend on the program that generated the wires.
 
-Why check all the auxiliaries? In a separate replay we skipped just the last turn of auxiliary 1658 on the path for $q_2$ reading $y$ [8, §4]. The head, state and visible tape agreed with the intact machine for six moves. On the seventh, the damaged cell entered a cycle of 52 calls and never returned. A helper on its way home can be forgotten. A bit on a future path cannot.
+Every completed visit therefore leaves a cell indistinguishable from a fresh cell loaded with the symbol just written. This is why 28 finite checks suffice for arbitrarily many revisits. It is also why the proof can disregard a helper on its way home but must account for every auxiliary bit. In a separate replay [8, §4], omitting one turn of auxiliary 1658 left the head, state and visible tape correct for six moves. On the seventh the damaged cell entered a cycle of 52 calls.
 
-*Loading and running.* Given the source machine and a finite description of the initial tape, compile the tag rules and put the book at negative addresses. The encoded data begin at zero. Only finitely many cells differ from the uniform ready blank background. Release the control at port 13 of cell zero. No bound on the run enters the encoding.
+*Execution and halting.* Given a binary machine and a finite description of its initial tape, compile the tag rules and put their book at negative addresses. The data begin at zero. Only finitely many cells differ from the ready blank background. The control enters at port 13 of cell zero in every case.
 
-A tag deletion takes a positive finite number of table moves, and every table move takes a positive finite number of calls. Composing the two simulations with the local invariant therefore assigns each source step a nonempty finite path. The projection of §4 preserves that sequence under every admissible schedule. A source halt leads through the stop procedure to the halt exit. Conversely, every proper prefix of each simulated step has a prescribed successor. A nonhalting source therefore gives paths of every finite length. In a deterministic projected circuit, a halt after $k$ calls rules out even a path of length $k+1$. The reader plays no part in deciding when to stop.
+Each source step takes a positive finite sequence of tag deletions. Each deletion takes a positive finite sequence of table moves, and the cell invariant gives a positive finite path of room calls for each move. The projection of §4 preserves this path under every admissible schedule. A source halt thus leads through the stop procedure to the halt exit. A nonhalting source gives paths of every finite length. Since the projected circuit is deterministic, a halt after $k$ calls would preclude a path of length $k+1$. This proves the converse independently of the output reader.
 
-*Reading the result.* Starting at zero, skip blanks and read up to the first blank after seeing a $y$. The answer starts with $y A A$. Strip off the first $y A$, then count the lengths of the $y$ runs delimited by successive $A$’s. Check that the counts occur in equal adjacent pairs. Keep one of each pair. The result is a header $12+4q+2b$, then $l$ copies of 6, a separator 8 and $r$ copies of 10.
+*Reading the result.* We double each answer letter $x$ and give it the rule $x arrow.r x x$. Deleting such a pair appends the same pair at the other end. This protects the answer during the final sweep. The compiled alphabet always begins with the stop entry, padding, the letters $L,M,R$ and the state headers in order of $(q,b)$. The stop entry occupies three places and each remaining entry in this prefix two. By the address rule of §6.3 the codes therefore begin at 1 for stop, 4 for padding, 6 for $L$, 8 for $M$, 10 for $R$ and 12 for the first header.
 
-Thus a single reader recovers the final state $q$, scanned bit $b$ and both sides of the tape in binary, without consulting the book. Unlike the direct circuit, this encoding identifies tapes that differ only by a common translation of tape and head.
+Starting at zero, the reader skips blanks and reads up to the first blank after seeing a $y$. The answer begins with $y A A$. After removing the first $y A$, the reader counts the lengths of the $y$ runs between successive $A$’s and checks that they occur in equal adjacent pairs. Keeping one of each pair gives the header $12+4q+2b$, then $l$ copies of 6, a separator 8 and $r$ copies of 10. This recovers the final state, scanned bit and both sides of the tape without consulting the program. The absolute position of the source head is lost, as allowed by the theorem.
 
-*Finite track.* Fix any finite prefix of $n$ interpreter moves. Choose a strip containing the inscription and the whole path of the interpreter head. Every extension and every admissible schedule reproduce the prefix in $n$ to $1500n$ room calls. A halt test takes one additional table transaction. On a shorter strip containing the inscription, an attempted departure reaches a distinct left or right boundary exit. This completes the proof. #qed
+*Finite track.* For a prefix of $n$ interpreter moves choose a strip containing the inscription and the path of the interpreter head. Every extension and every admissible schedule reproduce that prefix in $n$ to $1500n$ calls. A halt test takes one additional table transaction. On a shorter strip containing the inscription an attempted departure reaches a distinct left or right boundary exit. This proves the main theorem. #qed
 
 #pagebreak(weak:true)
-== What the window could not show
-The three program inscriptions at the arrow occupy 13,351, 13,605 and 12,440 symbols. All three share exactly the same 60-symbol input, $A y^20 A y^4 A y^28 A y^4$. The first two halt on a common sufficiently long strip. The third keeps moving right on the simulated tape forever. We evaluated the encoder to obtain the lengths. The outcomes follow from the simulation proof.
+== The three programs and the cost of interpretation
+The three programs in Figure 1 all begin in state zero on a blank tape. The tag word is therefore $A p B p$ in each case. For these programs the encoder assigns lengths 20 and 28 to the two headers. Padding always has length 4. Including the four delimiters, this gives the same 60-symbol input in all three cases,
+$ A y^20 A y^4 A y^28 A y^4. $
+To its left the three books occupy 13,351, 13,605 and 12,440 symbols respectively. We obtained these lengths by evaluating the encoder. The simulation proof establishes that the first two computations halt on a common sufficiently long strip and that the third continues indefinitely on the extensible line.
 
-For the two writers the reader finds the following run lengths before and after collapsing pairs.
+For the two writers the run lengths before and after collapsing pairs are
 $ (18,18,8,8) arrow.r (18,8), quad (18,18,8,8,10,10) arrow.r (18,8,10). $
-Both headers say $18=12+4 dot 1+2 dot 1$, state one over a one. Neither has a 6, so the entire left side is blank. The extra 10 after the separator makes the right integer one instead of zero. There is the square we could not see through the window.
+In both cases the header is $18=12+4 dot 1+2 dot 1$, giving state one over a one. Neither answer contains a 6, so the left side is blank. The extra 10 after the separator makes the right integer one instead of zero. The reader has recovered exactly the square on which the programs differ.
 
-== What would one second per call mean?
-To count actual calls we ran five simulations with much shorter, hand-written tag programs. We start at the first $y$ in state $q_2$, port 45, the point reached just after the opening $q_7$ move on $A$. In Figure 14 the two deletions finish after 390 and 932 table moves respectively. Including the final sweep, the 73-cell replay takes 1,929 moves and 2,073,948 calls. Move counts omit the halt test and call counts include it.
+To measure the cost of interpretation we ran five shorter simulations with hand-written tag rules. They begin on the first $y$ in state $q_2$ at port 45, the point reached just after the opening move on $A$. On a 73-cell strip the two deletions in Figure 14 finish after 390 and 932 table moves. The complete run takes 1,929 moves and 2,073,948 calls, including the final sweep. Move counts omit the halt test and call counts include it.
 
-The other four trials use two tag programs. One copies a bit and one negates it. For example, on input zero the negation program turns $H B$ into $C C Z Z P$ and then $Z Z P C C$. Here $Z$ requests a halt, $P$ is padding and $C C$ encodes one. The two programs use the same output convention.
+The four remaining trials share a larger strip. Two tag programs, identity and negation, each run on zero and one. For instance, on input zero the negation program takes $H B$ to $C C Z Z P$ and then to $Z Z P C C$. Here $Z$ requests a halt, $P$ is padding and $C C$ encodes one.
 
 #pic("trials","Four more replays, all starting at cell 204 on the same 393-cell strip of 654,738 rooms. Pending work counts helper contacts still owed at the first halt under a schedule that defers idle returns.",w:96%)
 
-At one second per call, copying a zero would keep a living-room machine busy for about 450 days. Copying a one would take 785 days, more than two years. These are conversions of call counts, with no measured speed implied. Even the shortest of the four runs exceeds 38.8 million calls. The longest exceeds 67.8 million.
+The four trials range from just over 38.8 million to just over 67.8 million calls. At a hypothetical second per call, copying zero would take about 450 days and copying one about 785. These conversions give a sense of scale without assuming any measured speed.
 
-In the second row the answer is available with 215,843 contacts still to come. All are on the harmless return paths of §4. Each replay agrees with the reference interpreter on the whole final tape, position and state. But we have assumed throughout that two marbles can tip a barrel. What if they cannot?
+Every replay agrees with the reference interpreter on the final tape, position and state. In the second row the answer is available with 215,843 contacts still pending. These are precisely the unfinished returns that the projection in §4 allows us to ignore.
 
 #pagebreak(weak:true)
-= A heavier load and a test for the toy
-If two marbles are too light, we can put more helpers in the barrel. What we needed from the second meeting was evidence that the helper sent through $D$ had returned. A barrel that waits for _every_ helper gives us that evidence, even when all the helpers look alike.
+= The barrel and the physical assumptions
+The proof of universality depends on a particular use of weight. When a room is called through $T$, the second discharge of the barrel certifies that the data lever has turned. With a single helper, the combined weight of two marbles must suffice to tip the barrel. A barrel that holds both marbles indefinitely would stall the computation on its first through call.
 
-Put $m>=1$ ordinary helpers in each room. On each release we want one helper to go to $H$ and the other $m-1$ to return to $B$. On the first release $H$ sends its visitor through $D$. The next full load certifies that this particular trip has finished. On the second release $H$ sends its visitor straight home. The two visitors to $H$ may be different marbles. The lever remembers which trip is due.
+We can retain the same certificate with a heavier load. Give each room $m>=1$ ordinary helpers and arrange for the barrel to wait for the control and _all_ the helpers. At each discharge we shall send one helper to $H$ and the rest straight back to $B$. On the first discharge $H$ sends its visitor through $D$. Since the next discharge requires every helper, it must wait for that particular trip to finish. On the second discharge $H$ sends its visitor home. The two visitors can be different marbles.
 
-== Three loads suffice under two assumptions
-Write a load as $(p,h)$, counting controls and helpers respectively. We require every proper subload to wait and the full load $(1,m)$ to discharge completely and reset. Suppose the decision to tip depends only on the counts and is monotone, meaning that adding a marble cannot prevent a release.
+The change introduces two obligations. The barrel must recognise a complete load, and the circuit must select one helper from a group whose members can arrive in any order.
+
+== Recognising a complete load
+Write $(p,h)$ for a load of $p$ controls and $h$ helpers. Suppose that the decision to tip depends only on these counts and is monotone, in the sense that adding a marble cannot prevent a release. Under these assumptions three loads suffice to determine whether the barrel tips exactly on the last arrival.
 
 #pic("loads","For three helpers, the two largest incomplete loads must wait. The complete group must tip. With helper weight one and control weight two, their weights are three, four and five.",w:90%)
 
-Any incomplete load either lacks the control or lacks at least one helper. It is therefore contained in $(0,m)$ or $(1,m-1)$. If both wait, monotonicity makes every smaller load wait. A positive test at $(1,m)$ then puts the release exactly at the last arrival in every ordering.
+Every incomplete load lacks either the control or at least one helper. It is therefore contained in $(0,m)$ or $(1,m-1)$. If both loads wait, monotonicity makes every smaller load wait. It remains to check that $(1,m)$ tips.
 
-For additive positive weights let each helper weigh $w$, the control $W$ and the tipping threshold be $K$. If $0<w<=W<K$, choose
+For example, suppose weights add and the barrel tips at weight $K$. If a helper weighs $w$ and the control weighs $W$, with $0<w<=W<K$, take
 $ m=ceil((K-W)/w). $
-Then $W+(m-1)w<K<=W+m w$. Even removing the lightest marble prevents a release. We can choose the group size before we know which program will run.
-
-The three tests establish neither of their own assumptions. A hinge with hysteresis might respond differently to the same load after the previous discharge. Even a correct decision to tip leaves complete emptying and automatic reset to be checked.
+Then $W+(m-1)w<K<=W+m w$. Even removing the lightest marble prevents release. This calculation gives a candidate group size for a given barrel. Complete discharge and automatic reset are separate requirements.
 
 #pagebreak(weak:true)
-== Choosing one helper without a clock
-It remains to pick one helper from a moving group. The first counter we built almost does the job. A chain of $k$ levers, initially sending left, generates a final carry after $2^k$ trips. Can we arrange to make exactly that many trips with $m$ marbles?
+== Selecting one helper from a group
+The ripple counter of §2 gives us a convenient way to select the helper. A chain of $k$ levers, each initially sending left, produces its first final carry on trip $2^k$. At that point all the levers have returned to their original settings. When $m$ falls short of $2^k$, we can make up the difference by sending some of the helpers round again.
 
-Write $m-1$ in binary, most significant digit first, and give each digit a lever. Every right turn goes to the next lever, or to $H$ at the end. At a digit one, a left turn returns the helper to $B$. At a digit zero, a left turn recycles it to the beginning of the chain. For $m=1$ use an empty chain.
+Write $m-1$ in binary, most significant digit first, and install one lever per digit. A right turn advances to the next lever, with the last right turn leading to the delivery port for $H$. A left turn at a digit one sends the helper to $B$. A left turn at a digit zero returns it to the beginning of the chain. For $m=1$ the chain is empty and the only helper goes straight to the delivery port.
 
 #pic("selector","Three helpers require the digits 10. Their four visits to the first lever lead to B, back to the start, to B and finally to H. One helper supplies the extra trip.",w:92%)
 
 #claim([Lemma 2 (selection)])[For every order of contacts the chain delivers one helper to $H$. At that instant all the other helpers are committed to $B$ and every selector lever is restored.]
 
-_Proof._ First run one trip at a time. The empty chain returns no helpers to $B$ before sending one to $H$. Suppose a chain returns $r$ before passing one and restoring its levers. Append a lever for digit $d$. The first success of the old chain turns the new lever left. This adds one return to $B$ if $d=1$ and recycles that helper otherwise. The old chain repeats its cycle. Its second success turns the new lever right and gets through. We have made $2r+d$ returns, exactly the effect of appending a binary digit.
+_Proof._ First allow one trip at a time. The empty chain returns no helpers to $B$ before delivering one. Suppose a chain returns $r$ before passing one and restoring its levers. Append a lever for digit $d$. The first success of the old chain turns the new lever left, adding one return to $B$ if $d=1$ and recycling the helper otherwise. The old chain repeats its cycle. Its second success turns the new lever right and passes through. The new chain has returned $2r+d$ helpers, precisely the effect of appending a binary digit. The complete chain thus returns $m-1$ before passing the remaining helper.
 
-Now let the trips overlap. Two enabled turns at different levers commute. Each uses a helper already there and changes only its own lever. Helpers waiting at the same lever are interchangeable. Take any enabled turn. It must occur in a completed run, since the waiting helper cannot disappear. In the serial completion, slide the first such turn past the earlier independent turns to the front. Whichever turn we choose first, a completion one step shorter remains. Induction proves termination with the same outcome for every order. This is the commutation argument behind abelian networks [7].
+For overlapping trips, record the number of helpers waiting at each port. Two enabled contacts at distinct ports commute, since each uses a helper already present and the levers are distinct. At a single port the helpers are interchangeable. This gives a short argument familiar from abelian networks [7].
 
-The last contact cannot be a left turn, which would leave its lever unrestored. A right turn would leave a helper waiting at another port. Thus delivery to $H$ is last. #qed
+Choose any enabled contact. In the serial completion there must be a first contact at that port, since the waiting helper cannot disappear. Move this contact to the front by interchanging it with each earlier contact. We have obtained a completion with the same end and one fewer step still to take. Induction on the remaining length proves that every order terminates in the same state.
+
+Finally a left turn would leave its lever unrestored, and a right turn would leave a helper at the next port. Only delivery to $H$ can be last. #qed
 
 #pagebreak(weak:true)
-== Why the selector can ignore arrival order
-The selector puts the limitation in §3 to work. There we wanted to tell two orders of arrival apart. Here the helpers can arrive in any order precisely because we want the same number of marbles at each exit every time.
+== The cost of selection
+In §3 the fixed sequence of exits at each lever prevented the counter from reporting overflow. Here we want exactly one helper at a particular exit, regardless of arrival order. We can even predict the amount of work. Each digit doubles the number of trips, giving $2^k$ trips in all. Each trip except the last ends in a left turn. Since every lever returns to its initial position, there are equally many right turns. Counting delivery to $H$ as one final contact gives
+$ 2(2^k-1)+1=2^(k+1)-1. $
 
-With $k$ selector levers, each added digit doubles the number of trips. All but the last end in a left turn. Restoration supplies equally many right turns. Including the final delivery, there are $2(2^k-1)+1=2^(k+1)-1$ selector contacts.
+The proof of §4 can treat a completed selection as a single delivery because Lemma 2 guarantees that no selector work remains when the selected helper arrives. In this accounting a room still takes at most fourteen contacts per call. In an expanded count with three helpers, for instance, each selection contributes seven contacts in place of one. Neither count specifies a duration.
 
-The network proof counts a completed selection as one delivery and checks the loads at each discharge. Thus the bound of fourteen contacts from §4 applies to the contracted model. For three helpers there are seven selector contacts for each delivery we counted as one. The bound is independent of elapsed time. The next full load still waits for all helpers, so the projection, both simulations and the fixed interpreter survive the change.
+With these conventions the proof of immediate reuse applies to the larger group. The other helpers are already committed to the barrel, and no through call can start its first discharge while any of them is missing. The projection of §4 therefore gives the same counter and both simulations for every admissible order of arrivals.
 
-== What would establish the result for Marble Rush?
-In the proposed realisation the control is a metal-core marble and the helpers are ordinary marbles. Each room needs one barrel, three material sorters and three levers, plus one selector lever per binary digit of $m-1$ and none for zero. A strip of $N$ rooms needs $1+N m$ marbles. We have yet to establish a repeatable layout using unmodified parts.
+== Testing the component laws
+For a proposed realisation with unmodified Marble Rush parts, the control would be a metal-core marble and the helpers ordinary marbles. A room would require one barrel, three material sorters, three levers and one additional lever for each binary digit of $m-1$, with none for zero. A strip of $N$ rooms would use $1+N m$ marbles. The drawings in the manuals suggest candidates for two of these functions.
 
 #pic("stock","Two parts in the manufacturer’s documents [9–11]. The dashed paths are hypotheses. Configuration 6 of set 5716 shows a track below the cable, suggesting a possible landing place for an ordinary marble.",w:96%)
 
-*Barrel M-18.* Can the control tip it alone? If so, the control could depart before the helper turns $D$. Otherwise try candidate loads, moving the control through every position in the arrival order and pausing after each arrival. Repeat without touching the barrel. Watch for an early tip, a trapped marble or a change of threshold on the second fill. In the expanded discrete model, allowing release one helper short admits a wrong through exit for every group size tested, from one to twelve.
+*Barrel M-18.* The first trial is to introduce the control alone. If it tips the barrel, the second meeting can end before the helper has reached the data lever. The expanded model admits a wrong through exit when release is allowed one helper short, for every group size tested from one to twelve.
+
+The three-load argument assumes that history and arrival order have no influence on the decision to tip. To test that assumption, vary the control’s position in the arrival order, pause between arrivals and repeat complete fills without touching the barrel. Record the load at each release, any trapped marbles and any shift in threshold on a subsequent fill. Hysteresis could invalidate the argument even if an isolated three-load test succeeds.
 
 #pagebreak(weak:true)
-== Testing separation and reuse
-*Zipline M-56.* If a magnet picks up a metal marble, where does an ordinary marble rolling immediately behind it go? Feed both materials from the same track and record both destinations. Then use mixed bursts from the barrel. A missed pickup, a common landing track or a carriage that has to be reset by hand would each defeat the proposed use. We need two reliable, usable exits from each sorter, including those on the arms of the data lever.
+*Zipline M-56.* A material sorter must provide two usable outgoing tracks. Test the metal-core and ordinary marbles separately from the same entrance, then send them in mixed bursts from the barrel. The important observation is where the ordinary marble goes while the carriage is carrying the control. A common landing, a missed pickup or a carriage that requires a manual reset would defeat this use. The same separation is needed on both arms of the data lever.
 
-*Lever and return.* Both materials must operate the same single-entrance lever. Start at zero and try $S T$, then restore the initial conditions and try $T S$. In both experiments the lever should end where it began. The same control must take the left sense exit in the first experiment and the right one in the second. Follow with two through calls, then repeat the test with an immediate read.
+*The assembled room.* Once both materials can turn the same single-entrance lever, the two orders of a sense and a through call give a test of the entire circuit. Begin each row below with the data bit at zero. In the first two rows the data lever returns to its original position. The observation that distinguishes the rows is the arm on which the control emerges during the sense call.
 
 #bench()
 
-The last row tests immediate reuse. Two through calls should cancel in the memory, even if the second follows the first as quickly as the track permits. The sense call must find zero. Its own turn then leaves one.
+The last two rows test immediate reuse. The second through call should undo the first even if the control returns as quickly as the track permits. A following sense call must therefore find zero and leave one. A record of the trial should account for every marble, including any helper still returning when the control starts its next call.
 
-A record of those trials must account for every marble, including one still on its way home when the next call begins. Even a successful room would need working lifts, legal joints and crossings, and a layout that can be repeated beside itself. These are proposed tests. No successful physical assembly is claimed.
+These tests concern a single room. An actual strip would also require reliable lifts, legal connections and crossings, and a layout that can be repeated beside itself. The manuals do not establish these properties, and the proposed assembly has yet to be demonstrated.
 
-== Back at the arrow
-Why did the lever settings to the left of the arrow count as a program? The cells on both sides can store any of the same four symbols. On each simulated deletion the interpreter uses the length of a run on the right to find an instruction on the left, then carries out that instruction on the right. The wiring fixes this procedure. Our friend supplies the instructions it finds.
+== Conclusion
+A Turing instruction is selected by two pieces of information that initially reside in different places. The state is present in the choice of approach track and the symbol in the position of a lever. The difficulty with a single entrance is that the junction can discard the state just before the lever supplies the symbol. Our construction preserves the missing information long enough for the two to be used together. In the direct simulator a flag records which instruction requested the read. In the interpreter each reader has a private route through copies of the same bit.
 
-There are two kinds of order in this computer. In the counter, interchanging two requests can add a marble to the overflow cup. In the room, interchanging the arrivals of the control and the returning helper must have no effect whatever. The sorters preserve the order of the requests by distinguishing the marble on each arm. The second meeting makes the order of the two returns immaterial.
+This distinction also explains why order matters in two different ways. Exchanging two requests can change which arm carries the answer, as it must if the counter is to report overflow. Exchanging the arrivals of the control and the returning helper within a request must leave that answer unchanged. The two meetings at the barrel separate these requirements by making completion of the write a condition for the control’s departure.
 
-The open question begins in a single room. Starting with the same tilt each time, can we reverse the requests, watch the control take the opposite sense exit, and do it again without touching a single piece?
+Once a cell can make this choice reliably, it can use a symbol on the tape to find a rule elsewhere on that same tape. The tracks fix how the rule is found and applied. Which rule they find depends on the initial settings of the levers, and those settings can be chosen after the tracks have been built.
 
 #pagebreak(weak:true)
 #heading(numbering:none)[Appendix A. Wiring a return flag]
@@ -540,7 +571,7 @@ Setting a clear flag starts at port 1. A query on lane $j$ starts at port $2j$. 
 
 #pic("flag","The six ports of a hit on lane zero, followed by the individual calls. Port 3335 is the external exit labelled H₀ in the table. The trace is generated from the wiring in Flag.lean.",w:94%)
 
-Group the port numbers as $0 quad (13,14) quad 3 quad (15,12)$. Port 0 senses and clears mark zero. The first parenthesis turns the pair in rooms 6 and 7 from one to zero. Port 3 clears mark one. The second parenthesis restores the pair in reverse order. This is the second route of §5, $V_1, X, U_0$, with port 3 playing the part of $X$. The other six auxiliaries never move.
+Group the port numbers as $0 quad (13,14) quad 3 quad (15,12)$. Port 0 senses and clears mark zero. The first parenthesis turns the pair in rooms 6 and 7 from one to zero. Port 3 clears mark one. The second parenthesis restores the pair in reverse order. This is the second route of §5.3, $V_1, X, U_0$, with port 3 playing the part of $X$. The other six auxiliaries never move.
 
 The four remaining checks have the same form. A hit on lane one also takes six calls. A miss on either lane takes ten and leaves the mark clear. Setting it takes eighteen and reaches $E$ with both copies set. All five traversals restore the auxiliary bits.
 
@@ -569,14 +600,14 @@ The files below are in `universality/` except for `one-barrel/Counter.lean`.
     [Tag interpretation],[#u("Interpret","interpret")],
     [Fixed circuit],[#u("Full","Seven.universal")],
     [Output decoder],[#u("UniversalRead","readUniversal_ok")],
-    [Programs at the arrow],[#u("Examples","two_programs · no_halt")],
+    [The three programs],[#u("Examples","two_programs · no_halt")],
     [Load condition],[#u("Load","three_loads")],
     [Order of selection],[#u("SelectorFlow","exact_orders · selection_last")],
     [Both simulations],[#u("OneBarrelBatch","Group.direct · Group.universal")])
 ]
 #link(root+"one-barrel/README.md#reproduce")[Reproduction instructions in one-barrel/README.md] cover 560 single-helper histories and 336,414 states with one to twelve helpers. The line replays retain each unfinished return. See #link(root+"universality/verification.log")[universality/verification.log] and #link(root+"one-barrel/results.txt")[one-barrel/results.txt]. These are discrete checks.
 
-== References
+#heading(level:2,numbering:none)[References]
 #let refline(n,body) = block(above:4.1pt,below:4.1pt)[
   #set text(size:10.25pt)
   #set par(leading:0.41em,justify:false)

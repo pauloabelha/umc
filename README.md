@@ -44,17 +44,17 @@ flips it while the traveller waits. [Lean verifies the construction](research/sh
 for ideal tipping barrels and material sorters, including batches of helpers.
 
 **[Universal computation in a marble run](research/shared-toggle/one-barrel/Two-Meetings.pdf)**
-asks whether we can still choose the program once every track has been
-laid. Three programs start at the same point with the same blank input.
-Two leave different answers and the third runs forever. The [fifth edition](research/shared-toggle/one-barrel/Manuscript.md)
-develops the proof from a simpler question. Can a binary counter count
-backwards as well as forwards and still signal overflow?
+develops a fixed interpreter whose program and input are encoded in
+the initial settings of the levers. The [sixth edition](research/shared-toggle/one-barrel/Manuscript.md)
+explains why the central difficulty is shared memory. Two instructions
+can arrive on different tracks, but the single entrance to a lever
+can erase that distinction just before the lever reports its value.
 [The counter proof](research/shared-toggle/one-barrel/Counter.lean)
-shows why a fixed sequence of destinations at each part and bounded
-retained stock rule this out. A second kind of marble, material sorters
-and two meetings at a barrel give a working construction.
+makes this difficulty precise for addition and subtraction. A second
+kind of marble, material sorters and two meetings at a barrel provide
+the operation needed for both the counter and the interpreter.
 [The Lean proofs and proposed tests](research/shared-toggle/one-barrel/README.md)
-specify the component laws needed for the counter and the universal computer.
+specify the component laws on which the construction depends.
 
 **Universality of stock Marble Rush remains open.**
 

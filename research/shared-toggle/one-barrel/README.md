@@ -1,6 +1,6 @@
 # Universal computation in a marble run
 
-[Fifth edition (PDF)](Two-Meetings.pdf) · [Section-by-section manuscript](Manuscript.md) · [Source](paper.typ) · [Lean](../universality/OneBarrelBatch.lean) · [Replay log](results.txt) · [Stock evidence](../STOCK.md)
+[Sixth edition (PDF)](Two-Meetings.pdf) · [Section-by-section manuscript](Manuscript.md) · [Source](paper.typ) · [Lean](../universality/OneBarrelBatch.lean) · [Replay log](results.txt) · [Stock evidence](../STOCK.md)
 
 **What has been proved.** Given the component laws below, one fixed,
 extensible line of rooms simulates any deterministic binary Turing
@@ -9,36 +9,27 @@ input. The control marble reaches the halt port exactly when the source
 halts, with the correct decoded result. A second construction compiles
 the program into the wiring. Both results are in Lean.
 
-**What remains open.** Can unmodified VTech pieces realize those laws
-and their connections? The drawings suggest two experiments. Neither
-the proofs nor the replays establish how the pieces behave on a table.
+**Physical scope.** The proposed implementation with unmodified VTech
+parts still requires experimental validation. The paper gives the
+component laws and describes how to test them.
 
-## A guide to the fifth edition
+## A guide to the sixth edition
 
-* [The puzzle and the theorem, pp. 1–2](Two-Meetings.pdf#page=1).
-  Three programs run on the same circuit. A bell and a window cannot
-  distinguish the two halting programs. What must a complete reader recover?
-* [One lever and a counter, pp. 3–4](Two-Meetings.pdf#page=3).
-  Starting from five, the settings after the first turn are identical for
-  addition and subtraction. Only one of the two operations is finished.
-* [The obstruction, pp. 4–5](Two-Meetings.pdf#page=4).
-  Reversing pairs of requests can change the required number of
-  overflows by more than the retained stock of marbles.
-* [Two meetings, pp. 6–9](Two-Meetings.pdf#page=6).
-  The control can leave before the helper gets home. A potential
-  accounts for the remaining work and a projection explains immediate reuse.
-* [The counter and direct simulation, pp. 10–13](Two-Meetings.pdf#page=10).
-  A pair of rooms keeps track of which operation was requested.
-  The same pair explains all eight auxiliaries in a return flag.
-* [The fixed interpreter, pp. 14–18](Two-Meetings.pdf#page=14).
-  The argument derives the 1,666-room layout, compares two paths at
-  call 1,070 and decodes the two answers from the opening puzzle.
-* [Larger loads and proposed tests, pp. 19–22](Two-Meetings.pdf#page=19).
-  A binary chain selects one helper regardless of contact order.
-  The final experiment asks what unmodified parts would have to do.
-* [Appendices, pp. 23–24](Two-Meetings.pdf#page=23).
-  A six-call query through the literal flag wiring and a guide to
-  the Lean declarations.
+The proof starts from the information needed to execute one Turing
+instruction. The approach track identifies the state and a lever holds
+the symbol. The central problem is to bring these two facts together
+when the lever has only one entrance.
+
+| Section | Role in the proof |
+| --- | --- |
+| [1. Introduction, pp. 1–3](Two-Meetings.pdf#page=1) | Define universality, state the fixed-interpreter theorem and distinguish the two simulations. |
+| [2. The counter, p. 4](Two-Meetings.pdf#page=4) | Use addition and subtraction to isolate the problem of sharing a lever between instructions. |
+| [3. The obstruction, pp. 5–6](Two-Meetings.pdf#page=5) | Prove that fixed destination lists and bounded retained stock cannot give the required overflow count. |
+| [4. The shared switch, pp. 7–10](Two-Meetings.pdf#page=7) | Construct the room, prove immediate reuse and justify replacing the physical paths by two operations. |
+| [5. Direct simulation, pp. 11–14](Two-Meetings.pdf#page=11) | Build the counter, derive the return flag and compile a binary instruction table into tracks. |
+| [6. The fixed interpreter, pp. 15–20](Two-Meetings.pdf#page=15) | Encode the program as data, derive the 1,666-room cell and recover the answers of the two halting programs from §1. |
+| [7. Physical assumptions, pp. 21–24](Two-Meetings.pdf#page=21) | Extend the construction to larger loads and identify the experiments needed on commercial parts. |
+| [Appendices, pp. 25–26](Two-Meetings.pdf#page=25) | Trace a six-call query and locate each argument in the Lean development. |
 
 ## The switch
 
@@ -102,7 +93,7 @@ Let $d$ be 2 at X, 1 at H and 0 at B. If the control leaves after $n$
 events, then $n+d_{end}=c+d_{start}$ with $c$ from the table. For
 immediate reuse, the internal terms cancel. Two consecutive T calls
 can take 10 and 14 events. The helper left at X by the first call
-accounts for the extra two in the second. [Fig. 10](Two-Meetings.pdf#page=9) is generated from
+accounts for the extra two in the second. [Fig. 10](Two-Meetings.pdf#page=10) is generated from
 these histories.
 
 ## When two marbles are too light
@@ -150,7 +141,7 @@ has one left turn per trip except the last, one right per left, and
 that final delivery. The proof that enabled contacts commute preserves
 the count for every order. The sharp bounds are $2m-1$ and
 $\max(1,4m-5)$. The selector count and the contracted room count use
-different units. See [Fig. 18](Two-Meetings.pdf#page=20).
+different units. See [Fig. 18](Two-Meetings.pdf#page=22).
 
 This costs **one barrel, three sorters, three levers plus one per binary
 digit of $m-1$, and $m$ helpers per site**. Tracks, merges, supports,
@@ -292,7 +283,7 @@ extremal histories and extract a six-call route from `Flag.lean`.
 The renderer also derives the two bank sizes from the interpreter
 table and checks both traversals in §6 against the serialized wires.
 The [editorial manuscript](Manuscript.md) follows the PDF section by
-section and labels the five unnumbered callouts for review.
+section and labels the six unnumbered callouts for review.
 To refresh the measurements, run `./check.sh > new-results.txt`, compare
 the completed log with `results.txt` and use the verified log when
 regenerating the PDF.
