@@ -1,6 +1,6 @@
 # Two meetings at the same barrel
 
-[Two Meetings, second edition (PDF)](Two-Meetings.pdf) · [Lean](../universality/OneBarrelBatch.lean) · [Replay log](results.txt) · [Stock evidence](../STOCK.md)
+[Two Meetings, third edition (PDF)](Two-Meetings.pdf) · [Lean](../universality/OneBarrelBatch.lean) · [Replay log](results.txt) · [Stock evidence](../STOCK.md)
 
 **What has been proved.** Given the component laws below, one fixed,
 extensible line of rooms simulates any deterministic binary Turing
@@ -13,16 +13,26 @@ the program into the wiring. Both results are in Lean.
 and their connections? The drawings suggest two experiments. Neither
 the proofs nor the replays establish how the pieces behave on a table.
 
-## A guide to the second edition
+## A guide to the third edition
 
-* Pages 2–5 follow a control and helper, down to the two contacts that
-  can still be pending when the next call starts.
-* Pages 6–9 derive the load criterion, build a selector for any positive
-  helper count and prove the obstruction for single-spout networks.
-* Pages 10–14 give the substitution argument, both routes to universality,
-  the program examples and the stock-part tests.
-* Pages 15–17 trace a flag query and a tag program, then link the main
-  results directly to their Lean files.
+* [Pages 2–3](Two-Meetings.pdf#page=2) introduce a two-state machine that
+  must respond differently to the same bit. Its two incoming tracks meet
+  at a lever with only one entrance.
+* [Pages 4–6](Two-Meetings.pdf#page=4) show how a second marble and two
+  releases of the same barrel implement a switch that can be used again
+  while its helper is still returning.
+* [Pages 7–10](Two-Meetings.pdf#page=7) extend the construction to any
+  positive number of helpers and prove that an entire network follows
+  the same switch table regardless of the order of contacts.
+* [Pages 11–14](Two-Meetings.pdf#page=11) return to the opening example,
+  explain why preserving a zero costs 55 extra room calls in this case,
+  and develop the direct circuit and the fixed interpreter.
+* [Pages 15–16](Two-Meetings.pdf#page=15) ask what a barrel can achieve
+  without a sorter and which tests would settle the suitability of the
+  proposed VTech parts.
+* [Pages 17–19](Two-Meetings.pdf#page=17) trace the successful flag query
+  from Fig. 10 and a small program for the interpreter. The last page
+  links the main results to their Lean sources.
 
 ## The switch
 
@@ -134,7 +144,7 @@ has one left turn per trip except the last, one right per left, and
 that final delivery. The proof that enabled contacts commute preserves
 the count for every order. The sharp bounds are $2m-1$ and
 $\max(1,4m-5)$. The selector count and the contracted room count use
-different units. See [Fig. 8](Two-Meetings.pdf#page=8).
+different units. See [Fig. 8](Two-Meetings.pdf#page=9).
 
 This costs **one barrel, three sorters, three levers plus one per binary
 digit of $m-1$, and $m$ helpers per site**. Tracks, merges, supports,

@@ -1,4 +1,4 @@
-"""Build the illustrated second edition. Run python3 note.py from this folder."""
+"""Build the illustrated third edition. Run python3 note.py from this folder."""
 
 import sys
 
@@ -76,11 +76,18 @@ def observations():
 WINDOW, WRITERS, TRIALS = observations()
 
 
+def paragraphs(y, *body, limit=677, gap=6, **style):
+    """Keep each passage together between the illustrations."""
+    for i, paragraph in enumerate(body):
+        y = para(y + (gap if i else 0), paragraph, limit=limit, **style)
+    return y
+
+
 def cover():
     heading(1, "", "Two Meetings", cover=True)
     box(0, 0, W, 427, navy)
     text(L, 39, "UNIVERSAL MARBLE COMPUTER", "Mono", 9.4, aqua)
-    right(R, 39, "RESEARCH PAPER   /   02", "Mono", 9.4, aqua)
+    right(R, 39, "DECEMBER 2026", "Mono", 9.4, aqua)
     line(L, 53, R, 53, blend(navy, aqua, 0.32))
     text(L - 2, 116, "Two Meetings", "Title", 48, paper)
     text(L, 150, "One-inlet levers and universal marble computation", "Roman", 17.1, paper)
@@ -112,38 +119,76 @@ def cover():
     for x, num, lab in [(103, "01", "First release"), (449, "02", "Second release")]:
         center(x, 220, num, "Mono", 11, butter)
         center(x, 348, lab, "Bold", 11.2, paper)
-    center(M, 405, "One barrel, shown twice. Time runs from left to right.", "Sans", 10.6, paper)
+    center(
+        M,
+        405,
+        "The two drawings of the barrel show successive releases of the same pair.",
+        "Sans",
+        10.6,
+        paper,
+    )
     tag(L, 459, "A CONDITIONAL CONSTRUCTION FOR VTECH MARBLE RUSH")
-    y = para(
-        489,
-        "A lever remembers which way the last marble went. Our computer needs a little more. It must sometimes change that memory and go on its way without taking either of the lever’s two exits.",
-        s=12.2,
-        lead=18,
+    paragraphs(
+        487,
+        "When a marble runs through a network of tracks and switches, its path can represent the execution of a program. A switch can store one bit of memory. How can several instructions share that bit if the switch has only one entrance?",
+        "We show how to record the incoming path before the tracks merge. The construction requires two ways of changing the same lever. The travelling marble can turn it directly, or it can release a helper to turn it. In the latter case, a second meeting at a tipping barrel ensures that the lever has turned before the travelling marble leaves.",
+        "Under explicit assumptions about the parts, we prove in Lean that a fixed, extensible network of these switches can simulate any binary Turing machine. Whether unmodified Marble Rush parts satisfy the assumptions remains open.",
+        s=11.45,
+        lead=16.65,
+        gap=8,
+        limit=678,
     )
-    y = para(
-        y + 9,
-        "Give the traveller a helper. The two marbles meet in a tipping barrel, separate, and meet there again. On the way back, only the helper crosses the lever. The second meeting tells the traveller that the change has taken place.",
-        s=12.2,
-        lead=18,
+    footer("one-barrel/README.md", "Reader’s guide", "Third edition   /   Lean 4.24.0")
+
+
+def introduction():
+    heading(2, "Introduction", "What a single entrance loses")
+    paragraphs(
+        119,
+        "Imagine a machine whose memory is a long strip of squares, each holding a zero or a one. We call this strip the tape. A reading head visits one square at a time, and the machine’s current state determines how it responds to the bit it finds there.",
+        "Suppose the head reads a zero. In state A the machine should write a one and move right. In state B it should leave the zero in place and move left. How could we arrange for a marble to carry out both instructions?",
+        "Each square needs a copy of the same circuit. The marble’s location tells us which square the head is visiting, and its incoming track can identify the state. But if we store the bit in a lever with a single entrance, the tracks must merge before the marble reaches it.",
+        limit=287,
     )
-    para(
-        y + 10,
-        "We prove in Lean that this arrangement implements a shared switch and transfers two universality constructions to an extensible marble run. The proof assumes precise laws for the parts. Whether the commercial pieces realize them remains open.",
-        s=11.2,
-        lead=16.3,
-        limit=677,
+    panel(296, 435)
+    for y, t in [(333, "State A"), (398, "State B")]:
+        text(78, y + 4, t, "Bold", 10.8)
+        arrow((137, y), (161, y), (204, 365), c=red)
+    dot(205, 365, 3, ink)
+    arrow((206, 365), (273, 365), c=ink)
+    marble(237, 365, 8.2)
+    rocker(298, 365, 1.17, 1)
+    center(297, 401, "Bit 0", "Bold", 10.4, teal)
+    arrow((322, 365), (349, 339), (390, 339), c=teal)
+    arrow((322, 365), (349, 391), (390, 391), c=gray, th=1.1, dash=(3, 3))
+    text(399, 342, "Read 0", "Bold", 10.7, teal)
+    text(399, 394, "Read 1", "Bold", 10.7, gray)
+    center(236, 327, "Shared inlet", "Sans", 10.1, gray)
+    cap(
+        454,
+        "Both paths lead to the same outlet when the bit is zero. A fixed track from that outlet cannot send the head right for A and left for B.",
+        limit=487,
+    )
+    title(515, "Preserving the state through the merge")
+    paragraphs(
+        540,
+        "Before the merge we still know which track the marble is on. This gives us an opportunity to record the state by placing a small piece of memory, called a flag, on each incoming track. Once the marble has set its own flag, it can recover the state after the merge by finding the flag that was set.",
+        "This proposal asks the flag to do two different things. Setting it should let the marble continue to the shared bit, whereas testing it must direct the marble down one of two paths. We begin by building a switch with both capabilities.",
+        limit=679,
     )
     footer(
-        "one-barrel/README.md", "Reader’s guide", "Second edition   /   December 2026   /   Lean 4.24.0"
+        "universality/Dispatch.lean",
+        "Dispatch.lean",
+        "Page 11 returns to this example with the complete circuit.",
     )
 
 
 def bit():
-    heading(2, "The problem", "A bit with two callers")
+    heading(3, "The switch", "Two ways to use a lever")
     para(
         118,
-        "Watch a marble fall into the green lever. If its predecessor went right, the lever now flips left and the marble goes left. The next marble goes right. We shall name the bit after the side the next marble will take.",
-        limit=161,
+        "The green lever in Marble Rush has one entrance and two outlets. If the previous marble left on the right, the next tips the lever to the left and leaves on that side. Each visit reverses the tilt, which persists until the following visit.",
+        limit=162,
     )
     panel(181, 341)
     for i, (x, side, t, b) in enumerate(
@@ -167,25 +212,25 @@ def bit():
             sign = 2 * side - 1
             marble(x + sign * 36, 280, 8.7)
             arrow((x + sign * 47, 282), (x + sign * 59, 286), c=red, head=4)
-        center(x, 322, "Next bit  " + b, "Mono", 10, teal)
+        center(x, 322, "Stored bit  " + b, "Mono", 10, teal)
         if i < 2:
             arrow((x + 64, 244), (x + 86, 244), c=gray, th=1.2)
     cap(
         359,
-        "Fig. 1    The observed rule of the green lever. A downward tilt marks the previous exit. The lone inlet gives a marble no choice about which state it will read.",
-        limit=381,
+        "Fig. 1    The stored bit tells us which outlet the next marble will take. We use zero for left and one for right, so a lever currently tilted to the right stores a zero.",
+        limit=391,
     )
-    title(413, "Two ways to use the same memory")
+    title(411, "Reading a bit and changing it")
     para(
-        438,
-        "A sense call S takes the branch named by the old bit. A through call T always comes out at a third port. Both complement the bit. The two calls belong to the surrounding assembly. Every lever inside still has just one mouth.",
-        limit=496,
+        436,
+        "Every visit reverses the bit. To test a flag, we need a sense call (S), with two exits that distinguish its previous values. To set the flag, we need a through call (T), with a single fixed exit. We call an assembly with both entrances a room.",
+        limit=478,
     )
     table(
         503,
         [56, 151, 244, 368],
         [
-            ("Bit before", "Call", "Control exits at", "Bit after"),
+            ("Bit before", "Call", "Marble exits at", "Bit after"),
             ("0", "S", "Left", "1"),
             ("1", "S", "Right", "0"),
             ("0", "T", "Through", "1"),
@@ -194,21 +239,23 @@ def bit():
         ht=18,
         sz=10.4,
     )
-    title(607, "A test one can do by hand")
+    title(607, "Why both entrances must act on the same bit")
     para(
         632,
-        "Start at zero. Send S then T. The control goes left on S. Exchange the calls. Now T has already changed the bit when S arrives, so S goes right. Both orders restore zero. We will use this difference on page 9.",
+        "From zero, a sense call followed by a through call (ST) gives a left exit on S. Reversing the order (TS) gives a right exit, since T has already changed the bit. Both sequences restore zero. We will use this difference on page 15.",
         limit=683,
     )
-    lean("OneBarrel", "direction", "Fig. 1   /   The bit is the next exit, with left equal to zero.")
+    lean(
+        "OneBarrel", "direction", "S and T are entrances to a room. Each lever still has a single inlet."
+    )
 
 
 def room():
-    heading(3, "The construction", "The wiring of one room")
+    heading(4, "The construction", "How the room works")
     para(
         117,
-        "There is one travelling control marble for the whole board. For now, leave one helper in each room. A sorter routes each kind to a fixed outlet, even in a mixed burst. We draw the control in striped orange and a helper in plain green.",
-        limit=160,
+        "We use one travelling marble, which we call the control, and give each room a helper marble of its own. Either marble can turn the data lever D. Because the two are made of different materials, a sorter can send them along different tracks.",
+        limit=169,
     )
     panel(180, 492)
     # A port repeated as B means a wire back to the same physical barrel.
@@ -265,32 +312,30 @@ def room():
     center(267, 463, "Both helper routes return to B", "Sans", 10, teal)
     cap(
         511,
-        "Fig. 2    Follow a letter to its piece. All four dark B terminals lead back to the one barrel. Each phase lever starts by sending left. Labels 1st and 2nd show the outlets it uses in succession. The drawing specifies connections and omits supports, lifts and track lengths.",
-        limit=558,
+        "Fig. 2    Each dark circle labelled B leads back to the same barrel. C and H are alternating levers that keep track of which release each marble is on. The labels give their first and second turns. The diagram shows the connections, omitting lifts and supports.",
+        limit=556,
     )
-    title(583, "Start at S, then try T")
-    y = para(
-        608,
-        "From S the control visits the data lever D. Whichever arm it takes, its sorter lets it leave on that side. The helper stays home.",
-    )
-    para(
-        y + 3,
-        "From T the control tips B with the waiting helper. X separates them. Each now encounters a private lever, C for the control and H for the helper. Trace only their first turns. Both paths lead back to B.",
-        limit=683,
+    title(578, "The two routes through the room")
+    paragraphs(
+        602,
+        "On a sense call the control goes directly to D. The sorters L and R send it out on the side it has taken, so the exit reports the old bit.",
+        "On a through call the helper must turn D while the control waits. The control joins the helper in barrel B, which tips when both are present. Sorter X sends the control to lever C and the helper to lever H. Their paths lead back to the same barrel.",
+        gap=4,
+        limit=682,
     )
     lean(
         "OneBarrel",
         "moveC  /  moveH  /  tick",
-        "One barrel, three sorters and three single-inlet levers.",
+        "The room uses one barrel, three material sorters and three levers.",
     )
 
 
 def causal():
-    heading(4, "The local theorem", "What the second meeting proves")
+    heading(5, "The local theorem", "Why the barrel is used twice")
     para(
-        119,
-        "The control may get back to the barrel almost immediately. What prevents it from leaving while the helper is still on its way to the data lever?",
-        limit=148,
+        118,
+        "If the control reached the exit too soon, the next call could read an unchanged bit. A second meeting at the barrel prevents this, however short the control’s return path may be.",
+        limit=153,
     )
     panel(164, 357)
     tag(62, 186, "FIRST RELEASE")
@@ -319,27 +364,24 @@ def causal():
     cup(372, 263, 1.03)
     cap(
         376,
-        "Fig. 3    Time runs rightward. Each row gives a local order, and either marble may lead. B waits for both. Beyond the last column C sends the control out and H returns the helper to B.",
-        limit=408,
+        "Fig. 3    The upper path shows the control’s route between the two releases, and the lower path shows the helper’s. The order along each path is fixed, but either marble may arrive back at the barrel first.",
+        limit=413,
     )
-    title(437, "Lemma 1    The flip lies strictly between the releases")
-    y = para(
-        462,
-        "On the first release C sends the control back to B. H sends the helper to D. Each arm of D has a sorter, and both return the helper to B. The helper therefore flips D exactly once before it can rejoin the control.",
+    title(438, "Lemma 1    The helper turns D once between releases")
+    paragraphs(
+        463,
+        "On their first visits, C sends the control back to B and H sends the helper through D. Whichever arm the helper takes, the sorter on that arm returns it to B. Thus every route by which the helper can rejoin the control passes through D exactly once.",
+        "Since B cannot tip with either marble alone, its second release certifies that D has turned. By then C and H have both changed position, so C now sends the control out of the room and H returns the helper directly to B.",
+        limit=574,
     )
-    y = para(
-        y + 5,
-        "The barrel holds either marble alone. Its next release must follow the flip. On this second visit C sends the control out. H can only send the helper home. This last turn may still be pending when the control leaves.",
-        limit=573,
-    )
-    line(L, 585, R, 585)
-    tag(L, 606, "WHAT LEAN RECORDS")
+    line(L, 590, R, 590)
+    tag(L, 611, "WHAT THE PROOF CHECKS")
     para(
-        629,
-        "An observer keeps only releases and contacts at D. For every possible ordering it sees exactly one control flip on S. On T it sees release, helper flip, release, in that order. It even checks the arm taken. A proof of the final bit alone would also have allowed three flips.",
-        limit=681,
+        634,
+        "A bit that changes three times has the same final value as a bit that changes once. To distinguish the two cases, the Lean proof records every release and every turn of D, including which marble turned it and which arm it took.",
+        limit=680,
     )
-    lean("OneBarrel", "meetings", "The observer reads successive positions. It never steers a marble.")
+    lean("OneBarrel", "meetings", "The record is derived from the motion of the marbles in the model.")
 
 
 def short_and_long():
@@ -353,10 +395,10 @@ def short_and_long():
 
 
 def cost():
-    heading(5, "Immediate reuse", "The two missing contacts")
+    heading(6, "Immediate reuse", "When is the room ready again?")
     para(
         118,
-        "Stop the moment the control comes out. It is tempting to put the helper back in B. That would silently supply work the machine still has to do.",
+        "We call the instant when the control leaves the room a checkpoint. The call is over, but the helper may still be on its way home. Can another call safely begin before the helper gets there?",
         limit=153,
     )
     panel(163, 278)
@@ -378,19 +420,16 @@ def cost():
             arrow((x + 33, 221), (x + 104, 221), c=teal)
     cap(
         296,
-        "Fig. 4    At a checkpoint the helper owes d more contacts. At X or H its lever still owes a right turn. The only possible continuation goes home, without touching D.",
-        limit=318,
+        "Fig. 4    The number d counts the operations left on the return route. At X the helper still has to pass through the sorter and turn lever H. At H only the turn remains.",
+        limit=322,
     )
-    title(349, "Lemma 2    The next call can begin at once")
-    y = para(
+    title(349, "Lemma 2    All three positions permit immediate reuse")
+    paragraphs(
         373,
-        "Another S goes straight to D, which the helper has finished with. Another T has to wait for the helper to get home. Thus all three positions are safe. Together with the two data tilts they give six possible checkpoints.",
-        limit=414,
-    )
-    y = para(
-        y + 3,
-        "An S costs two contacts, at D and an arm sorter. Each release on T costs five, counting the barrel, two sorts at X and two private turns. Its first circuit also uses D and an arm sorter. So T costs twelve. If n contacts occur before exit,",
-        limit=486,
+        "Since the helper’s remaining path avoids D, a new S can go straight to D. A new T enters B and waits there for the helper. These three possible positions, together with the two values of the data bit, give six checkpoints.",
+        "A contact is a lever turn, a sorting operation or a barrel release. Both calls require a turn at D and a sort on its arm. Each release adds five contacts, one at B, two at X and one each at C and H. If n contacts occur before the control exits, then",
+        gap=4,
+        limit=490,
     )
     center(M, 509, "n + work left over  =  cost of this call + work inherited", "Title", 13.1, teal)
     # A stripe means a control contact and a green dot means a helper contact.
@@ -406,23 +445,23 @@ def cost():
         right(501, y + 4, ("10 + 2 = 12 + 0", "14 + 0 = 12 + 2")[row], "Mono", 10.3, ink)
     cap(
         608,
-        "Fig. 5    Two consecutive through calls, starting at rest. Each B is a release. Every other mark is a contact by the marble shown. The two missing green contacts in the first row open the next.",
-        limit=632,
+        "Fig. 5    Two consecutive T calls can take ten and fourteen contacts. The second begins with the two helper contacts left unfinished by the first. Each B denotes a release.",
+        limit=630,
     )
     para(
-        652,
-        "The unfinished work cancels between calls. With no intervening idle time, counting the last return gives exactly two contacts per S and twelve per T.",
-        limit=680,
+        651,
+        "Adding the equations for successive calls cancels the work passed from one call to the next. Starting at rest and counting through the final return, we obtain two contacts per S and twelve per T.",
+        limit=684,
     )
-    lean("OneBarrel", "reuse_cost", "The fourteen-contact bound is attained by the second row.")
+    lean("OneBarrel", "reuse_cost", "The second row attains the upper bound of fourteen contacts.")
 
 
 def loads():
-    heading(6, "The release law", "How heavy is enough?")
+    heading(7, "The release law", "When a pair is too light")
     para(
         118,
-        "A real barrel might need more than two marbles. Let each room keep m helpers, with m positive. We need every proper part of the group to wait. The barrel must tip exactly when the control and all m helpers are together.",
-        limit=159,
+        "If a pair of marbles is too light to tip the barrel, we can try using m helpers in each room. For the argument on page 5 to hold, the barrel must now wait for the entire group and exactly one helper must reach H on each release.",
+        limit=170,
     )
     panel(176, 353)
     for i, (controls, helpers, lab, status) in enumerate(
@@ -446,38 +485,35 @@ def loads():
         center(x, 334, status, "Mono", 10.2, teal if i == 2 else red)
     cap(
         372,
-        "Fig. 6    Three critical loads when m = 3. Each label gives the number of controls first and helpers second. The barrel must empty completely and recover on its own after release.",
-        limit=408,
+        "Fig. 6    Each pair of numbers counts controls and helpers, in that order. For three helpers the two loads on the left are the largest incomplete loads. The full load on the right must tip the barrel.",
+        limit=409,
     )
-    title(435, "Lemma 3    Three loads suffice under monotonicity")
-    y = para(
-        461,
-        "Suppose the trigger depends only on the two counts and adding a marble cannot turn it off. Then it suffices to check the full group and the two loads obtained by removing a single marble of either kind.",
+    title(435, "Lemma 3    Three loads suffice for a monotone trigger")
+    paragraphs(
+        460,
+        "Suppose the trigger depends only on the two counts and is monotone, meaning that adding a marble can never prevent a release. The full group must tip B, while the two groups obtained by removing one marble of either kind must both wait.",
+        "These conditions suffice because any incomplete load either lacks the control or is short of at least one helper. It therefore fits inside one of the two loads known to wait. By monotonicity it must wait as well.",
+        limit=572,
     )
+    tag(L, 585, "CHOOSING THE NUMBER OF HELPERS")
     para(
-        y + 5,
-        "Indeed, a proper load either has no control or lacks at least one helper. It is contained in one of the two loads that must wait. Monotonicity forces it to wait too. Necessity follows by testing the three loads themselves.",
-        limit=571,
-    )
-    tag(L, 589, "AN EXAMPLE WITH ADDITIVE WEIGHTS")
-    para(
-        614,
-        "Suppose the control weighs two units, each helper one, and the threshold is five. The left and middle loads weigh three and four. Only the right one reaches five. More generally, if the control is at least as heavy as a helper and too light to tip B alone, choose the least m that reaches threshold.",
+        607,
+        "Suppose the control weighs two units, each helper weighs one and five units tip the barrel. The loads in Fig. 6 weigh three, four and five units. More generally, if the control is at least as heavy as a helper but cannot tip B alone, we add just enough helpers to tip it. Removing even the lightest marble then prevents release.",
         limit=681,
     )
     lean(
         "Load",
         "three_loads  /  additive_exact",
-        "The hardware must still justify a model based on counts.",
+        "The criterion assumes a monotone trigger based on counts alone.",
     )
 
 
 def selector():
-    heading(7, "Scaling the room", "One helper from any group")
+    heading(8, "The selector", "How to select a single helper")
     para(
         118,
-        "If two helpers went to H, they would take different routes. On each release we must choose exactly one, returning the others to B. The wiring is given by the binary expansion of m minus one.",
-        limit=164,
+        "If two helpers reached H together, the second would undo the first turn. We therefore insert a chain of levers between X and H. Its job is to send m − 1 helpers back to the barrel and to let the remaining helper reach H.",
+        limit=168,
     )
     panel(182, 363)
     tag(61, 205, "THREE HELPERS     /     3 − 1 = 10 IN BINARY")
@@ -500,8 +536,8 @@ def selector():
     dot(107, 263, 2.5, teal)
     cap(
         380,
-        "Fig. 7    Every lever initially sends left. Right carries to the next lever, and the last right goes to H. Left on a 1 goes to B. Left on a 0 goes back to the first lever. With one helper the chain is empty.",
-        limit=424,
+        "Fig. 7    We write m − 1 in binary and install one lever per digit, starting with the most significant. Each lever initially sends left. Its left outlet leads to B for a 1 and back to the start for a 0. Its right outlet leads to the next lever, or to H at the end.",
+        limit=417,
     )
     table(
         445,
@@ -516,29 +552,27 @@ def selector():
         ht=19,
         sz=10.25,
     )
-    title(564, "Lemma 4    The last carry restores the chain")
-    y = para(
-        588,
-        "First follow one trip at a time. An empty chain selects immediately. Let r count the returns to B before a chain resets on its final carry. Append a digit d. The old carry now takes the new lever’s left exit, adding d returns to B.",
-    )
-    para(
-        y + 4,
-        "Run the old cycle once more. Its carry now goes right and selects. The new count is 2r + d, just the rule for appending a binary digit. Thus m minus one go home and one reaches H. All levers are ready again.",
-        limit=681,
+    title(559, "Lemma 4    The binary digits count the returns to B")
+    paragraphs(
+        582,
+        "A trip begins at the first lever and ends at B, at H or back at the start. An empty chain sends one helper straight to H. Suppose our chain returns r helpers to B before sending one to H with every lever restored. Now append a lever for digit d.",
+        "That helper now turns the added lever left, giving one more return to B if d is 1 and none if d is 0. The original chain repeats its cycle, and the next arrival turns the added lever right to H. In binary, the total 2r + d is exactly r with digit d appended.",
+        gap=4,
+        limit=683,
     )
     lean(
         "Selector",
         "cycle  /  count  /  select_one",
-        "A recycled helper accounts for the fourth visit by three marbles.",
+        "Three helpers make four visits because one goes round again.",
     )
 
 
 def order():
-    heading(8, "Overlapping arrivals", "Why the order does not matter")
+    heading(9, "Overlapping arrivals", "Why the order does not matter")
     para(
         118,
-        "The table on page 7 followed one marble at a time. In a run with several helpers the second lever might turn while the first receives a fresh arrival. We must show that every such run ends, with exactly the same result.",
-        limit=160,
+        "So far we have allowed each trip to finish before the next begins. Several helpers may in fact be waiting at different levers at the same time. We need to know whether choosing one of these turns first could change the result.",
+        limit=164,
     )
     panel(179, 343)
     # Local diamond of two enabled levers.
@@ -555,7 +589,7 @@ def order():
     tag(275, 209, "TWO POSSIBLE CONTACTS")
     para(
         233,
-        "At different levers, turning i then j gives the same state z as turning j then i. Each consumes a marble already waiting there. If both are at one lever, the two helpers are interchangeable.",
+        "Both levers have a helper waiting. Since each turn uses its own helper and changes only its own lever, reversing the order leaves the same settings and the same counts at every port.",
         x=275,
         w=214,
         s=10.5,
@@ -564,24 +598,22 @@ def order():
     )
     cap(
         362,
-        "Fig. 8    A state specifies every lever orientation and the count at every port. Two distinct enabled moves can be completed in either order, including when their outgoing tracks meet.",
-        limit=396,
+        "Fig. 8    Each point represents the lever settings and the number of helpers at each port. Both orders lead from u to z. Two helpers at the same lever are interchangeable.",
+        limit=393,
     )
-    title(425, "Lemma 5    Every order finishes in the same number of contacts")
-    y = para(
-        449,
-        "Take the finite serial execution. An enabled contact must eventually occur there, since it stays enabled until used. Move its first occurrence to the front by exchanging adjacent contacts as in Fig. 8. The remaining execution is one step shorter. Induct on its length. This proves termination as well as agreement.",
+    title(424, "Lemma 5    Every order terminates in the same state")
+    paragraphs(
+        448,
+        "Consider a lever with a helper waiting. Any completed sequence of turns must use this lever eventually. In the sequence from Lemma 4, its first turn can be exchanged with each earlier turn by the argument in Fig. 8. We thus have a completion one step shorter after any possible first turn. Induction proves that every order finishes in the same state.",
+        "The last contact must deliver the chosen helper. A final left turn would leave its lever unrestored, while a final right turn would leave a helper waiting at the next port. Neither is possible in the completed state.",
+        gap=5,
+        limit=582,
     )
+    tag(L, 590, "COUNTING CONTACTS")
     para(
-        y + 4,
-        "Selection must come last. A final left turn would leave its lever unrestored. A final right turn would leave a marble awaiting the next contact. Only delivery into the selected outlet can complete the execution.",
-        limit=578,
-    )
-    tag(L, 596, "THE EXACT COST")
-    para(
-        619,
-        "Each extra lever doubles the number of trips. All but the last end in a left turn. Pair each left with a right and add one final delivery. For k levers the count is",
-        limit=655,
+        611,
+        "Each new lever doubles the number of trips. All but the last end with a left turn, and restoring the levers requires one right for every left. Including the final delivery to H, a selector with k levers therefore uses",
+        limit=660,
     )
     center(M, 670, "2(2ᵏ − 1) + 1 = 2ᵏ⁺¹ − 1     •     seven contacts in Fig. 7", "Symbols", 11.8, teal)
     lean(
@@ -591,60 +623,12 @@ def order():
     )
 
 
-def bound():
-    heading(9, "An obstruction", "Can waiting replace sorting?")
-    para(
-        118,
-        "Consider a finite room in which every piece has a fixed sequence of destinations, indexed by departure number. A lever alternates. A barrel with one spout always sends to the same place, however it chooses when and whom to release.",
-        limit=167,
-    )
-    title(200, "Proposition    The shared switch is impossible in this class")
-    para(
-        225,
-        "Assume the room conserves marbles and holds at most h after each call. Start two trials with the same inventory and tilts. Supply the same number of marbles at each input. Count only positive excesses of the first trial over the second.",
-        limit=275,
-    )
-    panel(294, 433)
-    for x, lab, count in [(65, "First trial", 7), (65, "Second trial", 4)]:
-        y = 328 if count == 7 else 365
-        text(x, y + 4, lab, "Bold", 10.4)
-        for j in range(count):
-            token(167 + 32 * j, y, "LR"[j % 2], gray if j < 4 else red, 10)
-    for j in range(4):
-        line(167 + j * 32, 340, 167 + j * 32, 352, gray, 0.9, (2, 2))
-    line(151, 389, 279, 389, gray)
-    center(215, 409, "Common prefix cancels", "Bold", 9.8, gray)
-    line(284, 389, 379, 389, red)
-    center(331, 409, "Three extra", "Bold", 9.8, red)
-    text(396, 331, "Two extra left", "Bold", 10.6, red)
-    text(396, 348, "One extra right", "Bold", 10.6, red)
-    cap(
-        452,
-        "Fig. 9    Cancel the shorter departure prefix at every piece. An extra departure can pay for at most one extra arrival. Merging routes can only decrease the sum of positive excesses.",
-        limit=484,
-    )
-    y = para(
-        511,
-        "Let D sum excess departures, I sum internal arrival excesses and X count the excess at the left exit. Fig. 9 gives the first inequality below. Conservation at each site gives the second, since a site can also spend stock the second run leaves there.",
-        limit=567,
-    )
-    center(M, 590, "X + I  ≤  D  ≤  h + I", "Symbols", 16, teal)
-    para(
-        619,
-        "Cancel I. Now compare repeated ST with repeated TS from zero. Each pair contributes one left exit in the first trial and none in the second. After h + 1 pairs this violates X ≤ h. A material sorter escapes the argument because its next destination depends on the marble.",
-        limit=681,
-    )
-    lean(
-        "Balance", "excess  /  no_shared", "The obstruction concerns this interface with no stray exits."
-    )
-
-
 def projection():
-    heading(10, "Composition", "Erase only the return trips")
+    heading(10, "Composition", "From one room to a network")
     para(
         118,
-        "The control may cross thousands of rooms before coming back to this one. How can we replace a switch at every address without having to study every combination of helpers in flight?",
-        limit=159,
+        "To describe a whole network we would like to use just the switch table on page 3. We therefore keep track of the control’s position and the value of every data lever, leaving out the positions of the returning helpers. We call this operation projection.",
+        limit=161,
     )
     panel(175, 369)
     # Draw a commuting square. The change in visible bits is the same in both rows.
@@ -663,44 +647,38 @@ def projection():
     center(M, 280, "Same exit, same bits", "Italic", 12.4, ink)
     cap(
         389,
-        "Fig. 10    An S call at the second bit, with time for the old helper to get home. Only four bits are drawn. The projection keeps the control position and every bit. It forgets the stage of each return.",
+        "Fig. 9    During a sense call at the second room, a helper happens to finish its return. The lower row shows what the switch table predicts from the four initial bits. Projecting the upper row gives the same result.",
         limit=425,
     )
-    title(451, "Lemma 6    Every completed call agrees with one ideal step")
-    y = para(
-        476,
-        "Keep the full state until the control leaves. Inactive helpers can finish returning without changing data. In the active room Lemmas 1 and 2 give the required bit and outlet. The outlet alone selects the next wire.",
-    )
-    y = para(
-        y + 4,
-        "For a batch, Lemmas 3–5 justify replacing the selector run by one delivery to H. Others are already committed to B. A later release must wait for all arrivals. The twelve-event count treats the entire selection as a single delivery.",
-    )
-    para(
-        y + 4,
-        "Induct on the number of calls. At a terminal neither description can move again. Thus any two valid implementations on the same wires agree at every checkpoint, even if their group sizes, orders and unfinished returns differ.",
-        limit=681,
+    title(441, "Lemma 6    Each call has the effect of one ideal step")
+    paragraphs(
+        465,
+        "In the room that receives the control, Lemmas 1 and 2 give both the exit and the new bit. Helpers still moving in other rooms can only finish their return trips, so every other data bit retains its value.",
+        "With several helpers, Lemmas 4 and 5 place all but one on their way to B by the time the chosen helper reaches H. The next release requires them all. The twelve contacts on page 6 count the entire selection as one delivery, however many individual turns it takes.",
+        "Since the exit determines the next track, the two descriptions agree on where the control goes next. Induction gives agreement after any number of calls, in every permitted order, up to and including a halt.",
+        limit=634,
     )
     cap(
-        660,
-        "Model assumptions    Deliveries are finite and lossless. Levers keep their settings. A full barrel empties and resets automatically. The schedule can change the order of enabled contacts only.",
-        limit=685,
+        652,
+        "We assume that the tracks deliver every marble in finite time, levers retain their settings, sorters separate the two materials and the barrel empties completely and resets automatically on each full load.",
+        limit=681,
     )
     lean(
         "OneBarrelNetwork",
         "project  /  agreement",
-        "The two descriptions agree on the whole store at each checkpoint.",
+        "Projection preserves the whole store at each checkpoint.",
     )
 
 
 def direct():
-    heading(11, "First proof   /   Direct compilation", "How a read becomes a write")
+    heading(11, "Direct construction", "Recovering the instruction")
     para(
         118,
-        "A deterministic binary Turing machine has a row of bits and a head in one of finitely many states. On reading a bit it either halts or writes a bit, moves one square and enters another state. Give each square the same circuit.",
-        limit=164,
+        "Return to the two states on page 2. We call each incoming path a caller and number the callers from zero. States A and B use callers 0 and 2, respectively. We reserve the intervening odd numbers for a second visit, whose purpose we will see on page 12.",
+        limit=165,
     )
     panel(181, 367)
-    tag(62, 202, "A    /    REMEMBER THE CALLER")
+    tag(62, 202, "IDEA A    /    REMEMBER THE CALLER")
     text(61, 231, "Caller 2", "Bold", 10.7, red)
     arrow((104, 228), (141, 228), c=red)
     token(157, 228, "2", red, 11)
@@ -708,103 +686,45 @@ def direct():
     center(205, 218, "Set flag", "Bold", 9.5, red)
     token(259, 228, "S", navy, 12)
     arrow((274, 228), (438, 228), (438, 270), (401, 270), c=red)
-    center(360, 217, "Read 1, leave 0", "Bold", 10.1, red)
+    center(360, 217, "Read 0, leave 1", "Bold", 10.1, red)
     for i, x in enumerate((383, 293, 203)):
         token(x, 270, str(i), teal if i == 2 else gray, 12)
         center(x, 295, "Hit" if i == 2 else "Miss", "Bold", 9.5)
         if i < 2:
             arrow((x - 15, 270), (x - 74, 270), c=red)
     arrow((188, 270), (151, 270), c=red)
-    right(142, 273, "Return (2, 1)", "Bold", 10.1, red)
+    right(142, 273, "Return (2, 0)", "Bold", 10.1, red)
     line(62, 307, 490, 307)
-    tag(62, 327, "B    /    CHOOSE THE WRITE")
-    text(62, 350, "Want 0?  Continue.", "Bold", 11.5, teal)
-    text(244, 350, "Want 1?  Visit again to restore it.", "Bold", 11.5, teal)
+    tag(62, 327, "IDEA B    /    CHOOSE THE WRITE")
+    text(62, 350, "Writing 1 takes one visit.", "Bold", 11.5, teal)
+    text(244, 350, "Writing 0 takes a second visit.", "Bold", 11.5, teal)
     cap(
         387,
-        "Fig. 11    The two ideas in one call. A shared inlet forgets the caller, so the caller leaves a flag. Reading changes the bit, so writing its complement is already done.",
-        limit=421,
+        "Fig. 10    On entering in state B, the control sets flag 2 and reads a zero. The zero outlet leads past flags 0 and 1 to the mark at flag 2. That exit identifies the instruction for state B on zero.",
+        limit=422,
     )
-    title(445, "Theorem 1    Each binary machine has a direct circuit")
-    y = para(
-        470,
-        "Each state has two numbered callers. The first sets its flag before all paths merge at S. The exit chooses a scan lane for the old bit. Test flags in order until the one set flag is found and cleared. The return wire now identifies both the caller and the symbol.",
-    )
-    y = para(
-        y + 4,
-        "Each flag has two copies, one per scan lane, made from ten shared switches in all. A miss restores a clear flag. A hit clears both copies. If the desired bit equals the old bit, the second caller makes a correcting visit. A halt always makes this correction.",
-    )
-    para(
-        y + 4,
-        "This gives a positive, finite path for each instruction. Strip off the first such path repeatedly. A terminal can only be the prescribed halt. Its label recovers the absolute head and state, and the data switches give the tape.",
-        limit=683,
+    title(445, "How the flags preserve both pieces of information")
+    paragraphs(
+        469,
+        "The control sets only the flag on its incoming path. After the merge, the two outlets of the shared data lever lead along separate tracks through the row of flags. We call these tracks lanes 0 and 1. The choice of lane records the value just read.",
+        "A flag has two copies of its mark, one for each lane. Through calls set both copies on the way in. On the way out, a sense call tests the copy on the chosen lane. A miss restores the clear bit and continues on the same lane. On a hit, the test itself clears the mark, and the circuit clears the other copy too.",
+        "On lane 0, a hit at flag 0 can now lead right, while a hit at flag 2 can lead left after restoring the zero. In either case the flags are ready for reuse.",
+        limit=678,
     )
     cap(
-        661,
-        "For n states, two flags per state and one data room give 20n + 1 rooms per square. Each correction returns on the opposite lane, so the wire can recover the original instruction.",
-        limit=682,
-    )
-    lean(
-        "OneBarrelBatch", "Group.direct", "Appendix A follows a complete query through a ten-room flag."
-    )
-
-
-def fixed():
-    heading(12, "Second proof   /   A stored program", "One line for every program")
-    para(
-        118,
-        "The direct circuit builds the program into the wires. Can we leave every connection in place and change the program simply by setting switches? The second construction does exactly that.",
-        limit=160,
-    )
-    panel(177, 340)
-    tag(61, 199, "THE FIXED INTERPRETER")
-    for i, ch in enumerate(WINDOW):
-        x = 86 + 42 * i
-        c = teal if i < 5 else red
-        box(x - 18, 244, 36, 37, white, 2, stroke=c)
-        center(x, 267, ch, "Mono", 15, c)
-        center(x, 301, str(i - 5), "Mono", 9.5, gray)
-    for x, t, c in [(169, "Program book", teal), (381, "Input", red)]:
-        center(x, 229, t, "Bold", 10.8, c)
-    arrow((296, 203), (296, 238), c=red)
-    center(276, 325, "Head at 0     /     Same inlet for every program", "Mono", 9.4)
-    cap(
-        360,
-        "Fig. 12    The actual inscription for the first writer on page 13. The program ends at −1 and the data start at zero. Each four-symbol square has 1,666 rooms. Blank squares repeat in both directions.",
-        limit=397,
-    )
-    title(427, "Theorem 2    A fixed extensible line is universal")
-    y = para(
-        453,
-        "Assume the component laws and finite, lossless delivery along fixed tracks. Choose a suitable helper count once. For every deterministic binary machine and every finitely supported input there is a finite inscription on this one line. Under every allowed schedule it halts exactly when the machine halts.",
-    )
-    y = para(
-        y + 4,
-        "The companion proof first encodes the two sides of the tape by two binary integers. A tag system deletes two letters and appends a word chosen by the first. It simulates each source move. Minsky’s seven-state, four-symbol machine reads the tag rules from the book. Its 28 cases are verified on the same repeated circuit.",
-    )
-    para(
-        y + 4,
-        "Lemma 6 transports each call. At halt the decoder recovers the source state, scanned symbol and tape relative to the head. In the other direction every halt reflects a source halt. A divergent source supplies arbitrarily long runs.",
+        647,
+        "Setting the flag costs 18 room calls, reading the data costs one, each miss costs ten and the hit costs six. Caller i therefore uses 25 + 10i calls. In Fig. 10 the total is 45.",
         limit=681,
     )
-    cap(
-        658,
-        "Every finite prefix fits a sufficiently wide strip. All wider strips reproduce it. Running off either edge is a distinct outcome, and neither overflow can be mistaken for a halt.",
-        limit=684,
-    )
-    lean(
-        "OneBarrelBatch",
-        "Group.universal",
-        "Appendix B follows a tag program through the seven-state machine.",
-    )
+    lean("Dispatch", "circuit", "Appendix A traces the internal wiring of a flag.")
 
 
-def evidence():
-    heading(13, "Worked examples", "Read the tape after the halt")
+def writers():
+    heading(12, "Direct construction", "How a read becomes a write")
     para(
         118,
-        "Begin with an all-zero tape. Write a one at the origin, move right, write a chosen bit and return to halt over the one. Which of the two writers takes longer?",
-        limit=161,
+        "Starting on a tape of zeros, A writes a one and moves right into state B. A single read performs this write. In B the machine should keep the zero and move left, so the circuit needs a second visit. On finding the one again in B, the machine halts.",
+        limit=162,
     )
     panel(173, 310)
     for row, b in enumerate((0, 1)):
@@ -821,38 +741,141 @@ def evidence():
         right(484, y + 4, WRITERS[row] + " calls", "Title", 13, teal)
     cap(
         328,
-        "Fig. 13    Direct compilation. The dark orange border marks the head. Changing zero to one saves a visit. The 55-call difference comes entirely from that omitted correction.",
-        limit=361,
+        "Fig. 11    The lower program writes a one in state B. It needs no correction by caller 3, saving 25 + 10 × 3 = 55 room calls. The outline marks the head.",
+        limit=369,
     )
-    title(388, "A second experiment keeps the wiring fixed")
+    title(390, "Theorem 1    Every binary machine has a direct circuit")
+    paragraphs(
+        414,
+        "In a deterministic binary Turing machine, the current state and scanned bit determine the instruction. Unless the machine halts, it writes a bit, moves left or right by one square and enters the specified state. Number the n states from zero. At each square, caller 2q reads for state q. If the instruction changes the bit, the write is complete and the return wire leads to the first caller for the next state at the neighbouring square.",
+        "To keep the original bit, we first send the control through caller 2q + 1 at the same square. This restores the bit. Since the second lane reports the opposite of the first, its wire can still identify the instruction. A halt also restores the bit before sending the control to an exit labelled with the current position and state.",
+        "Each flag needs two copies of its mark and eight temporary bits, giving ten rooms per flag and 20n + 1 per square with the data room. Every instruction takes a positive, finite number of calls and restores the flags. By induction the circuit follows the machine step by step, reaching a terminal exactly on a halt and leaving the tape in the data levers.",
+        limit=679,
+    )
+    lean("OneBarrelBatch", "Group.direct", "The program determines the connections between callers.")
+
+
+def fixed():
+    heading(13, "Stored programs", "One circuit for every program")
     para(
-        412,
-        "Here the inscription is a small hand-written tag program. Identity copies its input bit, and negation reverses it. All four runs use the same 393-square strip, launch point and decoder. The last column counts unfinished helper contacts.",
-        limit=464,
+        118,
+        "Changing the program in Fig. 11 required changing a connection. To choose a program simply by setting levers, we use a fixed machine called an interpreter. Part of its tape contains a description of the rules it should follow on the remaining data.",
+        limit=165,
+    )
+    panel(177, 340)
+    tag(61, 199, "THE FIXED INTERPRETER")
+    for i, ch in enumerate(WINDOW):
+        x = 86 + 42 * i
+        c = teal if i < 5 else red
+        box(x - 18, 244, 36, 37, white, 2, stroke=c)
+        center(x, 267, ch, "Mono", 15, c)
+        center(x, 301, str(i - 5), "Mono", 9.5, gray)
+    for x, t, c in [(169, "Program book", teal), (381, "Input", red)]:
+        center(x, 229, t, "Bold", 10.8, c)
+    arrow((296, 203), (296, 238), c=red)
+    center(276, 325, "Head at 0     /     Same inlet for every program", "Mono", 9.4)
+    cap(
+        360,
+        "Fig. 12    The ten squares around the starting point for the first program in Fig. 11. Negative addresses hold the book of rules. The encoded input begins at square 0, where the control always enters at port 13.",
+        limit=402,
+    )
+    title(420, "Theorem 2    A fixed extensible line is universal")
+    paragraphs(
+        445,
+        "For any positive helper count satisfying the release law, one fixed line of rooms suffices for every deterministic binary machine and finite input. A finite inscription on the otherwise blank line determines both. Under every permitted schedule the control halts exactly when the simulated machine halts.",
+        "To obtain the book, we use the Cocke–Minsky construction. It encodes the tape on either side of the head as two integers and translates each instruction into operations on a word. Such a program is called a tag system. Each step deletes the first two letters and appends a word chosen by the first letter.",
+        "Minsky’s interpreter [1] reads these rules. In each square of 1,666 rooms, the inlet identifies one of seven states and the lever settings encode one of four symbols. The companion proof checks the written symbol and the next inlet or halt exit in all 28 cases. Lemma 6 transfers these runs to the rooms. At halt we recover the state, scanned bit and tape relative to the head. If the machine never halts, the circuit runs indefinitely.",
+        limit=680,
+    )
+    lean(
+        "OneBarrelBatch", "Group.universal", "Appendix B follows a tag program through the interpreter."
+    )
+
+
+def evidence():
+    heading(14, "Worked examples", "How much track does a run need?")
+    paragraphs(
+        118,
+        "A finite part of a run visits only finitely many squares. A strip containing the initial inscription and those squares therefore suffices, and every wider strip reproduces the same computation. By Lemma 6 the choice of width is independent of the order in which the marbles reach each part.",
+        "For example, we ran two small tag programs on a simulated strip of 393 squares. Identity copies its input bit, while negation reverses it. All four trials used the same 654,738 rooms, launch point and decoder, with one helper per room.",
+        limit=273,
     )
     table(
-        490,
+        296,
         [56, 150, 213, 284, 406],
         [("Program", "Input", "Output", "Room calls", "Pending"), *TRIALS],
         ht=21,
     )
-    para(
-        626,
-        f"At the halt of the second run, {TRIALS[1][-1]} contacts remain. All of them return helpers. None can change the answer. The replay compares the full tape, position and control state, then checks the accounting identity on page 5.",
-        limit=681,
+    cap(
+        428,
+        "The last column counts the contacts still needed to bring every helper home when the control halts. The replay uses one schedule that postpones work in idle rooms.",
+        limit=461,
+    )
+    title(494, "What remains to be done at a halt?")
+    paragraphs(
+        519,
+        f"In the second trial the decoder reports a one while {TRIALS[1][-1]} contacts are still pending. Lemma 2 explains why we can already read the answer. All the remaining contacts belong to return trips, so none can alter the tape. The replay checks the entire tape, head position and control state against the interpreter.",
+        "With N rooms and m helpers per room, a strip contains 1 + Nm marbles. If the computation needs a square beyond either end, the control reaches an overflow exit on that side. We can always make a strip wide enough for a specified finite run, but no single finite width suffices for every program and input.",
+        limit=680,
     )
     footer(
         "one-barrel/results.txt",
         "results.txt",
-        "Discrete replays with one helper per room. Pending work varies with the schedule.",
+        "The final store is independent of the schedule. Pending work can vary.",
     )
 
 
-def stock():
-    heading(14, "The commercial question", "What would settle the VTech case?")
+def bound():
+    heading(15, "Choosing the parts", "Can waiting replace sorting?")
     para(
         118,
-        "The green lever motivated the problem. The other parts are candidates. A magnetic pickup is useful only if both kinds of marble can continue on separate, repeatable routes. A tipping barrel must also know when to wait.",
+        "Could a network of ordinary levers and barrels do the work of a material sorter? A lever always alternates, while a barrel with one spout sends every marble the same way. In both cases, knowing how many marbles have left the part tells us where the next one will go.",
+        limit=174,
+    )
+    title(200, "Proposition    Such a room cannot implement S and T")
+    para(
+        225,
+        "Suppose a finite room conserves marbles and retains at most h between calls. Compare two trials from the same initial conditions with equal counts at each inlet. At each part, count only the excess of the first trial over the second, taking zero if the second count is larger.",
+        limit=277,
+    )
+    panel(294, 433)
+    for x, lab, count in [(65, "First trial", 7), (65, "Second trial", 4)]:
+        y = 328 if count == 7 else 365
+        text(x, y + 4, lab, "Bold", 10.4)
+        for j in range(count):
+            token(167 + 32 * j, y, "LR"[j % 2], gray if j < 4 else red, 10)
+    for j in range(4):
+        line(167 + j * 32, 340, 167 + j * 32, 352, gray, 0.9, (2, 2))
+    line(151, 389, 279, 389, gray)
+    center(215, 409, "Common prefix cancels", "Bold", 9.8, gray)
+    line(284, 389, 379, 389, red)
+    center(331, 409, "Three extra", "Bold", 9.8, red)
+    text(396, 331, "Two extra left", "Bold", 10.6, red)
+    text(396, 348, "One extra right", "Bold", 10.6, red)
+    cap(
+        452,
+        "Fig. 13    The first four departures from this lever agree in both trials. Only the three remaining departures can contribute to an excess of arrivals farther along the tracks.",
+        limit=487,
+    )
+    para(
+        500,
+        "Let D be the total excess of departures, I the total excess of internal arrivals and X the excess at the left exit. Each extra departure contributes at most one arrival. Conversely, any extra departures beyond the extra arrivals must come from marbles that the second trial leaves behind. Thus",
+        limit=566,
+    )
+    center(M, 590, "X + I  ≤  D  ≤  h + I", "Symbols", 16, teal)
+    para(
+        616,
+        "Cancelling I gives X ≤ h. Yet starting from zero, ST gives one left exit and TS gives none, and both restore zero. Repeating each pair h + 1 times contradicts the bound. A sorter avoids the argument because the material of the arriving marble can change its destination.",
+        limit=681,
+    )
+    lean("Balance", "excess  /  no_shared", "The interface allows only the prescribed control exits.")
+
+
+def stock():
+    heading(16, "The VTech question", "What would the parts have to do?")
+    para(
+        118,
+        "The VTech design would use a metal-core control and ordinary helpers. The barrel M-18 could bring them together, and the magnetic zipline M-56 might separate them again [5–7]. Each part would have to work repeatedly in a closed circuit.",
         limit=166,
     )
     panel(181, 336)
@@ -877,24 +900,24 @@ def stock():
     center(392, 223, "Common feed", "Sans", 10.1, ink)
     cap(
         354,
-        "Fig. 14    Proposed tests with standard joints. Dashed paths are hypotheses. In configuration 6 of set 5716 a track under the cable suggests a possible catcher for the ordinary marble.",
-        limit=394,
+        "Fig. 14    The dashed routes are conjectural. In configuration 6 of set 5716 a track below the cable suggests a way to catch the ordinary marble while the zipline carries the metal-core marble.",
+        limit=392,
     )
     for y, label, t in [
         (
             420,
             "1   Can the barrel make both meetings?",
-            "Use a stock metal-core control and ordinary helpers. Pause after each arrival. Try the control in every position in the stream, twice in succession. Record any early tip, incomplete discharge or failure to reset. A control that tips B alone can get out before D turns.",
+            "An early release could let the control leave before the helper turns D. For the chosen group size, the barrel must hold every partial load, empty completely when full and reset. Testing two consecutive loads with the control in every arrival position would expose failures of this rule.",
         ),
         (
             517,
-            "2   Can a mixed burst be separated?",
-            "From the same feed, trace each material through the zipline assembly. Test a full discharge in both orders. A lost helper, missed pickup, manual reset or rejoined output defeats this use of the part.",
+            "2   Does the zipline provide two usable exits?",
+            "Both materials must reach separate tracks from a common feed, even during a mixed discharge. A successful pickup of an isolated marble tells us little about whether the next marble will be caught or whether the device is ready to be used again.",
         ),
         (
             599,
-            "3   Can a room be used again?",
-            "Verify alternation with both materials. Close all lifts, merges and returns. Try ST, TS and TT from identical tilts. Require the original control at the correct exit, no human reset and all helpers retained. Then demonstrate a repeatable connection to neighbouring rooms.",
+            "3   Can the room be used again?",
+            "The lever must alternate with either material. With lifts and returns connected, ST and TS test the shared bit, while TT tests immediate reuse. Each sequence must return the same control and retain every helper without intervention. Adjacent rooms must also connect using standard joints.",
         ),
     ]:
         text(L, y, label, "Title", 12.6)
@@ -911,18 +934,27 @@ def flag():
     sys.path.insert(0, str(ROOT.parent / "universality"))
     import flag_audit
 
-    initial, wires, _, ask = flag_audit.parse(ROOT.parent / "universality" / "Flag.lean")
-    route, target, restored = flag_audit.trace(wires, ask[1], initial[1])
-    assert (target, restored) == (3336, initial[0])
-    assert route == [2, 5, 6, 1, 7, 4]
-    heading(15, "Appendix A   /   The direct circuit", "Follow a flag for six calls")
+    initial, wires, send, ask = flag_audit.parse(ROOT.parent / "universality" / "Flag.lean")
+    route, target, restored = flag_audit.trace(wires, ask[0], initial[1])
+    assert (target, restored) == (3335, initial[0])
+    assert route == [0, 13, 14, 3, 15, 12]
+    # The same query accounts for the extra traversal in the first writer.
+    set_path, _, _ = flag_audit.trace(wires, send, initial[0])
+    miss, _, _ = flag_audit.trace(wires, ask[0], initial[0])
+    assert (len(set_path), len(miss), len(route)) == (18, 10, 6)
+    visit = len(set_path) + 1 + len(route)
+    costs = [visit + i * len(miss) for i in range(4)]
+    first, _, read, restore = costs
+    halt = read + restore
+    assert [int(WRITERS[bit]) for bit in (0, 1)] == [first + read + restore + halt, first + read + halt]
+    heading(17, "Appendix A   /   Direct construction", "A flag query in six calls")
     para(
         118,
-        "How does the marked caller find its way out of the scan on page 11? Follow a query on lane 1 of a set flag. Rooms 0 and 1 hold its two copies. Rooms 2 through 9 are temporary memory, initially all ones.",
-        limit=160,
+        "In Fig. 10 the control reaches flag 2 on lane 0, having passed two clear flags. Here we look inside flag 2. It consists of ten rooms of its own, numbered 0 to 9. The first two contain copies of the mark, and the other eight hold temporary bits initially set to one.",
+        limit=162,
     )
     panel(180, 319)
-    tag(63, 204, "INLET PORTS IN ORDER     /     QUERY ON LANE 1")
+    tag(63, 204, "INLET PORTS IN ORDER     /     QUERY ON LANE 0")
     bits = initial[1].copy()
     rows = [("Port", "Room", "Call", "Bit before", "Bit after", "Next port")]
     for i, port in enumerate(route):
@@ -936,34 +968,33 @@ def flag():
         token(x, 251, str(port), red if through else teal, 14)
         center(x, 287, name, "Bold", 11, red if through else teal)
         arrow((x + 18, 251), (x + 45, 251), c=gray, th=1.15)
-    text(458, 254, "Hit 1", "Bold", 10.5, red)
+    text(458, 254, "Hit 0", "Bold", 10.5, red)
     assert bits == restored
     cap(
         337,
-        "Fig. 15    These are the ports in Flag.lean. At room i, port 2i is S and port 2i + 1 is T. Every visit changes a bit. The last S takes the left outlet, wired here to the lane-1 hit signal.",
-        limit=374,
+        "Fig. 15    At room i the sense entrance has port number 2i and the through entrance has number 2i + 1. Reading the next port in each row of the table gives the starting point of the following row.",
+        limit=381,
     )
     table(400, [53, 111, 177, 242, 333, 424], rows, ht=22, sz=10.6)
-    title(580, "How to read the trace")
+    title(573, "Why the query clears both copies")
     para(
-        605,
-        "The first visit clears room 1. The fourth clears room 0. The two intervening visits turn off rooms 2 and 3, which the last two visits restore in reverse order. The other six rooms were never touched. The flag is clear, all temporary bits are ready, and the lane still carries the symbol the caller read.",
-        limit=680,
+        599,
+        "The first call clears the mark for lane 0. To clear the other copy without losing the lane, the circuit uses rooms 6 and 7 to route the control through room 1 and back. The return trip restores the two temporary bits in reverse order, leaving the other six untouched. The last sense call takes the left outlet of room 6, which leads to port 3335, the signal for a hit on lane 0.",
+        limit=681,
     )
     lean(
         "Flag",
         "flagGraph  /  ask_ok",
-        "The diagram is generated from the same outlet triples checked by Lean.",
+        "The diagram follows the three exits per room specified in Lean.",
     )
 
 
 def tags():
-    """Use the same three-rule book as the independent fixed-line replay."""
-    heading(16, "Appendix B   /   The fixed interpreter", "Follow a program for two deletions")
+    heading(18, "Appendix B   /   Stored programs", "How the interpreter runs a tag rule")
     para(
         118,
-        "Here is Minsky’s small tag example. Look at the first letter of a word, remove its first two letters, then append the word prescribed by that first letter. If the first letter is the halt symbol, stop before deleting anything.",
-        limit=163,
+        "In this example from Minsky [1], a word is made up of the three letters 1, 2 and 3. The first letter determines what to append after deleting the first two letters. When a 3 reaches the front, the program halts before making another deletion.",
+        limit=166,
     )
     panel(182, 391)
     tag(62, 205, "RULES")
@@ -986,21 +1017,18 @@ def tags():
             arrow((259, y + 15), (259, y + 24), (169, y + 24), (169, y + 38), c=teal, th=1.2, head=4)
             text(312, y + 4, "Delete two, append 2 3", "Bold", 10.6, ink)
         else:
-            text(312, y + 4, "First letter 3. Halt.", "Bold", 10.6, red)
+            text(312, y + 4, "Rule 3 ends the run", "Bold", 10.6, red)
     cap(
         409,
-        "Fig. 16    We write 1, 2 and 3 for the three letters. Each green arrow follows the letter that survives a deletion. The copied program and input are reproduced in the verification log.",
-        limit=447,
+        "Fig. 16    The green arrows follow the letter that survives each deletion. Both steps apply the rule for 2. The 3 appended in the first step reaches the front in the second, which explains why the program stops there.",
+        limit=452,
     )
-    title(472, "What moves on the board?")
-    y = para(
-        497,
-        "The tag word is written in runs of the symbol y with A as separator. In the book used here, letter 2 has code yy. The input 2 2 2 therefore occupies eight squares. This small replay begins in Minsky’s state 2 on the encoded data, partway through the general simulation.",
-    )
-    para(
-        y + 3,
-        "The first deletion takes 390 table moves. The second ends at move 932. Reaching the actual halt takes 1,929 moves and 2,073,948 room calls. These are three levels of the same computation. The two deletions describe the program. The table and the rooms explain how it runs.",
-        limit=676,
+    title(475, "How much work does a deletion require?")
+    paragraphs(
+        501,
+        "The interpreter represents each letter by a run of the symbol y, separating consecutive runs with A. Here the code for 2 is yy, so the initial word occupies eight squares as yyAyyAyy. We begin the replay in state 2 of Minsky’s machine, with the head on the encoded data.",
+        "The first deletion takes 390 moves of the seven-state machine, and the second finishes at move 932. Although the first letter is now 3, the interpreter still has to recognise the halt rule. It reaches the halt after 1,929 moves in all. Following the wires that implement these moves gives a total of 2,073,948 room calls.",
+        limit=679,
     )
     footer(
         "universality/verification.log",
@@ -1010,10 +1038,10 @@ def tags():
 
 
 def sources():
-    heading(17, "Notes and sources", "Where to check the argument")
+    heading(19, "Notes and sources", "Where to check the argument")
     para(
         118,
-        "Both compiler proofs use the local theorem on page 4 through the projection on page 10. As in Pitt’s treatment of Turing Tumble [2], universality refers to an extensible idealization. The stock question remains separate.",
+        "Both constructions use the local result on page 5 through the projection on page 10. As in Pitt’s analysis of Turing Tumble [2], the universality claim concerns an extensible model. The proposed tests on page 16 address the physical assumptions.",
         limit=167,
     )
     tag(L, 185, "PROOF MAP     /     SELECT A DECLARATION TO OPEN THE SOURCE")
@@ -1038,7 +1066,7 @@ def sources():
     title(392, "Verification")
     para(
         416,
-        "The Lean audit checks 268 declarations. The local theorem uses no axioms. Python independently enumerates 560 histories, then explores 336,414 states with one to twelve helpers. An early release one helper short permits a wrong exit at every size.",
+        "The Lean audit checks 268 declarations, including the axiom-free local theorem. An independent enumeration covers 560 histories. A further search explores 336,414 states with one to twelve helpers and finds a wrong exit at every size if the barrel can tip one helper short.",
         s=10.7,
         lead=15.3,
         limit=469,
@@ -1100,6 +1128,7 @@ def sources():
 if __name__ == "__main__":
     for write_page in (
         cover,
+        introduction,
         bit,
         room,
         causal,
@@ -1107,11 +1136,12 @@ if __name__ == "__main__":
         loads,
         selector,
         order,
-        bound,
         projection,
         direct,
+        writers,
         fixed,
         evidence,
+        bound,
         stock,
         flag,
         tags,

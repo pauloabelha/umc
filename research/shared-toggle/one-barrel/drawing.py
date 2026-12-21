@@ -38,7 +38,7 @@ pdf = canvas.Canvas(str(ROOT / "Two-Meetings.pdf"), pagesize=(W, H), invariant=T
 pdf.setTitle("Two Meetings | One-inlet levers and universal marble computation")
 pdf.setAuthor("Universal Marble Computer project")
 pdf.setSubject("A conditional construction for VTech Marble Rush, verified in Lean 4")
-pdf.setCreator("UMC · Two Meetings, second edition")
+pdf.setCreator("UMC · Two Meetings, third edition")
 pages = []
 links = []
 

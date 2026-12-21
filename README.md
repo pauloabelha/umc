@@ -43,16 +43,17 @@ travelling marble flips the lever. On the other, a resident helper
 flips it while the traveller waits. [Lean verifies the construction](research/shared-toggle/relay/README.md)
 for ideal tipping barrels and material sorters, including batches of helpers.
 
-**[Two Meetings, second edition](research/shared-toggle/one-barrel/Two-Meetings.pdf)**
-follows two marbles to the same barrel. Lean verifies the order of
-events on every through call. The barrel releases, the helper flips
-the data lever exactly once, and only then can the barrel release again.
-One worked example traces a second call that starts while the helper
-is still returning from the first.
-[Lean covers both universal constructions](research/shared-toggle/one-barrel/README.md)
-with one barrel and three material sorters per site. A counting argument
-also explains why ordinary alternators and single-spout barrels alone
-cannot implement this reusable switch in a finite room.
+**[Two Meetings, third edition](research/shared-toggle/one-barrel/Two-Meetings.pdf)**
+begins with a machine that must sometimes move left and sometimes move
+right after reading a zero. How can it tell which instruction to follow
+when the tracks merge at a lever with a single entrance? The paper
+develops the switch needed to solve this problem, then follows the same
+example through two constructions of a computer.
+[The Lean proofs](research/shared-toggle/one-barrel/README.md) assume
+a barrel that releases only a full group and three reliable material
+sorters per room. The paper also explains why an arrangement of ordinary
+alternating levers and single-spout barrels cannot implement this same
+reusable switch in a finite room.
 
 **Universality of stock Marble Rush remains open.**
 
