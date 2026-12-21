@@ -1,0 +1,10 @@
+38c8ae2a13d1c698e7af2f35d6e6756edafb7a075172dd56b694645b8295f107  PROTOCOL.md
+426785a499b852c29f5a27711dfc0cf20d533b402db2185cd2c629ca54cc0c0c  append.mjs
+6fe6480f785a1b5161ff7bee99882abf788257084027f3ae79d9e372dcebac0b  stage.sh
+15dc9bcfadfe7eeddbbd7b30722ef0f6dd2f97bb810c386e7bcdb4072a316765  static.py
+97c0a5b7c0b69714efe45163120f0ee9c99e4e82f9125168103546e61f167df2  static.sh
+b9d72af0e761305ae763cfb774ebbf7bc5736278bbe555aeefa5730082246678  ../read-blind-powered/mount.mjs
+bef7281201222f7bc26351713dfa795f8a0a4b608c84aac9f1d05f8e19384043  ../read-blind-powered/prepare.py
+302b1002d3bc5a1f5ad2a507420da2219fb825ed2b253704526cc0ec7390dbda  ../read-blind-powered/screen.py
+17f492cec89fd81edb402d6805eb12f86bf0581a7ec6a97564b199dd95719dee  ../read-blind-powered-crop/route.mjs
+1c924182c500659926c57cc27c814e6f69ebf0ddfe1b7d67223a57eb7eb2598e  ../mirrored-return/receipts.json
