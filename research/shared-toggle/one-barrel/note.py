@@ -1,4 +1,4 @@
-"""Render the vector diagrams and compile the fourth edition of Two Meetings."""
+"""Render the vector diagrams and compile the fifth edition of Universal Computation in a Marble Run."""
 
 import re
 import sys
@@ -456,7 +456,6 @@ def trials():
 
 def flag():
     """A worked query computed from the ten triples in the actual Lean flag."""
-    sys.path.insert(0, str(ROOT.parent / "universality"))
     import flag_audit
 
     initial, wires, send, ask = flag_audit.parse(ROOT.parent / "universality" / "Flag.lean")
@@ -561,6 +560,59 @@ PLATES = [
 ]
 
 
+def check_bridge():
+    """Check the bank sizes from the table, then replay both paths on the literal wires."""
+    import audit
+
+    # The high write must remember whether a low write still lies ahead.
+    assert audit.SYMBOLS == "0y1A"
+    high, low = set(), set()
+    for symbol, commands in audit.PRINTED.items():
+        for command in commands:
+            if command == "HALT":
+                continue
+            target = command[1:]
+            change = audit.SYMBOLS.index(symbol) ^ audit.SYMBOLS.index(command[0])
+            if change & 2:
+                high.add((target, bool(change & 1)))
+            if change & 1:
+                low.add(target)
+    assert high == {("L3", True), ("R2", True), ("R6", False)}
+    assert low == {"L1", "L3", "L4", "R2", "R5", "R6", "R7"}
+
+    def size(readers, writes):
+        return 2 * readers * ((readers - 1) + 2 * readers + len(writes))
+
+    wires, banks, entries, _ = audit.parse(audit.locate(None))
+    split = size(7, high)
+    assert (split, size(14, low)) == (322, 1344)
+    assert split + size(14, low) == len(wires) == 1666
+    columns = list(zip(*banks))
+    assert columns[:split].count((0, 0, 1, 1)) == 14
+    assert columns[split:].count((0, 1, 0, 1)) == 28
+    assert columns.count((1, 1, 1, 1)) == 1624
+
+    # At every checkpoint compare all room bits, including all auxiliaries.
+    ready = dict(zip(audit.SYMBOLS, banks))
+
+    def follow(port, phases):
+        bits = ready["A"].copy()
+        for calls, high_bank, symbol, destination in phases:
+            for _ in range(calls):
+                assert 0 <= port < audit.BOUNDARY
+                assert (port // 2 < split) == high_bank
+                port = audit.advance(wires, bits, port)[-1]
+            assert bits == ready[symbol] and port == destination
+
+    assert (entries[1], entries[6]) == (45, 13)
+    assert (audit.EXITS[3339 - audit.BOUNDARY], audit.EXITS[3337 - audit.BOUNDARY]) == ("R6", "R2")
+    follow(entries[1], [(264, True, "A", 693), (652, False, "A", 89), (154, True, "y", 3339)])
+    follow(
+        entries[6],
+        [(264, True, "A", 673), (652, False, "A", 21), (154, True, "y", 689), (364, False, "0", 3337)],
+    )
+
+
 def check_sources(source):
     """Catch a moved source file or a renamed theorem before publication."""
     for target in re.findall(r'#link\s*\(root\s*\+\s*"([^"]+)"', source):
@@ -578,6 +630,8 @@ def check_sources(source):
 
 
 def main():
+    sys.path.insert(0, str(ROOT.parent / "universality"))
+    check_bridge()
     with TemporaryDirectory() as directory:
         draft = Path(directory)
         paper = draft / "paper.typ"

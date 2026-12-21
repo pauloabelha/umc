@@ -46,7 +46,7 @@ for ideal tipping barrels and material sorters, including batches of helpers.
 **[Universal computation in a marble run](research/shared-toggle/one-barrel/Two-Meetings.pdf)**
 asks whether we can still choose the program once every track has been
 laid. Three programs start at the same point with the same blank input.
-Two leave different answers and the third runs forever. The fourth edition
+Two leave different answers and the third runs forever. The [fifth edition](research/shared-toggle/one-barrel/Manuscript.md)
 develops the proof from a simpler question. Can a binary counter count
 backwards as well as forwards and still signal overflow?
 [The counter proof](research/shared-toggle/one-barrel/Counter.lean)

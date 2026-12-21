@@ -1,6 +1,6 @@
 # Universal computation in a marble run
 
-[Fourth edition (PDF)](Two-Meetings.pdf) · [Manuscript](paper.typ) · [Lean](../universality/OneBarrelBatch.lean) · [Replay log](results.txt) · [Stock evidence](../STOCK.md)
+[Fifth edition (PDF)](Two-Meetings.pdf) · [Section-by-section manuscript](Manuscript.md) · [Source](paper.typ) · [Lean](../universality/OneBarrelBatch.lean) · [Replay log](results.txt) · [Stock evidence](../STOCK.md)
 
 **What has been proved.** Given the component laws below, one fixed,
 extensible line of rooms simulates any deterministic binary Turing
@@ -13,28 +13,32 @@ the program into the wiring. Both results are in Lean.
 and their connections? The drawings suggest two experiments. Neither
 the proofs nor the replays establish how the pieces behave on a table.
 
-## A guide to the fourth edition
+## A guide to the fifth edition
 
-* [Pages 1–2](Two-Meetings.pdf#page=1) ask what it means to program a
-  marble run after the tracks have been laid. The main theorem specifies
-  the starting point, halting behaviour and output of one fixed interpreter.
-* [Pages 3–5](Two-Meetings.pdf#page=3) turn a three-bit counter into a
-  test of shared memory. Reversing two requests can change the number
-  of overflows by more than the entire stock of marbles in the device.
-* [Pages 6–8](Two-Meetings.pdf#page=6) use two kinds of marble and two
-  releases of a single barrel to implement a shared bit. The next caller
-  can arrive while the helper is still on its way home.
-* [Pages 9–11](Two-Meetings.pdf#page=9) prove the counter construction
-  for any positive bit width, then build a circuit for an arbitrary
-  binary Turing machine. Two programs from the introduction reappear
-  as circuits whose costs differ by 55 room calls.
-* [Pages 12–14](Two-Meetings.pdf#page=12) fix the wiring by compiling a
-  single interpreter, prove the main theorem and return to all three
-  opening programs. Five smaller replays test the interpreter directly.
-* [Pages 15–17](Two-Meetings.pdf#page=15) generalise the construction
-  to more helpers and identify the outstanding tests for unmodified parts.
-* [Pages 18–19](Two-Meetings.pdf#page=18) give the complete return flag,
-  a six-call query and links from the argument to its Lean sources.
+* [The puzzle and the theorem, pp. 1–2](Two-Meetings.pdf#page=1).
+  Three programs run on the same circuit. A bell and a window cannot
+  distinguish the two halting programs. What must a complete reader recover?
+* [One lever and a counter, pp. 3–4](Two-Meetings.pdf#page=3).
+  Starting from five, the settings after the first turn are identical for
+  addition and subtraction. Only one of the two operations is finished.
+* [The obstruction, pp. 4–5](Two-Meetings.pdf#page=4).
+  Reversing pairs of requests can change the required number of
+  overflows by more than the retained stock of marbles.
+* [Two meetings, pp. 6–9](Two-Meetings.pdf#page=6).
+  The control can leave before the helper gets home. A potential
+  accounts for the remaining work and a projection explains immediate reuse.
+* [The counter and direct simulation, pp. 10–13](Two-Meetings.pdf#page=10).
+  A pair of rooms keeps track of which operation was requested.
+  The same pair explains all eight auxiliaries in a return flag.
+* [The fixed interpreter, pp. 14–18](Two-Meetings.pdf#page=14).
+  The argument derives the 1,666-room layout, compares two paths at
+  call 1,070 and decodes the two answers from the opening puzzle.
+* [Larger loads and proposed tests, pp. 19–22](Two-Meetings.pdf#page=19).
+  A binary chain selects one helper regardless of contact order.
+  The final experiment asks what unmodified parts would have to do.
+* [Appendices, pp. 23–24](Two-Meetings.pdf#page=23).
+  A six-call query through the literal flag wiring and a guide to
+  the Lean declarations.
 
 ## The switch
 
@@ -98,7 +102,7 @@ Let $d$ be 2 at X, 1 at H and 0 at B. If the control leaves after $n$
 events, then $n+d_{end}=c+d_{start}$ with $c$ from the table. For
 immediate reuse, the internal terms cancel. Two consecutive T calls
 can take 10 and 14 events. The helper left at X by the first call
-accounts for the extra two in the second. [Fig. 10](Two-Meetings.pdf#page=8) is generated from
+accounts for the extra two in the second. [Fig. 10](Two-Meetings.pdf#page=9) is generated from
 these histories.
 
 ## When two marbles are too light
@@ -146,7 +150,7 @@ has one left turn per trip except the last, one right per left, and
 that final delivery. The proof that enabled contacts commute preserves
 the count for every order. The sharp bounds are $2m-1$ and
 $\max(1,4m-5)$. The selector count and the contracted room count use
-different units. See [Fig. 18](Two-Meetings.pdf#page=16).
+different units. See [Fig. 18](Two-Meetings.pdf#page=20).
 
 This costs **one barrel, three sorters, three levers plus one per binary
 digit of $m-1$, and $m$ helpers per site**. Tracks, merges, supports,
@@ -285,6 +289,10 @@ files named in [drawing.py](drawing.py). The renderer checks glyph coverage in
 the drawings, local link targets and compiler warnings. The figures
 read the committed verification and replay logs, replay the two
 extremal histories and extract a six-call route from `Flag.lean`.
+The renderer also derives the two bank sizes from the interpreter
+table and checks both traversals in §6 against the serialized wires.
+The [editorial manuscript](Manuscript.md) follows the PDF section by
+section and labels the five unnumbered callouts for review.
 To refresh the measurements, run `./check.sh > new-results.txt`, compare
 the completed log with `results.txt` and use the verified log when
 regenerating the PDF.
