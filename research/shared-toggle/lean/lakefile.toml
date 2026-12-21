@@ -4,7 +4,7 @@ defaultTargets = ["UMCFormal"]
 
 [[lean_lib]]
 name = "UMCFormal"
-roots = ["UMCFormal", "Abelian", "Ports", "Forced", "Lever"]
+roots = ["UMCFormal", "Abelian", "Ports", "Forced", "Lever", "Visits", "SwitchingFlow"]
 
 # Ports compares the two-inlet primitive to the graph used by both compilers.
 [[lean_lib]]

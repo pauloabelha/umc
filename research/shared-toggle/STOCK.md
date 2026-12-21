@@ -5,6 +5,25 @@ use one marble, fixed routes and a bit that two different entrances can
 change. The wheel has a clear commercial counterpart. The missing evidence
 is a reusable shared bit with the right exits.
 
+### A smaller hardware requirement
+
+[One Arm Is Enough](one-arm/One-Arm.pdf) · [Wiring and replay](one-arm/README.md)
+
+A pit can erase the lateral offset yet leave a speed difference.
+**One outgoing arm can forget the approach completely.** If two
+approaches flip the same lever and the other arm distinguishes them,
+three such levers implement the shared switch. A second design needs
+four levers if one approach unconditionally resets the bit and keeps
+a private exit. Both [complete proofs](universality/OneArmNetwork.lean)
+include halting, output and divergence for extensible ideal machines.
+
+VTech's [Raceway challenge](https://www.vtechtoys.com/assets/data/products/%7B680C4781-3E26-4671-B452-4097394CBE96%7D/manuals/Marble_Rush_Raceway_Set_Challenge_Manual.pdf)
+varies tower height and records travel distance on page 3. It gives no
+post-toggle speed guarantee. We tested a [bare lip with three straight
+receivers](single-jump/README.md) in the simulator. A separate
+[reset trial](reset-feed/README.md) used a lateral offset on the right
+paddle. Both require reliable interconnects and tests on commercial parts.
+
 ## What the manuals establish
 
 We checked the 24 distinct VTech PDFs in the [archive](../../references/README.md)
@@ -121,6 +140,20 @@ arrival direction or timing, or two paths mechanically linked to one
 latch, can fall outside the model. A measured order effect alone would
 only falsify the model for that apparatus. It would still have to pass
 the full switch contract.
+
+### How often can an independent lever be visited?
+
+Choose a possible path of length k from a gate to an exit. Every pair of
+visits takes the first edge once. Working backwards from the single
+arrival at an exit gives fewer than 2^(k+1) visits in any terminating
+run. [Visits.lean](lean/Visits.lean) proves this even for an infinite graph
+and gives a uniform bound for a finite quotient by gate types.
+[SwitchingFlow.lean](lean/SwitchingFlow.lean) proves that a balanced
+finite list of local departures certifies actual termination and that
+every terminating path has such a certificate. These arguments extend
+Lemmas 1 and 2 of [Dohrau et al., ARRIVAL](https://arxiv.org/abs/1605.03546).
+They constrain the independent model. Neither is an impossibility
+theorem for Marble Rush.
 
 ## Would forcing one side suffice?
 

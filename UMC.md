@@ -224,6 +224,12 @@ of independent gates driven solely by their own visit counts cannot
 realize this interface. The [exchange lemma](research/shared-toggle/STOCK.md)
 suggests a concrete test for a stock mechanism.
 
+[One Arm Is Enough](research/shared-toggle/one-arm/README.md) gives a
+weaker physical target. Three toggles suffice if only one arm can
+separate two speeds. A second construction uses four levers with a
+separate reset feed. Lean verifies both reductions. Actual stock
+connections between levers remain to be demonstrated.
+
 ## Stock-parts baseline, November 2026
 
 | Item | Status |

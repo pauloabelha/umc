@@ -29,6 +29,8 @@ Extension SHA-256 d2774f3cf175bb2931bde40cf0f5a761b714da3df0cc73692a67687849603e
 Extension SHA-256 00dfdf595b6a61163f05c9e50820c172d17bee34322e994318763940a4e79c77  Interpret.lean
 Extension SHA-256 e1028e6a08b1f96629a246e4c34e105196f7d16807553c6929ecb4c6fddda143  Lanes.lean
 Extension SHA-256 d49fa351116ab65d911a6c884b9fda44015f07e9413d740fad55761454303c4c  Line.lean
+Extension SHA-256 396e669eb71785ee998425ec90589196b40b843fa4cd97652784f6500a9464c1  OneArm.lean
+Extension SHA-256 dce54f4dbb6ae8c63f8d4dda1ac5a5a1cb79bdc9b818eff755752b355e5b2eab  OneArmNetwork.lean
 Extension SHA-256 45f6abb1b4c417ae8d33fee2fa6bd5ef0ace75c58014db42ac77a56c9b13887d  Origin.lean
 Extension SHA-256 a3a89962e0c34e9a57af6fbc8b7c2c9b1196210a076bd1e471487e0bb86632af  Passage.lean
 Extension SHA-256 8e6eaa28a3341e0e5ab9067f3ffd290bbadd9577eb66550cf0d8a0ff3eec56e1  Paths.lean
@@ -149,6 +151,11 @@ $ lean -j1 -DwarningAsError=true -o Fault.olean Fault.lean
 'UMCFault.cleanup' depends on axioms: [propext, Quot.sound]
 'UMCFault.fifth' depends on axioms: [propext, Quot.sound]
 'UMCFault.seventh_intact' depends on axioms: [propext, Quot.sound]
+$ lean -j1 -DwarningAsError=true -o OneArm.olean OneArm.lean
+'OneArm.Height.exact_walk' depends on axioms: [Quot.sound]
+'OneArm.Height.correct' depends on axioms: [Quot.sound]
+'OneArm.Reset.exact_walk' depends on axioms: [Quot.sound]
+'OneArm.Reset.correct' depends on axioms: [Quot.sound]
 $ lean -j1 -DwarningAsError=true -o Binary.olean Binary.lean
 $ lean -j1 -DwarningAsError=true -o Drain.olean Drain.lean
 'Cocke.drain' depends on axioms: [propext]
@@ -302,6 +309,20 @@ $ lean -j1 -DwarningAsError=true -o Lanes.olean Lanes.lean
 'Lanes.universal' depends on axioms: [propext, Quot.sound]
 'Lanes.finite_universal' depends on axioms: [propext, Quot.sound]
 'Lanes.direct' depends on axioms: [propext, Quot.sound]
+$ lean -j1 -DwarningAsError=true -o OneArmNetwork.olean OneArmNetwork.lean
+'OneArm.recover' depends on axioms: [propext, Quot.sound]
+'OneArm.passage' depends on axioms: [propext, Quot.sound]
+'OneArm.simulate' depends on axioms: [propext, Quot.sound]
+'OneArm.reflect' depends on axioms: [propext, Quot.sound]
+'OneArm.observe' depends on axioms: [propext, Quot.sound]
+'OneArm.unbounded' depends on axioms: [propext, Quot.sound]
+'OneArm.board_iff' depends on axioms: [propext, Quot.sound]
+'OneArm.extend' depends on axioms: [propext, Quot.sound]
+'OneArm.universal' depends on axioms: [propext, Quot.sound]
+'OneArm.finite_universal' depends on axioms: [propext, Quot.sound]
+'OneArm.direct' depends on axioms: [propext, Quot.sound]
+'OneArm.Height.universal' depends on axioms: [propext, Quot.sound]
+'OneArm.Reset.universal' depends on axioms: [propext, Quot.sound]
 $ lean -j1 -DwarningAsError=true -o Bands.olean Bands.lean
 'Lanes.Bands.gap' depends on axioms: [propext]
 'Lanes.Bands.project' depends on axioms: [propext]
@@ -312,6 +333,7 @@ import Tag
 import Flag
 import Transfer
 import Fault
+import OneArm
 import Binary
 import Drain
 import Dispatch
@@ -346,6 +368,7 @@ import Line
 import Full
 import Deps
 import Lanes
+import OneArmNetwork
 import Bands
 #print axioms Cocke.Ordinary.Matches.step
 #print axioms Cocke.Ordinary.Matches.unique
@@ -432,6 +455,23 @@ import Bands
 #print axioms Lanes.three
 #print axioms Lanes.unbounded
 #print axioms Lanes.universal
+#print axioms OneArm.Height.correct
+#print axioms OneArm.Height.exact_walk
+#print axioms OneArm.Height.universal
+#print axioms OneArm.Reset.correct
+#print axioms OneArm.Reset.exact_walk
+#print axioms OneArm.Reset.universal
+#print axioms OneArm.board_iff
+#print axioms OneArm.direct
+#print axioms OneArm.extend
+#print axioms OneArm.finite_universal
+#print axioms OneArm.observe
+#print axioms OneArm.passage
+#print axioms OneArm.recover
+#print axioms OneArm.reflect
+#print axioms OneArm.simulate
+#print axioms OneArm.unbounded
+#print axioms OneArm.universal
 #print axioms Seven.Examples.no_halt
 #print axioms Seven.Examples.two_programs
 #print axioms Seven.Path.sound
@@ -593,6 +633,23 @@ $ lean -j1 -DwarningAsError=true -o AuditMain.olean AuditMain.lean
 'Lanes.three' depends on axioms: [propext]
 'Lanes.unbounded' depends on axioms: [propext, Quot.sound]
 'Lanes.universal' depends on axioms: [propext, Quot.sound]
+'OneArm.Height.correct' depends on axioms: [Quot.sound]
+'OneArm.Height.exact_walk' depends on axioms: [Quot.sound]
+'OneArm.Height.universal' depends on axioms: [propext, Quot.sound]
+'OneArm.Reset.correct' depends on axioms: [Quot.sound]
+'OneArm.Reset.exact_walk' depends on axioms: [Quot.sound]
+'OneArm.Reset.universal' depends on axioms: [propext, Quot.sound]
+'OneArm.board_iff' depends on axioms: [propext, Quot.sound]
+'OneArm.direct' depends on axioms: [propext, Quot.sound]
+'OneArm.extend' depends on axioms: [propext, Quot.sound]
+'OneArm.finite_universal' depends on axioms: [propext, Quot.sound]
+'OneArm.observe' depends on axioms: [propext, Quot.sound]
+'OneArm.passage' depends on axioms: [propext, Quot.sound]
+'OneArm.recover' depends on axioms: [propext, Quot.sound]
+'OneArm.reflect' depends on axioms: [propext, Quot.sound]
+'OneArm.simulate' depends on axioms: [propext, Quot.sound]
+'OneArm.unbounded' depends on axioms: [propext, Quot.sound]
+'OneArm.universal' depends on axioms: [propext, Quot.sound]
 'Seven.Examples.no_halt' depends on axioms: [propext, Quot.sound]
 'Seven.Examples.two_programs' depends on axioms: [propext, Quot.sound]
 'Seven.Path.sound' depends on axioms: [propext, Quot.sound]
@@ -668,7 +725,7 @@ $ lean -j1 -DwarningAsError=true -o AuditMain.olean AuditMain.lean
 'arc8' does not depend on any axioms
 'arc9' does not depend on any axioms
 'cellContract' depends on axioms: [propext, Quot.sound]
-Checked dependency reports for 172 declarations, including all 160 required declarations.
+Checked dependency reports for 189 declarations, including all 177 required declarations.
 All 28 arc proofs and five marker cases are axiom-free. Only propext and Quot.sound are allowed elsewhere.
 
 Independent Python replay of the fixed graph

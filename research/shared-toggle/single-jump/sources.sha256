@@ -1,0 +1,15 @@
+e2c1023d838747356ca2980dad8a2a5de4f94fc00aee50fee599bf0f57ec9ce7  run.mjs
+e608f1f235a5f196df99916c38e94b33748a444a07a3486c563cb4e29c0416d5  replay.sh
+8241325c47cd180807ac1e62a55bfe8a8e13e9afbb8a8566dc6a4c372a4ea4d0  audit.py
+0c5cd52f6e1a19386f9178051afb51ca2ac5a22d88be1e582912ee639376e20a  PROTOCOL.md
+34b6186b5564f1fba089270bf0ce73160dffaae48e8dc6ac95465775c6ddde54  summary.json
+933312948c0e6043ae1a2aa51c2e25e22e1f98f07d3c0f66168f377217d993c5  ../transverse/model.mjs
+44f29131168596055a76aae88b50fb215b9842a23aeda17afbb8656d128ffdee  ../../../src/components/straight-track.js
+937977bb1394975eed66f171a37a713a2da28e746ab66b8d728260a358cc8640  ../../../src/components/t-gate-mechanism.js
+679bc423681bd4cdd701547e3773707fcf3046e511949965796a7cfc9b7d48bd  ../../../src/components/t-gate.js
+178ebe4a49145a5b978888520550de65c3d08ea2d738fe2ef3898399c1649dc3  ../../../src/backends/physical.js
+8187585cd8cbb1263a2cbe9ed2ad69fe1ace8c0f1c5954db9e952e3f1ce78745  ../../../src/circuit.js
+65b48e812c97de7755e957b85fa09603a99d1d0c81dd5ebaea14218228f2c30f  ../../../src/materials.js
+7cd3e38a90f6bf6298c41b0a8cdb457ef39abf808eb84948311b480fed8c066e  ../../../src/geometry/transforms.js
+6b8dfd9026814ab192c8fe007db09983f8217d5bfe2496a82b6253a0140240a6  ../../../src/simulator/catalog.js
+53cc49ed744cadae8f438c41c91b5298821db0616dc014174870d1571a54768a  ../../../package-lock.json

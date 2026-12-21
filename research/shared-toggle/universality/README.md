@@ -13,7 +13,8 @@ Use Python 3.9 or later and Lean 4.24.0 on PATH. From this directory run
 python3 verify.py --jobs 3 --examples
 ```
 
-The script builds the 37 paper modules plus `Lanes.lean` and `Bands.lean`,
+The script builds the 37 paper modules plus `Lanes.lean`, `Bands.lean`,
+`OneArm.lean` and `OneArmNetwork.lean`,
 and 39 sibling files pinned to
 [revision 321bb4a](https://github.com/pauloabelha/umc/tree/321bb4a1b595c6152452d34c6d5195d9fde00478/research/shared-toggle).
 The included log comes from this command. No mathlib, prebuilt project
@@ -88,9 +89,24 @@ rocker itself always performs an ordinary read and toggle.
 These two additional modules refine the switch used throughout the
 paper. They make no assertion about dimensions or stock VTech parts.
 
+### One arm is enough
+
+[Illustrated proof](../one-arm/One-Arm.pdf) · [Wiring and CPU trials](../one-arm/README.md)
+
+* [OneArm.lean](OneArm.lean) gives two small circuits. Three toggles
+  suffice if only the right track preserves the approach. Four suffice
+  if the second approach always leaves the lever pointing right and
+  exits on a private track. The first-exit checks include all helpers.
+* [OneArmNetwork.lean](OneArmNetwork.lean) replaces every old site by
+  the local wiring. The two fixed interpreters are
+  `OneArm.Height.universal` and `OneArm.Reset.universal`.
+  `OneArm.finite_universal` and `OneArm.direct` accept either circuit
+  proof. The raw transition is one impact followed by its fixed wire.
+  The theorem counts all impacts, including those inside unfinished calls.
+
 ### What was checked
 
-The current log covers 172 distinct declaration reports, including 160 required reports. The paper describes the original 156 reports before the lane extension. The 28 local arc proofs and the five marker cases use kernel reduction and have no axiom dependencies. The two final theorems use only `propext` and `Quot.sound`. The upstream native shortcut is excluded. The verifier also screens for unfinished proofs and custom axioms. The source screen supplements Lean’s own dependency reports.
+The current log covers 189 distinct declaration reports, including 177 required reports. The paper describes the original 156 reports before the lane extension. The 28 local arc proofs and the five marker cases use kernel reduction and have no axiom dependencies. The two final theorems use only `propext` and `Quot.sound`. The upstream native shortcut is excluded. The verifier also screens for unfinished proofs and custom axioms. The source screen supplements Lean’s own dependency reports.
 
 `Deps.lean` examines declarations after compilation. The fixed statement reaches the serialized wiring and primitive step. The reference table named `oracle` enters its proof for comparison and is absent from the statement. The direct theorem reaches the direct marker and primitive step. Its proof uses none of the fixed graph, row certificates or Minsky-specific transition table. This is a syntactic dependency audit.
 

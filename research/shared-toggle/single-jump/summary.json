@@ -1,0 +1,600 @@
+{
+  "pilot": {
+    "passed": 47,
+    "total": 48,
+    "failed": [
+      [
+        "pilot",
+        1920,
+        "left",
+        [
+          1,
+          0,
+          0
+        ],
+        "ABBA",
+        1
+      ]
+    ],
+    "left_A": {
+      "passed": 12,
+      "total": 12,
+      "outputs": {
+        "common": 12
+      },
+      "speedX_m_s": [
+        0.5016,
+        0.559
+      ],
+      "descentX_mm": null
+    },
+    "left_B": {
+      "passed": 12,
+      "total": 12,
+      "outputs": {
+        "common": 12
+      },
+      "speedX_m_s": [
+        0.9798,
+        1.3207
+      ],
+      "descentX_mm": null
+    },
+    "right_A": {
+      "passed": 12,
+      "total": 12,
+      "outputs": {
+        "short": 12
+      },
+      "speedX_m_s": [
+        0.5229,
+        0.5674
+      ],
+      "descentX_mm": [
+        295.3438,
+        305.565
+      ]
+    },
+    "right_B": {
+      "passed": 11,
+      "total": 12,
+      "outputs": {
+        "long": 11,
+        "miss": 1
+      },
+      "speedX_m_s": [
+        0.9716,
+        1.3207
+      ],
+      "descentX_mm": [
+        351.7358,
+        461.0851
+      ]
+    }
+  },
+  "intact": {
+    "passed": 864,
+    "total": 864,
+    "failed": [],
+    "left_A": {
+      "passed": 216,
+      "total": 216,
+      "outputs": {
+        "common": 216
+      },
+      "speedX_m_s": [
+        0.4888,
+        0.578
+      ],
+      "descentX_mm": null
+    },
+    "left_B": {
+      "passed": 216,
+      "total": 216,
+      "outputs": {
+        "common": 216
+      },
+      "speedX_m_s": [
+        0.8879,
+        1.3258
+      ],
+      "descentX_mm": null
+    },
+    "right_A": {
+      "passed": 216,
+      "total": 216,
+      "outputs": {
+        "short": 216
+      },
+      "speedX_m_s": [
+        0.4664,
+        0.5919
+      ],
+      "descentX_mm": [
+        296.5947,
+        325.6351
+      ]
+    },
+    "right_B": {
+      "passed": 216,
+      "total": 216,
+      "outputs": {
+        "long": 216
+      },
+      "speedX_m_s": [
+        0.8884,
+        1.3258
+      ],
+      "descentX_mm": [
+        376.0472,
+        497.0785
+      ]
+    }
+  },
+  "cut": {
+    "passed": 32,
+    "total": 32,
+    "failed": [],
+    "left_A": {
+      "passed": 8,
+      "total": 8,
+      "outputs": {
+        "common": 8
+      },
+      "speedX_m_s": [
+        0.526,
+        0.5496
+      ],
+      "descentX_mm": null
+    },
+    "left_B": {
+      "passed": 8,
+      "total": 8,
+      "outputs": {
+        "common": 8
+      },
+      "speedX_m_s": [
+        1.0043,
+        1.3134
+      ],
+      "descentX_mm": null
+    },
+    "right_A": {
+      "passed": 8,
+      "total": 8,
+      "outputs": {
+        "short": 8
+      },
+      "speedX_m_s": [
+        0.526,
+        0.5582
+      ],
+      "descentX_mm": [
+        310.5729,
+        317.7574
+      ]
+    },
+    "right_B": {
+      "passed": 8,
+      "total": 8,
+      "outputs": {
+        "short": 8
+      },
+      "speedX_m_s": [
+        1.0045,
+        1.3134
+      ],
+      "descentX_mm": [
+        410.4001,
+        424.5955
+      ]
+    }
+  },
+  "ramp": {
+    "passed": 24,
+    "total": 48,
+    "failed": [
+      [
+        "ramp",
+        1920,
+        "left",
+        [
+          -1,
+          0,
+          0
+        ],
+        "ABBA",
+        0
+      ],
+      [
+        "ramp",
+        1920,
+        "left",
+        [
+          -1,
+          0,
+          0
+        ],
+        "ABBA",
+        3
+      ],
+      [
+        "ramp",
+        1920,
+        "left",
+        [
+          0,
+          0,
+          0
+        ],
+        "ABBA",
+        0
+      ],
+      [
+        "ramp",
+        1920,
+        "left",
+        [
+          0,
+          0,
+          0
+        ],
+        "ABBA",
+        3
+      ],
+      [
+        "ramp",
+        1920,
+        "left",
+        [
+          1,
+          0,
+          0
+        ],
+        "ABBA",
+        0
+      ],
+      [
+        "ramp",
+        1920,
+        "left",
+        [
+          1,
+          0,
+          0
+        ],
+        "ABBA",
+        3
+      ],
+      [
+        "ramp",
+        1920,
+        "right",
+        [
+          -1,
+          0,
+          0
+        ],
+        "ABBA",
+        0
+      ],
+      [
+        "ramp",
+        1920,
+        "right",
+        [
+          -1,
+          0,
+          0
+        ],
+        "ABBA",
+        3
+      ],
+      [
+        "ramp",
+        1920,
+        "right",
+        [
+          0,
+          0,
+          0
+        ],
+        "ABBA",
+        0
+      ],
+      [
+        "ramp",
+        1920,
+        "right",
+        [
+          0,
+          0,
+          0
+        ],
+        "ABBA",
+        3
+      ],
+      [
+        "ramp",
+        1920,
+        "right",
+        [
+          1,
+          0,
+          0
+        ],
+        "ABBA",
+        0
+      ],
+      [
+        "ramp",
+        1920,
+        "right",
+        [
+          1,
+          0,
+          0
+        ],
+        "ABBA",
+        3
+      ],
+      [
+        "ramp",
+        960,
+        "left",
+        [
+          -1,
+          0,
+          0
+        ],
+        "ABBA",
+        0
+      ],
+      [
+        "ramp",
+        960,
+        "left",
+        [
+          -1,
+          0,
+          0
+        ],
+        "ABBA",
+        3
+      ],
+      [
+        "ramp",
+        960,
+        "left",
+        [
+          0,
+          0,
+          0
+        ],
+        "ABBA",
+        0
+      ],
+      [
+        "ramp",
+        960,
+        "left",
+        [
+          0,
+          0,
+          0
+        ],
+        "ABBA",
+        3
+      ],
+      [
+        "ramp",
+        960,
+        "left",
+        [
+          1,
+          0,
+          0
+        ],
+        "ABBA",
+        0
+      ],
+      [
+        "ramp",
+        960,
+        "left",
+        [
+          1,
+          0,
+          0
+        ],
+        "ABBA",
+        3
+      ],
+      [
+        "ramp",
+        960,
+        "right",
+        [
+          -1,
+          0,
+          0
+        ],
+        "ABBA",
+        0
+      ],
+      [
+        "ramp",
+        960,
+        "right",
+        [
+          -1,
+          0,
+          0
+        ],
+        "ABBA",
+        3
+      ],
+      [
+        "ramp",
+        960,
+        "right",
+        [
+          0,
+          0,
+          0
+        ],
+        "ABBA",
+        0
+      ],
+      [
+        "ramp",
+        960,
+        "right",
+        [
+          0,
+          0,
+          0
+        ],
+        "ABBA",
+        3
+      ],
+      [
+        "ramp",
+        960,
+        "right",
+        [
+          1,
+          0,
+          0
+        ],
+        "ABBA",
+        0
+      ],
+      [
+        "ramp",
+        960,
+        "right",
+        [
+          1,
+          0,
+          0
+        ],
+        "ABBA",
+        3
+      ]
+    ],
+    "left_A": {
+      "passed": 0,
+      "total": 12,
+      "outputs": {
+        "common": 12
+      },
+      "speedX_m_s": [
+        0.4598,
+        0.516
+      ],
+      "descentX_mm": null
+    },
+    "left_B": {
+      "passed": 12,
+      "total": 12,
+      "outputs": {
+        "common": 12
+      },
+      "speedX_m_s": [
+        0.9711,
+        1.3207
+      ],
+      "descentX_mm": null
+    },
+    "right_A": {
+      "passed": 0,
+      "total": 12,
+      "outputs": {
+        "miss": 12
+      },
+      "speedX_m_s": [
+        0.4578,
+        0.5324
+      ],
+      "descentX_mm": [
+        294.3461,
+        311.2213
+      ]
+    },
+    "right_B": {
+      "passed": 12,
+      "total": 12,
+      "outputs": {
+        "long": 12
+      },
+      "speedX_m_s": [
+        0.9717,
+        1.3207
+      ],
+      "descentX_mm": [
+        376.5878,
+        495.4749
+      ]
+    }
+  },
+  "shift": {
+    "passed": 48,
+    "total": 48,
+    "failed": [],
+    "left_A": {
+      "passed": 12,
+      "total": 12,
+      "outputs": {
+        "common": 12
+      },
+      "speedX_m_s": [
+        0.4541,
+        0.516
+      ],
+      "descentX_mm": null
+    },
+    "left_B": {
+      "passed": 12,
+      "total": 12,
+      "outputs": {
+        "common": 12
+      },
+      "speedX_m_s": [
+        0.9713,
+        1.3207
+      ],
+      "descentX_mm": null
+    },
+    "right_A": {
+      "passed": 12,
+      "total": 12,
+      "outputs": {
+        "short": 12
+      },
+      "speedX_m_s": [
+        0.4578,
+        0.5903
+      ],
+      "descentX_mm": [
+        294.3461,
+        325.0766
+      ]
+    },
+    "right_B": {
+      "passed": 12,
+      "total": 12,
+      "outputs": {
+        "long": 12
+      },
+      "speedX_m_s": [
+        0.9713,
+        1.3207
+      ],
+      "descentX_mm": [
+        376.0348,
+        495.475
+      ]
+    }
+  }
+}

@@ -32,6 +32,15 @@ the original value plus one. No second entrance is assumed. Run
 `node --test ../../../tests/lever-orientation.test.js` from this directory
 to check the simulated motion independently.
 
+## Independent alternating switches
+
+The [visit bound](Visits.lean) and [finite arrival certificates](SwitchingFlow.lean)
+use the single-inlet semantics of `Abelian.lean`. These supplementary
+results are independent of the [positive one-arm proofs](../universality/OneArmNetwork.lean).
+Their separate Lake build reports dependencies including `Classical.choice`
+for the existence statements. The positive universality audit still
+permits only `propext` and `Quot.sound`.
+
 ## Reproduce
 
 Use Lean 4.24.0 (pinned in `lean-toolchain`) and Python 3:

@@ -19,6 +19,13 @@ to feed an actual reader.
 
 ## Stock-parts route
 
+The [one-arm proof and staged triple](one-arm/README.md) reduce the
+remaining experiment to repeatable physical transfers. Start with
+Z Long to YB from both Y tilts. The outgoing speed, spin and alignment
+must be accepted without replacing the marble. This will require a lift
+or a suitable change in elevation. Keep the [reset approach](reset-feed/README.md)
+as a separate candidate with a different local rule.
+
 The [transverse test](transverse/README.md) passed 288 centered calls
 with four simulated straight tracks. Before treating it as a stock
 implementation, identify the green lever and check retention. Test a

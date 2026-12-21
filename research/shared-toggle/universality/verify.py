@@ -74,7 +74,7 @@ EXTENSIONS = {
     "Codes", "Copy", "Decode", "Drain", "ExactMinsky", "Examples", "Finish", "Full",
     "Interpret", "Line", "Origin", "Paths", "Read", "Select", "Sound",
     "UniversalRead", "Bands", "Lanes", "Window", "Deps", "Direct", "Design", "Dispatch", "Flag",
-    "Footprint", "Writers",
+    "Footprint", "Writers", "OneArm", "OneArmNetwork",
 }
 MAIN = "FixedNeighbor.SignedReplay.main_theorem"
 CRITICAL = {
@@ -120,6 +120,13 @@ CRITICAL = {
         "output_at", "table_domain", "fixed_start", "simulate", "reflect", "halting",
         "divergence", "window", "readUniversal_ok", "Examples.two_programs",
         "Examples.no_halt", "canonical", "universal", "finite_universal",
+    )
+} | {
+    "OneArm." + name for name in (
+        "Height.exact_walk", "Height.correct", "Reset.exact_walk", "Reset.correct",
+        "recover", "passage", "simulate", "reflect", "observe", "unbounded",
+        "board_iff", "extend", "universal", "finite_universal", "direct",
+        "Height.universal", "Reset.universal",
     )
 } | {
     "Lanes." + name for name in (

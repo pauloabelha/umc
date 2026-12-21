@@ -29,7 +29,14 @@ A [second way to build that latch](research/shared-toggle/transverse/README.md)
 uses one rocker. The arm records the old bit, and the marble's position
 across that arm records the approach. Lean proves the construction for
 separable lanes. A collision simulation using four staggered tracks passed
-288 staged calls. **Universality of stock Marble Rush remains open.**
+288 staged calls.
+
+**[One Arm Is Enough](research/shared-toggle/one-arm/One-Arm.pdf)** shows
+why only one arm needs to distinguish the feeds. Three levers implement
+the shared switch. [Lean verifies both complete computations](research/shared-toggle/universality/OneArmNetwork.lean).
+A [three-lever CPU test](research/shared-toggle/one-arm/README.md) passed
+256 calls with a fixture repositioning the same marble between impacts.
+**Universality of stock Marble Rush remains open.**
 
 ## Try the loop
 

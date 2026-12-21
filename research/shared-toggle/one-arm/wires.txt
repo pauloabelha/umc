@@ -1,0 +1,11 @@
+S XA
+T YA
+X.common ZA
+X.short 1
+X.long ZA
+Y.common ZB
+Y.short XB
+Y.long 0
+Z.common YA
+Z.short 2
+Z.long YB

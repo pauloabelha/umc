@@ -1,0 +1,76 @@
+{
+  "failures": [],
+  "outcomes": {
+    "centered/R0": {
+      "passed": 2,
+      "total": 2
+    },
+    "intact/R0": {
+      "passed": 108,
+      "total": 108
+    },
+    "intact/R1": {
+      "passed": 36,
+      "total": 36
+    },
+    "intact/S0": {
+      "passed": 90,
+      "total": 90
+    },
+    "intact/S1": {
+      "passed": 54,
+      "total": 54
+    },
+    "no_lower/R0": {
+      "passed": 4,
+      "total": 4
+    },
+    "no_lower/R1": {
+      "passed": 4,
+      "total": 4
+    },
+    "no_lower/S0": {
+      "passed": 6,
+      "total": 6
+    },
+    "no_lower/S1": {
+      "passed": 2,
+      "total": 2
+    }
+  },
+  "ranges": {
+    "R_delivery_s": [
+      0.8846766746909176,
+      1.0067583163265306
+    ],
+    "R_gate_z_mm": [
+      81.13999871248805,
+      83.50400333524517
+    ],
+    "R_receiver_offset_mm": [
+      18.99999886751175,
+      19.000010043382645
+    ],
+    "R_receiver_speed_m_s": [
+      0.42042123984901275,
+      0.481218204875532
+    ],
+    "S_delivery_s": [
+      1.2137126455139127,
+      1.430297226450194
+    ],
+    "S_gate_z_mm": [
+      102.00151056051254,
+      102.0079106092453
+    ],
+    "S_receiver_offset_mm": [
+      15.315519798077773,
+      18.866731531725264
+    ],
+    "S_receiver_speed_m_s": [
+      0.45098722346357617,
+      0.6045153321764944
+    ]
+  },
+  "trace_sha256": "6c15e7bac579db8004c6ce6a9b2adf7c9a69bbf6d2c29a49dd7ee938ba4762c3"
+}
