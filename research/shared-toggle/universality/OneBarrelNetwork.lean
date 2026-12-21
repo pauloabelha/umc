@@ -89,28 +89,36 @@ def contract (ok : Works v) (w : Wire C T) :
       simp only [pass,h,Option.map_some,step,outlet,changed,answer]
       cases (b c).read 1024 (p/2) <;> rfl
 
-/-- The runner uses only the device and the wires. No correctness
-    hypothesis, interpreter or expected answer is an argument. -/
-def run (v : Device D) (w : Wire C T) (d : Nat → Delay C D) :
-    Nat → State C T → Option (State C T)
-  | 0, x => some x
-  | k+1, x => (pass v w x (d 0)).bind (run v w (fun j => d (j+1)) k)
+/-- The runner knows only the device, the wires and the schedule. -/
+def run (v : Device D) (w : Wire C T) (d : Nat → Delay C D) :=
+  Passage.iterate (pass v w) d
 
+/-- Erase the unfinished returns. The two descriptions agree at *every*
+    call boundary, including the last one. -/
 theorem project (ok : Works v) (w : Wire C T) (d : Nat → Delay C D) (k : Nat)
     (x : State C T) (q : Pos C T) (s : Store C) :
     (run v w d k x).map (fun z => (z.pos,z.bits)) = some (q,s) ↔
-    Steps w k x.pos x.bits q s := by
-  have eq : run v w d k x = Passage.follow (contract ok w) d k x := by
-    induction k generalizing d x with
-    | zero => rfl
-    | succ k ih =>
-      rw [run, Passage.follow]
-      change (pass v w x (d 0)).bind _ = (pass v w x (d 0)).bind _
-      cases pass v w x (d 0) with
-      | none => rfl
-      | some y => exact ih _ y
-  rw [eq]
-  exact Passage.project (contract ok w) d k x q s
+    Steps w k x.pos x.bits q s :=
+  Passage.project (contract ok w) d k x q s
+
+/-- The same wiring may use different group sizes and schedules. Even
+    the initial return stages may differ. The complete visible traces
+    agree, with failure to take another step recorded by `none`. -/
+theorem agreement {E : Type} {u : Device E} (hv : Works v) (hu : Works u)
+    (w : Wire C T) (d : Nat → Delay C D) (e : Nat → Delay C E)
+    (k : Nat) (x y : State C T) (pos : x.pos = y.pos) (bits : x.bits = y.bits) :
+    (run v w d k x).map (fun z => (z.pos,z.bits)) =
+    (run u w e k y).map (fun z => (z.pos,z.bits)) := by
+  apply Option.ext
+  rintro ⟨q,s⟩
+  rw [project hv, project hu, pos, bits]
+
+/-- Lift a visible path without guessing where any helper ends up. -/
+theorem lift (ok : Works v) {w : Wire C T} (d : Nat → Delay C D) (x : State C T)
+    {k : Nat} {q : Pos C T} {s : Store C} (path : Steps w k x.pos x.bits q s) :
+    ∃ y, run v w d k x = some y ∧ y.pos = q ∧ y.bits = s := by
+  simpa only [Option.map_eq_some_iff, Prod.mk.injEq] using
+    (project ok w d k x q s).mpr path
 
 theorem observe (ok : Works v) (w : Wire C T) (d : Nat → Delay C D) (x : State C T)
     (q : Pos C T) (P : Store C → Prop) :
@@ -120,9 +128,8 @@ theorem observe (ok : Works v) (w : Wire C T) (d : Nat → Delay C D) (x : State
   · rintro ⟨k,y,h,rfl,out⟩
     exact ⟨k,y.bits,(project ok w d k x _ _).mp (by rw [h]; rfl),out⟩
   · rintro ⟨k,s,path,out⟩
-    obtain ⟨y,h,eq⟩ := Option.map_eq_some_iff.mp ((project ok w d k x q s).mpr path)
-    obtain ⟨rfl,rfl⟩ := Prod.mk.inj eq
-    exact ⟨k,y,h,rfl,out⟩
+    obtain ⟨y,h,atExit,rfl⟩ := lift ok d x path
+    exact ⟨k,y,h,atExit,out⟩
 
 theorem live (ok : Works v) (w : Wire C T) (d : Nat → Delay C D) (x : State C T) :
     (∀ k, ∃ y, run v w d k x = some y) ↔
@@ -203,6 +210,19 @@ theorem direct (ok : Works v) (d : Nat → Delay (Direct.Cell (2*n)) D)
   exact (observe ok (Direct.board M) d (ready (Direct.inlet c) (Direct.memory c.tape))
     (Direct.sink f) (fun s => Direct.inspect s = f.tape)).symm
 
+/-- A nonhalting direct program admits every finite number of calls.
+    This also rules out a run that simply gets stuck before its sink. -/
+theorem direct_divergence (ok : Works v) (d : Nat → Delay (Direct.Cell (2*n)) D)
+    (c : Cocke.Ordinary.Config n) :
+    (¬ ∃ j f, Cocke.Ordinary.Run M j c f ∧ M f.state (f.tape f.head) = none) ↔
+      ∀ k, ∃ z, run v (Direct.board M) d k
+        (ready (Direct.inlet c) (Direct.memory c.tape)) = some z := by
+  rw [live ok]
+  exact Direct.divergence M c
+
+#print axioms agreement
+#print axioms lift
+#print axioms direct_divergence
 #print axioms idle_step
 #print axioms home_after_two
 #print axioms pair_works

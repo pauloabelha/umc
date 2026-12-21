@@ -73,16 +73,23 @@ class Line:
                 tape = "".join(board.symbol[bytes(banks[x]).translate(bits)] for x in board.cells)
                 check(tape[:-board.lo] == "0" * (-board.lo), "negative data")
                 record = moves, calls, head, q, tape[-board.lo:].rstrip("0")
-                return record, events, releases
+                # In this run only visits can advance the local helpers.
+                # Their outstanding contacts explain the entire difference
+                # from two contacts per S and twelve per T (two tips).
+                debts = bytes.maketrans(bytes(range(len(self.states))),
+                                        bytes(replay.DEBT[s[0]] for s in self.states))
+                due = sum(sum(bank.translate(debts)) for bank in banks.values())
+                check(events + due == 2*calls + 5*releases, "work imbalance")
+                return record, events, releases, due
             head, q, port = edge
             moves += 1
 
     def check_case(self, label, program, data):
-        record, events, tips = self.execute(program, data)
+        record, events, tips, due = self.execute(program, data)
         reference = self.board.execute(program, data)[:5]
         check(record == reference, f"mismatched board {label}")
         print(f"{label:10} {record[0]:7,} moves  {record[1]:11,} calls  "
-              f"{events:13,} events  {tips:11,} tips", flush=True)
+              f"{events:13,} events  {tips:11,} tips  {due:9,} pending", flush=True)
         return record
 
 

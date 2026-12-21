@@ -1,4 +1,5 @@
 Lean and Python agree on 560 histories from 12 starts (20 S, 540 T). Longest path uses 14 events.
+Every causal itinerary and exact first-exit cost agrees.
 All 6 checkpoints are reachable and closed under S and T. 442,981,040 four-call histories restore the data bit.
 control alone tips barrel   BB000 → XX000 → CX000 → BX010 → XX010 → CX010 → 2X000
 control misses X pickup   BB000 → XX000 → HX000 → DX001 → LX101 → 0X101
@@ -20,6 +21,7 @@ helper bypasses D   BB000 → XX000 → CX000 → BX010 → BH010 → BB011 → 
 12         8284   107884   377846      175           56
 All legal orders pass. Last column gives events to a wrong through exit
 when the barrel tips with the control and one helper too few.
+Writer 0, fixed-line window [-5, 4] = 10111Ayyyy
 schedule 0, writer 0, calls 225, tape 10, head 0, state 1
 schedule 0, writer 1, calls 170, tape 11, head 0, state 1
 schedule 1, writer 0, calls 225, tape 10, head 0, state 1
@@ -27,10 +29,10 @@ schedule 1, writer 1, calls 170, tape 11, head 0, state 1
 schedule 2, writer 0, calls 225, tape 10, head 0, state 1
 schedule 2, writer 1, calls 170, tape 11, head 0, state 1
 Board [-8, 64]: 73 cells, 121,618 sites, 364,854 indexed wires.
-Book         1,929 moves    2,073,948 calls     14,486,574 events    2,073,948 tips
+Book         1,929 moves    2,073,948 calls     14,486,574 events    2,073,948 tips     31,062 pending
 Board [-8, 384]: 393 cells, 654,738 sites, 1,964,214 indexed wires.
-ID(0)       38,310 moves   38,885,644 calls    272,000,926 events   38,885,644 tips
-ID(1)       67,597 moves   67,852,688 calls    474,752,973 events   67,852,688 tips
-NOT(0)      46,498 moves   47,067,708 calls    329,267,857 events   47,067,708 tips
-NOT(1)      59,973 moves   60,292,640 calls    421,839,638 events   60,292,640 tips
+ID(0)       38,310 moves   38,885,644 calls    272,000,926 events   38,885,644 tips    198,582 pending
+ID(1)       67,597 moves   67,852,688 calls    474,752,973 events   67,852,688 tips    215,843 pending
+NOT(0)      46,498 moves   47,067,708 calls    329,267,857 events   47,067,708 tips    206,099 pending
+NOT(1)      59,973 moves   60,292,640 calls    421,839,638 events   60,292,640 tips    208,842 pending
 All five complete terminal records agree. Event counts use one deterministic schedule.

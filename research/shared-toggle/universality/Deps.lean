@@ -95,16 +95,23 @@ private def pairParts := [``OneBarrel.follow, ``OneBarrel.tick] ++ room
 
 run_cmd
   audit ``OneBarrel.universal false
-    ([``Seven.universal, ``OneBarrel.check, ``OneBarrel.sound] ++ fixed) pairParts
+    ([``Seven.universal, ``OneBarrel.meetings, ``OneBarrel.check, ``OneBarrel.sound] ++ fixed) pairParts
 run_cmd
   audit ``OneBarrel.pair_direct true
-    [``Direct.universal, ``OneBarrel.check, ``OneBarrel.sound, ``Direct.set_ok, ``Direct.ask_ok]
+    [``Direct.universal, ``OneBarrel.meetings, ``OneBarrel.check, ``OneBarrel.sound, ``Direct.set_ok, ``Direct.ask_ok]
     pairParts
+
+private def batchLemmas := [``OneBarrel.meetings, ``OneBarrel.check, ``OneBarrel.sound, ``Batch.release,
+  ``Selector.Flow.all_orders, ``Selector.Flow.selection_last, ``Selector.cycle]
+
+private def batchParts := [``OneBarrel.Group.walk, ``OneBarrel.Group.event, ``Batch.fill,
+  ``Selector.make, ``Selector.Flow.fire] ++ room
+
 run_cmd
   audit ``OneBarrel.Group.universal false
-    ([``Seven.universal, ``OneBarrel.check, ``OneBarrel.sound, ``Batch.release,
-      ``Selector.Flow.all_orders, ``Selector.Flow.selection_last, ``Selector.cycle] ++ fixed)
-    ([``OneBarrel.Group.walk, ``OneBarrel.Group.event, ``Batch.fill, ``Selector.make,
-      ``Selector.Flow.fire] ++ room)
+    ([``Seven.universal] ++ batchLemmas ++ fixed) batchParts
+run_cmd
+  audit ``OneBarrel.Group.direct true
+    ([``Direct.universal, ``Direct.set_ok, ``Direct.ask_ok] ++ batchLemmas) batchParts
 
 end DependencyAudit

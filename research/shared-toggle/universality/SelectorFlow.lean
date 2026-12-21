@@ -8,10 +8,12 @@ through one lever. The helper may wait on any intervening wire, and a
 recycled helper may rejoin the inlet while others are still in flight.
 A wire reaching the end of the chain leads to the selected exit.
 
-There is a legal serial execution by the carry calculation. Distinct
-enabled lever contacts commute. Moving any legal contact to the front
-therefore shortens an existing completion by exactly one step. This is
-the abelian network argument with an explicit bound on every execution.
+The proof has three parts. A commuting square lets us move any enabled
+contact to the front of a terminating execution without changing its
+length or endpoint. A serial execution with k levers takes exactly
+2^(k+1) − 1 contacts, including delivery to the selected outlet. Finally,
+only selection can be the last contact. The next batch may therefore
+start as soon as that marble arrives.
 -/
 
 namespace MarbleRelay.Selector.Flow
@@ -59,6 +61,8 @@ inductive Drains (t : State) : Nat → State → Prop
   | done : Terminal t → Drains t 0 t
   | more {s n} : (∃ u, Step s u) → (∀ u, Step s u → Drains t n u) → Drains t (n+1) s
 
+/-! ## I. A commuting square preserves the length of a completion -/
+
 private theorem commute (s : State) {i j : Nat} (ne : i ≠ j)
     (hi : 0 < s.bag (.inlet i)) (hj : 0 < s.bag (.inlet j)) :
     fire (fire s i) j = fire (fire s j) i := by
@@ -87,43 +91,70 @@ private theorem still (s : State) {i j : Nat} (ne : i ≠ j)
   simp only [fire,add,Port.inlet.injEq,if_neg ne,Nat.sub_zero]
   omega
 
+/-- Helpers at the same inlet are interchangeable. Otherwise the two
+    contacts remain enabled and can occur in either order. -/
 private theorem diamond {a b c : State} (ab : Step a b) (ac : Step a c) :
     b = c ∨ ∃ d, Step b d ∧ Step c d := by
-  cases ab with
-  | move i hi =>
-    cases ac with
-    | move j hj =>
-      by_cases eq : i = j
-      · subst j
-        exact .inl rfl
-      refine .inr ⟨_, .move j (still _ (Ne.symm eq) hj), ?_⟩
-      rw [commute _ eq hi hj]
-      exact .move i (still _ eq hi)
+  obtain ⟨i,hi⟩ := ab
+  obtain ⟨j,hj⟩ := ac
+  by_cases eq : i = j
+  · subst j
+    exact .inl rfl
+  refine .inr ⟨_, .move j (still _ (Ne.symm eq) hj), ?_⟩
+  rw [commute _ eq hi hj]
+  exact .move i (still _ eq hi)
 
-private theorem first {a b t n} (p : Path a (n+1) t) (halt : Terminal t) (s : Step a b) :
-    Path b n t := by
-  induction n generalizing a b with
-  | zero =>
-    cases p with
-    | more q tail =>
-      cases tail
-      rcases diamond s q with e | ⟨_,_,r⟩
-      · exact e.symm ▸ .nil _
-      · exact (halt _ r).elim
-  | succ n ih =>
-    cases p with
-    | more q tail =>
-      rcases diamond s q with e | ⟨_,l,r⟩
-      · exact e.symm ▸ tail
-      · exact .more l (ih tail r)
+/-- Knowing how to finish after one particular move suffices. If another
+    move occurs first, close the square and apply the same argument to a
+    completion shorter by one contact. -/
+private theorem Drains.prepend {a b t n} (d : Drains t n b) (ab : Step a b) :
+    Drains t (n+1) a := by
+  induction d generalizing a with
+  | done stop =>
+    refine .more ⟨_,ab⟩ fun c ac => ?_
+    rcases diamond ac ab with rfl | ⟨_,_,bad⟩
+    · exact .done stop
+    · exact (stop _ bad).elim
+  | more enabled next ih =>
+    refine .more ⟨_,ab⟩ fun c ac => ?_
+    rcases diamond ac ab with rfl | ⟨u,cu,bu⟩
+    · exact .more enabled next
+    · exact ih u bu cu
 
 theorem all_schedules {a t n} (p : Path a n t) (halt : Terminal t) : Drains t n a := by
-  induction n generalizing a with
-  | zero => cases p; exact .done halt
-  | succ n ih =>
-    refine .more ?_ (fun u s => ih (first p halt s))
-    cases p with
-    | more q _ => exact ⟨_,q⟩
+  induction p with
+  | nil => exact .done halt
+  | more step _ ih => exact (ih halt).prepend step
+
+/-- An interrupted run retains a finite completion for every order. -/
+theorem Drains.suffix {a t u n k} (d : Drains t n a) (p : Path a k u) :
+    ∃ j, Drains t j u := by
+  induction p generalizing n with
+  | nil => exact ⟨_,d⟩
+  | more step _ ih =>
+    cases d with
+    | done stop => exact (stop _ step).elim
+    | more _ next => exact ih (next _ step)
+
+/-- The only point where the execution can stop is its endpoint. -/
+theorem Drains.eq_of_terminal {a t : State} {n : Nat} (d : Drains t n a)
+    (stuck : Terminal a) : a = t := by
+  cases d with
+  | done => rfl
+  | more enabled _ =>
+    obtain ⟨_,step⟩ := enabled
+    exact (stuck _ step).elim
+
+/-- The universal statement includes existence of an actual path. -/
+theorem Drains.completion {a t n} (d : Drains t n a) : Path a n t ∧ Terminal t := by
+  induction d with
+  | done stop => exact ⟨.nil _,stop⟩
+  | more enabled _ ih =>
+    obtain ⟨u,step⟩ := enabled
+    obtain ⟨path,stop⟩ := ih u step
+    exact ⟨.more step path,stop⟩
+
+/-! ## II. Count a single serial execution -/
 
 private theorem join {a b c i j} (p : Path a i b) (q : Path b j c) : Path a (j+i) c := by
   induction p with
@@ -173,11 +204,24 @@ private def port : Exit → Port
   | .left true => .barrel
   | .selected => .selected
 
+/-- Each lever whose next turn goes right holds one unit of credit.
+    A left turn pays for itself and deposits the credit for the right
+    turn. Selection has its own single contact at the terminal wire. -/
+private def credits : List Gate → Nat
+  | [] => 0
+  | g :: gs => g.right.toNat + credits gs
+
+private def charge : Exit → Nat
+  | .left _ => 2
+  | .selected => 1
+
+/-- Lift a whole serial passage to individual contacts. The cost, plus
+    any credit left in the bank, equals the starting credit plus the
+    charge for this passage. -/
 private theorem lift (s : List Gate) (b : Bank) (d : Nat) (v : Bag) :
     ∃ n, Path ⟨mount b d s, add v (.inlet d)⟩ n
-      ⟨mount b d (walk s).2, add v (port (walk s).1)⟩ := by
-  have step := hop (mount b d s) v d
-  rw [at_start] at step
+      ⟨mount b d (walk s).2, add v (port (walk s).1)⟩ ∧
+      n + credits (walk s).2 = credits s + charge (walk s).1 := by
   induction s generalizing b d with
   | nil =>
     have same : turn (mount b d []) d = mount b d [] := by
@@ -186,21 +230,25 @@ private theorem lift (s : List Gate) (b : Bank) (d : Nat) (v : Bag) :
       · subst i
         simp [turn,mount]
       · simp [turn,hi]
-    rw [same] at step
-    exact ⟨1,.more step (.nil _)⟩
+    have step := hop (mount b d []) v d
+    rw [at_start,same] at step
+    exact ⟨1,.more step (.nil _),rfl⟩
   | cons g gs ih =>
     obtain ⟨a,x⟩ := g
-    rw [turned] at step
+    have step := hop (mount b d (⟨a,x⟩ :: gs)) v d
+    rw [at_start,turned] at step
     cases x with
     | false =>
-      cases a <;> exact ⟨1,.more step (.nil _)⟩
+      cases a <;> exact ⟨1,.more step (.nil _),by simp [walk,credits,charge]; omega⟩
     | true =>
-      let prefixBank := mount b d [⟨a,false⟩]
-      obtain ⟨n,p⟩ := ih prefixBank (d+1) (by rw [← at_start]; exact hop _ _ _)
+      obtain ⟨n,p,cost⟩ := ih (mount b d [⟨a,false⟩]) (d+1)
       rw [tail b d ⟨a,!true⟩ gs] at step
       simp only [walk]
       rw [tail b d ⟨a,false⟩ (walk gs).2]
-      cases a <;> exact ⟨n+1,.more step p⟩
+      refine ⟨n+1,?_,?_⟩
+      · cases a <;> exact .more step p
+      · simp [credits]
+        omega
 
 private def install (s : List Gate) := mount (fun _ => none) 0 s
 private def waiting (n z : Nat) : Bag
@@ -220,9 +268,12 @@ private theorem barrel (n z : Nat) : add (waiting n z) .barrel = waiting n (z+1)
   | inlet i => cases i <;> rfl
   | _ => rfl
 
+/-- Each left turn either recycles a helper or sends it to the barrel.
+    Until the final carry we must retain one helper for selection. -/
 private theorem serial {s t xs} (p : Lap s xs t) (z : Nat) :
     ∃ n, Path ⟨install s,waiting (xs.count true+1) z⟩ n
-      ⟨install t,add (waiting 0 (z + xs.count true)) .selected⟩ := by
+      ⟨install t,add (waiting 0 (z + xs.count true)) .selected⟩ ∧
+      n + credits t = credits s + 2*xs.length + 1 := by
   induction p generalizing z with
   | @last s t h =>
     have q := lift s (fun _ => none) 0 (waiting 0 z)
@@ -231,98 +282,95 @@ private theorem serial {s t xs} (p : Lap s xs t) (z : Nat) :
   | @more s v t a xs h _ ih =>
     cases a with
     | false =>
-      obtain ⟨i,p⟩ := lift s (fun _ => none) 0 (waiting (xs.count true) z)
+      obtain ⟨i,p,c⟩ := lift s (fun _ => none) 0 (waiting (xs.count true) z)
       rw [h,inlet] at p
       simp only [port,inlet] at p
-      obtain ⟨j,q⟩ := ih z
+      obtain ⟨j,q,d⟩ := ih z
+      simp only [h,charge] at c
       simp
-      exact ⟨j+i,join p q⟩
+      exact ⟨j+i,join p q,by omega⟩
     | true =>
-      obtain ⟨i,p⟩ := lift s (fun _ => none) 0 (waiting (xs.count true + 1) z)
+      obtain ⟨i,p,c⟩ := lift s (fun _ => none) 0 (waiting (xs.count true + 1) z)
       rw [h,inlet] at p
       simp only [port,barrel] at p
-      obtain ⟨j,q⟩ := ih (z+1)
+      obtain ⟨j,q,d⟩ := ih (z+1)
       rw [List.count_cons_self,show z + (xs.count true+1) = z+1+xs.count true by omega]
-      exact ⟨j+i,join p q⟩
+      simp only [h,charge] at c
+      exact ⟨j+i,join p q,by rw [List.length_cons]; omega⟩
 
 def start (m : Nat) : State := ⟨install (make m),waiting m 0⟩
 def finish (m : Nat) : State := ⟨install (make m), add (waiting 0 (m-1)) .selected⟩
 
-theorem all_orders (m : Nat) (h : 0 < m) :
-    ∃ n, Drains (finish m) n (start m) := by
-  obtain ⟨n,p⟩ := serial (cycle m) 0
-  rw [count,Nat.sub_add_cancel h,Nat.zero_add] at p
-  refine ⟨n,all_schedules p ?_⟩
+/-- A bank of k levers makes 2^k − 1 left turns and as many right turns.
+    Counting the final selected outlet gives 2^(k+1) − 1 contacts in
+    *every* order. The initial and final credits cancel. -/
+theorem exact_orders (m : Nat) (h : 0 < m) :
+    Drains (finish m) (2 ^ ((make m).length + 1) - 1) (start m) := by
+  obtain ⟨n,p,cost⟩ := serial (cycle m) 0
+  have eq : n = 2 ^ ((make m).length + 1) - 1 := by
+    rw [Nat.pow_succ,← period]
+    omega
+  rw [count,Nat.sub_add_cancel h,Nat.zero_add,eq] at p
+  refine all_schedules p ?_
   intro u s
   cases s with
   | move i ready => cases i <;> cases ready
 
-/-- Reaching the last carry has put every traversed lever back into
-    its initial orientation. -/
-private theorem cleared {s t : List Gate} (h : walk s = (.selected,t)) :
-    ∀ g ∈ t, g.right = false := by
-  induction s generalizing t with
-  | nil =>
-    cases h
-    simp
-  | cons g s ih =>
-    obtain ⟨a,b⟩ := g
-    cases b with
-    | false => cases h
-    | true =>
-      cases e : walk s with
-      | mk out u =>
-        rw [walk,e] at h
-        cases h
-        intro g hg
-        rcases List.mem_cons.mp hg with rfl | mem
-        · rfl
-        · exact ih e g mem
+/-- Work is linear in batch size. For m > 1 the power of two given
+    by the width of m−1 lies between m and 2(m−1). When m is a power
+    of two the only possible value is m, giving the lower bound. When
+    m−1 is a power of two the only possible value is 2(m−1), giving
+    the upper bound. The empty chain handles m = 1 in one contact. -/
+theorem linear_work (m : Nat) (h : 0 < m) :
+    ∃ n, Drains (finish m) n (start m) ∧ 2*m - 1 ≤ n ∧ n ≤ max 1 (4*m-5) := by
+  refine ⟨_,exact_orders m h,?_⟩
+  have width (a : Nat) :
+      a < 2^(digits a).length ∧ 2^(digits a).length ≤ max 1 (2*a) := by
+    induction a using digits.induct with
+    | case1 => rw [digits]; decide
+    | case2 n ih =>
+      rw [digits,List.length_append,List.length_singleton,Nat.pow_succ]
+      constructor <;> omega
+  have := width (m-1)
+  dsimp only [make]
+  rw [Nat.pow_succ]
+  constructor <;> omega
 
-private theorem reset {s t xs} (p : Lap s xs t) : ∀ g ∈ t, g.right = false := by
-  induction p with
-  | last h => exact cleared h
-  | more _ _ ih => exact ih
+theorem all_orders (m : Nat) (h : 0 < m) :
+    ∃ n, Drains (finish m) n (start m) := ⟨_,exact_orders m h⟩
+
+/-! ## III. Selection is the last contact -/
 
 private theorem no_right {m i g} (h : (finish m).bank i = some g) : g.right = false := by
   simp [finish,install,mount] at h
-  exact reset (cycle m) g (List.mem_of_getElem? h)
+  exact ready _ _ (List.mem_of_getElem? h)
 
 private theorem empty (m i : Nat) : (finish m).bag (.inlet i) = 0 := by
   cases i <;> rfl
 
-/-- The last contact cannot have used a left exit, which would leave
-    its lever pointing right for the next visitor. Nor can it have sent
-    a marble to another inlet. Only a final carry is possible. -/
+/-- The last contact cannot be a left turn, since every lever is reset.
+    A right turn would leave a marble at the next inlet. Only delivery
+    to the selected outlet remains possible. -/
 private theorem last {s : State} {m : Nat} (p : Step s (finish m)) :
     s.bag .selected = 0 := by
   generalize eq : finish m = t at p
-  cases p with
-  | move i _ =>
-    have bank := congrArg (fun z => z.bank i) eq
-    have exit := congrArg (fun z => z.bag .selected) eq
-    have inletNext := congrArg (fun z => z.bag (.inlet (i+1))) eq
-    cases h : s.bank i with
-    | none =>
-      change 1 = (s.bag .selected - 0) +
-        (if Port.selected = target i (s.bank i) then 1 else 0) at exit
-      rw [h,target,if_pos rfl] at exit
-      exact (Nat.succ.inj exit).symm
-    | some g =>
-      obtain ⟨a,b⟩ := g
-      cases b with
-      | false =>
-        have off : (finish m).bank i = some ⟨a,true⟩ := by
-          change (finish m).bank i = turn s.bank i i at bank
-          rw [turn,if_pos rfl,h] at bank
-          exact bank
-        cases no_right off
-      | true =>
-        change (finish m).bag (.inlet (i+1)) =
-          (s.bag (.inlet (i+1)) - if Port.inlet (i+1) = .inlet i then 1 else 0) +
-          (if Port.inlet (i+1) = target i (s.bank i) then 1 else 0) at inletNext
-        rw [empty,h] at inletNext
-        cases a <;> rw [target,if_pos rfl] at inletNext <;> cases inletNext
+  obtain ⟨i,_⟩ := p
+  cases h : s.bank i with
+  | none =>
+    have out := congrArg (fun z => z.bag .selected) eq
+    simp only [finish,fire,add,h,target] at out
+    exact (Nat.succ.inj out).symm
+  | some g =>
+    obtain ⟨a,b⟩ := g
+    cases b with
+    | false =>
+      have off : (finish m).bank i = some ⟨a,true⟩ := by rw [eq]; simp [fire,turn,h]
+      cases no_right off
+    | true =>
+      have next := empty m (i+1)
+      rw [eq] at next
+      simp only [fire,add,h,target] at next
+      cases next
 
 private theorem persists {s t} (p : Step s t) (positive : 0 < s.bag .selected) :
     0 < t.bag .selected := by
@@ -345,19 +393,16 @@ private theorem drained {s m n} (p : Drains (finish m) n s)
     transit time of that helper is needed for reuse. -/
 theorem selection_last {m i : Nat} {s : State} (h : 0 < m) (p : Path (start m) i s)
     (positive : 0 < s.bag .selected) : s = finish m := by
-  have continuation {a t u k n} (path : Path a k u) (drain : Drains t n a) :
-      ∃ j, Drains t j u := by
-    induction path generalizing n with
-    | nil => exact ⟨_,drain⟩
-    | more q _ ih =>
-      cases drain with
-      | done stop => exact (stop _ q).elim
-      | more _ next => exact ih (next _ q)
   obtain ⟨_,d⟩ := all_orders m h
-  obtain ⟨_,left⟩ := continuation p d
+  obtain ⟨_,left⟩ := d.suffix p
   exact drained left positive
 
+#print axioms Drains.eq_of_terminal
+#print axioms Drains.suffix
+#print axioms Drains.completion
 #print axioms all_schedules
+#print axioms exact_orders
+#print axioms linear_work
 #print axioms all_orders
 #print axioms selection_last
 end MarbleRelay.Selector.Flow

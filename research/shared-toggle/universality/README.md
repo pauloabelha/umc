@@ -13,7 +13,7 @@ Use Python 3.9 or later and Lean 4.24.0 on PATH. From this directory run
 python3 verify.py --jobs 3 --examples
 ```
 
-The script builds 53 local Lean modules, including the paper proofs,
+The script builds 54 local Lean modules, including the paper proofs,
 the switch constructions and the dependency audit, plus 39 sibling files pinned to
 [revision 321bb4a](https://github.com/pauloabelha/umc/tree/321bb4a1b595c6152452d34c6d5195d9fde00478/research/shared-toggle).
 The included log comes from this command. No mathlib, prebuilt project
@@ -129,15 +129,23 @@ concern reliable discrete deliveries. The VTech hardware claim is open.
 
 [Illustrated proof](../one-barrel/Two-Meetings.pdf) · [Room wiring, stock tests and replay](../one-barrel/README.md)
 
-* [OneBarrel.lean](OneBarrel.lean) stores the helper's position and
-  orientation even when the control leaves before reset. [OneBarrelNetwork.lean](OneBarrelNetwork.lean)
-  preserves the full data store and control position after each call
-  and transfers both universality theorems.
+* Start with `MarbleRelay.OneBarrel.meetings` in [OneBarrel.lean](OneBarrel.lean).
+  One certificate identifies who turned the data lever, the order of
+  the releases, the first exit and the exact cost. `reuse_cost` carries
+  pending returns through a sequence of calls.
+* [Load.lean](Load.lean) isolates the trigger law used in both barrel
+  constructions. Its `three_loads` criterion assumes a monotone trigger
+  depending only on counts.
+* [OneBarrelNetwork.lean](OneBarrelNetwork.lean) projects every call to
+  one ideal step. `agreement` compares whole visible traces even across
+  devices. `direct_divergence` establishes progress for nonhalting programs.
 * [Selector.lean](Selector.lean) and [SelectorFlow.lean](SelectorFlow.lean)
   send exactly one of any positive number of helpers to the phase
-  lever, for every order of contacts. [OneBarrelBatch.lean](OneBarrelBatch.lean)
-  proves `MarbleRelay.OneBarrel.Group.universal` under the specified load
-  table. Its `additive` theorem chooses a suitable group before the program.
+  lever. Every order takes exactly the same number of contacts.
+  [OneBarrelBatch.lean](OneBarrelBatch.lean) proves
+  `MarbleRelay.OneBarrel.Group.universal` and `Group.direct` under the
+  specified load table. Its `additive` theorem chooses a suitable group
+  before the program.
 * [OneBarrelCapacity.lean](OneBarrelCapacity.lean) proves finite prefix
   capacity, distinguishes the two overflows from halt and specializes
   the direct theorem for a separate dependency audit.
@@ -150,7 +158,7 @@ assembly of unmodified VTech parts remains to be established.
 
 ### What was checked
 
-The current log covers 255 distinct declaration reports, including 243 required reports. The paper describes the original 156 reports before the lane extension. The 28 local arc proofs, five marker cases and twelve local relay lemmas have no axiom dependencies. Only `propext` and `Quot.sound` are allowed elsewhere. The upstream native shortcut is excluded. The verifier also screens for unfinished proofs and custom axioms. The source screen supplements Lean’s own dependency reports.
+The current log covers 268 distinct declaration reports, including 256 required reports. The paper describes the original 156 reports before the lane extension. The 28 local arc proofs, five marker cases and fifteen local relay lemmas have no axiom dependencies. Only `propext` and `Quot.sound` are allowed elsewhere. The upstream native shortcut is excluded. The verifier also screens for unfinished proofs and custom axioms. The source screen supplements Lean’s own dependency reports.
 
 `Deps.lean` examines declarations after compilation. The fixed statement reaches the serialized wiring and primitive step. The reference table named `oracle` enters its proof for comparison and is absent from the statement. The direct theorem reaches the direct marker and primitive step. Its proof uses none of the fixed graph, row certificates or Minsky-specific transition table. This is a syntactic dependency audit.
 

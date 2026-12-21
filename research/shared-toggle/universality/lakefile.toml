@@ -24,7 +24,7 @@ roots = [
   "Balance", "Bands", "BatchRelay", "BatchSize", "Binary", "BinaryTape", "Book", "CockeMachine", "Codes", "Copy", "Decode",
   "Deps", "Design", "Direct", "Dispatch", "Distribution", "Drain", "Exact", "ExactMinsky",
   "Examples", "Fault", "Finish", "Flag", "Footprint", "Full", "Interpret", "Lanes",
-  "Line", "OneArm", "OneArmNetwork", "OneBarrel", "OneBarrelBatch", "OneBarrelCapacity", "OneBarrelNetwork",
+  "Line", "Load", "OneArm", "OneArmNetwork", "OneBarrel", "OneBarrelBatch", "OneBarrelCapacity", "OneBarrelNetwork",
   "Origin", "Passage", "Paths", "Read", "Reflection",
   "Relay", "RelayNetwork", "Select", "Selector", "SelectorFlow", "Sound",
   "Tag", "Terminal", "Transfer", "Unbounded", "UniversalRead", "Universality",

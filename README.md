@@ -43,9 +43,12 @@ travelling marble flips the lever. On the other, a resident helper
 flips it while the traveller waits. [Lean verifies the construction](research/shared-toggle/relay/README.md)
 for ideal tipping barrels and material sorters, including batches of helpers.
 
-**[Two Meetings](research/shared-toggle/one-barrel/Two-Meetings.pdf)**
-uses the same barrel twice. The control marble can leave on the
-second release only after a helper has flipped the data lever.
+**[Two Meetings, second edition](research/shared-toggle/one-barrel/Two-Meetings.pdf)**
+follows two marbles to the same barrel. Lean verifies the order of
+events on every through call. The barrel releases, the helper flips
+the data lever exactly once, and only then can the barrel release again.
+One worked example traces a second call that starts while the helper
+is still returning from the first.
 [Lean covers both universal constructions](research/shared-toggle/one-barrel/README.md)
 with one barrel and three material sorters per site. A counting argument
 also explains why ordinary alternators and single-spout barrels alone

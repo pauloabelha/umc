@@ -1,6 +1,6 @@
 # Two meetings at the same barrel
 
-[Illustrated proof](Two-Meetings.pdf) · [Lean](../universality/OneBarrelBatch.lean) · [Replay log](results.txt) · [Stock evidence](../STOCK.md)
+[Two Meetings, second edition (PDF)](Two-Meetings.pdf) · [Lean](../universality/OneBarrelBatch.lean) · [Replay log](results.txt) · [Stock evidence](../STOCK.md)
 
 **What has been proved.** Given the component laws below, one fixed,
 extensible line of rooms simulates any deterministic binary Turing
@@ -12,6 +12,17 @@ the program into the wiring. Both results are in Lean.
 **What remains open.** Can unmodified VTech pieces realize those laws
 and their connections? The drawings suggest two experiments. Neither
 the proofs nor the replays establish how the pieces behave on a table.
+
+## A guide to the second edition
+
+* Pages 2–5 follow a control and helper, down to the two contacts that
+  can still be pending when the next call starts.
+* Pages 6–9 derive the load criterion, build a selector for any positive
+  helper count and prove the obstruction for single-spout networks.
+* Pages 10–14 give the substitution argument, both routes to universality,
+  the program examples and the stock-part tests.
+* Pages 15–17 trace a flag query and a tag program, then link the main
+  results directly to their Lean files.
 
 ## The switch
 
@@ -57,6 +68,27 @@ returning helper at D. An immediate T has to wait for it at B.
 The two data values and these three return stages give six checkpoints.
 The proof stores them across calls.
 
+### The exact order and cost
+
+A final bit cannot distinguish one flip from three. The observer
+in [OneBarrel.lean](../universality/OneBarrel.lean) records every
+release and every change from the data mouth to an arm. It has no
+input to the transition function. One kernel certificate checks the
+first exit, the new bit, the following contact sequence and its cost
+together. Here $b$ is the next arm at the start of the call.
+
+| Call | Observed sequence | Cost including return |
+| --- | --- | ---: |
+| S | Control turns D toward $b$ | 2 |
+| T | B releases, helper turns D toward $b$, B releases | 12 |
+
+Let $d$ be 2 at X, 1 at H and 0 at B. If the control leaves after $n$
+events, then $n+d_{end}=c+d_{start}$ with $c$ from the table. For
+immediate reuse, the internal terms cancel. Two consecutive T calls
+can take 10 and 14 events. The helper left at X by the first call
+accounts for the extra two in the second. Fig. 5 is generated from
+these histories.
+
 ## When two marbles are too light
 
 Choose a positive number of local helpers $m$. For each possible load
@@ -65,6 +97,14 @@ the barrel must tip exactly when $p=1$ and $h=m$. Complete discharge,
 automatic recovery, lossless transport, retained lever settings and
 finite delivery of enabled contacts are part of the device model.
 The sorters must send each marble down its own route even in a burst.
+
+If the trigger depends only on the two counts and is monotone, its
+table reduces to three entries. The full group must tip. Both the
+helpers alone and the group missing one helper must wait. Every proper
+load is contained in one of those two maximal proper loads. Without
+these hypotheses the general construction still accepts the complete
+release table. The three entries cannot establish monotonicity, reset,
+order independence or complete discharge on the toy.
 
 If loads add as positive integers with helper weight $w$, control
 weight $W$ and threshold $K$, then $w ≤ W < K$ suffices. Choose
@@ -88,6 +128,14 @@ commute, and helpers at a common lever are interchangeable. Lean proves
 termination for every contact order. Exactly one helper reaches H,
 after the chain has reset and all other helpers are committed to B.
 
+For $k$ levers each selector run takes exactly $2^{k+1}-1$ contacts,
+including one final delivery to the selected outlet. The serial count
+has one left turn per trip except the last, one right per left, and
+that final delivery. The proof that enabled contacts commute preserves
+the count for every order. The sharp bounds are $2m-1$ and
+$\max(1,4m-5)$. The selector count and the contracted room count use
+different units. See [Fig. 8](Two-Meetings.pdf#page=8).
+
 This costs **one barrel, three sorters, three levers plus one per binary
 digit of $m-1$, and $m$ helpers per site**. Tracks, merges, supports,
 crossings and lifts are extra. A finite board with $N$ sites uses
@@ -101,12 +149,13 @@ The namespace for the room is `MarbleRelay.OneBarrel`.
 
 | File | What to check |
 | --- | --- |
-| [OneBarrel.lean](../universality/OneBarrel.lean) | `direction` relates tilt to next exit. `relay` follows every priority order through the first control exit in at most 14 contracted events. |
-| [Selector.lean](../universality/Selector.lean) and [SelectorFlow.lean](../universality/SelectorFlow.lean) | `select_one`, `all_orders` and `selection_last` establish the carry construction, termination and restoration. |
-| [OneBarrelBatch.lean](../universality/OneBarrelBatch.lean) | `Group.finish` checks the selector. `event_eq` checks the load stream and selector output. `works`, `universal` and `additive` cover arbitrary positive batch sizes with the specified law. |
-| [OneBarrelNetwork.lean](../universality/OneBarrelNetwork.lean) | `project` recovers the position and all data bits after every call. `transfer`, `finite_universal` and `direct` lift that result to the two compilers. |
+| [OneBarrel.lean](../universality/OneBarrel.lean) | `check` and `sound` give `meetings`, the itinerary, first exit and exact cost under every priority order. `relay` projects the receipt for the network. `reuse_cost` accounts for a whole sequence. |
+| [Load.lean](../universality/Load.lean) | `release` checks the prefixes of every stream. `three_loads` and `additive_exact` give separate sufficient conditions for the barrel. |
+| [Selector.lean](../universality/Selector.lean) and [SelectorFlow.lean](../universality/SelectorFlow.lean) | `select_one` constructs the chain. `exact_orders`, `linear_work` and `selection_last` prove its cost and restoration. |
+| [OneBarrelBatch.lean](../universality/OneBarrelBatch.lean) | `Group.finish` checks the selector. `event_eq` checks the load stream and selector output. `Group.universal` and `Group.direct` transfer both compilers to the batch construction. |
+| [OneBarrelNetwork.lean](../universality/OneBarrelNetwork.lean) | `project` recovers the position and all data bits after every call. `agreement` compares devices across group sizes and schedules. `direct_divergence` covers infinite runs. |
 | [OneBarrelCapacity.lean](../universality/OneBarrelCapacity.lean) | `capacity` fits each finite prefix in a strip chosen before the schedule. `terminal` distinguishes halt, left overflow and right overflow. `pair_direct` checks the direct compiler separately. |
-| [Deps.lean](../universality/Deps.lean) | Checks the compiled dependencies of the runner and the proofs, including independence of the direct construction from the seven-state graph. |
+| [Deps.lean](../universality/Deps.lean) | Checks the compiled dependencies of the runner and the proofs, including independence of the direct construction from the seven-state graph for both a pair and an arbitrary batch. |
 
 For a batch, the network records the pending selector segment as one
 stage until the selected helper emerges. Each fill is checked against a
@@ -193,12 +242,24 @@ cover different checks.
   336,414 states and 1,116,142 edges. At every size a release one helper
   short permits an incorrect through exit.
 * [DirectDemo.lean](DirectDemo.lean) evaluates both writers under three
-  schedules and reads back tapes 10 and 11.
+  schedules and reads back tapes 10 and 11. It also extracts the fixed
+  interpreter’s ten-symbol window for Fig. 12.
 * [line.py](line.py) tabulates room histories, keeps each site's pending
   return between visits and follows the serialized seven-state wiring.
   Five finite examples match the reference terminal records over
   216,172,628 room calls. The event totals sum the selected path lengths.
+  With idle returns deferred, each run also verifies that the event count
+  plus the measured outstanding work equals twice the number of calls
+  plus five times the number of barrel releases.
 
-To typeset the note, use ReportLab 4.4.10, set `UMC_FONTS` to the folder
-containing the Lora, Lato and DM Mono fonts listed in [note.py](note.py),
-then run `python3 note.py`.
+### Typeset the paper
+
+Run `python3 note.py` in this directory with ReportLab 4.4.10. Set
+`UMC_FONTS` to a folder containing the exact Lora, Lato, DM Mono and
+DejaVu Sans files in [drawing.py](drawing.py). DejaVu Sans also has a
+fallback path on Linux. The renderer checks text coverage and local
+link targets. The figures read the committed results, replay the two
+extremal histories and extract a six-call route from `Flag.lean`.
+To refresh the measurements, run `./check.sh > new-results.txt`, compare
+the completed log with `results.txt` and use the verified log when
+regenerating the PDF.

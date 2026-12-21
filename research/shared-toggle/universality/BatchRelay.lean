@@ -1,3 +1,4 @@
+import Load
 import Distribution
 import RelayNetwork
 
@@ -19,48 +20,7 @@ open FixedNeighbor
 namespace MarbleRelay.Batch
 open Marble
 
-/-- One control and m helpers, in any order. -/
-structure Stream (m : Nat) where
-  balls : List Marble
-  one : balls.count control = 1
-  many : balls.count helper = m
-
-def standard (m : Nat) : Stream m :=
-  ⟨control :: List.replicate m helper, by simp [List.count_replicate],
-    by simp⟩
-
-abbrev Trigger := Nat → Nat → Bool
-
-def Exact (tip : Trigger) (m : Nat) : Prop :=
-  ∀ p n, p ≤ 1 → n ≤ m → (tip p n = true ↔ p = 1 ∧ n = m)
-
-/-- A premature release or an incomplete tip fails the check. -/
-def fill (tip : Trigger) (p n : Nat) : List Marble → Bool
-  | [] => tip p n
-  | .control :: xs => !tip p n && fill tip (p+1) n xs
-  | helper :: xs => !tip p n && fill tip p (n+1) xs
-
-variable {m r : Nat} {tip : Trigger}
-
-theorem release (ok : Exact tip m) (xs : Stream m) :
-    fill tip 0 0 xs.balls = true := by
-  have part (ys : List Marble) (p n : Nat)
-      (c : p + ys.count control = 1) (h : n + ys.count helper = m) :
-      fill tip p n ys = true := by
-    induction ys generalizing p n with
-    | nil =>
-      simp only [List.count_nil,Nat.add_zero] at c h
-      exact (ok p n (by omega) (by omega)).mpr ⟨c,h⟩
-    | cons a ys ih =>
-      have step : tip p n = false := by
-        cases e : tip p n with
-        | false => rfl
-        | true =>
-          have both := (ok p n (by omega) (by omega)).mp e
-          cases a <;> simp at c h <;> omega
-      cases a <;> simp at c h <;>
-        simp only [fill,step,Bool.not_false,Bool.true_and] <;> apply ih <;> omega
-  exact part _ _ _ (by simp [xs.one]) (by simp [xs.many])
+variable {m r : Nat}
 
 /-- Between the two barrels the control goes straight to B.
     Each helper takes the route selected at each successive lever.
@@ -191,19 +151,15 @@ theorem network {ta tb : Trigger} (a : Exact ta m) (c : Exact tb m)
     | none => rfl
     | some y => exact ih _ y
 
-def additive (threshold heavy light : Nat) : Trigger :=
-  fun p n => decide (threshold ≤ p * heavy + n * light)
-
 /-- For identical additive barrels one can choose all hardware sizes
     before the program and input. An empirical release table satisfying
     Exact is sufficient for network even if the load law is different. -/
 theorem design {threshold heavy light : Nat}
     (pos : 0 < light) (mass : light ≤ heavy) (room : heavy < threshold) :
     ∃ m r, 0 < m ∧ Exact (additive threshold heavy light) m ∧ Suitable m r := by
-  obtain ⟨h,ok⟩ := threshold_exact pos mass room
+  obtain ⟨h,ok⟩ := additive_exact pos mass room
   obtain ⟨r,k,factor,_⟩ := odd_delivery _ h
-  exact ⟨_,r,h,fun p n hp hn => by simp only [additive, decide_eq_true_eq,ok p n hp hn],
-    k,factor⟩
+  exact ⟨_,r,h,ok,k,factor⟩
 
 open FixedNeighbor.SignedReplay Seven
 
@@ -222,7 +178,6 @@ theorem universal {ta tb : Trigger} (a : Exact ta m) (c : Exact tb m)
   simp only [network a c size bank len]
   exact MarbleRelay.universal M (fun i => delay (d i)) b
 
-#print axioms release
 #print axioms routed
 #print axioms restored
 #print axioms same

@@ -1,6 +1,6 @@
 import OneBarrelNetwork
 import SelectorFlow
-import BatchRelay
+import Load
 
 /-!
 # A single barrel with any positive number of helpers
@@ -40,41 +40,23 @@ structure Observation (m : Nat) where
 theorem remaining (pos : 0 < m) {k : Nat} {s : Flow.State}
     (prefixPath : Flow.Path (Flow.start m) k s) :
     ∃ n, Flow.Drains (Flow.finish m) n s := by
-  have suffix {a b t : Flow.State} {i j : Nat}
-      (path : Flow.Path a i b) (all : Flow.Drains t j a) : ∃ n, Flow.Drains t n b := by
-    induction path generalizing j with
-    | nil => exact ⟨_,all⟩
-    | more step _ ih =>
-      cases all with
-      | done stop => exact (stop _ step).elim
-      | more _ next => exact ih (next _ step)
-  obtain ⟨_,all⟩ := Flow.all_orders m pos
-  exact suffix prefixPath all
+  obtain ⟨_,d⟩ := Flow.all_orders m pos
+  exact d.suffix prefixPath
 
+/-- The schedule type is inhabited. Correctness is never vacuous. -/
 theorem possible (pos : 0 < m) : Nonempty (Observation m) := by
-  have endPath {a t : Flow.State} {n : Nat} (all : Flow.Drains t n a) :
-      Flow.Path a n t ∧ Flow.Terminal t := by
-    induction all with
-    | done halt => exact ⟨.nil _,halt⟩
-    | more enabled _ ih =>
-      obtain ⟨s,step⟩ := enabled
-      obtain ⟨path,halt⟩ := ih s step
-      exact ⟨.more step path,halt⟩
-  obtain ⟨n,all⟩ := Flow.all_orders m pos
-  obtain ⟨path,halt⟩ := endPath all
+  obtain ⟨n,d⟩ := Flow.all_orders m pos
+  obtain ⟨path,halt⟩ := d.completion
   exact ⟨⟨_,n,path,.inr halt⟩⟩
 
+/-- Whether we stop at selection or at quiescence, we see the same
+    restored bank and the same two output counts. -/
 theorem finish (pos : 0 < m) (o : Observation m) :
     o.last = Flow.finish m := by
   rcases o.stop with out | stuck
   · exact Flow.selection_last pos o.path out
-  obtain ⟨_,all⟩ := remaining pos o.path
-  generalize eq : o.last = s at all stuck
-  cases all with
-  | done => rfl
-  | more enabled _ =>
-    obtain ⟨y,h⟩ := enabled
-    exact (stuck y h).elim
+  · obtain ⟨_,d⟩ := remaining pos o.path
+    exact d.eq_of_terminal stuck
 
 /-- A schedule records orders of arrival, never a switch response. -/
 structure Schedule (m : Nat) where
@@ -124,26 +106,15 @@ theorem event_eq (pos : 0 < m) (ok : Batch.Exact tip m) (d : Schedule m)
   simp only [event, Batch.release ok, if_true, send_eq pos, tick]
   rfl
 
-def walk (tip : Batch.Trigger) (d : Schedule m) : Nat → Nat → Room → Option Receipt
-  | 0, _, s => collect s
-  | k+1, i, s => if stopped s then collect s else
-      (event tip d i s).bind (walk tip d k (i+1))
+/-- The room and its batch refinement share one first-exit evaluator.
+    Substituting equal steps suffices for every fuel bound. -/
+def walk (tip : Batch.Trigger) (d : Schedule m) (k i : Nat) :=
+  travel (fun j s => event tip d (i+j) s) k
 
 theorem walk_eq (pos : 0 < m) (ok : Batch.Exact tip m) (d : Schedule m)
     (k i : Nat) (s : Room) :
     walk tip d k i s = follow (fun j => d.priority (i+j)) k s := by
-  induction k generalizing i s with
-  | zero => rfl
-  | succ k ih =>
-    rw [walk,follow,event_eq pos ok]
-    cases stopped s with
-    | true => rfl
-    | false =>
-      simp only [Bool.false_eq_true,if_false,Nat.add_zero]
-      cases tick s (d.priority i) with
-      | none => rfl
-      | some t =>
-        simp only [Option.bind_some,ih,Nat.add_assoc,Nat.add_comm 1]
+  simp only [walk, event_eq pos ok, follow]
 
 def device (tip : Batch.Trigger) : Device (Schedule m) := fun d => walk tip d 14 0
 
@@ -166,9 +137,21 @@ theorem additive {threshold heavy light : Nat} (hp : 0 < light)
       ∀ (d : Nat → Delay Int (Schedule m)) {n : Nat} (M : Cocke.Machine n)
         {t : Cocke.Ordinary.Config n} {r : Nat}, Cocke.Ordinary.Bounded t r →
         Interprets M (device (Batch.additive threshold heavy light)) d t r := by
-  obtain ⟨m,_,pos,ok,_⟩ := Batch.design hp mass hold
-  exact ⟨m,pos,schedules pos,fun d _ M _ _ b => universal pos ok d M b⟩
+  obtain ⟨pos,ok⟩ := Batch.additive_exact hp mass hold
+  exact ⟨_,pos,schedules pos,fun d _ M _ _ b => universal pos ok d M b⟩
 
+/-- The direct route specializes the wiring to the program. Its proof
+    is audited independently of all seven-state table dependencies. -/
+theorem direct (pos : 0 < m) (ok : Batch.Exact tip m) {n : Nat} (M : Cocke.Machine n)
+    (d : Nat → Delay (Direct.Cell (2*n)) (Schedule m))
+    (c f : Cocke.Ordinary.Config n) :
+    (∃ j, Cocke.Ordinary.Run M j c f ∧ M f.state (f.tape f.head) = none) ↔
+      ∃ k z, run (device tip) (Direct.board M) d k
+        (ready (Direct.inlet c) (Direct.memory c.tape)) =
+        some z ∧ z.pos = Direct.sink f ∧ Direct.inspect z.bits = f.tape :=
+  OneBarrel.direct M (works pos ok) d c f
+
+#print axioms direct
 #print axioms remaining
 #print axioms possible
 #print axioms finish

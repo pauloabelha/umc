@@ -73,6 +73,28 @@ def histories(path):
         yield from histories(path + [nxt])
 
 
+# Count only the two releases and the contacts at the data lever.
+# These checks use before/after positions, independently of the Lean log.
+DEBT = {"B": 0, "H": 1, "X": 2}
+
+
+def audit_path(call, before, path):
+    events = []
+    for prev, nxt in zip(path, path[1:]):
+        if prev[:2] == "BB" and nxt[:2] == "XX":
+            events.append("tip")
+        for index, who in enumerate(("control", "helper")):
+            if prev[index] == "D" and nxt[index] in ("L", "R"):
+                events.append((who, nxt[index]))
+    arm = "LR"[int(before[1])]
+    expected = [("control", arm)] if call == "S" else ["tip", ("helper", arm), "tip"]
+    if events != expected:
+        raise ValueError(f"wrong causal order {events} on {path}")
+    work = len(path)-1 + DEBT[path[-1][1]] - DEBT[before[0]]
+    if work != (2 if call == "S" else 12):
+        raise ValueError(f"wrong contact budget {work} on {path}")
+
+
 def compare():
     rows = []
     lengths = Counter()
@@ -81,6 +103,7 @@ def compare():
         expected = before[1] if call == "S" else "2"
         outcomes = Counter()
         for path in histories([inlet + before]):
+            audit_path(call, before, path)
             last = path[-1]
             if last[0] != expected or last[2] == before[1] or last[1:] not in CHECKPOINTS:
                 raise ValueError(f"bad first exit {path}")
@@ -100,6 +123,7 @@ def compare():
         raise ValueError(f"unexpected histories {lengths}")
     print(f"Lean and Python agree on {len(rows)} histories from {len(table)} starts "
           f"({counts['S']} S, {counts['T']} T). Longest path uses {longest} events.")
+    print("Every causal itinerary and exact first-exit cost agrees.")
     return table
 
 

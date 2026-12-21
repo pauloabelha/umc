@@ -79,43 +79,37 @@ decreasing_by omega
 
 def make (m : Nat) : List Gate := digits (m-1)
 
-private theorem ready (n : Nat) : ∀ g ∈ digits n, g.right = false := by
-  induction n using Nat.strongRecOn with
-  | ind n ih =>
-    cases n with
-    | zero => simp [digits]
-    | succ n =>
-      intro g h
-      rw [digits] at h
-      rcases List.mem_append.mp h with earlier | last
-      · exact ih ((n+1)/2) (by omega) g earlier
-      · have eq := List.mem_singleton.mp last
-        subst g
-        rfl
+/-- Every installed lever initially sends left. -/
+theorem ready (n : Nat) : ∀ g ∈ digits n, g.right = false := by
+  induction n using digits.induct with
+  | case1 => simp [digits]
+  | case2 n ih =>
+    simp only [digits,List.forall_mem_append]
+    exact ⟨ih, by simp⟩
 
+/-- Traverse the carry chain until the first selection. The final carry
+    brings every lever back to its starting orientation. -/
 theorem cycle (m : Nat) : Lap (make m) (before (make m)) (make m) := by
   have reset (s : List Gate) (h : ∀ g ∈ s, g.right = false) : Lap s (before s) s := by
     induction s with
     | nil => exact .last rfl
     | cons g gs ih =>
-      have off := h g (.head _)
       obtain ⟨a,b⟩ := g
-      change b = false at off
-      subst b
-      exact (ih fun z hz => h z (.tail _ hz)).grow a
+      simp only [List.forall_mem_cons] at h
+      obtain ⟨rfl,rest⟩ := h
+      exact (ih rest).grow a
   exact reset _ (ready _)
 
+/-- Appending digit b changes the number of returns from a to 2a + b,
+    exactly the recursion for the value of a binary numeral. -/
 theorem count (m : Nat) : (before (make m)).count true = m - 1 := by
-  have exactCount (n : Nat) : (before (digits n)).count true = n := by
-    induction n using Nat.strongRecOn with
-    | ind n ih =>
-      cases n with
-      | zero => simp [digits,before]
-      | succ n =>
-        rw [digits,append,List.count_append,List.count_cons,ih ((n+1)/2) (by omega)]
-        simp only [beq_iff_eq]
-        split <;> omega
-  exact exactCount _
+  unfold make
+  induction m-1 using digits.induct with
+  | case1 => simp [digits,before]
+  | case2 n ih =>
+    rw [digits,append,List.count_append,List.count_cons,ih]
+    simp only [beq_iff_eq]
+    split <;> omega
 
 private theorem size (a : Bool) (xs : List Bool) :
     (interleave a xs).length + 1 = 2*(xs.length+1) := by

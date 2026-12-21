@@ -75,7 +75,7 @@ EXTENSIONS = {
     "Interpret", "Line", "Origin", "Paths", "Read", "Select", "Sound",
     "UniversalRead", "Bands", "Lanes", "Window", "Deps", "Direct", "Design", "Dispatch", "Flag",
     "Footprint", "Writers", "OneArm", "OneArmNetwork",
-    "Balance", "OneBarrel", "OneBarrelBatch", "OneBarrelCapacity", "OneBarrelNetwork", "Selector", "SelectorFlow",
+    "Balance", "Load", "OneBarrel", "OneBarrelBatch", "OneBarrelCapacity", "OneBarrelNetwork", "Selector", "SelectorFlow",
     "BatchSize", "Relay", "RelayNetwork", "Distribution", "BatchRelay",
 }
 MAIN = "FixedNeighbor.SignedReplay.main_theorem"
@@ -127,7 +127,7 @@ CRITICAL = {
     "MarbleRelay." + name for name in (
         "threshold_exact", "pairs", "halve", "odd_delivery", "batch",
         "alternates", "check", "sound", "relay", "passage", "project", "observe",
-        "distribute_many", "Batch.release", "Batch.routed", "Batch.restored", "Batch.same",
+        "distribute_many", "Batch.release", "Batch.three_loads", "Batch.additive_exact", "Batch.routed", "Batch.restored", "Batch.same",
         "Batch.network", "Batch.design", "Batch.universal",
         "live", "board_iff", "extend", "universal", "finite_universal", "direct",
     )
@@ -136,11 +136,14 @@ CRITICAL = {
 } | {
     "MarbleRelay.Selector." + name for name in (
         "cycle", "count", "period", "select_one", "Flow.all_schedules", "Flow.all_orders",
-        "Flow.selection_last",
+        "Flow.selection_last", "Flow.exact_orders", "Flow.linear_work", "Flow.Drains.suffix",
+        "Flow.Drains.completion", "Flow.Drains.eq_of_terminal",
     )
 } | {
     "MarbleRelay.OneBarrel." + name for name in (
+        "meetings", "reuse_cost",
         "direction", "recover", "sound", "check", "relay", "idle_step", "home_after_two",
+        "agreement", "lift", "direct_divergence", "Group.direct",
         "pair_works", "project", "observe", "live", "board_iff", "extend", "transfer",
         "universal", "finite_universal", "direct", "Group.remaining", "Group.possible",
         "capacity", "terminal", "pair_direct",
@@ -260,7 +263,9 @@ def audit_reports(outputs):
                 "MarbleRelay.OneBarrel.direction", "MarbleRelay.OneBarrel.recover",
                 "MarbleRelay.OneBarrel.sound", "MarbleRelay.OneBarrel.check", "MarbleRelay.OneBarrel.relay",
                 "MarbleRelay.OneBarrel.idle_step", "MarbleRelay.OneBarrel.home_after_two",
-                "MarbleRelay.OneBarrel.pair_works",
+                "MarbleRelay.OneBarrel.pair_works", "MarbleRelay.Batch.three_loads",
+                "MarbleRelay.OneBarrel.meetings",
+                "MarbleRelay.OneBarrel.reuse_cost",
             }:
                 check(not used, f"Expected an axiom-free proof for {name}")
             checked[name] = used
@@ -268,7 +273,7 @@ def audit_reports(outputs):
     check(not missing, f"Missing axiom reports: {sorted(missing)}")
     print(f"Checked dependency reports for {len(checked)} declarations, including all "
           f"{len(CRITICAL)} required declarations.")
-    print("All 28 arc proofs, five marker cases and twelve local relay lemmas are axiom-free. Only propext and Quot.sound are allowed elsewhere.")
+    print("All 28 arc proofs, five marker cases and fifteen local relay lemmas are axiom-free. Only propext and Quot.sound are allowed elsewhere.")
 
 
 def build(work, repo, jobs, examples):

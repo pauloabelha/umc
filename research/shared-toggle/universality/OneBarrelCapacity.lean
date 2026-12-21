@@ -32,10 +32,8 @@ theorem capacity (ok : Works v) (moves : SourceRun n a.config f) :
     prefix_in_any_wider_array small left right a.image rfl
   have tape := readTape_after_prefix p a.image rfl a.support (Int.le_trans left hl)
     (Int.le_trans hr right) t banks
-  have reach := (project ok (signedWire lo hi) d k
-    (ready (actualInlet a.config p.start) (initStore (load a.image))) _ _).mpr path
-  obtain ⟨z,walk,eq⟩ := Option.map_eq_some_iff.mp reach
-  obtain ⟨atHead,stored⟩ := Prod.mk.inj eq
+  obtain ⟨z,walk,atHead,stored⟩ := lift ok d
+    (ready (actualInlet a.config p.start) (initStore (load a.image))) path
   exact ⟨p,k,lower,upper,z,walk,atHead,(congrArg readTape stored).trans tape⟩
 
 /-- The same proof covers a genuine halt, left exhaustion and right
@@ -49,10 +47,8 @@ theorem terminal {lo hi : Int} {stop : Stop} (ok : Works v)
       bankMatches (write f) z.bits ∧ ∀ d', pass v (signedWire lo hi) z d' = none := by
   obtain ⟨k,lower,upper,t,path,banks⟩ :=
     replay_to_terminal p (initStore (load a.image)) (initialized _) endAt
-  have reach := (project ok (signedWire lo hi) d k
-    (ready (actualInlet a.config p.start) (initStore (load a.image))) _ _).mpr path
-  obtain ⟨z,walk,eq⟩ := Option.map_eq_some_iff.mp reach
-  obtain ⟨last,stored⟩ := Prod.mk.inj eq
+  obtain ⟨z,walk,last,stored⟩ := lift ok d
+    (ready (actualInlet a.config p.start) (initStore (load a.image))) path
   refine ⟨k,lower,upper,z,walk,last,stored.symm ▸ banks,?_⟩
   intro d'
   rw [pass,last]

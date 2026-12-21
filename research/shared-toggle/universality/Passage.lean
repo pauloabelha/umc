@@ -30,10 +30,13 @@ structure Contract (wire : Wire Cell T) (X Noise : Type) where
 
 variable {wire : Wire Cell T} (C : Contract wire X Noise)
 
-/-- A schedule can vary the disturbance on every passage. -/
-def follow (d : Nat → Noise) : Nat → X → Option X
+/-- Iterate a partial transition under a fresh disturbance at each call.
+    This executable part uses no observation map or proof of correctness. -/
+def iterate (next : X → Noise → Option X) (d : Nat → Noise) : Nat → X → Option X
   | 0, x => some x
-  | k + 1, x => (C.pass x (d 0)).bind (follow (fun i => d (i+1)) k)
+  | k + 1, x => (next x (d 0)).bind (iterate next (fun i => d (i+1)) k)
+
+abbrev follow (d : Nat → Noise) := iterate C.pass d
 
 /-- Even when speeds and phases differ, every admissible schedule gives
     exactly the same visible history up to and including the first sink. -/
@@ -52,7 +55,7 @@ theorem project (d : Nat → Noise) (k : Nat) (x : X) (p : Pos Cell T) (s : Stor
       rfl
   | succ k ih =>
     have one := C.local_law x (d 0)
-    rw [follow]
+    rw [follow, iterate]
     cases first : C.pass x (d 0) with
     | none =>
       rw [first] at one

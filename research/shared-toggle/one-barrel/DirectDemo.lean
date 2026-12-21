@@ -1,3 +1,4 @@
+import Examples
 import OneBarrelCapacity
 import Writers
 
@@ -35,7 +36,16 @@ private def drive (bit : Bool) (mode : Nat) : Nat → Nat → MachineState → I
         throw (IO.userError "room stalled")
       drive bit mode remaining (k+1) t
 
+/-- Figure 12 shows cells −5 through 4 of a real fixed-line inscription.
+    The digit order 0, y, 1, A is the one used in Seven.Path. -/
+private def bookWindow : String :=
+  let M := writer false
+  let left := ((Seven.instructions M).reverse.take 5).reverse
+  let right := (Seven.data M Seven.Examples.blank).take 5
+  String.mk ((left ++ right).map fun s => ['0', 'y', '1', 'A'][s]?.getD '?')
+
 def main : IO Unit := do
+  IO.println s!"Writer 0, fixed-line window [-5, 4] = {bookWindow}"
   for mode in [:3] do
     for bit in [false,true] do
       drive bit mode 500 0 (ready (entry 0 (slot (0 : Fin 2) false))
