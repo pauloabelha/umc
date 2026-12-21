@@ -43,17 +43,18 @@ travelling marble flips the lever. On the other, a resident helper
 flips it while the traveller waits. [Lean verifies the construction](research/shared-toggle/relay/README.md)
 for ideal tipping barrels and material sorters, including batches of helpers.
 
-**[Two Meetings, third edition](research/shared-toggle/one-barrel/Two-Meetings.pdf)**
-begins with a machine that must sometimes move left and sometimes move
-right after reading a zero. How can it tell which instruction to follow
-when the tracks merge at a lever with a single entrance? The paper
-develops the switch needed to solve this problem, then follows the same
-example through two constructions of a computer.
-[The Lean proofs](research/shared-toggle/one-barrel/README.md) assume
-a barrel that releases only a full group and three reliable material
-sorters per room. The paper also explains why an arrangement of ordinary
-alternating levers and single-spout barrels cannot implement this same
-reusable switch in a finite room.
+**[Universal computation in a marble run](research/shared-toggle/one-barrel/Two-Meetings.pdf)**
+asks whether we can still choose the program once every track has been
+laid. Three programs start at the same point with the same blank input.
+Two leave different answers and the third runs forever. The fourth edition
+develops the proof from a simpler question. Can a binary counter count
+backwards as well as forwards and still signal overflow?
+[The counter proof](research/shared-toggle/one-barrel/Counter.lean)
+shows why a fixed sequence of destinations at each part and bounded
+retained stock rule this out. A second kind of marble, material sorters
+and two meetings at a barrel give a working construction.
+[The Lean proofs and proposed tests](research/shared-toggle/one-barrel/README.md)
+specify the component laws needed for the counter and the universal computer.
 
 **Universality of stock Marble Rush remains open.**
 

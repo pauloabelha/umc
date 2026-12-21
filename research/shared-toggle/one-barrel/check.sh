@@ -8,6 +8,7 @@ python3 many.py
 (
     cd ../universality
     lake build >/dev/null
+    lake env lean -DwarningAsError=true ../one-barrel/Counter.lean
     lake env lean -DwarningAsError=true --run ../one-barrel/DirectDemo.lean
 )
 python3 line.py

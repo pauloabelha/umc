@@ -1,11 +1,11 @@
-"""Vector drawing primitives for Two Meetings. All coordinates run down the page."""
+"""Vector illustrations for Two Meetings. Coordinates increase down the page."""
 
+from contextlib import contextmanager
 from math import atan2, cos, sin
 from os import environ
 from pathlib import Path
 
 from reportlab.lib.colors import Color, HexColor
-from reportlab.lib.utils import simpleSplit
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen import canvas
@@ -13,17 +13,14 @@ from reportlab.pdfgen import canvas
 ROOT = Path(__file__).resolve().parent
 FONT = Path(environ.get("UMC_FONTS", "/usr/share/fonts/truetype/artifacts"))
 for face, file in {
-    "Roman": "Lora_400Regular",
-    "Italic": "Lora_400Regular_Italic",
     "Title": "Lora_700Bold",
     "Sans": "Lato_400Regular",
     "Bold": "Lato_700Bold",
     "Mono": "DMMono_400Regular",
-    "Symbols": "DejaVuSans",
 }.items():
     path = next(FONT.rglob(file + ".ttf"), None)
-    if path is None and face == "Symbols":
-        path = Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf")
+    if path is None:
+        raise FileNotFoundError(f"Set UMC_FONTS to a directory containing {file}.ttf")
     pdfmetrics.registerFont(TTFont(face, str(path)))
 
 W, H = 552, 755
@@ -33,40 +30,40 @@ ink, teal, red, gray, pale, sand, rule, paper, white = map(
     ("#102B3E", "#006C66", "#B33C19", "#455C69", "#EFF4F4", "#FAEFD7", "#BCCDD0", "#FEFDF9", "#FFFFFF"),
 )
 navy, aqua, flame, butter = map(HexColor, ("#0C293B", "#65DEBC", "#FF9165", "#F3C66B"))
-base = "https://github.com/pauloabelha/umc/blob/main/research/shared-toggle/"
-pdf = canvas.Canvas(str(ROOT / "Two-Meetings.pdf"), pagesize=(W, H), invariant=True)
-pdf.setTitle("Two Meetings | One-inlet levers and universal marble computation")
-pdf.setAuthor("Universal Marble Computer project")
-pdf.setSubject("A conditional construction for VTech Marble Rush, verified in Lean 4")
-pdf.setCreator("UMC · Two Meetings, third edition")
-pages = []
-links = []
+
+pdf = None
+top_edge = bottom_edge = 0
+
+
+@contextmanager
+def plate(path, top, bottom):
+    """Give each diagram a tightly bounded, vector-only page for Typst."""
+    global pdf, top_edge, bottom_edge
+    top_edge, bottom_edge = top, bottom
+    pdf = canvas.Canvas(str(path), pagesize=(R - L, bottom - top), invariant=True)
+    pdf.setLineCap(1)
+    pdf.translate(-L, bottom - H)
+    yield
+    pdf.save()
+    pdf = None
 
 
 def width(t, f, s):
     return pdfmetrics.stringWidth(t, f, s)
 
 
-def text(x, y, t, f="Sans", s=10.5, c=ink, align="left", link=None):
+def text(x, y, t, f="Sans", s=10.5, c=ink, align="left"):
     face = pdfmetrics.getFont(f).face
     missing = [c for c in t if ord(c) not in face.charToGlyph]
     if missing:
-        raise ValueError((len(pages), f, t, missing))
+        raise ValueError((f, t, missing))
     w = width(t, f, s)
     start = x - {"left": 0, "center": w / 2, "right": w}[align]
-    if start < 0 or start + w > W:
+    if start < L or start + w > R or not top_edge < y < bottom_edge:
         raise ValueError(("outside page", t, start, w))
     pdf.setFillColor(c)
     pdf.setFont(f, s)
     pdf.drawString(start, H - y, t)
-    if link:
-        bounds = (start - 2, H - y - s * 0.26, start + w + 2, H - y + s * 0.85)
-        if link.startswith("#"):
-            pdf.linkRect("", link[1:], bounds, relative=0, thickness=0)
-        else:
-            url = link if link.startswith("https:") else base + link
-            pdf.linkURL(url, bounds, relative=0, thickness=0)
-        links.append(link)
     return start + w
 
 
@@ -76,24 +73,6 @@ def center(x, y, t, f="Bold", s=10, c=ink, **kw):
 
 def right(x, y, t, f="Sans", s=10, c=ink, **kw):
     return text(x, y, t, f, s, c, "right", **kw)
-
-
-def para(y, t, x=L, w=R - L, f="Roman", s=11.15, lead=16.3, c=ink, limit=None):
-    lines = simpleSplit(t, f, s, w)
-    for line in lines:
-        text(x, y, line, f, s, c)
-        y += lead
-    if limit and y - lead > limit:
-        raise ValueError((len(pages), t[:35], "end", round(y - lead, 1), "limit", limit))
-    return y
-
-
-def cap(y, t, **kw):
-    return para(y, t, f="Sans", s=10, lead=13.4, c=gray, **kw)
-
-
-def title(y, t, x=L):
-    text(x, y, t, "Title", 14.2, ink)
 
 
 def tag(x, y, t, c=teal):
@@ -227,42 +206,6 @@ def cup(x, y, z=1, inside="B", c=ink):
     center(x, y + 4 * z, inside, "Bold", 10.5 * z, c)
 
 
-def panel(top, bottom, c=pale):
-    box(L, top, R - L, bottom - top, c, 4)
-
-
-def heading(n, section, name, cover=False):
-    assert n == len(pages) + 1
-    pages.append(name)
-    pdf.setLineCap(1)
-    pdf.setLineJoin(1)
-    pdf.bookmarkPage(str(n))
-    pdf.addOutlineEntry(name, str(n))
-    box(0, 0, W, H, paper)
-    if cover:
-        return
-    tag(L, 36, "UMC   /   TWO MEETINGS")
-    right(R, 36, section.upper(), "Mono", 9, gray)
-    line(L, 47, R, 47)
-    size = min(25.8, 25.8 * (R - L) / width(name, "Title", 25.8))
-    text(L, 87, name, "Title", size)
-
-
-def footer(source, ref, caption):
-    n = len(pages)
-    line(L, 698, R, 698)
-    tag(L, 719, f"{n:02d}")
-    text(L + 30, 719, caption, "Sans", 9.2, gray)
-    right(R, 719, ref, "Mono", 8.7, teal, link=source)
-    if width(ref, "Mono", 8.7) + width(caption, "Sans", 9.2) > 416:
-        raise ValueError(("footer width", ref))
-    pdf.showPage()
-
-
-def lean(module, ref, caption):
-    footer("universality/" + module + ".lean", ref, caption)
-
-
 def table(y, cols, rows, ht=22, sz=10.8):
     for i, row in enumerate(rows):
         if i % 2 == 1:
@@ -276,12 +219,3 @@ def table(y, cols, rows, ht=22, sz=10.8):
             line(L, y + 6, R, y + 6, ink, 0.8)
         y += ht
     line(L, y - ht + 7, R, y - ht + 7, rule, 0.6)
-
-
-def save():
-    for link in links:
-        if link.startswith("#"):
-            assert 0 < int(link[1:]) <= len(pages)
-        elif not link.startswith("https:"):
-            assert (ROOT.parent / link.split("#")[0]).exists(), link
-    pdf.save()

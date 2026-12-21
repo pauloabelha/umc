@@ -36,7 +36,7 @@ private def drive (bit : Bool) (mode : Nat) : Nat → Nat → MachineState → I
         throw (IO.userError "room stalled")
       drive bit mode remaining (k+1) t
 
-/-- Figure 12 shows cells −5 through 4 of a real fixed-line inscription.
+/-- The paper shows cells −5 through 4 of a real fixed-line inscription.
     The digit order 0, y, 1, A is the one used in Seven.Path. -/
 private def bookWindow : String :=
   let M := writer false

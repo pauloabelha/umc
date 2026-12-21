@@ -21,6 +21,11 @@ helper bypasses D   BB000 → XX000 → CX000 → BX010 → BH010 → BB011 → 
 12         8284   107884   377846      175           56
 All legal orders pass. Last column gives events to a wrong through exit
 when the barrel tips with the control and one helper too few.
+'MarbleRelay.OneBarrel.Counter.digit' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.OneBarrel.Counter.ripple' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.OneBarrel.Counter.count' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.OneBarrel.Counter.range' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.OneBarrel.Counter.no_counter' depends on axioms: [propext, Quot.sound]
 Writer 0, fixed-line window [-5, 4] = 10111Ayyyy
 schedule 0, writer 0, calls 225, tape 10, head 0, state 1
 schedule 0, writer 1, calls 170, tape 11, head 0, state 1

@@ -1,6 +1,6 @@
-# Two meetings at the same barrel
+# Universal computation in a marble run
 
-[Two Meetings, third edition (PDF)](Two-Meetings.pdf) · [Lean](../universality/OneBarrelBatch.lean) · [Replay log](results.txt) · [Stock evidence](../STOCK.md)
+[Fourth edition (PDF)](Two-Meetings.pdf) · [Manuscript](paper.typ) · [Lean](../universality/OneBarrelBatch.lean) · [Replay log](results.txt) · [Stock evidence](../STOCK.md)
 
 **What has been proved.** Given the component laws below, one fixed,
 extensible line of rooms simulates any deterministic binary Turing
@@ -13,26 +13,28 @@ the program into the wiring. Both results are in Lean.
 and their connections? The drawings suggest two experiments. Neither
 the proofs nor the replays establish how the pieces behave on a table.
 
-## A guide to the third edition
+## A guide to the fourth edition
 
-* [Pages 2–3](Two-Meetings.pdf#page=2) introduce a two-state machine that
-  must respond differently to the same bit. Its two incoming tracks meet
-  at a lever with only one entrance.
-* [Pages 4–6](Two-Meetings.pdf#page=4) show how a second marble and two
-  releases of the same barrel implement a switch that can be used again
-  while its helper is still returning.
-* [Pages 7–10](Two-Meetings.pdf#page=7) extend the construction to any
-  positive number of helpers and prove that an entire network follows
-  the same switch table regardless of the order of contacts.
-* [Pages 11–14](Two-Meetings.pdf#page=11) return to the opening example,
-  explain why preserving a zero costs 55 extra room calls in this case,
-  and develop the direct circuit and the fixed interpreter.
-* [Pages 15–16](Two-Meetings.pdf#page=15) ask what a barrel can achieve
-  without a sorter and which tests would settle the suitability of the
-  proposed VTech parts.
-* [Pages 17–19](Two-Meetings.pdf#page=17) trace the successful flag query
-  from Fig. 10 and a small program for the interpreter. The last page
-  links the main results to their Lean sources.
+* [Pages 1–2](Two-Meetings.pdf#page=1) ask what it means to program a
+  marble run after the tracks have been laid. The main theorem specifies
+  the starting point, halting behaviour and output of one fixed interpreter.
+* [Pages 3–5](Two-Meetings.pdf#page=3) turn a three-bit counter into a
+  test of shared memory. Reversing two requests can change the number
+  of overflows by more than the entire stock of marbles in the device.
+* [Pages 6–8](Two-Meetings.pdf#page=6) use two kinds of marble and two
+  releases of a single barrel to implement a shared bit. The next caller
+  can arrive while the helper is still on its way home.
+* [Pages 9–11](Two-Meetings.pdf#page=9) prove the counter construction
+  for any positive bit width, then build a circuit for an arbitrary
+  binary Turing machine. Two programs from the introduction reappear
+  as circuits whose costs differ by 55 room calls.
+* [Pages 12–14](Two-Meetings.pdf#page=12) fix the wiring by compiling a
+  single interpreter, prove the main theorem and return to all three
+  opening programs. Five smaller replays test the interpreter directly.
+* [Pages 15–17](Two-Meetings.pdf#page=15) generalise the construction
+  to more helpers and identify the outstanding tests for unmodified parts.
+* [Pages 18–19](Two-Meetings.pdf#page=18) give the complete return flag,
+  a six-call query and links from the argument to its Lean sources.
 
 ## The switch
 
@@ -96,7 +98,7 @@ Let $d$ be 2 at X, 1 at H and 0 at B. If the control leaves after $n$
 events, then $n+d_{end}=c+d_{start}$ with $c$ from the table. For
 immediate reuse, the internal terms cancel. Two consecutive T calls
 can take 10 and 14 events. The helper left at X by the first call
-accounts for the extra two in the second. Fig. 5 is generated from
+accounts for the extra two in the second. [Fig. 10](Two-Meetings.pdf#page=8) is generated from
 these histories.
 
 ## When two marbles are too light
@@ -144,7 +146,7 @@ has one left turn per trip except the last, one right per left, and
 that final delivery. The proof that enabled contacts commute preserves
 the count for every order. The sharp bounds are $2m-1$ and
 $\max(1,4m-5)$. The selector count and the contracted room count use
-different units. See [Fig. 8](Two-Meetings.pdf#page=9).
+different units. See [Fig. 18](Two-Meetings.pdf#page=16).
 
 This costs **one barrel, three sorters, three levers plus one per binary
 digit of $m-1$, and $m$ helpers per site**. Tracks, merges, supports,
@@ -154,11 +156,13 @@ trades fewer levers for an additional barrel and sorter.
 
 ## Reading the proof
 
-All results below are in the [universality project](../universality/README.md).
-The namespace for the room is `MarbleRelay.OneBarrel`.
+The [universality project](../universality/README.md) supplies the switch
+and the two simulations. The counter proof in this directory imports that
+project. The namespace for the room is `MarbleRelay.OneBarrel`.
 
 | File | What to check |
 | --- | --- |
+| [Counter.lean](Counter.lean) | `no_counter` rules out reliable positive overflow for fixed departure destinations and bounded inventory. `digit`, `ripple` and `count` prove the two-room digit, its arithmetic and its implementation under every schedule. |
 | [OneBarrel.lean](../universality/OneBarrel.lean) | `check` and `sound` give `meetings`, the itinerary, first exit and exact cost under every priority order. `relay` projects the receipt for the network. `reuse_cost` accounts for a whole sequence. |
 | [Load.lean](../universality/Load.lean) | `release` checks the prefixes of every stream. `three_loads` and `additive_exact` give separate sufficient conditions for the barrel. |
 | [Selector.lean](../universality/Selector.lean) and [SelectorFlow.lean](../universality/SelectorFlow.lean) | `select_one` constructs the chain. `exact_orders`, `linear_work` and `selection_last` prove its cost and restoration. |
@@ -243,6 +247,9 @@ python3 verify.py --jobs 3 --examples
 The [results](results.txt) and [proof log](../universality/verification.log)
 cover different checks.
 
+* [Counter.lean](Counter.lean) compiles with warnings as errors and
+  prints dependencies for five declarations. This is a separate check
+  from the 268 declarations in the main audit.
 * [Trace.lean](Trace.lean) and [replay.py](replay.py) agree on all 560
   single-helper histories from 12 starts. Dynamic programming counts
   442,981,040 four-call histories with immediate reuse. Five deliberate
@@ -253,7 +260,7 @@ cover different checks.
   short permits an incorrect through exit.
 * [DirectDemo.lean](DirectDemo.lean) evaluates both writers under three
   schedules and reads back tapes 10 and 11. It also extracts the fixed
-  interpreter’s ten-symbol window for Fig. 12.
+  interpreter’s ten-symbol window for Fig. 15.
 * [line.py](line.py) tabulates room histories, keeps each site's pending
   return between visits and follows the serialized seven-state wiring.
   Five finite examples match the reference terminal records over
@@ -264,11 +271,19 @@ cover different checks.
 
 ### Typeset the paper
 
-Run `python3 note.py` in this directory with ReportLab 4.4.10. Set
-`UMC_FONTS` to a folder containing the exact Lora, Lato, DM Mono and
-DejaVu Sans files in [drawing.py](drawing.py). DejaVu Sans also has a
-fallback path on Linux. The renderer checks text coverage and local
-link targets. The figures read the committed results, replay the two
+[paper.typ](paper.typ) contains the article and the bibliography.
+[note.py](note.py) draws the 20 vector illustrations with ReportLab
+and compiles the manuscript with Typst. From this directory run
+
+```sh
+python3 -m pip install reportlab==4.4.10 typst==0.15.2
+python3 note.py
+```
+
+Set `UMC_FONTS` to a folder containing the Lora, Lato and DM Mono
+files named in [drawing.py](drawing.py). The renderer checks glyph coverage in
+the drawings, local link targets and compiler warnings. The figures
+read the committed verification and replay logs, replay the two
 extremal histories and extract a six-call route from `Flag.lean`.
 To refresh the measurements, run `./check.sh > new-results.txt`, compare
 the completed log with `results.txt` and use the verified log when
