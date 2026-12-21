@@ -1,7 +1,7 @@
 # Preassembled fork: follow-up frozen after first dry runs
 
 The previous closed fork starts 20 mm higher than its full-opening pose.
-At rest its bottom face is 9.3 mm above the top of the pin, so the lower
+At rest its bottom face is 7.8 mm above the top of the pin, so the lower
 face necessarily leads into the pin instead of the upper face catching a
 pin that is already inside the slot. Open-side insertion or preassembly
 is required. Starting meshed is not an assumption that a falling marble
