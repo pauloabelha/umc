@@ -1,0 +1,8 @@
+name = "UMCRickardNormalize"
+version = "0.1.0"
+defaultTargets = ["RickardNormalize"]
+[[require]]
+name = "UMCFractionTrial"
+path = "../fraction-trial-lean"
+[[lean_lib]]
+name = "RickardNormalize"

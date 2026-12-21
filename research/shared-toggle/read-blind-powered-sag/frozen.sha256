@@ -1,0 +1,8 @@
+eb2b4f97e2055fc5e420b5683d279d60d63b04f84843f0979b667fa9ad015825  PROTOCOL.md
+fb0ce2ae1f21e61a381bb1239869ecba5fc3cc5fc5c6cc29ef4df877b0686a38  route.mjs
+51809391fc87ff6d0e6d61a0a2bdec26eb7e3fe9daa969799a09815a92ac284a  assemble.sh
+fe0a2019e692a5b9a9da6c8db0f3ad01f5dae5e81a2f205dea01ba3173fa9b90  report.mjs
+b9d72af0e761305ae763cfb774ebbf7bc5736278bbe555aeefa5730082246678  ../read-blind-powered/mount.mjs
+bef7281201222f7bc26351713dfa795f8a0a4b608c84aac9f1d05f8e19384043  ../read-blind-powered/prepare.py
+302b1002d3bc5a1f5ad2a507420da2219fb825ed2b253704526cc0ec7390dbda  ../read-blind-powered/screen.py
+1f4fbe75af4ac64ed77f206bf0a1ba9f9abc6b699b3fcc1dd88e27541531bbdd  ../read-blind-powered/observe.mjs

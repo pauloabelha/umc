@@ -1803,3 +1803,271 @@ theorem section10ReflectFirst (P : Catalogue) (N t v : Nat)
 
 #print axioms section10ReflectFirst
 end UMC.Polygame.Run
+
+namespace UMC.Polygame.CatalogueEncoding
+open UMC
+open UMC.Polygame.Counter
+open UMC.Polygame.Run (Catalogue)
+
+def mask : List Nat → Nat
+  | [] => 0
+  | i::xs => 2^i ||| mask xs
+
+def withSentinel (xs : List Nat) (w : Nat) := 2^w ||| mask xs
+
+theorem maskBit (xs : List Nat) (i : Nat) :
+    (mask xs).testBit i = true ↔ i ∈ xs := by
+  induction xs with
+  | nil => simp [mask]
+  | cons j xs ih =>
+    rw [mask,Nat.testBit_or,Nat.testBit_two_pow,Bool.or_eq_true,ih]
+    simp [eq_comm]
+
+theorem withSentinelBit (xs : List Nat) (w i : Nat) :
+    position (withSentinel xs w) i % 2 = 1 ↔ i=w ∨ i∈xs := by
+  have h := maskBit (w::xs) i
+  rw [Nat.testBit_eq_decide_div_mod_eq] at h
+  simpa [position,withSentinel,mask] using h
+
+theorem maskBound (xs : List Nat) (w : Nat) (h : ∀ i∈xs, i<w) :
+    mask xs < 2^w := by
+  induction xs with
+  | nil => exact Nat.pow_pos (by decide)
+  | cons i xs ih =>
+    exact Nat.or_lt_two_pow (Nat.pow_lt_pow_right (by decide) (h i (by simp)))
+      (ih (fun j hj => h j (by simp [hj])))
+
+theorem sentinelSum (xs : List Nat) (w : Nat) (h : ∀ i∈xs, i<w) :
+    withSentinel xs w = 2^w + mask xs := by
+  simpa [withSentinel] using (Nat.two_pow_add_eq_or_of_lt (maskBound xs w h) 1).symm
+
+theorem wellSentinel (xs : List Nat) (d w : Nat) (h : ∀ i∈xs, i<w) (hd : d ∣ w) :
+    Sentinel (withSentinel xs w) d w := by
+  rw [sentinelSum xs w h]
+  exact sentinelOfLowerMask _ _ _ (maskBound xs w h) hd
+
+theorem sharedBound (xs ys : List Nat) (w : Nat) (hx : ∀ i∈xs, i<w) :
+    withSentinel xs w / 2 ≤ withSentinel ys w := by
+  have h : withSentinel xs w < 2^(w+1) :=
+    (wellSentinel xs 1 w hx (by simp)).high
+  have hl : withSentinel xs w / 2 < 2^w := by
+    apply (Nat.div_lt_iff_lt_mul (by decide : 0 < 2)).2
+    simpa only [Nat.pow_succ] using h
+  have hle : 2^w ≤ withSentinel ys w := Nat.left_le_or
+  exact Nat.le_trans (Nat.le_of_lt hl) hle
+
+def originalChoice (d N : Nat) (xs : List Nat) : Option Nat :=
+  xs.find? (fun i => decide ((i*N)%d=0))
+
+theorem originalNone (d N : Nat) (xs : List Nat) :
+    originalChoice d N xs = none ↔ ∀ i∈xs, (i*N)%d ≠ 0 := by
+  simp [originalChoice,List.find?_eq_none]
+
+theorem originalSome (d N : Nat) (xs : List Nat) (i : Nat)
+    (hs : xs.Pairwise (·<·)) (h : originalChoice d N xs = some i) :
+    i∈xs ∧ (i*N)%d=0 ∧ ∀ j∈xs, j<i → (j*N)%d≠0 := by
+  induction xs with
+  | nil => simp [originalChoice] at h
+  | cons a xs ih =>
+    obtain ⟨ha,ht⟩ := List.pairwise_cons.mp hs
+    by_cases ha' : (a*N)%d=0
+    · have hi : i=a := by simpa [originalChoice,List.find?_cons,ha',eq_comm] using h
+      subst i
+      refine ⟨by simp,ha',?_⟩
+      intro j hj hj'
+      rcases List.mem_cons.mp hj with rfl | hj
+      · omega
+      · exact False.elim (by have hh := ha j hj; omega)
+    · have htail : originalChoice d N xs = some i := by
+        simpa [originalChoice,List.find?_cons,ha'] using h
+      obtain ⟨hi,hval,hpre⟩ := ih ht htail
+      refine ⟨List.mem_cons_of_mem _ hi,hval,?_⟩
+      intro j hj hj'
+      rcases List.mem_cons.mp hj with rfl | hj
+      · exact ha'
+      · exact hpre j hj hj'
+
+theorem selectExactly (d N w : Nat) (xs : List Nat) (hs : xs.Pairwise (·<·))
+    (hl : ∀ i∈xs, i<w) (hd : d ∣ w) :
+    chooseBit d N (withSentinel xs w) w = some ((originalChoice d N xs).getD w) := by
+  cases ho : originalChoice d N xs with
+  | none =>
+    simp only [Option.getD_none]
+    apply chooseBitFirst _ _ _ _ _ (by omega)
+    refine ⟨sentinelEligible _ _ _ _ (wellSentinel xs d w hl hd),?_⟩
+    intro j hj h
+    obtain ⟨hbit,hmod⟩ := h
+    rcases (withSentinelBit xs w j).mp hbit with hEq | hmem
+    · omega
+    · exact (originalNone d N xs).mp ho j hmem (by simpa using hmod)
+  | some i =>
+    simp only [Option.getD_some]
+    obtain ⟨hi,hval,hpre⟩ := originalSome d N xs i hs ho
+    have hiw := hl i hi
+    apply chooseBitFirst _ _ _ _ _ (Nat.le_of_lt hiw)
+    refine ⟨⟨(withSentinelBit xs w i).2 (Or.inr hi),by simpa using hval⟩,?_⟩
+    intro j hj h
+    obtain ⟨hbit,hmod⟩ := h
+    rcases (withSentinelBit xs w j).mp hbit with hEq | hmem
+    · omega
+    · exact hpre j hmem hj (by simpa using hmod)
+
+#print axioms selectExactly
+
+open UMC.Polygame (section10Input)
+open UMC.Polygame.Run (Phase)
+open UMC.FractionProgram (iter)
+
+def cap : List Nat → Nat
+  | [] => 0
+  | i::xs => max i (cap xs)
+
+theorem leCap {xs : List Nat} {i : Nat} (h : i∈xs) : i ≤ cap xs := by
+  induction xs with
+  | nil => simp at h
+  | cons j xs ih =>
+    rcases List.mem_cons.mp h with rfl | hm
+    · exact Nat.le_max_left _ _
+    · exact Nat.le_trans (ih hm) (Nat.le_max_right _ _)
+
+def commonTop (d : Nat) (xs ys : List Nat) := (max (cap xs) (cap ys)+1)*d
+
+private theorem dominates (d m a : Nat) (hd : 0<d) (ha : a≤m) :
+    a < (m+1)*d := by
+  have h : (m+1)*1 ≤ (m+1)*d := Nat.mul_le_mul_left _ (by omega)
+  simp only [Nat.mul_one] at h
+  omega
+
+theorem topFirst (d : Nat) (xs ys : List Nat) (hd : 0<d) (i : Nat) (hi : i∈xs) :
+    i < commonTop d xs ys :=
+  dominates _ _ _ hd (Nat.le_trans (leCap hi) (Nat.le_max_left _ _))
+
+theorem topLoop (d : Nat) (xs ys : List Nat) (hd : 0<d) (i : Nat) (hi : i∈ys) :
+    i < commonTop d xs ys :=
+  dominates _ _ _ hd (Nat.le_trans (leCap hi) (Nat.le_max_right _ _))
+
+theorem topDivisible (d : Nat) (xs ys : List Nat) : d ∣ commonTop d xs ys :=
+  Nat.dvd_mul_left _ _
+
+/-- A constructive shared sentinel top avoids any extra relation
+    between the initial and loop lists. Proof obligations for the
+    masks are discharged by construction. -/
+def compile (d : Nat) (xs ys : List Nat) (hd : 0<d) : Catalogue :=
+  let w := commonTop d xs ys
+  ⟨withSentinel xs w,withSentinel ys w,w,w,d,hd,
+    sharedBound xs ys w (topFirst d xs ys hd),
+    wellSentinel xs d w (topFirst d xs ys hd) (topDivisible d xs ys),
+    wellSentinel ys d w (topLoop d xs ys hd) (topDivisible d xs ys)⟩
+
+def listAdvance (d N : Nat) (xs : List Nat) : Phase :=
+  match originalChoice d N xs with
+  | none => .halt N
+  | some i => .loop ((i*N)/d)
+
+def listStep (d : Nat) (xs ys : List Nat) : Phase → Phase
+  | .initial N => listAdvance d N xs
+  | .loop N => listAdvance d N ys
+  | .halt n => .halt n
+
+private theorem advanceExact (d N w : Nat) (xs : List Nat) (fallback : Phase)
+    (hs : xs.Pairwise (·<·)) (hl : ∀ i∈xs, i<w) (hdiv : d ∣ w)
+    (P : Catalogue) (hP : P.divisor=d) :
+    UMC.Polygame.Run.kick P (withSentinel xs w) w N fallback = listAdvance d N xs := by
+  have hc := selectExactly d N w xs hs hl hdiv
+  cases he : originalChoice d N xs with
+  | none => simp [UMC.Polygame.Run.kick,macroStep,hP,hc,he,listAdvance]
+  | some i =>
+    have hm := (originalSome d N xs i hs he).1
+    have hn : i ≠ w := Nat.ne_of_lt (hl i hm)
+    simp [UMC.Polygame.Run.kick,macroStep,hP,hc,he,listAdvance,hn]
+
+theorem stepExact (d : Nat) (xs ys : List Nat) (hd : 0<d)
+    (hx : xs.Pairwise (·<·)) (hy : ys.Pairwise (·<·)) :
+    UMC.Polygame.Run.step (compile d xs ys hd) = listStep d xs ys := by
+  funext c
+  cases c with
+  | initial N =>
+    exact advanceExact d N _ xs _ hx (topFirst d xs ys hd) (topDivisible d xs ys) _ rfl
+  | loop N =>
+    exact advanceExact d N _ ys _ hy (topLoop d xs ys hd) (topDivisible d xs ys) _ rfl
+  | halt n => rfl
+
+def input (d : Nat) (xs ys : List Nat) (N : Nat) :=
+  section10Input N (withSentinel ys (commonTop d xs ys)) (withSentinel xs (commonTop d xs ys)) d
+
+theorem compiledListResult (d : Nat) (xs ys : List Nat) (hd : 0<d)
+    (hx : xs.Pairwise (·<·)) (hy : ys.Pairwise (·<·)) (N v : Nat) :
+    (∃ t, UMC.Polygame.reference (input d xs ys N) t = .halt v) ↔
+    (∃ k x, iter (listStep d xs ys) k (.initial N) = .halt x ∧ v = 2^x) := by
+  have h := UMC.Polygame.Run.section10Result (compile d xs ys hd) N v
+  simpa only [stepExact d xs ys hd hx hy] using h
+
+theorem compiledListCM2 (d : Nat) (xs ys : List Nat) (hd : 0<d)
+    (hx : xs.Pairwise (·<·)) (hy : ys.Pairwise (·<·)) (N : Nat) (word : CM2Lower.Word) :
+    (∃ t,
+      let cfg := CM2Lower.iter (CM2Lower.tgtStep (FractionLayout.machine UMC.Polygame.table)) t
+        (FractionLayout.start UMC.Polygame.table (input d xs ys N))
+      CM2Lower.targetHalted (FractionLayout.machine UMC.Polygame.table) cfg ∧ cfg.word=word) ↔
+    (∃ k x, iter (listStep d xs ys) k (.initial N) = .halt x ∧ word=⟨2^x,0⟩) := by
+  have h := UMC.Polygame.Run.section10CM2Result (compile d xs ys hd) N word
+  simpa only [stepExact d xs ys hd hx hy] using h
+
+example : input 1 [] [] 1 = 10350 := rfl
+example : listStep 2 [1] [] (.initial 4) = .loop 2 := rfl
+example : listStep 2 [1] [] (.initial 3) = .halt 3 := rfl
+
+#print axioms compiledListResult
+#print axioms compiledListCM2
+
+/-- The bitwise encoder is Conway's ordinary arithmetic sum too,
+    exactly when no exponent is repeated. Strict monotonicity provides
+    that guarantee here. -/
+def powerSum : List Nat → Nat
+  | [] => 0
+  | i::xs => 2^i + powerSum xs
+
+private theorem maskAppend (xs ys : List Nat) :
+    mask (xs++ys) = mask xs ||| mask ys := by
+  induction xs with
+  | nil => simp [mask]
+  | cons i xs ih => simp [mask,ih,Nat.or_assoc]
+
+private theorem sumAppend (xs ys : List Nat) :
+    powerSum (xs++ys) = powerSum xs + powerSum ys := by
+  induction xs with
+  | nil => simp [powerSum]
+  | cons i xs ih => simp [powerSum,ih,Nat.add_assoc]
+
+private theorem maskReverse (xs : List Nat) : mask xs.reverse = mask xs := by
+  induction xs with
+  | nil => rfl
+  | cons i xs ih => simp [List.reverse_cons,maskAppend,ih,mask,Nat.or_comm]
+
+private theorem sumReverse (xs : List Nat) : powerSum xs.reverse = powerSum xs := by
+  induction xs with
+  | nil => rfl
+  | cons i xs ih => simp [List.reverse_cons,sumAppend,ih,powerSum,Nat.add_comm]
+
+private theorem sumDescending (xs : List Nat) (hs : xs.Pairwise (fun i j => j<i)) :
+    mask xs = powerSum xs := by
+  induction xs with
+  | nil => rfl
+  | cons i xs ih =>
+    obtain ⟨h,ht⟩ := List.pairwise_cons.mp hs
+    have hb := maskBound xs i h
+    have he : 2^i + mask xs = 2^i ||| mask xs := by
+      simpa using Nat.two_pow_add_eq_or_of_lt hb 1
+    change 2^i ||| mask xs = 2^i + powerSum xs
+    rw [←he,ih ht]
+
+theorem maskNumericalSum (xs : List Nat) (hs : xs.Pairwise (·<·)) :
+    mask xs = powerSum xs := by
+  rw [←maskReverse xs,←sumReverse xs]
+  exact sumDescending xs.reverse (List.pairwise_reverse.mpr hs)
+
+theorem sentinelNumericalSum (xs : List Nat) (w : Nat) (hs : xs.Pairwise (·<·))
+    (hl : ∀ i∈xs, i<w) : withSentinel xs w = 2^w + powerSum xs := by
+  rw [sentinelSum xs w hl,maskNumericalSum xs hs]
+
+#print axioms maskNumericalSum
+end UMC.Polygame.CatalogueEncoding

@@ -1,0 +1,26 @@
+ℹ [3/6] Built FractionTrial (1.7s)
+info: FractionTrial.lean:94:0: 'UMC.FractionTrial.divideExactTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FractionTrial.lean:166:0: 'UMC.FractionTransfer.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FractionTrial.lean:442:0: 'UMC.FractionProgram.allInputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FractionTrial.lean:443:0: 'UMC.FractionProgram.hitFirst' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FractionTrial.lean:444:0: 'UMC.FractionProgram.missFirst' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FractionTrial.lean:446:0: 'UMC.FractionProgram.hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FractionTrial.lean:447:0: 'UMC.FractionProgram.miss' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FractionTrial.lean:549:0: 'UMC.FractionProgram.finiteControl' depends on axioms: [propext, Quot.sound]
+ℹ [4/6] Built FractionPriority (1.3s)
+info: FractionPriority.lean:289:0: 'UMC.FractionPriority.haltIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FractionPriority.lean:290:0: 'UMC.FractionPriority.scanToDecision' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FractionPriority.lean:291:0: 'UMC.FractionPriority.chooseFirst' depends on axioms: [propext, Quot.sound]
+info: FractionPriority.lean:292:0: 'UMC.FractionPriority.cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FractionPriority.lean:293:0: 'UMC.FractionPriority.finiteRun' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5/6] Built RickardNormalize (707ms)
+info: RickardNormalize.lean:380:0: 'UMC.RickardNormalize.chooseClean' depends on axioms: [propext, Quot.sound]
+info: RickardNormalize.lean:381:0: 'UMC.RickardNormalize.chosenFresh' depends on axioms: [propext]
+info: RickardNormalize.lean:382:0: 'UMC.RickardNormalize.macroStep' depends on axioms: [propext, Quot.sound]
+info: RickardNormalize.lean:383:0: 'UMC.RickardNormalize.haltsAtClean' depends on axioms: [propext, Quot.sound]
+info: RickardNormalize.lean:384:0: 'UMC.RickardNormalize.haltIff' depends on axioms: [propext, Quot.sound]
+info: RickardNormalize.lean:385:0: 'UMC.RickardNormalize.monotone' depends on axioms: [propext, Quot.sound]
+info: RickardNormalize.lean:386:0: 'UMC.RickardNormalize.factorConditions' depends on axioms: [propext, Quot.sound]
+info: RickardNormalize.lean:387:0: 'UMC.RickardNormalize.normalizePowers' depends on axioms: [propext, Quot.sound]
+info: RickardNormalize.lean:388:0: 'UMC.RickardNormalize.pairwise' depends on axioms: [propext, Quot.sound]
+Build completed successfully (6 jobs).
