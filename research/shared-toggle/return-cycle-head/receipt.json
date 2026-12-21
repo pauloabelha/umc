@@ -1,0 +1,19 @@
+{
+  "traceSha256": "cdd9cd5ed85e6893fcd368ec239b3423548767a6165d396e1247261a02b71f79",
+  "groups": {
+    "1920-0": 32,
+    "1920-1": 32,
+    "960-0": 32,
+    "960-1": 32
+  },
+  "legOrder": [
+    "YA.common→ZB",
+    "ZB.common→YA"
+  ],
+  "outletUpperHeadM": [
+    -0.018126292241504586,
+    0.05551510657283487
+  ],
+  "requiredAdditionalHeadM": 0.29561118566866973,
+  "fixedOutletSensitivityAt150Mm": 0.1856111856686697
+}
