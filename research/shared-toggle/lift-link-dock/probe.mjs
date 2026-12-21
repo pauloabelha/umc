@@ -18,7 +18,17 @@ const followerHalf=.002, padHalf=.002, mountOffset=.004;
 const depression=totalTravel+.0001;
 const motionLimit=.0092;
 const eps=.00025;
-const usePreload = process.argv.includes('--preload');
+const loadSweep = process.argv.includes('--load-sweep');
+const usePreload = loadSweep || process.argv.includes('--preload');
+const loadLevels = [0,25,50,75,80];
+const loadStage = 1.4;
+const loadHeights = loadLevels.map((a,i)=>i===loadLevels.length-1?0:
+  depression-(input(0).y-input(rad(a)).y));
+function loadHeight(t) {
+  const index=Math.min(loadHeights.length-1,Math.floor(t/loadStage));
+  const prev=index===0?.015:loadHeights[index-1];
+  return prev+(loadHeights[index]-prev)*ease((t-index*loadStage)/.6);
+}
 const returnSpring = {preload:.01281,stiffness:.25,damping:.015};
 function impulse(w,a,b,vertical=false) {
   let total=0;
@@ -35,7 +45,7 @@ function worldAnchor(body,p) {
   return {x:o.x+p.x+q.w*x+q.y*z-q.z*y,
     y:o.y+p.y+q.w*y+q.z*x-q.x*z,z:o.z+p.z+q.w*z+q.x*y-q.y*x};
 }
-function run(hz,mode) {
+function run(hz,mode,cutGateSpring=false,quasi=false) {
   const w=new R.World({x:0,y:-9.81,z:0});
   w.timestep=1/hz;
   w.integrationParameters.lengthUnit=.06;
@@ -47,7 +57,7 @@ function run(hz,mode) {
     const joint=w.createImpulseJoint(R.JointData.revolute(zero,zero,xAxis),frame,gate,true);
     joint.setLimits(0,1.45);
     joint.configureMotorModel(R.MotorModel.AccelerationBased);
-    joint.configureMotorPosition(0,1100,35);
+    if(!cutGateSpring) joint.configureMotorPosition(0,1100,35);
     const c=crank(0), s=input(0), center=midpoint(c,s);
     const carriage=w.createRigidBody(location(R.RigidBodyDesc.dynamic().setCanSleep(false),s));
     const guide=w.createImpulseJoint(R.JointData.prismatic(
@@ -61,7 +71,7 @@ function run(hz,mode) {
       .setTranslation(0,mountOffset,0).setMass(.001),carriage);
     const padBase=s.y+mountOffset+followerHalf+padHalf-depression;
     const tray=w.createRigidBody(R.RigidBodyDesc.kinematicPositionBased()
-      .setTranslation(s.x,padBase+.205,s.z));
+      .setTranslation(s.x,padBase+(quasi?.015:.205),s.z));
     const pad=w.createCollider(R.ColliderDesc.cuboid(.005,padHalf,.005)
       .setSensor(mode==='pad-cut'),tray);
     let rodCollider=null;
@@ -83,9 +93,11 @@ function run(hz,mode) {
     let maxAngle=0, maxPinError=0, maxStroke=0, maxOverlap=0, outsideAngle=0, outsideStroke=0;
     let minAwayGap=Infinity, wrongImpulse=0, peakImpulse=0;
     const sampled=[];
-    for(let i=1;i<=3*period*hz;i++) {
+    const loads=loadLevels.map(level=>({level,n:0,angleSum:0,forceSum:0,
+      springSum:0,gapSum:0,minAngle:Infinity,maxAngle:-Infinity,minGap:Infinity,pinError:0}));
+    for(let i=1;i<=(quasi?loadLevels.length*loadStage:3*period)*hz;i++) {
       const t=i/hz, phase=t%period;
-      const h=t<=period ? height(phase)+.205*(1-ease(t/.20)) : height(phase);
+      const h=quasi ? loadHeight(t) : t<=period ? height(phase)+.205*(1-ease(t/.20)) : height(phase);
       tray.setNextKinematicTranslation({x:s.x,y:padBase+h,z:s.z});
       let returnForce = 0;
       if(usePreload) {
@@ -97,7 +109,7 @@ function run(hz,mode) {
       }
       w.step();
       // First whole cycle positions and settles the passive assembly.
-      if(t<=period) continue;
+      if(!quasi&&t<=period) continue;
       const q=gate.rotation();
       const angle=2*Math.atan2(q.x,q.w);
       const stroke=s.y-carriage.translation().y;
@@ -119,6 +131,19 @@ function run(hz,mode) {
         return Math.hypot(d.x,d.y,d.z);
       });
       maxPinError=Math.max(maxPinError,...errors);
+      if(quasi) {
+        const index=Math.floor((i-1)/(loadStage*hz));
+        if(t-index*loadStage>=1.1) {
+          const row=loads[index];
+          row.n++;row.angleSum+=angle;row.forceSum+=push*hz;
+          row.springSum+=returnForce;row.gapSum+=gap;
+          row.minAngle=Math.min(row.minAngle,angle);
+          row.maxAngle=Math.max(row.maxAngle,angle);
+          row.minGap=Math.min(row.minGap,gap);
+          row.pinError=Math.max(row.pinError,...errors);
+        }
+        continue;
+      }
       const window=inHold(phase);
       if(window>=0) {
         const r=reads[2*(Math.floor(t/period)-1)+window];
@@ -128,6 +153,8 @@ function run(hz,mode) {
       }
       if(i%(hz/20)===0) sampled.push({t,h,angle,stroke,push,gap,errors,...(usePreload?{returnForce}: {})});
     }
+    if(quasi) return {hz,cutGateSpring,loads:loads.map(({n,angleSum,forceSum,springSum,gapSum,...row})=>
+      ({...row,n,angle:angleSum/n,force:forceSum/n,spring:springSum/n,gap:gapSum/n}))};
     const common=outsideAngle<=rad(5)&&outsideStroke<=eps&&maxPinError<=eps
       &&maxOverlap<=eps&&minAwayGap>0&&wrongImpulse===0&&maxStroke<=motionLimit;
     const driven=reads.every(r=>r.maxImpulse>1e-7&&r.minStroke>=.0085);
@@ -138,5 +165,8 @@ function run(hz,mode) {
       outsideAngle,outsideStroke,minAwayGap,wrongImpulse,peakImpulse,sampled};
   } finally {w.free();}
 }
-console.log(JSON.stringify([960,1920].flatMap(hz=>
-  ['solid','pad-cut','rod-cut'].map(mode=>run(hz,mode))),null,2));
+const results=loadSweep ? [960,1920].map(hz=>({
+  hz, static:[false,true].map(cut=>run(hz,'solid',cut,true)),
+  dynamic:[false,true].map(cut=>({...run(hz,'solid',cut),cutGateSpring:cut})),
+})) : [960,1920].flatMap(hz=>['solid','pad-cut','rod-cut'].map(mode=>run(hz,mode)));
+console.log(JSON.stringify(results,null,2));
