@@ -1,0 +1,79 @@
+{
+  "hash": "6e92e003803dffcc02a010d1998d8cb871f6433634a268e17357928825c9e8b5",
+  "results": {
+    "baseline/960/0.55": {
+      "supported-delivery": 1
+    },
+    "baseline/960/4.6": {
+      "never-entered": 1
+    },
+    "baseline/960/0": {
+      "supported-delivery": 6
+    },
+    "baseline/960/feed-sensor": {
+      "never-entered": 6
+    },
+    "baseline/1920/0.55": {
+      "supported-delivery": 1
+    },
+    "baseline/1920/4.6": {
+      "never-entered": 1
+    },
+    "baseline/1920/0": {
+      "supported-delivery": 6
+    },
+    "baseline/1920/feed-sensor": {
+      "never-entered": 6
+    },
+    "stop-sensor/960/0": {
+      "entered-then-lost": 1
+    },
+    "stop-sensor/1920/0": {
+      "entered-then-lost": 1
+    }
+  },
+  "stopControls": [
+    {
+      "hz": 960,
+      "states": [
+        {
+          "entry": {
+            "tick": 125,
+            "dx": 3.241451551616592e-10,
+            "y": -0.0021927887573838234,
+            "z": 0.0003592133871279657,
+            "vz": 0.6415184736251831
+          },
+          "lost": {
+            "tick": 299,
+            "dx": 7.653507827498629e-10,
+            "y": -0.0038905420806258917,
+            "z": 0.11654863506555557,
+            "vz": 0.6409426927566528
+          }
+        }
+      ]
+    },
+    {
+      "hz": 1920,
+      "states": [
+        {
+          "entry": {
+            "tick": 249,
+            "dx": 3.230005984899975e-10,
+            "y": -0.0021548562217503786,
+            "z": 0.00005682883784174919,
+            "vz": 0.6416043043136597
+          },
+          "lost": {
+            "tick": 597,
+            "dx": 7.64291019361707e-10,
+            "y": -0.0034481408074498177,
+            "z": 0.1162630245089531,
+            "vz": 0.6408867239952087
+          }
+        }
+      ]
+    }
+  ]
+}
