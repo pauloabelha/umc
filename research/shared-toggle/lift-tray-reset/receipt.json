@@ -1,0 +1,16 @@
+{
+  "rawSha256": "abfed8faf252652a2ca22b9a7e7f9c70a52b465ea48f6d5e0b49e6485f0d031c",
+  "cases": 14,
+  "sampledEmptyIntersections": 0,
+  "occupiedOutlets": 12,
+  "rawCutCrossings": 12,
+  "occupiedOutletHeight": [
+    0.13783322274684906,
+    0.13785342872142792
+  ],
+  "cutCrossingHeight": [
+    -0.21355608105659485,
+    -0.15611077845096588
+  ],
+  "maxOccupiedLateral": 6.114036388282784e-09
+}
