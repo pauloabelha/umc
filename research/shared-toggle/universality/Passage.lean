@@ -14,21 +14,21 @@ This module is a sufficient condition. It supplies no dynamics or hardware.
 
 namespace FixedNeighbor.SignedReplay.Passage
 
-variable {X Noise Cell : Type} [DecidableEq Cell]
+variable {X Noise Cell T : Type} [DecidableEq Cell]
 
 /-- The observation includes both position and the entire logical store. -/
-abbrev Snapshot (Cell : Type) := Pos Cell Stop × Store Cell
+abbrev Snapshot (Cell : Type) (T : Type := Stop) := Pos Cell T × Store Cell
 
 /-- A passage includes the switch and the trip along its outgoing wire.
     A jam or a failure to reach the next checkpoint is recorded as none.
     At a terminal no further passage is allowed. -/
-structure Contract (wire : Wire Cell Stop) (X Noise : Type) where
-  observe : X → Snapshot Cell
+structure Contract (wire : Wire Cell T) (X Noise : Type) where
+  observe : X → Snapshot Cell T
   pass : X → Noise → Option X
   local_law : ∀ x d, (pass x d).map observe =
     step wire (observe x).1 (observe x).2
 
-variable {wire : Wire Cell Stop} (C : Contract wire X Noise)
+variable {wire : Wire Cell T} (C : Contract wire X Noise)
 
 /-- A schedule can vary the disturbance on every passage. -/
 def follow (d : Nat → Noise) : Nat → X → Option X
@@ -37,7 +37,7 @@ def follow (d : Nat → Noise) : Nat → X → Option X
 
 /-- Even when speeds and phases differ, every admissible schedule gives
     exactly the same visible history up to and including the first sink. -/
-theorem project (d : Nat → Noise) (k : Nat) (x : X) (p : Pos Cell Stop) (s : Store Cell) :
+theorem project (d : Nat → Noise) (k : Nat) (x : X) (p : Pos Cell T) (s : Store Cell) :
     (follow C d k x).map C.observe = some (p, s) ↔
       Steps wire k (C.observe x).1 (C.observe x).2 p s := by
   induction k generalizing d x with

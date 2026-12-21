@@ -42,6 +42,15 @@ keeps the green lever's one entrance and two exits. On one path the
 travelling marble flips the lever. On the other, a resident helper
 flips it while the traveller waits. [Lean verifies the construction](research/shared-toggle/relay/README.md)
 for ideal tipping barrels and material sorters, including batches of helpers.
+
+**[Two Meetings](research/shared-toggle/one-barrel/Two-Meetings.pdf)**
+uses the same barrel twice. The control marble can leave on the
+second release only after a helper has flipped the data lever.
+[Lean covers both universal constructions](research/shared-toggle/one-barrel/README.md)
+with one barrel and three material sorters per site. A counting argument
+also explains why ordinary alternators and single-spout barrels alone
+cannot implement this reusable switch in a finite room.
+
 **Universality of stock Marble Rush remains open.**
 
 ## Try the loop

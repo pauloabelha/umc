@@ -19,11 +19,14 @@ to feed an actual reader.
 
 ## Stock-parts route
 
-Start with the [single-inlet relay](relay/README.md#stock-experiments-in-order).
-Test the green lever with ordinary and metallic marbles, the M-18 discharge
-table and the two destinations at M-56 in build 6 of set 5716. A helper
-stays local. The through request must return the original control marble
-after the flip. The design needs no lateral offset or speed discrimination.
+Start with the [one-barrel tests](one-barrel/README.md#decisive-stock-tests).
+Check M-18 twice in succession, including both arrival orders, full
+discharge and automatic reset. Verify two usable destinations for mixed
+bursts at M-56 in build 6 of set 5716. Check the green lever with both
+materials and close the return paths. The through request must return
+the original control after the flip, even on immediate reuse. Keep
+the [two-barrel design](relay/README.md#stock-experiments-in-order)
+available if one barrel cannot recover in time for the second meeting.
 
 ### Earlier simulation experiments
 

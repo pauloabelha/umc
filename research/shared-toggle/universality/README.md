@@ -13,9 +13,8 @@ Use Python 3.9 or later and Lean 4.24.0 on PATH. From this directory run
 python3 verify.py --jobs 3 --examples
 ```
 
-The script builds the 37 paper modules plus `Lanes.lean`, `Bands.lean`,
-`OneArm.lean` and `OneArmNetwork.lean`,
-and 39 sibling files pinned to
+The script builds 53 local Lean modules, including the paper proofs,
+the switch constructions and the dependency audit, plus 39 sibling files pinned to
 [revision 321bb4a](https://github.com/pauloabelha/umc/tree/321bb4a1b595c6152452d34c6d5195d9fde00478/research/shared-toggle).
 The included log comes from this command. No mathlib, prebuilt project
 objects or external Python packages are needed. For incremental proof
@@ -126,9 +125,32 @@ paper. They make no assertion about dimensions or stock VTech parts.
 The helper budget is additional to the travelling marble. These proofs
 concern reliable discrete deliveries. The VTech hardware claim is open.
 
+### One barrel, two meetings
+
+[Illustrated proof](../one-barrel/Two-Meetings.pdf) · [Room wiring, stock tests and replay](../one-barrel/README.md)
+
+* [OneBarrel.lean](OneBarrel.lean) stores the helper's position and
+  orientation even when the control leaves before reset. [OneBarrelNetwork.lean](OneBarrelNetwork.lean)
+  preserves the full data store and control position after each call
+  and transfers both universality theorems.
+* [Selector.lean](Selector.lean) and [SelectorFlow.lean](SelectorFlow.lean)
+  send exactly one of any positive number of helpers to the phase
+  lever, for every order of contacts. [OneBarrelBatch.lean](OneBarrelBatch.lean)
+  proves `MarbleRelay.OneBarrel.Group.universal` under the specified load
+  table. Its `additive` theorem chooses a suitable group before the program.
+* [OneBarrelCapacity.lean](OneBarrelCapacity.lean) proves finite prefix
+  capacity, distinguishes the two overflows from halt and specializes
+  the direct theorem for a separate dependency audit.
+* [Balance.lean](Balance.lean) shows why adding delay or storage to
+  fixed sequences of outgoing routes cannot implement this interface
+  in a finite room with bounded inventory.
+
+These theorems use lossless, discrete component laws. A compatible
+assembly of unmodified VTech parts remains to be established.
+
 ### What was checked
 
-The current log covers 215 distinct declaration reports, including 203 required reports. The paper describes the original 156 reports before the lane extension. The 28 local arc proofs, five marker cases and four local relay lemmas have no axiom dependencies. The two final theorems use only `propext` and `Quot.sound`. The upstream native shortcut is excluded. The verifier also screens for unfinished proofs and custom axioms. The source screen supplements Lean’s own dependency reports.
+The current log covers 255 distinct declaration reports, including 243 required reports. The paper describes the original 156 reports before the lane extension. The 28 local arc proofs, five marker cases and twelve local relay lemmas have no axiom dependencies. Only `propext` and `Quot.sound` are allowed elsewhere. The upstream native shortcut is excluded. The verifier also screens for unfinished proofs and custom axioms. The source screen supplements Lean’s own dependency reports.
 
 `Deps.lean` examines declarations after compilation. The fixed statement reaches the serialized wiring and primitive step. The reference table named `oracle` enters its proof for comparison and is absent from the statement. The direct theorem reaches the direct marker and primitive step. Its proof uses none of the fixed graph, row certificates or Minsky-specific transition table. This is a syntactic dependency audit.
 

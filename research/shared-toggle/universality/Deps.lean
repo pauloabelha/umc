@@ -2,6 +2,8 @@ import Lean.Elab.Command
 import Lean.Util.CollectAxioms
 import Full
 import Direct
+import OneBarrelCapacity
+import OneBarrelBatch
 
 /-!
 Post-build inspection of checked declarations, outside the proof chain.
@@ -30,7 +32,8 @@ private def names (xs : List Name) := String.intercalate ", " (xs.map toString)
 
 /-- Require positive witnesses and fail on any prohibited graph reference.
     Module checks include private declarations, chunks and individual arcs. -/
-private def audit (root : Name) (direct : Bool) (required : List Name) :
+private def audit (root : Name) (direct : Bool) (required : List Name)
+    (parts : List Name := []) :
     CommandElabM Unit := do
   let env ← getEnv
   let some (.thmInfo decl) := env.checked.get.find? root
@@ -50,11 +53,19 @@ private def audit (root : Name) (direct : Bool) (required : List Name) :
       throwError "{root} reaches a prohibited fixed-graph dependency {c} from {mod}"
     if ![`Init, `Std, `Lean].contains mod.getRoot && !modules.contains mod.getRoot then
       modules := mod.getRoot :: modules
+  for part in parts do
+    unless stmt.contains part do
+      throwError "The statement of {root} does not reach the component {part}"
+  if !parts.isEmpty then
+    for c in [``MarbleRelay.answer, ``FixedNeighbor.step, ``oracle] do
+      if stmt.contains c then
+        throwError "The statement of {root} reaches the reference result {c}"
   if direct then
     unless stmt.contains ``Direct.flagGraph do
       throwError "The statement of {root} does not reach the direct flag circuit"
   else
-    for c in [``wires, ``FixedNeighbor.SignedReplay.lineWire, ``FixedNeighbor.step] do
+    let graph := [``wires, ``FixedNeighbor.SignedReplay.lineWire]
+    for c in (if parts.isEmpty then ``FixedNeighbor.step :: graph else graph) do
       unless stmt.contains c do
         throwError "The statement of {root} does not reach {c}"
     if stmt.contains ``oracle then
@@ -63,6 +74,8 @@ private def audit (root : Name) (direct : Bool) (required : List Name) :
     ``FixedNeighbor.step,
     ``execute]).filter stmt.contains
   logInfo s!"{root} | statement closure {stmt.toList.length} | selected names: {names matched}"
+  if !parts.isEmpty then
+    logInfo s!"{root} | checked component definitions in statement: {names parts}"
   logInfo s!"{root} | full closure {full.toList.length} | required names: {names required}"
   logInfo s!"{root} | project module roots: {names (modules.mergeSort (fun a b => a.toString < b.toString))}"
   if direct then
@@ -72,5 +85,26 @@ run_cmd audit ``Seven.universal false fixed
 run_cmd audit ``Direct.set_ok true [``Direct.flagGraph, ``execute]
 run_cmd audit ``Direct.universal true [``Direct.board, ``Direct.circuit, ``Direct.flagGraph,
   ``Direct.set_ok, ``Direct.ask_ok, ``FixedNeighbor.step]
+
+open MarbleRelay MarbleRelay.OneBarrel
+
+private def room : List Name :=
+  [``OneBarrel.run, ``OneBarrel.pass, ``OneBarrel.collect, ``moveC, ``moveH, ``route, ``lever, ``MarbleRelay.flip]
+
+private def pairParts := [``OneBarrel.follow, ``OneBarrel.tick] ++ room
+
+run_cmd
+  audit ``OneBarrel.universal false
+    ([``Seven.universal, ``OneBarrel.check, ``OneBarrel.sound] ++ fixed) pairParts
+run_cmd
+  audit ``OneBarrel.pair_direct true
+    [``Direct.universal, ``OneBarrel.check, ``OneBarrel.sound, ``Direct.set_ok, ``Direct.ask_ok]
+    pairParts
+run_cmd
+  audit ``OneBarrel.Group.universal false
+    ([``Seven.universal, ``OneBarrel.check, ``OneBarrel.sound, ``Batch.release,
+      ``Selector.Flow.all_orders, ``Selector.Flow.selection_last, ``Selector.cycle] ++ fixed)
+    ([``OneBarrel.Group.walk, ``OneBarrel.Group.event, ``Batch.fill, ``Selector.make,
+      ``Selector.Flow.fire] ++ room)
 
 end DependencyAudit

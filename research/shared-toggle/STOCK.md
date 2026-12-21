@@ -1,11 +1,31 @@
 # Can stock Marble Rush parts realize the shared switch?
 
-**Open as of 20 December 2026.** The [two universality proofs](universality/README.md)
+**Open as of 21 December 2026.** The [two universality proofs](universality/README.md)
 use one marble, fixed routes and a bit that two different entrances can
 change. The wheel has a clear commercial counterpart. The missing evidence
 is a reusable shared bit with the right exits.
 
 ### One entrance and two outlets
+
+[Two Meetings](one-barrel/Two-Meetings.pdf) · [One-barrel proof and tests](one-barrel/README.md)
+
+One barrel can perform both releases. On the first, private levers
+return the control to the barrel and send one local helper through
+the data lever. On the second they return the helper home and release
+the control. The [Lean construction](universality/OneBarrelBatch.lean)
+works at any positive helper count satisfying the exact tipping law.
+It uses three material sorters per site. The first stock experiments
+are mixed-load discharge and reset at M-18, followed by recovery of
+both marble types on distinct routes at M-56.
+
+Can a clever arrangement dispense with the sorters? For a finite room
+with bounded resident inventory, [`SingleSpout.no_shared`](universality/Balance.lean)
+rules out any network in which each piece's successive destinations
+are fixed in advance. That includes single-spout barrels with arbitrary
+waiting behavior. This obstruction concerns the shared switch. It leaves
+other computational designs open.
+
+### The earlier two-barrel construction
 
 [After Left Comes Right](relay/After-Left-Comes-Right.pdf) · [Wiring, manuals and tests](relay/README.md)
 
