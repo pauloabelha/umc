@@ -1,0 +1,29 @@
+{
+  "rawSha256": "6e92e003803dffcc02a010d1998d8cb871f6433634a268e17357928825c9e8b5",
+  "cases": 18,
+  "overlapCases": 0,
+  "nominal": {
+    "recordCount": 12,
+    "orderedDocked": 12,
+    "strictPass": 0,
+    "earlyFlagAtFirstCarrier": 12
+  },
+  "phase055": {
+    "recordCount": 2,
+    "orderedDocked": 2,
+    "strictPass": 0,
+    "earlyFlagAtFirstCarrier": 2
+  },
+  "phase460": {
+    "recordCount": 2,
+    "orderedDocked": 0,
+    "strictPass": 0,
+    "earlyFlagAtFirstCarrier": 0
+  },
+  "sensorCut": {
+    "recordCount": 12,
+    "orderedDocked": 0,
+    "strictPass": 0,
+    "earlyFlagAtFirstCarrier": 0
+  }
+}
