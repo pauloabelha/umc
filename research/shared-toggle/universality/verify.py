@@ -75,6 +75,7 @@ EXTENSIONS = {
     "Interpret", "Line", "Origin", "Paths", "Read", "Select", "Sound",
     "UniversalRead", "Bands", "Lanes", "Window", "Deps", "Direct", "Design", "Dispatch", "Flag",
     "Footprint", "Writers", "OneArm", "OneArmNetwork",
+    "BatchSize", "Relay", "RelayNetwork", "Distribution", "BatchRelay",
 }
 MAIN = "FixedNeighbor.SignedReplay.main_theorem"
 CRITICAL = {
@@ -120,6 +121,14 @@ CRITICAL = {
         "output_at", "table_domain", "fixed_start", "simulate", "reflect", "halting",
         "divergence", "window", "readUniversal_ok", "Examples.two_programs",
         "Examples.no_halt", "canonical", "universal", "finite_universal",
+    )
+} | {
+    "MarbleRelay." + name for name in (
+        "threshold_exact", "pairs", "halve", "odd_delivery", "batch",
+        "alternates", "check", "sound", "relay", "passage", "project", "observe",
+        "distribute_many", "Batch.release", "Batch.routed", "Batch.restored", "Batch.same",
+        "Batch.network", "Batch.design", "Batch.universal",
+        "live", "board_iff", "extend", "universal", "finite_universal", "direct",
     )
 } | {
     "OneArm." + name for name in (
@@ -229,7 +238,8 @@ def audit_reports(outputs):
             used = {d.strip() for d in deps.split(",") if d.strip()}
             check(used <= ALLOWED, f"Unexpected axioms in {name}: {sorted(used - ALLOWED)}")
             if re.fullmatch(r"arc\d+", name) or name in {
-                "Direct.set_ok", "Direct.ask_ok", "Direct.set_trace", "Direct.ask_trace"
+                "Direct.set_ok", "Direct.ask_ok", "Direct.set_trace", "Direct.ask_trace",
+                "MarbleRelay.alternates", "MarbleRelay.check", "MarbleRelay.sound", "MarbleRelay.relay",
             }:
                 check(not used, f"Expected an axiom-free proof for {name}")
             checked[name] = used
@@ -237,7 +247,7 @@ def audit_reports(outputs):
     check(not missing, f"Missing axiom reports: {sorted(missing)}")
     print(f"Checked dependency reports for {len(checked)} declarations, including all "
           f"{len(CRITICAL)} required declarations.")
-    print("All 28 arc proofs and five marker cases are axiom-free. Only propext and Quot.sound are allowed elsewhere.")
+    print("All 28 arc proofs, five marker cases and four relay lemmas are axiom-free. Only propext and Quot.sound are allowed elsewhere.")
 
 
 def build(work, repo, jobs, examples):

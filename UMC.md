@@ -5,7 +5,11 @@ Stock-parts proposal · 18 November 2026
 **20 December 2026.** [Two Lean proofs](research/shared-toggle/universality/README.md)
 now establish universality for an ideal machine with a shared two-inlet
 toggle. The one-inlet baseline below is a separate hardware question.
-See the [manual review and exchange test](research/shared-toggle/STOCK.md).
+The [relay](research/shared-toggle/relay/README.md) realizes the shared
+toggle in Lean with a single-inlet lever, local helper marbles, two
+tipping barrels and four material sorters. The [manual review and
+exchange test](research/shared-toggle/STOCK.md) explain the open hardware
+requirements.
 
 ## Objective and starting point
 

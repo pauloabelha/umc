@@ -36,6 +36,12 @@ why only one arm needs to distinguish the feeds. Three levers implement
 the shared switch. [Lean verifies both complete computations](research/shared-toggle/universality/OneArmNetwork.lean).
 A [three-lever CPU test](research/shared-toggle/one-arm/README.md) passed
 256 calls with a fixture repositioning the same marble between impacts.
+
+**[After Left Comes Right](research/shared-toggle/relay/After-Left-Comes-Right.pdf)**
+keeps the green lever's one entrance and two exits. On one path the
+travelling marble flips the lever. On the other, a resident helper
+flips it while the traveller waits. [Lean verifies the construction](research/shared-toggle/relay/README.md)
+for ideal tipping barrels and material sorters, including batches of helpers.
 **Universality of stock Marble Rush remains open.**
 
 ## Try the loop

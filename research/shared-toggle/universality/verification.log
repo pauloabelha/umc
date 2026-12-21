@@ -6,6 +6,8 @@ Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e
 SHA-256 check passed for all 39 pinned upstream Lean files (LF).
 Independent row workers: 3. Other modules run sequentially.
 Extension SHA-256 86587980da54afea123713fc43698b3f93d61f711c097d859d610b7702c94256  Bands.lean
+Extension SHA-256 18d0c70eedabfd2580ac76e7393c9cd4b40587b385c1a463d646132e4143939d  BatchRelay.lean
+Extension SHA-256 adbdbaccc92508089131f1dd7880cfcdb40aef1dba84322af3c9edf6919633b8  BatchSize.lean
 Extension SHA-256 7c83315f648a9328a0768dd22255538254a9dbf78d4d92e112ada1de9dc68ffd  Binary.lean
 Extension SHA-256 606a523ee0ab7ccbb97702c7e5962d3deba5cd1f587136752b542111b3d5f798  BinaryTape.lean
 Extension SHA-256 ab5656e029a1860680e4d1501b5ad6b111ddc1b00d6bbf8abea284b6e08f6e3b  Book.lean
@@ -17,6 +19,7 @@ Extension SHA-256 47874b58f8f00ca90b2333f19c960660d2b63d46ff87ed1466e608746ed100
 Extension SHA-256 5738dc56a43fc0ae663e9be14b13c9c8f3241568833209ca2cea59f80ff14374  Design.lean
 Extension SHA-256 f0571f725bff6533f921b3f668d961dc93c743025a78a8d61a44eafcc58752fd  Direct.lean
 Extension SHA-256 e267bcabe0e14944b0e3158a563d309a35e25d9f1423d904ba99fbb1e8affb9b  Dispatch.lean
+Extension SHA-256 0335e72c790e688ffd31180dd7f28b045e9fbd3cae5059455256351a057fb2dd  Distribution.lean
 Extension SHA-256 7f04f440955e6b132eec5fd9be102d7b43570cba31752a5a60ca4123a17ce798  Drain.lean
 Extension SHA-256 715e8497eb4d7952678da72544e6b8af9348d7875d850a1942c8bad6e87e5d6f  Exact.lean
 Extension SHA-256 21c52a78e9723539c712b74772735665c179759457962c448ad1b76c90ac4359  ExactMinsky.lean
@@ -36,6 +39,8 @@ Extension SHA-256 a3a89962e0c34e9a57af6fbc8b7c2c9b1196210a076bd1e471487e0bb86632
 Extension SHA-256 8e6eaa28a3341e0e5ab9067f3ffd290bbadd9577eb66550cf0d8a0ff3eec56e1  Paths.lean
 Extension SHA-256 5f9d15b6f25e35b98521063b4bc01d89cdb2440c49dbb3c6dccfa5f26bd13d02  Read.lean
 Extension SHA-256 49bf03785a4693b9898ee949001cba22c22f08a86fedc8f2f0f4a50a1102c93b  Reflection.lean
+Extension SHA-256 03b51f6a994795620e71170f095d1747d424f65f74f933e1eaf7002915fcd6eb  Relay.lean
+Extension SHA-256 572e4b85a23b1fac03b3f7435fb263b71434628e3525d85b10a14078135620f9  RelayNetwork.lean
 Extension SHA-256 aeb0879a4a07ef18fb5b93c0b5206aaaa4d2d3837461afd68898bcb7b0301538  Select.lean
 Extension SHA-256 4b73faa3de1d12b2347ed59566cd6947e6b48a3485071305f509f6df06fe68ec  Sound.lean
 Extension SHA-256 a5b95b0c5feb597faa9c5ee32646e43817ea2d2f57b69711855808896942648e  Tag.lean
@@ -131,6 +136,12 @@ $ lean -j1 -DwarningAsError=true -o Capacity.olean Capacity.lean
 $ lean -j1 -DwarningAsError=true -o Witness.olean Witness.lean
 'FixedNeighbor.SignedReplay.demo_symbols' depends on axioms: [propext, Quot.sound]
 'FixedNeighbor.SignedReplay.demo_flat_run' depends on axioms: [propext, Quot.sound]
+$ lean -j1 -DwarningAsError=true -o BatchSize.olean BatchSize.lean
+'MarbleRelay.threshold_exact' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.pairs' depends on axioms: [propext]
+'MarbleRelay.halve' depends on axioms: [propext]
+'MarbleRelay.odd_delivery' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.batch' depends on axioms: [propext, Quot.sound]
 $ lean -j1 -DwarningAsError=true -o Tag.olean Tag.lean
 $ lean -j1 -DwarningAsError=true -o Flag.olean Flag.lean
 'Direct.flag_read' does not depend on any axioms
@@ -138,6 +149,11 @@ $ lean -j1 -DwarningAsError=true -o Flag.olean Flag.lean
 'Direct.ask_ok' does not depend on any axioms
 'Direct.set_trace' does not depend on any axioms
 'Direct.ask_trace' does not depend on any axioms
+$ lean -j1 -DwarningAsError=true -o Relay.olean Relay.lean
+'MarbleRelay.alternates' does not depend on any axioms
+'MarbleRelay.check' does not depend on any axioms
+'MarbleRelay.sound' does not depend on any axioms
+'MarbleRelay.relay' does not depend on any axioms
 $ lean -j1 -DwarningAsError=true -o Transfer.olean Transfer.lean
 'FixedNeighbor.SignedReplay.readSymbol_initial' depends on axioms: [propext, Quot.sound]
 'FixedNeighbor.SignedReplay.halt_write' depends on axioms: [propext, Quot.sound]
@@ -165,6 +181,8 @@ $ lean -j1 -DwarningAsError=true -o Dispatch.olean Dispatch.lean
 'Direct.call_exact' depends on axioms: [propext, Quot.sound]
 'Direct.call_bound' depends on axioms: [propext, Quot.sound]
 'Direct.call' depends on axioms: [propext, Quot.sound]
+$ lean -j1 -DwarningAsError=true -o Distribution.olean Distribution.lean
+'MarbleRelay.distribute_many' depends on axioms: [propext]
 $ lean -j1 -DwarningAsError=true -o Reflection.olean Reflection.lean
 'FixedNeighbor.SignedReplay.reflect_halt' depends on axioms: [propext, Quot.sound]
 'FixedNeighbor.SignedReplay.board_halt_iff' depends on axioms: [propext, Quot.sound]
@@ -323,20 +341,41 @@ $ lean -j1 -DwarningAsError=true -o OneArmNetwork.olean OneArmNetwork.lean
 'OneArm.direct' depends on axioms: [propext, Quot.sound]
 'OneArm.Height.universal' depends on axioms: [propext, Quot.sound]
 'OneArm.Reset.universal' depends on axioms: [propext, Quot.sound]
+$ lean -j1 -DwarningAsError=true -o RelayNetwork.olean RelayNetwork.lean
+'MarbleRelay.passage' does not depend on any axioms
+'MarbleRelay.project' depends on axioms: [propext]
+'MarbleRelay.observe' depends on axioms: [propext]
+'MarbleRelay.live' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.board_iff' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.extend' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.universal' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.finite_universal' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.direct' depends on axioms: [propext, Quot.sound]
 $ lean -j1 -DwarningAsError=true -o Bands.olean Bands.lean
 'Lanes.Bands.gap' depends on axioms: [propext]
 'Lanes.Bands.project' depends on axioms: [propext]
 'Lanes.Bands.port_iff' depends on axioms: [propext]
 'Lanes.Bands.universal' depends on axioms: [propext, Quot.sound]
+$ lean -j1 -DwarningAsError=true -o BatchRelay.olean BatchRelay.lean
+'MarbleRelay.Batch.release' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.Batch.routed' depends on axioms: [propext]
+'MarbleRelay.Batch.restored' depends on axioms: [propext]
+'MarbleRelay.Batch.same' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.Batch.network' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.Batch.design' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.Batch.universal' depends on axioms: [propext, Quot.sound]
 Generated AuditMain.lean:
+import BatchSize
 import Tag
 import Flag
+import Relay
 import Transfer
 import Fault
 import OneArm
 import Binary
 import Drain
 import Dispatch
+import Distribution
 import Reflection
 import BinaryTape
 import Decode
@@ -369,7 +408,9 @@ import Full
 import Deps
 import Lanes
 import OneArmNetwork
+import RelayNetwork
 import Bands
+import BatchRelay
 #print axioms Cocke.Ordinary.Matches.step
 #print axioms Cocke.Ordinary.Matches.unique
 #print axioms Cocke.Ordinary.encode_unique
@@ -455,6 +496,32 @@ import Bands
 #print axioms Lanes.three
 #print axioms Lanes.unbounded
 #print axioms Lanes.universal
+#print axioms MarbleRelay.Batch.design
+#print axioms MarbleRelay.Batch.network
+#print axioms MarbleRelay.Batch.release
+#print axioms MarbleRelay.Batch.restored
+#print axioms MarbleRelay.Batch.routed
+#print axioms MarbleRelay.Batch.same
+#print axioms MarbleRelay.Batch.universal
+#print axioms MarbleRelay.alternates
+#print axioms MarbleRelay.batch
+#print axioms MarbleRelay.board_iff
+#print axioms MarbleRelay.check
+#print axioms MarbleRelay.direct
+#print axioms MarbleRelay.distribute_many
+#print axioms MarbleRelay.extend
+#print axioms MarbleRelay.finite_universal
+#print axioms MarbleRelay.halve
+#print axioms MarbleRelay.live
+#print axioms MarbleRelay.observe
+#print axioms MarbleRelay.odd_delivery
+#print axioms MarbleRelay.pairs
+#print axioms MarbleRelay.passage
+#print axioms MarbleRelay.project
+#print axioms MarbleRelay.relay
+#print axioms MarbleRelay.sound
+#print axioms MarbleRelay.threshold_exact
+#print axioms MarbleRelay.universal
 #print axioms OneArm.Height.correct
 #print axioms OneArm.Height.exact_walk
 #print axioms OneArm.Height.universal
@@ -633,6 +700,32 @@ $ lean -j1 -DwarningAsError=true -o AuditMain.olean AuditMain.lean
 'Lanes.three' depends on axioms: [propext]
 'Lanes.unbounded' depends on axioms: [propext, Quot.sound]
 'Lanes.universal' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.Batch.design' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.Batch.network' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.Batch.release' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.Batch.restored' depends on axioms: [propext]
+'MarbleRelay.Batch.routed' depends on axioms: [propext]
+'MarbleRelay.Batch.same' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.Batch.universal' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.alternates' does not depend on any axioms
+'MarbleRelay.batch' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.board_iff' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.check' does not depend on any axioms
+'MarbleRelay.direct' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.distribute_many' depends on axioms: [propext]
+'MarbleRelay.extend' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.finite_universal' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.halve' depends on axioms: [propext]
+'MarbleRelay.live' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.observe' depends on axioms: [propext]
+'MarbleRelay.odd_delivery' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.pairs' depends on axioms: [propext]
+'MarbleRelay.passage' does not depend on any axioms
+'MarbleRelay.project' depends on axioms: [propext]
+'MarbleRelay.relay' does not depend on any axioms
+'MarbleRelay.sound' does not depend on any axioms
+'MarbleRelay.threshold_exact' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.universal' depends on axioms: [propext, Quot.sound]
 'OneArm.Height.correct' depends on axioms: [Quot.sound]
 'OneArm.Height.exact_walk' depends on axioms: [Quot.sound]
 'OneArm.Height.universal' depends on axioms: [propext, Quot.sound]
@@ -725,8 +818,8 @@ $ lean -j1 -DwarningAsError=true -o AuditMain.olean AuditMain.lean
 'arc8' does not depend on any axioms
 'arc9' does not depend on any axioms
 'cellContract' depends on axioms: [propext, Quot.sound]
-Checked dependency reports for 189 declarations, including all 177 required declarations.
-All 28 arc proofs and five marker cases are axiom-free. Only propext and Quot.sound are allowed elsewhere.
+Checked dependency reports for 215 declarations, including all 203 required declarations.
+All 28 arc proofs, five marker cases and four relay lemmas are axiom-free. Only propext and Quot.sound are allowed elsewhere.
 
 Independent Python replay of the fixed graph
 $ python3 audit.py <verified-source-directory>

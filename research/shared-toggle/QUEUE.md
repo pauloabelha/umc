@@ -19,6 +19,14 @@ to feed an actual reader.
 
 ## Stock-parts route
 
+Start with the [single-inlet relay](relay/README.md#stock-experiments-in-order).
+Test the green lever with ordinary and metallic marbles, the M-18 discharge
+table and the two destinations at M-56 in build 6 of set 5716. A helper
+stays local. The through request must return the original control marble
+after the flip. The design needs no lateral offset or speed discrimination.
+
+### Earlier simulation experiments
+
 The [one-arm proof and staged triple](one-arm/README.md) reduce the
 remaining experiment to repeatable physical transfers. Start with
 Z Long to YB from both Y tilts. The outgoing speed, spin and alignment
@@ -27,10 +35,10 @@ or a suitable change in elevation. Keep the [reset approach](reset-feed/README.m
 as a separate candidate with a different local rule.
 
 The [transverse test](transverse/README.md) passed 288 centered calls
-with four simulated straight tracks. Before treating it as a stock
-implementation, identify the green lever and check retention. Test a
-second feed, the transverse ranges on both arms and the half-pitch receiver
-placements. A shared through outlet also needs a physical join. The
+with four simulated straight tracks. The reported lever has one inlet.
+The simulation supplies no evidence for a second commercial feed or
+the half-pitch receiver placements.
+A shared through outlet also needs a physical join. The
 custom catch tray demonstrates only one possible simulated join.
 
 ## Experiment history

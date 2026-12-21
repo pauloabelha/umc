@@ -5,7 +5,20 @@ use one marble, fixed routes and a bit that two different entrances can
 change. The wheel has a clear commercial counterpart. The missing evidence
 is a reusable shared bit with the right exits.
 
-### A smaller hardware requirement
+### One entrance and two outlets
+
+[After Left Comes Right](relay/After-Left-Comes-Right.pdf) · [Wiring, manuals and tests](relay/README.md)
+
+The lever in the pit has one entrance. The next marble always flips it
+and follows its new tilt. A through request can send a local helper to
+that entrance while the travelling control marble waits. This design
+uses extra marbles, two fill-and-tip barrels and four material sorters per
+site. The [Lean proof](universality/BatchRelay.lean) includes any positive
+number of helpers with the specified release behavior. It uses ordinary
+centered drops throughout. Stock release, sorting, reset and connected
+transport still need to be demonstrated.
+
+### Earlier designs with distinguishable approaches
 
 [One Arm Is Enough](one-arm/One-Arm.pdf) · [Wiring and replay](one-arm/README.md)
 
@@ -36,9 +49,10 @@ Regional variants and undocumented uses remain possible.
 | Part or mechanism | Evidence | What remains to check |
 | --- | --- | --- |
 | M-09 Ferris wheel | [Ultimate XL100E build guide](../../references/vtech/ultimate-xl100e-build.pdf), inventory on PDF p. 2 and steps 2-2 and 3-21. The [French manual](../../references/vtech/ultimate-xl100e-manual-fr.pdf) shows the wheel on p. 6. The [US manual](https://www.vtechtoys.com/assets/data/products/%7BAE1C7AB7-F2A8-4A1A-AA40-CF7E95CCDA62%7D/manuals/542300_IM.pdf#page=6) describes continuous rotation while switched on. | UMC's [eight-pocket lift](../../src/components/ferry.js) follows the same design. Its 8 s period, 60 mm rise, 180 mm reach, pickup and discharge geometry are modeling choices. Measure the real handoff and test the range of arrival phases. |
-| Green T-shaped lever in a pit | The [user's observation](../../USEFUL-ITEMS.md#t-gate-observation-record) gives the exit and final position for each initial position. | Identify the part, test retention and look for two distinguishable approaches. |
+| Green T-shaped lever in a pit | The [user's observation](../../USEFUL-ITEMS.md#t-gate-observation-record) gives the exit and final position for each initial position. | One inlet and two outlets. Identify the part and test both materials on repeated visits. |
 | M-04, orange junction | [5036 construction guide](../../references/vtech/5036_FR_Adventure-Set-S100_Guide-de-Construction.pdf), steps 2-8 to 2-10. [VTech's Spiral Starter challenge](https://www.vtechtoys.com/marblerush/spiral-starter-set-challenges) describes the orange splitter as random. | The description concerns a different mechanism. It gives no evidence about the green lever. |
-| M-18, seesaw candidate | [Super Action 5194](../../references/vtech/super-action-5194-build.pdf), step 2-9, and [Vertical Run](../../references/vtech/5801-Ultimate-Vertical-Run-V100.pdf), inventory on p. 2. | Check whether either end can change a retained state while delivering the marble to a usable exit. |
+| M-18, green barrel | [Tip & Swirl, 5296](https://www.vtechtoys.com/assets/images/default/brands/marblerush/529600_web_manual_build-1_level-1.pdf#page=4), step 1-3, and [VTech’s fill-and-tip challenge](https://www.vtechtoys.com/marblerush/tip-and-swirl-set-challenges). | Measure the load table for mixed marbles, complete discharge and reset. |
+| M-56, magnetic zipline | The [Dino FAQ](https://www.vtech-jouets.com/marblerush/dino-adventure-magnetic-set) specifies metallic marbles. [Build 6](relay/README.md#stock-experiments-in-order) locates a track under the cable. | Test whether ordinary marbles reach an independent, reusable route. |
 | Path selection dial | [Magnetic Magic](https://www.vtech.co.uk/assets/data/products/%7BFEA2B4DE-06FB-E01C-E053-0A710467E01C%7D/manuals/559803-Marble-Rush-Magnetic-Magic-instruction-manual-0308-FINAL.pdf#page=8), p. 8, specifies a hand-set dial with left, right and random settings. | A selector does not establish that each marble changes the setting. |
 | Coupled motion | [Magnetic Dino Adventure](https://www.vtech.co.uk/assets/data/products/%7B6A28158E-9641-49D0-BC3F-A8B8A3FB8E87%7D/manuals/571603-Magnetic-Dino-full-manual-2025-UPDATE-FINAL.pdf#page=11), p. 11, describes a magnetic trigger in the mouth that also moves the tail. | A promising place to look for coupling. The manual gives no two-state transition table or guarantee of automatic reuse with one marble. |
 
@@ -48,7 +62,7 @@ The identifying observation concerns the **green lever inside a pit**.
 A marble flips the lever and leaves on the side it has just moved to.
 The [5194 manual](../../references/vtech/super-action-5194-manual-de.pdf)
 shows the orange M-04 and green M-18 separately on printed page 7.
-The drawings do not establish which part implements this rule.
+In set 5296, M-18 collects and tips a load. We have no confirmed part number for the alternating T lever.
 
 ### What the ordinary drop proves
 

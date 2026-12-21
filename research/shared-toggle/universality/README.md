@@ -104,9 +104,31 @@ paper. They make no assertion about dimensions or stock VTech parts.
   proof. The raw transition is one impact followed by its fixed wire.
   The theorem counts all impacts, including those inside unfinished calls.
 
+### A single mouth with resident helpers
+
+[After Left Comes Right](../relay/After-Left-Comes-Right.pdf) · [Wiring, replay and hardware tests](../relay/README.md)
+
+* [Relay.lean](Relay.lean) follows one control marble and a private
+  helper through two tipping barrels, four sorters and a single-inlet
+  lever. Every allowed arrival order gives the required first exit.
+* [RelayNetwork.lean](RelayNetwork.lean) permits helpers to return
+  asynchronously. `MarbleRelay.project` proves the checkpoint equivalence
+  with the original graph. `universal`, `finite_universal`, `extend` and
+  `direct` transfer both constructions.
+* [BatchSize.lean](BatchSize.lean) derives the required group size for
+  an additive load law. [Distribution.lean](Distribution.lean) follows
+  each helper through a bank of ordinary levers. [BatchRelay.lean](BatchRelay.lean)
+  handles arbitrary positive group sizes and any release law satisfying
+  the exact load table. `MarbleRelay.Batch.network` proves equality of the
+  entire computation at call boundaries. `MarbleRelay.Batch.universal`
+  specializes this result to the fixed interpreter.
+
+The helper budget is additional to the travelling marble. These proofs
+concern reliable discrete deliveries. The VTech hardware claim is open.
+
 ### What was checked
 
-The current log covers 189 distinct declaration reports, including 177 required reports. The paper describes the original 156 reports before the lane extension. The 28 local arc proofs and the five marker cases use kernel reduction and have no axiom dependencies. The two final theorems use only `propext` and `Quot.sound`. The upstream native shortcut is excluded. The verifier also screens for unfinished proofs and custom axioms. The source screen supplements Lean’s own dependency reports.
+The current log covers 215 distinct declaration reports, including 203 required reports. The paper describes the original 156 reports before the lane extension. The 28 local arc proofs, five marker cases and four local relay lemmas have no axiom dependencies. The two final theorems use only `propext` and `Quot.sound`. The upstream native shortcut is excluded. The verifier also screens for unfinished proofs and custom axioms. The source screen supplements Lean’s own dependency reports.
 
 `Deps.lean` examines declarations after compilation. The fixed statement reaches the serialized wiring and primitive step. The reference table named `oracle` enters its proof for comparison and is absent from the statement. The direct theorem reaches the direct marker and primitive step. Its proof uses none of the fixed graph, row certificates or Minsky-specific transition table. This is a syntactic dependency audit.
 
