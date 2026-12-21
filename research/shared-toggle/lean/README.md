@@ -21,6 +21,17 @@ The [lane design](../transverse/README.md) breaks precisely that
 continuation assumption. These files build with this package,
 which reads `Core.lean` and `Neighbor.lean` from their sibling directories.
 
+## From a lever to binary addition
+
+[`Lever.lean`](Lever.lean) models the reported ordinary drop. The marble
+follows the lever to its new side. Encoding the resting position by the
+next exit, `Lever.switch` recovers the primitive and `Lever.graph_step`
+recovers its actual graph transition. `Lever.increment_exact` proves
+that the updated value plus the overflow times 2 to the bank width equals
+the original value plus one. No second entrance is assumed. Run
+`node --test ../../../tests/lever-orientation.test.js` from this directory
+to check the simulated motion independently.
+
 ## Reproduce
 
 Use Lean 4.24.0 (pinned in `lean-toolchain`) and Python 3:

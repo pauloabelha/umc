@@ -21,8 +21,8 @@ to feed an actual reader.
 
 The [transverse test](transverse/README.md) passed 288 centered calls
 with four simulated straight tracks. Before treating it as a stock
-implementation, check M-04 alternation, a realizable second feed, the
-observed transverse ranges on both arms and the half-pitch receiver
+implementation, identify the green lever and check retention. Test a
+second feed, the transverse ranges on both arms and the half-pitch receiver
 placements. A shared through outlet also needs a physical join. The
 custom catch tray demonstrates only one possible simulated join.
 

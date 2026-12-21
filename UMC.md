@@ -21,24 +21,18 @@ The [useful-items inventory](USEFUL-ITEMS.md) distinguishes user observations, m
 
 ## Our primitive: the alternating T-gate
 
-The user reports that a ball moves the gate right and exits left; the next moves it left and exits right. Assuming the gate has the opposite position before each passage:
+A marble drops into the pit, flips the green T-shaped lever and exits on the side the lever now points to. This is the [reported behavior](USEFUL-ITEMS.md#t-gate-observation-record).
 
-| Before | Marble exits | After |
-| --- | --- | --- |
-| Left | Left | Right |
-| Right | Right | Left |
+| Lever before | Lever after | Marble exits | Bit before → after |
+| --- | --- | --- | --- |
+| Left | Right | Right | 1 → 0 |
+| Right | Left | Left | 0 → 1 |
 
-With left = `0` and right = `1`, our provisional abstract rule is:
+What does a resting lever remember? **Where the next marble will go.** We label the left outlet 0 and the right outlet 1. A lever leaning left therefore stores 1. When the marble falls, it takes the right outlet and leaves the lever pointing right, ready to send the following marble left.
 
-```text
-TOGGLE(q): output q; store 1 − q.
-```
+So each passage reveals the old bit and complements it. The right outlet carries in binary addition. [Lean checks this for counters of every width](research/shared-toggle/lean/Lever.lean), assuming the stated drop rule and retention between visits.
 
-An output labeled `0` or `1` therefore describes the **old** state, not the new state. Confirm this orientation convention against the actual part before drawing a physical layout.
-
-If both positions persist between visits, this is one bit of memory plus conditional routing. Each access changes the bit. It is not a nondestructive read or a selectable write.
-
-First establish retained positions, usable entrances, and the response to one marble. The exact set and molded part ID remain unidentified.
+The molded part number and the possibility of a second usable approach remain open.
 
 ## Current component simulator
 
@@ -46,7 +40,7 @@ The active gallery contains only the Ferris/ramp closed circuit, the Ferris/T-ga
 
 Straight and curved tracks and receiving junctions stay level. Ferris wheels raise the marble. Only ramps and T-gates lower it. The current seven-instruction machine uses a planar arrangement of real primitive models, not the older abstract lift/drop columns. The 60 mm height unit remains provisional, not a measured VTech dimension.
 
-The T-gate occupies a 3 × 3-cell horizontal footprint spanning **two height levels**. Its inlet `(1.5, 1, 0)` faces −z; its left `(0, 0, 1.5)` and right `(3, 0, 1.5)` outlets face −x/+x. Both outlets are one height unit below the inlet. A passive hinged seesaw retains its position and is moved by contact in physical execution. The semantic contract selects the old state and then toggles.
+The T-gate occupies a 3 × 3-cell horizontal footprint spanning **two height levels**. Its inlet `(1.5, 1, 0)` faces −z; its left `(0, 0, 1.5)` and right `(3, 0, 1.5)` outlets face −x/+x. Both outlets are one height unit below the inlet. A passive hinged seesaw retains its position and is moved by contact in physical execution. In the simulator, `left` and `right` name the next exit. The upright leans the opposite way at rest.
 
 The Ferris/T-gate circuit raises one height unit, descends it at the gate, and returns through level tracks and a receiving junction. The Ferris/ramp circuit descends at its ramp. Neither loop has a production lap limit.
 
@@ -264,7 +258,7 @@ TGate A, bypass, carry track, TGate B, two B return tracks, and a merge.
 A occupies level 2–3 and B level 1–2; the elevator restores level 0 to level 3.
 All connected ports coincide and allocated component cells do not overlap.
 
-Left is bit 0; right is bit 1. A's old 0 takes the bypass. A's old 1
+The left outlet is 0 and the right outlet is 1. A's old 0 takes the bypass. A's old 1
 routes through B, propagating the carry. Both outputs of B return to the
 same merge, so their merge does not discard a required destination choice.
 After each completed lap, bits **B A** count **00 → 01 → 10 → 11 → 00**.

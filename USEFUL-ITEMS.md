@@ -1,10 +1,9 @@
 # Useful items for a Universal Marble Computer
 
-[December 2026 follow-up](research/shared-toggle/STOCK.md) · The 5036 and
-5194 guides identify the orange junction as M-04 and the tall green
-seesaw as M-18. The [two-lane experiment](research/shared-toggle/transverse/README.md)
-tests whether the approach can be recovered after the split. The exact
-commercial switching law remains unverified.
+[December 2026 follow-up](research/shared-toggle/STOCK.md) · The reported
+toggle is the green lever in a pit. Its part number is still open. The
+[two-lane experiment](research/shared-toggle/transverse/README.md) tests
+whether the approach can be recovered after the split in our model.
 
 Inventory of 18 November 2026. Start with stock VTech Marble Rush parts and derive the computer from their actual behavior. Set names and contents vary by region. This records useful ingredients, not an established universality proof. The [design proposal](UMC.md) now starts with one toggle, a two-bit counter, and three increments followed by a bypass.
 
@@ -14,7 +13,7 @@ Evidence labels: **Observed** means reported by the user; **Documented** means d
 
 | Item | Behavior and evidence | Possible computational role | Open questions |
 | --- | --- | --- | --- |
-| **T-gate / alternating switch** | **Observed:** a ball passes, the gate switches right and the ball exits left; the next ball switches it left and exits right. “T-gate” is the user's name; set and molded part ID are not yet identified. | Branching and, if its position persists, one bit of memory. Each passage changes the state: a destructive read/toggle. Candidate for counters and control circuits. | Does it retain both positions indefinitely at rest? Can a marble enter from a side or reverse direction and set its position? Can other stock parts actuate it? What spacing between marbles is needed? |
+| **T-gate / alternating switch** | **Observed** · A marble drops into a pit and flips a green T-shaped lever. It exits on the side the lever moves to. | One bit, provided the lever holds its position. Each passage reads and complements the bit. | Which part is it? Does it retain both positions? Can two approaches actuate the same lever and remain distinguishable at both exits? |
 | **Motorized Ferris-wheel elevator (M-09 in the archived Ultimate guide)** | **Documented:** picks up arriving marbles and raises them; runs while switched on. See [Ultimate build guide](references/vtech/ultimate-xl100e-build.pdf) and [operating manual](references/vtech/ultimate-xl100e-manual-fr.pdf). | Supplies energy for return paths and repeated visits to gates. A circulation mechanism, not by itself a logic gate. | Pickup/discharge geometry, throughput, phase sensitivity, and reliable closed-loop connections. |
 | **See-saw track** | **Documented:** included in Corkscrew Rush. [VTech product description](https://www.vtechkids.com/product/detail/20334). The archived [Super Action construction guide](references/vtech/super-action-5194-build.pdf) also illustrates M-18; equating that part with a particular memory behavior remains unverified. | **Candidate:** retained position, conditional routing, or mechanical interaction between marbles. | Stable positions, effect of each entrance, reset behavior, and whether another marble can read or change the state. |
 | **Fill-and-tip bucket / teetering baskets** | **Documented:** fill-and-tip bucket in Vertical Free Fall; teetering baskets in Tip & Swirl. [VTech Vertical Free Fall](https://www.vtech.co.uk/product/detail/21413/Marble_Rush_Free_Fall_Vertical_Set), [VTech range](https://www.vtechkids.com/marblerush). | **Candidate:** marble storage, accumulation, threshold-triggered release, or a handshake between paths. | Does loading alone trigger tipping? How many marbles? Is resetting automatic? Can output depend reproducibly on stored contents? Do not assume the different bucket designs behave identically. |
@@ -35,18 +34,14 @@ Evidence labels: **Observed** means reported by the user; **Documented** means d
 
 ## T-gate observation record
 
-User description, 2026-11-18, paraphrased: one ball moves the gate right and exits left; the next moves it left and exits right.
+The user clarified the orientation on 20 December 2026. Both directions below use the same viewpoint.
 
-Assuming “right/left” denotes the gate's final position:
+| Lever before | Lever after | Marble exits | Next marble will exit |
+| --- | --- | --- | --- |
+| Left | Right | Right | Left |
+| Right | Left | Left | Right |
 
-| Gate before | Marble exits | Gate after |
-| --- | --- | --- |
-| Left | Left | Right |
-| Right | Right | Left |
-
-The alternating exits and alternating gate positions are the reported behavior. The table infers the starting position from the preceding passage. Confirm the orientation convention against the physical piece before using it in a model.
-
-If both positions persist, encode left = 0 and right = 1: a passage routes according to the old state and flips it. That establishes a candidate toggle bit, not independently writable memory or universality.
+The bit names the next exit, with left outlet 0 and right outlet 1. Hence a lever pointing left stores 1 and a lever pointing right stores 0. The [orientation test](tests/lever-orientation.test.js) measures the simulated upright directly. The [formal translation](research/shared-toggle/lean/Lever.lean) uses only the ordinary entrance.
 
 ## Assemblies derived from the toggle rule
 

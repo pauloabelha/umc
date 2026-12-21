@@ -17,47 +17,57 @@ Regional variants and undocumented uses remain possible.
 | Part or mechanism | Evidence | What remains to check |
 | --- | --- | --- |
 | M-09 Ferris wheel | [Ultimate XL100E build guide](../../references/vtech/ultimate-xl100e-build.pdf), inventory on PDF p. 2 and steps 2-2 and 3-21. The [French manual](../../references/vtech/ultimate-xl100e-manual-fr.pdf) shows the wheel on p. 6. The [US manual](https://www.vtechtoys.com/assets/data/products/%7BAE1C7AB7-F2A8-4A1A-AA40-CF7E95CCDA62%7D/manuals/542300_IM.pdf#page=6) describes continuous rotation while switched on. | UMC's [eight-pocket lift](../../src/components/ferry.js) follows the same design. Its 8 s period, 60 mm rise, 180 mm reach, pickup and discharge geometry are modeling choices. Measure the real handoff and test the range of arrival phases. |
-| M-04, possible match for the observed alternating gate | The Ultimate guide shows two orange pieces in the inventory and their placement at steps 2-9, 3-17 and 3-21. The [original report](../../USEFUL-ITEMS.md) describes alternation. | The shape suggests a candidate. Identification, retention and a second actuating path are unconfirmed. The [simulated T-gate](../../src/components/t-gate.js) has one inlet. |
+| Green T-shaped lever in a pit | The [user's observation](../../USEFUL-ITEMS.md#t-gate-observation-record) gives the exit and final position for each initial position. | Identify the part, test retention and look for two distinguishable approaches. |
+| M-04, orange junction | [5036 construction guide](../../references/vtech/5036_FR_Adventure-Set-S100_Guide-de-Construction.pdf), steps 2-8 to 2-10. [VTech's Spiral Starter challenge](https://www.vtechtoys.com/marblerush/spiral-starter-set-challenges) describes the orange splitter as random. | The description concerns a different mechanism. It gives no evidence about the green lever. |
 | M-18, seesaw candidate | [Super Action 5194](../../references/vtech/super-action-5194-build.pdf), step 2-9, and [Vertical Run](../../references/vtech/5801-Ultimate-Vertical-Run-V100.pdf), inventory on p. 2. | Check whether either end can change a retained state while delivering the marble to a usable exit. |
 | Path selection dial | [Magnetic Magic](https://www.vtech.co.uk/assets/data/products/%7BFEA2B4DE-06FB-E01C-E053-0A710467E01C%7D/manuals/559803-Marble-Rush-Magnetic-Magic-instruction-manual-0308-FINAL.pdf#page=8), p. 8, specifies a hand-set dial with left, right and random settings. | A selector does not establish that each marble changes the setting. |
 | Coupled motion | [Magnetic Dino Adventure](https://www.vtech.co.uk/assets/data/products/%7B6A28158E-9641-49D0-BC3F-A8B8A3FB8E87%7D/manuals/571603-Magnetic-Dino-full-manual-2025-UPDATE-FINAL.pdf#page=11), p. 11, describes a magnetic trigger in the mouth that also moves the tail. | A promising place to look for coupling. The manual gives no two-state transition table or guarantee of automatic reuse with one marble. |
 
 ## Which part is the T-gate?
 
-The strongest match is **M-04**, the orange junction. The [5036
-construction guide](../../references/vtech/5036_FR_Adventure-Set-S100_Guide-de-Construction.pdf)
-shows it at step 2-8 between the red T-04 and blue T-07 tracks.
-Steps 2-9 and 2-10 add the feed from above. Compare the [US Spiral
-Starter photograph](https://www.vtechkids.com/assets/images/default/brands/marblerush/SpiralStarter_Challenges_ProdImage.jpg)
-with that completed assembly. The [5194 manual](../../references/vtech/super-action-5194-manual-de.pdf)
-shows M-04 and the green M-18 separately on printed page 7. The Ultimate
-guide reuses M-04 in steps 3-17 and 3-21 alongside different tracks.
+The identifying observation concerns the **green lever inside a pit**.
+A marble flips the lever and leaves on the side it has just moved to.
+The [5194 manual](../../references/vtech/super-action-5194-manual-de.pdf)
+shows the orange M-04 and green M-18 separately on printed page 7.
+The drawings do not establish which part implements this rule.
 
-[VTech's Spiral Starter challenge](https://www.vtechtoys.com/marblerush/spiral-starter-set-challenges)
-describes the orange splitter as random. The earlier observation reported
-alternation. These call for an experiment. Balanced exit counts alone
-cannot decide between them. Record the order of exits, the position of
-the mechanism before and after each passage, and the effect of changing
-the approach while holding the starting position fixed.
+### What the ordinary drop proves
 
-The pictures identify the assembly points. They do not measure the
-available width, certify retention, or show a second independent output
-channel on either arm. The 3 × 3-cell [simulated gate](../../src/components/t-gate.js)
-is a proposed mechanism. Its dimensions cannot be inferred from the
-manufacturer's drawings of M-04.
+Start with the lever leaning left. The marble makes it lean right and
+exits right. The next marble makes it lean left and exits left. Label the
+resting mechanism by the **next exit**. With left outlet 0 and right
+outlet 1, the first passage reads 1 and stores 0. The second reads 0
+and stores 1. [Lever.lean](lean/Lever.lean) proves the translation to
+the ordinary graph step and the resulting binary increment with overflow
+for any finite bank of such levers.
+
+The [simulation test](../../tests/lever-orientation.test.js) measures
+the upright from its rotation before and at each exit, then checks it
+again 250 ms later. All 16 drops matched the rule across both starting
+positions and both step rates (960 and 1920 Hz). Each run uses the same
+marble for four drops without resetting the hinge. These measurements apply
+to the [simulated gate](../../src/components/t-gate.js). The dimensions,
+retention and usable paths of the stock part still need verification.
+
+The key question for the [two-lane design](transverse/README.md) is
+whether the pit preserves where the marble came from. For each starting
+tilt, compare two entry paths at the same outgoing arm. If the pit
+centers both trajectories identically, a downstream divider cannot
+separate them by position.
 
 ## A test with two passages
 
-Label the entrances **S** (switch) and **T** (the through line, called
-**L** in the paper). S takes the
-exit named by the *old* bit. T always takes its own exit. Each passage
-flips the same bit. The [formal primitive](lean/UMCFormal.lean) uses the
+Call the ordinary drop **S**. The proposed second approach **T** is
+the through line (called **L** in the paper). The letter T here is
+unrelated to the lever's shape. S takes the exit named by the *old* bit.
+T always takes its own exit. Each passage flips the same bit.
+The [formal primitive](lean/UMCFormal.lean) uses the
 names `switch` and `line`. [`step_primitive`](lean/Ports.lean) proves this
 is precisely one step of the numbered graph used by both compilers.
 
-Start each row from the same complete setup for its initial bit. Feed the
-same marble again only after it exits and the mechanism settles. Leave the
-latch alone between passages.
+Initialize bit 0 with the lever leaning right and bit 1 with it leaning
+left. Feed the same marble again only after it exits and the mechanism
+settles. Leave the latch alone between passages.
 
 | Initial bit | Entrances | Exits in order | Final bit |
 | --- | --- | --- | --- |
@@ -158,5 +168,5 @@ repository root with Lean 4.24.0 and the Node dependencies installed.
 
 ```sh
 (cd research/shared-toggle/lean && lake build && bash check_route.sh)
-node --test tests/universality.test.js
+node --test tests/universality.test.js tests/lever-orientation.test.js
 ```

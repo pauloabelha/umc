@@ -128,8 +128,8 @@ the parallel runners and receiver selection. Records are grouped by
 rate and starting bit. The first attempt to collect screen 6 was
 interrupted by a launcher edit, so the full matrix was rerun.
 
-For the next physical test, check whether the M-04 fork accepts two
-approaches. Record the old side and the crossing coordinate, then
+For the next physical test, check whether the green lever accepts two
+approaches. Record the initial lean and the crossing coordinate, then
 check a stock connector at each output. A narrow or enclosed mouth may
 erase the approach. A single reproducible overlap rules out that particular
 threshold and feed geometry, even if the gate alternates perfectly.
