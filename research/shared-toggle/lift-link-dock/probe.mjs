@@ -18,6 +18,8 @@ const followerHalf=.002, padHalf=.002, mountOffset=.004;
 const depression=totalTravel+.0001;
 const motionLimit=.0092;
 const eps=.00025;
+const usePreload = process.argv.includes('--preload');
+const returnSpring = {preload:.01281,stiffness:.25,damping:.015};
 function impulse(w,a,b,vertical=false) {
   let total=0;
   w.contactPair(a,b,m=>{
@@ -51,8 +53,10 @@ function run(hz,mode) {
     const guide=w.createImpulseJoint(R.JointData.prismatic(
       minus(s,hinge),zero,{x:0,y:1,z:0}),frame,carriage,true);
     guide.setLimits(-motionLimit,0);
-    guide.configureMotorModel(R.MotorModel.AccelerationBased);
-    guide.configureMotorPosition(.001,1100,35);
+    if(!usePreload) {
+      guide.configureMotorModel(R.MotorModel.AccelerationBased);
+      guide.configureMotorPosition(.001,1100,35);
+    }
     const follower=w.createCollider(R.ColliderDesc.cuboid(.004,followerHalf,.004)
       .setTranslation(0,mountOffset,0).setMass(.001),carriage);
     const padBase=s.y+mountOffset+followerHalf+padHalf-depression;
@@ -83,6 +87,14 @@ function run(hz,mode) {
       const t=i/hz, phase=t%period;
       const h=t<=period ? height(phase)+.205*(1-ease(t/.20)) : height(phase);
       tray.setNextKinematicTranslation({x:s.x,y:padBase+h,z:s.z});
+      let returnForce = 0;
+      if(usePreload) {
+        const compression = s.y - carriage.translation().y;
+        returnForce = returnSpring.preload + returnSpring.stiffness * compression
+          - returnSpring.damping * carriage.linvel().y;
+        carriage.resetForces(false);
+        carriage.addForce({x:0,y:returnForce,z:0},true);
+      }
       w.step();
       // First whole cycle positions and settles the passive assembly.
       if(t<=period) continue;
@@ -114,7 +126,7 @@ function run(hz,mode) {
         r.minStroke=Math.min(r.minStroke,stroke);
         r.maxImpulse=Math.max(r.maxImpulse,push);
       }
-      if(i%(hz/20)===0) sampled.push({t,h,angle,stroke,push,gap,errors});
+      if(i%(hz/20)===0) sampled.push({t,h,angle,stroke,push,gap,errors,...(usePreload?{returnForce}: {})});
     }
     const common=outsideAngle<=rad(5)&&outsideStroke<=eps&&maxPinError<=eps
       &&maxOverlap<=eps&&minAwayGap>0&&wrongImpulse===0&&maxStroke<=motionLimit;
