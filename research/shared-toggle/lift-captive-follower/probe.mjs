@@ -11,7 +11,9 @@ const pinAt = angle => ({
   y: -reach * Math.sin(phase + angle),
   z: reach * Math.cos(phase + angle),
 });
-const travel = .020;
+const mounted = process.argv.includes('--mounted');
+const driveSpeed = .020;
+const travel = mounted ? .009 : .020;
 const hingeY = .032;
 const hingeZ = -.012;
 const slotZ = hingeZ + .0061;
@@ -23,7 +25,8 @@ const slotBottom = slotTop - (2 * radius + .0002);
 const edgeRequirement = .0002;
 const overlapLimit = .00025;
 const hold = t => t >= 1.25 && t <= 1.5;
-const offset = t => travel * (t < 1 ? 1 - t : t <= 1.5 ? 0 : Math.min(1, t - 1.5));
+const offset = t => t < 1 ? Math.min(travel, driveSpeed * (1 - t))
+  : t <= 1.5 ? 0 : Math.min(travel, driveSpeed * (t - 1.5));
 const geometry = {
   momentArm: reach * Math.cos(Math.abs(phase)),
   travelMargin: pinAt(minimumAngle).y - pinAt(fullAngle).y,
@@ -98,7 +101,7 @@ function run(hz, cut) {
     spring.configureMotorPosition(0, 1100, 35);
     let angle = 0, maxAngle = 0, minHold = Infinity, minGap = Infinity;
     let minEdge = Infinity, maxImpulse = 0, heldUpperImpulse = 0;
-    let holdRetained = true, anyEdge = Infinity;
+    let holdRetained = true, anyEdge = Infinity, anyGap = Infinity, alwaysRetained = true;
     const samples = [];
     for (let i = 1; i <= 3 * hz; i++) {
       const t = i / hz;
@@ -120,6 +123,8 @@ function run(hz, cut) {
         const impulse = contacts.reduce((sum, c) => sum + c.impulse, 0);
         maxImpulse = Math.max(maxImpulse, impulse);
         anyEdge = Math.min(anyEdge, edge);
+        anyGap = Math.min(anyGap, gap);
+        alwaysRetained &&= retained;
         return {point,edge,retained,gap,impulse,upperImpulse:contacts[0].vertical};
       });
       if (hold(t)) {
@@ -136,9 +141,10 @@ function run(hz, cut) {
     const passed = cut ? maxAngle <= radians(5) && maxImpulse === 0
       : minHold >= minimumAngle && minGap >= -overlapLimit &&
         minEdge >= edgeRequirement && holdRetained && heldUpperImpulse > 1e-7 &&
-        Math.abs(angle) <= radians(5);
+        Math.abs(angle) <= radians(5) &&
+        (!mounted || alwaysRetained && anyGap >= -overlapLimit && anyEdge >= edgeRequirement);
     return {hz,cut,passed,angle,maxAngle,minHold,minGap,minEdge,holdRetained,anyEdge,
-      maxImpulse,heldUpperImpulse,samples};
+      maxImpulse,heldUpperImpulse,anyGap,alwaysRetained,samples};
   } finally { world.free(); }
 }
 const runs = [960,1920].flatMap(hz => [false,true].map(cut => run(hz,cut)));
