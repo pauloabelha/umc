@@ -1,0 +1,79 @@
+{
+  "edges": {
+    "X.common": [
+      "ZA",
+      128,
+      0.012532210310259535,
+      2
+    ],
+    "X.long": [
+      "ZA",
+      64,
+      -0.22723294881917078,
+      6
+    ],
+    "Y.common": [
+      "ZB",
+      192,
+      -0.018465000235854543,
+      3
+    ],
+    "Y.short": [
+      "XB",
+      128,
+      -0.3187115944064946,
+      8
+    ],
+    "Z.common": [
+      "YA",
+      192,
+      0.012533483526119542,
+      2
+    ],
+    "Z.long": [
+      "YB",
+      64,
+      -0.2272307414072292,
+      7
+    ]
+  },
+  "flat": {
+    "X.common": 2,
+    "X.long": 6,
+    "Y.common": 3,
+    "Y.short": 8,
+    "Z.common": 2,
+    "Z.long": 7
+  },
+  "flat_total": 28,
+  "search_bound": 72,
+  "cycles": [
+    [
+      "X.long",
+      "Z.long",
+      "Y.short"
+    ],
+    [
+      "Y.common",
+      "Z.common"
+    ]
+  ],
+  "cycle_floors": [
+    21,
+    5
+  ],
+  "minimum": 26,
+  "number_of_optima": 30,
+  "lowest_peak_witness": [
+    -1,
+    -3,
+    {
+      "X.common": 0,
+      "X.long": 3,
+      "Y.common": 1,
+      "Y.short": 9,
+      "Z.common": 4,
+      "Z.long": 9
+    }
+  ]
+}
