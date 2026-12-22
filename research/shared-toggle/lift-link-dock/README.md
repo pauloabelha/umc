@@ -1,4 +1,12 @@
-# The tray pad released; the follower did not reset
+# Lift-link dock: dry qualification
+
+**Current result:** [the balanced gate resets using only the follower](RESET-RESULT.md).
+The empty fixture passes at both rates; a loaded seat and ball handoff
+remain unverified. See [preload](PRELOAD-RESULT.md),
+[gate spring isolation](LOAD-RESULT.md), and [mass balance](BALANCE-RESULT.md)
+for the intervening results.
+
+## Original experiment: the tray pad released; the follower did not reset
 
 The constrained rod's isolated dry success does not carry over to
 the passive dock follower. The immutable 205 mm lift stroke separated

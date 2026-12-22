@@ -20,7 +20,8 @@ const motionLimit=.0092;
 const eps=.00025;
 const loadSweep = process.argv.includes('--load-sweep');
 const balanceSweep = process.argv.includes('--balance-sweep');
-const usePreload = balanceSweep || loadSweep || process.argv.includes('--preload');
+const resetSweep = process.argv.includes('--reset-sweep');
+const usePreload = resetSweep || balanceSweep || loadSweep || process.argv.includes('--preload');
 const loadLevels = [0,25,50,75,80];
 const loadStage = 1.4;
 const loadHeights = loadLevels.map((a,i)=>i===loadLevels.length-1?0:
@@ -116,7 +117,7 @@ function run(hz,mode,cutGateSpring=false,quasi=false,balanced=false) {
       const h=quasi ? loadHeight(t) : t<=period ? height(phase)+.205*(1-ease(t/.20)) : height(phase);
       tray.setNextKinematicTranslation({x:s.x,y:padBase+h,z:s.z});
       let returnForce = 0;
-      if(usePreload) {
+      if(usePreload&&mode!=='follower-cut') {
         const compression = s.y - carriage.translation().y;
         returnForce = returnSpring.preload + returnSpring.stiffness * compression
           - returnSpring.damping * carriage.linvel().y;
@@ -187,7 +188,9 @@ function run(hz,mode,cutGateSpring=false,quasi=false,balanced=false) {
       outsideAngle,outsideStroke,minAwayGap,wrongImpulse,peakImpulse,sampled};
   } finally {w.free();}
 }
-const results=balanceSweep ? [960,1920].map(hz=>({
+const results=resetSweep ? [960,1920].flatMap(hz=>
+  ['solid','pad-cut','rod-cut','follower-cut'].map(mode=>run(hz,mode,true,false,true)),
+) : balanceSweep ? [960,1920].map(hz=>({
   hz,
   static:[false,true].map(balanced=>({balanced,...run(hz,'solid',true,true,balanced)})),
   dynamic:[false,true].flatMap(balanced=>['solid','pad-cut','rod-cut'].map(mode=>
