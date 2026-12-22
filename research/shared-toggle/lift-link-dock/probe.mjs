@@ -21,7 +21,8 @@ const eps=.00025;
 const loadSweep = process.argv.includes('--load-sweep');
 const balanceSweep = process.argv.includes('--balance-sweep');
 const resetSweep = process.argv.includes('--reset-sweep');
-const usePreload = resetSweep || balanceSweep || loadSweep || process.argv.includes('--preload');
+const seatSweep = process.argv.includes('--seat-sweep');
+const usePreload = seatSweep || resetSweep || balanceSweep || loadSweep || process.argv.includes('--preload');
 const loadLevels = [0,25,50,75,80];
 const loadStage = 1.4;
 const loadHeights = loadLevels.map((a,i)=>i===loadLevels.length-1?0:
@@ -56,7 +57,8 @@ const armMass=.003*.015*.002*65;
 const balanceMass=(bladeMass*.015/2-armMass*.0075)/.015;
 if(!(balanceMass>0&&.035-.003>.023&&.035+.003<.055-.005))
   throw Error('Counterweight lateral clearance or mass is invalid');
-function run(hz,mode,cutGateSpring=false,quasi=false,balanced=false) {
+const seatLoad=.005*9.81*Math.tan(.11);
+function run(hz,mode,cutGateSpring=false,quasi=false,balanced=false,seatCase=null) {
   const w=new R.World({x:0,y:-9.81,z:0});
   w.timestep=1/hz;
   w.integrationParameters.lengthUnit=.06;
@@ -71,6 +73,10 @@ function run(hz,mode,cutGateSpring=false,quasi=false,balanced=false) {
       w.createCollider(R.ColliderDesc.cuboid(.003,.003,.002)
         .setTranslation(x,.015,0).setMass(balanceMass),gate),
     ]) : [];
+    const seats=seatCase ? [-.035,.035].map(x=>w.createCollider(
+      R.ColliderDesc.cuboid(.004,.004,.002)
+        .setTranslation(x,hinge.y+.015,hinge.z-.00355)
+        .setFriction(0).setSensor(seatCase.cut))) : [];
     const joint=w.createImpulseJoint(R.JointData.revolute(zero,zero,xAxis),frame,gate,true);
     joint.setLimits(0,1.45);
     joint.configureMotorModel(R.MotorModel.AccelerationBased);
@@ -88,7 +94,7 @@ function run(hz,mode,cutGateSpring=false,quasi=false,balanced=false) {
       .setTranslation(0,mountOffset,0).setMass(.001),carriage);
     const padBase=s.y+mountOffset+followerHalf+padHalf-depression;
     const tray=w.createRigidBody(R.RigidBodyDesc.kinematicPositionBased()
-      .setTranslation(s.x,padBase+(quasi?.015:.205),s.z));
+      .setTranslation(s.x,padBase+(quasi||seatCase?.static ? .015 : .205),s.z));
     const pad=w.createCollider(R.ColliderDesc.cuboid(.005,padHalf,.005)
       .setSensor(mode==='pad-cut'),tray);
     let rodCollider=null;
@@ -112,9 +118,11 @@ function run(hz,mode,cutGateSpring=false,quasi=false,balanced=false) {
     const sampled=[];
     const loads=loadLevels.map(level=>({level,n:0,angleSum:0,forceSum:0,
       springSum:0,gapSum:0,minAngle:Infinity,maxAngle:-Infinity,minGap:Infinity,pinError:0}));
-    for(let i=1;i<=(quasi?loadLevels.length*loadStage:3*period)*hz;i++) {
+    const support={n:0,forceSum:0,minNormalZ:1,minAngle:Infinity,maxAngle:-Infinity,
+      maxStroke:0,maxBearing:0,wrongImpulse:0};
+    for(let i=1;i<=(seatCase?.static?3:quasi?loadLevels.length*loadStage:3*period)*hz;i++) {
       const t=i/hz, phase=t%period;
-      const h=quasi ? loadHeight(t) : t<=period ? height(phase)+.205*(1-ease(t/.20)) : height(phase);
+      const h=seatCase?.static ? .015 : quasi ? loadHeight(t) : t<=period ? height(phase)+.205*(1-ease(t/.20)) : height(phase);
       tray.setNextKinematicTranslation({x:s.x,y:padBase+h,z:s.z});
       let returnForce = 0;
       if(usePreload&&mode!=='follower-cut') {
@@ -130,9 +138,15 @@ function run(hz,mode,cutGateSpring=false,quasi=false,balanced=false) {
         gate.resetTorques(false);
         gate.addTorque({x:-originalInertia*(1100*theta+35*gate.angvel().x),y:0,z:0},true);
       }
+      if(seatCase?.static&&seatCase.loaded) {
+        gate.resetForces(false);
+        gate.resetTorques(false);
+        gate.addForceAtPoint({x:0,y:0,z:seatLoad*ease(t/.5)},
+          worldAnchor(gate,{x:0,y:-.0197,z:-.002}),true);
+      }
       w.step();
       // First whole cycle positions and settles the passive assembly.
-      if(!quasi&&t<=period) continue;
+      if(!quasi&&!seatCase?.static&&t<=period) continue;
       const q=gate.rotation();
       const angle=2*Math.atan2(q.x,q.w);
       const stroke=s.y-carriage.translation().y;
@@ -154,6 +168,28 @@ function run(hz,mode,cutGateSpring=false,quasi=false,balanced=false) {
         return Math.hypot(d.x,d.y,d.z);
       });
       maxPinError=Math.max(maxPinError,...errors);
+      if(seatCase?.static) {
+        if(t>2.5) {
+          support.n++;
+          support.minAngle=Math.min(support.minAngle,angle);
+          support.maxAngle=Math.max(support.maxAngle,angle);
+          support.maxStroke=Math.max(support.maxStroke,Math.abs(stroke));
+          support.maxBearing=Math.max(support.maxBearing,...errors);
+          seats.forEach((seat,j)=>{
+            w.contactPair(seat,weights[2*j+1],manifold=>{
+              for(let k=0;k<manifold.numContacts();k++) {
+                const v=Math.max(0,manifold.contactImpulse(k));
+                support.forceSum+=v*hz;
+                if(v>0) support.minNormalZ=Math.min(support.minNormalZ,Math.abs(manifold.normal().z));
+              }
+            });
+            support.wrongImpulse=Math.max(support.wrongImpulse,...[blade,shaft,follower,
+              pad,rodCollider,...weights.filter((_,k)=>k!==2*j+1)].filter(Boolean)
+              .map(part=>impulse(w,seat,part)));
+          });
+        }
+        continue;
+      }
       if(quasi) {
         const index=Math.floor((i-1)/(loadStage*hz));
         if(t-index*loadStage>=1.1) {
@@ -176,6 +212,10 @@ function run(hz,mode,cutGateSpring=false,quasi=false,balanced=false) {
       }
       if(i%(hz/20)===0) sampled.push({t,h,angle,stroke,push,gap,errors,...(usePreload?{returnForce}: {})});
     }
+    if(seatCase?.static) {
+      const {forceSum,...record}=support;
+      return {...record,force:forceSum/support.n};
+    }
     if(quasi) return {hz,cutGateSpring,loads:loads.map(({n,angleSum,forceSum,springSum,gapSum,...row})=>
       ({...row,n,angle:angleSum/n,force:forceSum/n,spring:springSum/n,gap:gapSum/n}))};
     const common=outsideAngle<=rad(5)&&outsideStroke<=eps&&maxPinError<=eps
@@ -188,7 +228,12 @@ function run(hz,mode,cutGateSpring=false,quasi=false,balanced=false) {
       outsideAngle,outsideStroke,minAwayGap,wrongImpulse,peakImpulse,sampled};
   } finally {w.free();}
 }
-const results=resetSweep ? [960,1920].flatMap(hz=>
+const results=seatSweep ? [960,1920].map(hz=>({
+  hz,
+  static:[false,true].flatMap(cut=>[false,true].map(loaded=>
+    ({cut,loaded,...run(hz,'solid',true,false,true,{static:true,cut,loaded})}))),
+  dynamic:['solid','pad-cut','rod-cut'].map(mode=>run(hz,mode,true,false,true,{})),
+})) : resetSweep ? [960,1920].flatMap(hz=>
   ['solid','pad-cut','rod-cut','follower-cut'].map(mode=>run(hz,mode,true,false,true)),
 ) : balanceSweep ? [960,1920].map(hz=>({
   hz,
