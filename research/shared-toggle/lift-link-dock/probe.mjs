@@ -19,7 +19,8 @@ const depression=totalTravel+.0001;
 const motionLimit=.0092;
 const eps=.00025;
 const loadSweep = process.argv.includes('--load-sweep');
-const usePreload = loadSweep || process.argv.includes('--preload');
+const balanceSweep = process.argv.includes('--balance-sweep');
+const usePreload = balanceSweep || loadSweep || process.argv.includes('--preload');
 const loadLevels = [0,25,50,75,80];
 const loadStage = 1.4;
 const loadHeights = loadLevels.map((a,i)=>i===loadLevels.length-1?0:
@@ -45,7 +46,16 @@ function worldAnchor(body,p) {
   return {x:o.x+p.x+q.w*x+q.y*z-q.z*y,
     y:o.y+p.y+q.w*y+q.z*x-q.x*z,z:o.z+p.z+q.w*z+q.x*y-q.y*x};
 }
-function run(hz,mode,cutGateSpring=false,quasi=false) {
+// Cuboid mass and inertia about the hinge, using metres and kilograms.
+const bladeMass=.038*.030*.004*65;
+const shaftMass=.116*.002*.002*30;
+const originalInertia=bladeMass*((.030**2+.004**2)/12+.015**2)
+  +shaftMass*(.002**2+.002**2)/12;
+const armMass=.003*.015*.002*65;
+const balanceMass=(bladeMass*.015/2-armMass*.0075)/.015;
+if(!(balanceMass>0&&.035-.003>.023&&.035+.003<.055-.005))
+  throw Error('Counterweight lateral clearance or mass is invalid');
+function run(hz,mode,cutGateSpring=false,quasi=false,balanced=false) {
   const w=new R.World({x:0,y:-9.81,z:0});
   w.timestep=1/hz;
   w.integrationParameters.lengthUnit=.06;
@@ -54,10 +64,16 @@ function run(hz,mode,cutGateSpring=false,quasi=false) {
     const gate=w.createRigidBody(location(R.RigidBodyDesc.dynamic().setCanSleep(false),hinge));
     const blade=w.createCollider(R.ColliderDesc.cuboid(.019,.015,.002).setTranslation(0,-.015,0).setDensity(65),gate);
     const shaft=w.createCollider(R.ColliderDesc.cuboid(.058,.001,.001).setDensity(30),gate);
+    const weights=balanced ? [-.035,.035].flatMap(x=>[
+      w.createCollider(R.ColliderDesc.cuboid(.0015,.0075,.001)
+        .setTranslation(x,.0075,0).setDensity(65),gate),
+      w.createCollider(R.ColliderDesc.cuboid(.003,.003,.002)
+        .setTranslation(x,.015,0).setMass(balanceMass),gate),
+    ]) : [];
     const joint=w.createImpulseJoint(R.JointData.revolute(zero,zero,xAxis),frame,gate,true);
     joint.setLimits(0,1.45);
     joint.configureMotorModel(R.MotorModel.AccelerationBased);
-    if(!cutGateSpring) joint.configureMotorPosition(0,1100,35);
+    if(!balanceSweep&&!cutGateSpring) joint.configureMotorPosition(0,1100,35);
     const c=crank(0), s=input(0), center=midpoint(c,s);
     const carriage=w.createRigidBody(location(R.RigidBodyDesc.dynamic().setCanSleep(false),s));
     const guide=w.createImpulseJoint(R.JointData.prismatic(
@@ -107,6 +123,12 @@ function run(hz,mode,cutGateSpring=false,quasi=false) {
         carriage.resetForces(false);
         carriage.addForce({x:0,y:returnForce,z:0},true);
       }
+      if(balanceSweep&&!cutGateSpring) {
+        const q=gate.rotation();
+        const theta=2*Math.atan2(q.x,q.w);
+        gate.resetTorques(false);
+        gate.addTorque({x:-originalInertia*(1100*theta+35*gate.angvel().x),y:0,z:0},true);
+      }
       w.step();
       // First whole cycle positions and settles the passive assembly.
       if(!quasi&&t<=period) continue;
@@ -124,7 +146,7 @@ function run(hz,mode,cutGateSpring=false,quasi=false) {
         outsideStroke=Math.max(outsideStroke,Math.abs(stroke));
       }
       if(h>=.015) minAwayGap=Math.min(minAwayGap,gap);
-      wrongImpulse=Math.max(wrongImpulse,...[blade,shaft,rodCollider].filter(Boolean)
+      wrongImpulse=Math.max(wrongImpulse,...[blade,shaft,rodCollider,...weights].filter(Boolean)
         .flatMap(part=>[impulse(w,pad,part), part===rodCollider?impulse(w,follower,part):0]));
       const errors=links.map(([a,p,b,k])=>{
         const d=minus(worldAnchor(a,p),worldAnchor(b,k));
@@ -165,7 +187,12 @@ function run(hz,mode,cutGateSpring=false,quasi=false) {
       outsideAngle,outsideStroke,minAwayGap,wrongImpulse,peakImpulse,sampled};
   } finally {w.free();}
 }
-const results=loadSweep ? [960,1920].map(hz=>({
+const results=balanceSweep ? [960,1920].map(hz=>({
+  hz,
+  static:[false,true].map(balanced=>({balanced,...run(hz,'solid',true,true,balanced)})),
+  dynamic:[false,true].flatMap(balanced=>['solid','pad-cut','rod-cut'].map(mode=>
+    ({balanced,...run(hz,mode,false,false,balanced)}))),
+})) : loadSweep ? [960,1920].map(hz=>({
   hz, static:[false,true].map(cut=>run(hz,'solid',cut,true)),
   dynamic:[false,true].map(cut=>({...run(hz,'solid',cut),cutGateSpring:cut})),
 })) : [960,1920].flatMap(hz=>['solid','pad-cut','rod-cut'].map(mode=>run(hz,mode)));
