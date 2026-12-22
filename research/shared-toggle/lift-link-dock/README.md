@@ -1,8 +1,11 @@
 # Lift-link dock: dry qualification
 
-**Current result:** [the balanced gate resets using only the follower](RESET-RESULT.md).
-The empty fixture passes at both rates; a loaded seat and ball handoff
-remain unverified. See [preload](PRELOAD-RESULT.md),
+**Current result:** a [0.15 mm upstream stop setback](SETBACK-RESULT.md)
+holds the declared static closing load and passes the six empty
+dynamic tests. Integrated track/tray clearance and ball passage are
+not established. The [startup comparison](START-RESULT.md) isolates
+a separate overlap artifact and preserves the intact dynamic misses.
+See [preload](PRELOAD-RESULT.md),
 [gate spring isolation](LOAD-RESULT.md), and [mass balance](BALANCE-RESULT.md)
 for the intervening results.
 

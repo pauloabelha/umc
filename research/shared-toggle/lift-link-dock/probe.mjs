@@ -23,7 +23,8 @@ const balanceSweep = process.argv.includes('--balance-sweep');
 const resetSweep = process.argv.includes('--reset-sweep');
 const seatSweep = process.argv.includes('--seat-sweep');
 const startSweep = process.argv.includes('--start-sweep');
-const usePreload = startSweep || seatSweep || resetSweep || balanceSweep || loadSweep || process.argv.includes('--preload');
+const setbackSweep = process.argv.includes('--setback-sweep');
+const usePreload = setbackSweep || startSweep || seatSweep || resetSweep || balanceSweep || loadSweep || process.argv.includes('--preload');
 const loadLevels = [0,25,50,75,80];
 const loadStage = 1.4;
 const loadHeights = loadLevels.map((a,i)=>i===loadLevels.length-1?0:
@@ -68,9 +69,10 @@ function run(hz,mode,cutGateSpring=false,quasi=false,balanced=false,seatCase=nul
     const q0=seatCase?.clearStart ? .04 : 0;
     const gate=w.createRigidBody(location(R.RigidBodyDesc.dynamic().setCanSleep(false),hinge)
       .setRotation({x:Math.sin(q0/2),y:0,z:0,w:Math.cos(q0/2)}));
+    const faceGap=.00155+(seatCase?.setback??0);
     const clearance={
-      weight:.012*Math.sin(q0)-.002*Math.cos(q0)+.00155,
-      arm:-.001*Math.cos(q0)+.00155,
+      weight:.012*Math.sin(q0)-.002*Math.cos(q0)+faceGap,
+      arm:-.001*Math.cos(q0)+faceGap,
       shaft:.011-.001,
     };
     if(seatCase?.clearStart && Object.values(clearance).some(x=>x<=0))
@@ -85,7 +87,7 @@ function run(hz,mode,cutGateSpring=false,quasi=false,balanced=false,seatCase=nul
     ]) : [];
     const seats=seatCase ? [-.035,.035].map(x=>w.createCollider(
       R.ColliderDesc.cuboid(.004,.004,.002)
-        .setTranslation(x,hinge.y+.015,hinge.z-.00355)
+        .setTranslation(x,hinge.y+.015,hinge.z-(.00355+(seatCase.setback??0)))
         .setFriction(0).setSensor(seatCase.cut))) : [];
     const joint=w.createImpulseJoint(R.JointData.revolute(zero,zero,xAxis),frame,gate,true);
     joint.setLimits(0,1.45);
@@ -158,7 +160,7 @@ function run(hz,mode,cutGateSpring=false,quasi=false,balanced=false,seatCase=nul
       }
       w.step();
       let seatImpulse=0;
-      if(startSweep) {
+      if(startSweep||setbackSweep) {
         seatImpulse=seats.reduce((sum,part,j)=>sum+impulse(w,part,weights[2*j+1]),0);
         if(seatImpulse>1e-9) lastSeatTime=t;
         if(t<=.2) {
@@ -180,7 +182,7 @@ function run(hz,mode,cutGateSpring=false,quasi=false,balanced=false,seatCase=nul
       if(mode!=='pad-cut') maxOverlap=Math.max(maxOverlap,-gap);
       if(h>=.010) {
         outsideAngle=Math.max(outsideAngle,Math.abs(angle));
-        if(startSweep&&(!startTrace.away||Math.abs(stroke)>outsideStroke))
+        if((startSweep||setbackSweep)&&(!startTrace.away||Math.abs(stroke)>outsideStroke))
           startTrace.away={t,phase,angle,stroke,seatImpulse,lastSeatTime};
         outsideStroke=Math.max(outsideStroke,Math.abs(stroke));
       }
@@ -250,10 +252,16 @@ function run(hz,mode,cutGateSpring=false,quasi=false,balanced=false,seatCase=nul
       :driven&&maxAngle<=rad(85)&&reads.every(r=>r.minAngle>=rad(75)));
     return {hz,mode,passed,reads,maxAngle,maxPinError,maxStroke,maxOverlap,
       outsideAngle,outsideStroke,minAwayGap,wrongImpulse,peakImpulse,sampled,
-      ...(startSweep ? {startTrace:{q0,clearance,...startTrace}} : {})};
+      ...(startSweep||setbackSweep ? {startTrace:{q0,clearance,...startTrace}} : {})};
   } finally {w.free();}
 }
-const results=startSweep ? [960,1920].flatMap(hz=>[false,true].flatMap(clearStart=>
+const results=setbackSweep ? [960,1920].flatMap(hz=>[0,.00015].map(setback=>({
+  hz,setback,
+  static:[false,true].flatMap(cut=>[false,true].map(loaded=>({cut,loaded,...run(
+    hz,'solid',true,false,true,{static:true,cut,loaded,clearStart:true,setback})}))),
+  dynamic:['solid','pad-cut','rod-cut'].map(mode=>
+    run(hz,mode,true,false,true,{clearStart:true,setback})),
+}))) : startSweep ? [960,1920].flatMap(hz=>[false,true].flatMap(clearStart=>
   ['solid','pad-cut','rod-cut'].map(mode=>run(hz,mode,true,false,true,{clearStart})) ))
   : seatSweep ? [960,1920].map(hz=>({
   hz,
