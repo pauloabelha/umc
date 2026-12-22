@@ -22,7 +22,8 @@ const loadSweep = process.argv.includes('--load-sweep');
 const balanceSweep = process.argv.includes('--balance-sweep');
 const resetSweep = process.argv.includes('--reset-sweep');
 const seatSweep = process.argv.includes('--seat-sweep');
-const usePreload = seatSweep || resetSweep || balanceSweep || loadSweep || process.argv.includes('--preload');
+const startSweep = process.argv.includes('--start-sweep');
+const usePreload = startSweep || seatSweep || resetSweep || balanceSweep || loadSweep || process.argv.includes('--preload');
 const loadLevels = [0,25,50,75,80];
 const loadStage = 1.4;
 const loadHeights = loadLevels.map((a,i)=>i===loadLevels.length-1?0:
@@ -64,7 +65,16 @@ function run(hz,mode,cutGateSpring=false,quasi=false,balanced=false,seatCase=nul
   w.integrationParameters.lengthUnit=.06;
   try {
     const frame=w.createRigidBody(location(R.RigidBodyDesc.fixed(),hinge));
-    const gate=w.createRigidBody(location(R.RigidBodyDesc.dynamic().setCanSleep(false),hinge));
+    const q0=seatCase?.clearStart ? .04 : 0;
+    const gate=w.createRigidBody(location(R.RigidBodyDesc.dynamic().setCanSleep(false),hinge)
+      .setRotation({x:Math.sin(q0/2),y:0,z:0,w:Math.cos(q0/2)}));
+    const clearance={
+      weight:.012*Math.sin(q0)-.002*Math.cos(q0)+.00155,
+      arm:-.001*Math.cos(q0)+.00155,
+      shaft:.011-.001,
+    };
+    if(seatCase?.clearStart && Object.values(clearance).some(x=>x<=0))
+      throw Error('Clear start overlaps a seat');
     const blade=w.createCollider(R.ColliderDesc.cuboid(.019,.015,.002).setTranslation(0,-.015,0).setDensity(65),gate);
     const shaft=w.createCollider(R.ColliderDesc.cuboid(.058,.001,.001).setDensity(30),gate);
     const weights=balanced ? [-.035,.035].flatMap(x=>[
@@ -81,8 +91,8 @@ function run(hz,mode,cutGateSpring=false,quasi=false,balanced=false,seatCase=nul
     joint.setLimits(0,1.45);
     joint.configureMotorModel(R.MotorModel.AccelerationBased);
     if(!balanceSweep&&!cutGateSpring) joint.configureMotorPosition(0,1100,35);
-    const c=crank(0), s=input(0), center=midpoint(c,s);
-    const carriage=w.createRigidBody(location(R.RigidBodyDesc.dynamic().setCanSleep(false),s));
+    const c=crank(q0), s=input(0), start=input(q0), center=midpoint(c,start);
+    const carriage=w.createRigidBody(location(R.RigidBodyDesc.dynamic().setCanSleep(false),start));
     const guide=w.createImpulseJoint(R.JointData.prismatic(
       minus(s,hinge),zero,{x:0,y:1,z:0}),frame,carriage,true);
     guide.setLimits(-motionLimit,0);
@@ -101,12 +111,12 @@ function run(hz,mode,cutGateSpring=false,quasi=false,balanced=false,seatCase=nul
     const links=[];
     if(mode!=='rod-cut') {
       const rod=w.createRigidBody(location(R.RigidBodyDesc.dynamic().setCanSleep(false),center));
-      const turn=Math.atan2(s.z-c.z,s.y-c.y);
+      const turn=Math.atan2(start.z-c.z,start.y-c.y);
       rodCollider=w.createCollider(R.ColliderDesc.cuboid(.002,.009,.002)
         .setRotation({x:Math.sin(turn/2),y:0,z:0,w:Math.cos(turn/2)})
         .setDensity(65),rod);
-      for(const [body,anchor,p] of [[gate,c,hinge],[carriage,s,s]]) {
-        const a=minus(anchor,p), b=minus(anchor,center);
+      for(const [body,anchor,a] of [[gate,c,minus(crank(0),hinge)],[carriage,start,zero]]) {
+        const b=minus(anchor,center);
         const bearing=w.createImpulseJoint(R.JointData.revolute(a,b,xAxis),body,rod,true);
         bearing.setContactsEnabled(false);
         links.push([body,a,rod,b]);
@@ -118,6 +128,8 @@ function run(hz,mode,cutGateSpring=false,quasi=false,balanced=false,seatCase=nul
     const sampled=[];
     const loads=loadLevels.map(level=>({level,n:0,angleSum:0,forceSum:0,
       springSum:0,gapSum:0,minAngle:Infinity,maxAngle:-Infinity,minGap:Infinity,pinError:0}));
+    const startTrace={peakSeatImpulse:0,maxAngle:0,away:null};
+    let lastSeatTime=null;
     const support={n:0,forceSum:0,minNormalZ:1,minAngle:Infinity,maxAngle:-Infinity,
       maxStroke:0,maxBearing:0,wrongImpulse:0};
     for(let i=1;i<=(seatCase?.static?3:quasi?loadLevels.length*loadStage:3*period)*hz;i++) {
@@ -145,6 +157,16 @@ function run(hz,mode,cutGateSpring=false,quasi=false,balanced=false,seatCase=nul
           worldAnchor(gate,{x:0,y:-.0197,z:-.002}),true);
       }
       w.step();
+      let seatImpulse=0;
+      if(startSweep) {
+        seatImpulse=seats.reduce((sum,part,j)=>sum+impulse(w,part,weights[2*j+1]),0);
+        if(seatImpulse>1e-9) lastSeatTime=t;
+        if(t<=.2) {
+          startTrace.peakSeatImpulse=Math.max(startTrace.peakSeatImpulse,seatImpulse);
+          const q=gate.rotation();
+          startTrace.maxAngle=Math.max(startTrace.maxAngle,Math.abs(2*Math.atan2(q.x,q.w)));
+        }
+      }
       // First whole cycle positions and settles the passive assembly.
       if(!quasi&&!seatCase?.static&&t<=period) continue;
       const q=gate.rotation();
@@ -158,6 +180,8 @@ function run(hz,mode,cutGateSpring=false,quasi=false,balanced=false,seatCase=nul
       if(mode!=='pad-cut') maxOverlap=Math.max(maxOverlap,-gap);
       if(h>=.010) {
         outsideAngle=Math.max(outsideAngle,Math.abs(angle));
+        if(startSweep&&(!startTrace.away||Math.abs(stroke)>outsideStroke))
+          startTrace.away={t,phase,angle,stroke,seatImpulse,lastSeatTime};
         outsideStroke=Math.max(outsideStroke,Math.abs(stroke));
       }
       if(h>=.015) minAwayGap=Math.min(minAwayGap,gap);
@@ -225,10 +249,13 @@ function run(hz,mode,cutGateSpring=false,quasi=false,balanced=false,seatCase=nul
       :mode==='rod-cut'? driven&&maxAngle<=rad(5)
       :driven&&maxAngle<=rad(85)&&reads.every(r=>r.minAngle>=rad(75)));
     return {hz,mode,passed,reads,maxAngle,maxPinError,maxStroke,maxOverlap,
-      outsideAngle,outsideStroke,minAwayGap,wrongImpulse,peakImpulse,sampled};
+      outsideAngle,outsideStroke,minAwayGap,wrongImpulse,peakImpulse,sampled,
+      ...(startSweep ? {startTrace:{q0,clearance,...startTrace}} : {})};
   } finally {w.free();}
 }
-const results=seatSweep ? [960,1920].map(hz=>({
+const results=startSweep ? [960,1920].flatMap(hz=>[false,true].flatMap(clearStart=>
+  ['solid','pad-cut','rod-cut'].map(mode=>run(hz,mode,true,false,true,{clearStart})) ))
+  : seatSweep ? [960,1920].map(hz=>({
   hz,
   static:[false,true].flatMap(cut=>[false,true].map(loaded=>
     ({cut,loaded,...run(hz,'solid',true,false,true,{static:true,cut,loaded})}))),
