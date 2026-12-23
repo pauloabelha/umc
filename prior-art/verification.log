@@ -1,0 +1,68 @@
+ℹ [2/10] Built Common (779ms)
+info: Common.lean:141:0: 'PriorArt.Common.run_append' depends on axioms: [propext]
+info: Common.lean:142:0: 'PriorArt.Common.FirstExit.unique' does not depend on any axioms
+info: Common.lean:143:0: 'PriorArt.Common.extract_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Common.lean:144:0: 'PriorArt.Common.Simulation.simulate' depends on axioms: [propext, Quot.sound]
+info: Common.lean:145:0: 'PriorArt.Common.terminal_stops' depends on axioms: [propext]
+ℹ [3/10] Built MergedPayload (1.3s)
+info: ../research/shared-toggle/lean/fig12-15/MergedPayload.lean:94:0: 'UMCFormal.MergedPayload.transition' does not depend on any axioms
+info: ../research/shared-toggle/lean/fig12-15/MergedPayload.lean:95:0: 'UMCFormal.MergedPayload.noEarlyExit' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [4/10] Built Network (766ms)
+info: Network.lean:159:0: 'PriorArt.Network.merged_histories' does not depend on any axioms
+info: Network.lean:160:0: 'PriorArt.Network.merge_requires_memory' does not depend on any axioms
+info: Network.lean:161:0: 'PriorArt.Network.three_callers_one_bit' depends on axioms: [propext, Quot.sound]
+info: Network.lean:162:0: 'PriorArt.Network.cross_wire' depends on axioms: [propext]
+info: Network.lean:163:0: 'PriorArt.Network.cross_frame' depends on axioms: [propext]
+info: Network.lean:164:0: 'PriorArt.Network.rewire_components' does not depend on any axioms
+info: Network.lean:165:0: 'PriorArt.Network.assemble_left_frame' depends on axioms: [propext]
+info: Network.lean:166:0: 'PriorArt.Network.transaction_compose' depends on axioms: [propext]
+ℹ [5/10] Built Bickford (1.5s)
+info: Bickford.lean:305:0: 'PriorArt.Bickford.cross_twice' depends on axioms: [propext]
+info: Bickford.lean:306:0: 'PriorArt.Bickford.readReturn_correct' does not depend on any axioms
+info: Bickford.lean:307:0: 'PriorArt.Bickford.nSwitch' depends on axioms: [propext, Quot.sound]
+info: Bickford.lean:308:0: 'PriorArt.Bickford.nSwitch_beforeExit' depends on axioms: [propext, Quot.sound]
+info: Bickford.lean:309:0: 'PriorArt.Bickford.exit_absorbing' does not depend on any axioms
+info: Bickford.lean:310:0: 'PriorArt.Bickford.callerSearch' depends on axioms: [propext, Quot.sound]
+ℹ [6/10] Built Ani (2.1s)
+info: Ani.lean:71:0: 'PriorArt.Ani.Fig9.correct' does not depend on any axioms
+info: Ani.lean:72:0: 'PriorArt.Ani.Fig9.internal' does not depend on any axioms
+info: Ani.lean:152:0: 'PriorArt.Ani.Fig13.correct' does not depend on any axioms
+info: Ani.lean:153:0: 'PriorArt.Ani.Fig13.internal' does not depend on any axioms
+info: Ani.lean:154:0: 'PriorArt.Ani.Fig13.lineCounts' does not depend on any axioms
+info: Ani.lean:221:0: 'PriorArt.Ani.Fig14.correct' does not depend on any axioms
+info: Ani.lean:222:0: 'PriorArt.Ani.Fig14.subroute_flips' does not depend on any axioms
+info: Ani.lean:434:0: 'PriorArt.Ani.setterAux_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Ani.lean:435:0: 'PriorArt.Ani.binaryBasisCount_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Ani.lean:436:0: 'PriorArt.Ani.binaryBasisCount_both' depends on axioms: [propext, Quot.sound]
+info: Ani.lean:438:0: 'PriorArt.Ani.setChain_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Ani.lean:439:0: 'PriorArt.Ani.readChain_correct' depends on axioms: [propext, Quot.sound]
+info: Ani.lean:440:0: 'PriorArt.Ani.setBank_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Ani.lean:441:0: 'PriorArt.Ani.compiler_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Ani.lean:442:0: 'PriorArt.Ani.compiler_sequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Ani.lean:443:0: 'PriorArt.Ani.readerBits_exact' depends on axioms: [propext]
+ℹ [7/10] Built Pitt (2.3s)
+info: Pitt.lean:577:0: 'PriorArt.Pitt.visit_twice' does not depend on any axioms
+info: Pitt.lean:578:0: 'PriorArt.Pitt.read_contract' does not depend on any axioms
+info: Pitt.lean:579:0: 'PriorArt.Pitt.write_contract' does not depend on any axioms
+info: Pitt.lean:580:0: 'PriorArt.Pitt.cut_restoration' does not depend on any axioms
+info: Pitt.lean:581:0: 'PriorArt.Pitt.destructiveScan_branch' depends on axioms: [propext, Quot.sound]
+info: Pitt.lean:582:0: 'PriorArt.Pitt.destructive_rewrite_contract' depends on axioms: [propext, Quot.sound]
+info: Pitt.lean:583:0: 'PriorArt.Pitt.pair_correct' depends on axioms: [propext, Quot.sound]
+info: Pitt.lean:584:0: 'PriorArt.Pitt.pair_halts' depends on axioms: [propext, Quot.sound]
+info: Pitt.lean:585:0: 'PriorArt.Pitt.pair_boundary_left' depends on axioms: [propext, Quot.sound]
+info: Pitt.lean:586:0: 'PriorArt.Pitt.pair_capacity' depends on axioms: [propext, Quot.sound]
+info: Pitt.lean:587:0: 'PriorArt.Pitt.finite_prefix' depends on axioms: [propext, Quot.sound]
+info: Pitt.lean:588:0: 'PriorArt.Pitt.every_finite_run' depends on axioms: [propext, Quot.sound]
+info: Pitt.lean:589:0: 'PriorArt.Pitt.compiled_pair_correct' depends on axioms: [propext, Quot.sound]
+info: Pitt.lean:590:0: 'PriorArt.Pitt.ladder_delivery' depends on axioms: [propext, Quot.sound]
+ℹ [8/10] Built Basis (955ms)
+info: Basis.lean:135:0: 'PriorArt.Basis.pair_network_step' depends on axioms: [propext, Quot.sound]
+info: Basis.lean:136:0: 'PriorArt.Basis.double_to_sl' does not depend on any axioms
+info: Basis.lean:137:0: 'PriorArt.Basis.sl_to_double' depends on axioms: [propext, Quot.sound]
+info: Basis.lean:138:0: 'PriorArt.Basis.cut_pair' does not depend on any axioms
+ℹ [9/10] Built Normalize (891ms)
+info: Normalize.lean:168:0: 'PriorArt.Normalize.AniStyle.edge_firstExit' depends on axioms: [propext, Quot.sound]
+info: Normalize.lean:169:0: 'PriorArt.Normalize.UMCStyle.mergedPayload_firstExit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Normalize.lean:170:0: 'PriorArt.Normalize.BickfordStyle.ring_firstExit' depends on axioms: [propext, Quot.sound]
+info: Normalize.lean:171:0: 'PriorArt.Normalize.PittStyle.read_firstExit' depends on axioms: [propext, Quot.sound]
+Build completed successfully (10 jobs).

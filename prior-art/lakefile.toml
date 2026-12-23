@@ -1,0 +1,13 @@
+name = "UMCPriorArt"
+version = "0.1.0"
+defaultTargets = ["UMCPriorArt"]
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "UMCPriorArt"
+roots = ["Common", "Network", "Basis", "Bickford", "Pitt", "Ani", "Normalize"]
+
+[[lean_lib]]
+name = "UMCExisting"
+srcDir = "../research/shared-toggle/lean/fig12-15"
+roots = ["MergedPayload"]
