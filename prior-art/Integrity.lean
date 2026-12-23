@@ -14,6 +14,7 @@ import ChungCompatibility
 import ChungSeparation
 import ChungTerminatingSeparation
 import GoalTerminalization
+import BoundaryWrapper
 import Progress
 import FiniteResidual
 import ExecutableHiding
@@ -138,4 +139,14 @@ run_cmd (checkDependencies ``PriorArt.GoalTerminalization.bounded_reach_iff
    ``PriorArt.Network.advance, ``PriorArt.Common.run])
 run_cmd (checkDependencies ``PriorArt.GoalTerminalization.class_bounded_reach_iff
   [``PriorArt.GoalTerminalization.bounded_reach_iff, ``PriorArt.DirectedQuotient.fromClasses])
+run_cmd (checkDependencies ``PriorArt.BoundaryInsulation.insulated_ordinary_iff
+  [``PriorArt.ChungCompatibility.ordinary_quotient_tagged,
+   ``PriorArt.ChungCompatibility.contraction_blocks,
+   ``PriorArt.DirectedQuotient.class_execution_iff])
+run_cmd (checkDependencies ``PriorArt.BoundaryWrapper.wrapper_language
+  [``PriorArt.BoundaryInsulation.insulated_ordinary_iff,
+   ``PriorArt.BoundaryWrapper.wrapped_run, ``PriorArt.Network.advance])
+run_cmd (checkDependencies ``PriorArt.BoundaryWrapper.Regression.separation_removed
+  [``PriorArt.BoundaryWrapper.wrapper_language,
+   ``PriorArt.ChungTerminatingSeparation.hidden_cross_equal])
 end PriorArtIntegrity
