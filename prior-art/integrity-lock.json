@@ -118,8 +118,9 @@
     "DirectedWiring.lean": "ae9a68e78a8b574329eb880b7f0c32afe3809bc08288bb06c3c21212cbf1138d",
     "ExportCertificates.lean": "c5ada12152e47207e8fda5fef90be5703e2159bdbdf95f6c6119c43738eef57d",
     "ExternalCertificates.lean": "fde364cbba6c8031ecf6e3d5c926a0170e513e6b29f9f5c7fe39bf9126fe8d65",
+    "FiniteResidual.lean": "c4b3c3cf54ba1a294290b1c0686c29a581ebb9a9c24fa4ed41b34fbb7a1488d5",
     "IOLanguage.lean": "a1cd468ee7a27d9f335d875f9a17cec7f4d93d1b41b825616bc59287bd838734",
-    "Integrity.lean": "f3b417480dfc63961b6175c8404553992b9db9490d35587fcc8ab7d47eab975e",
+    "Integrity.lean": "fd4588b6244703597b8877d7349e3f0b2584eb632cb8bf856211d2d42cd4c274",
     "Interop.lean": "9b937ed5ddb86de871b40c617b457794aea70000258664cdd86e7127155033a8",
     "InteropExamples.lean": "494d80dfbb51fbc2642b95fee5a341f852d39a27e944e0cc500cbab64c599b8d",
     "LanguageTensor.lean": "5b9cb815efa91c2a7dd77171ee5b6b0214c15843d03d85e7ce131424fe305afa",
@@ -131,6 +132,7 @@
     "PittMemoryFamily.lean": "a5a09868aa9c775f9118549883cfcadb0cafa671a1fdd9fa6255e353e15e9fc1",
     "PittObservable.lean": "814a0ecf5b4d3fadc2f64c36172a37c0eea2183bd090979efcc37e5db8353018",
     "PittRefinement.lean": "de917d1a07a555f8162138f24d29f160f8218bed5562aa7b1bf7e2c08d2c4e42",
+    "Progress.lean": "0866a8a08b1fd2b29aa2a05ac8acc722b3b3bb1c14140b2da4b9c0b6f925540f",
     "ResourceComparison.lean": "880b3d3a6a29f086fc9c1d1cf11c919a71a10907d8bd62bfd47734c21b444326",
     "Schema.lean": "363e83cc7b44ec37314f55b3203a3a1b17f3df49c0a28ec8427d81abffca43b2",
     "Substitution.lean": "18ff229bef5fe551659e957f0af2f2030081b808400e545af23ec80c6c4e8bca",
@@ -140,12 +142,12 @@
     "certificates/cut.json": "aac17f35d4b442ed5c9a5e0d721f8935f5a7d843d40f74eb741602ab755e3fef",
     "certificates/pitt.json": "0d44e5480a56f0b96fe017390a2bb8053a53e6a7738bcbd522b0693a97c853af",
     "certificates/umc.json": "b3ce4c927deeaf1af0f93ed0f5dc26d4be289eac7c13a0324e1e142088e66586",
-    "lakefile.toml": "d9ec0d09e099f88bb98cbd4de9d88730a363a4a1eb511edef5396f8bc9c7c343",
+    "lakefile.toml": "65cd8ff5a75f880d0fb63381115145ba6f0e3a80b454419d934df34cea7c6102",
     "lean-toolchain": "42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434",
     "vendor/UniversalityDB/ComputationalMachine.lean": "a824b63aa185bba21c7d97d3fbd49da1bf5c8c2cefbb62256e7aa728111e185c",
     "vendor/UniversalityDB/LICENSE": "a7bd11ed8e66d729ce6872eba23d96974a22c255c2f91b8c3f1e99c279b8d3f8",
     "vendor/UniversalityDB/SimulationEncoding.lean": "e1440825c13bcea7ffaf0dbbab7b1d26f51e07cb1eb93a5e75562ed721ed68d4",
-    "verify_integrity.py": "76a7e9ec1c334658ed337f011b2a4194bf32d82a0117b04e813513bb3d2b5c46"
+    "verify_integrity.py": "2820d44ba63f4920a72a28e78ce2fc82c2466df2423a525cbde4e94fd475b761"
   },
   "source_baseline": "cce7444f7fce8667a2c855fae7546d946aca5c20"
 }

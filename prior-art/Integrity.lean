@@ -10,6 +10,8 @@ import UMCObservable
 import DirectedTensor
 import LanguageTensor
 import DirectedQuotient
+import Progress
+import FiniteResidual
 import DirectObservable
 import ResourceComparison
 import DirectedGizmos
@@ -100,4 +102,9 @@ run_cmd (checkDependencies ``PriorArt.ResourceComparison.Flat.translatedBoard_co
 run_cmd (checkDependencies ``PriorArt.DirectedQuotient.class_execution_iff
   [``PriorArt.LanguageTensor.public_language_iff, ``PriorArt.DirectedQuotient.class_public_iff,
    ``PriorArt.Network.advance])
+run_cmd (checkDependencies ``PriorArt.Progress.scan_classifies
+  [``PriorArt.Progress.scan_valid, ``PriorArt.Progress.bounded_lasso,
+   ``PriorArt.Progress.lasso_diverges])
+run_cmd (checkDependencies ``PriorArt.FiniteResidual.finite_residual_iff
+  [``PriorArt.FiniteResidual.finite_realizes, ``PriorArt.FiniteResidual.finite_component_bound])
 end PriorArtIntegrity

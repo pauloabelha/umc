@@ -62,10 +62,8 @@ than declaring the question solved.
 - Map the exact Ani I/O model into this algebra with total transition
   assumptions and distinct public ports stated. Explain where the
   partial composite cannot satisfy totality (e.g. internal cycle).
-- Give at least one separation counterexample from unrestricted gizmos,
-  and characterize which admissible simulations preserve determinism
-  and success. A stronger progress-sensitive semantics must distinguish
-  blocked, divergent, capacity-depleted and completed outcomes explicitly.
+- **Checked supporting results:** Progress.lean proves exact completion/blockage/divergence trichotomy; finite reachability cover provides bounded classification and checkable lasso, never a halting oracle. Distinct exposed labels (halt, capacity, faults) remain external interpretations. FiniteResidual.lean characterizes finite realizability by distinct reachable residuals, includes certified executable table and exact two-state toggle. Neither finite-state residual equivalence nor arbitrary synthesis is assumed decidable.
+- Close actual unrestricted gizmo embedding and strict public projection; distinguish genuine state-changing projected self-loops from inert stutters.
 - Independent critical review against Chung, Katis et al., Mathlib,
   CompCert and UniversalityDB. Novelty is not established merely because
   a Lean formulation is new to this repository.
