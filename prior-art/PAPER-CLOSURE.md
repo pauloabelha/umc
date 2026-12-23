@@ -48,8 +48,7 @@ equivalence, certified native-substitution theorem with no-exit condition,
 and external boundary behavior preservation. No unrestricted location
 quotient or self-loop insertion is quietly added.
 
-The December 2026 [Gadgets and Gizmos, §6.2](https://arxiv.org/html/2612.10147v1#S6.SS2)
-preprint poses deterministic I/O as a future formalism question. The
+The 2021 [Hendrickson thesis, §7.3](https://erikdemaine.org/theses/dhendricksonM.pdf) and expanded December 2026 [Gadgets and Gizmos, §6.2](https://arxiv.org/html/2612.10147v1#S6.SS2) pose deterministic I/O as a future formalism question. The
 existing literature already includes abstract feedback, first exit,
 generic machine simulations, and universal switching gadgets. Our
 restricted results are potentially relevant, but the burden is a precise
@@ -63,7 +62,8 @@ than declaring the question solved.
   assumptions and distinct public ports stated. Explain where the
   partial composite cannot satisfy totality (e.g. internal cycle).
 - **Checked supporting results:** Progress.lean proves exact completion/blockage/divergence trichotomy; finite reachability cover provides bounded classification and checkable lasso, never a halting oracle. Distinct exposed labels (halt, capacity, faults) remain external interpretations. FiniteResidual.lean characterizes finite realizability by distinct reachable residuals, includes certified executable table and exact two-state toggle. Neither finite-state residual equivalence nor arbitrary synthesis is assumed decidable.
-- Close actual unrestricted gizmo embedding and strict public projection; distinguish genuine state-changing projected self-loops from inert stutters.
+- **Checked:** ChungCompatibility.quotient_projection proves actual original gizmo tensor and quotient after embedding with inert self-loops, restricted to strict public input→terminal histories, agrees exactly with directed operational execution for at-most-one-inlet equivalence classes. Genuine state-changing projected self-loops are retained. Not equality of unrestricted whole language or preservation of all goal, deadlock, energy or timing conventions. Internal re-entry into an exposed input is allowed; not the stronger original basis condition.
+- **Checked:** ExecutableHiding.finite_hidden_eq makes classical hiding executable by a finite cover of complete configurations and the actual primitive step. No oracle or bounded check presented as general halting.
 - Independent critical review against Chung, Katis et al., Mathlib,
   CompCert and UniversalityDB. Novelty is not established merely because
   a Lean formulation is new to this repository.
@@ -92,9 +92,7 @@ better compiler in every basis.
   report theoretical bounds apart from collision/mechanical evidence.
 - Choose at least one source program family, rather than overfitting one
   unary example. Predeclare state/symbol arity, tape use and stop convention.
-- A genuine improvement theorem (e.g. stronger upper bound for a specific
-  published construction or lower bound in a delimited model) would be
-  stronger than a table of unrelated event counts.
+- **Checked parametric comparison:** ResourceBounds.lean proves exact ordinary/halt-preserving local crossing costs and aggregate profile formulas. S/L literal Bickford: changed 18n+16, unchanged/halts 36n+32; UMC Direct at state index q: 25+20q and 60+40q. Strict UMC dominance fails at some states for n≥6 and n≥4 respectively; actual native witnesses checked. Renumbering states affects UMC crossings. This is a delimited comparison, not a general lower bound.
 
 ## Track 4 — Mechanical evidence, a separate gate
 
@@ -117,8 +115,7 @@ lemmas, worked examples, and transparent limits. A scientific paper's
 main contribution and prior-art relationship should be evident from its
 abstract. Use original phrasing; do not imitate authors' prose verbatim.
 
-Prepare the paper around the strongest independently verified theorem
-rather than an encyclopedia of old gates:
+A first scientific manuscript is drafted in PAPER-DRAFT.md; it is not submission-ready until independently reviewed. Three vector proof figures show native bases, directed contraction and shared checkpoints. Prepare the paper around the strongest independently verified theorem rather than an encyclopedia of old gates:
 
 1. Problem and precisely scoped contribution.
 2. Directed I/O language and wiring definitions; concrete motivating figure.

@@ -28,11 +28,15 @@ EXPECTED = {
     "PriorArt.DirectedTensor.tensor_language",
     "PriorArt.LanguageTensor.public_language_iff",
     "PriorArt.DirectedQuotient.class_execution_iff",
+    "PriorArt.ChungCompatibility.quotient_projection",
     "PriorArt.Progress.scan_classifies",
     "PriorArt.FiniteResidual.finite_residual_iff",
+    "PriorArt.ExecutableHiding.finite_hidden_eq",
     "PriorArt.DirectObservable.original_universality",
     "PriorArt.ResourceComparison.pair_context_iff",
     "PriorArt.ResourceComparison.Flat.translatedBoard_contract",
+    "PriorArt.ResourceBounds.bick_local_exact",
+    "PriorArt.ResourceBounds.umc_local_exact",
 }
 
 def main() -> None:

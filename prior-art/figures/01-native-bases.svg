@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="740" viewBox="0 0 1200 740" role="img" aria-labelledby="title desc"><title id="title">Native switch and line, double switch, and mutual translations</title><desc id="desc">A switch-line site branches and complements at S and only complements at L. A double switch branches on either mouth. One double switch realizes switch-line by merging B outputs; two cross-wired switch-line sites realize the double with equal state at boundaries.</desc><defs>
+<marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4.5L0 9Z" fill="#233733"/></marker>
+<marker id="green" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4.5L0 9Z" fill="#316f60"/></marker>
+<marker id="gold" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4.5L0 9Z" fill="#a66c3c"/></marker>
+<marker id="muted" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4.5L0 9Z" fill="#61726c"/></marker>
+</defs>
+<rect x="0" y="0" width="1200" height="740" rx="0" fill="#fbfaf7" stroke="none" stroke-width="1.3"/>
+<text x="30" y="33" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="600" text-anchor="start" fill="#316f60">FIGURE 1  /  NATIVE VOCABULARY</text>
+<text x="30" y="70" font-family="DejaVu Sans, sans-serif" font-size="31" font-weight="600" text-anchor="start" fill="#233733">One retained bit; two possible entrances</text>
+<text x="30" y="98" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#61726c">Abstract port diagrams. Solid arrows denote directed traversal, not hardware geometry.</text>
+<polyline points="400,123 400,687" fill="none" stroke="#c8d1cb" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="790,123 790,687" fill="none" stroke="#c8d1cb" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="42" cy="143" r="12" fill="#316f60" stroke="none" stroke-width="1.5"/>
+<text x="42" y="148" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="600" text-anchor="middle" fill="white">a</text>
+<text x="64" y="150" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="600" text-anchor="start" fill="#233733">Switch/line (S/L)</text>
+<rect x="96" y="189" width="211" height="212" rx="10" fill="#eaf2ee" stroke="#316f60" stroke-width="1.3"/>
+<text x="201" y="214" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#61726c">shared state</text>
+<rect x="159" y="231" width="84" height="36" rx="6" fill="#eaf2ee" stroke="#316f60" stroke-width="1.3"/>
+<text x="201" y="255" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#316f60">b</text>
+<text x="201" y="288" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600" text-anchor="middle" fill="#316f60">flip on every visit</text>
+<polyline points="36,319 96,319" fill="none" stroke="#233733" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="38" y="311" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="600" text-anchor="start" fill="#233733">S</text>
+<polyline points="36,370 96,370" fill="none" stroke="#233733" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="38" y="362" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="600" text-anchor="start" fill="#233733">L</text>
+<polyline points="307,312 370,312" fill="none" stroke="#233733" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="367" y="304" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600" text-anchor="end" fill="#233733">S₀</text>
+<polyline points="307,340 370,340" fill="none" stroke="#233733" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="367" y="332" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600" text-anchor="end" fill="#233733">S₁</text>
+<polyline points="307,370 370,370" fill="none" stroke="#233733" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="367" y="362" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600" text-anchor="end" fill="#233733">L′</text>
+<text x="118" y="323" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#233733">S: expose old b</text>
+<text x="118" y="375" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#233733">L: hide old b</text>
+<text x="39" y="439" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600" text-anchor="start" fill="#61726c">Input</text>
+<text x="148" y="439" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600" text-anchor="start" fill="#61726c">Output</text>
+<text x="265" y="439" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600" text-anchor="start" fill="#61726c">New state</text>
+<polyline points="35,450 369,450" fill="none" stroke="#c8d1cb" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="50" y="478" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="600" text-anchor="start" fill="#233733">S</text>
+<text x="157" y="478" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="600" text-anchor="start" fill="#233733">S(b)</text>
+<text x="277" y="478" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="600" text-anchor="start" fill="#316f60">¬b</text>
+<text x="50" y="508" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="600" text-anchor="start" fill="#233733">L</text>
+<text x="157" y="508" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="600" text-anchor="start" fill="#233733">L′</text>
+<text x="277" y="508" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="600" text-anchor="start" fill="#316f60">¬b</text>
+<text x="35" y="561" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#61726c">Old b chooses the S outlet.</text>
+<text x="35" y="585" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#61726c">Both mouths change the same bit.</text>
+<circle cx="432" cy="143" r="12" fill="#316f60" stroke="none" stroke-width="1.5"/>
+<text x="432" y="148" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="600" text-anchor="middle" fill="white">b</text>
+<text x="454" y="150" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="600" text-anchor="start" fill="#233733">Double switch</text>
+<rect x="487" y="189" width="207" height="212" rx="8" fill="#eaf2ee" stroke="#316f60" stroke-width="1.3"/>
+<text x="590" y="214" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#61726c">shared state</text>
+<rect x="548" y="231" width="84" height="36" rx="6" fill="#eaf2ee" stroke="#316f60" stroke-width="1.3"/>
+<text x="590" y="255" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#316f60">b</text>
+<text x="590" y="288" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600" text-anchor="middle" fill="#316f60">either mouth flips</text>
+<polyline points="427,319 487,319" fill="none" stroke="#233733" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="429" y="311" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="600" text-anchor="start" fill="#233733">A</text>
+<polyline points="427,370 487,370" fill="none" stroke="#233733" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="429" y="362" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="600" text-anchor="start" fill="#233733">B</text>
+<polyline points="694,309 760,309" fill="none" stroke="#233733" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="756" y="302" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600" text-anchor="end" fill="#233733">A₀</text>
+<polyline points="694,337 760,337" fill="none" stroke="#233733" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="756" y="330" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600" text-anchor="end" fill="#233733">A₁</text>
+<polyline points="694,365 760,365" fill="none" stroke="#233733" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="756" y="358" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600" text-anchor="end" fill="#233733">B₀</text>
+<polyline points="694,393 760,393" fill="none" stroke="#233733" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="756" y="386" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600" text-anchor="end" fill="#233733">B₁</text>
+<text x="510" y="323" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#233733">A: expose old b</text>
+<text x="510" y="375" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#233733">B: expose old b</text>
+<text x="427" y="439" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600" text-anchor="start" fill="#61726c">Input</text>
+<text x="535" y="439" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600" text-anchor="start" fill="#61726c">Output</text>
+<text x="654" y="439" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600" text-anchor="start" fill="#61726c">New state</text>
+<polyline points="425,450 760,450" fill="none" stroke="#c8d1cb" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="439" y="478" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="600" text-anchor="start" fill="#233733">A</text>
+<text x="543" y="478" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="600" text-anchor="start" fill="#233733">A(b)</text>
+<text x="668" y="478" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="600" text-anchor="start" fill="#316f60">¬b</text>
+<text x="439" y="508" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="600" text-anchor="start" fill="#233733">B</text>
+<text x="543" y="508" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="600" text-anchor="start" fill="#233733">B(b)</text>
+<text x="668" y="508" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="600" text-anchor="start" fill="#316f60">¬b</text>
+<text x="427" y="551" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="600" text-anchor="start" fill="#233733">Double → S/L: merge B outputs.</text>
+<polyline points="440,579 538,579 581,605 698,605" fill="none" stroke="#316f60" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)"/>
+<polyline points="440,631 538,631 581,605" fill="none" stroke="#316f60" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="581" cy="605" r="4" fill="#316f60" stroke="#316f60" stroke-width="1.5"/>
+<text x="443" y="570" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#233733">B₀</text>
+<text x="443" y="651" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#233733">B₁</text>
+<text x="711" y="611" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="600" text-anchor="start" fill="#316f60">L′</text>
+<circle cx="822" cy="143" r="12" fill="#316f60" stroke="none" stroke-width="1.5"/>
+<text x="822" y="148" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="600" text-anchor="middle" fill="white">c</text>
+<text x="844" y="150" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="600" text-anchor="start" fill="#233733">S/L → Double</text>
+<text x="815" y="178" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#61726c">Cross-wire each line into the other switch.</text>
+<rect x="894" y="209" width="206" height="130" rx="8" fill="#eaf2ee" stroke="#316f60" stroke-width="1.3"/>
+<text x="910" y="234" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="600" text-anchor="start" fill="#233733">Site A</text>
+<rect x="953" y="246" width="84" height="36" rx="6" fill="#eaf2ee" stroke="#316f60" stroke-width="1.3"/>
+<text x="995" y="270" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#316f60">a</text>
+<text x="911" y="321" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600" text-anchor="start" fill="#316f60">L′</text>
+<text x="1069" y="321" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600" text-anchor="start" fill="#a66c3c">S</text>
+<polyline points="816,268 894,268" fill="none" stroke="#233733" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="817" y="259" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="600" text-anchor="start" fill="#233733">A</text>
+<polyline points="1100,249 1174,249" fill="none" stroke="#233733" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="1169" y="240" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600" text-anchor="end" fill="#233733">B₀</text>
+<polyline points="1100,280 1174,280" fill="none" stroke="#233733" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="1169" y="300" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600" text-anchor="end" fill="#233733">B₁</text>
+<text x="910" y="288" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600" text-anchor="start" fill="#316f60">L</text>
+<rect x="894" y="422" width="206" height="130" rx="8" fill="#eaf2ee" stroke="#316f60" stroke-width="1.3"/>
+<text x="910" y="535" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="600" text-anchor="start" fill="#233733">Site B</text>
+<rect x="953" y="464" width="84" height="36" rx="6" fill="#eaf2ee" stroke="#316f60" stroke-width="1.3"/>
+<text x="995" y="488" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#316f60">b</text>
+<text x="912" y="444" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600" text-anchor="start" fill="#316f60">S</text>
+<text x="1055" y="444" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600" text-anchor="start" fill="#a66c3c">L′</text>
+<polyline points="816,487 894,487" fill="none" stroke="#233733" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="817" y="478" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="600" text-anchor="start" fill="#233733">B</text>
+<polyline points="1100,472 1174,472" fill="none" stroke="#233733" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="1169" y="463" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600" text-anchor="end" fill="#233733">A₀</text>
+<polyline points="1100,503 1174,503" fill="none" stroke="#233733" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="1169" y="523" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600" text-anchor="end" fill="#233733">A₁</text>
+<text x="910" y="507" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600" text-anchor="start" fill="#a66c3c">L</text>
+<polyline points="927,339 927,422" fill="none" stroke="#316f60" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)"/>
+<polyline points="1070,422 1070,339" fill="none" stroke="#a66c3c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#gold)"/>
+<text x="938" y="381" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="600" text-anchor="start" fill="#316f60">A→B</text>
+<text x="1059" y="381" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="600" text-anchor="end" fill="#a66c3c">B→A</text>
+<text x="816" y="586" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="600" text-anchor="start" fill="#233733">A visit, old bit x:</text>
+<rect x="815" y="597" width="100" height="33" rx="5" fill="#eaf2ee" stroke="none" stroke-width="1.3"/>
+<text x="865.0" y="619" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600" text-anchor="middle" fill="#316f60">(x,x)</text>
+<rect x="937" y="597" width="110" height="33" rx="5" fill="#eaf2ee" stroke="none" stroke-width="1.3"/>
+<text x="992.0" y="619" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600" text-anchor="middle" fill="#316f60">(¬x,x)</text>
+<rect x="1069" y="597" width="106" height="33" rx="5" fill="#eaf2ee" stroke="none" stroke-width="1.3"/>
+<text x="1122.0" y="619" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600" text-anchor="middle" fill="#316f60">(¬x,¬x)</text>
+<polyline points="918,614 934,614" fill="none" stroke="#316f60" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)"/>
+<polyline points="1050,614 1066,614" fill="none" stroke="#316f60" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)"/>
+<text x="816" y="653" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#61726c">Ready</text>
+<text x="937" y="653" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#61726c">Internal</text>
+<text x="1069" y="653" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#61726c">Ready</text>
+<text x="30" y="719" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#61726c">State invariant at double-switch boundaries: a = b. Exactly two S/L crossings per simulated double-switch crossing.</text>
+</svg>

@@ -10,10 +10,13 @@ import UMCObservable
 import DirectedTensor
 import LanguageTensor
 import DirectedQuotient
+import ChungCompatibility
 import Progress
 import FiniteResidual
+import ExecutableHiding
 import DirectObservable
 import ResourceComparison
+import ResourceBounds
 import DirectedGizmos
 import DirectedWiring
 import Substitution
@@ -107,4 +110,16 @@ run_cmd (checkDependencies ``PriorArt.Progress.scan_classifies
    ``PriorArt.Progress.lasso_diverges])
 run_cmd (checkDependencies ``PriorArt.FiniteResidual.finite_residual_iff
   [``PriorArt.FiniteResidual.finite_realizes, ``PriorArt.FiniteResidual.finite_component_bound])
+run_cmd (checkDependencies ``PriorArt.ExecutableHiding.finite_hidden_eq
+  [``PriorArt.ExecutableHiding.finite_cross_iff, ``PriorArt.Progress.scan_classifies,
+   ``PriorArt.DirectedWiring.hidden_iff])
+run_cmd (checkDependencies ``PriorArt.ChungCompatibility.quotient_projection
+  [``PriorArt.ChungCompatibility.ordinary_restricted_execution_iff,
+   ``PriorArt.ChungCompatibility.ordinary_quotient_tagged,
+   ``PriorArt.ChungCompatibility.contraction_blocks,
+   ``PriorArt.DirectedQuotient.class_execution_iff])
+run_cmd (checkDependencies ``PriorArt.ResourceBounds.bick_local_exact
+  [``PriorArt.BickfordRefinement.cell_correct, ``PriorArt.BickfordRefinement.execute])
+run_cmd (checkDependencies ``PriorArt.ResourceBounds.umc_local_exact
+  [``Direct.instruction_exact, ``PriorArt.ResourceBounds.umc_cost_exact])
 end PriorArtIntegrity

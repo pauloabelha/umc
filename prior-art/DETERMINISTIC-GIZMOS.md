@@ -1,5 +1,18 @@
 # Deterministic I/O: a restricted response to the gizmo question
 
+**Later verified results (23 December, subsequent to the original review):**
+`LanguageTensor.public_language_iff`, `DirectedQuotient.class_execution_iff`
+and `ChungCompatibility.quotient_projection` now establish the precise
+directed composition, admissible routing classes, and strict projection
+of the original unrestricted tensor/quotient respectively. The latter
+recovers successful public I/O histories under the unique-inlet condition,
+not the unrestricted whole language. See CHUNG-COMPATIBILITY.md and
+PAPER-CLOSURE.md for exact scope. FiniteResidual and Progress additionally
+prove finite-state realizability and finite-cover progress classification;
+ExecutableHiding proves actual bounded evaluation equals classical hiding
+under a verified cover. The historical proposals below remain useful for
+understanding the original gaps, not as a current checklist.
+
 ## Why the question is relevant
 
 Chung, Demaine, Diomidova, Hendrickson, Hu, Layers, Lynch and Nag,

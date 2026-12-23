@@ -5,7 +5,7 @@ leanOptions = { warningAsError = true }
 
 [[lean_lib]]
 name = "UMCPriorArt"
-roots = ["Common", "Observable", "MemoryFamily", "Interop", "InteropExamples", "Network", "Substitution", "IOLanguage", "DirectedGizmos", "DirectedWiring", "DirectedTensor", "LanguageTensor", "DirectedQuotient", "Progress", "FiniteResidual", "DirectObservable", "ResourceComparison", "Basis", "Bickford", "BickfordRefinement", "BickfordSchema", "BickfordObservable", "BickfordExtension", "BickfordMemoryFamily", "BickfordExample", "Pitt", "PittRefinement", "PittObservable", "PittMemoryFamily", "UMCObservable", "Integrity", "Ani", "Normalize", "Certificate", "CertificateExamples", "CertificateImport", "ExternalCertificates", "Cycle", "Schema", "CompareSources", "CompareHalts"]
+roots = ["Common", "Observable", "MemoryFamily", "Interop", "InteropExamples", "Network", "Substitution", "IOLanguage", "DirectedGizmos", "DirectedWiring", "DirectedTensor", "LanguageTensor", "DirectedQuotient", "ChungCompatibility", "Progress", "FiniteResidual", "ExecutableHiding", "DirectObservable", "ResourceComparison", "ResourceBounds", "Basis", "Bickford", "BickfordRefinement", "BickfordSchema", "BickfordObservable", "BickfordExtension", "BickfordMemoryFamily", "BickfordExample", "Pitt", "PittRefinement", "PittObservable", "PittMemoryFamily", "UMCObservable", "Integrity", "Ani", "Normalize", "Certificate", "CertificateExamples", "CertificateImport", "ExternalCertificates", "Cycle", "Schema", "CompareSources", "CompareHalts"]
 
 [[lean_lib]]
 name = "UMCExisting"
