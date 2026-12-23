@@ -1,0 +1,1062 @@
+\section{Introduction}
+\label{sec:intro}
+
+Consider a marble run with just one circulating marble. At a switch it
+can take one of two tracks, and in passing it can change the orientation
+of the switch. Suppose the tracks meet again. Where has the information
+about the earlier branch gone? If it matters to the rest of the
+computation, some mechanism must have retained it. The marble itself
+need carry no label. Its current position and the states of the switches
+are sufficient to determine its next move.
+
+This observation motivates two questions about directed switching
+networks. First, when does the behavior of a collection of parts
+determine the behavior of the assembly, without knowing the parts'
+internal state representations? Second, if we replace one part by an
+assembly of smaller parts which has the advertised behavior, does the
+replacement still work when we connect an output back to an input?
+
+The distinction between a complete traversal and one that is still
+underway is essential, even in a machine that never gets stuck.
+Imagine two parts with entrances $i,j$. At $i$ both eventually reset
+their retained bit and leave by the same exit; at $j$ both read the
+bit and leave. One part temporarily sets the bit while returning
+through $i$, whereas the other resets it immediately. Their completed
+input-output behavior is identical. But an unrestricted navigator
+that may interrupt the first traversal at its internal return and
+start a second at $j$ can distinguish them. A calculus of completed
+traversals must not assign that navigator's power to the marble.
+
+There is a natural mathematical setting for this difficulty. Ani et
+al.~\cite{ani} study input/output gadgets whose connections can force
+the next entrance. The more general theory of gizmos of Chung et
+al.~\cite{chung} assigns languages of traversal sequences to devices,
+and composes these by a tensor, a quotient of locations and a
+restriction to exposed locations. The deterministic input/output
+specialization was posed as a direction for further work in
+Hendrickson's thesis~\cite[\S7.3]{hendrickson} and is retained in
+Chung et al.~\cite[\S6.2]{chung}. The issue is not simply that
+deterministic transitions have a unique output; a quotient can identify
+a genuine state-changing visit with a stuttering traversal.
+
+\medskip\noindent\textbf{Results.}\enspace
+We characterize initialized partial deterministic input/output behavior
+by functional prefix languages. We then prove that their composition
+by local history projection and directed route contraction exactly
+describes single-token execution. Our main compatibility result
+(Theorem~\ref{thm:projection}) is that the ordinary gizmo tensor and
+quotient recover this same language upon restriction to strict
+exposed-input-to-terminal histories, provided that each connection
+class contains at most one inlet. The terminating counterexample
+(Theorem~\ref{thm:separation}) shows why the restriction is necessary,
+even when every local transition is total and every call finishes in at most two visits. In particular, equality of strict
+completed behavior is not equality of the unrestricted quotient
+languages.
+
+For replacing parts by native implementations we establish a
+complementary first-exit substitution theorem
+(Theorem~\ref{thm:substitution}). Its forward and reverse directions
+require that the next advertised exit actually occurs, that no
+premature exit occurs, and that undefined crossings have no successful
+native exit. A bounded realization composes through arbitrary fixed
+directed wiring, including feedback.
+
+We exercise these ideas on three marble-computation designs: an
+independent reconstruction in the double-switch vocabulary of
+Bickford~\cite{bickford}, the query/compute mechanism of Pitt's
+Turing Tumble machine~\cite{pitt}, and a shared-bit switch/line
+(S/L) computer. The two switch primitives simulate one another by
+very small assemblies (Figure~\ref{fig:bases}); the choice of
+primitive changes which of two concrete tape-cell designs has the
+smaller literal footprint. Even in a common S/L basis, the smaller
+design is not always cheaper to traverse. We prove exact local
+costs explaining this discrepancy and compare the same terminating
+source program in the three designs.
+
+The definitions, principal theorems, native refinement obligations
+and selected concrete executions are checked in Lean. Our contribution
+is not the first universal marble computer, nor a new general
+gizmo tensor or feedback calculus. The contribution is a directed
+compatibility and certification discipline with a precise
+counterexample and matched native constructions. All the models here
+are ideal transition systems, not validated physical assemblies.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\linewidth]{../figures/01-native-bases.pdf}
+\caption{One retained bit, two possible entrances. In an S/L site only
+the switch entrance reports the old bit; the line changes it without
+branching. A double switch reports it from either entrance. Merge the
+two outputs of one double-switch mouth to obtain an S/L site; use two
+cross-wired S/L sites with agreeing bits to obtain a double switch.
+Neither translation asserts mechanical equivalence or optimality.}
+\label{fig:bases}
+\end{figure}
+
+\section{Directed histories and their composition}
+\label{sec:directed}
+
+\subsection{The local model}
+
+A component consists of a retained state set $S$, input and output sets
+$I,O$, and a partial function
+\[
+  \delta:S\times I\rightharpoonup O\times S.
+\]
+Input and output ports are tagged distinctly. A crossing
+$\delta(s,i)=(o,t)$ updates the local state from $s$ to $t$ and leaves
+through $o$. An undefined crossing advertises no completed traversal.
+It need not be implemented by a dead end: a native implementation could
+instead run forever.
+
+Write $s\xrightarrow{h}_{\delta}t$ if the finite history
+$h\in(I\times O)^*$ is a sequence of crossings from $s$ to $t$.
+For example, $s\xrightarrow{\epsilon}_{\delta}s$, and
+$s\xrightarrow{(i,o)h}_{\delta}t$ exactly when there is a state $u$
+such that $\delta(s,i)=(o,u)$ and
+$u\xrightarrow{h}_{\delta}t$. The initialized language is
+$L_s=\{h:\exists t,\ s\xrightarrow{h}_{\delta}t\}$.
+A language $L$ over $I\times O$ is \emph{functional} if
+\begin{enumerate}
+\item $\epsilon\in L$;
+\item $xy\in L$ implies $x\in L$;
+\item $h(i,o),h(i,o')\in L$ implies $o=o'$.
+\end{enumerate}
+Functionality is imposed at every history, not just on the first
+output.
+
+\begin{lemma}[Behavioral representation]\label{lem:representation}
+Initialized deterministic partial components induce functional
+languages. Conversely every functional language has an initialized
+partial component realization. If
+$s\xrightarrow{h}_{\delta}t$, then $h^{-1}L_s=L_t$, where
+$h^{-1}L=\{x:hx\in L\}$.
+\end{lemma}
+\begin{proof}
+The empty history and prefix properties follow from the trace
+definition. By induction on length, any particular legal history
+has a unique resulting state. At that state a fixed input cannot
+give two different outputs. Conversely let legal histories be
+states, initially $\epsilon$, and define
+$\delta(h,i)=(o,h(i,o))$ precisely when $h(i,o)\in L$. The
+unique-output property makes this a well-defined partial function.
+Each executed history is now its own resulting state, which proves
+language equality in both directions by induction. Splitting a
+trace at $h$ and using uniqueness of the intermediate state
+gives the residual identity.
+\end{proof}
+
+The converse is a representation theorem, not an effective
+algorithm for an arbitrary language predicate. Its states may be
+infinite and the unique output may be hard or impossible to compute.
+
+\begin{proposition}[Finite realization]\label{prop:finite}
+A functional initialized directed language has a realization with
+at most $n$ states if and only if the distinct residual languages
+$h^{-1}L$ for legal histories $h$ admit an injection into
+$\{0,\ldots,n-1\}$.
+\end{proposition}
+\begin{proof}
+In a finite realization, Lemma~\ref{lem:representation} identifies
+every reachable residual with the behavior of a reachable retained
+state. Choose one representative state for each distinct residual;
+no two chosen states can coincide. Conversely use the extensional
+residuals as states, initially $L$. At residual $M$, the transition
+for $i$ exists iff $(i,o)\in M$ for some $o$, and then returns
+$o$ and residual $(i,o)^{-1}M$. Functionality gives uniqueness,
+and the induction used for legal histories in
+Lemma~\ref{lem:representation} gives the language. Transport those
+states into the numbered state set by the injection and leave
+unused states undefined.
+\end{proof}
+
+This is the residual-language characterization for the strict
+input/output grammar. We do not claim a new theorem about general
+regular languages or an algorithm for discovering finite residuals.
+
+\subsection{A wired network}
+
+Let $J$ be a set of sites with decidable equality, with component
+$\delta_j$ at each site $j$. For notation all sites use common
+ambient types $S,I,O$. A store $\sigma:J\to S$ holds their retained
+states. A network can be at an inlet $(j,i)$ or at a terminal label
+$e\in E$. Its wire function is fixed:
+\[
+  w:J\times O\longrightarrow (J\times I)\sqcup E.
+\]
+If $\delta_j(\sigma(j),i)=(o,t)$, the primitive step is
+\[
+   ((j,i),\sigma)\longmapsto (w(j,o),\sigma[j\mapsto t]).
+   \tag{1}\label{eq:step}
+\]
+There is no step if the crossing is undefined or the position is
+terminal. Merges and return wires are allowed. Only the visited
+site is modified. The model treats terminal labels literally:
+a capacity-exhausted terminal is not a successful source halt
+unless a separate observer says so.
+
+An external input map $\eta:P\to J\times I$ names entry
+locations. The \emph{hidden component} $H$ has retained state
+$\sigma$ and ports $P,E$. Its crossing $\delta_H(\sigma,p)=(e,\tau)$
+exists exactly when a finite run of (1) from $(\eta(p),\sigma)$
+reaches $(e,\tau)$. Since (1) is deterministic and terminals stop,
+the exit, final store and length are unique if they exist. In
+general the definition gives a mathematical partial component,
+not a total procedure for finding exits.
+
+\subsection{Composition without retained states}
+
+A tagged visit $(j,i,o)$ records the site visited, the input used
+and the emitted output. For a sequence $x$ of tagged visits,
+$\pi_j(x)$ removes all other sites' events and strips the remaining
+site tags. Given independently initialized languages $L_j$, define
+their language tensor by
+\[
+   T(L,x)\quad\Longleftrightarrow\quad
+   \forall j\in J,\quad\pi_j(x)\in L_j.
+\]
+This allows every legal interleaving of the sites, before giving
+the token a route.
+
+A \emph{route block} from $p$ to $e$ is a nonempty sequence
+$x=v_1\cdots v_k$ of tagged visits whose first inlet is $\eta(p)$,
+whose successor inlet is the wire destination of each nonfinal
+visit, and whose final visit is wired to $e$. A public history $h$
+expands to $x$, written $h\leadsto_{w,\eta}x$, if $x$ is the
+concatenation of one such block per event in $h$. Let
+\begin{align*}
+ \operatorname{Pub}(w,\eta,L)
+ &=\{h:\exists x,\ h\leadsto_{w,\eta}x\land T(L,x)\},\\
+ \operatorname{Stores}(\sigma,\tau,x)
+ &\iff \forall j\in J,\quad
+   \sigma(j)\xrightarrow{\pi_j(x)}_{\delta_j}\tau(j).
+\end{align*}
+The first expression needs only local languages and the forced
+continuations, not a source program or a global state evaluator.
+
+\begin{theorem}[Directed composition]\label{thm:directed}
+Let $L_j$ be the initialized language of site $j$ at state
+$\sigma(j)$. For every public history $h$ and final store $\tau$,
+\[
+  \sigma\xrightarrow{h}_{\delta_H}\tau
+  \quad\Longleftrightarrow\quad
+  \exists x,\ h\leadsto_{w,\eta}x
+       \land\operatorname{Stores}(\sigma,\tau,x).
+  \tag{2}\label{eq:stores}
+\]
+Consequently $L_{H,\sigma}=\operatorname{Pub}(w,\eta,L)$.
+For a route block the length of its witness is exactly the
+number of primitive steps in (1).
+\end{theorem}
+\begin{proof}
+For a tagged visit $v=(j,i,o)$, the store condition on $vx$
+holds iff there is a state $t$ with
+$\delta_j(\sigma(j),i)=(o,t)$ and the store condition on $x$
+holds from $\sigma[j\mapsto t]$ to $\tau$. This follows by
+peeling off the first event of site $j$'s trace; every other
+projection is unchanged.
+
+Suppose a route block satisfies the store condition. The preceding
+lemma gives its first actual step; its prescribed wire destination
+is the next inlet (or the terminal if it is the last visit).
+Induct on the remaining block to obtain exactly the number of
+steps in the block, with the required final store. Conversely,
+each step of a native run has a unique visited site and emitted
+output. Recording these events gives a routed block; the same
+frame lemma reconstructs all local traces by induction.
+For a sequence of blocks, splitting each local trace at the
+corresponding projection of the block boundary yields the
+intermediate store. Concatenating the actual blocks, or recording
+them from the hidden execution, proves (2) by induction on the
+public history.
+
+If a tensor-legal expansion exists, each site has a resulting
+state. Assemble these witnesses into a store to use (2);
+conversely (2) implies tensor legality. This establishes
+language equality. The construction of the store may use
+classical choice for arbitrary site types; every witnessed
+execution still visits only finitely many sites.
+\end{proof}
+
+\begin{corollary}[Contextual congruence]\label{cor:congruence}
+Replacing initialized components by components with the same
+completed language at each site preserves the hidden language
+in every fixed context of this form, including feedback.
+\end{corollary}
+\begin{proof}
+The same local predicates occur in the tensor and the same
+route expansion occurs on the right side of
+Theorem~\ref{thm:directed}. Their conjunction thus has the same
+witnesses in both contexts.
+\end{proof}
+
+No property of the native elapsed time or internal progress
+follows from this congruence. Two equal partial crossings can
+differ in whether they block or fail to terminate.
+
+\section{Strict projection of the ordinary gizmo quotient}
+\label{sec:projection}
+
+The previous theorem uses directed wires. We now compare it to
+the ordinary traversal-language formalism of gizmos~\cite{chung}.
+The starting point is a class of locations, rather than a
+preassigned next port.
+
+\subsection{When does a connection class determine a route?}
+Write each original port as either $(j,\mathrm{in},i)$ or
+$(j,\mathrm{out},o)$. Let $\sim$ be an equivalence relation
+on original ports, and $Q$ its class set. Suppose every class
+contains at most one inlet. Each class containing an inlet
+has that inlet as its continuation; each inlet-free class is
+a distinct terminal label. We denote the latter set of classes
+by $E$. Assigning each output to the continuation of its class,
+or to its own inlet-free class, defines a wire function $w$.
+
+Conversely a fixed wire function gives a class representation
+by assigning each inlet its own destination class and each
+outlet the class named by its wire destination. The used terminal
+labels are represented by inlet-free classes. Thus static wires
+and such class continuations coincide (up to unused labels).
+An outlet-to-next-inlet wire is exactly equality of the two
+port classes followed by the unique inlet continuation.
+Induction on route blocks yields the same expansions in
+either description.
+
+This is the branchless routing restriction in
+Ani et al.~\cite[\S1.2]{ani}. Their deterministic primitive
+gadgets are total and their public port maps use distinct
+ports. Where that special case is meant literally, impose
+totality and injectivity of the entry map accordingly.
+Even with total leaves, the hidden component may be partial:
+a wire back to the same inlet can prevent every external exit.
+
+\subsection{The ordinary product and quotient}
+
+An ordinary gizmo language consists of histories of location
+arcs $(a,b)$, closed under insertion of inert self-loops
+$(a,a)$ and contraction of consecutive arcs $(a,b)(b,c)$
+to $(a,c)$. The ordinary product on disjoint union of locations
+accepts the interleavings whose projected local histories
+are legal. In the quotient, one first maps the endpoints
+of each arc to its class, then closes the resulting language
+under adjacent transitive contraction. We use exactly these
+operations of Chung et al.~\cite[Defs.~3.6--3.12]{chung}.
+
+A raw strict language cannot itself have the self-loop axiom,
+since its events go from a tagged inlet to a tagged outlet
+and never from one original port to itself. To embed it,
+adjoin arbitrarily many original-port stutters, at arbitrary
+positions of a legal sequence of genuine inlet-to-outlet
+events. Denote this ordinary language $\widehat L_j$. The
+original port tags distinguish genuine events from stutters.
+
+The embedding is closed under self-loop insertion by definition,
+is prefix closed because $L_j$ is prefix closed, and is closed
+under adjacent contraction. For the last assertion two
+adjacent genuine local events cannot compose at an original
+port, because the first ends at an outlet and the second
+starts at an inlet. A permitted contraction therefore involves
+a stutter and preserves the sequence of genuine visits.
+
+Let $G_Q$ be the ordinary quotient of the ordinary tensor
+of $\widehat L_j$ by $\sim$. An exposed input $p$ names the
+original inlet $\eta(p)$, and a terminal $e$ is an inlet-free
+class. For a public history $h$ over $P\times E$, let
+$[h]_Q$ be its history of class arcs, mapping each event to the
+class of its named inlet and the specified terminal class.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\linewidth]{../figures/02-directed-contraction.pdf}
+\caption{Why one must preserve the origins of arcs before quotienting.
+Site A's first switch visit projects to $X\to X$ yet changes its bit,
+while a stutter at an original port in class $X$ has no such effect.
+The two genuine A visits and B's line visit give
+$X\to X\to Y\to Z$ and contract to $X\to Z$, ending with
+bits $(0,1)$. The drawing uses ideal switch/line transitions.}
+\label{fig:contraction}
+\end{figure}
+
+\begin{theorem}[Strict quotient projection]\label{thm:projection}
+For any initialized directed component network on a site type
+with decidable equality, whose disjoint tagged ports have connection
+classes containing at most one inlet, with external input names
+as above and terminal labels the inlet-free classes, every finite
+public history $h$ satisfies
+\[
+    [h]_Q\in G_Q
+    \quad\Longleftrightarrow\quad
+    h\in L_{H,\sigma}.
+    \tag{3}\label{eq:projection}
+\]
+Thus the ordinary tensor and quotient, restricted to exposed
+input-to-terminal histories, agree with operational directed
+single-token execution.
+\end{theorem}
+\begin{proof}
+The ordinary tensor accepts exactly the interleavings of
+original tagged visits and stutters whose erased local
+projections belong to $L_j$. Indeed the embedding's
+original-port tags recover whether each arc is a stutter or
+a genuine visit, so the legality condition in the ordinary
+tensor is equivalent to this condition.
+
+First suppose $[h]_Q\in G_Q$. The original sequence of arcs
+can be partitioned into consecutive nonempty blocks, each
+projecting and contracting to one event of $[h]_Q$. One way
+to see this fact (the contraction characterization of
+\cite[Prop.~3.13]{chung}) is to start from singleton blocks
+and merge two adjacent blocks each time their boundary classes
+agree. The merged sequence is composable in class space
+and retains precisely its first and last endpoints. Induct
+on contractions to obtain the partition. Conversely every
+such partition contracts to the stated sequence by successive
+adjacent contractions inside its blocks.
+
+Now erase only the inserted, original inert stutters inside
+each block. Their projected endpoints were equal, so they
+leave adjacency of the remaining genuine visits unchanged.
+A genuine visit whose projection is a class self-loop is
+\emph{not} erased (Figure~\ref{fig:contraction}). At least
+one genuine visit remains: a block consisting only of stutters
+could not go from an inlet's class to an inlet-free class.
+Its first visit therefore enters the unique inlet of its
+first class; after each nonfinal visit the next event has
+the same class as the preceding outlet, and is its unique
+inlet. Its final outlet is in the advertised inlet-free
+class. These are precisely the conditions for a route block.
+The genuine local projections are legal, so the resulting
+expansion is a witness for $\operatorname{Pub}(w,\eta,L)$.
+
+For the reverse direction, choose a directed expansion
+witness from Theorem~\ref{thm:directed}. Use its genuine
+visits, without any extra stutters, as an ordinary tensor
+history: each site's projection is in $L_j$ and hence in
+$\widehat L_j$. Every route block has adjacent endpoints
+in the same classes, so its class projection contracts to
+its advertised pair. Concatenate these contracted blocks
+to obtain $[h]_Q\in G_Q$.
+
+Apply Theorem~\ref{thm:directed} to the equivalence between
+ordinary quotient membership and directed expansion with
+tensor legality.
+\end{proof}
+
+Theorem~\ref{thm:projection} is an affirmative result within
+the directed scope of the question raised in
+\cite[\S7.3]{hendrickson} and \cite[\S6.2]{chung}.
+It uses the ordinary contraction principle already known in
+that literature; it does not claim that principle itself is
+new. It is also consistent with the stricter notion of distinct
+exposed inputs when $\eta$ is injective. A route block may
+revisit an exposed input class internally. Thus the theorem
+does not assume the stronger condition that no intermediate
+public location occurs, as in the basis paths of
+\cite[Def.~5.3]{chung}.
+
+\subsection{Why this is not unrestricted equivalence}
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\linewidth]{../figures/04-terminating-separation.pdf}
+\caption{Both networks implement exactly the same complete calls.
+Only A internally returns to exposed inlet $i$ with the bit set,
+permitting an interrupted ordinary traversal followed by an
+independent query at $j$. The routes are ideal semantic diagrams,
+not mechanical qualification.}
+\label{fig:separation}
+\end{figure}
+
+\begin{theorem}[Separation even with termination]\label{thm:separation}
+There are two finite networks of total local components with
+identical hidden crossing functions for every inlet and retained
+state, such that every public call completes within two visits,
+but their ordinary quotient languages differ.
+\end{theorem}
+\begin{proof}
+Take one site with bit $s\in\{0,1\}$, inlets $i,j$ and
+outputs $\ell,o_0,o_1$. In both networks let the
+wire from $\ell$ return to $i$; the two outputs $o_s$
+are distinct terminals. Both implement
+$\delta(s,j)=(o_s,s)$. At $i$, define
+\[
+\begin{array}{c|cc}
+ &s=0&s=1\\\hline
+ A &(\ell,1)&(o_0,0)\\
+ B &(o_0,0)&(o_0,0)
+\end{array}
+\]
+All local transitions are defined. A call at $i$ always
+exits at $o_0$ and resets the bit to zero (A takes two visits
+from zero, otherwise one); a call at $j$ reads and preserves
+the bit. Thus the complete-call functions agree for all
+states, and all calls terminate in at most two local visits.
+
+Initialize the bit to zero. The ordinary quotient for A
+permits the sequence
+\[
+    ([i],[i])\,([j],[o_1]),
+\]
+because the first genuine $i$ visit is a class self-loop
+that sets the bit and the second visit reads it.
+The same sequence cannot belong to the quotient for B.
+In B every original legal history from bit zero preserves
+zero; no genuine event emits $o_1$. The only original projected
+arcs ending at $[o_1]$ are therefore stutters starting
+there. This property is preserved by adjacent contraction:
+if the second arc ends at $[o_1]$, its start must equal
+$[o_1]$, which forces the first arc also to end there and
+start there. Hence every quotient arc ending at $[o_1]$
+must start there. The advertised second arc from $[j]$
+violates this invariant. The quotient languages differ.
+\end{proof}
+
+The unrestricted history allows the navigator to interrupt a
+return to an exposed inlet before the current call completes,
+then initiate a second traversal. The directed interface has
+intentionally discarded this operation. In particular, the
+first arc of the distinguishing history terminates at an inlet,
+not one of the inlet-free terminal classes allowed in
+Theorem~\ref{thm:projection}. This result does not refute the
+claim about zero-player simulation of total I/O gadgets in
+\cite[\S1.5]{ani}: that claim requires a different definition of
+admissible simulation and mapped locations. We compare completed
+calls and unrestricted ordinary quotient observations, not every
+notion of reachability or interruption in gadget simulation.
+Even the strict completion bound of two does not remove this
+difference.
+
+\section{Certified replacement in a feedback context}
+\label{sec:substitution}
+
+A component's public rule cannot be used as its native executor:
+otherwise even an assembly with a broken route could be made
+to return the advertised output. We give a sufficient contract
+for replacing a public crossing by independently defined local
+microsteps.
+
+Let $g:X\rightharpoonup X$ be a native step on a microstate
+set, with initializer $\operatorname{enter}(i,s)$ and partial
+readout $r:X\rightharpoonup O\times S$. Denote by $g^k(x)$
+the $k$-step partial iteration (all steps must be defined).
+A realization of $\delta$ has the following contract, for a
+uniform finite bound $B$:
+\begin{enumerate}
+\item $r(\operatorname{enter}(i,s))$ is undefined.
+\item If $\delta(s,i)=(o,t)$, there exists $0<k\le B$
+such that $g^k(\operatorname{enter}(i,s))$ exists, has readout
+$(o,t)$, and all earlier readouts are undefined.
+\item If $\delta(s,i)$ is undefined, every reachable
+finite native prefix has undefined readout.
+\end{enumerate}
+
+Contract (2) identifies a first exit rather than merely a
+later correct value. Contract (3) excludes successful exits
+from inputs to which the abstract component offers no response.
+
+For each site's realization, the contextual executor uses
+boundary states (position and retained store), and active
+local states. A boundary arrival dispatches the selected
+realization to its initializer. While active it runs only
+that site's native step, until a defined readout is present.
+It then commits the returned local state and follows the
+fixed wire at the returned output. Dispatch and commit each
+count as one semantic event. The executor never consults
+the specification table; only the contract connects it to
+that table.
+
+\begin{theorem}[Contextual first-exit substitution]\label{thm:substitution}
+For any fixed network of components and realizations satisfying
+the above contract with bound $B$, a specified network execution
+of $n$ steps between boundary configurations lifts to a
+native contextual execution with the same boundaries and length
+at most $(B+2)n$. Conversely every finite native contextual
+execution from a boundary to a boundary is a finite specified
+execution of the network. The native local first exit of
+length $k$ contributes exactly $k+2$ events and modifies only
+its own retained state.
+\end{theorem}
+\begin{proof}
+Dispatch puts the active state at the contract initializer.
+Its certified positive first-exit sequence lifts directly:
+each preceding readout is undefined, so the executor continues
+with the actual native step. The first defined readout commits
+the advertised state and follows the advertised wire.
+No other retained site is changed. This gives the local
+length claim, and concatenation proves the forward direction.
+
+For reflection, induct on the length of a finite contextual
+boundary-to-boundary trace. A zero-length trace gives a
+zero-step specified execution. From a terminal, no positive
+trace can begin. Otherwise its first dispatch selects the
+realization at the current inlet. If the public crossing is
+undefined, contract (3) prohibits any later boundary, hence
+the trace cannot return. If it is defined, contract (2) gives
+a certified first exit. Determinism and absence of a premature
+readout imply that every positive boundary return must pass
+through that exit and commit. Factor the trace there and
+apply induction to the strictly shorter remainder. Each factored
+segment reflects one specified crossing, including its local
+state update and wire. This proves reflection.
+\end{proof}
+
+The bound measures the hierarchical microstep executor; it
+does not identify dispatch or commit with a switch traversal or
+an elapsed time. Combined with Corollary~\ref{cor:congruence}
+the theorem also allows a verified implementation with a
+different retained-state encoding, via equivalence of the
+specified completed languages.
+
+\subsection{Two small bases and a cut}
+
+An S/L site has two entrances $S,L$ and outputs $S_0,S_1,L'$.
+For bit $b$, arrival at $S$ emits $S_b$ and complements $b$;
+arrival at $L$ emits $L'$ and complements $b$. This is the
+deterministic gadget in Ani et al.~\cite[Fig.~3(e)]{ani}.
+A double switch has two branching mouths $A,B$ with outputs
+$A_b,B_b$, each reporting the old bit and complementing it.
+
+Connect two S/L sites $A,B$, initially holding the same bit.
+The line of A goes to the switch of B and conversely
+(Figure~\ref{fig:bases}). Enter the line of A: it writes
+$\bar b$; the switch of B then reads $b$ and writes $\bar b$.
+Use its outward branch as $A_b$. The reverse route realizes
+$B_b$. Both bits agree again, so the contract can be used
+repeatedly. The two primitive crossings form a first exit,
+with the intermediate unequal pair not a ready state.
+Conversely install a merge on the two outputs of one
+double-switch mouth: it gives the blind line with one
+double-switch traversal. These are literal reductions of the
+two bases, not minimum-size results.
+
+A feedback example confirms the role of contract (2). Route
+the old-zero branch back to the same input and the old-one
+branch to a terminal. Starting from zero, one double-switch
+crossing produces one and returns; the next produces zero
+and exits. Its two-site S/L implementation takes four
+primitive S/L crossings, restores both bits, and adds four
+hierarchical dispatch/commit events. There is no earlier
+terminal. Cut an internal line of the pair: the corresponding
+native trace cannot reach the terminal. This is a checked
+negative control, not an output inferred from the abstract
+table after the cut.
+
+\subsection{What a finite execution can certify}
+
+Completed histories do not by themselves determine whether
+an unsuccessful crossing blocks or diverges. For a
+deterministic partial native step from an internal configuration,
+exactly one of the following holds: a positive first exit
+occurs; a finite internal prefix reaches a state with no
+successor; every finite prefix exists and remains internal.
+Classically, consider whether a ready prefix exists and, if
+not, whether a stuck state is reachable. In their joint
+absence induction constructs every further internal step.
+Determinism and the stopping conditions make the three cases
+exclusive.
+
+Given a verified finite cover of all reachable whole
+configurations of size $N$, decidable configuration equality
+and an executable ready test, the trichotomy is decidable
+by scanning $N$ transitions, testing ready states before
+missing successors. If the scan neither exits nor blocks,
+there are $N+1$ internal configurations in the cover.
+Two must coincide; deterministic replay repeats that
+positive segment forever. A checker need only replay the
+prefix and proposed repetition indices, testing the actual
+steps and equality of whole configurations. This yields
+sound lasso certificates and completeness under the
+finite-cover premise. A repeated port with different memory
+or an arbitrary timeout is not such a witness. With a verified
+cover, executing this scan and accepting only an exposed exit
+also gives exactly the hidden partial crossing in
+Section~\ref{sec:directed}. No unbounded halting algorithm
+is implied.
+
+\section{Three marble-computation designs}
+\label{sec:machines}
+
+We use a source simulation to compare machines with different
+native state and control carriers. A refinement relates a
+source configuration to a native ready configuration. Every
+enabled source step must have a positive bounded native
+first exit to a related ready configuration, and a stopped
+source must have no target successor at the corresponding
+ready configuration. Source and target observations agree on
+related states, and actual target observations occur only at
+ready states. Lifting the source steps and factoring native
+paths at these first exits as in
+Theorem~\ref{thm:substitution} proves that a source
+observation is reachable exactly when the same native
+observation is reachable. The target decoder reads the
+actual native state and is not supplied the source answer.
+The bound here is measured in native steps, at that
+particular model's granularity.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\linewidth]{../figures/03-checkpoint-carriers.pdf}
+\caption{Common mathematical obligation, different native carriers.
+Endpoint observation and the absence of an earlier ready state
+are proved together. Lower diagrams summarize the direction of
+control return, not complete netlists or physical transport.
+A local switch crossing, a protocol phase and a marble release
+are not the same unit.}
+\label{fig:carriers}
+\end{figure}
+
+\subsection{A cyclic double-switch tape cell}
+
+Bickford~\cite{bickford} described a marble Turing-machine
+simulation using coupled switches and caller-identifying
+mechanisms. We did not recover the complete original netlist
+and proof. We independently reconstruct a tape-cell ring in
+that vocabulary, so the quantitative claims below apply
+to the reconstructed construction, not to an assertion about
+the precise original machine.
+
+For a binary machine with $n>0$ states, use $3n$ stations per
+cell, each containing a visit marker, a copy of the bit, a
+phase marker and a read helper (four double switches).
+Ready configurations clear all auxiliary marks and have
+agreeing bit copies. There are $n$ state-indexed read mouths
+and $2n$ restoration mouths (one for each state and old bit).
+The first pass complements every copy of the bit and records
+the visit. A second pass clears the visit marks; the return
+to the originating station is distinguished by the marker
+state. The final helper reports the new bit. The proof
+allows cyclic rotations of the same ready ring.
+
+A read from the mouth named by the source state follows the
+branch for the new bit. If it equals the desired write, the
+wire continues to the instructed next cell and state. If
+not, the wire sends the marble to the appropriate restoration
+mouth. The second ring transaction complements the copies
+again; both restoration branches go to the prescribed
+destination. Thus the branch and retained marker carry the
+caller identity, rather than an unimplemented numerical
+return address. The native trace proof establishes both
+pass traversals, clearing of auxiliary state, and the
+agreement of all copies. A ring transaction costs $9n+8$
+double-switch crossings; a cell has $12n$ double-switch sites.
+One transaction writes the complement and two preserve
+the old bit.
+
+A finite row has a separate capacity terminal. Its halt
+observer reads the actual head and decoded ring bits;
+the common halt rail does not retain the preceding source
+state number. We do not reconstruct that number from the
+source run. The local native trace and ready relation prove
+the source refinement for this observation on sufficient
+finite rows.
+
+\subsection{Turing Tumble's query and compute cycle}
+
+Pitt~\cite[\S\S2.2,4--5]{pitt} obtains universality using
+a distinct arrangement. A geared row carries a bit with
+several geared access sites. A read branches by the old
+value and a second encounter restores it. A write uses
+a second encounter precisely when the first leaves the
+wrong bit. Thus read and write can retain their contracts
+without a token label.
+
+The three-hopper construction has one-hot indicators $Q$
+for finite control. Each tape cell stores head marker
+$h$, symbol $S$ and access $p$ geared to the previous cell's
+$h$. A query ball searches for the active head, reads $S$
+without altering it and selects the 0 or 1 computation
+hopper. A computation ball goes through the state-dependent
+control tree, writes the rows in reverse order, enters a
+direction/write line, locates and clears $h$, writes $S$ and
+marks the neighboring cell through $p$ or the next cell.
+The return triggers a new query.
+
+Our native realization checks the destructive state scan,
+reverse writes and Write-0 action bus as gear-row operations.
+Its five ordinary protocol phases are query release,
+query interception, compute release, compute interception
+and next-query return. Each ordinary transition consumes
+two releases from the model supply. A halt detection
+consumes an additional pair and four phases, stopping at
+the control interceptor. The observer reads the halt
+route's $Q$ label, scans the actual head markers and
+decodes the retained symbols. If a move leaves the finite
+board, the prior $Q,S$ writes remain but a valid new
+head is not established; this is capacity failure, not
+source halt.
+
+These are checked ideal native protocol steps, not a
+contact-level model of the ramps, gearing and releases.
+The single-hopper polling arrangement of
+\cite[\S6]{pitt} is a separate construction; the integrated
+polling counter, trigger and timing are not certified here.
+Marble supply counts releases rather than measured energy.
+
+\subsection{A shared S/L-bit computer}
+
+Our third native model is a direct compiler using the S/L
+primitive in Figure~\ref{fig:bases}. At each integer tape
+address, reserve one data site and two ten-site caller-marker
+flags per source state. A marker distinguishes the entry
+and restoration continuations when the token traverses the
+shared data switch. The bit branch reports its old value
+while the switch complements it. If the result already
+equals the desired write, no restoration is needed;
+otherwise a second visit restores that bit. Crucially,
+the caller was marked before the shared read, so merging
+routes has not discarded the continuation. The flags
+are cleared before the next ready configuration.
+
+For a binary transition table with $n$ states the numbered
+footprint is $20n+1$ S/L sites per cell: one data site and
+$2n$ blocks of ten flag sites. Every native primitive
+inlet reachable from a source inlet belongs to this
+footprint; accesses to dormant padding are excluded.
+The exact local instruction trace has
+\begin{align*}
+ \text{changed-bit write:}&\qquad 25+20q,\\
+ \text{unchanged-bit write or halt:}&\qquad 60+40q
+ \tag{4}\label{eq:costdirect}
+\end{align*}
+primitive S/L visits for zero-based source state $q$.
+Ordinary source transitions move left or right by one
+cell; terminal reads preserve the scanned symbol.
+The raw graph refinement reflects the full tape, head,
+and source-state observation at a halt. Its first-exit
+adapters are observational annotations that erase to the
+original graph steps.
+
+There is also a distinct fixed stored-program construction.
+Rather than compiling each binary transition table into
+its tape-cell wiring, it has a uniform line of four-symbol
+cells, each using 1666 S/L sites, with initial port 13 of
+cell zero. The program inscription is on the negative side
+and data starts at zero. The fixed graph is initialized
+from the finite input, not from its predicted execution.
+The existing formal chain through the tag encoding and
+seven-state machine establishes exact halt/output
+equivalence and nontermination. The output encodes the
+tape relative to the final head (including state and
+scanned bit), not arbitrary absolute translation.
+On sufficient finite intervals the decoded output agrees.
+The direct and fixed constructions discharge the common
+observation obligations, but one must not identify their
+wiring, counts, or output conventions.
+
+\subsection{Memory and quantifiers}
+
+A family of finite boards is not a single physically infinite
+machine. Let $\mathrm{need}(a)$ be an extent covering a
+source configuration's head and finite supported tape symbols.
+Assume each target board of extent $r$ has a known initializer
+from the source input and a local native first-exit theorem
+whenever the source transition's two endpoints fit in $r$.
+For any finite source prefix $a_0,\ldots,a_m$, choose $r$
+large enough for the maximum of $\mathrm{need}(a_i)$.
+Induction applies each local theorem so the expected
+native ready checkpoints exist on the initialized finite
+board. This establishes sufficient finite memory for every
+finite run, not a computable prediction of a space bound
+for an arbitrary computation.
+
+Literal extension is a stronger property: embedding a smaller
+board in a larger one preserves the native step whenever
+that step survives the old capacity. Induction on an old
+native trace then gives literal preservation of that trace.
+Increasing capacity may turn an old capacity failure into
+a valid continuation; that case is outside the survival
+premise. The reconstructed Bickford row and fixed-line
+computer have such literal native trace preservation; Pitt's
+proof preserves its protocol phases and retained changes,
+not individual switch contacts.
+
+On a common finite interior source run with an unchanged-bit
+halt rule, extending tape symbols beyond the finite row by
+zero relates the Bickford and Pitt source conventions. Their
+native terminal observers agree on head and tape. The
+Bickford halt rail does not supply the source-state number,
+so the agreement is stated on the common projection,
+rather than by inventing a stronger observation.
+
+\section{How many switches does it take?}
+\label{sec:cost}
+
+We can compare two concrete designs after putting them in
+the same primitive basis. The reconstructed Bickford cell
+has $12n$ double switches; applying the literal two-site
+translation in Section~\ref{sec:substitution} makes $24n$
+S/L sites. The direct compiler has $20n+1$ S/L sites, so
+uses fewer for $n>0$. Under the reverse literal translation
+to double switches the ordering reverses: the reconstructed
+cell has $12n$ sites, the direct cell $20n+1$. Both are
+linear counts for named designs. No asymptotic separation
+or minimality is proved.
+
+\begin{theorem}[Literal crossing costs]\label{thm:cost}
+For zero-based source state $q$ among $n$ states, the
+reconstructed double-switch cell translated literally
+to S/L sites uses $18n+16$ crossings for a changed-bit
+write and $36n+32$ for an unchanged write or halt.
+The direct S/L compiler uses the counts in (4).
+The direct compiler is strictly cheaper in the common
+S/L basis exactly when $20q+9<18n$ for a changed write,
+or $10q+7<9n$ for an unchanged write or halt.
+For every $n\ge6$ there are changed-write states favoring
+opposite designs, and for every $n\ge4$ the same holds
+for unchanged writes.
+\end{theorem}
+\begin{proof}
+The native ring trace has exactly $9n+8$ double-switch
+crossings, once or twice according to whether the
+scanned bit changes. The two-crossing substitution in
+Section~\ref{sec:substitution} doubles these counts.
+The native direct trace is a traversal of the actual
+marker-and-data network with the exact counts (4).
+Comparing the two expressions gives the displayed
+inequalities. In each case $q=0$ favors Direct when $n$
+is in the stated range. For changed writes at $q=n-1$,
+the cost difference Direct minus reconstructed is
+$2n-11>0$ when $n\ge6$. For unchanged writes it is
+$4n-12>0$ when $n\ge4$. One may choose concrete
+compatible transition tables as witnesses at these
+indices. Therefore neither dominates uniformly.
+\end{proof}
+
+For a finite source path let $C,U$ be its counts of changed
+and unchanged writes (including a preserving halt), and
+let $R_C,R_U$ sum the corresponding state indices.
+The exact total S/L counts are
+\[
+ (18n+16)C+(36n+32)U,
+ \qquad 25C+60U+20R_C+40R_U.
+\]
+The site count alone cannot determine this comparison.
+
+\subsection{A matched terminating example}
+
+Use the three-state binary unary-erasure source of
+\cite[\S4]{pitt}, with head at 1 and tape 010 in cells
+0,1,2 (all other bits zero). Its four ordinary rules and
+halting convention are shown in Table~\ref{tab:source}.
+The head path is $1,2,1,0,1$ and the resulting tape is
+000. From the stated initialization this is a unique
+source run.
+
+\begin{table}[tb]
+\centering
+\caption{The source's four ordinary instructions. State 2 halts
+without changing the scanned symbol.}
+\label{tab:source}
+\begin{tabular}{rrrrr}
+\hline
+State & Scan & Write & Move & Next\\
+\hline
+0&1&1&R&0\\
+0&0&0&L&1\\
+1&1&0&L&1\\
+1&0&0&R&2\\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[tb]
+\centering
+\caption{Exact native measurements on the same source run, including
+halt detection. A dash means the unit is not applicable or not audited
+at the same granularity. The literal expansion is not optimized.}
+\label{tab:comparison}
+\small
+\begin{tabular}{lrrrr}
+\hline
+Quantity & Double & Double $\to$ S/L & Direct S/L & Pitt\\
+\hline
+Sites/cell & 36 & 72 & 61 & --\\
+Sites in 3 cells & 108 & 216 & 183 & --\\
+Native switch crossings &315&630&405&--\\
+Extra route events &19&--&--&--\\
+Native protocol phases &--&--&--&24\\
+Marbles supplied &1&1&1&10\\
+\hline
+\end{tabular}
+\end{table}
+
+All columns in Table~\ref{tab:comparison} describe the
+same source execution. Native Bickford crossings are counted
+by an observational annotation that erases to its original
+executor. The literal S/L expansion is also generated as
+a flat 216-site network, with both copies of each bit
+and the translated wires. Its complete 630-crossing execution,
+halt rail and final paired bits are checked independently of
+the high-level cost formula. Cutting an internal line
+in the expanded cell invalidates the certificate.
+Direct's successive exact visits are $60,60,45,100,140$,
+summing to 405; its final native observer reports state 2,
+head 1 and blank tape. Pitt's observer agrees on head
+and tape, and the four ordinary pairs plus the final
+query/compute pair consume ten releases.
+
+Under this literal S/L comparison, Direct uses 15.3\% fewer
+sites and 35.7\% fewer switch visits. In the literal
+double-switch basis the reconstructed cell is smaller
+and its crossings fewer (108 versus 183 sites and 315
+versus 405 crossings on this example). Neither comparison
+includes passive track, crossings, supports, lift geometry
+or energy. Pitt's native phases cannot be numerically
+ranked against the switch-contact counts. The result
+concerns concrete ideal compilations, not inherent
+hardware efficiency.
+
+\section{Related work and remaining questions}
+
+Prior gadget motion-planning work studies how local traversal
+possibilities lead to complexity results~\cite{demaine,ani}.
+Ani et al.'s input/output gadget simulations already give
+universality in the branchless model and include our S/L
+primitive. Chung et al.~\cite{chung} provide a general
+simulation calculus of gizmo traversal languages, including
+tensor, quotient, restriction and a characterization of
+contraction. We use these results, not replace them:
+Theorem~\ref{thm:projection} identifies the operational
+strict directed projection and its terminating-network separation.
+The connection to deterministic I/O is explicitly posed in
+\cite[\S7.3]{hendrickson}. General feedback semantics
+and stepwise refinement have long histories
+\cite{katis,lynch}. Our first-exit theorem specializes
+such obligations to an executor whose dispatch and output
+routing must be genuinely performed at the visited site.
+
+The marble case studies build on Bickford~\cite{bickford}
+and Pitt~\cite{pitt}; the common native observation
+discipline makes their distinct ideal mechanisms comparable
+without claiming that their transport assumptions agree.
+An ideal universal computation with one reused token does
+not eliminate the need to restore height, just as a
+finite hopper does not supply infinitely many marbles.
+Neither model proves mechanical reliability. A physical
+realization must be admitted separately by geometrical,
+contact and repeatability tests.
+
+The next mathematical problem is a cost comparison preserved
+through arbitrary hierarchical flattening, with exact
+leaf-level events and appropriate primitives. We have
+local substitutions and a concrete flat witness, not such
+a general cost theorem. Other directions include a
+progress-sensitive directed language that observes actual
+native unfinished behaviors; a relation to richer
+unrestricted operations without granting the token the
+navigator's agency; and restricted lower bounds on
+native resources. The finite residual characterization
+is logical existence, not automatic synthesis from
+arbitrary history predicates.
+
+\medskip\noindent\textbf{Artifact.}\enspace
+The accompanying Lean development pins the original and new sources,
+rebuilds with Lean 4.24.0, checks selected finite executable
+certificates and audits public theorem dependencies. A proof may use
+the native step, retained state and observer, but may not recover
+the output by querying a source interpreter. The artifact distinguishes
+symbolic universality theorems from finite examples and from
+mechanical evidence. Appendix~\ref{app:map} gives precise
+declaration names. No physical construction, venue acceptance
+or originality claim beyond the scoped mathematical results
+is implied by formal verification.

@@ -1,0 +1,727 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=23mm,bottom=23mm,left=23mm,right=23mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,xcolor,booktabs,array}
+\usepackage[hidelinks]{hyperref}
+\definecolor{pine}{HTML}{264A3F}
+\definecolor{slate}{HTML}{344B56}
+\definecolor{clay}{HTML}{A95535}
+\definecolor{papergray}{HTML}{EDF2EF}
+\definecolor{ink}{HTML}{202A29}
+\color{ink}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{15pt}
+\linespread{1.08}
+\renewcommand{\arraystretch}{1.23}
+\newcommand{\pagehead}[2]{\clearpage\noindent{\sffamily\color{pine}\small\bfseries #1}\par\vspace{2mm}{\sffamily\color{ink}\LARGE\bfseries #2}\par\vspace{2mm}\textcolor{pine}{\rule{\linewidth}{0.9pt}}\par}
+\newcommand{\mini}[1]{\par\vspace{2mm}{\sffamily\bfseries\color{pine}#1}\par}
+\newcommand{\note}[2]{\par\vspace{2mm}\noindent\colorbox{papergray}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\vspace{2mm}{\sffamily\bfseries\color{pine}#1}\par\small #2\vspace{2mm}}}\par}
+\newcommand{\proofend}{\hfill$\square$}
+\newcommand{\src}[1]{\par{\footnotesize\color{slate}\textit{Lean correspondence:} #1}}
+\newcommand{\trace}{\operatorname{trace}}
+\newcommand{\run}{\operatorname{run}}
+\newcommand{\Tensor}{\operatorname{Tensor}}
+\newcommand{\Stores}{\operatorname{Stores}}
+\newcommand{\Expands}{\operatorname{Expands}}
+\newcommand{\Public}{\operatorname{Public}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\inlet}{\mathsf{in}}
+\newcommand{\outlet}{\mathsf{out}}
+\newcommand{\none}{\bot}
+\newcommand{\slbox}[1]{\fcolorbox{pine}{papergray}{\strut\sffamily #1}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\pagestyle{plain}
+\renewcommand{\labelitemi}{$\bullet$}
+\begin{document}
+\thispagestyle{empty}
+{\sffamily\color{pine}\large UNIVERSAL MARBLE COMPUTER\par}
+\vspace{15mm}
+{\sffamily\bfseries\color{ink}\fontsize{32}{37}\selectfont
+One marble.\\
+Many behaviors.\par}
+\vspace{5mm}
+{\sffamily\color{slate}\Large A student's guide to deterministic gadgets,\\
+language semantics and certified composition\par}
+\vspace{15mm}
+\begin{center}
+\setlength{\fboxsep}{8pt}
+\slbox{enter $S$}\quad$\longrightarrow$\quad
+\slbox{bit $0\to1$}\quad$\longrightarrow$\quad
+\slbox{exit $S_0$}
+\end{center}
+\vspace{8mm}
+A marble moves through an ideal network of switches. Each switch has a little memory; the wire it follows depends on that memory. Put enough of these switches together, and the question of where the marble goes becomes a question about computation.
+
+This guide starts with a single switch, then builds the mathematics of histories, composition, and simulation. It develops the same results as the scientific manuscript \textit{Directed Gadget Composition and Certified Computation}, including the precise connection to the gizmo language formalism and its limits.
+
+\vfill
+\textcolor{pine}{\rule{\linewidth}{1pt}}\par
+{\sffamily\small STUDENT EDITION\quad $\vert$\quad DECEMBER 2026\par}
+\small All proofs concern ideal discrete transition systems. Real components, mechanical energy, tolerances and sustained physical operation are distinct engineering questions. This is not a claim of a fabricated universal machine.
+
+\pagehead{READING MAP}{What we will learn}
+\begin{tabular}{@{}r L{10.9cm} r@{}}
+\toprule
+&\sffamily\bfseries Idea & \sffamily\bfseries Page\\
+\midrule
+I & One marble, one bit; the operational model & 3--5\\
+II & Histories, residuals and finite memory & 6--8\\
+III & Tensor, wiring and the composition theorem & 9--11\\
+IV & Ordinary gizmo languages and the exact restricted theorem & 12--15\\
+V & Replacement contracts, real exits and finite progress & 16--18\\
+VI & Three native computational constructions; universality & 19--24\\
+VII & Resource accounting, exercises and solutions & 25--28\\
+& References and proof correspondence & 29--30\\
+\bottomrule
+\end{tabular}
+
+\mini{Prerequisites}
+You need to know how to read a function, a table and a simple induction proof. The guide explains notation as it appears. You do not need to know Lean, category theory, or the original literature.
+
+\mini{Four distinct claims}
+\begin{enumerate}
+\item A transition table says how an ideal component behaves.
+\item A language says what sequences of completed traversals are possible.
+\item A simulation proves that one execution realizes another at designated checkpoints.
+\item A physical mechanism must additionally obey its stated transition table under specified conditions.
+\end{enumerate}
+We will prove mathematical facts about the first three. The fourth requires separate mechanical evidence. The main finding is not that marble computers are possible in theory; prior work established related constructions. It is a precise statement about how the directed language of a network can be obtained from its components, how this relates to ordinary gizmo composition, and when a component may be safely replaced by a more detailed implementation.
+
+\note{How to use this book}{Read the worked traces slowly. At each arrow, ask: where is the token, which state changes, and what makes the next state legal? If an operation is hidden, ask what information we lose by hiding it.}
+
+\pagehead{I / 01}{A switch that remembers}
+Start with a component with one stored bit $b\in\{0,1\}$. Give it a switch entrance $S$, two switch exits $S_0,S_1$, a line entrance $L$, and a line exit $L'$. A visit at either entrance flips the stored bit. Only the switch tells us its old value by choosing an exit.
+
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+old bit & entrance & exit & new bit\\
+\midrule
+0 & $S$ & $S_0$ & 1\\
+1 & $S$ & $S_1$ & 0\\
+0 & $L$ & $L'$ & 1\\
+1 & $L$ & $L'$ & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+This is the switch/line (S/L) primitive in the mathematical vocabulary. Its retained bit is not the marble itself. The marble may be unmarked: its \emph{position} carries the information about the route it has taken until that information is used or stored. If two branches merge, the marble's position after the merge no longer tells us which branch it came through.
+
+\begin{center}
+\slbox{$b=0$}\ $\xrightarrow{S\,/\,S_0}$ \,\slbox{$b=1$}
+\quad\quad
+\slbox{$b=1$}\ $\xrightarrow{S\,/\,S_1}$ \,\slbox{$b=0$}
+\end{center}
+Starting at $b=0$, a switch visit produces $S_0$ and flips the bit to 1. The next switch visit produces $S_1$ and flips it back. A line visit can change which switch branch would occur next without itself exposing the old bit.
+
+\mini{A useful mental distinction}
+The \emph{source} is the abstract computation we want, for example a Turing machine instruction. The \emph{executor} is the explicitly wired network. The \emph{observer} reads the executor's state or output. An observer may compare against the source; it must never steer the token, invent a missing output, or supply the answer.
+
+\note{Why name this carefully?}{The ideal S/L primitive already appears in Ani et al. [3, Fig. 3(e)]. We are not inventing the abstract switch or claiming that the real mechanical realization is already qualified.}
+\src{Basis.slVisit; the science manuscript's Figure 1.}
+
+\pagehead{I / 02}{Component, port and transition}
+A \emph{component} consists of three sets and a partial function:
+\[
+\boxed{\delta:S\times I\rightharpoonup O\times S}
+\]
+Here $S$ is the set of retained states, $I$ the set of input ports, and $O$ the set of output ports. A partial function may have no value on some inputs. In this guide $\none$ denotes undefinedness, not a special output port. If $\delta(s,i)=(o,t)$, entering port $i$ with state $s$ completes a crossing through $o$ and leaves state $t$.
+
+\mini{Why input and output types are separated}
+Even if both are printed as 1, the input labeled 1 is not the output labeled 1. We can tag each with $\inlet$ or $\outlet$. Thus the set of locations is the \emph{disjoint union} $I\sqcup O$, whose elements are the tagged ports. This prevents an output from acting as a new input without a wire that connects them.
+
+\mini{A completed crossing is a mathematical boundary}
+One component transition may stand for several smaller movements. It is counted as completed only when the contract says it has reached an output. The state at that moment is part of the result.
+
+When $\delta(s,i)=\none$, the abstract interface promises no completed crossing. It does not tell us if a native implementation blocks or runs forever. We will distinguish those possibilities later.
+
+\mini{From one site to many}
+Let $J$ be the set of site names, with decidable equality. Each site $j$ has a transition $\delta_j$. For simplicity the ambient sets $S,I,O$ are common to every site; distinct types can be encoded by tags or unused state/port values. A store $\sigma:J\to S$ lists the state of each site. If a site changes from $s$ to $t$, write
+\[
+\sigma[j\mapsto t](k)=
+\begin{cases}t&k=j,\\\sigma(k)&k\ne j.\end{cases}
+\]
+Other sites stay unchanged. This is the \emph{frame property}.
+
+\note{Check your understanding}{The input port selects which operation is requested; the retained state may select which output occurs. Neither the port name nor the token must store the bit.}
+\src{Network.Component, Network.cross\_frame.}
+
+\pagehead{I / 03}{Wiring the token}
+Let $E$ be the set of terminal labels. The token's position is either a site inlet $(j,i)$ or a terminal $e\in E$. Every local outlet has one fixed destination:
+\[
+w:J\times O\longrightarrow (J\times I)\sqcup E .
+\]
+This is a function, not a choice of the token. Multiple outputs may map to the same inlet; different paths can merge. An output can map to its own component's inlet; that is feedback.
+
+If the current position is $(j,i)$ and $\delta_j(\sigma(j),i)=(o,t)$, the network step is
+\[
+((j,i),\sigma)\longrightarrow (w(j,o),\sigma[j\mapsto t]).
+\]
+If the crossing is undefined, there is no step. If the token is at a terminal, there is no step either. A terminal is a label; a model may use some labels for normal output and others for capacity faults.
+
+\mini{Worked example: feedback that takes three visits}
+Use two S/L sites $A,B$ and expose $p=A.S$. Connect $A.S_0$ back to $A.S$, $A.S_1$ to $B.L$, and $B.L'$ to terminal $z$. All other wires can go to distinct unused terminals. Start with both bits zero.
+\begin{center}
+\begin{tabular}{@{}clccl@{}}
+\toprule
+step & token position & $A$ & $B$ & outlet / destination\\
+\midrule
+0 & $A.S$ & 0 & 0 & ---\\
+1 & $A.S$ & 1 & 0 & $A.S_0\to A.S$\\
+2 & $B.L$ & 0 & 0 & $A.S_1\to B.L$\\
+3 & $z$ & 0 & 1 & $B.L'\to z$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each row after step 0 shows the new configuration. The first visit changes the bit and returns to the same location. Repeated location is not repeated configuration. At the public interface, the entire route looks like one event $(p,z)$, but internally three local updates occurred.
+
+Write $\run(F,k,x)$ for $k$ successive applications of the partial step function $F$. It is defined only if every step exists. At $k=0$ it equals $x$. For successful prefixes, concatenating runs adds their lengths.
+
+\src{Network.advance; Common.run\_append.}
+
+\pagehead{II / 04}{Histories are words, not states}
+A \emph{word} is a finite list of symbols; it has an order and can be empty. For a component the symbols are completed events $(i,o)\in I\times O$. A history is a word of these events, for example
+\[
+h=[(S,S_0),(L,L'),(S,S_0)] .
+\]
+From initial bit 0, this word is accepted: the bits along the path are $0,1,0,1$. From initial bit 1 it is rejected at the first event because the output would be $S_1$.
+
+Use $xy$ to concatenate words $x$ and $y$, and $\eps$ for the empty word. Define $\trace_\delta(s,h,t)$ to mean that executing exactly the history $h$ from initial state $s$ is legal and ends in state $t$. Formally, if $h=[(i_1,o_1),\ldots,(i_k,o_k)]$, the trace holds when there are states $s_0=s,\ldots,s_k=t$ satisfying
+\[
+\delta(s_{r-1},i_r)=(o_r,s_r)\qquad (1\le r\le k).
+\]
+The language $L_s$ is the set of all histories admitting such a final state: $h\in L_s\iff\exists t\,\trace_\delta(s,h,t)$.
+
+\mini{Three facts follow from determinism}
+\begin{enumerate}
+\item $\eps\in L_s$, since zero crossings leave the same state.
+\item If $xy\in L_s$, then $x\in L_s$: the first part of a legal execution is legal.
+\item If both $h(i,o)$ and $h(i,o')$ belong to $L_s$, then $o=o'$.
+\end{enumerate}
+For the third fact, a fixed legal history determines one final state by induction on its length. At that state $\delta$ is a function, so the next input has at most one output.
+
+A language with these three properties is \emph{initialized, prefix-closed and functional}. Functionality concerns every legal prefix, not just the empty one.
+
+\note{What is hidden?}{The language remembers every possible continuation, but it does not have to expose the name of the state that enables one. Two different physical or mathematical state representations can recognize the same language.}
+\src{IOLanguage.trace\_unique, next\_functional.}
+
+\pagehead{II / 05}{The representation theorem}
+\mini{Theorem 1. From a component to a language and back}
+Every initialized partial deterministic I/O component induces an initialized, prefix-closed, functional directed history language. Conversely, every language with those three properties has an initialized partial deterministic I/O realization with exactly that language.
+
+\mini{Proof, forward direction}
+The previous page established the three properties directly from the trace definition. The key step is that executing a legal history has at most one final state, so even after a complicated history a fixed input cannot yield two different outputs.
+
+\mini{Proof, backward direction}
+Take all legal histories $h\in L$ as the new state set. Start in state $\eps$. Define the transition by
+\[
+\widehat\delta(h,i)=
+\begin{cases}
+(o,h(i,o)) &\text{if }h(i,o)\in L,\\
+\none &\text{if no such $o$ exists}.
+\end{cases}
+\]
+Functionality ensures there is at most one output. The mathematical transition may use a classical existence test; it is not automatically an executable algorithm.
+
+We prove by induction on the length of any word $x$ that, starting from a legal $h$, the realization executes exactly $x$ and ends at $hx$ if and only if $hx\in L$. For the empty word this is immediate. In the induction step, let $x=(i,o)y$. If $hx\in L$, prefix closure ensures $h(i,o)\in L$, so the first transition exists and leads to $h(i,o)$. Apply the induction hypothesis to $y$. Conversely a first transition followed by a legal tail implies $h(i,o)y\in L$ by the induction hypothesis at that successor. Taking $h=\eps$ proves the theorem.\proofend
+
+\mini{Example: histories as states are usually wasteful}
+For the S/L switch, the histories $[(L,L')]$ and $[(S,S_0)]$ from 0 are distinct. Yet both leave bit 1. The construction stores two different history words as states even though their possible futures coincide.
+
+\note{A representation is not a mechanism}{The theorem supplies an abstract state machine. It may contain infinitely many histories and deciding the existence test may be impossible. It does not tell us how to manufacture a component or how to discover a finite transition table.}
+\src{IOLanguage.realize\_language, trace\_unique.}
+
+\pagehead{II / 06}{Residuals: everything still possible}
+After a legal history $h$, the \emph{residual} language is
+\[
+h^{-1}L=\{x: hx\in L\}.
+\]
+Think of it as the collection of all possible future histories after the past $h$ has happened. We do not need to save every detail of the past if it makes no difference to any permitted future.
+
+\mini{Residual identity}
+If $\trace_\delta(s,h,t)$, then $h^{-1}L_s=L_t$.
+
+\textbf{Proof.} A legal concatenation $hx$ can be split at the boundary after $h$. The intermediate state is necessarily $t$ by determinism, so the suffix $x$ is legal from $t$. Conversely, concatenating the known trace of $h$ with any trace of $x$ from $t$ realizes $hx$. This proves membership in both directions, for every $x$.\proofend
+
+For the toggle, let $h=[(S,S_0)]$ and $g=[(L,L')]$ starting in bit 0. Both are legal, both end in bit 1, and their residuals are equal. But their residuals are not equal to the initial language: $(S,S_0)$ is legal initially and impossible in bit 1.
+
+\mini{Proposition: finite realization}
+An initialized functional language has a deterministic partial realization using at most $n$ retained states if and only if the set of distinct residuals after legal histories injects into $\{0,\ldots,n-1\}$.
+
+\textbf{Proof.} In a finite realization each reachable residual is the language of a reachable state by the residual identity. There can be at most $n$. Conversely, make each distinct reachable residual a state. If $R=h^{-1}L$ and $(i,o)\in R$, define its response at $i$ to be $o$ and its successor to be $(h(i,o))^{-1}L$. This successor is independent of the representative $h$: it consists exactly of words $x$ for which $(i,o)x\in R$. Functionality makes the output unique. Induction on accepted histories proves exact language equality from residual $L$. Numbering the residuals with the stated injection gives at most $n$ states.\proofend
+
+\note{What an effective proof must supply}{A certified finite table can name a residual at every numbered reachable state, justify each defined derivative, and exclude every output for an undefined entry. Execution is then just table lookup; the proof of exact language is an induction. This is not a general algorithm for counting residuals of any arbitrary language predicate.}
+\src{IOLanguage.residual\_native; FiniteResidual.finite\_residual\_iff, table\_realizes.}
+
+\pagehead{III / 07}{Tensor: interleave independent histories}
+A local event $(i,o)$ tells us what happened at one component. In a network we keep its site name, making a \emph{tagged visit} $(j,i,o)$. For a word $x$ of tagged visits, the projection $\pi_j(x)$ deletes visits at other sites and drops the tag $j$ from the rest.
+
+Suppose the local languages are $L_j$ (initialized with their own states). Define
+\[
+\Tensor(L,x)\quad\iff\quad \forall j,\ \pi_j(x)\in L_j .
+\]
+The tensor says: each site has a legal history of its own. It does not say that one marble can take the proposed visits in that order using the wires.
+
+\mini{Worked example: the tensor, before routing}
+Use the two sites and initial store of page 5. Abbreviate
+\[
+a_0=(A,S,S_0),\quad a_1=(A,S,S_1),\quad b=(B,L,L').
+\]
+Then $[a_0,a_1,b]$ and $[b,a_0,a_1]$ both satisfy the tensor condition: both project to $[(S,S_0),(S,S_1)]$ at $A$ and $[(L,L')]$ at $B$. However, the second cannot be the one-marble route entered at $A.S$: it begins at $B.L$. The word $[a_1,a_0,b]$ is not even tensor-legal, because $A$ would have to report 1 when its initial bit is 0.
+
+\mini{Now impose wiring}
+For exposed input map $\eta:P\to J\times I$, a \emph{route block} from $p$ to $e$ is a nonempty finite list of visits whose first inlet equals $\eta(p)$; the wire of every nonfinal visit's output gives exactly the next inlet; and the last output is wired to terminal $e$. There cannot be an earlier terminal in the block, since no local visit begins at a terminal.
+
+A public word $h=[(p_1,e_1),\ldots,(p_m,e_m)]$ expands into the concatenation $x$ of one such block for each event. Denote that relation by $\Expands(w,\eta,h,x)$. The language computed entirely from local languages and wires is
+\[
+\boxed{\Public(w,\eta,L,h)\iff
+\exists x\;(\Expands(w,\eta,h,x)\land\Tensor(L,x)).}
+\]
+If $h=\eps$, its expansion is the empty word.
+
+\src{LanguageTensor; DirectedTensor.tensor\_language.}
+
+\pagehead{III / 08}{The composition theorem}
+Let $C$ be the network described by its site transitions, wires and store. Its \emph{hidden component} $H$ starts the marble at $\eta(p)$ with store $\sigma$, and observes a completed response $e$ with final store $\tau$ exactly when some finite native run reaches $e$ and $\tau$. The hidden transition is partial. Its successful output and final store are unique because the native step is deterministic and terminals cannot step further.
+
+For a tagged sequence $x$, define
+\[
+\Stores(C,\sigma,\tau,x)\iff
+\forall j\,\trace_{\delta_j}(\sigma(j),\pi_j(x),\tau(j)).
+\]
+
+\mini{Theorem 2. Exact language composition}
+For every finite public history $h$ and target store $\tau$,
+\[
+\trace_H(\sigma,h,\tau)\iff
+\exists x\;(\Expands(w,\eta,h,x)\land
+\Stores(C,\sigma,\tau,x)).
+\]
+Hence, if $L_j$ is initialized at $\sigma(j)$,
+$h\in L_{H,\sigma}\iff \Public(w,\eta,L,h)$.
+
+\mini{Proof, part 1: one block}
+Assume the right-hand witness for a block starts with $(j,i,o)$. Site $j$'s local trace begins with $(i,o)$; it therefore takes a legal crossing with some updated state $t$. Every other local trace is unchanged by removal of that visit. The frame property yields new store $\sigma[j\mapsto t]$, and wiring sends the token to the next indicated inlet. Apply this argument repeatedly by induction on the length of the block. The last visit sends it to the required terminal. The final local traces give exactly $\tau$.
+
+Conversely, from any actual successful run, record each site's name and inlet/output at each step. These form a block because the actual step uses the same wire rule. The frame property shows that the local projections are actual traces, ending at their corresponding final states.
+
+\mini{Proof, part 2: multiple blocks}
+Splitting a local trace at each block boundary gives an intermediate store consistent across the network. Apply part 1 successively. Conversely concatenate successful native blocks of a hidden trace and retain intermediate states. Taking existence of $\tau$ gives the second equation: tensor-legality supplies each site's final state (uniquely), and these states form the store. For arbitrary site types the formal development may use classical choice for this assembly.\proofend
+
+\src{LanguageTensor.routed\_run, run\_routed, hidden\_trace\_iff, public\_language\_iff.}
+
+\pagehead{III / 09}{Connections as equivalence classes}
+A wire function states the next destination explicitly. Another way to describe wiring is to declare locations connected. An equivalence relation partitions locations into \emph{classes} of mutually connected locations. If several output ports belong to the same class, they merge. In a deterministic network a class may contain \textbf{at most one inlet}. This is the branchless condition.
+
+\begin{center}
+\setlength{\fboxsep}{6pt}
+\slbox{$[A.S,A.S_0]=X$}\quad
+\slbox{$[A.S_1,B.L]=Y$}\quad
+\slbox{$[B.L']=Z$}
+\end{center}
+The example from page 5 has classes $X,Y,Z$. $X$ and $Y$ contain one inlet each. $Z$ contains no inlet, so it is a terminal. The class labels can replace explicit wire destinations.
+
+\mini{Theorem 3. Class correspondence}
+Every connection system with at most one inlet per class determines deterministic directed wiring when terminal classes have distinct labels. Conversely every fixed wire function induces a canonical such class system. Their route blocks and public semantics coincide.
+
+\textbf{Proof.} For each local output inspect its class. If an inlet belongs to that class, its uniqueness gives the unique next inlet; otherwise label the class as a terminal. This defines $w$. Matching an output class to an inlet class is now equivalent to taking that wire. Apply this equivalence at every adjacent pair of visits. The final class has its own terminal label. The block expansions coincide, so Theorem 2 gives the same public behavior. For the converse, create one class for each inlet and each terminal destination. Assign every output to the class of its wire destination; assign every inlet to its own class. Reading the destination of every output returns the original wire function. Unused terminal names need not correspond to location classes.\proofend
+
+This is the routing restriction in Ani et al. [3]. A terminal need not mean successful source computation. A public entry map may alias two names, unless we demand distinct interface ports; an injective map gives distinct input classes. Without the one-inlet restriction, a connected class may contain two input locations offering different choices. It no longer determines the single prescribed next inlet.
+
+\note{Important boundary}{This theorem is about directed routes through connection classes. It is not yet a theorem that the entire ordinary gizmo language coincides with the strict I/O language. That stronger claim is false.}
+\src{DirectedQuotient.fromEquivalence, class\_execution\_iff, wire\_roundtrip.}
+
+\pagehead{IV / 10}{Ordinary gizmos}
+The preceding chapters concern prescribed marble motion. The ordinary gizmo language of Chung et al. [5] is more permissive. Its words consist of pairs of locations $(a,b)$. Each pair is an available motion. The agent may start the next motion elsewhere. The closure operations are
+\[
+ \cdots(a,b)(b,c)\cdots\leadsto\cdots(a,c)\cdots,\qquad
+ \cdots\leadsto\cdots(p,p)\cdots .
+\]
+The first joins adjacent motions when endpoints agree; the second inserts an identity. Neither deletes arbitrary state-changing moves.
+
+\mini{From directed visits to ordinary words}
+Give each input and output its own location. A visit $(i,o)$ becomes a pair $(\inlet(i),\outlet(o))$. Allow identity pairs $(p,p)$ at original locations and keep a word when deleting those identity pairs leaves a legal directed history.
+
+This is a gizmo language. Identity insertion preserves legality. Two genuine original visits cannot contract: the first ends at an output, the second starts at an input, and the sorts are disjoint. If two pairs are composable, at least one is an identity; contraction simply removes it. Prefix closure follows from directed prefix closure.
+
+\mini{Tensor before quotient}
+Take disjoint tagged copies of components. An ordinary word belongs to their tensor when each local projection belongs to its local language. Deleting original identities gives a legal tagged directed tensor word.
+
+\mini{Quotient after tensor}
+A quotient identifies locations connected by wiring. Two different ports may now share a quotient location, so genuine visits can become composable. Map words to classes and close under contractions. This remembers more than completed public calls.
+
+\src{ChungCompatibility.embedded\_is\_gizmo, ordinary\_tensor\_iff, ordinary\_quotient\_tagged.}
+
+\pagehead{IV / 11}{What a strict public call sees}
+\begin{center}
+\includegraphics[width=\linewidth]{02-directed-contraction.pdf}
+\end{center}
+A complete public event expands into a chain of native visits. A quotient can contract those visits to a single pair. A strict observation is a word of calls each starting at a public entry and ending at a genuine terminal.
+
+An ordinary quotient motion may begin and end inside a circuit. It may stop there, or begin another motion elsewhere. A directed call is not completed until its first terminal. Returning to an input during feedback is just another internal configuration.
+
+\mini{Theorem 3a (strict projection)}
+Use admissible classes from Theorem 3. For an initialized network, its strict public histories are exactly the ordinary tensor/quotient words consisting of public entry-to-terminal pairs. This is not equality of the entire ordinary quotient language.
+
+The proof uses an ordered partition lemma: contracting a finite list of arcs yields a list whose entries are composite endpoints of contiguous, nonempty, composable blocks of the original list. By induction, doing nothing gives singleton blocks; joining adjacent arcs joins their corresponding blocks. Conversely, contract each block internally and concatenate their composites.
+
+\src{ChungCompatibility.quotient\_projection.}
+
+\pagehead{IV / 12}{Following the proof}
+\mini{Ordinary word $\Rightarrow$ directed run}
+A strict ordinary quotient word arises from a legal tagged embedded word and contractions after mapping to classes.
+\begin{enumerate}
+\item Partition the original events by the ordered partition lemma. Each block contracts to one input-to-terminal pair.
+\item Erase only original identities within each block. They do not change endpoints, so the class chain stays composable.
+\item Each block retains a genuine visit because its inlet class and inlet-free terminal class are distinct.
+\item At every nonterminal connection the original inlet is unique. Thus every successive visit is precisely the one prescribed by the wire. No earlier terminal is possible: a terminal class has no inlet to admit the next genuine visit.
+\item Tensor legality makes every component's own visits legal in order. Each block gives a routed run with the proper retained store. Theorem 2 joins these as a history of the hidden component.
+\end{enumerate}
+
+\mini{Directed run $\Rightarrow$ ordinary word}
+Theorem 2 expands a strict history into nonempty finite routed blocks. Tag every genuine visit with original ports. Local histories are legal, so the tagged word belongs to the ordinary tensor. Along each block class endpoints compose by the wire definition. Contract the block to its input/terminal pair. The desired word belongs to the ordinary quotient. \proofend
+
+\mini{Two loops that look identical}
+An inert identity at original port $p$ maps to $[p]\to[p]$. A switch from an inlet to an outlet wired back to that inlet can also map to $[p]\to[p]$, yet flip a bit. Erasing it falsifies the proof. We preserve original identities until this distinction is made.
+
+\pagehead{IV / 13}{A counterexample to unrestricted equality}
+Two total components have inputs $i,j$, retained bit $b$, and outputs $\ell,o_0,o_1$. Wire $\ell$ back to $i$; $o_0,o_1$ are terminals. Initial bit $0$. Each row is one native visit.
+\begin{center}
+\begin{tabular}{llcc}
+\toprule
+Input & Old bit & A: $(o,b')$ & B: $(o,b')$\\
+\midrule
+$i$ & 0 & $(\ell,1)$ & $(o_0,0)$\\
+$i$ & 1 & $(o_0,0)$ & $(o_0,0)$\\
+$j$ & 0 & $(o_0,0)$ & $(o_0,0)$\\
+$j$ & 1 & $(o_1,1)$ & $(o_1,1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\mini{Every completed call agrees}
+At $i$, A from $0$ loops and sets $1$, then exits $o_0$ and resets to $0$. From $1$ it exits immediately. B always exits immediately at $o_0$ and resets to $0$. At $j$, both report the old bit and retain it. The hidden crossing functions agree for every state and input; every call terminates within two native visits.
+
+\mini{The ordinary languages disagree}
+Start A at $0$. Make a genuine visit from $i$ to $\ell$ (identified with $i$), leaving $1$. Stop midway and start another motion from $j$. The resulting ordinary word is
+\[
+             [(i,i),(j,o_1)].
+\]
+B cannot produce it. From initial $0$ all B visits retain $0$; none ends at $o_1$. Only an original inert identity there ends at $o_1$. Mapping and contracting preserve the invariant that every arc ending at $o_1$ starts there, so $(j,o_1)$ cannot occur.
+
+\begin{center}
+\slbox{A: $i,0$}\ $\longrightarrow$\ \slbox{$i,1$}\ $\longrightarrow$\ \slbox{$o_0,0$}
+
+\slbox{B: $i,0$}\ $\longrightarrow$\ \slbox{$o_0,0$}
+\end{center}
+Even total bounded completed calls do not characterize unrestricted ordinary observations. The theorem does not refute every notion of zero-player simulation or preserve arbitrary internal reachability. A divergent variant further shows that total primitives may induce partial hidden calls.
+
+\src{ChungTerminatingSeparation.terminating\_separation; ChungSeparation.total\_separation.}
+
+\pagehead{V / 14}{Replacing a component by a circuit}
+A proposed replacement uses private microstate $x\in X$, initialization $\operatorname{enter}(i,s)$, partial deterministic step $g:X\rightharpoonup X$, and readout $\operatorname{read}:X\rightharpoonup O\times S$.
+
+\mini{Local contract}
+For every $i,s$:
+\begin{itemize}
+\item Initial readout is undefined.
+\item If $\delta(s,i)=(o,t)$, there is $1\le k\le B$ such that $g^k(\operatorname{enter}(i,s))$ exists, all earlier prefixes lack readout, and the first readout is exactly $(o,t)$.
+\item If $\delta(s,i)$ is undefined, every reachable finite native prefix lacks readout.
+\end{itemize}
+The bound $B$ is uniform for the given implementation. An undefined call may diverge or be stuck.
+
+\mini{Theorem 4 (certified substitution)}
+Replace each specification crossing by dispatch, native computation and commit. Only the designated site changes at commit; token location follows the specified output. Every $n$-step specification run has a boundary native run of at most $(B+2)n$ steps (common bound across sites). Conversely every completed boundary run factors into specification crossings.
+
+\emph{Proof.} A single crossing has first readout at $k$, so dispatch and commit make $k+2$ steps. The store and location at commit follow from the contract and untouched frame. Concatenate inductively for $n$ crossings. Conversely split any completed boundary run at its first commit. Determinism and the first-exit contract identify the result; an undefined crossing cannot have a commit. Repeat on the finite suffix. No topological order is needed, so feedback is allowed. \proofend
+
+\src{Substitution.crossing, undefined\_no\_boundary, context\_iff.}
+
+\pagehead{V / 15}{A switch-network example of the contract}
+\begin{center}
+\includegraphics[width=\linewidth]{01-native-bases.pdf}
+\end{center}
+A one-site double switch realizes S/L by merging the two exits of one branch. This forgets the old bit at that mouth but retains the flip.
+
+Conversely, take two S/L sites $A,B$ with equal bit $b$. Expose the two double-switch entrances via the blind mouths. Cross-wire each blind exit to the other branching inlet. Entering $A$ changes it to $1-b$ and moves the token to $B$, where it reads old $b$, exits correctly and changes $B$ to $1-b$. Starting at $B$ is symmetric. Agreement is restored at every completed crossing. Cutting either link prevents one call from completing; the contract rejects it.
+
+Feed a false branch back through its own entrance. From false the two copies flip to true, the token loops, then both flip to false and it exits on the true branch. Two double crossings become four S/L visits plus four dispatch/commit events. These are modeled events, not measured contacts.
+
+\src{Basis; Substitution; InteropExamples; ResourceComparison.Flat.translatedBoard\_contract.}
+
+\pagehead{V / 16}{What if the token never returns?}
+For deterministic partial execution started internally, there are exactly three possibilities:
+\begin{enumerate}
+\item It reaches its first positive readout in finitely many steps.
+\item It reaches a non-ready internal configuration with undefined next step.
+\item It admits arbitrarily long internal prefixes without readout.
+\end{enumerate}
+They are exclusive because readiness or stuckness ends first-exit execution and determinism fixes every prefix. They are exhaustive: if neither ready nor stuck is reachable, induction extends every finite internal prefix one step further. This is not an algorithm for arbitrary machines.
+
+\mini{A finite machine has an algorithm}
+Suppose a verified finite cover of \emph{whole} configurations has size $N$ and decidable equality. Inspect configurations, prioritizing readout and testing for stuck. If neither occurs after $N$ transitions, $N+1$ internal configurations occur in at most $N$ cover elements. Two are equal.
+\[
+ x_0 \to\cdots\to x_r \to\cdots\to x_s=x_r,\quad r<s\le N .
+\]
+The nonempty segment from $r$ to $s$ repeats forever by determinism. A pair of repeated indices with the trace is a finite lasso certificate. Replay checks transitions, full equality and absence of earlier ready configurations. Every detected lasso proves divergence; every infinite internal run in this finite cover has one.
+
+The checker thus computes exactly the successful hidden crossing given by the existential definition. It also classifies no-exit outcomes. The cover is a premise, not an approximation. Position alone would incorrectly classify a switch revisited with changed bit as a loop.
+
+\src{Progress.classify, scan\_classifies, checkLoop\_sound, checkLoop\_complete; ExecutableHiding.finite\_hidden\_eq.}
+
+\pagehead{VI / 17}{From a circuit to a computation}
+A computation has a sequence of source configurations. For a binary tape machine, write $(q,h,T)$ for control state, head position and tape. A transition observes $(q,T(h))$, writes one symbol at $h$, changes control, and moves left or right; a halt has no successor. We seek a relation $R$ between source configurations and actual circuit configurations at designated ready boundaries.
+
+\mini{A reusable simulation contract}
+\begin{itemize}
+\item The initializer relates the two initial configurations.
+\item From any related ready pair, an enabled source step has a positive first target exit to another related ready pair, within one uniform microstep bound for the chosen family member.
+\item If the source is stopped, the target has no further step. Target readout implies readiness; at related configurations, observations agree.
+\end{itemize}
+These conditions concern actual local steps, not a separate oracle computing the source result. The source configuration may be used to state an invariant, never to route the physical token.
+
+\mini{Proof of observation equivalence}
+Induct on the length of the source run. Initialization gives the base. The enabled-step property extends the target by a genuine first-exit segment. Observation equality at the related final pair gives the forward direction.
+
+For the reverse, take a finite target run reaching a readout. Its endpoint is ready by assumption. If the source is stopped, the target cannot take another step. Otherwise the stipulated positive first exit is unique, by determinism. Any run reaching another ready state must first pass through that exit. Split off this segment and repeat, reducing the remaining run length. This yields a corresponding source run, with equal observation. \proofend
+
+The distinction from successful histories is important. A completed crossing might return an ordinary output although the simulated source has not halted. Also a stuck circuit or an exhausted capacity is not a genuine source halt. Observable refinement must specify how such events are distinguished.
+
+\src{Observable.Refinement, observation\_iff.}
+
+\pagehead{VI / 18}{Control returns; energy is supplied}
+\begin{center}
+\includegraphics[width=\linewidth]{03-checkpoint-carriers.pdf}
+\end{center}
+In UMC one moving marble is the control token. A lifted marble can descend again, updating switches. Bickford also uses a circulating ball in his construction. In Turing Tumble the next operation is triggered by release of another elevated marble. The physical carrier is replaced, while control and the retained memory persist.
+
+The abstract return is a transition that makes another operation possible. It may be realized through recirculation or through release. Repeated descent spends gravitational potential energy; friction and dissipative impacts take energy out of the useful mechanical motion. The lift receives external energy, whereas a finite hopper is a reservoir of raised marbles that must eventually be replenished. Neither the theorem of computation nor a count of discrete releases is a quantitative energy analysis.
+
+\mini{One proof shape, three native systems}
+For each construction, define its ready boundary and readout, prove one instruction from that boundary with the right write, next head and next control, then concatenate. The next pages explain the native constructions and their invariants. They are models of the published/proposed mechanisms; the reconstruction of Bickford is specifically identified as such.
+
+\pagehead{VI / 19}{Bickford: returning to the right caller}
+Neil Bickford's 2014 account [1] illustrates one circulating marble, double switches, memory and calling/return mechanisms. It is not a complete published netlist or an inductive universality proof. The current project reconstructs an explicit binary tape cell using his double-switch basis.
+
+The shared data bit is represented in a ring of $3n$ stations for an $n$-state source machine. Each station has four double-switch sites: marker, data copy, phase and read helper. There are $n$ read mouths and $2n$ restoration mouths indexed by source state and old symbol. The station selected by the incoming mouth leaves a private mark before entering the shared path. A return later finds that unique mark, so a merged route need not remember where it came from.
+
+\mini{Two passes are one transaction}
+The two traversals implement a transaction that complements all data copies, clears every temporary marker, and returns to the correct origin. The native proof checks the local switch visits and the ring induction (including the caller station). It derives exactly $9n+8$ double visits for one such transaction. A changed symbol needs one transaction; preservation needs two. Thus a completed instruction restores the representation invariant even if its read temporarily changes memory.
+\[
+\begin{array}{c|c|c}
+ & \text{changed symbol} & \text{unchanged symbol}\\ \hline
+\text{double visits} & 9n+8 & 18n+16
+\end{array}
+\]
+There are $12n$ double sites per cell. A source rule selects its fixed left or right continuation, a separate halt or a capacity exit. Only the active tape cell is modified. The head and tape are observed from the native final configuration; a previous state label is not falsely reconstructed from a terminal port lacking it.
+
+The first local transaction certificate is not itself a Turing proof. Its invariant, linked cells, terminal semantics and finite family are essential additional steps.
+
+\src{BickfordExtension, BickfordSchema, BickfordObservable, BickfordMemoryFamily, ResourceBounds.}
+
+\pagehead{VI / 20}{Pitt: reading, then computing}
+Lenny Pitt's proof of Turing Tumble universality [2] uses extended ideal Turing Tumble mechanisms. A bit is read by traversal and changed, with gears coupling the retained state. A second traversal restores it; another write protocol conditionally repeats according to the desired symbol. Query and compute use the marble supplies to coordinate control.
+
+At a modeled ready boundary a one-hot state row identifies $q$; a head row identifies $h$; a tape row encodes $T$. The access position tracks the preceding head position. The native reconstruction uses three hoppers, and separates a query traversal from a compute traversal.
+
+\begin{center}
+\slbox{query release}\ $\to$\ \slbox{find head; read and restore}
+
+\vspace{3mm}
+$\downarrow$ select compute hopper by symbol
+
+\vspace{3mm}
+\slbox{compute release}\ $\to$\ \slbox{update state/head/tape}
+
+\vspace{3mm}
+$\downarrow$ return to next query
+\end{center}
+
+\mini{The invariant}
+The query finds the active head and leaves the tape symbol unchanged after the restore. The compute phase rewrites the control, finds and clears the old head, writes the selected symbol, sets the neighbor and triggers the next query. The native proof accounts for five modeled protocol phases and two releases for an ordinary instruction; the terminal case has four phases and two releases. If memory capacity is exhausted, the updated control/tape are retained but the next active head is unavailable; the semantics labels this separately.
+
+At native halt, control, head and tape observations are obtained from the final state. The full mechanical single-hopper integration is not certified by these phase-level results. A protocol phase is not one switch crossing, and the release count is not a measure of energy.
+
+\src{Pitt, PittRefinement, PittObservable, PittMemoryFamily.}
+
+\pagehead{VI / 21}{UMC: shared read and remembered origin}
+The direct UMC construction has a retained data switch and $2n$ ten-site caller/restoration flags per binary tape cell, where $n$ is the number of source states. Each flag has a certified route recording which caller entered the shared read or restoration operation; its mark is erased on return. Like the Bickford reconstruction, reading complementarily changes the shared data.
+
+For a source rule, the caller determines the old bit and the desired branch of the finite transition table. A changed symbol is already written by the shared read; if the symbol must remain unchanged, the second traversal restores it. After the return all marks are clear. A fixed wire carries the token to the next cell and entry corresponding to the next source state. In the direct construction's compatible halt convention, the scanned bit is preserved.
+
+\[
+20n+1\quad\text{S/L sites per cell}
+\]
+For zero-based source state $q$, exactly $25+20q$ S/L visits are needed if the symbol changes, $60+40q$ if unchanged, including the modeled halt case. These counts refer to the exact direct architecture.
+
+\mini{A different result: a fixed stored-program line}
+The project also has a fixed ideal interpreter: a repeated four-symbol line with 1,666 S/L sites per cell. Its initial entry is port 13 at cell zero, with source program encoded on the negative side and initial data starting at zero. Its final decoder reads tape relative to the final head, including encoded state and bits. This is not arbitrary absolute translation, nor the direct circuit indexed by the source transition table. The fixed architecture's finite-capacity and general source-equivalence proofs are separate.
+
+\mini{What the three proofs have in common}
+All three establish an exact native checkpoint invariant; implement a destructive read while preserving caller and state information; update the actual tape and control; and return to the next boundary. They differ in where the state lives, how the return is implemented, and how resources are counted. This is the content of the common simulation theorem, not a claim that their circuits coincide.
+
+\src{DirectObservable, UMCObservable, ResourceBounds; original UMC ideal universality development.}
+
+\pagehead{VI / 22}{Why a finite board is not universal by itself}
+A finite deterministic circuit with a finite retained store can execute arbitrarily long by cycling. It cannot realize an arbitrarily large tape. We therefore use a family of finite boards, indexed by spatial extent $m$. Initialization depends on the input and extent only, not on the future sequence of computation.
+
+\mini{Finite-prefix extension theorem}
+For each finite source prefix, there exists a minimum extent $M$ such that for every $m\ge M$ the board for extent $m$ can simulate the whole prefix.
+\[
+ \forall \text{ finite source prefixes }P,\quad
+ \exists M\quad \forall m\ge M:\ \operatorname{Simulates}(m,P).
+\]
+\emph{Proof.} For each configuration and transition in the finite prefix, choose the required extent for its ready representation and safe motion. The finite maximum $M$ suffices for all of them. For any larger member, initialize the encoded input, then apply the native instruction contract inductively. Every step remains within the safe domain, and observations agree at its end. \proofend
+
+The quantifier order matters: there is no claim that one fixed finite board executes all possible prefixes, nor that the apparatus automatically grows during execution. Literal widening (a stronger optional property) says that a surviving native step commutes with embedding in a larger board.
+
+\mini{Universality, with the right assumptions}
+If the chosen source model is Turing-universal, each input can be represented by the family; every finite prefix, including any genuine halting computation, is represented by sufficiently large members. Genuine output equivalence requires the observable refinement, not merely success of crossing. The abstract ideal universality result assumes the corresponding unbounded extension and sufficient operating supply. A finite board, depleted reservoir, or collision-based trial is not a proof of unbounded physical operation.
+
+In the compared native models, the common projected halt observation for Bickford and Pitt is head and tape. Pitt additionally has state information. We compare only observations both expose.
+
+\src{MemoryFamily.every\_finite\_prefix, literal\_extension;\newline CompareSources.two\_carriers\_same\_prefix; CompareHalts.both\_halt.}
+
+\pagehead{VII / 23}{The cost depends on the vocabulary}
+Compare different primitives by translating to a common literal basis. The explicit double-to-S/L realization uses two sites and two visits per crossing. For $n$ states and zero-based $q$:
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+& Translated Bickford & Direct UMC\\
+\midrule
+S/L sites/cell & $24n$ & $20n+1$\\
+Changed visits & $18n+16$ & $25+20q$\\
+Unchanged visits & $36n+32$ & $60+40q$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The direct architecture has fewer sites on this basis for $n\ge1$. On the native double basis Bickford has $12n$ sites, while translating direct UMC one-for-one to double gives $20n+1$, reversing the site ranking.
+
+Direct is strictly cheaper precisely when
+\[
+\begin{array}{ll}
+20q+9<18n & \text{changed symbol},\\
+10q+7<9n & \text{unchanged symbol}.
+\end{array}
+\]
+Subtract the expressions in the table. Changed instructions have mixed rankings across choices of $q$ for every $n\ge6$; unchanged instructions do so for every $n\ge4$: $q=0$ favors direct, and $q=n-1$ reverses it in those ranges. Total path cost depends on the states visited and writes performed.
+
+These are exact costs for two explicit constructions after specified translation, not a theorem of global minimality. Pitt's protocol phases cannot be equated with switch crossings. No physical volume, time, reliability or energy follows.
+
+\src{ResourceBounds.bick\_local\_exact, umc\_local\_exact,\newline changed\_mixed\_every, unchanged\_mixed\_every.}
+
+\pagehead{VII / 24}{A matched program}
+Consider a three-state unary eraser:
+\begin{center}
+\begin{tabular}{cll}
+\toprule
+State & Read 0 & Read 1\\
+\midrule
+0 & write 0, L, state 1 & write 1, R, state 0\\
+1 & write 0, R, state 2 & write 0, L, state 1\\
+2 & halt unchanged & halt unchanged\\
+\bottomrule
+\end{tabular}
+\end{center}
+Start tape $010$ on positions $0,1,2$, head $1$, state $0$. Blank cells outside are zero.
+\begin{center}
+\begin{tabular}{rrrrlrr}
+\toprule
+Step&$q$&$h$&Read&Tape after&UMC visits&Bick. double\\
+\midrule
+0&0&1&1&010&60&70\\
+1&0&2&0&010&60&70\\
+2&1&1&1&000&45&35\\
+3&1&0&0&000&100&70\\
+4&2&1&0&000&140&70\\
+\midrule
+&&&&Total&405&315\\
+\bottomrule
+\end{tabular}
+\end{center}
+Head path $1,2,1,0,1$; final head $1$, tape $000$. Substitute $n=3$ to get $9n+8=35$ for a changed Bickford transaction and $70$ unchanged. Substituting each $q$ in the UMC formulas yields the table.
+
+Translate 315 double visits to 630 S/L visits. For three cells Bickford uses 108 double sites (216 S/L); direct UMC uses 183 S/L. Direct saves about 15.3\% of sites and 35.7\% of visits on that basis. The native double vocabulary reverses those rankings. Pitt's account of the same program is 24 phases and 10 releases.
+
+The comparison specifies source, input, terminal observation, translation and cost unit. It is not a prediction about tabletop machines.
+
+\src{ResourceComparison; ResourceBounds.bick\_path\_formula, direct\_path\_formula.}
+
+\pagehead{VII / 25}{Exercises}
+\mini{1. State or location?}
+One S/L switch starts at 0. Traverse $S$, then $L$, then $S$. Give the output word and final bit. What is lost if branching exits merge?
+
+\mini{2. Residual equality}
+The words $(S,S_0)$ and $(L,L')$ are different legal histories from 0. Show that they have equal residuals. Give a word with a different residual.
+
+\mini{3. Hidden loop}
+Wire $S_0$ back to $S$ and leave $S_1$ terminal. Start at 0. What is the call output and final bit? Why is the repeated inlet not a lasso? What if both outputs return?
+
+\mini{4. Contraction}
+Prove that contracting adjacent pairs at the original embedding removes at least one identity. Why does the reasoning fail after quotient?
+
+\mini{5. Interrupting observer}
+Using the separation table, find the shortest complete call where A and B differ in visit count. Why does this not distinguish strict histories but allow ordinary distinction?
+
+\mini{6. Resource comparison}
+At $n=6$, find states favoring each architecture for changed symbols. Do unchanged-symbol rankings vary too?
+
+\mini{7. Quantifiers}
+Why can $\forall P\,\exists M\,\forall m\ge M$ not be exchanged with $\exists M\,\forall P$ in the prefix theorem?
+
+\pagehead{VII / 26}{Solutions}
+\textbf{1.} $S$ exits $S_0$, sets 1. $L$ exits blind, sets 0. Final $S$ exits $S_0$, sets 1. Merged position no longer reveals the old bit; retained state or other explicit records might.
+
+\textbf{2.} Both leave bit 1. Induction on continuation length proves equal future words. The empty history leaves 0 and accepts $(S,S_0)$, impossible from 1.
+
+\textbf{3.} First visit returns with 1; second exits $S_1$ and sets 0. Position alone is not repeated full configuration. If both return, two visits restore the full configuration, a period-two lasso.
+
+\textbf{4.} A genuine visit ends in the output sort; another begins in the input sort. They cannot agree. After quotient, a connection class can contain both sorts. Origin tags distinguish genuine state changes from identities.
+
+\textbf{5.} The $i$ call from 0 takes two visits in A and one in B. Both finish $(o_0,0)$. The success word omits time and internal state. Interrupt A after its first visit, then read $j$ to see $o_1$, impossible in B.
+
+\textbf{6.} Bickford translated costs 124 changed and 248 unchanged. At $q=0$ direct costs 25 or 60; at $q=5$ direct costs 125 or 260. Both rankings vary.
+
+\textbf{7.} A prefix can require arbitrarily much tape; no one finite extent suffices. Unbounded operation assumes accessible memory and continued supply. Actual expansion or resource provisioning must be consistent with the machine model.
+
+\pagehead{REFERENCE / 27}{Reading the literature}
+\small
+[1] N. Bickford. \emph{Images from Marble Runs and Turing Machines}. Author's G4G11 account, 25 March 2014. \href{https://nbickford.wordpress.com/2014/03/25/images-from-marble-runs-and-turing-machines/}{Original author account.}
+
+[2] L. Pitt. \emph{Turing Tumble is Turing-Complete}. Theoretical Computer Science 948, 113734, 2023. \href{https://doi.org/10.1016/j.tcs.2023.113734}{DOI}; \href{https://arxiv.org/abs/2110.09343}{preprint}.
+
+[3] H. Ani, E. D. Demaine, D. Hendrickson and J. Lynch. \emph{Trains, games, and complexity: 0/1/2-player motion planning through input/output gadgets}. Theoretical Computer Science 969, 113945, 2023. \href{https://doi.org/10.1016/j.tcs.2023.113945}{DOI}.
+
+[4] E. D. Demaine, I. Grosof, J. Lynch and M. Rudoy. \emph{Computational Complexity of Motion Planning of a Robot through Simple Gadgets}. FUN 2018, LIPIcs 100, 18:1--18:21. \href{https://doi.org/10.4230/LIPIcs.FUN.2018.18}{DOI}.
+
+[5] L. Chung, E. D. Demaine, J. Diomidova, D. Hendrickson, V. Hu, H. Layers, J. Lynch and R. Nag. \emph{Gadgets and Gizmos: A Formal Model of Simulation in the Gadget Framework for Motion Planning}. arXiv:2612.10147v1, 7 December 2026. \href{https://arxiv.org/html/2612.10147v1}{Preprint}. Ordinary contraction precedes the specialized strict projection proved here.
+
+[6] P. Katis, N. Sabadini and R. F. C. Walters. \emph{Feedback, trace and fixed-point semantics}. RAIRO 36(2), 181--194, 2002. \href{https://doi.org/10.1051/ita:2002009}{DOI}.
+
+[7] N. Lynch and F. Vaandrager. \emph{Forward and Backward Simulations. Part I: Untimed Systems}. Information and Computation 121(2), 214--233, 1995. \href{https://doi.org/10.1006/inco.1995.1134}{DOI}.
+
+[8] D. Hendrickson. \emph{Gadgets and Gizmos: A Formal Model of Simulation in the Gadget Framework for Motion Planning}. Master's thesis, MIT, June 2021. \href{https://erikdemaine.org/theses/dhendricksonM.pdf}{Thesis}.
+
+\pagehead{REFERENCE / 28}{Finding the formal proofs}
+\small
+Lean 4.24.0. The scientific manuscript and declarations below provide the precise statements and proofs. Finite certificates check concrete traces; unbounded claims use induction, not finite testing.
+\begin{tabular}{@{}L{4.1cm} L{11cm}@{}}
+\toprule
+Topic & Lean declarations/modules\\
+\midrule
+Representation & IOLanguage.next\_functional, realize\_language, residual\_native\\
+Finite residuals & FiniteResidual.finite\_residual\_iff, table\_realizes\\
+Composition & LanguageTensor.routed\_run, run\_routed, hidden\_trace\_iff, public\_language\_iff\\
+Classes & DirectedQuotient.fromEquivalence, class\_execution\_iff, wire\_roundtrip\\
+Strict projection & ChungCompatibility.quotient\_projection\\
+Separation & ChungTerminatingSeparation.terminating\_separation; ChungSeparation.total\_separation\\
+Substitution & Substitution.crossing, undefined\_no\_boundary, context\_iff\\
+Progress & Progress.classify, scan\_classifies, checkLoop\_sound, checkLoop\_complete\\
+Executable hiding & ExecutableHiding.finite\_cross\_iff, finite\_hidden\_eq, public\_residual\_bound\\
+Native simulation & Observable.observation\_iff; BickfordObservable; PittObservable; DirectObservable; UMCObservable\\
+Memory families & MemoryFamily.every\_finite\_prefix, literal\_extension\\
+Cross-model & CompareSources.two\_carriers\_same\_prefix; CompareHalts.both\_halt\\
+Resources & ResourceComparison.footprint\_comparison; ResourceBounds.bick\_local\_exact, umc\_local\_exact, changed\_mixed\_every, unchanged\_mixed\_every\\
+\bottomrule
+\end{tabular}
+\mini{A final distinction}
+A mechanically realizable component still needs separate demonstration of its transitions, including failures, under real conditions. A proof of an ideal model neither supplies energy nor manufactures a switch.
+\end{document}

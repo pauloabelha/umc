@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="660" viewBox="0 0 1280 660" role="img" aria-labelledby="title desc">
+<title id="title">Equal completed calls, unequal unrestricted histories</title>
+<desc id="desc">From bit zero, circuit A loops once at input i, setting its bit to one, then exits o0 and resets to zero. Circuit B exits directly at o0 and resets. Both read at j. An unrestricted visitor can stop after A's first loop and invoke j, seeing one. A single token following the directed rules must finish the i call and sees zero afterward.</desc>
+<defs>
+ <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#31493f"/></marker>
+ <marker id="arrclay" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#a85436"/></marker>
+ <style>
+ .head{font:700 28px 'DejaVu Sans',sans-serif;fill:#263b34}
+ .sub{font:400 20px 'DejaVu Sans',sans-serif;fill:#55645d}
+ .txt{font:400 21px 'DejaVu Sans',sans-serif;fill:#22342e}
+ .bold{font:700 22px 'DejaVu Sans',sans-serif;fill:#22342e}
+ .small{font:400 17px 'DejaVu Sans',sans-serif;fill:#55645d}
+ .pill{fill:#eef3ee;stroke:#456453;stroke-width:2;rx:8}
+ .warn{fill:#f9eee8;stroke:#b26945;stroke-width:2;rx:8}
+ .arr{stroke:#31493f;stroke-width:3;fill:none;marker-end:url(#arr)}
+ .cut{stroke:#a85436;stroke-width:3;stroke-dasharray:8 5;fill:none;marker-end:url(#arrclay)}
+ </style>
+</defs>
+<rect width="1280" height="660" fill="#fff"/>
+<text x="35" y="43" class="head">Equal completed calls, unequal unrestricted histories</text>
+<text x="35" y="77" class="sub">Both components read at j: exit oₛ, retain s. Start at bit 0.</text>
+<rect x="35" y="107" width="1210" height="302" rx="12" fill="#f6f8f5" stroke="#d5dfd8"/>
+<text x="58" y="143" class="bold">A</text>
+<text x="106" y="143" class="small">one feedback visit, then reset</text>
+<rect x="62" y="170" width="178" height="68" class="pill"/><text x="151" y="197" text-anchor="middle" class="bold">i, bit 0</text><text x="151" y="221" text-anchor="middle" class="small">enter</text>
+<path d="M240 203H345" class="arr"/><text x="292" y="189" text-anchor="middle" class="small">write 1</text>
+<rect x="351" y="170" width="188" height="68" class="warn"/><text x="445" y="197" text-anchor="middle" class="bold">i, bit 1</text><text x="445" y="221" text-anchor="middle" class="small">loop back</text>
+<path d="M539 203H655" class="arr"/><text x="598" y="189" text-anchor="middle" class="small">write 0</text>
+<rect x="662" y="170" width="175" height="68" class="pill"/><text x="749" y="197" text-anchor="middle" class="bold">o₀, bit 0</text><text x="749" y="221" text-anchor="middle" class="small">completed</text>
+<path d="M837 203H969" class="arr"/>
+<rect x="975" y="170" width="235" height="68" class="pill"/><text x="1092" y="197" text-anchor="middle" class="bold">next j → o₀</text><text x="1092" y="221" text-anchor="middle" class="small">bit remains 0</text>
+<path d="M445 238V268H561" class="cut"/><text x="460" y="290" class="small" fill="#a85436">interrupt</text>
+<rect x="567" y="248" width="268" height="55" class="warn"/><text x="701" y="283" text-anchor="middle" class="bold">j → o₁, bit 1</text>
+<text x="58" y="333" class="bold">B</text>
+<text x="106" y="333" class="small">direct reset, no intermediate bit 1</text>
+<rect x="62" y="345" width="178" height="50" class="pill"/><text x="151" y="377" text-anchor="middle" class="bold">i, bit 0</text>
+<path d="M240 370H655" class="arr"/><text x="447" y="356" text-anchor="middle" class="small">write 0 directly</text>
+<rect x="662" y="345" width="175" height="50" class="pill"/><text x="749" y="377" text-anchor="middle" class="bold">o₀, bit 0</text>
+<path d="M837 370H969" class="arr"/>
+<rect x="975" y="345" width="235" height="50" class="pill"/><text x="1092" y="377" text-anchor="middle" class="bold">next j → o₀</text>
+<rect x="35" y="432" width="595" height="180" rx="10" fill="#eef3ee" stroke="#c3d5c9"/>
+<text x="55" y="470" class="bold">Completed I/O protocol</text>
+<text x="55" y="507" class="txt">i → o₀, then j → o₀ in both.</text>
+<text x="55" y="543" class="txt">Every call terminates in at most two visits.</text>
+<text x="55" y="580" class="small">The marble must finish its first call.</text>
+<rect x="650" y="432" width="595" height="180" rx="10" fill="#f9eee8" stroke="#e3c3b2"/>
+<text x="670" y="470" class="bold">Ordinary quotient traversal protocol</text>
+<text x="670" y="507" class="txt">[i → i, j → o₁] is legal in A, not B.</text>
+<text x="670" y="543" class="txt">A genuine visit changed the retained state.</text>
+<text x="670" y="580" class="small">An agent may stop at exposed i and begin at j.</text>
+<text x="35" y="640" class="small">Ideal transition trace, not mechanical geometry. Lean: ChungTerminatingSeparation.terminating_separation.</text>
+</svg>

@@ -1,0 +1,61 @@
+\section{Formal artifact map}\label{app:map}
+The checked development is in \texttt{prior-art/}, with a pinned Lean
+4.24.0 toolchain and a separately audited original UMC development.
+The following map gives representative declaration names (namespace
+\texttt{PriorArt} except where the original UMC development supplies
+the theorem). Names point to source definitions and propositions, not
+unchecked pseudocode. The clean audit of the mathematical source
+baseline (commit \texttt{2568c79}) reports 120 jobs, 152 locked files,
+1787 public theorem declarations and 23 selected dependency checks,
+with only standard Lean axioms. Use \texttt{lake build} and
+\texttt{python3 verify\_integrity.\allowbreak py} in the artifact directory; see its
+README for pinned dependencies and the complete audit.
+
+\small\raggedright
+\begin{description}
+\item[Local languages and memory.]
+\texttt{IOLanguage.\allowbreak next\_functional},
+\texttt{realize\_language}, \texttt{residual\_native};
+\texttt{FiniteResidual.\allowbreak finite\_residual\_iff}.
+\item[Directed composition.]
+\texttt{LanguageTensor.\allowbreak routed\_run}, \texttt{run\_routed},
+\texttt{hidden\_trace\_iff}, \texttt{public\_language\_iff};
+\texttt{DirectedQuotient.\allowbreak class\_execution\_iff}.
+\item[Ordinary quotient and separation.]
+\texttt{ChungCompatibility.\allowbreak embedded\_is\_gizmo},
+\texttt{ordinary\_tensor\_iff}, \texttt{ordinary\_quotient\_tagged},
+\texttt{quotient\_projection};
+\texttt{ChungTerminatingSeparation.\allowbreak terminating\_separation}.
+\item[Composition and rejection.]
+\texttt{Substitution.\allowbreak crossing}, \texttt{undefined\_no\_boundary},
+\texttt{context\_iff}; \texttt{Basis.\allowbreak double\_to\_sl},
+\texttt{sl\_to\_double}, \texttt{cut\_pair};
+\texttt{Substitution.\allowbreak Example.\allowbreak cut\_blocks}.
+\item[Finite execution.]
+\texttt{Progress.\allowbreak classify}, \texttt{checkLoop\_sound},
+\texttt{checkLoop\_complete};
+\texttt{ExecutableHiding.\allowbreak finite\_cross\_iff},
+\texttt{public\_residual\_bound}.
+\item[Native construction and observation.]
+\texttt{BickfordRefinement.\allowbreak oneVisit}, \texttt{compile\_related};
+\texttt{PittRefinement.\allowbreak pair\_first\_exit}, \texttt{halt\_first\_exit};
+\texttt{Observable.\allowbreak observation\_iff};
+\texttt{BickfordObservable.\allowbreak refinement},
+\texttt{PittObservable.\allowbreak refinement}, \texttt{DirectObservable.\allowbreak refinement},
+\texttt{UMCObservable.\allowbreak UniversalLine.\allowbreak refinement}.
+\item[Extent and universality.]
+\texttt{MemoryFamily.\allowbreak every\_finite\_prefix}, \texttt{literal\_extension};
+\texttt{BickfordMemoryFamily.\allowbreak family}, \texttt{PittMemoryFamily.\allowbreak family};
+\texttt{CompareSources.\allowbreak two\_carriers\_same\_prefix};
+\texttt{CompareHalts.\allowbreak both\_halt};
+original UMC \texttt{Direct.\allowbreak universal}, \texttt{Seven.\allowbreak universal},
+\texttt{Seven.\allowbreak finite\_universal}.
+\item[Exact resource accounting.]
+\texttt{ResourceBounds.\allowbreak bick\_local\_exact},
+\texttt{umc\_local\_exact}, \texttt{changed\_mixed\_every},
+\texttt{unchanged\_mixed\_every}, \texttt{bick\_path\_formula},
+\texttt{direct\_path\_formula};
+\texttt{ResourceComparison.\allowbreak native\_counts};
+\texttt{Flat.\allowbreak translatedBoard\_contract}.
+\end{description}
+\normalsize
