@@ -167,3 +167,34 @@ and terminal observation, not with an assumed canonical reset.
 The generic unbounded memory extension remains a separate obligation.
 This is a finite, same-source comparison, not a new physical-universality
 claim or a claim that Bickford published this extension.
+
+## Both native machines now instantiate the same relational theorem
+
+The Bickford and Pitt source proofs each discharge the obligations of
+`Observable.Refinement`, respectively through
+[BickfordObservable.lean](BickfordObservable.lean) and
+[PittObservable.lean](PittObservable.lean).
+
+| Obligation | Bickford instance | Pitt instance |
+| --- | --- | --- |
+| Retained state relation | each ring stores its intended bit; rotation allowed | canonical one-hot marker state at checkpoint |
+| Ordinary local transaction | individual double-switch and wire trace | query/compute/return protocol with actual writes |
+| Terminal | explicit halt/capacity port and read all physical rings | terminal route supplies state, h scan head, S retained tape |
+| Output soundness | partial decoder rejects absent ring | actual observer does not consult safe domain or source |
+| Source terminal case | distinct explicit exit transition | explicit source halt-detection phase |
+| Generic theorem | `BickfordObservable.observation_iff` | `PittObservable.observation_iff` |
+
+Both theorems are instances of the **same** `Observable.observation_iff`.
+The abstract theorem is independent of the component type, the topology,
+the number of marbles, and the source instruction format. The concrete
+execution models supply the relation and actual positive first-exit proofs.
+The original proof objects retain the evidence and qualifications needed
+to make the abstraction meaningful. Capacity and physical supply are still
+separate obligations; for Pitt the shared instance is on a finite-safe
+source domain with ideal replenished supply, rather than an unqualified
+claim about stock hardware.
+
+Next, finish a uniform-extension theorem for the reconstructed Bickford
+model, check the two machines under a common observation projection, and
+test the framework against the pre-existing UMC proof as a third independent
+instance. Do not change that proof to manufacture an easy match.
