@@ -5,7 +5,7 @@ leanOptions = { warningAsError = true }
 
 [[lean_lib]]
 name = "UMCPriorArt"
-roots = ["Common", "Network", "Basis", "Bickford", "BickfordRefinement", "Pitt", "PittRefinement", "Ani", "Normalize", "Certificate", "CertificateExamples", "CertificateImport", "ExternalCertificates", "Cycle", "Schema"]
+roots = ["Common", "Observable", "Network", "Basis", "Bickford", "BickfordRefinement", "BickfordSchema", "BickfordExample", "Pitt", "PittRefinement", "Ani", "Normalize", "Certificate", "CertificateExamples", "CertificateImport", "ExternalCertificates", "Cycle", "Schema", "CompareSources"]
 
 [[lean_lib]]
 name = "UMCExisting"

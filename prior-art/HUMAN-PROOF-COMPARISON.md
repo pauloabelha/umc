@@ -123,3 +123,47 @@ conditional on its premises. Neither relieves us of the obligation to prove
 the complete native construction. When the equivalences are earned,
 bring UMC in as a third independent realization and test whether its
 existing proof supplies the same objects without adding special cases.
+
+## The comparison now has a checked commuting diagram
+
+The new native developments are
+[BickfordRefinement.lean](BickfordRefinement.lean),
+[BickfordSchema.lean](BickfordSchema.lean) and
+[PittRefinement.lean](PittRefinement.lean). Their proof narratives use the
+same sequence of questions without treating their transitions as equal.
+Bickford's completed cell macro has an actual primitive-level proof,
+including explicit wire events and bidirectional halt/capacity observation.
+Pitt's two-ball query/compute phases have explicit supply, output decoding,
+failure, finite-prefix extension, and finite-safe halt reflection.
+
+The key alignment is [CompareSources.lean](CompareSources.lean).
+`left_commutes` and `right_commutes` show the two source models agree
+on an ordinary interior transition under the same table and the same
+tape (extended by zero outside the finite Bickford tape).
+`prefix_native` turns the Bickford finite source run into Pitt's native
+inductive path. The theorem `two_carriers_same_prefix` lifts this
+common source run into **both** native target executions: a primitive
+Bickford crossing/wire trace and a Pitt hopper-protocol phase trace.
+The source input, the final running configuration, and all tape data
+agree. The numerical step units are deliberately distinct.
+
+The two native halt conventions need care. In Bickford's reconstruction
+the final cell executes a halt transaction, and the existing output port
+preserves the head and tape but does not identify the preceding control
+state. Pitt detects an absent rule and retains the terminal state as a
+route label. `halt_tape` proves unchanged-tape agreement when the
+Bickford halt rule is compiled to restore its original bit. We will not
+recover a lost state from an assumed hidden register; either expose a
+state-indexed halt route or use a common projected output.
+
+This is why the [Observable](Observable.lean) interface is relational.
+A native ready state need not be canonical (Bickford can return to the
+same ring with a different cursor representation). Typed observations
+express distinctions that actually survive at the output. The proved
+`observation_iff` factors a target trace at its first exits; the
+abstract theorem is sound with a separately proved transition relation
+and terminal observation, not with an assumed canonical reset.
+
+The generic unbounded memory extension remains a separate obligation.
+This is a finite, same-source comparison, not a new physical-universality
+claim or a claim that Bickford published this extension.
