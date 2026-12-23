@@ -253,3 +253,20 @@ histories may interrupt a state-changing traversal at an inlet and then query
 another port. The strict completed-history theorem deliberately does not
 identify such interrupted executions. The Lean nonmembership proof uses an
 inductive safety invariant over original arc projections and contractions.
+
+## Stronger separation: every call finishes
+
+The independent review yielded `ChungTerminatingSeparation.terminating_separation`.
+Two total primitives have identical hidden crossing functions at every input
+and retained state, and every external call completes in at most two primitive
+visits. At input i, circuit A from bit 0 loops once while writing 1; its next i
+visit exits and resets to 0. Circuit B exits and resets directly. Both read the
+bit at j. From initial bit 0 the unrestricted ordinary history [i→i,j→o1]
+is legal only for A: an agent can stop at the revisited exposed input class
+before the completed transaction resets the bit, then query j. The strict
+token cannot interrupt that call. Thus neither primitive totality nor total
+completion suffices to equate unrestricted histories. The Lean proof includes
+bounded actual execution and an inductive nonmembership invariant. This
+sharpens rather than retracts the strict-projection result; it is not a
+refutation of Ani et al.'s simulation definition without reconciling their
+mapped-location and feedback admissibility conventions.

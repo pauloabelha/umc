@@ -30,6 +30,7 @@ EXPECTED = {
     "PriorArt.DirectedQuotient.class_execution_iff",
     "PriorArt.ChungCompatibility.quotient_projection",
     "PriorArt.ChungSeparation.total_separation",
+    "PriorArt.ChungTerminatingSeparation.terminating_separation",
     "PriorArt.Progress.scan_classifies",
     "PriorArt.FiniteResidual.finite_residual_iff",
     "PriorArt.ExecutableHiding.finite_hidden_eq",

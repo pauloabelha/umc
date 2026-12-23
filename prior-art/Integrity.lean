@@ -12,6 +12,7 @@ import LanguageTensor
 import DirectedQuotient
 import ChungCompatibility
 import ChungSeparation
+import ChungTerminatingSeparation
 import Progress
 import FiniteResidual
 import ExecutableHiding
@@ -125,5 +126,10 @@ run_cmd (checkDependencies ``PriorArt.ResourceBounds.umc_local_exact
   [``Direct.instruction_exact, ``PriorArt.ResourceBounds.umc_cost_exact])
 run_cmd (checkDependencies ``PriorArt.ChungSeparation.total_separation
   [``PriorArt.ChungSeparation.hidden_total_equal, ``PriorArt.ChungSeparation.bTotal_ordinary_not,
+   ``PriorArt.ChungCompatibility.ordinary_quotient_tagged])
+run_cmd (checkDependencies ``PriorArt.ChungTerminatingSeparation.terminating_separation
+  [``PriorArt.ChungTerminatingSeparation.hidden_cross_equal,
+   ``PriorArt.ChungTerminatingSeparation.all_completed,
+   ``PriorArt.ChungTerminatingSeparation.b_ordinary_not,
    ``PriorArt.ChungCompatibility.ordinary_quotient_tagged])
 end PriorArtIntegrity
