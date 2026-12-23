@@ -66,10 +66,27 @@ gravity supply assumptions are not mathematical refinements of one another.
 A phase, a primitive switch visit, a marble release and a physical
 energy expenditure are different quantities.
 
+## Fixed-interface separation and its boundary repair
+
+[04-terminating-separation.svg](04-terminating-separation.svg) is the
+older illustration of the terminating counterexample.
+[05-insulation.svg](05-insulation.svg) is Figure 1 of the revised
+FUN manuscript and the shared student illustration. Panels (a) and
+(b) specify the equal completed functions and the distinguishing
+ordinary history from the initialized bit zero. Panel (c) exposes
+fresh entries through a stateless directed identity per entry,
+while the original feedback stays attached to the old private inlet.
+The original bit and wires are preserved. Each completed traversal
+gains one ideal native visit. In both wrapped networks the former
+distinguishing history is rejected, and all finite public histories
+agree. See `BoundaryWrapper.wrapper_language` and
+`BoundaryWrapper.Regression.separation_removed`. This is an ideal
+schematic, not a manufactured mechanism.
+
 ## Reproduction and inspection
 
-All three SVGs parsed as XML and were rendered through Inkscape to PNG at
-their declared 1200-pixel widths. The rendered figures were visually inspected.
+The shared SVGs were parsed and rendered through Inkscape at their
+respective declared dimensions. The rendered figures were visually inspected.
 For print-vector embedding, use for example:
 
 ```sh

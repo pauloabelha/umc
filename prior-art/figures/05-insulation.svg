@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="830" height="700" viewBox="0 0 830 700">
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#303d37"/></marker>
+  <marker id="green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#386451"/></marker>
+  <style>
+    text {font-family: "DejaVu Sans", sans-serif;fill:#253b32;font-size:19px}
+    .title {font-size:24px;font-weight:bold}
+    .small {font-size:17px}
+    .tiny {font-size:15px}
+    .wire {fill:none;stroke:#303d37;stroke-width:2.8;marker-end:url(#arr)}
+    .loop {fill:none;stroke:#386451;stroke-width:3;marker-end:url(#green)}
+    .port {fill:#fff;stroke:#263e35;stroke-width:2.7}
+    .box {fill:#f2f4ee;stroke:#627b6c;stroke-width:1.8;rx:10}
+    .divider {stroke:#d0d8d0;stroke-width:1.5}
+    .red {fill:#aa593e}
+    .green {fill:#386451}
+  </style>
+</defs>
+<path class="divider" d="M410 14V341 M15 350H815"/>
+<!-- (a) Same completed calls -->
+<text class="title" x="15" y="32">(a) Same completed calls</text>
+<text class="small" x="15" y="60">Both start with retained bit s.</text>
+<rect class="box" x="13" y="82" width="372" height="148"/>
+<text x="29" y="110" font-weight="bold">Input</text>
+<text x="147" y="110" font-weight="bold">Exit</text>
+<text x="275" y="110" font-weight="bold">New bit</text>
+<path d="M26 121H371" class="divider"/>
+<text x="30" y="153">i, s=0 or 1</text><text x="153" y="153">o₀</text><text x="292" y="153">0</text>
+<text x="30" y="192">j, s=0 or 1</text><text x="153" y="192">oₛ</text><text x="292" y="192">s</text>
+<text class="small" x="15" y="267">A: i may take two visits.</text>
+<text class="small" x="15" y="294">B: i always takes one visit.</text>
+<text class="small" x="15" y="322">Same output, same final state.</text>
+<!-- (b) Genuine vs inert -->
+<text class="title" x="425" y="32">(b) One hidden difference</text>
+<text class="small" x="425" y="60">Ordinary observations, initial bit 0.</text>
+<text x="425" y="112" font-weight="bold">A</text>
+<rect class="box" x="458" y="88" width="98" height="47"/><text x="507" y="119" text-anchor="middle">i → i</text>
+<path class="wire" d="M560 112H589"/>
+<rect class="box" x="594" y="88" width="84" height="47"/><text x="636" y="119" text-anchor="middle">s=1</text>
+<path class="wire" d="M681 112H709"/>
+<rect class="box" x="714" y="88" width="91" height="47"/><text x="759" y="119" text-anchor="middle">j → o₁</text>
+<text class="tiny green" x="459" y="159">genuine return</text>
+<text x="425" y="211" font-weight="bold">B</text>
+<rect class="box" x="458" y="186" width="98" height="47"/><text x="507" y="217" text-anchor="middle">i → i</text>
+<path class="wire" d="M560 210H589"/>
+<rect class="box" x="594" y="186" width="84" height="47"/><text x="636" y="217" text-anchor="middle">s=0</text>
+<path class="wire" d="M681 210H709"/>
+<rect class="box" x="714" y="186" width="91" height="47"/><text x="759" y="217" text-anchor="middle">j → o₀</text>
+<text class="tiny" x="459" y="257">inert stutter</text>
+<text class="small red" x="425" y="295">The word (i→i)(j→o₁)</text>
+<text class="small red" x="425" y="322">is legal only in A.</text>
+<!-- (c) insulated boundary -->
+<g transform="translate(-620 355)">
+<text class="title" x="840" y="32">(c) Move the public boundary</text>
+<text class="small" x="840" y="60">Insert one directed identity per entry.</text>
+<circle class="port" cx="855" cy="116" r="7"/><text x="847" y="94" class="small">i</text>
+<path class="wire" d="M866 116H894"/>
+<rect x="899" y="97" width="63" height="38" rx="5" fill="#e0ebdd" stroke="#386451" stroke-width="2"/>
+<text class="small" x="931" y="122" text-anchor="middle">→</text>
+<path class="wire" d="M963 116H1002"/>
+<rect class="box" x="1007" y="94" width="153" height="140"/>
+<circle cx="1007" cy="116" r="5" fill="#386451"/><text class="tiny" x="1020" y="122">old i</text>
+<circle cx="1007" cy="210" r="5" fill="#386451"/><text class="tiny" x="1020" y="216">old j</text>
+<text class="small" x="1083" y="180" text-anchor="middle">original</text>
+<!-- feedback path inside retained original boundary -->
+<path class="loop" d="M1129 150V84H982V116H1000"/>
+<text class="tiny green" x="1006" y="80">feedback</text><text class="tiny green" x="1136" y="143">ℓ</text>
+<path class="wire" d="M1160 146H1198"/><circle class="port" cx="1207" cy="146" r="7"/><text class="tiny" x="1198" y="129">o₀</text>
+<path class="wire" d="M1160 201H1198"/><circle class="port" cx="1207" cy="201" r="7"/><text class="tiny" x="1198" y="184">o₁</text>
+<circle class="port" cx="855" cy="210" r="7"/><text x="847" y="190" class="small">j</text>
+<path class="wire" d="M866 210H894"/>
+<rect x="899" y="191" width="63" height="38" rx="5" fill="#e0ebdd" stroke="#386451" stroke-width="2"/>
+<text class="small" x="931" y="216" text-anchor="middle">→</text>
+<path class="wire" d="M963 210H1002"/>
+<text class="small" x="840" y="270">Original feedback stays private.</text>
+<text class="small" x="840" y="296">No genuine return to public i or j.</text>
+<text class="small green" x="840" y="322">+1 visit per call; no new varying bit.</text>
+</g>
+</svg>

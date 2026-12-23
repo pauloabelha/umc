@@ -1,8 +1,11 @@
 # When a Marble Cannot Stop
 
 Full English research manuscript, in anonymous provisional submission form.
-The scientific baseline is commit 2568c79, with the terminating separation
-theorem checked. The article is separate from PAPER-DRAFT.md: it develops
+The mathematical baseline is commit f5159fa, with the terminating separation
+and constructive boundary-insulation theorems checked. The revision
+explicitly distinguishes the original fixed interface from the stateless
+wrapper, and attributes the diode-protection suggestion to Chung et al.
+(Section 6.2). The article is separate from PAPER-DRAFT.md: it develops
 the main theorem from a concrete marble problem, then gives proofs and
 case studies. It makes no assertion of publication acceptance, physical
 universality, or a solution of the unrestricted gizmo simulation problem.
@@ -40,7 +43,7 @@ review and the chosen venue's live requirements before submission.
 ## Source and figures
 
 FUN.tex is the official wrapper; abstract.tex, body.tex, bibliography.tex,
-and artifact.tex contain the full text. The four vector diagrams are
+and artifact.tex contain the full text. The four vector diagrams included in the revised paper are
 exported from SVGs in ../figures. They describe abstract behavior;
 they are not collision-qualified renderings. See the appendix for formal
 declaration names and exact strength of the checked results.

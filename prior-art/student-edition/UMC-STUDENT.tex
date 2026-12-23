@@ -1,6 +1,7 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[top=23mm,bottom=23mm,left=23mm,right=23mm]{geometry}
 \usepackage{amsmath,amssymb,graphicx,xcolor,booktabs,array}
+\usepackage{lmodern}
 \usepackage[hidelinks]{hyperref}
 \definecolor{pine}{HTML}{264A3F}
 \definecolor{slate}{HTML}{344B56}
@@ -52,7 +53,7 @@ language semantics and certified composition\par}
 \vspace{8mm}
 A marble moves through an ideal network of switches. Each switch has a little memory; the wire it follows depends on that memory. Put enough of these switches together, and the question of where the marble goes becomes a question about computation.
 
-This guide starts with a single switch, then builds the mathematics of histories, composition, and simulation. It develops the same results as the scientific manuscript \textit{Directed Gadget Composition and Certified Computation}, including the precise connection to the gizmo language formalism and its limits.
+This guide starts with a single switch, then builds the mathematics of histories, composition, and simulation. It develops the same results as the scientific manuscript \textit{When a Marble Cannot Stop: Boundary Insulation and Certified Gadget Composition}, including the precise connection to the gizmo language formalism, the obstruction at a fixed boundary, and a constructive repair.
 
 \vfill
 \textcolor{pine}{\rule{\linewidth}{1pt}}\par
@@ -67,11 +68,11 @@ This guide starts with a single switch, then builds the mathematics of histories
 I & One marble, one bit; the operational model & 3--5\\
 II & Histories, residuals and finite memory & 6--8\\
 III & Tensor, wiring and the composition theorem & 9--11\\
-IV & Ordinary gizmo languages and the exact restricted theorem & 12--15\\
-V & Replacement contracts, real exits and finite progress & 16--18\\
-VI & Three native computational constructions; universality & 19--24\\
-VII & Resource accounting, exercises and solutions & 25--28\\
-& References and proof correspondence & 29--30\\
+IV & Ordinary gizmo languages, obstruction and repair & 12--17\\
+V & Replacement contracts, real exits and finite progress & 18--20\\
+VI & Three native computational constructions; universality & 21--26\\
+VII & Resource accounting, exercises and solutions & 27--30\\
+& References and proof correspondence & 31--32\\
 \bottomrule
 \end{tabular}
 
@@ -85,7 +86,7 @@ You need to know how to read a function, a table and a simple induction proof. T
 \item A simulation proves that one execution realizes another at designated checkpoints.
 \item A physical mechanism must additionally obey its stated transition table under specified conditions.
 \end{enumerate}
-We will prove mathematical facts about the first three. The fourth requires separate mechanical evidence. The main finding is not that marble computers are possible in theory; prior work established related constructions. It is a precise statement about how the directed language of a network can be obtained from its components, how this relates to ordinary gizmo composition, and when a component may be safely replaced by a more detailed implementation.
+We will prove mathematical facts about the first three. The fourth requires separate mechanical evidence. The main finding is not that marble computers are possible in theory; prior work established related constructions. It is a precise statement about how the directed language of a network can be obtained from its components, why identical complete calls can still conceal a different ordinary traversal language, and how one stateless passage per entrance repairs that difference.
 
 \note{How to use this book}{Read the worked traces slowly. At each arrow, ask: where is the token, which state changes, and what makes the next state legal? If an operation is hidden, ask what information we lose by hiding it.}
 
@@ -117,7 +118,7 @@ Starting at $b=0$, a switch visit produces $S_0$ and flips the bit to 1. The nex
 The \emph{source} is the abstract computation we want, for example a Turing machine instruction. The \emph{executor} is the explicitly wired network. The \emph{observer} reads the executor's state or output. An observer may compare against the source; it must never steer the token, invent a missing output, or supply the answer.
 
 \note{Why name this carefully?}{The ideal S/L primitive already appears in Ani et al. [3, Fig. 3(e)]. We are not inventing the abstract switch or claiming that the real mechanical realization is already qualified.}
-\src{Basis.slVisit; the science manuscript's Figure 1.}
+\src{Basis.slVisit; the science manuscript's diagram of two switch bases.}
 
 \pagehead{I / 02}{Component, port and transition}
 A \emph{component} consists of three sets and a partial function:
@@ -416,6 +417,82 @@ Even total bounded completed calls do not characterize unrestricted ordinary obs
 
 \src{ChungTerminatingSeparation.terminating\_separation; ChungSeparation.total\_separation.}
 
+\pagehead{IV / 13a}{Making the return private}
+In the previous example, A and B give exactly the same answer if each
+call is allowed to finish. The ordinary observer nevertheless catches
+A returning through $i$ before the call completes. The difficulty
+comes from the public location $i$, not from the fact that there is a loop.
+
+\begin{center}
+\includegraphics[width=.87\linewidth]{05-insulation.pdf}
+\end{center}
+
+Put a stateless one-way component before each \emph{named public} entry. It has one entry,
+one exit, and no changing bit; every visit passes straight through.
+Expose the new entries as $i,j$ and leave the old entries private.
+The original feedback from $\ell$ still points to the old $i$.
+It cannot reach the new public $i$. A return into the circuit is
+now private even though the underlying feedback wire has not changed.
+Chung et al. [5,\,\S6.2] already relate I/O gadgets to diode-protected
+gizmos. The result here is an explicit boundary transformation, its
+exact cost, and a proof for every finite public observation.
+
+\note{Predict}{Start either wrapped network with bit zero. Can an
+ordinary observer first report $(i,i)$ and then read bit $1$ at $j$?
+No: the first public self-pair must now be inert. A genuine initial
+visit into the private circuit cannot return to the new $i$.}
+
+\pagehead{IV / 13b}{Why the repair works for every history}
+Write $L_{\rm IO}(D)$ for all completed-call histories of an initialized
+network $D$. Write $\operatorname{Idle}(L)$ for the histories formed
+from words of $L$ by inserting arbitrary inert self-pairs at public
+locations. Here $D$ is a partial deterministic network with fixed directed wiring:
+each class has at most one inlet. Every named terminal must be the
+destination of an actual outlet (even an unused one), with no inlet in
+its class. Public entry names may originally refer to the same inlet;
+the fresh identity components give each name its own insulated port.
+
+\mini{Theorem 3b (boundary insulation)}
+Construct $D^+$ using a separate fresh identity at each named public
+entry, keeping every original wire. Restrict ordinary observations to
+the new public entries and the original terminal locations. Then
+\[
+ L_{\rm ord}(D^+) = \operatorname{Idle}(L_{\rm IO}(D)).
+\]
+Each completed call is exactly one primitive visit longer, with the
+same output and original final state. The identities have no varying
+state. A blocked or nonterminating call is not thereby a completed
+observation; the theorem does not distinguish those two failure modes.
+
+\mini{Proof, one block at a time}
+Every ordinary reported pair is a contraction of a nonempty contiguous
+block of tagged genuine visits and original inert stutters.
+There are three possibilities.
+\begin{enumerate}
+\item The block ends at a new public entry. If it contained any genuine
+visit, the last one would need an outlet wired to that entry. There is
+none. The block is purely inert and its endpoints agree.
+\item The block starts at a terminal. Its first genuine visit would
+need an inlet at the terminal, which is also impossible. Again it is
+inert.
+\item The remaining genuine blocks go from a public entry to a
+terminal. Erase inert stutters: the surviving tagged visits form the
+directed route, with legal local histories and retained state.
+\end{enumerate}
+Because the tagged tensor preserves each component's local history,
+these genuine blocks in order form one legal completed-call history
+from the initial store. All other blocks are inert self-pairs. For the reverse inclusion, expand each completed call
+into local visits; insert an original-port identity for each inert
+pair and contract each block. All are ordinary legal operations.
+
+The first genuine visit of a wrapped call is the identity passage.
+After it, every original visit is unchanged. Induction on the route
+length proves the exact one-extra-visit cost and equal exit and store.
+Induction on the number of calls preserves the initialized history.
+This proves both inclusions and the cost statement. \proofend
+
+\src{BoundaryInsulation.insulated\_ordinary\_iff;\newline BoundaryWrapper.wrapped\_run, wrapper\_language, Regression.separation\_removed.}
+
 \pagehead{V / 14}{Replacing a component by a circuit}
 A proposed replacement uses private microstate $x\in X$, initialization $\operatorname{enter}(i,s)$, partial deterministic step $g:X\rightharpoonup X$, and readout $\operatorname{read}:X\rightharpoonup O\times S$.
 
@@ -661,10 +738,13 @@ Prove that contracting adjacent pairs at the original embedding removes at least
 \mini{5. Interrupting observer}
 Using the separation table, find the shortest complete call where A and B differ in visit count. Why does this not distinguish strict histories but allow ordinary distinction?
 
-\mini{6. Resource comparison}
+\mini{6. Insulate, then cut}
+In the repaired A/B example (page 16), count the visits of a complete $i$ call from bit 0, and a $j$ call. Next remove just the identity in front of $i$, making its old inlet public again but keeping the one at $j$. Can an ordinary observer distinguish A from B now?
+
+\mini{7. Resource comparison}
 At $n=6$, find states favoring each architecture for changed symbols. Do unchanged-symbol rankings vary too?
 
-\mini{7. Quantifiers}
+\mini{8. Quantifiers}
 Why can $\forall P\,\exists M\,\forall m\ge M$ not be exchanged with $\exists M\,\forall P$ in the prefix theorem?
 
 \pagehead{VII / 26}{Solutions}
@@ -678,9 +758,11 @@ Why can $\forall P\,\exists M\,\forall m\ge M$ not be exchanged with $\exists M\
 
 \textbf{5.} The $i$ call from 0 takes two visits in A and one in B. Both finish $(o_0,0)$. The success word omits time and internal state. Interrupt A after its first visit, then read $j$ to see $o_1$, impossible in B.
 
-\textbf{6.} Bickford translated costs 124 changed and 248 unchanged. At $q=0$ direct costs 25 or 60; at $q=5$ direct costs 125 or 260. Both rankings vary.
+\textbf{6.} The wrapped $i$ call takes three visits in A and two in B; either $j$ call takes two. With $i$ exposed again, A genuinely returns there, setting 1, and an observer may start again at $j$. Its diode passes the token to old $j$, which reports 1; B cannot. The witness $[(i,i),(j,o_1)]$ works again. This example explains why the repair must insulate every public entry that could expose an interruption.
 
-\textbf{7.} A prefix can require arbitrarily much tape; no one finite extent suffices. Unbounded operation assumes accessible memory and continued supply. Actual expansion or resource provisioning must be consistent with the machine model.
+\textbf{7.} Bickford translated costs 124 changed and 248 unchanged. At $q=0$ direct costs 25 or 60; at $q=5$ direct costs 125 or 260. Both rankings vary.
+
+\textbf{8.} A prefix can require arbitrarily much tape; no one finite extent suffices. Unbounded operation assumes accessible memory and continued supply. Actual expansion or resource provisioning must be consistent with the machine model.
 
 \pagehead{REFERENCE / 27}{Reading the literature}
 \small
@@ -692,13 +774,15 @@ Why can $\forall P\,\exists M\,\forall m\ge M$ not be exchanged with $\exists M\
 
 [4] E. D. Demaine, I. Grosof, J. Lynch and M. Rudoy. \emph{Computational Complexity of Motion Planning of a Robot through Simple Gadgets}. FUN 2018, LIPIcs 100, 18:1--18:21. \href{https://doi.org/10.4230/LIPIcs.FUN.2018.18}{DOI}.
 
-[5] L. Chung, E. D. Demaine, J. Diomidova, D. Hendrickson, V. Hu, H. Layers, J. Lynch and R. Nag. \emph{Gadgets and Gizmos: A Formal Model of Simulation in the Gadget Framework for Motion Planning}. arXiv:2612.10147v1, 7 December 2026. \href{https://arxiv.org/html/2612.10147v1}{Preprint}. Ordinary contraction precedes the specialized strict projection proved here.
+[5] L. Chung, E. D. Demaine, J. Diomidova, D. Hendrickson, V. Hu, H. Layers, J. Lynch and R. Nag. \emph{Gadgets and Gizmos: A Formal Model of Simulation in the Gadget Framework for Motion Planning}. arXiv:2612.10147v1, 7 December 2026. \href{https://arxiv.org/html/2612.10147v1}{Preprint}. Ordinary contraction precedes our strict projection; \S6.2 already relates I/O gadgets to diode-protected gizmos. The explicit wrapping proof and exact additional visit are the result studied here.
 
 [6] P. Katis, N. Sabadini and R. F. C. Walters. \emph{Feedback, trace and fixed-point semantics}. RAIRO 36(2), 181--194, 2002. \href{https://doi.org/10.1051/ita:2002009}{DOI}.
 
 [7] N. Lynch and F. Vaandrager. \emph{Forward and Backward Simulations. Part I: Untimed Systems}. Information and Computation 121(2), 214--233, 1995. \href{https://doi.org/10.1006/inco.1995.1134}{DOI}.
 
 [8] D. Hendrickson. \emph{Gadgets and Gizmos: A Formal Model of Simulation in the Gadget Framework for Motion Planning}. Master's thesis, MIT, June 2021. \href{https://erikdemaine.org/theses/dhendricksonM.pdf}{Thesis}.
+
+[9] J. Bosboom. \emph{Exhaustive Search and Hardness Proofs for Games}. PhD thesis, MIT, 2020. \href{https://erikdemaine.org/theses/jbosboom.pdf}{Thesis}, \S2.3 for traversal automata and composition.
 
 \pagehead{REFERENCE / 28}{Finding the formal proofs}
 \small
@@ -713,6 +797,7 @@ Composition & LanguageTensor.routed\_run, run\_routed, hidden\_trace\_iff, publi
 Classes & DirectedQuotient.fromEquivalence, class\_execution\_iff, wire\_roundtrip\\
 Strict projection & ChungCompatibility.quotient\_projection\\
 Separation & ChungTerminatingSeparation.terminating\_separation; ChungSeparation.total\_separation\\
+Insulation & BoundaryInsulation.insulated\_ordinary\_iff; BoundaryWrapper.wrapper\_language\\
 Substitution & Substitution.crossing, undefined\_no\_boundary, context\_iff\\
 Progress & Progress.classify, scan\_classifies, checkLoop\_sound, checkLoop\_complete\\
 Executable hiding & ExecutableHiding.finite\_cross\_iff, finite\_hidden\_eq, public\_residual\_bound\\

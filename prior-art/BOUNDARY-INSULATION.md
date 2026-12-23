@@ -93,6 +93,14 @@ gadgets by traversal automata and implements combining/interleaving,
 connecting and transitive closure on those automata. This is relevant
 prior art for the language algebra, not just for the material devices.
 
+Chung et al. also explicitly suggest diode protection for input/output
+gadgets in §6.2 when discussing pairwise connections. We therefore
+treat the wrapper result as a precise constructive instance of that
+suggestion, not as discovery of diode protection. Their Theorem 5.4
+and Corollary 5.6 give the usual basis-language route for finite regular
+gizmos. The direct Lean proof checks the exact tagged quotient relation
+and resource cost. See [independent review](FUN-REFEREE-REVIEW-DEC23.md).
+
 The theorem gives a stronger restricted affirmative answer to Chung
 §6.2's deterministic I/O question: a complete I/O behavior can be embedded
 in the ordinary gizmo language after a bounded static interface change.

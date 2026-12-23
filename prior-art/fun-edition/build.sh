@@ -10,7 +10,7 @@ case "${1:-}" in
   *) echo "Usage: $0 [--provisional]" >&2; exit 2;;
 esac
 # Export original diagrams if their PDF derivatives are not available.
-for stem in 01-native-bases 02-directed-contraction 03-checkpoint-carriers 04-terminating-separation; do
+for stem in 01-native-bases 02-directed-contraction 03-checkpoint-carriers 04-terminating-separation 05-insulation; do
   if [ ! -f "../figures/$stem.pdf" ] || [ "../figures/$stem.svg" -nt "../figures/$stem.pdf" ]; then
     inkscape "../figures/$stem.svg" --export-type=pdf --export-filename="../figures/$stem.pdf"
   fi

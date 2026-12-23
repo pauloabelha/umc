@@ -1,31 +1,36 @@
 \section{Introduction}
 \label{sec:intro}
 
-Consider a marble run with just one circulating marble. At a switch it
-can take one of two tracks, and in passing it can change the orientation
-of the switch. Suppose the tracks meet again. Where has the information
-about the earlier branch gone? If it matters to the rest of the
-computation, some mechanism must have retained it. The marble itself
-need carry no label. Its current position and the states of the switches
-are sufficient to determine its next move.
+Consider two marble-run components with entrances $i,j$ and a
+retained bit. At $i$ both eventually reset the bit and leave by exit
+$o_0$; at $j$ both read the bit and leave by exit $o_s$ without
+changing it. Their completed input/output behavior agrees for every
+state. Yet one component temporarily sets the bit while returning to
+$i$; the other resets it immediately. If a navigator can interrupt
+the first traversal at this return and initiate a second traversal
+from $j$, the two components become distinguishable. Even termination
+within two visits is insufficient to prevent this distinction.
 
-This observation motivates two questions about directed switching
-networks. First, when does the behavior of a collection of parts
-determine the behavior of the assembly, without knowing the parts'
-internal state representations? Second, if we replace one part by an
-assembly of smaller parts which has the advertised behavior, does the
-replacement still work when we connect an output back to an input?
+The discrepancy is not inevitable. Put a new one-way, stateless
+passage before each public entrance. Keep every internal wire, including
+the feedback into the old inlet, where it was. The new entrances can
+no longer be reached by an internal return. This preserves every
+completed call and adds precisely one primitive crossing per call,
+without adding a varying bit. Figure~\ref{fig:insulation} illustrates
+both the obstruction and the construction that removes it.
 
-The distinction between a complete traversal and one that is still
-underway is essential, even in a machine that never gets stuck.
-Imagine two parts with entrances $i,j$. At $i$ both eventually reset
-their retained bit and leave by the same exit; at $j$ both read the
-bit and leave. One part temporarily sets the bit while returning
-through $i$, whereas the other resets it immediately. Their completed
-input-output behavior is identical. But an unrestricted navigator
-that may interrupt the first traversal at its internal return and
-start a second at $j$ can distinguish them. A calculus of completed
-traversals must not assign that navigator's power to the marble.
+\begin{figure}[tb]
+\centering
+\includegraphics[width=.91\linewidth]{../figures/05-insulation.pdf}
+\caption{Separation and repair. The same completed calls (a) yield
+different ordinary observations (b), because a genuine return and a
+stutter have identical endpoints but different effects. Wrapping the
+entrances (c) leaves the original feedback wire attached to the old
+private inlet. The formerly distinguishing history is rejected in
+both wrapped networks; their full restricted public languages now
+agree. These are ideal wiring diagrams, not physical mechanisms.}
+\label{fig:insulation}
+\end{figure}
 
 There is a natural mathematical setting for this difficulty. Ani et
 al.~\cite{ani} study input/output gadgets whose connections can force
@@ -33,25 +38,29 @@ the next entrance. The more general theory of gizmos of Chung et
 al.~\cite{chung} assigns languages of traversal sequences to devices,
 and composes these by a tensor, a quotient of locations and a
 restriction to exposed locations. The deterministic input/output
-specialization was posed as a direction for further work in
-Hendrickson's thesis~\cite[\S7.3]{hendrickson} and is retained in
-Chung et al.~\cite[\S6.2]{chung}. The issue is not simply that
+specialization was posed in Hendrickson's thesis~\cite[\S7.3]{hendrickson}.
+Chung et al.~\cite[\S6.2]{chung} explicitly suggest interpreting
+input/output gadgets as protected by diodes. Our result makes that
+suggestion precise for the particular issue of completed public histories. The issue is not simply that
 deterministic transitions have a unique output; a quotient can identify
 a genuine state-changing visit with a stuttering traversal.
 
 \medskip\noindent\textbf{Results.}\enspace
 We characterize initialized partial deterministic input/output behavior
-by functional prefix languages. We then prove that their composition
-by local history projection and directed route contraction exactly
-describes single-token execution. Our main compatibility result
-(Theorem~\ref{thm:projection}) is that the ordinary gizmo tensor and
-quotient recover this same language upon restriction to strict
-exposed-input-to-terminal histories, provided that each connection
-class contains at most one inlet. The terminating counterexample
-(Theorem~\ref{thm:separation}) shows why the restriction is necessary,
-even when every local transition is total and every call finishes in at most two visits. In particular, equality of strict
-completed behavior is not equality of the unrestricted quotient
-languages.
+by functional prefix languages, and show that directed composition
+contracts completed routes. We relate this calculus to the ordinary
+gizmo tensor and quotient: on strict exposed-input-to-terminal
+histories, they coincide if each connection class has at most one
+inlet (Theorem~\ref{thm:projection}). Equality on all ordinary public
+histories cannot follow at a fixed interface, even for total local
+transitions and bounded terminating calls
+(Theorem~\ref{thm:separation}). Our constructive result
+(Theorem~\ref{thm:insulation}) removes precisely that discrepancy:
+after adjoining one stateless directed identity per entrance,
+the entire ordinary restricted public language equals the original
+completed-call language with arbitrary inert public self-loops.
+This is an equality of initialized finite history languages, not
+just of reachability sets or sampled calls.
 
 For replacing parts by native implementations we establish a
 complementary first-exit substitution theorem
@@ -75,23 +84,12 @@ source program in the three designs.
 
 The definitions, principal theorems, native refinement obligations
 and selected concrete executions are checked in Lean. Our contribution
-is not the first universal marble computer, nor a new general
-gizmo tensor or feedback calculus. The contribution is a directed
-compatibility and certification discipline with a precise
-counterexample and matched native constructions. All the models here
-are ideal transition systems, not validated physical assemblies.
-
-\begin{figure}[tb]
-\centering
-\includegraphics[width=\linewidth]{../figures/01-native-bases.pdf}
-\caption{One retained bit, two possible entrances. In an S/L site only
-the switch entrance reports the old bit; the line changes it without
-branching. A double switch reports it from either entrance. Merge the
-two outputs of one double-switch mouth to obtain an S/L site; use two
-cross-wired S/L sites with agreeing bits to obtain a double switch.
-Neither translation asserts mechanical equivalence or optimality.}
-\label{fig:bases}
-\end{figure}
+is not the first universal marble computer, a new diode, or a general
+gizmo tensor or feedback calculus. Rather, it is a fixed-interface
+obstruction and explicit bounded static repair for a precise directed
+specialization, accompanied by certified native comparisons. All
+models here are ideal transition systems, not validated physical
+assemblies.
 
 \section{Directed histories and their composition}
 \label{sec:directed}
@@ -456,16 +454,7 @@ public location occurs, as in the basis paths of
 
 \subsection{Why this is not unrestricted equivalence}
 
-\begin{figure}[tb]
-\centering
-\includegraphics[width=\linewidth]{../figures/04-terminating-separation.pdf}
-\caption{Both networks implement exactly the same complete calls.
-Only A internally returns to exposed inlet $i$ with the bit set,
-permitting an interrupted ordinary traversal followed by an
-independent query at $j$. The routes are ideal semantic diagrams,
-not mechanical qualification.}
-\label{fig:separation}
-\end{figure}
+
 
 \begin{theorem}[Separation even with termination]\label{thm:separation}
 There are two finite networks of total local components with
@@ -525,6 +514,86 @@ calls and unrestricted ordinary quotient observations, not every
 notion of reachability or interruption in gadget simulation.
 Even the strict completion bound of two does not remove this
 difference.
+
+\subsection{An explicit boundary transformation}
+
+The counterexample does not imply that the ordinary model cannot
+represent completed behavior. It identifies the public inlet as the
+point at which the interruption becomes available. We can make that
+point private using only static directed wiring.
+
+For a language $L$ of completed histories over disjoint public entry and
+terminal labels, let $\operatorname{Idle}(L)$ be the language obtained
+by inserting arbitrary self-pairs $(x,x)$ at public labels into words
+of $L$. Each insertion is inert. Call an entry \emph{insulated} when
+no primitive outlet belongs to its connection class.
+
+\begin{theorem}[Boundary insulation]\label{thm:insulation}
+Let $D$ be an initialized branchless deterministic input/output network
+with decidable equality of site and entry names and actual terminal
+port representatives. Suppose that its terminal classes contain no
+inlet. For the usual distinct-port convention, take its original
+public entry map injective.
+Let $D^+$ be the network obtained by putting a fresh stateless directed
+identity before each public entry, exposing the new inlet and attaching
+its outlet to the original entry. All original wires are unchanged.
+Then, restricting the ordinary tensor and quotient to the new public
+locations,
+\[
+   L_{\mathrm{ord}}(D^+) =
+   \operatorname{Idle}\bigl(L_{\mathrm{IO}}(D)\bigr).
+\]
+Each genuine completed call of $D^+$ is exactly one primitive visit
+longer than the corresponding call of $D$, with the same output and
+original retained state. No added component has varying state; its initial retained value
+may be arbitrary and remains constant.
+\end{theorem}
+\begin{proof}
+First consider a network whose entrances are insulated. Expand an
+ordinary quotient history into a tagged original tensor witness,
+partitioned into contiguous nonempty composable blocks as in
+Theorem~\ref{thm:projection}. The boundary endpoints of a block
+are exposed entries or inlet-free terminals.
+
+If a block ends at an insulated entry, it has no genuine visit:
+its last genuine visit would otherwise have an outlet in that entry
+class. Similarly, a block beginning at a terminal cannot have a first
+genuine visit. Such blocks contain only inert stutters and necessarily
+have identical endpoints. Every other block containing a genuine visit
+starts at an entry and ends at a terminal. After deleting original
+stutters, the visits are the actual directed completed route.
+The tagged tensor preserves the local retained histories across all
+these blocks. Removing the inert blocks therefore gives a completed
+history; the original word lies in its idle decoration.
+
+Conversely expand each completed call into legal tagged visits and
+compose their adjacent class endpoints. Insert an original-port
+identity for each desired public stutter; the entry and terminal
+representatives guarantee these identities exist. Tensor legality and
+quotient contraction give the decorated word in the ordinary
+language. Both inclusions use the original ordinary operations.
+
+For the explicit $D^+$, the fresh inlet of each identity has no incoming
+wire, so the insulation hypothesis holds. A genuine call performs
+one identity crossing to the old entry. Every subsequent primitive
+advance has precisely the original wire destination and state update
+under the embedding of old sites and stores. Induction on native
+steps gives the same completed exit and retained state, and the
+exact one-visit increment. Conversely the only possible first
+primitive advance of a terminating wrapped call enters the old
+network, after which the same induction recovers a completed call of
+$D$. Induction on the public history relates the two initialized
+completed languages. Applying the first part proves the equation.
+\end{proof}
+
+Applied to the pair in Theorem~\ref{thm:separation}, this construction
+rejects their old distinguishing word on both transformed interfaces
+and equates all their new public histories. It does not identify
+histories restricted to the original locations, and it does not
+preserve observations at private intermediate ports. The claim concerns
+completed behavior; an uncompleted blocked or divergent traversal
+is not a completed observation. The added visit is an ideal cost,
+not a bound on physical duration, energy or construction volume.
 
 \section{Certified replacement in a feedback context}
 \label{sec:substitution}
@@ -609,6 +678,19 @@ specified completed languages.
 
 \subsection{Two small bases and a cut}
 
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\linewidth]{../figures/01-native-bases.pdf}
+\caption{One retained bit, two possible entrances. In an S/L site only
+the switch entrance reports the old bit; the line changes it without
+branching. A double switch reports it from either entrance. Merge the
+two outputs of one double-switch mouth to obtain an S/L site; use two
+cross-wired S/L sites with agreeing bits to obtain a double switch.
+Neither translation asserts mechanical equivalence or optimality.}
+\label{fig:bases}
+\end{figure}
+
+
 An S/L site has two entrances $S,L$ and outputs $S_0,S_1,L'$.
 For bit $b$, arrival at $S$ emits $S_b$ and complements $b$;
 arrival at $L$ emits $L'$ and complements $b$. This is the
@@ -676,22 +758,14 @@ is implied.
 \section{Three marble-computation designs}
 \label{sec:machines}
 
-We use a source simulation to compare machines with different
-native state and control carriers. A refinement relates a
-source configuration to a native ready configuration. Every
-enabled source step must have a positive bounded native
-first exit to a related ready configuration, and a stopped
-source must have no target successor at the corresponding
-ready configuration. Source and target observations agree on
-related states, and actual target observations occur only at
-ready states. Lifting the source steps and factoring native
-paths at these first exits as in
-Theorem~\ref{thm:substitution} proves that a source
-observation is reachable exactly when the same native
-observation is reachable. The target decoder reads the
-actual native state and is not supplied the source answer.
-The bound here is measured in native steps, at that
-particular model's granularity.
+A source refinement relates configurations to native ready states.
+Each enabled source step has a positive bounded native first exit to
+a related ready state; a stopped source has no successor there.
+Observations agree on related states and occur natively only at ready
+states. Lifting and factoring paths at these exits as in
+Theorem~\ref{thm:substitution} yields equivalence of reachable
+observations. The native decoder reads the actual target state.
+Bounds use each construction's own step granularity.
 
 \begin{figure}[tb]
 \centering
@@ -1016,8 +1090,23 @@ primitive. Chung et al.~\cite{chung} provide a general
 simulation calculus of gizmo traversal languages, including
 tensor, quotient, restriction and a characterization of
 contraction. We use these results, not replace them:
-Theorem~\ref{thm:projection} identifies the operational
-strict directed projection and its terminating-network separation.
+Theorem~\ref{thm:projection} identifies the strict directed
+projection, Theorem~\ref{thm:separation} its terminating obstruction
+at fixed boundaries, and Theorem~\ref{thm:insulation} establishes the
+explicit state-preserving embedding after a static boundary change.
+Chung et al.~\cite[\S5.1, Theorem 5.45]{chung} give a basis criterion that excludes
+intermediate public locations and use the stateless diode as a
+basis gadget. Their discussion of pairwise connections also explicitly suggests
+diode protection for input/output gadgets~\cite[\S6.2]{chung}.
+Our result formalizes one version of that suggestion: this particular
+wrapper enforces the restriction and preserves the completed behavior
+at exact ideal crossing cost. For finite regular local gizmos, their basis theorem and corollary
+(\cite[Theorem 5.4 and Corollary 5.6]{chung}) give a second route
+to the language equality once the insulated native completed routes
+are shown to constitute a basis. Bosboom~\cite[\S2.3]{bosboom}
+already connects traversal automata by hiding joined ports and
+contracting traversals. We give an explicit boundary construction,
+including its exact native cost, with the tagged quotient proof in Lean.
 The connection to deterministic I/O is explicitly posed in
 \cite[\S7.3]{hendrickson}. General feedback semantics
 and stepwise refinement have long histories
@@ -1036,18 +1125,11 @@ Neither model proves mechanical reliability. A physical
 realization must be admitted separately by geometrical,
 contact and repeatability tests.
 
-The next mathematical problem is a cost comparison preserved
-through arbitrary hierarchical flattening, with exact
-leaf-level events and appropriate primitives. We have
-local substitutions and a concrete flat witness, not such
-a general cost theorem. Other directions include a
-progress-sensitive directed language that observes actual
-native unfinished behaviors; a relation to richer
-unrestricted operations without granting the token the
-navigator's agency; and restricted lower bounds on
-native resources. The finite residual characterization
-is logical existence, not automatic synthesis from
-arbitrary history predicates.
+Open questions include an exact resource comparison preserved
+under arbitrary hierarchical flattening (we have local substitutions
+and one flat witness), progress-sensitive languages for unfinished
+behaviors, and lower bounds on native resources. Finite-residual
+existence is not automatic synthesis from arbitrary history predicates.
 
 \medskip\noindent\textbf{Artifact.}\enspace
 The accompanying Lean development pins the original and new sources,

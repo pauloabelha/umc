@@ -1,15 +1,14 @@
 \section{Formal artifact map}\label{app:map}
 The checked development is in \texttt{prior-art/}, with a pinned Lean
 4.24.0 toolchain and a separately audited original UMC development.
-The following map gives representative declaration names (namespace
+The map gives representative declaration names (namespace
 \texttt{PriorArt} except where the original UMC development supplies
-the theorem). Names point to source definitions and propositions, not
-unchecked pseudocode. The clean audit of the mathematical source
-baseline (commit \texttt{2568c79}) reports 120 jobs, 152 locked files,
-1787 public theorem declarations and 23 selected dependency checks,
+the theorem). The clean audit of the mathematical source
+baseline (commit \texttt{f5159fa}) reports 123 jobs, 155 locked files,
+1852 public declarations and 28 selected dependency checks,
 with only standard Lean axioms. Use \texttt{lake build} and
 \texttt{python3 verify\_integrity.\allowbreak py} in the artifact directory; see its
-README for pinned dependencies and the complete audit.
+README for dependencies and complete audit.
 
 \small\raggedright
 \begin{description}
@@ -26,6 +25,16 @@ README for pinned dependencies and the complete audit.
 \texttt{ordinary\_tensor\_iff}, \texttt{ordinary\_quotient\_tagged},
 \texttt{quotient\_projection};
 \texttt{ChungTerminatingSeparation.\allowbreak terminating\_separation}.
+\item[Boundary insulation and explicit construction.]
+\texttt{BoundaryInsulation.\allowbreak insulated\_ordinary\_iff};
+\texttt{BoundaryWrapper.\allowbreak wrapped\_run},
+\texttt{wrapped\_completion}, \texttt{wrapper\_trace},
+\texttt{wrapper\_language};
+\texttt{BoundaryWrapper.Regression.\allowbreak separation\_removed},
+\texttt{old\_witness\_now\_rejected}.
+\item[Designated goal.]
+\texttt{GoalTerminalization.\allowbreak class\_destination\_injective},
+\texttt{class\_bounded\_reach\_iff}.
 \item[Composition and rejection.]
 \texttt{Substitution.\allowbreak crossing}, \texttt{undefined\_no\_boundary},
 \texttt{context\_iff}; \texttt{Basis.\allowbreak double\_to\_sl},
@@ -46,10 +55,8 @@ README for pinned dependencies and the complete audit.
 \item[Extent and universality.]
 \texttt{MemoryFamily.\allowbreak every\_finite\_prefix}, \texttt{literal\_extension};
 \texttt{BickfordMemoryFamily.\allowbreak family}, \texttt{PittMemoryFamily.\allowbreak family};
-\texttt{CompareSources.\allowbreak two\_carriers\_same\_prefix};
 \texttt{CompareHalts.\allowbreak both\_halt};
-original UMC \texttt{Direct.\allowbreak universal}, \texttt{Seven.\allowbreak universal},
-\texttt{Seven.\allowbreak finite\_universal}.
+original UMC \texttt{Direct.\allowbreak universal}, \texttt{Seven.\allowbreak universal}.
 \item[Exact resource accounting.]
 \texttt{ResourceBounds.\allowbreak bick\_local\_exact},
 \texttt{umc\_local\_exact}, \texttt{changed\_mixed\_every},
