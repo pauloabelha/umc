@@ -11,6 +11,7 @@ import DirectedTensor
 import LanguageTensor
 import DirectedQuotient
 import ChungCompatibility
+import ChungSeparation
 import Progress
 import FiniteResidual
 import ExecutableHiding
@@ -122,4 +123,7 @@ run_cmd (checkDependencies ``PriorArt.ResourceBounds.bick_local_exact
   [``PriorArt.BickfordRefinement.cell_correct, ``PriorArt.BickfordRefinement.execute])
 run_cmd (checkDependencies ``PriorArt.ResourceBounds.umc_local_exact
   [``Direct.instruction_exact, ``PriorArt.ResourceBounds.umc_cost_exact])
+run_cmd (checkDependencies ``PriorArt.ChungSeparation.total_separation
+  [``PriorArt.ChungSeparation.hidden_total_equal, ``PriorArt.ChungSeparation.bTotal_ordinary_not,
+   ``PriorArt.ChungCompatibility.ordinary_quotient_tagged])
 end PriorArtIntegrity

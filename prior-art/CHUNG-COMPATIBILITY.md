@@ -238,3 +238,18 @@ combine the correspondence with typed noncompletion distinctions,
 congruence in the correct contexts, and certified source-specific
 finite and extensible-memory constructions; novelty should be judged
 on those exact additional theorems.
+
+
+## Additional kernel-checked separation
+
+`ChungSeparation.separation` proves the earlier blocked-versus-loop example.
+`ChungSeparation.total_separation` strengthens it to two **total** primitive
+components, both looping forever on input i: the first sets a retained bit,
+the second leaves it unchanged. Their hidden public crossing functions agree
+for every initial state and input (`hidden_total_equal`), but the unrestricted
+quotient contains the history [i→i, j→o1] only for the first. This difference
+survives even when both relevant invocations diverge, because ordinary gizmo
+histories may interrupt a state-changing traversal at an inlet and then query
+another port. The strict completed-history theorem deliberately does not
+identify such interrupted executions. The Lean nonmembership proof uses an
+inductive safety invariant over original arc projections and contractions.

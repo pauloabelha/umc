@@ -108,6 +108,7 @@
     "CertificateExamples.lean": "e1c2f3d4fd4091f6f51f6558a048a2d0b6f5b351d88836a65412db419e32061c",
     "CertificateImport.lean": "8c38a7b655e24b3340dee491acd0dadd9ed8733b64c17fecccd55c380f754ff8",
     "ChungCompatibility.lean": "c7f4b43977b9563d84698ae1fc44effa346afab5ca09e957326b67ed638f850e",
+    "ChungSeparation.lean": "b8b1a9a0f0a55fee7e57fdc42c76fec6a5dcb2f9460820b1471784a8252cc745",
     "Common.lean": "468d8c9eb742ec802cb9b63e667ce3c683f20bb8b285fe8111edbf6b17e96b0d",
     "CompareHalts.lean": "9bf7f8f3c9dc5acc10b99060e7e89f6f5580b8bb5e2ee4fc9e06ce6367cc432a",
     "CompareSources.lean": "ac370d577b81e7662dc0cb08e04d57368746783591b1a962d621abeba5a2a706",
@@ -122,7 +123,7 @@
     "ExternalCertificates.lean": "fde364cbba6c8031ecf6e3d5c926a0170e513e6b29f9f5c7fe39bf9126fe8d65",
     "FiniteResidual.lean": "c4b3c3cf54ba1a294290b1c0686c29a581ebb9a9c24fa4ed41b34fbb7a1488d5",
     "IOLanguage.lean": "a1cd468ee7a27d9f335d875f9a17cec7f4d93d1b41b825616bc59287bd838734",
-    "Integrity.lean": "814e58946426e2d56bb4f9cbdba16d71a42513557672bf2fb581fcbd9314c971",
+    "Integrity.lean": "ea840c8f10c2515251fa656da0faf8673b3c085ad0d93723db7e02461f10b8c8",
     "Interop.lean": "9b937ed5ddb86de871b40c617b457794aea70000258664cdd86e7127155033a8",
     "InteropExamples.lean": "494d80dfbb51fbc2642b95fee5a341f852d39a27e944e0cc500cbab64c599b8d",
     "LanguageTensor.lean": "5b9cb815efa91c2a7dd77171ee5b6b0214c15843d03d85e7ce131424fe305afa",
@@ -145,12 +146,12 @@
     "certificates/cut.json": "aac17f35d4b442ed5c9a5e0d721f8935f5a7d843d40f74eb741602ab755e3fef",
     "certificates/pitt.json": "0d44e5480a56f0b96fe017390a2bb8053a53e6a7738bcbd522b0693a97c853af",
     "certificates/umc.json": "b3ce4c927deeaf1af0f93ed0f5dc26d4be289eac7c13a0324e1e142088e66586",
-    "lakefile.toml": "0c76729179b6c7fdef9f978240d119acc71aef52563f04b46e33e9c713bc2960",
+    "lakefile.toml": "d88f03ff0874c691870b403cd7c6e9bb44b2c940085a890d9bce39c7034e1585",
     "lean-toolchain": "42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434",
     "vendor/UniversalityDB/ComputationalMachine.lean": "a824b63aa185bba21c7d97d3fbd49da1bf5c8c2cefbb62256e7aa728111e185c",
     "vendor/UniversalityDB/LICENSE": "a7bd11ed8e66d729ce6872eba23d96974a22c255c2f91b8c3f1e99c279b8d3f8",
     "vendor/UniversalityDB/SimulationEncoding.lean": "e1440825c13bcea7ffaf0dbbab7b1d26f51e07cb1eb93a5e75562ed721ed68d4",
-    "verify_integrity.py": "63effc2409dfa45ff3a56bfefcd77a46458cbb743b1650d4de63100c59d0d97f"
+    "verify_integrity.py": "1cedda0e38bc639b1fc3c6a374b79858552c6f879c9dcc691a9b914a6105e492"
   },
   "source_baseline": "cce7444f7fce8667a2c855fae7546d946aca5c20"
 }
