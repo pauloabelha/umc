@@ -1,0 +1,49 @@
+name = "UMCPriorArt"
+version = "0.1.0"
+defaultTargets = ["UMCPriorArt"]
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "UMCPriorArt"
+roots = ["Common", "Observable", "MemoryFamily", "Interop", "InteropExamples", "Network", "Basis", "Bickford", "BickfordRefinement", "BickfordSchema", "BickfordObservable", "BickfordExtension", "BickfordMemoryFamily", "BickfordExample", "Pitt", "PittRefinement", "PittObservable", "PittMemoryFamily", "UMCObservable", "Integrity", "Ani", "Normalize", "Certificate", "CertificateExamples", "CertificateImport", "ExternalCertificates", "Cycle", "Schema", "CompareSources", "CompareHalts"]
+
+[[lean_lib]]
+name = "UMCExisting"
+srcDir = "../research/shared-toggle/lean/fig12-15"
+roots = ["MergedPayload"]
+
+# Native proof sources imported unchanged.
+[[lean_lib]]
+name = "MinskyCell"
+srcDir = "../research/shared-toggle/minsky-cell-lean"
+globs = ["Core", "Graph", "Fixture", "Arcs.+", "Check"]
+
+[[lean_lib]]
+name = "FixedNeighbor"
+srcDir = "../research/shared-toggle/fixed-neighbor"
+roots = ["Neighbor", "MinskyNeighbor", "Signed"]
+
+[[lean_lib]]
+name = "SignedPrefix"
+srcDir = "../research/shared-toggle/signed-prefix"
+roots = ["Replay", "Prefix", "Capacity", "Witness"]
+
+[[lean_lib]]
+name = "UMCUniversality"
+srcDir = "../research/shared-toggle/universality"
+roots = [
+  "Balance", "Bands", "BatchRelay", "BatchSize", "Binary", "BinaryTape", "Book", "CockeMachine", "Codes", "Copy", "Decode",
+  "Deps", "Design", "Direct", "Dispatch", "Distribution", "Drain", "Exact", "ExactMinsky",
+  "Examples", "Fault", "Finish", "Flag", "Footprint", "Full", "Interpret", "Lanes",
+  "Line", "Load", "OneArm", "OneArmNetwork", "OneBarrel", "OneBarrelBatch", "OneBarrelCapacity", "OneBarrelNetwork",
+  "Origin", "Passage", "Paths", "Read", "Reflection",
+  "Relay", "RelayNetwork", "Select", "Selector", "SelectorFlow", "Sound",
+  "Tag", "Terminal", "Transfer", "Unbounded", "UniversalRead", "Universality",
+  "Window", "Writers",
+]
+
+# Pinned upstream MIT-licensed compatibility interface (unmodified files).
+[[lean_lib]]
+name = "UniversalityDBInterop"
+srcDir = "vendor/UniversalityDB"
+roots = ["ComputationalMachine", "SimulationEncoding"]

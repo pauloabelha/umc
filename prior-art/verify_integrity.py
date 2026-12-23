@@ -1,0 +1,66 @@
+#!/usr/bin/env python3
+"""Fresh Lean build, locked-source validation, and proof audit.
+
+No network, solver, or compiled proof-by-native-evaluation is required.
+Run with Lean 4.24.0 and Lake on PATH from any directory. The native source
+tree must be present. Review changes to the lock and obligations explicitly
+rather than regenerating the lock to make a failing proof pass.
+"""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import re
+import subprocess
+
+ROOT = Path(__file__).resolve().parent
+ALLOWED = {"propext", "Quot.sound", "Classical.choice"}
+EXPECTED = {
+    "PriorArt.CompareSources.two_carriers_same_prefix",
+    "PriorArt.CompareHalts.both_halt",
+    "PriorArt.BickfordObservable.observation_iff",
+    "PriorArt.PittObservable.observation_iff",
+    "PriorArt.UMCObservable.UniversalLine.arbitrary_program",
+    "PriorArt.InteropExamples.Bickford.exported",
+    "PriorArt.InteropExamples.pitt",
+}
+
+def main() -> None:
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--incremental", action="store_true",
+                   help="Skip lake clean (fresh build preferred)")
+    args = p.parse_args()
+    lock = json.loads((ROOT / "integrity-lock.json").read_text())
+    for path, digest in lock["sha256"].items():
+        actual = hashlib.sha256((ROOT / path).read_bytes()).hexdigest()
+        if actual != digest:
+            raise SystemExit(f"LOCK MISMATCH: {path}")
+    version = subprocess.check_output(["lean", "--version"], text=True)
+    if "version 4.24.0" not in version:
+        raise SystemExit(f"Unexpected Lean version: {version}")
+    if not args.incremental:
+        subprocess.run(["lake", "clean"], cwd=ROOT, check=True)
+    result = subprocess.run(["lake", "build"], cwd=ROOT,
+                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                            text=True)
+    text = result.stdout
+    print(text, end="")
+    if result.returncode:
+        raise SystemExit(result.returncode)
+    if re.search(r"(\bwarning:|\berror:|sorryAx)", text):
+        raise SystemExit("Compiler or axiom audit veto")
+    for axes in re.findall(r"depends on axioms: \[([^\]]*)\]", text):
+        unexpected = {a.strip() for a in axes.split(",") if a.strip()} - ALLOWED
+        if unexpected:
+            raise SystemExit(f"Nonstandard axioms: {sorted(unexpected)}")
+    audited = re.search(r"INTEGRITY PASS: (\d+) public PriorArt theorems audited", text)
+    if not audited or int(audited[1]) < 200:
+        raise SystemExit("Namespace-wide audit missing or incomplete")
+    found = set(re.findall(r"DEPENDENCY PASS: ([\w.]+)", text))
+    if not EXPECTED.issubset(found):
+        raise SystemExit(f"Missing dependency checks: {sorted(EXPECTED-found)}")
+    print(f"VERIFIED: {len(lock['sha256'])} locked files, "
+          f"{audited[1]} theorem declarations, {len(found)} dependency checks.")
+
+if __name__ == "__main__":
+    main()
