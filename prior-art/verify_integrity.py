@@ -31,6 +31,8 @@ EXPECTED = {
     "PriorArt.ChungCompatibility.quotient_projection",
     "PriorArt.ChungSeparation.total_separation",
     "PriorArt.ChungTerminatingSeparation.terminating_separation",
+    "PriorArt.GoalTerminalization.bounded_reach_iff",
+    "PriorArt.GoalTerminalization.class_bounded_reach_iff",
     "PriorArt.Progress.scan_classifies",
     "PriorArt.FiniteResidual.finite_residual_iff",
     "PriorArt.ExecutableHiding.finite_hidden_eq",
