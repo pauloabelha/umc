@@ -86,3 +86,50 @@ have different mechanical parts. The next decisive result is an exact
 same-table comparison after flattening both prior and UMC constructions to
 the same primitive vocabulary. Neither the common language nor a smaller
 individual gadget alone constitutes a novel universality theorem.
+
+## Certificate-backed extraction (second pass)
+
+The approach is proof by reflection, in the spirit of Lean's
+[LRAT certificate checker](https://lean-lang.org/doc/api/Std/Tactic/BVDecide/LRAT/Checker.html).
+Unlike a native-evaluation axiom, the examples use `decide +kernel`.
+
+- `Certificate.lean`: finite state/port tables and fixed wiring, local
+  state mutation, finite certificate checker, soundness and bounded
+  completeness. The specification validates port bounds, unique transition
+  keys, legal initial and final state ranges, positive length and exact first exit.
+- `certificates/*.json`: actual input files; four local examples derived from
+  UMC, Bickford, Pitt and Ani, plus a cut-wire counterexample. JSON is used
+  instead of YAML to avoid another parser. `CertificateImport.lean`
+  elaborates data into an ordinary term, not a new axiom.
+- `ExternalCertificates.lean`: imports those files, checks them in the
+  kernel, verifies equality to the intended descriptions and produces a
+  reusable first-exit theorem. Use a fresh build when changing the data.
+- `Cycle.lean`: separates control recurrence from provision of activated
+  carriers. Under its explicit abstract resource model, a precharged
+  reservoir and an external supply produce the same finite logical prefix;
+  a depleted reservoir yields a different outcome. Credits are not joules;
+  the return mechanism and its energy budget require separate proof.
+- `Schema.lean`: a candidate abstract theorem, not yet a universal
+  construction. If a refinement supplies positive first-exit simulations
+  for ordinary source transitions and source halt, and proves that the
+  concrete readout observes a genuine terminal, the generic theorem
+  `halt_iff` establishes exact source/target halting and decoded output,
+  with a bounded overhead for finite prefixes. Before using it to claim
+  universality, instantiate every premise from the actual wiring and
+  prove uniform extension of memory.
+
+Reproduce the import and verification from this directory:
+
+```sh
+lake clean
+lake build
+lake env lean ExternalCertificates.lean
+```
+
+A newly authored description can be imported using
+`def example : Document := certificate_file% "certificates/example.json"`,
+then checked with `theorem verified : checkDocument example = true := by decide +kernel`.
+A successful finite check does not establish completeness of an unbounded
+machine proof. The native tracks retain the unresolved full source proofs
+above. Keep refactoring them independently; extract new common objects or
+laws only after their real instances work and a negative control can fail.

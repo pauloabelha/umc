@@ -1,0 +1,27 @@
+{"claims":
+ [{"steps": 1,
+   "initial": {"state": [0], "pos": {"inlet": {"site": 0, "port": 0}}},
+   "expected": {"state": [1], "pos": {"exit": {"port": 0}}}},
+  {"steps": 1,
+   "initial": {"state": [1], "pos": {"inlet": {"site": 0, "port": 0}}},
+   "expected": {"state": [0], "pos": {"exit": {"port": 1}}}},
+  {"steps": 1,
+   "initial": {"state": [0], "pos": {"inlet": {"site": 0, "port": 1}}},
+   "expected": {"state": [1], "pos": {"exit": {"port": 2}}}},
+  {"steps": 1,
+   "initial": {"state": [1], "pos": {"inlet": {"site": 0, "port": 1}}},
+   "expected": {"state": [0], "pos": {"exit": {"port": 2}}}}],
+ "circuit":
+ {"sites":
+  [{"wires":
+    [{"exit": {"port": 0}}, {"exit": {"port": 1}}, {"exit": {"port": 2}}],
+    "component":
+    {"stateCount": 2,
+     "rows":
+     [{"outlet": 0, "old": 0, "new": 1, "inlet": 0},
+      {"outlet": 1, "old": 1, "new": 0, "inlet": 0},
+      {"outlet": 2, "old": 0, "new": 1, "inlet": 1},
+      {"outlet": 2, "old": 1, "new": 0, "inlet": 1}],
+     "outputCount": 3,
+     "inputCount": 2}}],
+  "exitCount": 3}}
