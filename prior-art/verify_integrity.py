@@ -23,6 +23,14 @@ EXPECTED = {
     "PriorArt.UMCObservable.UniversalLine.arbitrary_program",
     "PriorArt.InteropExamples.Bickford.exported",
     "PriorArt.InteropExamples.pitt",
+    "PriorArt.DirectedGizmos.positions_iff",
+    "PriorArt.DirectedWiring.hidden_equivalent",
+    "PriorArt.DirectedTensor.tensor_language",
+    "PriorArt.LanguageTensor.public_language_iff",
+    "PriorArt.DirectedQuotient.class_execution_iff",
+    "PriorArt.DirectObservable.original_universality",
+    "PriorArt.ResourceComparison.pair_context_iff",
+    "PriorArt.ResourceComparison.Flat.translatedBoard_contract",
 }
 
 def main() -> None:

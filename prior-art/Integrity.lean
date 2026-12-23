@@ -7,6 +7,14 @@ import PittMemoryFamily
 import ExternalCertificates
 import InteropExamples
 import UMCObservable
+import DirectedTensor
+import LanguageTensor
+import DirectedQuotient
+import DirectObservable
+import ResourceComparison
+import DirectedGizmos
+import DirectedWiring
+import Substitution
 
 /-!
 # Independent axiom and dependency gate
@@ -71,4 +79,25 @@ run_cmd (checkDependencies ``PriorArt.InteropExamples.Bickford.exported
   [``PriorArt.Interop.toSimulationEncoding, ``PriorArt.BickfordObservable.refinement])
 run_cmd (checkDependencies ``PriorArt.InteropExamples.pitt
   [``PriorArt.Interop.toSimulation, ``PriorArt.PittObservable.refinement])
+run_cmd (checkDependencies ``PriorArt.DirectedGizmos.positions_iff
+  [``PriorArt.Substitution.context_iff, ``PriorArt.IOLanguage.context_run,
+   ``PriorArt.Substitution.advance, ``PriorArt.Network.advance])
+run_cmd (checkDependencies ``PriorArt.DirectedWiring.hidden_equivalent
+  [``PriorArt.IOLanguage.context_run, ``PriorArt.Network.advance])
+run_cmd (checkDependencies ``PriorArt.DirectedTensor.tensor_language
+  [``PriorArt.DirectedTensor.tensor, ``PriorArt.IOLanguage.trace])
+run_cmd (checkDependencies ``PriorArt.LanguageTensor.public_language_iff
+  [``PriorArt.LanguageTensor.hidden_trace_iff, ``PriorArt.LanguageTensor.project,
+   ``PriorArt.Network.advance])
+run_cmd (checkDependencies ``PriorArt.DirectObservable.original_universality
+  [``PriorArt.DirectObservable.exact_observation, ``PriorArt.DirectObservable.native_observation,
+   ``Direct.universal, ``PriorArt.Observable.observation_iff])
+run_cmd (checkDependencies ``PriorArt.ResourceComparison.pair_context_iff
+  [``PriorArt.Substitution.context_iff, ``PriorArt.Substitution.Example.pair_contract])
+run_cmd (checkDependencies ``PriorArt.ResourceComparison.Flat.translatedBoard_contract
+  [``PriorArt.ResourceComparison.Flat.translatedBoard_checked, ``PriorArt.Certificate.document_sound,
+   ``PriorArt.Certificate.advance])
+run_cmd (checkDependencies ``PriorArt.DirectedQuotient.class_execution_iff
+  [``PriorArt.LanguageTensor.public_language_iff, ``PriorArt.DirectedQuotient.class_public_iff,
+   ``PriorArt.Network.advance])
 end PriorArtIntegrity
