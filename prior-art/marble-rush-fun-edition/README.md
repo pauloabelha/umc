@@ -46,3 +46,13 @@ model, negative result, shared-bit interface, two-meeting protocol, matching
 restricted lower bound, universality and evidence scope. See ABSTRACT-REVIEW.md
 and BUILD-RECEIPT-ABSTRACT.txt; no change to mathematical claims or student
 companion.
+
+## Prose revision (24 Dec 2026)
+Retitled **Universal Computation in a Marble Run: Two Meetings at a Barrel**
+to match the conditional mathematical claim. Reviewed the prose of the
+complete manuscript against distinct published FUN examples; clarified the
+motivating sequence, component contract, proof transitions, compilation,
+and boundary with physical evidence. See PROSE-REVIEW.md. The abstract,
+all displayed equations, every literal circuit table and the bibliography
+were automatically compared with the previous version and are unchanged.
+No Lean or mechanical claims changed.

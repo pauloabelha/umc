@@ -1,0 +1,23 @@
+Title:           Universal Computation in a Marble Run:Two Meetings at a Barrel
+Subject:         LIPIcs, Vol., ; Copyright (C) Anonymous author(s) licensed under Creative Commons License CC-BY 4.0
+Keywords:        Marble runs, mechanical computing, shared memory, Turing universality, abelian networks
+Author:          Anonymous author(s)
+Creator:         LaTeX with lipics-v2021.cls
+Producer:        pdfTeX-1.40.26
+CreationDate:    Thu Dec 24 11:25:04 2026 -03
+ModDate:         Thu Dec 24 11:25:04 2026 -03
+Custom Metadata: yes
+Metadata Stream: no
+Tagged:          no
+UserProperties:  no
+Suspects:        no
+Form:            none
+JavaScript:      no
+Pages:           19
+Encrypted:       no
+Page size:       595.276 x 841.89 pts (A4)
+Page rot:        0
+File size:       442927 bytes
+Optimized:       no
+PDF version:     1.7
+Editorial revision only. Rebuilt three passes; all 19 pages rendered and visually inspected. No undefined references or overfull boxes. Abstract, 7 displayed equations, 4 tabular environments and bibliography unchanged by exact source comparison.
