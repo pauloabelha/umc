@@ -1,0 +1,1029 @@
+{
+  "scope": "uncalibrated side-profile only; a region crossing is not capture",
+  "unchanged_geometry_and_sweep": true,
+  "old_sha256": "3bcb638f7731f5f72b1125ab431b0a481accd4b7600eb1907b172d2884ec07e9",
+  "new_sha256": "52287a560e77c1faa49c1ddfce526c5e9f01cd659960bad0c1ba7098fff1f96f",
+  "trials": 96,
+  "orthogonal_tangent_dot": -9.71445146547012e-17,
+  "paired_transitions": [
+    {
+      "material": "metal",
+      "old": "near-catch-region",
+      "new": "escape",
+      "n": 1
+    },
+    {
+      "material": "metal",
+      "old": "near-catch-region",
+      "new": "near-catch-region",
+      "n": 11
+    },
+    {
+      "material": "metal",
+      "old": "near-catch-region",
+      "new": "none",
+      "n": 8
+    },
+    {
+      "material": "metal",
+      "old": "none",
+      "new": "none",
+      "n": 28
+    },
+    {
+      "material": "ordinary",
+      "old": "near-catch-region",
+      "new": "near-catch-region",
+      "n": 30
+    },
+    {
+      "material": "ordinary",
+      "old": "none",
+      "new": "none",
+      "n": 18
+    }
+  ],
+  "far_old": 0,
+  "far_new": 0,
+  "old_matches_frozen_sha256": true,
+  "new_results": [
+    {
+      "material": "ordinary",
+      "field": 0,
+      "entrySpeed": 0.18,
+      "lateral": 0,
+      "exit": "near-catch-region",
+      "event": {
+        "t": 0.20625,
+        "x": 0.5960115231573582,
+        "y": -1.0651622898876667,
+        "z": 4.418656759930251e-09
+      }
+    },
+    {
+      "material": "ordinary",
+      "field": 0,
+      "entrySpeed": 0.18,
+      "lateral": 0.1,
+      "exit": "near-catch-region",
+      "event": {
+        "t": 0.20625,
+        "x": 0.5960115231573582,
+        "y": -1.0651622898876667,
+        "z": 0.10000000474974513
+      }
+    },
+    {
+      "material": "ordinary",
+      "field": 0,
+      "entrySpeed": 0.35,
+      "lateral": 0,
+      "exit": "near-catch-region",
+      "event": {
+        "t": 0.15520833333333334,
+        "x": 0.9342757053673267,
+        "y": -1.065119355916977,
+        "z": -3.6375835069796247e-10
+      }
+    },
+    {
+      "material": "ordinary",
+      "field": 0,
+      "entrySpeed": 0.35,
+      "lateral": 0.1,
+      "exit": "near-catch-region",
+      "event": {
+        "t": 0.384375,
+        "x": 0.533795403316617,
+        "y": -1.071703340858221,
+        "z": 0.10000000474974513
+      }
+    },
+    {
+      "material": "ordinary",
+      "field": 0,
+      "entrySpeed": 0.6,
+      "lateral": 0,
+      "exit": "near-catch-region",
+      "event": {
+        "t": 0.29375,
+        "x": 0.5869100801646709,
+        "y": -1.0577517561614513,
+        "z": -0.2068445784971118
+      }
+    },
+    {
+      "material": "ordinary",
+      "field": 0,
+      "entrySpeed": 0.6,
+      "lateral": 0.1,
+      "exit": "none",
+      "event": null
+    },
+    {
+      "material": "ordinary",
+      "field": 0,
+      "entrySpeed": 0.9,
+      "lateral": 0,
+      "exit": "none",
+      "event": null
+    },
+    {
+      "material": "ordinary",
+      "field": 0,
+      "entrySpeed": 0.9,
+      "lateral": 0.1,
+      "exit": "none",
+      "event": null
+    },
+    {
+      "material": "metal",
+      "field": 0,
+      "entrySpeed": 0.18,
+      "lateral": 0,
+      "exit": "near-catch-region",
+      "event": {
+        "t": 0.20625,
+        "x": 0.5960115231573582,
+        "y": -1.0651622898876667,
+        "z": 4.418656759930251e-09
+      }
+    },
+    {
+      "material": "metal",
+      "field": 0,
+      "entrySpeed": 0.18,
+      "lateral": 0.1,
+      "exit": "near-catch-region",
+      "event": {
+        "t": 0.20625,
+        "x": 0.5960115231573582,
+        "y": -1.0651622898876667,
+        "z": 0.10000000474974513
+      }
+    },
+    {
+      "material": "metal",
+      "field": 0,
+      "entrySpeed": 0.35,
+      "lateral": 0,
+      "exit": "near-catch-region",
+      "event": {
+        "t": 0.15520833333333334,
+        "x": 0.9342757053673267,
+        "y": -1.065119355916977,
+        "z": -3.6375835069796247e-10
+      }
+    },
+    {
+      "material": "metal",
+      "field": 0,
+      "entrySpeed": 0.35,
+      "lateral": 0.1,
+      "exit": "near-catch-region",
+      "event": {
+        "t": 0.384375,
+        "x": 0.533795403316617,
+        "y": -1.071703340858221,
+        "z": 0.10000000474974513
+      }
+    },
+    {
+      "material": "metal",
+      "field": 0,
+      "entrySpeed": 0.6,
+      "lateral": 0,
+      "exit": "near-catch-region",
+      "event": {
+        "t": 0.29375,
+        "x": 0.5869100801646709,
+        "y": -1.0577517561614513,
+        "z": -0.2068445784971118
+      }
+    },
+    {
+      "material": "metal",
+      "field": 0,
+      "entrySpeed": 0.6,
+      "lateral": 0.1,
+      "exit": "none",
+      "event": null
+    },
+    {
+      "material": "metal",
+      "field": 0,
+      "entrySpeed": 0.9,
+      "lateral": 0,
+      "exit": "none",
+      "event": null
+    },
+    {
+      "material": "metal",
+      "field": 0,
+      "entrySpeed": 0.9,
+      "lateral": 0.1,
+      "exit": "none",
+      "event": null
+    },
+    {
+      "material": "ordinary",
+      "field": 1,
+      "entrySpeed": 0.18,
+      "lateral": 0,
+      "exit": "near-catch-region",
+      "event": {
+        "t": 0.20625,
+        "x": 0.5960115231573582,
+        "y": -1.0651622898876667,
+        "z": 4.418656759930251e-09
+      }
+    },
+    {
+      "material": "ordinary",
+      "field": 1,
+      "entrySpeed": 0.18,
+      "lateral": 0.1,
+      "exit": "near-catch-region",
+      "event": {
+        "t": 0.20625,
+        "x": 0.5960115231573582,
+        "y": -1.0651622898876667,
+        "z": 0.10000000474974513
+      }
+    },
+    {
+      "material": "ordinary",
+      "field": 1,
+      "entrySpeed": 0.35,
+      "lateral": 0,
+      "exit": "near-catch-region",
+      "event": {
+        "t": 0.15520833333333334,
+        "x": 0.9342757053673267,
+        "y": -1.065119355916977,
+        "z": -3.6375835069796247e-10
+      }
+    },
+    {
+      "material": "ordinary",
+      "field": 1,
+      "entrySpeed": 0.35,
+      "lateral": 0.1,
+      "exit": "near-catch-region",
+      "event": {
+        "t": 0.384375,
+        "x": 0.533795403316617,
+        "y": -1.071703340858221,
+        "z": 0.10000000474974513
+      }
+    },
+    {
+      "material": "ordinary",
+      "field": 1,
+      "entrySpeed": 0.6,
+      "lateral": 0,
+      "exit": "near-catch-region",
+      "event": {
+        "t": 0.29375,
+        "x": 0.5869100801646709,
+        "y": -1.0577517561614513,
+        "z": -0.2068445784971118
+      }
+    },
+    {
+      "material": "ordinary",
+      "field": 1,
+      "entrySpeed": 0.6,
+      "lateral": 0.1,
+      "exit": "none",
+      "event": null
+    },
+    {
+      "material": "ordinary",
+      "field": 1,
+      "entrySpeed": 0.9,
+      "lateral": 0,
+      "exit": "none",
+      "event": null
+    },
+    {
+      "material": "ordinary",
+      "field": 1,
+      "entrySpeed": 0.9,
+      "lateral": 0.1,
+      "exit": "none",
+      "event": null
+    },
+    {
+      "material": "metal",
+      "field": 1,
+      "entrySpeed": 0.18,
+      "lateral": 0,
+      "exit": "escape",
+      "event": {
+        "t": 0.3020833333333333,
+        "x": 2.3359257727861404,
+        "y": -2.0134422928094864,
+        "z": 3.484227880171109e-10
+      }
+    },
+    {
+      "material": "metal",
+      "field": 1,
+      "entrySpeed": 0.18,
+      "lateral": 0.1,
+      "exit": "near-catch-region",
+      "event": {
+        "t": 0.20104166666666667,
+        "x": 1.1727767996490002,
+        "y": -1.062586810439825,
+        "z": -0.11574786622077227
+      }
+    },
+    {
+      "material": "metal",
+      "field": 1,
+      "entrySpeed": 0.35,
+      "lateral": 0,
+      "exit": "near-catch-region",
+      "event": {
+        "t": 0.28854166666666664,
+        "x": 0.6909125950187445,
+        "y": -1.053910981863737,
+        "z": 0.026849439018405974
+      }
+    },
+    {
+      "material": "metal",
+      "field": 1,
+      "entrySpeed": 0.35,
+      "lateral": 0.1,
+      "exit": "near-catch-region",
+      "event": {
+        "t": 0.29583333333333334,
+        "x": 0.7574772462248802,
+        "y": -1.05857253074646,
+        "z": -0.08928446331992745
+      }
+    },
+    {
+      "material": "metal",
+      "field": 1,
+      "entrySpeed": 0.6,
+      "lateral": 0,
+      "exit": "near-catch-region",
+      "event": {
+        "t": 0.2708333333333333,
+        "x": 0.758984824642539,
+        "y": -1.0514220222830772,
+        "z": 0.03295986680313945
+      }
+    },
+    {
+      "material": "metal",
+      "field": 1,
+      "entrySpeed": 0.6,
+      "lateral": 0.1,
+      "exit": "near-catch-region",
+      "event": {
+        "t": 0.28958333333333336,
+        "x": 0.7057645823806524,
+        "y": -1.0551201179623604,
+        "z": -0.09308028384111822
+      }
+    },
+    {
+      "material": "metal",
+      "field": 1,
+      "entrySpeed": 0.9,
+      "lateral": 0,
+      "exit": "none",
+      "event": null
+    },
+    {
+      "material": "metal",
+      "field": 1,
+      "entrySpeed": 0.9,
+      "lateral": 0.1,
+      "exit": "near-catch-region",
+      "event": {
+        "t": 0.28229166666666666,
+        "x": 0.7081505842506886,
+        "y": -1.0702255181968212,
+        "z": -0.09844395099207759
+      }
+    },
+    {
+      "material": "ordinary",
+      "field": 2,
+      "entrySpeed": 0.18,
+      "lateral": 0,
+      "exit": "near-catch-region",
+      "event": {
+        "t": 0.20625,
+        "x": 0.5960115231573582,
+        "y": -1.0651622898876667,
+        "z": 4.418656759930251e-09
+      }
+    },
+    {
+      "material": "ordinary",
+      "field": 2,
+      "entrySpeed": 0.18,
+      "lateral": 0.1,
+      "exit": "near-catch-region",
+      "event": {
+        "t": 0.20625,
+        "x": 0.5960115231573582,
+        "y": -1.0651622898876667,
+        "z": 0.10000000474974513
+      }
+    },
+    {
+      "material": "ordinary",
+      "field": 2,
+      "entrySpeed": 0.35,
+      "lateral": 0,
+      "exit": "near-catch-region",
+      "event": {
+        "t": 0.15520833333333334,
+        "x": 0.9342757053673267,
+        "y": -1.065119355916977,
+        "z": -3.6375835069796247e-10
+      }
+    },
+    {
+      "material": "ordinary",
+      "field": 2,
+      "entrySpeed": 0.35,
+      "lateral": 0.1,
+      "exit": "near-catch-region",
+      "event": {
+        "t": 0.384375,
+        "x": 0.533795403316617,
+        "y": -1.071703340858221,
+        "z": 0.10000000474974513
+      }
+    },
+    {
+      "material": "ordinary",
+      "field": 2,
+      "entrySpeed": 0.6,
+      "lateral": 0,
+      "exit": "near-catch-region",
+      "event": {
+        "t": 0.29375,
+        "x": 0.5869100801646709,
+        "y": -1.0577517561614513,
+        "z": -0.2068445784971118
+      }
+    },
+    {
+      "material": "ordinary",
+      "field": 2,
+      "entrySpeed": 0.6,
+      "lateral": 0.1,
+      "exit": "none",
+      "event": null
+    },
+    {
+      "material": "ordinary",
+      "field": 2,
+      "entrySpeed": 0.9,
+      "lateral": 0,
+      "exit": "none",
+      "event": null
+    },
+    {
+      "material": "ordinary",
+      "field": 2,
+      "entrySpeed": 0.9,
+      "lateral": 0.1,
+      "exit": "none",
+      "event": null
+    },
+    {
+      "material": "metal",
+      "field": 2,
+      "entrySpeed": 0.18,
+      "lateral": 0,
+      "exit": "none",
+      "event": null
+    },
+    {
+      "material": "metal",
+      "field": 2,
+      "entrySpeed": 0.18,
+      "lateral": 0.1,
+      "exit": "none",
+      "event": null
+    },
+    {
+      "material": "metal",
+      "field": 2,
+      "entrySpeed": 0.35,
+      "lateral": 0,
+      "exit": "none",
+      "event": null
+    },
+    {
+      "material": "metal",
+      "field": 2,
+      "entrySpeed": 0.35,
+      "lateral": 0.1,
+      "exit": "none",
+      "event": null
+    },
+    {
+      "material": "metal",
+      "field": 2,
+      "entrySpeed": 0.6,
+      "lateral": 0,
+      "exit": "none",
+      "event": null
+    },
+    {
+      "material": "metal",
+      "field": 2,
+      "entrySpeed": 0.6,
+      "lateral": 0.1,
+      "exit": "none",
+      "event": null
+    },
+    {
+      "material": "metal",
+      "field": 2,
+      "entrySpeed": 0.9,
+      "lateral": 0,
+      "exit": "none",
+      "event": null
+    },
+    {
+      "material": "metal",
+      "field": 2,
+      "entrySpeed": 0.9,
+      "lateral": 0.1,
+      "exit": "none",
+      "event": null
+    },
+    {
+      "material": "ordinary",
+      "field": 4,
+      "entrySpeed": 0.18,
+      "lateral": 0,
+      "exit": "near-catch-region",
+      "event": {
+        "t": 0.20625,
+        "x": 0.5960115231573582,
+        "y": -1.0651622898876667,
+        "z": 4.418656759930251e-09
+      }
+    },
+    {
+      "material": "ordinary",
+      "field": 4,
+      "entrySpeed": 0.18,
+      "lateral": 0.1,
+      "exit": "near-catch-region",
+      "event": {
+        "t": 0.20625,
+        "x": 0.5960115231573582,
+        "y": -1.0651622898876667,
+        "z": 0.10000000474974513
+      }
+    },
+    {
+      "material": "ordinary",
+      "field": 4,
+      "entrySpeed": 0.35,
+      "lateral": 0,
+      "exit": "near-catch-region",
+      "event": {
+        "t": 0.15520833333333334,
+        "x": 0.9342757053673267,
+        "y": -1.065119355916977,
+        "z": -3.6375835069796247e-10
+      }
+    },
+    {
+      "material": "ordinary",
+      "field": 4,
+      "entrySpeed": 0.35,
+      "lateral": 0.1,
+      "exit": "near-catch-region",
+      "event": {
+        "t": 0.384375,
+        "x": 0.533795403316617,
+        "y": -1.071703340858221,
+        "z": 0.10000000474974513
+      }
+    },
+    {
+      "material": "ordinary",
+      "field": 4,
+      "entrySpeed": 0.6,
+      "lateral": 0,
+      "exit": "near-catch-region",
+      "event": {
+        "t": 0.29375,
+        "x": 0.5869100801646709,
+        "y": -1.0577517561614513,
+        "z": -0.2068445784971118
+      }
+    },
+    {
+      "material": "ordinary",
+      "field": 4,
+      "entrySpeed": 0.6,
+      "lateral": 0.1,
+      "exit": "none",
+      "event": null
+    },
+    {
+      "material": "ordinary",
+      "field": 4,
+      "entrySpeed": 0.9,
+      "lateral": 0,
+      "exit": "none",
+      "event": null
+    },
+    {
+      "material": "ordinary",
+      "field": 4,
+      "entrySpeed": 0.9,
+      "lateral": 0.1,
+      "exit": "none",
+      "event": null
+    },
+    {
+      "material": "metal",
+      "field": 4,
+      "entrySpeed": 0.18,
+      "lateral": 0,
+      "exit": "none",
+      "event": null
+    },
+    {
+      "material": "metal",
+      "field": 4,
+      "entrySpeed": 0.18,
+      "lateral": 0.1,
+      "exit": "none",
+      "event": null
+    },
+    {
+      "material": "metal",
+      "field": 4,
+      "entrySpeed": 0.35,
+      "lateral": 0,
+      "exit": "none",
+      "event": null
+    },
+    {
+      "material": "metal",
+      "field": 4,
+      "entrySpeed": 0.35,
+      "lateral": 0.1,
+      "exit": "none",
+      "event": null
+    },
+    {
+      "material": "metal",
+      "field": 4,
+      "entrySpeed": 0.6,
+      "lateral": 0,
+      "exit": "none",
+      "event": null
+    },
+    {
+      "material": "metal",
+      "field": 4,
+      "entrySpeed": 0.6,
+      "lateral": 0.1,
+      "exit": "none",
+      "event": null
+    },
+    {
+      "material": "metal",
+      "field": 4,
+      "entrySpeed": 0.9,
+      "lateral": 0,
+      "exit": "none",
+      "event": null
+    },
+    {
+      "material": "metal",
+      "field": 4,
+      "entrySpeed": 0.9,
+      "lateral": 0.1,
+      "exit": "none",
+      "event": null
+    },
+    {
+      "material": "ordinary",
+      "field": 8,
+      "entrySpeed": 0.18,
+      "lateral": 0,
+      "exit": "near-catch-region",
+      "event": {
+        "t": 0.20625,
+        "x": 0.5960115231573582,
+        "y": -1.0651622898876667,
+        "z": 4.418656759930251e-09
+      }
+    },
+    {
+      "material": "ordinary",
+      "field": 8,
+      "entrySpeed": 0.18,
+      "lateral": 0.1,
+      "exit": "near-catch-region",
+      "event": {
+        "t": 0.20625,
+        "x": 0.5960115231573582,
+        "y": -1.0651622898876667,
+        "z": 0.10000000474974513
+      }
+    },
+    {
+      "material": "ordinary",
+      "field": 8,
+      "entrySpeed": 0.35,
+      "lateral": 0,
+      "exit": "near-catch-region",
+      "event": {
+        "t": 0.15520833333333334,
+        "x": 0.9342757053673267,
+        "y": -1.065119355916977,
+        "z": -3.6375835069796247e-10
+      }
+    },
+    {
+      "material": "ordinary",
+      "field": 8,
+      "entrySpeed": 0.35,
+      "lateral": 0.1,
+      "exit": "near-catch-region",
+      "event": {
+        "t": 0.384375,
+        "x": 0.533795403316617,
+        "y": -1.071703340858221,
+        "z": 0.10000000474974513
+      }
+    },
+    {
+      "material": "ordinary",
+      "field": 8,
+      "entrySpeed": 0.6,
+      "lateral": 0,
+      "exit": "near-catch-region",
+      "event": {
+        "t": 0.29375,
+        "x": 0.5869100801646709,
+        "y": -1.0577517561614513,
+        "z": -0.2068445784971118
+      }
+    },
+    {
+      "material": "ordinary",
+      "field": 8,
+      "entrySpeed": 0.6,
+      "lateral": 0.1,
+      "exit": "none",
+      "event": null
+    },
+    {
+      "material": "ordinary",
+      "field": 8,
+      "entrySpeed": 0.9,
+      "lateral": 0,
+      "exit": "none",
+      "event": null
+    },
+    {
+      "material": "ordinary",
+      "field": 8,
+      "entrySpeed": 0.9,
+      "lateral": 0.1,
+      "exit": "none",
+      "event": null
+    },
+    {
+      "material": "metal",
+      "field": 8,
+      "entrySpeed": 0.18,
+      "lateral": 0,
+      "exit": "none",
+      "event": null
+    },
+    {
+      "material": "metal",
+      "field": 8,
+      "entrySpeed": 0.18,
+      "lateral": 0.1,
+      "exit": "none",
+      "event": null
+    },
+    {
+      "material": "metal",
+      "field": 8,
+      "entrySpeed": 0.35,
+      "lateral": 0,
+      "exit": "none",
+      "event": null
+    },
+    {
+      "material": "metal",
+      "field": 8,
+      "entrySpeed": 0.35,
+      "lateral": 0.1,
+      "exit": "none",
+      "event": null
+    },
+    {
+      "material": "metal",
+      "field": 8,
+      "entrySpeed": 0.6,
+      "lateral": 0,
+      "exit": "none",
+      "event": null
+    },
+    {
+      "material": "metal",
+      "field": 8,
+      "entrySpeed": 0.6,
+      "lateral": 0.1,
+      "exit": "none",
+      "event": null
+    },
+    {
+      "material": "metal",
+      "field": 8,
+      "entrySpeed": 0.9,
+      "lateral": 0,
+      "exit": "none",
+      "event": null
+    },
+    {
+      "material": "metal",
+      "field": 8,
+      "entrySpeed": 0.9,
+      "lateral": 0.1,
+      "exit": "none",
+      "event": null
+    },
+    {
+      "material": "ordinary",
+      "field": 16,
+      "entrySpeed": 0.18,
+      "lateral": 0,
+      "exit": "near-catch-region",
+      "event": {
+        "t": 0.20625,
+        "x": 0.5960115231573582,
+        "y": -1.0651622898876667,
+        "z": 4.418656759930251e-09
+      }
+    },
+    {
+      "material": "ordinary",
+      "field": 16,
+      "entrySpeed": 0.18,
+      "lateral": 0.1,
+      "exit": "near-catch-region",
+      "event": {
+        "t": 0.20625,
+        "x": 0.5960115231573582,
+        "y": -1.0651622898876667,
+        "z": 0.10000000474974513
+      }
+    },
+    {
+      "material": "ordinary",
+      "field": 16,
+      "entrySpeed": 0.35,
+      "lateral": 0,
+      "exit": "near-catch-region",
+      "event": {
+        "t": 0.15520833333333334,
+        "x": 0.9342757053673267,
+        "y": -1.065119355916977,
+        "z": -3.6375835069796247e-10
+      }
+    },
+    {
+      "material": "ordinary",
+      "field": 16,
+      "entrySpeed": 0.35,
+      "lateral": 0.1,
+      "exit": "near-catch-region",
+      "event": {
+        "t": 0.384375,
+        "x": 0.533795403316617,
+        "y": -1.071703340858221,
+        "z": 0.10000000474974513
+      }
+    },
+    {
+      "material": "ordinary",
+      "field": 16,
+      "entrySpeed": 0.6,
+      "lateral": 0,
+      "exit": "near-catch-region",
+      "event": {
+        "t": 0.29375,
+        "x": 0.5869100801646709,
+        "y": -1.0577517561614513,
+        "z": -0.2068445784971118
+      }
+    },
+    {
+      "material": "ordinary",
+      "field": 16,
+      "entrySpeed": 0.6,
+      "lateral": 0.1,
+      "exit": "none",
+      "event": null
+    },
+    {
+      "material": "ordinary",
+      "field": 16,
+      "entrySpeed": 0.9,
+      "lateral": 0,
+      "exit": "none",
+      "event": null
+    },
+    {
+      "material": "ordinary",
+      "field": 16,
+      "entrySpeed": 0.9,
+      "lateral": 0.1,
+      "exit": "none",
+      "event": null
+    },
+    {
+      "material": "metal",
+      "field": 16,
+      "entrySpeed": 0.18,
+      "lateral": 0,
+      "exit": "none",
+      "event": null
+    },
+    {
+      "material": "metal",
+      "field": 16,
+      "entrySpeed": 0.18,
+      "lateral": 0.1,
+      "exit": "none",
+      "event": null
+    },
+    {
+      "material": "metal",
+      "field": 16,
+      "entrySpeed": 0.35,
+      "lateral": 0,
+      "exit": "none",
+      "event": null
+    },
+    {
+      "material": "metal",
+      "field": 16,
+      "entrySpeed": 0.35,
+      "lateral": 0.1,
+      "exit": "none",
+      "event": null
+    },
+    {
+      "material": "metal",
+      "field": 16,
+      "entrySpeed": 0.6,
+      "lateral": 0,
+      "exit": "none",
+      "event": null
+    },
+    {
+      "material": "metal",
+      "field": 16,
+      "entrySpeed": 0.6,
+      "lateral": 0.1,
+      "exit": "none",
+      "event": null
+    },
+    {
+      "material": "metal",
+      "field": 16,
+      "entrySpeed": 0.9,
+      "lateral": 0,
+      "exit": "none",
+      "event": null
+    },
+    {
+      "material": "metal",
+      "field": 16,
+      "entrySpeed": 0.9,
+      "lateral": 0.1,
+      "exit": "none",
+      "event": null
+    }
+  ]
+}
