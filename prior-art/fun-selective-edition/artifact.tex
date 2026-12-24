@@ -1,0 +1,62 @@
+\section{Proof and experiment correspondence}
+\label{sec:artifact}
+
+The formal development uses Lean 4.24.0. The following are
+principal declaration names (all prefixed by \texttt{PriorArt.}).
+\begin{itemize}\raggedright\small\setlength{\itemsep}{1pt}
+\item Terminating separation:
+\texttt{ChungTerminatingSeparation}.\allowbreak\texttt{all\_completed},
+\texttt{hidden\_cross\_equal}, \texttt{terminating\_separation}
+(the latter two in the same namespace).
+\item Selective crossing count and state:
+\texttt{SelectiveInsulation}.\allowbreak\texttt{selected\_run},
+\texttt{selected\_completion}, \texttt{selected\_trace}.
+\item Equation (3):
+\texttt{SelectiveOperational}.\allowbreak\texttt{selected\_moved\_iff},
+\texttt{actual\_eq}.
+\item Theorem~\ref{thm:bridge}:
+\texttt{OperationalQuotient}.\allowbreak\texttt{raw\_path\_run},
+\texttt{run\_raw\_path},
+\texttt{block\_iff}, \texttt{groups\_forward},
+\texttt{groups\_backward}, \texttt{ordinary\_iff\_observed},
+\texttt{wrapper\_observed\_store}, \texttt{observed\_actual\_iff},
+\texttt{wrapped\_quotient\_iff}, \texttt{strict\_legal\_iff}.
+\item Theorem~\ref{thm:uniform}:
+\texttt{SelectiveResidual}.\allowbreak\texttt{uniform\_iff\_residual},
+\texttt{uniform\_mask\_iff}, \texttt{least\_uniform\_sound},
+\texttt{least\_uniform\_subset}; 
+\texttt{OperationalQuotient}.\allowbreak\texttt{uniform\_decorated\_iff}.
+\item Theorem~\ref{thm:fixed}:
+\texttt{SelectiveResidual}.\allowbreak\texttt{tagged\_iff}, \texttt{fixed\_mask\_iff};
+\texttt{OperationalQuotient}.\allowbreak\texttt{fixed\_decorated\_iff}.
+\item Lemma~\ref{lem:cover}:
+\texttt{SelectiveHardness}.\allowbreak\texttt{finish\_terminal},
+\texttt{positive\_routes}, \texttt{block\_iff},
+\texttt{sound\_iff\_cover};
+\texttt{SelectiveHardnessNetwork}.\allowbreak\texttt{operational\_run},
+\texttt{literal\_wrapper\_iff};
+\texttt{SelectiveQuotientHardness}.\allowbreak\texttt{quotient\_iff\_cover}.
+\end{itemize}
+
+The last theorem gives the equivalence for literal quotient
+languages, starting from the neutral state, with any mask
+including optional selected read and selector labels.
+The semantic reduction is kernel checked; the polynomial
+complexity arguments in Section~\ref{sec:complexity} are
+not formalized as complexity-machine encodings.
+
+The artifact's \texttt{prior-art} directory provides
+\texttt{verify\_integrity.py}. Run it with Lean 4.24.0 on PATH
+and flag \texttt{\char45\char45 incremental} for an incremental check
+or omit that flag for a clean rebuild. The research baseline
+for this revision passed 130 build jobs, 162 locked files,
+1979 public declarations and 34 named dependency checks
+with only standard allowed axioms. This verifies the formal
+statements, not every sentence of the manuscript.
+
+\smallskip\noindent The finite screens are in \texttt{prior-art/}\allowbreak\texttt{selective-insulation/}.
+Run \texttt{python3 screen.py}, \texttt{python3 check.py},
+\texttt{python3 alternatives.py} and
+\texttt{python3 native\_examples.py}. Their archived JSON artifacts
+include the precise certificate hashes and evaluated masks.
+

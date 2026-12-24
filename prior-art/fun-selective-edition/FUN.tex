@@ -1,0 +1,23 @@
+\documentclass[a4paper,UKenglish,anonymous]{lipics-v2021}
+\hideLIPIcs
+\nolinenumbers
+\title{When May a Marble Stop?\protect\\Selective Entrance Insulation in Gadget Networks}
+\titlerunning{Selective Entrance Insulation in Gadget Networks}
+\author{Anonymous}{Author information withheld for review}{}{}{}
+\authorrunning{Anonymous}
+\Copyright{Anonymous}
+\ccsdesc[500]{Theory of computation~Models of computation}
+\ccsdesc[500]{Theory of computation~Problems, reductions and completeness}
+\keywords{Motion planning gadgets, marble computers, residual languages, vertex cover, formal verification}
+\usepackage{booktabs}
+\microtypesetup{expansion=false}
+\begin{document}
+\maketitle
+\begin{abstract}
+A deterministic input/output gadget may have a well-defined completed-call behaviour and yet admit additional observations when an agent can interrupt a traversal at a public entrance. A one-way identity passage before that entrance separates the public location from its private feedback junction. We characterize precisely which entrances must be protected for the ordinary gizmo quotient language to equal the original completed-call language, augmented with inert public self-loops. If equality is required from every retained store, there is a unique least protection set, characterized by strict residual-language inclusion. If equality is required only from a designated initial store, the condition is instead a hitting-set condition over individual execution witnesses of extra words. For explicitly tabulated deterministic single-site networks, uniform minimization is polynomial-time computable, whereas the fixed-start minimum-protection decision problem is NP-complete, even when every original call takes at most two primitive visits. A reduction from Vertex Cover uses one growing finite transition table and literal feedback wiring. We prove the correspondence with the ordinary tensor/quotient and the semantic reduction in Lean; the polynomial complexity argument is a separate mathematical proof. Four small certified gadget examples illustrate the dependence on the exposed interface. The cost is protected input labels, not physical components.
+\end{abstract}
+\input{body.tex}
+\input{bibliography.tex}
+\appendix
+\input{artifact.tex}
+\end{document}

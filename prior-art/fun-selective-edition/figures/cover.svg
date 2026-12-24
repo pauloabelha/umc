@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="290" viewBox="0 0 780 290">
+<defs><marker id="ar" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><path d="M0 0L8 3L0 6Z" fill="#345f59"/></marker></defs>
+<rect width="780" height="290" fill="white"/>
+<g font-family="sans-serif" fill="#172e31" font-size="15">
+<text x="18" y="22" font-size="18" font-weight="bold">(a) One vertex protected</text>
+<path d="M145 55 L56 172 L234 172 Z" stroke="#345f59" stroke-width="4" fill="none"/>
+<path d="M56 172 H234" stroke="#bd613b" stroke-width="6"/>
+<circle cx="145" cy="55" r="22" fill="#f7cc82" stroke="#345f59" stroke-width="2"/>
+<circle cx="56" cy="172" r="22" fill="white" stroke="#345f59" stroke-width="2"/>
+<circle cx="234" cy="172" r="22" fill="white" stroke="#345f59" stroke-width="2"/>
+<text x="140" y="60">a</text><text x="51" y="177">b</text><text x="229" y="177">c</text>
+<text x="35" y="212">Edge bc uncovered</text>
+<text x="18" y="255">Any two vertices suffice.</text>
+<path d="M290 14 V272" stroke="#acbabb"/>
+<text x="310" y="22" font-size="18" font-weight="bold">(b) Witness for uncovered edge bc</text>
+<g stroke="#345f59" stroke-width="2" fill="#ecf4ef">
+<rect x="310" y="69" width="85" height="42" rx="6"/>
+<rect x="435" y="69" width="85" height="42" rx="6"/>
+<rect x="560" y="69" width="85" height="42" rx="6"/>
+<rect x="685" y="69" width="85" height="42" rx="6"/>
+</g>
+<text x="331" y="95">neutral</text><text x="448" y="95">low(bc)</text><text x="575" y="95">mid(bc)</text><text x="695" y="95">high(bc)</text>
+<g stroke="#345f59" stroke-width="2" fill="none" marker-end="url(#ar)"><path d="M395 90 H433"/><path d="M520 90 H558"/><path d="M645 90 H683"/><path d="M728 68 V43"/></g>
+<text x="399" y="58" font-size="12">select bc</text><text x="522" y="58" font-size="12">b→b</text><text x="649" y="58" font-size="12">c→c</text>
+<text x="689" y="38" fill="#bd613b" font-weight="bold">read → 1</text>
+<path d="M601 113 C601 154 475 154 475 113" stroke="#345f59" fill="none" stroke-width="2" marker-end="url(#ar)"/>
+<path d="M726 113 C726 204 600 204 600 113" stroke="#345f59" fill="none" stroke-width="2" marker-end="url(#ar)"/>
+<text x="482" y="160" font-size="12">complete b</text><text x="608" y="207" font-size="12">complete c</text>
+<text x="310" y="240">Stopping at a vertex advances the stored stage.</text>
+<text x="310" y="263">Completing its feedback returns to the previous stage.</text>
+</g></svg>

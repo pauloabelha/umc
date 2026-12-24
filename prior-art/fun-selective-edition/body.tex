@@ -1,0 +1,666 @@
+\section{Introduction}
+
+A marble enters a component, tips a switch and follows a rail to an
+outlet. To reuse that component, a designer needs only its input/output
+description, not an account of every intermediate motion. But when is
+that description safe to use as part of a larger mechanism?
+
+Consider two components with entrances $i,j$, exits $o_0,o_1$ and
+a bit. At $j$ both read the bit and exit at $o_s$ without changing
+state $s$. At $i$, the first component, when in state zero, sets the
+bit and returns to $i$. The next crossing resets the bit and exits
+at $o_0$. In state one, it resets and exits immediately. The second
+component always resets and exits immediately at $i$. Every completed
+call in the two components has the same output and final state, and
+takes at most two visits. Yet an ordinary-language observer who ends
+a block at the first component's return to $i$ can then read one at $j$. The second component
+cannot produce this observation from the zero store.
+
+One can repair the discrepancy by putting a fresh stateless one-way
+passage before the entrance. The old feedback still returns to the
+old junction, now private. The new public entrance is never reached
+by an internal return. The completed operation and retained state
+are unchanged (Figure~\ref{fig:junction}). We ask which public
+entrances must be protected, and how many.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=.98\linewidth]{figures/junction.pdf}
+\caption{The entrance and feedback junction are originally the same
+public location. Protection changes the boundary, not the core wiring.
+The return still reaches the old inlet, now private. The fresh identity
+adds one ideal visit on each call at that entrance. These are directed
+wiring diagrams, not collision-qualified parts.}
+\label{fig:junction}
+\end{figure}
+
+The answer changes with a quantifier. If the description must hold from
+\emph{every} retained store, each exposed inlet can be classified
+independently: there is a unique least protection set. From a
+specified initial store, by contrast, protecting one entrance can
+make another dangerous intermediate operation unreachable.
+Several alternative masks may be minimal, and finding the minimum
+can encode Vertex Cover.
+
+\medskip\noindent\textbf{Results.}\enspace
+We study deterministic input/output sites composed by fixed branchless
+wiring. The strict language records completed input-to-terminal calls
+and inert public self-loops. The ordinary gizmo tensor/quotient permits
+a block to end at a public inlet, even when the call would not terminate
+there.
+\begin{itemize}
+\item Theorem~\ref{thm:bridge} gives an exact correspondence of the
+ordinary restricted quotient language with actual operational path blocks.
+Selective protection keeps precisely the extra positive blocks ending at
+unprotected public entrances.
+\item Theorem~\ref{thm:uniform} identifies a unique least uniform
+protection mask by strict residual-language inclusion.
+Theorem~\ref{thm:fixed} characterizes fixed-start sufficiency by hitting
+every tagged witness of an extra word.
+\item Theorem~\ref{thm:complexity} establishes a complexity separation for
+explicit deterministic single-site tables: uniform minimization is
+polynomial-time computable; fixed-start minimum protection is NP-complete
+even when every original call completes within two primitive visits.
+\end{itemize}
+
+The objective counts protected entrance labels, not fabricated parts.
+The reduction uses a growing state and port table, not a fixed
+toy-kit vocabulary. The central quotient and semantic reduction
+theorems are checked in Lean. The finite complexity arguments are
+mathematical proofs outside Lean. Four archived local circuit
+certificates illustrate the effect of changing the public interface.
+
+\medskip\noindent\textbf{Related work.}\enspace
+Our setting is the gadget framework for motion planning \cite{demaine}.
+Ani et al.~\cite{ani} study input/output gadgets with forced continuation.
+Bosboom~\cite[\S2.3.2]{bosboom} composes traversal languages by pairing
+connected locations, requiring continuation and hiding joined labels.
+Hendrickson~\cite{hendrickson} and Chung et al.~\cite{chung}
+formulate the more general ordinary tensor and quotient through
+location identification and transitive contraction.
+Chung et al.~\cite[\S6.2]{chung} explicitly suggest diode protection
+for input/output gadgets. Their Definition 5.3 and finite-automata
+results (Theorem 5.4, Corollary 5.6 and Lemma 5.7) give closely
+related basis and contraction techniques.
+We do not claim invention of the diode, residual languages, or
+hiding connected locations. Our question is the exact minimum
+\emph{selective} protection of a fixed public interface for a
+specified equality of finite history languages. It is motivated by
+the marble constructions of Bickford~\cite{bickford}, Pitt~\cite{pitt},
+and a shared-bit switch/line computer.
+
+\section{A language of observable traversals}
+
+\subsection{Sites, wiring and completed calls}
+Let $J$ be a set of sites with decidable equality. Site $j$ has
+a partial deterministic crossing function with local state, input
+and output types $S,I,O$:
+\[
+   \delta_j:S\times I\rightharpoonup O\times S.
+\]
+A retained store $\sigma:J\to S$ holds the states of every site.
+The current position of the token is an inlet $(j,i)$ or a terminal
+$e\in E$. The fixed wires form a function
+$w:J\times O\to (J\times I)\sqcup E$.
+When $\delta_j(\sigma(j),i)=(o,t)$, a primitive visit is
+\[
+ ((j,i),\sigma)\longmapsto (w(j,o),\sigma[j\mapsto t]).
+ \tag{1}\label{eq:step}
+\]
+Only the visited site changes. Terminals admit no subsequent step.
+The model permits merges, feedback and undefined crossings.
+A branchless connection class contains at most one literal inlet;
+we use its unique destination as the position representing that class.
+Each exposed terminal has an actual original output-port representative.
+
+A named public entrance map $\eta:P\to J\times I$ is injective.
+Let $B=P\sqcup E$ denote tagged public locations, and
+$\ell:B\to(J\times I)\sqcup E$ their positions: an entrance maps
+to $\eta(p)$ and a terminal to itself. The alphabet of observations
+is $B\times B$.
+The hidden crossing function $H(s,p)=(e,t)$ is defined exactly when
+a finite primitive run from $(\eta(p),s)$ ends at terminal $(e,t)$.
+Determinism makes the output, target store and number of visits unique
+if a completed call exists. This is a partial semantic function, not a
+promise that computing it always terminates.
+
+\subsection{Strict and extra path blocks}
+For a labelled transition relation $R$ on stores let $L_R(s)$
+be the words admitting an $R$-path from $s$. All finite prefixes,
+including the empty word, are legal: acceptance does not test the
+last store. These languages do not encode time, liveness or fairness.
+
+The strict relation $D$ consists of
+\[
+ s\xrightarrow{(b,b)}_D s\quad(b\in B),
+ \qquad
+ s\xrightarrow{(p,e)}_D t\quad(H(s,p)=(e,t)).
+\]
+The first is inert, performing no primitive work; the second is a
+completed call. Thus $L_D(s)$ is the completed-call language with
+arbitrary inert loops at the named public locations interleaved.
+For each store and observation there is at most one strict target.
+
+For $p\in P$, an extra transition tagged by $p$ is
+\[
+ s\xrightarrow{(b,p)}_{X_p}t
+ \quad\Longleftrightarrow\quad
+ (\ell(b),s)\longmapsto^+(\eta(p),t).
+ \tag{2}\label{eq:extra}
+\]
+The superscript $+$ requires a positive finite number of actual
+visits. The endpoints are public; the intermediate positions
+need not be. An input-to-input return can be a genuine observation
+even if its two endpoints are equal. A terminal cannot start a
+positive path. Between observation letters a new call can begin
+at another public input; the word records successive observations,
+not the continuous geometrical path of a single object.
+
+\begin{lemma}[Terminating fixed-boundary separation]
+Two total deterministic one-site networks, every call of which
+terminates within two visits, can have the same hidden crossing
+function at every store and different ordinary path-block languages.
+\end{lemma}
+\begin{proof}
+Use the two components from the introduction and initial bit zero.
+The first has a genuine path block $(i,i)$ that leaves the bit one,
+followed by $(j,o_1)$. The second can only observe $(i,i)$ inertly,
+after which the read must yield $o_0$.
+The two completed crossing functions agree on both possible initial
+bits, by inspection of all four input/state pairs.
+\end{proof}
+
+\section{Selective insulation and the quotient bridge}
+
+Select a set $W\subseteq P$ of public entrances. For each selected
+entrance introduce a fresh directed identity, whose input is the
+new public position and whose output is wired to the old inlet.
+Keep the old feedback and all other wires exactly where they were.
+The unprotected public inputs and the terminal labels are unchanged.
+In the formal implementation we allocate one fresh identity site
+for every name, leaving unselected identities inaccessible from both
+old wires and public entries. They have arbitrary constant auxiliary
+stores and unused input tags are undefined. Our cost counts selected
+labels, not the number of padded sites.
+
+Every original completed call lifts to a completed call of the
+wrapped network, with exactly one additional visit if its input
+is selected and zero otherwise. Conversely a wrapped completed
+call executes its possible leading identity and then precisely the
+original route. The original final store and output are preserved.
+
+The additional path-block permissions surviving this transformation
+are exactly
+\[
+                    R_W = D\cup\bigcup_{p\notin W}X_p.
+ \tag{3}\label{eq:mask}
+\]
+To see this, lift each positive original path with the possible
+leading identity. It ends at the same named location if the endpoint
+is a terminal or unprotected input. There is no return wire to a
+fresh identity. Conversely erase the possible leading identity
+from an observed positive path. It cannot leave an empty genuine
+path between exposed locations: the starting identity alone leads
+to a private inlet, and injectivity of the original public entrance
+map precludes aliasing another named inlet. All original steps and
+stores agree, and the auxiliary stores remain constant. Inert loops
+at public locations are unaffected.
+
+\subsection{The ordinary tensor and quotient}
+
+To relate (3) to the ordinary gizmo language
+\cite{chung,hendrickson}, take raw events of two kinds:
+genuine site visits $(j,i,o)$ and inert stutters at literal tagged
+ports. A raw word is locally legal when each site's projected
+genuine visits constitute a legal local history from its initial
+retained state. The ordinary tensor interleaves those independent
+local histories. Rename each genuine visit to the pair consisting
+of its inlet class and its outlet's wire destination; the raw
+stutter maps to the equal pair of its class. The ordinary quotient
+allows adjacent transitive contraction $(a,b),(b,c)\mapsto(a,c)$,
+then restricts the resulting words to public endpoints.
+
+A contraction witness can equivalently be partitioned into
+nonempty consecutive composable raw blocks. An adjacent contraction
+merges two blocks at their common endpoint; conversely one can
+contract each block until it is a single pair. The empty history
+has the empty partition. A genuine visit with equal renamed
+endpoints is not deleted as a stutter merely because its endpoints
+coincide.
+
+\begin{theorem}[Exact selective quotient correspondence]
+\label{thm:bridge}
+Suppose the wiring is branchless, the public entrance names are
+injective, and every exposed terminal has an actual port representative.
+For any mask $W$ and any original store $s$, the ordinary
+tensor/quotient language of the selectively wrapped circuit restricted
+to its named public interface is exactly $L_{R_W}(s)$.
+The original completed-call language with inert public loops is $L_D(s)$.
+\end{theorem}
+\begin{proof}
+Consider an ordinary quotient witness before wrapping.
+Partition the raw events into the composable blocks of its
+contraction witness. Split the locally legal site histories at
+the block boundaries to obtain intermediate stores. Within each
+block, erase only the inert raw stutters. A positive remainder
+is an actual primitive path: the site's next local transition
+is legal from its current state, and branchless wiring gives exactly
+the next position. Induction on the raw block establishes both
+the path and its store update. A zero-visit block is inert: its
+endpoints are equal and the store unchanged. Injectivity of the
+public position map ensures equal observation labels. Every
+ordinary word therefore has an operational path-block witness.
+
+In the reverse direction an actual positive path emits its
+literal sequence of visits; choose an actual representative
+port for a zero-work public stutter. Concatenating these blocks
+gives locally legal site histories, since stores at each
+boundary match. Contract within each block to obtain the
+public word. The argument covers every finite mixture of
+genuine and inert blocks, including the empty word.
+
+Apply both directions to the literal wrapped circuit. As above,
+each observed positive block erases the possible leading identity,
+and its wrapped target store is still embedded with all auxiliary
+stores constant. This gives a two-way path-block correspondence
+along an arbitrary finite sequence of observations, namely (3).
+A positive block ending at an exposed terminal is a completed
+call. Adding inert loops gives exactly $L_D(s)$.
+\end{proof}
+
+For $W=P$, (3) immediately gives the full-insulation theorem.
+The transformation changes the exposed interface instead of
+asserting equality at the original boundary. It is an exact logical
+implementation of the particular diode suggestion, not a claim about
+arbitrary gadgets or physical collision behaviour.
+
+\section{Uniform safety: a local residual criterion}
+
+A mask is uniformly sufficient if $L_{R_W}(s)=L_D(s)$
+for every retained store $s$. For an extra step
+$s\xrightarrow{\alpha}_{X_p}t$, the relevant test is
+\[
+ L_D(t)\subseteq\alpha^{-1}L_D(s),
+ \qquad
+ \alpha^{-1}L_D(s)=\{x:\alpha x\in L_D(s)\}.
+ \tag{4}\label{eq:residual}
+\]
+The extra step is harmless if every strict continuation from its
+actual target is already allowed after that letter from its source.
+If the strict letter is absent, even the empty continuation
+fails the test. Otherwise the right side is the strict residual
+of its unique target. Requiring equality of the actual and strict
+target stores would be stronger than necessary; the strict
+language may not distinguish them.
+
+Define $W_*$ to consist of the public labels $p$ for which some
+extra permission of $X_p$ violates (4).
+
+\begin{theorem}[Uniform minimum]
+\label{thm:uniform}
+A mask $W$ is uniformly sufficient if and only if $W_*\subseteq W$.
+Hence $W_*$ is the unique least sufficient mask and, on a finite
+interface, the unique uniform minimum-cardinality mask.
+\end{theorem}
+\begin{proof}
+An unsafe permission at an unprotected $p$ survives (3).
+Choose its strict suffix $x$ with $\alpha x\notin L_D(s)$.
+All strict steps are ordinary, so the extra step followed
+by this suffix gives a separating word from $s$.
+
+Conversely if every unsafe permission is removed, each remaining
+ordinary step satisfies (4); a strict step trivially satisfies
+the same condition. Induct on the length of an ordinary legal
+word, simultaneously over all initial stores. The empty word
+is legal. If the first step is $s\xrightarrow{\alpha}_{R_W}t$,
+the remaining word $x$ is strict-legal from $t$ by induction.
+By (4), $\alpha x$ is strict-legal from $s$.
+The reverse language inclusion is automatic from (3).
+\end{proof}
+
+The abstract argument does not need finiteness or determinism.
+The uniform quantifier permits the induction hypothesis at
+every possible target of an ordinary step. The least mask
+can be defined nonconstructively for arbitrary systems, without
+implying a decision procedure for infinite state spaces.
+
+\section{Fixed-start safety: hitting execution witnesses}
+
+Fix a store $s_0$ and ask instead for equality only at that
+store. In the unprotected relation $R_\varnothing$, retain
+in a witnessing execution the source of each permission:
+either a strict step, or an extra step tagged by its endpoint
+$p$. If a transition belongs to both relations, either choice
+is possible. Let $T(\pi)$ be the set of extra tags used in a
+finite witness $\pi$ from $s_0$.
+A witness is bad if its observed word is not in $L_D(s_0)$.
+
+\begin{theorem}[Fixed-start characterization]
+\label{thm:fixed}
+A mask $W$ is sufficient from $s_0$ if and only if
+\[
+       W\cap T(\pi)\ne\varnothing
+       \quad\text{for every bad witness }\pi\text{ from }s_0.
+ \tag{5}\label{eq:hitting}
+\]
+\end{theorem}
+\begin{proof}
+A chosen tagged witness survives (3) precisely when none of
+its extra tags belongs to $W$. Conversely, an allowed path
+in $R_W$ admits a choice of strict or unprotected extra tags
+that witnesses it in $R_\varnothing$. If such a surviving
+witness is bad, equality fails. If equality fails, strict
+inclusion into ordinary yields an ordinary word rejected
+by the strict system and an allowed witness for that word.
+These are the two directions of (5).
+\end{proof}
+
+Every bad witness has at least one extra tag, as a witness
+with only strict permissions is strict-legal.
+For a finite interface there are only finitely many distinct tag sets,
+even if their witnesses form an infinite family. Crucially one must
+hit the tag sets of \emph{every witness}, not a representative witness
+for each bad word. An alternative witness of the same word may
+survive even when the selected representative does not.
+Protecting an earlier entrance may rule out reaching the source
+of a dangerous later permission. This is not the uniform local test.
+
+\section{Complexity for explicit transition tables}
+\label{sec:complexity}
+
+Assume a single core site with a finite explicitly tabulated total
+deterministic crossing function, $N$ stores, $n$ input ports, $m$
+output tags and literal fixed wires. The public interface satisfies
+the hypotheses of Theorem~\ref{thm:bridge}.
+All $nN$ transition rows and the port, state and wire data are explicit;
+no succinct representation is assumed.
+Given initial store $s_0$ and budget $k$, the decision problem
+asks for a sufficient mask from $s_0$ of cardinality at most $k$.
+Uniform minimization asks for the least uniformly sufficient mask.
+
+\begin{theorem}
+\label{thm:complexity}
+For the explicit single-site table model, uniform minimization
+is polynomial-time computable. The fixed-start decision problem
+is NP-complete, even under the promise that every original call
+terminates within two primitive visits.
+\end{theorem}
+
+\subsection{The finite algorithms}
+For each public input and state, follow the deterministic path
+to a terminal or until a configuration repeats. There are at
+most $nN$ internal configuration pairs. Record all reached
+positive public endpoints together with their resulting stores.
+Process the repeated endpoint as well, so a positive return to the
+starting configuration is not lost. Repetition guarantees no
+additional new observations along that run.
+The number of scans, configurations and recorded edges is polynomial
+in the explicit table size. These records give all relations $X_p$
+and the terminal-ending strict transitions. Add the inert loops.
+
+The strict relation is a deterministic partial automaton on $N$
+accepting states; complete it with a rejecting failure sink.
+The ordinary relation for a given mask is an NFA, with the same
+original $N$ accepting states. Both recognize prefix languages.
+
+To evaluate (4), first look up the strict transition on $\alpha$.
+If it is absent the corresponding permission is unsafe.
+Otherwise compare the strict residual of the extra target with
+that of the strict target by reachability in the product of two
+strict automata with sink. A separating suffix exists exactly
+when the first side remains accepting and the second side fails.
+The product has at most $(N+1)^2$ vertices. Testing every
+extra permission thus computes $W_*$ in polynomial time.
+
+For fixed-start verification, $L_D(s_0)\subseteq L_{R_W}(s_0)$
+already holds. To test the other direction, follow the product
+of the ordinary NFA state and the strict deterministic state
+or sink from $(s_0,s_0)$. Each ordinary edge advances the
+strict automaton on the same letter. Reaching the strict sink
+witnesses an ordinary word not strict-legal; every such word
+gives a witnessing product path. There are at most $N(N+1)$
+product vertices and polynomially many edges. Guess a mask
+of size at most $k$ and use this test to obtain NP membership.
+This algorithm does not determinize the ordinary NFA.
+
+\subsection{A polynomial reduction from Vertex Cover}
+
+Let $G=(V,F)$ be a simple graph. Order each edge's two distinct
+endpoints as $a_e,b_e$ arbitrarily. Introduce a single core site
+whose inputs are the vertex labels $v\in V$, an edge selector
+$q_e$ for each $e\in F$, and a read input $r$. Its two terminal
+labels are $0,1$. There is one output tag wired back to each
+original input, and one output tag wired to each terminal.
+Thus the destination is determined by the output tag, never
+by hidden external state. All inputs are named public initially.
+The retained state set is
+\[
+              \{Z\}\sqcup\{L_e,M_e,H_e:e\in F\},
+\]
+with initial store $Z$. Table~\ref{tab:table} gives the complete
+transition function by disjoint cases. An entry $[x,t]$ emits
+the literal tag wired to $x$ and stores $t$.
+
+\begin{table}[tb]
+\centering
+\caption{The complete transition table specified as rules. Every
+feedback tag has a static wire to its old inlet. Vertex input cases
+at each state are disjoint since $a_e\ne b_e$.}
+\label{tab:table}
+\begin{tabular}{lll}
+\toprule
+Old store & Input & Destination and new store\\
+\midrule
+any $t$ & $q_e$ & $[0,L_e]$\\
+$H_e$ & $r$ & $[1,H_e]$\\
+$t$ not high & $r$ & $[0,t]$\\
+\midrule
+$Z$ & any vertex $v$ & $[0,Z]$\\
+$L_e$ & $a_e$ & $[a_e,M_e]$\\
+$L_e$ & other vertex $v$ & $[0,L_e]$\\
+$M_e$ & $b_e$ & $[b_e,H_e]$\\
+$M_e$ & $a_e$ & $[0,L_e]$\\
+$M_e$ & other vertex $v$ & $[0,M_e]$\\
+$H_e$ & $b_e$ & $[0,M_e]$\\
+$H_e$ & other vertex $v$ & $[0,H_e]$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+There are just two kinds of feedback. At $L_e$, input $a_e$
+returns to itself and moves to $M_e$. The next crossing at
+$a_e$ exits at $0$ and restores $L_e$. At $M_e$, input $b_e$
+returns to itself and moves to $H_e$; the second visit exits
+at $0$ and restores $M_e$. Every other row exits immediately.
+Every original call from every store therefore completes
+in at most two visits, and every wrapped call in at most three.
+The apparent stage advancement is an intermediate observation;
+a completed call cannot advance a stage except for selecting
+a new edge at its low stage.
+
+\begin{lemma}[Exact cover equivalence]
+\label{lem:cover}
+From initial store $Z$, a mask is sufficient if and only if
+$W\cap V$ covers every edge of $G$. Protection of selector
+and read inputs is irrelevant to the condition.
+\end{lemma}
+\begin{proof}
+Starting at $Z$, strict reachable stores are only $Z$ and
+$L_e$: selecting chooses a low stage, a completed vertex
+call preserves the store, and a read preserves the store
+and exits at $0$. Every input is enabled, so the strict
+legal words are exactly sequences of input-to-$0$ letters
+interleaved with arbitrary inert loops.
+
+If $W\cap V$ misses edge $e$, select it to enter $L_e$.
+Stop after the genuine return at $a_e$ and retain $M_e$.
+Next stop after the genuine return at $b_e$ and retain $H_e$.
+Reading now produces $1$. Thus the four-letter word
+\[
+     ((q_e,0),(a_e,a_e),(b_e,b_e),(r,1))
+     \tag{6}\label{eq:witness}
+\]
+has an ordinary witness but is not strict-legal.
+Wrapping the selector or read does not change their
+completed calls.
+
+Conversely suppose every edge is covered. Maintain the
+ordinary reachability invariant: a store is $Z$, a low stage
+$L_e$, or a middle stage $M_e$ with $a_e\notin W$.
+Selecting an edge resets to a low stage; read and inert
+loops preserve state. Complete vertex calls cannot advance
+a stage within this invariant, and all exit at $0$.
+The positive unfinished blocks are exactly the single
+feedback visits of the table, since the second visit
+always exits. A genuine return from $L_e$ to $M_e$ requires
+$a_e\notin W$ by (3). Reaching $H_e$ via $b_e$ would then
+require $b_e\notin W$, contradicting the cover assumption.
+Consequently high states are unreachable, and every ordinary
+word is made of input-to-$0$ letters and self-loops.
+All such words are strict-legal by the initial observation.
+\end{proof}
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=.98\linewidth]{figures/cover.pdf}
+\caption{Protecting only vertex $a$ leaves the edge $bc$ uncovered.
+The two stopped genuine returns advance the stage; they reveal
+a final read of $1$. The reverse arrows in the right panel
+are the second crossing of the same input, which completes each
+call at exit $0$ and restores the previous stage. Any two
+vertices of the triangle cover all edges.}
+\label{fig:cover}
+\end{figure}
+
+The triangle of Figure~\ref{fig:cover} shows why no unique
+least mask exists in general for fixed-start safety.
+Any two vertices suffice, but no particular vertex is necessary.
+For uniform safety, by contrast, a middle state may itself be
+the initial condition; an interrupted $b_e$ can produce a
+high state, exposing read $1$ after an apparent self-loop.
+The quantifier determines what must be protected.
+
+Write $v=|V|$ and $f=|F|$.
+The table has $v+f+1$ input labels, $v+f+3$ output tags
+and $3f+1$ stores; it has $(v+f+1)(3f+1)$ rows of polynomial
+bit-size. The reduction from Vertex Cover \cite{karp}
+is polynomial. Exact cover equivalence proves that a sufficient
+mask of size at most $k$ exists exactly when a vertex cover
+of size at most $k$ exists; any superfluous selector or read
+protection can be discarded. This gives NP-hardness and,
+with the verifier above, completes Theorem~\ref{thm:complexity}.
+
+\section{Four examples and an exhaustive screen}
+\label{sec:examples}
+
+Three marble computation designs motivated the common models:
+Bickford's marble runs \cite{bickford}, Pitt's Turing Tumble
+\cite{pitt}, and the ideal shared-bit switch/line (S/L) network.
+An S/L switch reads the old bit, branches accordingly and flips
+it, while its line flips the same retained bit and exits
+independently. It is related to the input/output gadget
+of Ani et al.~\cite{ani}. The repeated circulation or release of
+a marble also requires an energy source in any real mechanism.
+The language results here do not require a universality
+theorem or a particular energy supply.
+
+We compare four archived finite circuit certificates,
+using their exact table and wiring data. For each we first
+expose the distinct inputs in its claims, then deliberately
+expose every primitive inlet. We replay all fourteen first-exit
+claims, enumerate every possible retained store and test
+every candidate mask using finite language comparison
+without a word-length cutoff.
+The results concern these small checked examples, not the
+whole published universal computers.
+
+\begin{table}[tb]
+\centering
+\caption{Minimum uniformly sufficient mask cardinalities.
+The claims interface is the archived first-exit input set;
+the expanded interface exposes every local inlet, leaving
+the core wiring unchanged.}
+\label{tab:examples}
+\begin{tabular}{lrrr}
+\toprule
+Certificate & Stores & Claims interface & Expanded interface\\
+\midrule
+Bickford double-to-switch & 2 & 0 & 0\\
+Pitt geared protocol & 2 & 0 & 2\\
+UMC cross-wired S/L pair & 4 & 0 & 2\\
+Ani S/L & 2 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+With their claim interfaces, every example is already safe.
+When all inlets are exposed, Pitt's local geared protocol
+requires protection at its two internal repair entrances
+(site 0, ports 1 and 2); the cross-wired S/L pair requires
+protection at the two S entrances (one at port 0 of each site).
+In both examples the unprotected expanded interface admits a
+one-letter input-to-input violation. The Bickford and Ani
+certificate tables have no internal feedback.
+This is a controlled change of the mathematical interface,
+not a change in the mechanisms' completed operations.
+The Bickford example reconstructs one local behaviour and does
+not assert a complete historical netlist. Pitt's local protocol
+does not by itself implement an unlimited marble supply.
+
+As a second finite check, enumerate every total single-site
+table with two states, two public inputs and two terminal
+locations. Each of the four state/input rows chooses one of
+four destinations and one of two next states, giving $8^4=4096$
+tables. Compare exact finite languages from both initial
+stores for all four masks. Two independent implementations,
+one building literal fresh identities, agree on the counts
+in Table~\ref{tab:screen} across 16,384 table/mask cases.
+The literal-identity implementation also checks tagged-witness hitting equivalence; these
+are exhaustive checks of a finite class, not proof of the
+general theorem.
+
+\begin{table}[tb]
+\centering
+\caption{Counts of tables by size of their least uniform mask.
+All-completing means each input from each of the two stores
+reaches a terminal.}
+\label{tab:screen}
+\begin{tabular}{lrrr}
+\toprule
+Table class & Zero protected & One & Two\\
+\midrule
+All 4096 & 1024 & 2192 & 880\\
+All 2048 all-completing & 448 & 1216 & 384\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Scope and further questions}
+
+The proof concerns a specified boundary transformation on a
+deterministic network. It distinguishes completed observations
+from interruption at exposed locations. If a physical environment
+itself prevents such interruptions, strict first-exit semantics may
+already be the right model. No theorem here establishes that a
+mechanical marble can be stopped at every exposed position,
+or that a nominal one-way passage can be manufactured reliably.
+
+The correspondence needs branchless wiring, distinct named
+inlets and literal representatives for terminal stutters.
+It does not treat arbitrary quotient classes, concurrent
+agents, liveness, timing or gravitational energy.
+No claim about arbitrary rewiring or physical part count follows
+from counting protected labels; the formal padded construction
+has inaccessible unselected sites.
+
+The complexity statements use explicitly enumerated stores and
+rows. Succinctly specified networks can have exponentially
+many global stores. The Vertex Cover reduction uses a single
+growing multi-port, multi-state core: it does not prove
+hardness for a fixed library of two-state toy switches.
+A reduction to such a library would have to preserve
+interrupted observation witnesses, not merely the ordinary
+completed-call function. That distinction is precisely the
+lesson of the terminating separation.
+The public boundary is part of the mathematical object, not
+simply a convention for drawing a circuit.

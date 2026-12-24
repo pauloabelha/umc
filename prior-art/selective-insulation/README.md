@@ -2,8 +2,8 @@
 
 **Scope:** ideal discrete operational paths, not collision physics. The
 published-style tagged contraction correspondence for this selective
-wrapper is the next obligation. The previous full-insulation theorem
-remains unchanged.
+wrapper is proved by `OperationalQuotient.wrapped_quotient_iff`. The
+previous full-insulation theorem remains unchanged.
 
 The wrapper circuit is the established `BoundaryWrapper.wrap`: all
 potential fresh identities have their own retained sites. We expose a
@@ -55,7 +55,7 @@ unchanged in each observation.
   in the explicit native path semantics, not a proof about arbitrary
   rewiring, fixed component vocabulary, or physical parts. The bridge
   from this native table to the shared generic circuit and the ordinary
-  quotient is still to be completed. Fixed start is essential: uniform
+  quotient is proved by `SelectiveQuotientHardness.quotient_iff_cover`. Fixed start is essential: uniform
   safety uses a unique least mask. No complexity upper bound for succinct
   circuits is asserted.
 
@@ -99,8 +99,7 @@ in this revision.
 
 ## Follow-up: closed the operational/ordinary quotient bridge
 
-The limitations recorded above identify the earlier state of the research.
-The following results supersede the open source-level correspondence
+The following results close the source-level correspondence
 obligations, not the mechanical limitations:
 
 * `OperationalQuotient.raw_path_run` and `run_raw_path` prove exact
