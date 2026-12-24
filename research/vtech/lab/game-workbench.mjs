@@ -4,12 +4,12 @@ import {encodeProgram,assemble,OP} from './assemblyc.mjs';
 import {INPUT,TURN,STATUS} from './cpu-tic-tac-toe.mjs';
 import {compactTopPlan,topDensity,connectionSegments,connectionCursor} from './compact-top-plan.mjs';
 const $=id=>document.getElementById(id);
-const cpu=makeCPU({dataBits:32,slots:128,strategy:'shared-alu'}),compiled=compileMarbleGame(cpu);
+const cpu=makeCPU({dataBits:32,slots:128,strategy:'shared-alu'}),compiled=compileMarbleGame(cpu),source=marbleGameSource();
 let initial=null;const cols=512,rows=Math.ceil(cpu.initial.length/cols);
-let plan=null,machine,selected=null,playing=false,busy=false,completed=null,pc=0,moveStart=0,last=null,trace=[],lastHighlighted=-1,zoom=1,focus=0,transfer=null,finishFast=false;
+let plan=null,machine,selected=null,playing=false,busy=false,completed=null,pc=0,moveStart=0,last=null,trace=[],lastHighlighted=-1,zoom=1,focus=0,transfer=null,finishFast=false,lastBoundary=null;
 const board=Array.from({length:9},(_,i)=>{const b=document.createElement('button');b.className='square';b.innerHTML='<small>'+String(i+1)+'</small><span></span>';b.setAttribute('aria-label','Select square '+(i+1));b.disabled=true;b.onclick=()=>play(i);$('game-board').append(b);return b;});
 const instructions=compiled.program.map((w,i)=>{const d=document.createElement('div');const name=Object.keys(OP)[w.op];d.textContent=String(i).padStart(3,'0')+'   '+name+(w.op===OP.HALT?'':w.op===OP.JMP?' '+w.lo:' '+w.addr+', '+w.lo+', '+w.hi);$('game-asm').append(d);return d;});
-$('game-source').textContent=marbleGameSource();
+$('game-source').textContent=source;
 $('game-sites').textContent=cpu.initial.length.toLocaleString();$('game-wires').textContent=cpu.wire.length.toLocaleString();
 $('map-size').textContent=cols+' × '+rows+' indexed sites';
 const raster=document.createElement('canvas');raster.width=cols;raster.height=rows;
@@ -60,7 +60,7 @@ function drawProjection(){
 const value=(data,i)=>Math.floor(data/2**i)%2;
 function status(data){if(value(data,STATUS.X))return 'X wins';if(value(data,STATUS.O))return 'O wins';if(value(data,STATUS.draw))return 'Draw';return (value(data,STATUS.invalid)?'Occupied square · ':'')+(value(data,TURN)?'O':'X')+' to move · marble waiting';}
 function terminal(data){return Boolean(value(data,STATUS.X)||value(data,STATUS.O)||value(data,STATUS.draw));}
-function reset(){machine=new BitCPU(cpu,initial);selected=null;busy=false;playing=false;completed=machine.observe();pc=0;moveStart=0;last=null;trace=[];focus=0;transfer=null;finishFast=false;$('route-progress').textContent='Compressed visual time; actual route cells, not physical timing.';resetRaster();render();}
+function reset(){machine=new BitCPU(cpu,initial);selected=null;busy=false;playing=false;completed=machine.observe();lastBoundary=completed;pc=0;moveStart=0;last=null;trace=[];focus=0;transfer=null;finishFast=false;$('route-progress').textContent='Compressed visual time; actual route cells, not physical timing.';resetRaster();render();}
 function play(square){
  if(!machine||busy||terminal(completed.data)||!Number.isInteger(square)||square<0||square>8)return;
  // External input is only the four paired latches, at a stopped boundary.
@@ -68,30 +68,36 @@ function play(square){
  for(const [j,bit] of INPUT.entries()){
   const i=cpu.copies['D'+bit][0],v=(square>>j)&1;machine.bits[i]=v;machine.bits[i+1]=v;setPixel(i);setPixel(i+1);
  }
- machine.cursor=cpu.entries[0];transfer=null;finishFast=false;pc=0;selected=square;busy=true;playing=true;moveStart=machine.crossings;trace=[];render();
+ machine.cursor=cpu.entries[0];lastBoundary=machine.observe();transfer=null;finishFast=false;pc=0;selected=square;busy=true;playing=true;moveStart=machine.crossings;trace=[];render();
 }
 function settleCrossing(){
- if(machine.cursor===HALT){completed=machine.observe();busy=false;playing=false;finishFast=false;}
+ if(machine.cursor===HALT){completed=machine.observe();lastBoundary=completed;busy=false;playing=false;finishFast=false;}
  else if(machine.cursor<0){busy=false;playing=false;finishFast=false;}
- else if(machine.pcByEntry.has(machine.cursor))pc=machine.pcByEntry.get(machine.cursor);
+ else if(machine.pcByEntry.has(machine.cursor)){pc=machine.pcByEntry.get(machine.cursor);lastBoundary=machine.observe();}
 }
-function tick(watch=false){
+function tick(watch=false,autoContinue=false){
  if(!busy||transfer)return;const e=machine.step();if(!e){playing=false;busy=false;return;}
  setPixel(e.site);last=e;
  trace.unshift(e.site.toString().padStart(6,'0')+' / '+e.entrance+' : '+e.old+' → '+e.bit+' → '+(e.next<0?'EXIT '+e.next:e.next>>1));if(trace.length>24)trace.pop();
- if(watch){transfer={segments:connectionSegments(plan,e.site,e.out),progress:0,elapsed:0,at:null};playing=true;return;}
+ if(watch){transfer={segments:connectionSegments(plan,e.site,e.out),progress:0,elapsed:0,at:null,autoContinue};playing=true;return;}
  settleCrossing();
 }
-function finishConnection(){if(!transfer)return;const cursor=connectionCursor(transfer.segments,1);$('route-progress').textContent='Crossing '+machine.crossings.toLocaleString()+' complete · final planned port ('+cursor.cell.map(n=>n.toLocaleString()).join(', ')+')';transfer=null;playing=false;settleCrossing();}
+function finishConnection(resume=false){if(!transfer)return;const cursor=connectionCursor(transfer.segments,1);$('route-progress').textContent='Crossing '+machine.crossings.toLocaleString()+' complete · final planned port ('+cursor.cell.map(n=>n.toLocaleString()).join(', ')+')';transfer=null;playing=false;settleCrossing();if(resume&&busy)playing=true;}
 function render(){
  const data=completed.data;
- for(const [i,b] of board.entries()){const mark=value(data,i)?'X':value(data,i+9)?'O':'';b.querySelector('span').textContent=mark;b.dataset.mark=mark;b.classList.toggle('sel',selected===i&&busy);b.disabled=busy||terminal(data);}
- $('game-status').textContent=busy?(transfer?(playing?'Following connection…':'Paused on connection'):(playing?'Computing move…':'Paused inside move')):(machine.cursor<0&&machine.cursor!==HALT?'Unexpected terminal · failed':status(data));
+ for(const [i,b] of board.entries()){const mark=value(data,i)?'X':value(data,i+9)?'O':'';b.querySelector('span').textContent=mark;b.dataset.mark=mark;b.setAttribute('aria-label','Square '+(i+1)+(mark?', '+mark:', empty'));b.classList.toggle('sel',selected===i&&busy);b.disabled=busy||terminal(data);}
+ const statusText=busy?(transfer?(playing?'Following connection…':'Paused on connection'):(playing?'Computing move…':'Paused inside move')):(machine.cursor<0&&machine.cursor!==HALT?'Unexpected terminal · failed':status(data));if($('game-status').textContent!==statusText)$('game-status').textContent=statusText;
  $('game-pause').textContent=playing?'Pause':'Resume';for(const id of ['game-pause','finish-move'])$(id).disabled=!busy;for(const id of ['game-step','game-instruction','watch-connection'])$(id).disabled=!busy||Boolean(transfer);$('finish-connection').disabled=!transfer;
  $('game-crossings').textContent=machine.crossings.toLocaleString();$('game-move-count').textContent=(machine.crossings-moveStart).toLocaleString();$('game-pc').textContent=!transfer&&machine.cursor===HALT?'HALT':String(pc);
  if(lastHighlighted!==pc){if(lastHighlighted>=0)instructions[lastHighlighted].classList.remove('active');instructions[pc].classList.add('active');$('game-asm').scrollTop=Math.max(0,instructions[pc].offsetTop-instructions[0].offsetTop-70);lastHighlighted=pc;}
  $('game-site').textContent=transfer?'In connection from '+cpu.names[last.site]:machine.cursor>=0?'Next: '+cpu.names[machine.cursor>>1]+' / '+(machine.cursor&1?'L':'S'):'Control token at terminal';
  $('game-wire').textContent=last?last.site+' → '+(last.next<0?'exit':last.next>>1):'—';
+ const src=source,origins=compiled.origins[pc]??[];
+ const snippet=span=>{const line=src.slice(0,span.start).split('\n').length;return 'L'+line+' ['+span.start+','+span.end+') '+src.slice(span.start,span.end).replace(/\s+/g,' ').slice(0,100);};
+ const sourceText=origins.length?origins.map(snippet).join('\n'):'Implicit HALT or unused ROM';if($('source-origins').textContent!==sourceText)$('source-origins').textContent=sourceText;
+ const brief=origins.length?'PC '+pc+' · source '+origins.length+' possible span'+(origins.length===1?'':'s')+' · '+snippet(origins[0]):'PC '+pc+' · implicit HALT or unused ROM';if($('live-source-origin').textContent!==brief)$('live-source-origin').textContent=brief;
+ if(lastBoundary){const stateText=(lastBoundary.halt?'HALT':'PC '+lastBoundary.pc)+' · '+Object.entries(compiled.variables).map(([k,v])=>k+'='+Math.floor(lastBoundary.data/2**v.offset)%2**v.width).join(' ')+(busy&&(!machine.pcByEntry.has(machine.cursor)||transfer)?' · intermediate traversal; current raw switches below':'');if($('source-state').textContent!==stateText)$('source-state').textContent=stateText;}
+ 
  $('game-trace').replaceChildren(...trace.map(t=>{const li=document.createElement('li');li.textContent=t;return li;}));drawMap();drawProjection();
 }
 for(const id of ['game-reset','game-pause','game-step','game-instruction','watch-connection','finish-connection','finish-move'])$(id).disabled=true;
@@ -115,16 +121,25 @@ function frame(now){
  requestAnimationFrame(frame);if(!busy||!playing)return;
  if(transfer){
   if(transfer.at===null)transfer.at=now;
-  transfer.elapsed+=now-transfer.at;transfer.at=now;
+  transfer.elapsed+=(now-transfer.at)*routeSpeeds[Number($('route-speed').value)];transfer.at=now;
   // Equal compressed viewing time per route segment, with no claim of
   // physical speed. Bound total visual time to a useful 3–7 seconds.
   const duration=Math.min(7000,Math.max(3000,transfer.segments.length*260));
   transfer.progress=Math.min(1,transfer.elapsed/duration);
-  if(transfer.progress===1)finishConnection();
+  if(transfer.progress===1)finishConnection(transfer.autoContinue&&$('game-speed').value==='flow');
   render();return;
  }
  const setting=finishFast?'16384':$('game-speed').value,interval=setting==='slow'?1000:40;if(now-t<interval)return;t=now;
- if(setting==='watch'){tick(true);render();return;}
+ if(setting==='watch'||setting==='flow'){tick(true,setting==='flow');render();return;}
  const rate=setting==='slow'?1:Number(setting);if(setting==='1'){playing=false;tick();}else for(let i=0;i<rate&&busy;i++)tick();render();
 }
-$('game-status').textContent='Compile Marbly to start';instructions[0].classList.add('active');requestAnimationFrame(frame);window.__gameWorkbench={cpu,compiled,get machine(){return machine},get busy(){return busy},get playing(){return playing},get completed(){return completed},get pc(){return pc},get plan(){return plan},get transfer(){return transfer},get routeCursor(){return transfer?connectionCursor(transfer.segments,transfer.progress):null}};
+function selectCircuitView(kind){
+ const stock=kind==='vtech';$('umc-planned').hidden=stock;$('vtech-blocked').hidden=!stock;
+ $('view-umc').setAttribute('aria-pressed',String(!stock));$('view-vtech').setAttribute('aria-pressed',String(stock));
+ if(!stock&&machine)drawProjection();
+}
+$('view-umc').onclick=()=>selectCircuitView('umc');
+$('view-vtech').onclick=()=>selectCircuitView('vtech');
+const routeSpeeds=[.25,.5,1,2,4];
+$('route-speed').oninput=()=>{$('route-speed-value').textContent=routeSpeeds[Number($('route-speed').value)]+'×';};
+$('game-status').textContent='Compile Marbly to start';instructions[0].classList.add('active');requestAnimationFrame(frame);window.__gameWorkbench={cpu,compiled,pause(){if(machine&&busy){playing=false;if(transfer)transfer.at=null;render();}},get machine(){return machine},get busy(){return busy},get playing(){return playing},get completed(){return completed},get pc(){return pc},get plan(){return plan},get transfer(){return transfer},get routeCursor(){return transfer?connectionCursor(transfer.segments,transfer.progress):null}};

@@ -21,7 +21,7 @@ export function parseMarbleC(source){
  const and=()=>{let e=cmp();while(eat('&&'))e={tag:'and',a:e,b:cmp()};return e;};
  const expr=()=>{let e=and();while(eat('||'))e={tag:'or',a:e,b:and()};return e;};
  const block=()=>{need('{');const body=[];while(!eat('}')){if(peek()==='<eof>')fail('Unclosed block');body.push(stmt());}return body;};
- const stmt=()=>{
+ const stmtBody=()=>{
   if(eat('if')){need('(');const cond=expr();need(')');const yes=block();let no=[];if(eat('else'))no=peek()==='if'?[stmt()]:block();return {tag:'if',cond,yes,no};}
   if(eat('while')){need('(');const cond=expr();need(')');return {tag:'while',cond,body:block()};}
   if(eat('halt')){need('(');need(')');need(';');return {tag:'halt'};}
@@ -29,6 +29,7 @@ export function parseMarbleC(source){
   const x=name();if(eat('++')){need(';');return {tag:'inc',name:x};}if(eat('--')){need(';');return {tag:'dec',name:x};}
   need('=');const value=integer();need(';');return {tag:'assign',name:x,value};
  };
+ const stmt=()=>{const start=tokens[p].offset,node=stmtBody(),last=tokens[p-1];return {...node,span:{start,end:last.offset+last.v.length}};};
  const declarations=[];while(['bit','u4','u8'].includes(peek())){
   const type=tokens[p++].v,x=name(),value=eat('=')?integer():0;need(';');declarations.push({type,name:x,value});
  }
@@ -38,7 +39,9 @@ export function compileMarbleC(src,{dataBits=4,slots=8}={}){
  const ast=parseMarbleC(src),vars=new Map();let offset=0,data=0;
  for(const d of ast.declarations){const width={bit:1,u4:4,u8:8}[d.type];if(vars.has(d.name))throw Error('Duplicate declaration '+d.name);if(!Number.isSafeInteger(d.value)||d.value>=2**width)throw Error('Value does not fit '+d.type);if(offset+width>dataBits)throw Error('Allocation exceeds '+dataBits+' data bits');vars.set(d.name,{offset,width,type:d.type});data+=d.value*2**offset;offset+=width;}
  const lookup=x=>{if(!vars.has(x))throw Error('Undefined variable '+x);return vars.get(x);};
- const ir=[],memo=new Map(),node=(op,bit=0,z=-1,o=-1)=>{if(op==='TEST'&&z===o)return z;const key=JSON.stringify([op,bit,z,o]);if(memo.has(key))return memo.get(key);const id=ir.length;ir.push({op,bit,z,o});memo.set(key,id);return id;};
+ const ir=[],memo=new Map();let origin=null;
+ const mark=id=>{if(origin&&!ir[id].origins.some(s=>s.start===origin.start&&s.end===origin.end))ir[id].origins.push(origin);return id;};
+ const node=(op,bit=0,z=-1,o=-1)=>{if(op==='TEST'&&z===o)return z;const key=JSON.stringify([op,bit,z,o]);if(memo.has(key))return mark(memo.get(key));const id=ir.length;ir.push({op,bit,z,o,origins:[]});memo.set(key,id);return mark(id);};
  const halt=node('HALT'),test=(b,z,o)=>node('TEST',b,z,o),flip=(b,next)=>node('TGL',b,next,next);
  function condition(e,yes,no){
   if(e.tag==='not')return condition(e.e,no,yes);
@@ -54,8 +57,9 @@ export function compileMarbleC(src,{dataBits=4,slots=8}={}){
   }throw Error('Unsupported condition');
  }
  function seq(body,next){for(let i=body.length-1;i>=0;i--)next=stmt(body[i],next);return next;}
- function stmt(s,next){
-  if(s.tag==='halt')return halt;
+ function stmt(s,next){const parent=origin;origin=s.span;try{return stmtBody(s,next);}finally{origin=parent;}}
+ function stmtBody(s,next){
+  if(s.tag==='halt')return mark(halt);
   if(s.tag==='if')return condition(s.cond,seq(s.yes,next),seq(s.no,next));
   if(s.tag==='while'){
    const anchor=ir.push({alias:null})-1,body=seq(s.body,anchor);let guard=condition(s.cond,body,next);
@@ -78,6 +82,6 @@ export function compileMarbleC(src,{dataBits=4,slots=8}={}){
  visit(start);if(order.length>slots)throw Error('Program requires '+order.length+' words; hardware has '+slots);
  const assembly=order.map((id,i)=>{const a=ir[id],z=a.op==='HALT'?0:pc.get(resolve(a.z)),o=a.op==='HALT'||a.op==='JMP'?0:pc.get(resolve(a.o));return 'I'+i+': '+(a.op==='HALT'?'HALT':a.op==='JMP'?'JMP I'+z:a.op+' '+a.bit+', I'+z+', I'+o);}).join('\n');
  const arch={dataBits,slots},program=assemble(arch,assembly),rom=encodeProgram(arch,program);
- return Object.freeze({assembly,program,rom,initialData:data,variables:Object.fromEntries(vars),words:order.length,allocatedBits:offset});
+ return Object.freeze({assembly,program,rom,initialData:data,variables:Object.fromEntries(vars),words:order.length,allocatedBits:offset,origins:Object.freeze(Array.from({length:slots},(_,i)=>Object.freeze((i<order.length?ir[order[i]].origins:[]).slice().sort((a,b)=>a.start-b.start||a.end-b.end))))});
 }
 export const EXAMPLES=Object.freeze({increment:'u4 count = 7;\ncount++;\nhalt();',countdown:'u4 count = 7;\nwhile (count != 0) {\n  count--;\n}\nhalt();',conditional:'bit a = 1;\nbit b = 0;\nif (a && !b) {\n  flip(b);\n}\nhalt();'});

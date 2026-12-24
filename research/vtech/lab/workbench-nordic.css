@@ -77,3 +77,127 @@ input[type=range],input[type=checkbox]{accent-color:#315e54}
 .map-wrap #connection-detail{image-rendering:auto}
 @media(min-width:721px){.program-card{display:flex;flex-direction:column}.program-card .asm{flex:1;min-height:315px;max-height:470px}.program-card .cursor-label{margin-top:auto;padding-top:10px}}
 @media(max-width:720px){.intro .scope{display:grid;max-width:none}.intro .scope span{font-size:12px}.card .readout div{min-height:56px}}
+
+/* Live play and genuine conditional geometric projection sit together.
+   The indexed memory raster is a separate inspection panel. */
+.live-intro{margin-bottom:12px}
+.live-intro .hero-copy h1{font-size:clamp(39px,4.5vw,60px);margin-bottom:8px}
+.live-intro .flow-strip{margin-bottom:0}
+.live-card{padding:18px}
+.compile-bar{display:flex;gap:12px;align-items:center;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.compile-bar button{min-height:44px;flex:none}
+.compile-bar p{font-size:12px}
+.live-columns{display:grid;grid-template-columns:minmax(180px,0.76fr) minmax(0,1.6fr);gap:20px;align-items:start}
+.live-game,.live-circuit{min-width:0}
+.live-game h2,.live-circuit h2{margin:8px 0;font-size:clamp(25px,3vw,32px)}
+.live-circuit .stage i{background:var(--sage);border-radius:3px;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.live-game .board{margin:12px auto;width:100%;max-width:270px}
+.live-top{height:220px}
+.live-detail{height:150px;margin-top:8px;background:#f0f2e9}
+.live-top #layout-cursor{image-rendering:auto}
+.geometry-label{font-size:11px;line-height:1.4;color:#52645a;margin:6px 0;font-weight:550}
+.geometry-label b{color:#865323}
+.live-count{display:flex;align-items:center;justify-content:space-between;padding:7px 9px;margin:5px 0;border-radius:7px;background:#e7edde;font-size:12px;color:#425e54}
+.live-count b{font-size:16px;font-variant-numeric:tabular-nums;color:#273e3b}
+.playback-bar{margin-top:12px;display:grid;grid-template-columns:1fr 1fr;column-gap:16px;border-top:1px solid var(--line)}
+.playback-bar .speed-label,.watch-speed-label{display:flex;gap:9px;align-items:center;font-size:13px;font-weight:680;margin:10px 0}
+.watch-speed-label input{min-width:60px;flex:1}
+.watch-speed-label output{font-variant-numeric:tabular-nums;min-width:34px;text-align:right}
+.speed-hint{grid-column:1/-1;font-size:11px}
+.playback-bar .play-controls{grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr));margin:8px 0}
+.playback-bar .play-controls button{min-width:0}
+.live-explain p{margin-top:6px}
+.stock-gate{padding:18px 22px}
+.stock-gate h2{font-size:24px}
+.stock-gate .stage i{background:var(--ochre);border-radius:4px}
+.stock-status{background:#f2e6cc;padding:11px 14px;border-radius:9px}
+.stock-status strong{font-size:12px;color:#805a28;letter-spacing:.04em}
+.stock-status p{font-size:13px;margin-top:4px}
+.stock-link{display:inline-block;padding:10px 0}
+.secondary-work{margin-top:18px}
+.secondary-work .asm{min-height:250px}
+#route-progress{font-size:11px;overflow-wrap:anywhere;min-height:26px}
+@media(max-width:720px){
+ .live-intro .hero-copy h1{font-size:38px}
+ .live-intro .scope{padding:8px 10px;gap:3px;font-size:11px;margin-top:8px}
+ .live-intro .scope span{font-size:11px}
+ .live-card{padding:10px}
+ .compile-bar{display:grid;gap:4px;margin-bottom:10px;padding-bottom:8px}
+ .compile-bar p{font-size:11px}
+ .live-columns{grid-template-columns:minmax(135px,.86fr) minmax(0,1fr);gap:9px}
+ .live-columns .eyebrow{font-size:9px;letter-spacing:.09em;gap:5px}
+ .live-columns .stage i{width:15px;height:15px}
+ .live-game h2,.live-circuit h2{font-size:19px;margin:5px 0 7px}
+ .live-game .board{gap:3px;padding:3px;margin:8px 0;border-radius:8px}
+ .live-game .square{font-size:24px;border-radius:6px;padding:0;min-height:0}
+ .live-game .square small{font-size:9px;top:3px;left:4px}
+ .live-game .statusline{font-size:11px;line-height:1.25;padding:6px}
+ .live-count{font-size:10px;padding:4px 6px;margin:4px 0}
+ .live-count b{font-size:12px}
+ .live-top{height:113px}
+ .live-detail{height:80px;margin-top:5px}
+ .geometry-label{font-size:9px;margin:3px 0}
+ #route-progress{font-size:9px;line-height:1.35;min-height:0}
+ .playback-bar{grid-template-columns:1fr;gap:0;margin-top:8px}
+ .playback-bar .speed-label,.watch-speed-label{margin:5px 0}
+ .playback-bar .play-controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stock-gate{padding:14px}
+ .secondary-work{margin-top:12px}
+}
+@media(max-width:350px){
+ .live-columns{grid-template-columns:minmax(142px,1fr) minmax(0,.85fr);gap:6px}
+ .live-game h2,.live-circuit h2{font-size:17px}
+ .live-game .board{gap:2px;padding:2px}
+ .geometry-label{font-size:8px}
+}
+.playback-bar{border-top:0;border-bottom:1px solid var(--line);padding-bottom:9px;margin:0 0 12px}
+.playback-actions{margin-top:12px;border-top:1px solid var(--line)}
+.playback-actions .play-controls{grid-template-columns:repeat(4,minmax(0,1fr))}
+.view-tabs{display:flex;gap:4px}
+.view-tabs button{padding:6px 8px;font-size:11px;min-height:32px;flex:1;border-radius:7px}
+.view-tabs button[aria-pressed=true]{background:var(--sage);border-color:#9bb69a;color:#284a40}
+#vtech-blocked{margin-top:8px;min-height:145px;padding:12px;background:#f2e6cc;border:1px solid #e1cfaa;border-radius:10px}
+#vtech-blocked strong{font-size:14px;color:#805a28}
+#vtech-blocked p{font-size:12px;margin-top:6px}
+#vtech-blocked a{display:block;font-size:12px;margin-top:8px}
+@media(max-width:720px){
+ .live-intro{display:block}
+ .live-intro .hero-copy h1{font-size:34px}
+ .live-intro .scope{max-width:none}
+ .live-intro .flow-strip{gap:7px}
+ .live-intro .flow-strip span{font-size:11px;padding:5px 8px}
+ .live-intro .scope span{font-size:10px}
+ .view-tabs button{font-size:10px;min-height:34px;padding:5px 3px}
+ .playback-bar .speed-hint{font-size:10px;line-height:1.3}
+ .playback-actions .play-controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #vtech-blocked{padding:8px}
+ #vtech-blocked strong{font-size:12px}
+ #vtech-blocked p,#vtech-blocked a{font-size:10px}
+}
+.component-tabs{display:flex;align-items:center;gap:6px;overflow-x:auto;max-width:100%;padding:3px 1px 10px;scroll-snap-type:x proximity}
+.component-tabs button{white-space:nowrap;flex:0 0 auto;min-height:42px;padding:8px 12px;font-size:13px;scroll-snap-align:start}
+.component-tabs button[aria-pressed=true]{background:var(--deep);color:white;border-color:var(--deep)}
+.lesson-live h2{margin-top:8px}
+.lesson-readout{display:grid;gap:5px;margin:12px 0;padding:10px;border-radius:10px;background:#e5edde;overflow-wrap:anywhere}
+.lesson-readout span{font-size:10px;color:#586b66}
+.lesson-readout b,.lesson-readout strong{font-size:14px}
+#lesson-canvas{display:block;width:100%;height:auto;background:#eaf0e6;border:1px solid #cad6c7;border-radius:10px}
+.lesson-tools{display:flex;gap:8px;flex-wrap:wrap;padding:12px 0;border-top:1px solid var(--line);margin-top:12px}
+.lesson-tools label{display:flex;gap:6px;align-items:center;font-size:12px}
+.lesson-tools button{min-height:44px}
+.lesson-live [id^=lesson-]{overflow-wrap:anywhere}
+@media(max-width:720px){.component-tabs button{font-size:12px;min-height:40px;padding:7px 10px}.lesson-live{padding:10px}.lesson-live .live-columns h2{font-size:19px}.lesson-live .live-columns p{font-size:11px}.lesson-readout{padding:6px}.lesson-readout b{font-size:11px}}
+.boundary-state{background:#eaf0ee;border-radius:9px;padding:10px;margin-top:9px}
+.boundary-state b{font-size:12px}
+.boundary-state p{white-space:pre-wrap;max-height:120px;overflow:auto;overflow-wrap:anywhere;margin:5px 0 10px;font-size:11px}
+.live-source{border-radius:9px;background:#e7edde;padding:9px 11px;margin-top:9px}
+.live-source>span{font-size:11px;font-weight:750;color:#315e54}
+.live-source p{font-size:11px;line-height:1.35;margin:4px 0;min-height:0;overflow-wrap:anywhere}
+.live-source a{font-size:11px}
+/* Vite can concatenate the shared stylesheet after inline legacy rules;
+   this deliberately more specific override protects phone layout. */
+@media(max-width:720px){
+ main section.intro.live-intro{display:block!important}
+ main section.intro.live-intro .scope{width:100%;max-width:none;display:grid!important}
+ main section.intro.live-intro .flow-strip{flex-wrap:wrap}
+}
