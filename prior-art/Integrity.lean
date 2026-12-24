@@ -1,3 +1,25 @@
+import ResetExecutableBridge
+import Normalize
+import ResetTable
+import ResetCut
+import ResetCompiler
+import OneBitGap
+import TwoLetterCover
+import InjectiveCalls
+import SharpBound
+import SharpMachine
+import SharpLinear
+import SharpQuadratic
+import LocalObservation
+import LocalBinary
+import LocalBinaryBridge
+import LocalMatching
+import LocalUniform
+import LocalSource
+import LocalRoute
+import LocalThreeVisits
+import LocalThreeStates
+import BipartiteRealization
 import Lean
 import Lean.Util.CollectAxioms
 import CompareHalts
@@ -202,4 +224,125 @@ run_cmd (checkDependencies ``PriorArt.ExecutableLabelCut.quotient_correct
   [``PriorArt.ExecutableLabelCut.safe_correct, ``PriorArt.ExecutableLabelCut.compile_strict,
    ``PriorArt.ExecutableLabelCut.compile_extra, ``PriorArt.ExecutableLabelCut.positive_iff,
    ``PriorArt.LabelCutQuotient.quotient_iff_label_cut, ``PriorArt.Network.advance])
+run_cmd (checkDependencies ``PriorArt.OneBitGap.reset
+  [``PriorArt.ResetTable.hidden_constant,
+   ``PriorArt.ResetTable.network_reset_in_two])
+run_cmd (checkDependencies ``PriorArt.OneBitGap.one_bit_gap
+  [``PriorArt.OneBitGap.fixed_iff,
+   ``PriorArt.OneBitGap.uniform_iff,
+   ``PriorArt.OneBitGap.lower,
+   ``PriorArt.ResetTable.safe_quotient_iff])
+run_cmd (checkDependencies ``PriorArt.TwoLetterCover.quotient_iff_cover
+  [``PriorArt.TwoLetterCover.native_cover,
+   ``PriorArt.TwoLetterCover.missed,
+   ``PriorArt.ResetTable.safe_quotient_iff])
+run_cmd (checkDependencies ``PriorArt.TwoLetterCover.zero_or_one
+  [``PriorArt.TwoLetterCover.ordinary_letter,
+   ``PriorArt.ResetTable.Strict])
+run_cmd (checkDependencies ``PriorArt.InjectiveCalls.quotient_least
+  [``PriorArt.InjectiveCalls.self_return,
+   ``PriorArt.ReachableResidual.confined_sufficient,
+   ``PriorArt.OperationalQuotient.wrapped_quotient_iff])
+run_cmd (checkDependencies ``PriorArt.ResetCut.reset_every_call
+  [``PriorArt.ResetTable.hidden_constant,
+   ``PriorArt.ResetTable.network_reset_in_two,
+   ``PriorArt.ResetTable.operational_run])
+run_cmd (checkDependencies ``PriorArt.ResetCut.quotient_iff_cut
+  [``PriorArt.ResetCut.cut_safe,
+   ``PriorArt.ResetCut.safe_cut,
+   ``PriorArt.ResetCut.surviving_compresses,
+   ``PriorArt.ResetTable.safe_quotient_iff])
+run_cmd (checkDependencies ``PriorArt.ResetCut.quotient_budget_iff
+  [``PriorArt.ResetCut.quotient_iff_cut,
+   ``PriorArt.ResetCut.projection_cost,
+   ``PriorArt.ResetCut.extension_cost])
+run_cmd (checkDependencies ``PriorArt.ResetCompiler.compile_correct
+  [``PriorArt.ResetCompiler.compileRow_correct,
+   ``PriorArt.ResetCompiler.pairReach_correct,
+   ``PriorArt.ResetCompiler.hasEdge_correct])
+run_cmd (checkDependencies ``PriorArt.ResetCompiler.materialize_correct
+  [``PriorArt.ResetCompiler.compileRow_correct,
+   ``PriorArt.ResetCut.states_all,
+   ``PriorArt.ResetCut.inputs_all])
+run_cmd (checkDependencies ``PriorArt.ResetCompiler.materialize_unique
+  [``PriorArt.ResetCut.states_unique,
+   ``PriorArt.ResetCut.inputs_unique])
+run_cmd (checkDependencies ``PriorArt.ResetCompiler.materialize_length
+  [``PriorArt.ResetCut.states_length,
+   ``PriorArt.ResetCut.inputs_length])
+run_cmd (checkDependencies ``PriorArt.Sharp.small_quotient_cut
+  [``PriorArt.Sharp.small_cut,
+   ``PriorArt.Sharp.small_permitted,
+   ``PriorArt.LabelCutForward.compression_iff,
+   ``PriorArt.OperationalQuotient.wrapped_quotient_iff])
+run_cmd (checkDependencies ``PriorArt.Sharp.sharp_quotient_bound
+  [``PriorArt.Sharp.refinement_bound,
+   ``PriorArt.Sharp.completed_balanced,
+   ``PriorArt.LabelCutForward.bounded_reach,
+   ``PriorArt.OperationalQuotient.wrapped_quotient_iff])
+run_cmd (checkDependencies ``PriorArt.Sharp.one_terminal_bound
+  [``PriorArt.Sharp.sharp_quotient_bound,
+   ``PriorArt.Sharp.one_class])
+run_cmd (checkDependencies ``PriorArt.Sharp.twice_bound
+  [``PriorArt.Sharp.sharp_quotient_bound,
+   ``PriorArt.Sharp.finite_cover])
+run_cmd (checkDependencies ``PriorArt.Sharp.Linear.exact_linear
+  [``PriorArt.Sharp.Linear.start_bad,
+   ``PriorArt.Sharp.Linear.lower,
+   ``PriorArt.Sharp.Machine.operational,
+   ``PriorArt.OperationalQuotient.wrapped_quotient_iff])
+run_cmd (checkDependencies ``PriorArt.Sharp.Linear.exact_literal_classes
+  [``PriorArt.Sharp.Linear.exact_classes,
+   ``PriorArt.Sharp.Linear.literal_classes,
+   ``PriorArt.Sharp.refinement_bound])
+run_cmd (checkDependencies ``PriorArt.Sharp.Linear.visits
+  [``PriorArt.Sharp.Machine.two_visits,
+   ``PriorArt.Sharp.Machine.operational,
+   ``PriorArt.Network.advance])
+run_cmd (checkDependencies ``PriorArt.Sharp.Quadratic.exact_quadratic
+  [``PriorArt.Sharp.Quadratic.mismatch,
+   ``PriorArt.Sharp.Quadratic.first_mismatch,
+   ``PriorArt.Sharp.Quadratic.lower,
+   ``PriorArt.Sharp.Machine.operational,
+   ``PriorArt.OperationalQuotient.wrapped_quotient_iff])
+run_cmd (checkDependencies ``PriorArt.Sharp.Quadratic.diverges
+  [``PriorArt.Sharp.Machine.loop_walk,
+   ``PriorArt.Sharp.Machine.operational])
+run_cmd (checkDependencies ``PriorArt.ShortCalls.Binary.quotient_iff_cover
+  [``PriorArt.ShortCalls.Binary.safe_iff_cover,
+   ``PriorArt.ShortCalls.Binary.marker_iff,
+   ``PriorArt.ShortCalls.Binary.moves,
+   ``PriorArt.OperationalQuotient.wrapped_quotient_iff])
+run_cmd (checkDependencies ``PriorArt.ShortCalls.Binary.bipartite
+  [``PriorArt.ShortCalls.Binary.Edge,
+   ``PriorArt.ShortCalls.Binary.Seed])
+run_cmd (checkDependencies ``PriorArt.BipartiteRealization.quotient_realizes
+  [``PriorArt.ShortCalls.Binary.quotient_iff_cover,
+   ``PriorArt.BipartiteRealization.edges_open,
+   ``PriorArt.BipartiteRealization.cover_safe])
+run_cmd (checkDependencies ``PriorArt.ShortCalls.ThreeVisits.quotient_iff_not_wins
+  [``PriorArt.ShortCalls.ThreeVisits.realizes,
+   ``PriorArt.ShortCalls.ThreeVisits.simulation,
+   ``PriorArt.ShortCalls.Table.quotient_safe_iff,
+   ``PriorArt.ShortCalls.Pulse.simulation_safe_iff,
+   ``PriorArt.OperationalQuotient.wrapped_quotient_iff])
+run_cmd (checkDependencies ``PriorArt.ShortCalls.ThreeStates.quotient_iff_not_wins
+  [``PriorArt.ShortCalls.ThreeStates.realizes,
+   ``PriorArt.ShortCalls.ThreeStates.simulation,
+   ``PriorArt.ShortCalls.Table.quotient_safe_iff,
+   ``PriorArt.ShortCalls.Pulse.simulation_safe_iff,
+   ``PriorArt.OperationalQuotient.wrapped_quotient_iff])
+run_cmd (checkDependencies ``PriorArt.ShortCalls.Binary.matching_optimal
+  [``PriorArt.ShortCalls.Binary.matching_lower_bound,
+   ``PriorArt.ShortCalls.Binary.quotient_iff_cover])
+run_cmd (checkDependencies ``PriorArt.ShortCalls.Uniform.quotient_iff_cross
+  [``PriorArt.ShortCalls.Uniform.dangerous_iff_cross,
+   ``PriorArt.OperationalQuotient.quotient_uniform_iff])
+run_cmd (checkDependencies ``PriorArt.ResetExecutableBridge.compiler_checker_commutes
+  [``PriorArt.ResetCompiler.compileRow_correct,
+   ``PriorArt.ResetExecutableBridge.graphSafe_correct,
+   ``PriorArt.ExecutableLabelCut.quotient_correct,
+   ``PriorArt.ResetCut.quotient_iff_cut,
+   ``PriorArt.Network.advance,
+   ``PriorArt.ExecutableLabelCut.backward])
 end PriorArtIntegrity
