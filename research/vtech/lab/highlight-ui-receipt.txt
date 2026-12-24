@@ -1,0 +1,2 @@
+390 PASS semantic counter, physical gate, step, cell, mode, fallback
+1440 PASS semantic counter, physical gate, step, cell, mode, fallback

@@ -68,3 +68,28 @@ All four new intact runs passed eight increments at 960 Hz (32 total);
 all four matched return-floor cuts fell after one increment. Full new
 compressed receipt and summary are pinned below. Browser reproduced
 the intact 00 and cut 00 cases, with no page errors.
+
+### Dual execution inspector
+
+The **Physical · Rapier** and **Semantic · local rules** controls build the same
+circuit fixture and reset its initial state; no live physical session is
+reinterpreted as a semantic one. The semantic backend uses the existing
+`SemanticExecution` / indexed `Circuit.pass` and `Circuit.next` rules.
+Geometry is for rendering only. The custom counter uses the same closed
+fixture's connections and checks eight collector crossings. Removing the
+physical floor remains a physical-only fault experiment.
+
+The overlay is read-only: orange denotes sampled motion, teal denotes discrete
+semantic port checkpoints. The cell readout uses actual declared lattice cells
+when provided by the semantic tracker; otherwise it is explicitly a reference
+cell containing the displayed port. No claim of a certified route through
+intermediate cells is made for non-lattice assemblies. Physical cells are
+sampled marble-centre cells, not a collision or clearance certificate.
+The active component is tinted; the historical custom physical counter reports
+its last observed port rather than inferring unseen component transitions.
+Step advances one backend step, and Follow marble moves only the camera.
+
+Reproduce: `node research/vtech/lab/test-semantic-ladder.mjs` (52 cases);
+`npm run build`; serve the build on port 4294 and run
+`CHROMIUM_EXECUTABLE=/path/to/chromium node research/vtech/lab/test-highlight-ui.mjs`.
+Both 390px and 1440px viewport checks passed. Stock qualification remains open.

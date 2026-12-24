@@ -1,0 +1,25 @@
+import assert from 'node:assert/strict';
+import {chromium} from 'playwright';
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE,args:['--no-sandbox','--disable-dev-shm-usage']});
+const base='http://127.0.0.1:4294/research/vtech/lab/circuits.html';
+for(const [width,height] of [[390,844],[1440,1000]]){
+ const page=await browser.newPage({viewport:{width,height}});let errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto(base+'?lesson=two-bit-counter&mode=semantic');
+ await page.waitForFunction(()=>window.__curriculum?.run?.spec.id==='two-bit-counter');
+ await page.locator('#run').click();await page.locator('#step').click();
+ assert.equal(await page.locator('#mode-pill').innerText(),'LOCAL RULES · SEMANTIC');
+ assert.match(await page.locator('#cell').innerText(),/^-?\d+, -?\d+, -?\d+$/);
+ await page.screenshot({path:'/tmp/vtech-highlight-semantic-'+width+'.png',fullPage:true});
+ await page.locator('#run').click();await page.locator('#speed').selectOption('16');
+ await page.waitForFunction(()=>window.__curriculum.run.verdict==='pass',{},{timeout:30000});
+ assert.equal(await page.locator('#laps').innerText(),'8');
+ await page.locator('[data-id="t-gate"]').click();await page.waitForFunction(()=>window.__curriculum.run.spec.id==='t-gate');
+ await page.locator('#physical').click();await page.waitForFunction(()=>window.__curriculum.run?.mode==='physical');
+ await page.waitForFunction(()=>window.__curriculum.run.verdict==='pass',{},{timeout:30000});
+ await page.screenshot({path:'/tmp/vtech-highlight-physical-'+width+'.png',fullPage:true});
+ assert.equal(await page.locator('#mode-pill').innerText(),'RAPIER · PHYSICAL');
+ await page.locator('#highlight').click();assert.equal(await page.locator('#highlight').getAttribute('aria-pressed'),'false');
+ await page.goto(base+'?lesson=universal');await page.waitForFunction(()=>window.__curriculum?.run?.spec.id==='closed-loop');
+ assert.match(await page.locator('#selection-note').innerText(),/still open/);
+ assert.deepEqual(errors,[]);console.log(width,'PASS semantic counter, physical gate, step, cell, mode, fallback');await page.close();
+} await browser.close();
