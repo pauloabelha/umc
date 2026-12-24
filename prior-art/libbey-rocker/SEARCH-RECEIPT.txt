@@ -1,0 +1,6 @@
+witness input=0 bit=0 terminal=0 state=1 visits=6
+witness input=0 bit=1 terminal=1 state=0 visits=2
+witness input=2 bit=0 terminal=2 state=1 visits=6
+witness input=2 bit=1 terminal=2 state=0 visits=5
+n=1 wirings=625 firstS=180 bothS=12 firstT=0 solutions=0
+n=2 wirings=5764801 firstS=3753680 bothS=150104 firstT=742 solutions=0
