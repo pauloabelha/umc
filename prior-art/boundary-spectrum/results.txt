@@ -1,0 +1,4 @@
+2 entrances: 5 spectra, 20 mask checks, 104 row checks
+3 entrances: 19 spectra, 152 mask checks, 3612 row checks
+4 entrances: 167 spectra, 2672 mask checks, 401728 row checks
+Total 2844 exact policy checks, no disagreements.

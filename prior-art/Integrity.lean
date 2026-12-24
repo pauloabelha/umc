@@ -62,6 +62,7 @@ import BoundarySwitch
 import BoundaryInjective
 import BoundaryMerge
 import BoundaryPolicy
+import BoundarySpectrum
 
 /-!
 # Independent axiom and dependency gate
@@ -538,4 +539,39 @@ run_cmd (checkDependencies ``PriorArt.BoundaryPolicy.basis_iff
    ``PriorArt.ResetTable.safe_of_invariant,
    ``PriorArt.ResetTable.safe_stop,
    ``PriorArt.ResetTable.safe_quotient_iff])
+run_cmd (checkDependencies ``PriorArt.BoundarySpectrum.bounded_visits
+  [``PriorArt.BoundarySpectrum.complete_reset,
+   ``PriorArt.ResetTable.network_reset_in_two])
+run_cmd (checkDependencies ``PriorArt.BoundarySpectrum.representation
+  [``PriorArt.BoundarySpectrum.quotient_iff,
+   ``PriorArt.BoundarySpectrum.obstruction_iff_target,
+   ``PriorArt.BoundarySpectrum.pairEnum_outside,
+   ``PriorArt.ResetTable.safe_quotient_iff])
+run_cmd (checkDependencies ``PriorArt.BoundarySpectrum.exact_representation
+  [``PriorArt.BoundarySpectrum.extract,
+   ``PriorArt.BoundarySpectrum.construct_correct,
+   ``PriorArt.BoundarySpectrum.singleton_test,
+   ``PriorArt.BoundarySpectrum.enumerated_basis,
+   ``PriorArt.BoundarySpectrum.safety_iff,
+   ``PriorArt.BoundarySpectrum.obstruction_iff_target])
+run_cmd (checkDependencies ``PriorArt.BoundarySpectrum.family
+  [``PriorArt.BoundarySpectrum.construct_correct])
+run_cmd (checkDependencies ``PriorArt.BoundarySpectrum.singleton_test
+  [``PriorArt.BoundarySpectrum.hasCross_iff,
+   ``PriorArt.ResetTable.safe_of_invariant,
+   ``PriorArt.ResetTable.safe_stop])
+run_cmd (checkDependencies ``PriorArt.BoundarySpectrum.enumerated_basis
+  [``PriorArt.BoundarySpectrum.clear_iff,
+   ``PriorArt.BoundarySpectrum.trial])
+run_cmd (checkDependencies ``PriorArt.BoundarySpectrum.a_square
+  [``PriorArt.BoundarySpectrum.a])
+run_cmd (checkDependencies ``PriorArt.BoundarySpectrum.b_square
+  [``PriorArt.BoundarySpectrum.b])
+run_cmd (checkDependencies ``PriorArt.BoundarySpectrum.ab_iterate
+  [``PriorArt.BoundarySpectrum.ab,
+   ``PriorArt.BoundarySpectrum.a,
+   ``PriorArt.BoundarySpectrum.b,
+   ``PriorArt.Common.run])
+run_cmd (checkDependencies ``PriorArt.BoundarySpectrum.selfReturn_square
+  [``PriorArt.BoundarySpectrum.selfReturn])
 end PriorArtIntegrity

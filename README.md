@@ -70,6 +70,12 @@ The [boundary paper](prior-art/changing-boundaries/BOUNDARIES.pdf) builds a two-
 
 [Lean proofs](prior-art/changing-boundaries/README.md) · [Switch wiring and replay](prior-art/changing-boundaries/device/README.md) · [Finite strips](prior-art/changing-boundaries/SUCCINCT.md) · [Prior art](prior-art/changing-boundaries/PRIOR-ART.md)
 
+## Computational power under changes of boundary
+
+The [representation theorem paper](prior-art/boundary-spectrum/SPECTRUM.pdf) characterizes all effective safety spectra of deterministic two-visit full-reset transition systems. Empty exposure is trivial, singleton exposure supports arbitrary decidable languages, and a pair of exposed labels supports arbitrary co-recursively enumerable safety languages. The construction adds no public control labels.
+
+[Lean and replay](prior-art/boundary-spectrum/README.md) · [Prior art](prior-art/boundary-spectrum/PRIOR-ART.md)
+
 ## Try the loop
 
 1. Open [**Simple Loop**](https://umc-rust.vercel.app/simulator/?component=closed-loop&mode=cpu). Press **Run** and **Follow marble** to see the same marble return to the lift.

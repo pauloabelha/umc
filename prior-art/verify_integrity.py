@@ -133,6 +133,16 @@ EXPECTED = {
     "PriorArt.BoundaryPolicy.quotient_iff",
     "PriorArt.BoundaryPolicy.unsafe_iff",
     "PriorArt.BoundaryPolicy.basis_iff",
+    "PriorArt.BoundarySpectrum.bounded_visits",
+    "PriorArt.BoundarySpectrum.representation",
+    "PriorArt.BoundarySpectrum.exact_representation",
+    "PriorArt.BoundarySpectrum.family",
+    "PriorArt.BoundarySpectrum.singleton_test",
+    "PriorArt.BoundarySpectrum.enumerated_basis",
+    "PriorArt.BoundarySpectrum.a_square",
+    "PriorArt.BoundarySpectrum.b_square",
+    "PriorArt.BoundarySpectrum.ab_iterate",
+    "PriorArt.BoundarySpectrum.selfReturn_square",
 }
 
 def main() -> None:

@@ -12,6 +12,7 @@ discrete simulation is, by itself, mechanical qualification.
 |---|---|
 | [When May a Marble Stop?](fun-label-cut-edition/FUN.pdf) | Which entrances must be protected in an explicit table, even when every completed call resets it? |
 | [Where does the machine end?](student-label-cut-edition/STUDENT.pdf) | How can one trace the examples and derive the proofs by hand? |
+| [Computational Power under Changes of Boundary](boundary-spectrum/SPECTRUM.pdf) | Which effective families of safety languages can restart permissions realize? |
 | [What Can a Reset Machine Compute?](changing-boundaries/BOUNDARIES.pdf) | How can local returns expose an arbitrary tape machine, and what do reset time and predecessor counts bound? |
 | [How Much Can Two Visits Compute?](short-call-edition/SHORT-CALLS.pdf) | What changes when the input lists only local switches and their wiring? |
 
@@ -188,8 +189,8 @@ python3 verify_integrity.py
 The verifier checks all locked source bytes, cleans and rebuilds the
 integrated native and prior-art libraries, rejects nonstandard axioms and
 warnings, audits every public PriorArt theorem and checks critical native
-dependency paths. The [current receipt](verification.log) records 201 locked files, 168
-build jobs, 3,654 theorem declarations audited and 117 explicit dependency
+dependency paths. The [current receipt](verification.log) records 202 locked files, 169
+build jobs, 3,739 theorem declarations audited and 127 explicit dependency
 checks. This project-wide count includes supporting lemmas and generated
 theorems.
 

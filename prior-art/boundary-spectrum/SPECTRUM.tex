@@ -1,0 +1,512 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=27mm,right=27mm,top=23mm,bottom=24mm]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array,xcolor,hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!60!black}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{12pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Safe}{\operatorname{Safe}}
+\newcommand{\Hit}{\operatorname{Hit}}
+\newcommand{\PS}{\mathsf{PSPACE}}
+\newcommand{\src}[2]{\href{https://github.com/pauloabelha/umc/blob/main/prior-art/#1}{#2}}
+\title{\textbf{Computational Power under Changes of Boundary}\\[4pt]
+\large A representation theorem for restart policies}
+\author{}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\vspace{-11mm}
+\begin{abstract}
+Let $P$ be a finite set of at least two launch labels and $U\subseteq P$ a
+set of permitted intermediate endpoints. Every completed call of a
+deterministic transition system restores its input-dependent initial store.
+An interrupted call may end at a label in $U$, after which the next launch
+can choose any label in $P$. We characterize the families of input languages
+$(L_U)_{U\subseteq P}$ obtained by requiring the interrupted and completed
+finite-history languages to agree. Exactly four conditions suffice:
+$L_\varnothing$ is universal, the family is antitone, every $L_U$ is co-r.e.,
+and every singleton language is decidable. The converse uses only the
+original labels and restores the store in at most two abstract visits.
+A single exposure admits a finite decision procedure; a pair of exposures
+supports effective enumeration by periodic alternation. We separate the
+representation theorem from the classical factorization of transformations,
+and relate it to local residual tests, finite products and reset capacity.
+The semantic equivalence, construction, extraction of finite obstructions,
+singleton decision procedure and square-zero identities are verified in Lean.
+\end{abstract}
+
+\section{Two operations on a transition system}
+
+Let $R$ be a relation on a set of configurations. For a section $A$, let
+$\Hit_A(R)$ consist of nonempty finite trajectories ending in $A$ whose
+proper positive intermediate configurations lie outside $A$. Trajectories
+can carry additive costs. If $B\subseteq A$, cutting a trajectory at its
+successive visits to $A$ proves
+\[
+\Hit_B(\Hit_A(R))=\Hit_B(R).
+\]
+The equality preserves endpoints and the sum of costs. With a retained
+section $E$ and private region $H$, the ordinary first-return relation on
+$E$ is $R_{EE}\cup R_{EH}R_{HH}^*R_{HE}$, with composition written in
+execution order. This is the relational execution formula for feedback.
+Induced transformations and categorical traces provide established
+precedents \cite{kakutani,hagh}.
+
+A restart policy introduces a different operation. An endpoint consists
+of a public label and a store. Once an interrupted call ends, the store
+persists but the launch label may change. This extra relation permits
+compositions that need not be subtrajectories of a single original run.
+
+\subsection*{Definition 1 (Full-reset tables)}
+Fix a finite set $P$ of launch labels, a disjoint exit $z$, an input
+alphabet $\Gamma$, and a countable effectively represented store space
+$S$. The input $x\in\Gamma^*$ is immutable. Write $s_x$ for its initial
+store. The transition table is a total computable function, uniform in $x$,
+\[
+ \rho_x:P\times S\longrightarrow(P+\{z\})\times S .
+\]
+If $\rho_x(i,s)=(j,t)$ with $j\in P$, the next uninterrupted visit is
+$\rho_x(j,t)$. If the position is $z$, the call has finished. We require
+every call, for every admitted store on the input fibre, to terminate at
+$(z,s_x)$ in at most two visits. An abstract visit can itself evaluate
+an arbitrary total computable function.
+
+Let $Q=P+\{z\}$. The strict relation $D_x$ on stores is labelled by $Q^2$.
+For each $(a,a)$ it admits an idle step fixing the store. For each $(p,z)$
+it admits the completed call, with final store $s_x$. These are all its
+steps. For $U\subseteq P$, the ordinary relation $R_{x,U}$ adds every
+positive return $\rho_x(p,s)=(q,t)$ with $q\in U$, as a step from $s$ to $t$
+labelled $(p,q)$. The observer can take a new step from any launch label.
+In particular, a protected label can still be used as a source.
+There is no positive third visit before completion.
+
+All states accept the empty word. For a labelled relation $T$ let
+$\mathcal L_T(s)$ be the language of executable finite words from $s$.
+Define
+\[
+ L_U=\{x:\mathcal L_{R_{x,U}}(s_x)=\mathcal L_{D_x}(s_x)\}.
+\]
+We call this the boundary spectrum. The strict language of a full-reset
+table is $K^*$ at every store, where
+\[
+ K=\{(a,a):a\in Q\}\ \cup\ \{(p,z):p\in P\}.
+\]
+Thus the only forbidden letters that can occur are cross-returns
+$(p,q)$ with distinct $p,q\in P$. All self-returns have strict labels,
+including self-returns that change the store.
+
+\begin{theorem}[Representation]\label{thm:rep}
+Let $2\le |P|<\infty$. A family of languages $(L_U)_{U\subseteq P}$
+is the boundary spectrum of a single effective full-reset table precisely
+when
+\begin{enumerate}
+\item $L_\varnothing=\Gamma^*$;
+\item $U\subseteq V$ implies $L_V\subseteq L_U$;
+\item each $L_U$ is co-recursively enumerable;
+\item each $L_{\{p\}}$ is decidable.
+\end{enumerate}
+No additional public labels are required.
+\end{theorem}
+
+\section{Necessity}
+
+The empty policy adds no relation, and enlarging the exposure policy only
+adds steps. This proves the first two conditions.
+
+For the third, enumerate all finite lists of launch labels. For a trial
+list, follow its successive positive returns from $s_x$. Record their
+destination labels, and report the finite set of destinations when the
+first cross-return occurs. Abandon a trial if it reaches the exit before
+a cross-return. This is a total finite procedure for a given trial.
+A violation under $U$ exists exactly when one reported finite set lies
+inside $U$. Indeed every completed call resets, so in any violating
+history one may discard the prefix ending at the last completed call,
+and delete the inert steps before the first cross. The remaining genuine
+returns coincide with a successful trial. This enumerates unsafe inputs
+uniformly in the finite policy.
+
+\begin{lemma}[Singleton test]\label{lem:singleton}
+If only $p\in P$ is exposed, a failure has a witness of one of the forms
+\[
+ (q,p),\qquad (p,p)(q,p),\qquad q\ne p .
+\]
+Both forms are decidable on the two-visit representation.
+\end{lemma}
+\begin{proof}
+A positive self-return $\rho_x(p,s)=(p,t)$ forces
+$\rho_x(p,t)=(z,s_x)$ by the reset hypothesis. Before the first cross,
+after discarding completed calls and idles, every stop must be at $p$
+and begin at $p$. Thus the only possible contexts are $s_x$ and the
+unique result of the first $p$ self-return, if one exists. Evaluate each
+launch $q\ne p$ in these contexts and inspect whether its return is to
+$p$. There are finitely many such evaluations.
+\end{proof}
+
+For arbitrary finite completion times the same two-word criterion holds.
+Consecutive $p$ self-returns concatenate into a single uninterrupted
+positive trajectory. Starting from an admitted store, simulate until
+its guaranteed completion and list all visits to $p$. Each is a possible
+context; evaluate each other complete call from each context. This gives
+a terminating decision algorithm on the stated promise.
+
+The distinction between the cardinality of $P$ and that of $U$ is
+essential. If $|P|=1$, every return is a self-return and no cross is
+possible. If $|P|\ge2$, assign $\rho_x(q,s_x)=(p,s_x)$ and
+$\rho_x(p,s_x)=(z,s_x)$ for distinct $q,p$. Exposure of $p$ suffices for
+failure even though $q$ is protected. The finite-alphabet hypothesis is
+also essential to the singleton algorithm. With countably many sources
+$q_n$, one can make $q_n$ return to the sole exposed label $p$ exactly
+when a fixed computation halts within $n$ steps. Each such test is total
+and its continuation resets. Singleton safety can then express
+nonhalting. These observations explain the restrictions in
+Theorem~\ref{thm:rep}.
+
+\section{Sufficiency with endogenous control labels}
+
+Write $B_x(U)$ for $x\notin L_U$. These are upward-closed predicates of
+the exposure policy. The singleton tests
+\[
+ d_x(p)=\mathbf 1[B_x(\{p\})]
+\]
+are total computable functions. Because $P$ is finite, run the finitely
+many recognizers for $B_x(V)$ in dovetailing order. Construct a total
+enumeration $e_x:\mathbb N\to \operatorname{Option}(\operatorname{List}P)$
+which emits a list of $V$ whenever its recognizer succeeds. None means no
+new report at that stage. With a finite buffer one may limit each stage
+to one report and eventually emit every success. Equivalently,
+\begin{equation}\label{eq:listing}
+ B_x(U)\iff\exists n,\ell\quad
+ e_x(n)=\operatorname{some}(\ell)\ \land\
+ \operatorname{set}(\ell)\subseteq U .
+\end{equation}
+The forward direction emits $U$ itself. The reverse direction is
+monotonicity. Empty supports cannot occur.
+
+For distinct $p,q$, define $e_{x,p,q}(n)$ to be the list obtained from
+$e_x(n)$ by deleting every occurrence of $p,q$, provided both names occur
+in the emitted list. Otherwise it is None. All its elements differ from
+$p$ and $q$. Once those two permissions are known, the remaining list is
+the outstanding test.
+
+\subsection*{Construction}
+
+The store consists of a phase $\phi$ and an optional last-return name
+$\lambda$. The initial values are Root and None. The following rules
+produce a pair $(j,\phi')$ only when the current launch $i$ differs from
+$\lambda$. Every return updates $\lambda$ to $j$. If the guard fails or
+no rule applies, exit and restore the initial store. This guard ensures
+that every possible return, even from a phase that is not reachable,
+is followed by reset on its uninterrupted continuation.
+
+The table specifies the successful returns. A dash means no additional
+condition. The phase names in the rightmost column refer to the updated
+store.
+\begin{center}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Phase & Launch & Condition & Return, next phase\\
+\midrule
+Root & $i$ & -- & $i,\operatorname{Chosen}(i)$\\
+$\operatorname{Chosen}(p)$ & $i\ne p$ & $d_x(p)=1$ & $p,\operatorname{Dead}$\\
+$\operatorname{Chosen}(p)$ & $i\ne p$ & $d_x(p)=0$ & $i,\operatorname{Scan}(p,i,0)$\\
+$\operatorname{Scan}(p,q,n)$ & $p$ & $e_{x,p,q}(n)=[]$ & $q,\operatorname{Dead}$\\
+$\operatorname{Scan}(p,q,n)$ & $p$ & otherwise & $p,\operatorname{Tick}(p,q,n+1)$\\
+$\operatorname{Scan}(p,q,n)$ & $r$ & $e_{x,p,q}(n)=r::\ell$ & $r,\operatorname{Gap}(p,q,\ell)$\\
+$\operatorname{Tick}(p,q,n)$ & $q$ & -- & $q,\operatorname{Scan}(p,q,n)$\\
+$\operatorname{Gap}(p,q,\ell)$ & $p$ & -- & $p,\operatorname{Test}(p,q,\ell)$\\
+$\operatorname{Test}(p,q,r::\ell)$ & $r$ & -- & $r,\operatorname{Gap}(p,q,\ell)$\\
+$\operatorname{Test}(p,q,[])$ & $q$ & -- & $p,\operatorname{Dead}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Dead has no successful return. The third rule binds the pair
+$(p,q)$ with $q=i$. In the initial Scan state the last return was $q$.
+Tick returns to $q$ after the scan returns to $p$. A nonempty test selects
+its first remaining name $r$. Since $r$ differs from the pair, this
+choice is disjoint from the scan advance. Gap always returns to $p$,
+so the next test may even request the same $r$ again. The final cross
+$q\to p$ is preceded by a return at $p$, hence its launch is permitted by
+the guard.
+
+No state-dependent event is exposed automatically. Every intermediate
+return still needs permission at its actual destination. In particular,
+if several singleton tests fail, they cannot compete for a deterministic
+row: the initial self-return selects which test will be used.
+
+\begin{proof}[Proof of correctness]
+Suppose $B_x(U)$. If some $p\in U$ fails its singleton test, choose $p$
+at Root and stop. Launch any other name. The returned cross into $p$
+is a violation. Such a source exists by $|P|\ge2$.
+
+Otherwise equation~\eqref{eq:listing} yields an emitted support $V$
+contained in $U$. It contains at least two distinct names: the empty
+set is safe, and a singleton support would contradict the hypothesis
+of this case. Choose $p,q\in V$ and make their two initial self-returns.
+The singleton test for $p$ succeeds in the sense of safety, so Scan is
+reached. Alternate $p,q$ until the relevant enumerated support is
+presented. If an earlier report consisting only of the pair occurs,
+stop at its cross and finish the proof. Otherwise the scan can proceed
+to the chosen stage. An empty remaining list produces a cross
+directly. For a nonempty list, select its first name and then follow
+the test chain, using $p$ as separator. All the needed labels lie in $U$.
+The final cross is therefore possible.
+
+Conversely suppose $\neg B_x(U)$. A reachable Chosen phase has an
+exposed $p$ and hence $d_x(p)=0$. In every reachable Scan or Tick phase
+both bound names are exposed. The scan can enter a Gap or Test phase
+only by choosing an emitted support containing the bound names.
+At least one outstanding name lies outside $U$, since otherwise the
+original emitted support was contained in $U$, contradicting
+\eqref{eq:listing}. More formally, on entry to a Gap phase the first
+remaining test has just been passed, so the suffix still contains
+an unexposed label. Each successful test preserves this invariant.
+The empty Test phase cannot be reached. An empty report at Scan
+is impossible for the same reason. Hence no cross-return can be
+observed. All completions restore Root and all idles preserve these
+invariants. The languages agree. This establishes sufficiency.
+\end{proof}
+
+\section{Algebra and bounded switching}
+
+Composition below is composition of partial transformations. For each
+$p$ let $T_p:S\rightharpoonup S$ associate the new store of a positive
+self-return to its old store. The two-visit condition implies
+$T_p^2=\varnothing$. Every completed-call map $C_p$ satisfies
+$C_p^2=C_p$ since it is constant.
+
+\begin{proposition}[Square-zero factorization]
+Every partial transformation $F:X\rightharpoonup X$ factors on an
+extension $X\times\{0,1\}$ through two square-zero partial transformations.
+Define $A(x,0)=(x,1)$ and $B(x,1)=(F(x),0)$ on the indicated domains.
+Then
+\[
+ A^2=B^2=\varnothing,\qquad
+ (B\circ A)^n(x,0)=(F^n(x),0)
+\]
+with equality of domains.
+\end{proposition}
+\begin{proof}
+The image of each map is outside its own domain, and one cycle agrees
+with $F$ on phase zero. Induction gives the last equality.
+\end{proof}
+The extension of the domain by a phase bit matters. Factorization inside
+a fixed partial transformation semigroup has additional restrictions
+and is studied by Sullivan \cite{sullivan87,sullivan97}. Failure of
+termination under combination of terminating rewrite systems is also
+classical \cite{toyama}. The present factorization is elementary. Its
+use is to identify the composition permitted by a restart policy.
+
+A related two-label full-reset table implements a halt diagnostic:
+on the active label $i$, a successful $F$ step changes the phase and
+returns to $i$; on halting it returns to the other label without
+changing the phase. An inactive launch resets. A positive continuation
+after either return is inactive. The sequence of successive active
+labels is periodic. Upon the first halt it emits a cross. This realizes
+arbitrary co-r.e.\ languages. Two preparatory moves may be inserted if
+both singleton masks are required to repair every halting instance.
+
+\begin{proposition}[Bounded changes]
+Consider a deterministic, effectively represented transition system
+with a finite launch alphabet and every admitted call terminating at
+the same full reset store. If the number of changes of launch label
+among genuine self-returns between completions is bounded by a given
+finite $k$, safety under that restriction is decidable for the
+unrestricted restart choices obeying this bound.
+\end{proposition}
+\begin{proof}
+From any admitted launch configuration, run to completion and record
+its finite list of intermediate public configurations. Any consecutive
+sequence of self-returns at one label follows that trajectory, since
+each such restart takes exactly the next step from the same position and
+store. Thus the possible contexts produced by a block of same-label
+self-returns form a finite, computable set. Branch over the finitely many
+choices of a next label and over the finite set of contexts. With at most
+$k+1$ such blocks, this search is finite. Check all permitted final
+cross-returns from those contexts, including the original store.
+Discard completed prefixes by the full-reset hypothesis. A finite-state
+restriction on the histories can also be included by recording its
+controller state as each finite trajectory is searched. One then
+explores the finitely many controller states at the root after completions;
+any idle transitions are included by finite closure. Its allowed launches
+and transitions must be computable.
+\end{proof}
+This statement permits zero changes while allowing some stops. A single
+cross may already violate safety. The empty exposure policy is a
+separate case. Unbounded changes are a resource for undecidability.
+A particular protocol permitting them can nevertheless be safe on
+every instance, for example when it forbids every diagnostic cross.
+The existence of a periodic alternating protocol with a diagnostic
+suffices for maximum expressive power.
+
+\section{The lattice and a single fixed input encoding}
+
+For a fixed input, the safe policies form a downset of $\mathcal P(P)$.
+In the effective powerset setting, a finite violation supplies finite
+positive information about the policy. The open upset of unsafe policies
+is a union of principal upsets of finite supports, as in enumeration
+operators \cite{rogers}. For a finite powerset the directed-union
+condition on safe policies follows already from downward closure.
+Theorem~\ref{thm:rep} identifies exactly which \emph{input-indexed}
+antitone language maps arise with a finite alphabet of restart labels.
+Decidability on atoms is the extra effective restriction imposed by
+the full-reset condition.
+
+For concreteness take $P=\{1,\ldots,5\}$ and let $U_i=\{1,\ldots,i\}$.
+Encode inputs as a tag $j\in P$ followed by a payload $y$ using a fixed
+finite alphabet. Choose $K_1$ to be a nontrivial regular language,
+$K_2$ a P-complete language (under logspace reductions), $K_3$ SAT,
+$K_4$ true quantified Boolean formulas, and $K_5$ a standard
+co-r.e.-complete nonhalting language. Define
+\[
+ B_{(j,y)}(U)\iff U_j\subseteq U\ \land\ y\notin K_j .
+\]
+Malformed strings are always safe. Conditions of the representation
+theorem hold. In particular, only tag 1 can cause singleton failure,
+and its decision test is regular. On policy $U_i$, tags $1,\ldots,i$
+test their respective languages and the others are accepted. Membership
+follows from closure of the indicated classes under finite tagged
+unions; hardness uses the tag $i$. Hence the nested policies yield,
+successively, universal, regular, P-complete, NP-complete, PSPACE-complete
+and co-r.e.-complete safety languages on one fixed effective table.
+No separation among P, NP and PSPACE is assumed. Nor is a complexity
+class attributed to a single finite transition structure.
+
+\section{Relation to the finite and resource results}
+
+For general deterministic strict relations, complete by a rejecting
+state and use their language coalgebra. Uniform safety is equivalent
+to $L_D(t)\subseteq\alpha^{-1}L_D(s)$ on each extra step
+$s\xrightarrow{\alpha}t$. The argument is induction on the suffix;
+each offending permission is individually necessary. At a fixed start
+the ordinary and strict stores may differ. Their reachable product
+gives a global cut problem. The earlier explicit-table analysis
+\cite{finite} gives a mask-preserving equivalence to directed Minimum
+Label Cut even for two-visit full-reset tables. Under terminating calls
+it also gives the sharp separating-word length bound $N+q-1$ with
+$N$ stores and $q$ strict language classes. With divergent calls
+quadratic length can be necessary. Language derivatives and product
+arguments are established ingredients \cite{rutten,rohloff}.
+
+At the primitive resolution, suppose each configuration has at most
+$b$ predecessors on admitted routes, all of which reach a stuck state
+in a finite set $T$ within $h$ steps. Positive unfinished configurations
+number at most $|T|\sum_{j=1}^{h-1}b^j$. For a set of incomparable
+predecessors of a single terminal with remaining lengths $d(u)$,
+$\sum_u b^{-d(u)}\le 1$ for $b\ge1$ by the prefix-code argument.
+These are cardinality and entropy constraints on full configurations.
+They imply no numerical thermodynamic cost by themselves.
+
+At $b=1$, distinct initial configurations reaching the same full
+endpoint at finite times lie on a single predecessor chain. If the
+initial configurations differ only in launch label, one lies on a
+positive prefix of the other. Exposure of both forces a cross in one
+letter. The earlier resource analysis \cite{reset} proves that binary
+mergers suffice to recover undecidability at finite unbounded
+completion times. It also gives a local two-stack transition system
+realizing the alternating halt construction; finite bounded-space
+truncations give PSPACE-complete safety on strips of constant bandwidth.
+This last complexity result uses linear completed-call cost and a
+promise on publicly reachable stores. The present representation uses
+abstract total rows. A resource-preserving compilation of the entire
+spectrum construction into a prescribed microscopic library is a
+separate question.
+
+\section{Position in the literature and verification}
+
+Persistent and amnesic Turing-machine semantics \cite{goldin} provide
+a closely related distinction between retention and reset across
+interactions. Cooperative threads \cite{abadi} specify where
+interruption may take place. Supervisory control \cite{ramadge,wonham}
+studies event disablement and maximum permissible languages.
+The restart policies here are static endpoint permissions. They preserve
+all completed launches and enable new continuations from intermediate
+stores. The specific claim is the necessary-and-sufficient
+characterization of their effective safety spectra under ubiquitous
+full reset, without auxiliary labels. The cited traditions supply
+important ingredients. This targeted literature comparison does not
+establish priority over every formulation of guarded resumptions.
+
+All semantic claims of Theorem~\ref{thm:rep} have a checked counterpart
+in \src{BoundarySpectrum.lean}{BoundarySpectrum.lean}. The file works in
+the existing literal wrapped-quotient semantics. The key declarations
+are as follows.
+\begin{center}
+\small
+\begin{tabular}{@{}p{.36\linewidth}p{.56\linewidth}@{}}
+\toprule
+Claim & Declaration in \texttt{PriorArt.BoundarySpectrum}\\
+\midrule
+Two-visit reset & \texttt{returns\_reset}, \texttt{bounded\_visits}\\
+Proof of both directions & \texttt{safety\_iff}, \texttt{representation}\\
+Extraction of supports & \texttt{enumerated\_basis}\\
+Decision on atoms & \texttt{singleton\_test}\\
+Representation equivalence & \texttt{exact\_representation}, \texttt{family}\\
+Square-zero identities & \texttt{selfReturn\_square}, \texttt{a\_square},
+\texttt{b\_square}, \texttt{ab\_iterate}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The theorem \texttt{exact\_representation} uses a finite-support
+enumerator and a Boolean atom test as data, with their specification.
+The condition that these data are computable is used in the paper proof
+of the arithmetical-hierarchy corollary. Lean's general function type
+alone does not imply computability. The classical reduction to standard
+complete languages, the general variable-latency bounded-switching
+algorithm, and the countably infinite alphabet example are paper proofs.
+These distinctions are deliberate.
+
+An independent finite replay implements a scanner with a finite listing
+and an ultimately constant tail. Every upward-closed family with empty
+policy safe on two, three and four labels is tested. Each listed name
+is repeated to test the separator logic. All 2,844 policy comparisons
+agree with the target predicates. The
+\src{boundary-spectrum/README.md}{reproduction guide} and
+\src{verification.log}{integrated Lean audit} give the commands and
+source hashes.
+
+\clearpage
+\begin{thebibliography}{99}\small
+\bibitem{kakutani} S. Kakutani. Induced measure preserving transformations.
+Proc. Imperial Academy, 19, 1943. \href{https://www.jstage.jst.go.jp/article/pjab1912/19/10/19_10_635/_article/-char/en}{Article}.
+\bibitem{hagh} E. Haghverdi and P. J. Scott. A categorical model for the geometry of interaction.
+Theoretical Computer Science, 350, 2006. \href{https://doi.org/10.1016/j.tcs.2005.10.028}{doi}.
+\bibitem{sullivan87} R. P. Sullivan. Semigroups generated by nilpotent transformations.
+Journal of Algebra, 110, 324--343, 1987.
+\href{https://www.sciencedirect.com/science/article/pii/0021869387900494}{Article}.
+\bibitem{sullivan97} R. P. Sullivan. Nilpotents in semigroups of partial transformations.
+Bull. Australian Mathematical Society, 55, 453--467, 1997.
+\href{https://doi.org/10.1017/S0004972700034092}{doi}.
+\bibitem{toyama} Y. Toyama. Counterexamples to termination for the direct sum of term
+rewriting systems. Information Processing Letters, 25, 141--143, 1987.
+\href{https://www.sciencedirect.com/science/article/pii/0020019087901220}{Article}.
+\bibitem{rogers} H. Rogers, Jr. Theory of Recursive Functions and Effective
+Computability. McGraw-Hill, 1967.
+\bibitem{rutten} J. J. M. M. Rutten. Automata and coinduction (an exercise in
+coalgebra). CWI, 1998. \href{https://ir.cwi.nl/pub/4661}{Article}.
+\bibitem{rohloff} K. Rohloff, S. Khuller and G. Kortsarz. Approximating
+the minimal sensor selection for supervisory control. Discrete Event
+Dynamic Systems, 2006, \S4.2.
+\href{https://doi.org/10.1007/s10626-006-6187-3}{doi}.
+\bibitem{goldin} D. Q. Goldin, S. A. Smolka, P. C. Attie and E. L. Sonderegger.
+Turing machines, transition systems, and interaction. Information and
+Computation, 194, 101--128, 2004.
+\href{https://doi.org/10.1016/j.ic.2004.07.002}{doi}.
+\bibitem{abadi} M. Abadi and G. D. Plotkin. A model of cooperative threads.
+2010. \href{https://arxiv.org/abs/1009.2405}{Preprint}.
+\bibitem{ramadge} P. J. Ramadge and W. M. Wonham. Supervisory control of a
+class of discrete event processes. SIAM Journal on Control and Optimization,
+25, 206--230, 1987. \href{https://doi.org/10.1137/0325013}{doi}.
+\bibitem{wonham} W. M. Wonham and P. J. Ramadge. On the supremal controllable
+sublanguage of a given language. SIAM Journal on Control and Optimization,
+25, 637--659, 1987. \href{https://doi.org/10.1137/0325036}{doi}.
+\bibitem{finite} Companion manuscript.
+\src{fun-label-cut-edition/FUN.pdf}{When May a Marble Stop? Entrance Protection and Directed Label Cut}.
+\bibitem{reset} Companion manuscript.
+\src{changing-boundaries/BOUNDARIES.pdf}{What Can a Reset Machine Compute? Physical computation under changes of boundary}.
+\end{thebibliography}
+\end{document}
