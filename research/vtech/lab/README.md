@@ -117,3 +117,7 @@ return flag is canonical, and rejects a cut control. Maximum 506 primitive
 crossings per move. The two browser sizes were tested with a deliberate
 occupied-square request, an X win, a halt, and reset. This does not establish
 a stock mechanical waiting latch or prove the game in Lean.
+
+The mobile and desktop input control now combines selection and release into a
+single square tap. Regression test also confirms the nine entrances are locked
+during a traversal; the ideal network is unchanged.

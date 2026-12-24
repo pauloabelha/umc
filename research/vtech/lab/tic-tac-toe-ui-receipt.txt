@@ -1,2 +1,2 @@
-390 PASS input wait, illegal move, win, halt, reset
-1440 PASS input wait, illegal move, win, halt, reset
+390 PASS one-tap input, busy lock, illegal move, win, halt, reset
+1440 PASS one-tap input, busy lock, illegal move, win, halt, reset
