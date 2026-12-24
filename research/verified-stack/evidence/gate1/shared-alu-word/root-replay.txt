@@ -1,0 +1,16 @@
+PASS exact Lean full width tables and all public ports at widths 1,2,4,8,32
+PASS exhaustive width 1 whole ADD including carry-in and ten schedules
+PASS exhaustive width 2 whole ADD including carry-in and ten schedules
+PASS exhaustive width 4 whole ADD including carry-in and ten schedules
+PASS persistent mixed per-bit access + whole-word ADD widths8/32 ×10 schedules
+PASS severed inter-digit carry rail rejected
+{
+  "calls": 8080,
+  "adds": 6160,
+  "visits": 3277838,
+  "contacts": 22748307,
+  "charged": 22944866,
+  "startDebt": 1574398,
+  "endDebt": 1770957,
+  "scope": "native abstract event model, one ADD traversal per call"
+}

@@ -16,6 +16,18 @@ import subprocess
 ROOT = Path(__file__).resolve().parent
 ALLOWED = {"propext", "Quot.sound", "Classical.choice"}
 EXPECTED = {
+    "MarbleCore.BusCheck.witness_native",
+    "MarbleCore.Bus.alu_embeds",
+    "MarbleCore.Bus.ram_embeds",
+
+    "MarbleCore.RegisterLogicFullWord.word_native",
+    "MarbleCore.SharedAddress.audit_native",
+
+    "MarbleCore.RegisterALUWord.word_native",
+    "MarbleCore.RegisterLogicWord.arithmetic_native",
+    "MarbleCore.SerialRAMGenerator.word_native",
+    "MarbleCore.SerialRAMGenerator.set_address_native",
+
     "MarbleCore.SerialRAM12.command_native",
     "MarbleCore.SerialRAM12.command_honest",
 

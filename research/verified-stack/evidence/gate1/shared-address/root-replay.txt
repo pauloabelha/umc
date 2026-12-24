@@ -1,0 +1,6 @@
+{"m":1,"sites":28,"tests":8,"readCalls":[36,36],"updateCalls":[8,18]}
+{"m":2,"sites":40,"tests":12,"readCalls":[36,48],"updateCalls":[8,18]}
+PASS exact Lean typed flattened 192 wires, 6 entries and 2 initialized states
+PASS missing twin actual fault exit
+{"m":4,"sites":64,"tests":20,"readCalls":[36,72],"updateCalls":[8,18]}
+{"m":8,"sites":112,"tests":36,"readCalls":[36,120],"updateCalls":[8,18]}

@@ -1,3 +1,9 @@
+import BusCheck
+import RegisterLogicFullWordNative
+import SharedAddressTradeoff
+import RegisterALUWordBridge
+import RegisterLogicWordNative
+import SerialAddressExamples
 import SerialRAMMetered
 import RippleNative
 import RegisterALUExamples
@@ -482,5 +488,48 @@ run_cmd (checkDependencies ``MarbleCore.SerialRAM12.command_honest
    ``MarbleCore.SerialRAM12.routed_with_cut,
    ``MarbleCore.SerialRAM12.replay_redirect,
    ``MarbleCore.RegisterBank.replay_lift])
+
+run_cmd (checkDependencies ``MarbleCore.RegisterALUWord.word_native
+  [``MarbleCore.RegisterALUWord.word_receipt,
+   ``PriorArt.OneBarrelReceiptAdapter.replay_metered,
+   ``MarbleRelay.OneBarrel.pass])
+
+run_cmd (checkDependencies ``MarbleCore.RegisterLogicWord.arithmetic_native
+  [``MarbleCore.RegisterLogicWord.word_meter,
+   ``PriorArt.OneBarrelReceiptAdapter.replay_metered,
+   ``MarbleRelay.OneBarrel.pass])
+
+run_cmd (checkDependencies ``MarbleCore.SerialRAMGenerator.word_native
+  [``MarbleCore.SerialRAMGenerator.whole_transfer_frame,
+   ``PriorArt.OneBarrelReceiptAdapter.replay_metered,
+   ``MarbleRelay.OneBarrel.pass])
+
+run_cmd (checkDependencies ``MarbleCore.SerialRAMGenerator.set_address_native
+  [``PriorArt.OneBarrelReceiptAdapter.replay_metered,
+   ``MarbleRelay.OneBarrel.pass])
+
+run_cmd (checkDependencies ``MarbleCore.RegisterLogicFullWord.word_native
+  [``MarbleCore.RegisterLogicFullWord.word_meter,
+   ``PriorArt.OneBarrelReceiptAdapter.replay_metered,
+   ``MarbleRelay.OneBarrel.pass])
+
+run_cmd (checkDependencies ``MarbleCore.SharedAddress.audit_native
+  [``PriorArt.OneBarrelReceiptAdapter.replay_metered,
+   ``MarbleRelay.OneBarrel.pass])
+
+run_cmd (checkDependencies ``MarbleCore.BusCheck.witness_native
+  [``MarbleCore.Bus.accepted_native,
+   ``PriorArt.OneBarrelReceiptAdapter.replay_metered,
+   ``MarbleRelay.OneBarrel.pass])
+
+run_cmd (checkDependencies ``MarbleCore.Bus.alu_embeds
+  [``MarbleCore.RegisterALUWord.wordCircuit,
+   ``MarbleCore.Bus.circuit,
+   ``MarbleCore.Bus.aluProject])
+
+run_cmd (checkDependencies ``MarbleCore.Bus.ram_embeds
+  [``MarbleCore.SerialRAM12.layout,
+   ``MarbleCore.Bus.circuit,
+   ``MarbleCore.Bus.ramProject])
 
 end PriorArtIntegrity

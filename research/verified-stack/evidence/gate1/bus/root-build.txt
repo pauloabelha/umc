@@ -1,0 +1,104 @@
+{
+  "sites": 512,
+  "entries": [
+    913,
+    1009,
+    451,
+    459,
+    941,
+    953,
+    921,
+    69,
+    19,
+    27,
+    837,
+    881,
+    897,
+    285,
+    235,
+    243,
+    757,
+    801,
+    817
+  ],
+  "coverage": {
+    "cases": 9728,
+    "visits": 1024512,
+    "programRange": [
+      608,
+      824
+    ]
+  },
+  "witness": {
+    "start": [
+      1,
+      1,
+      2,
+      3,
+      0
+    ],
+    "finish": [
+      1,
+      1,
+      1,
+      3,
+      1,
+      23
+    ],
+    "visits": 802,
+    "S": 401,
+    "L": 401,
+    "charged": 5614
+  },
+  "checkpoints": [
+    {
+      "label": "afterLOAD",
+      "cursor": 965,
+      "values": [
+        1,
+        1,
+        2,
+        3,
+        2
+      ],
+      "steps": 138
+    },
+    {
+      "label": "afterADD0",
+      "cursor": 1017,
+      "values": [
+        1,
+        1,
+        2,
+        3,
+        1
+      ],
+      "steps": 446
+    },
+    {
+      "label": "afterSTORE",
+      "cursor": 929,
+      "values": [
+        1,
+        1,
+        1,
+        3,
+        1
+      ],
+      "steps": 666
+    },
+    {
+      "label": "afterREADback",
+      "cursor": 1047,
+      "values": [
+        1,
+        1,
+        1,
+        3,
+        1
+      ],
+      "steps": 802
+    }
+  ],
+  "carryWitness": 409
+}

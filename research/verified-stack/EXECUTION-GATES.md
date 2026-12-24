@@ -46,16 +46,48 @@ without altering the running state. Include a broken-route negative control.
 native asynchronous room executions, plus live actual game Zoom. Stock
 mechanical tests remain separate; no fabricated VTech assembly.
 
-## Gate 1 — verified MarbleCore and CPU (next eligible)
+## Gate 1 — verified MarbleCore and CPU (open)
 
-Define Reg(w), RippleALU(w) (arithmetic, logic, shifts, flags) and TreeRAM(k,w)
-as parameterized dual-face blocks. Prove ready-bank restoration, exact
-blueprint/spec correspondence and contact cost. Establish the proposed
-O(k+w) TreeRAM access bound, rather than assuming it from tree shape.
-Build Marbly-8 with four registers and 16 eight-bit words; run Fibonacci and
-sorting with Zoom comparison. Then Marbly-32, 16/32 registers and TreeRAM(20,32)
-(4 MiB) plus explicit MMIO boundary. Exit: verified 32-bit assembly execution,
-exact modeled resource telemetry, randomized Zoom regressions.
+Owner priority refinement, 24 December 2026, 20:51 Rio:
+complete Gate 1A before addressing Gate 1B. Keep the original Gate 1
+exit criteria and never substitute a fast host operation for a circuit.
+
+### Gate 1A — Marbly-8 complete vertical slice
+
+* Use the existing verified Reg and word ALU contracts; finish only the
+  minimal actual comparison/branch flags (Z, C/N) and one-bit shift
+  needed for a small instruction set.
+* Wire a real fetch–decode–execute controller over shared retained
+  registers and bounded serial RAM. Target four 8-bit registers and
+  16×8-bit words. PC, instruction selection, conditional branches,
+  arithmetic and memory accesses must be actual shared-switch
+  traversals, not host dispatch or a copied shadow store.
+* Prove the single-instruction Honesty Theorem at the actual instruction
+  boundary, including ready-state frame, first exit, exact cost and
+  native schedule refinement. Derive whole-program replay from it.
+* Compile/assemble and execute Fibonacci (then sorting if useful) in
+  UMC-Fast. Randomized UMC-Zoom checks must replay literal VTech-Net
+  events with matching retained state/debt. Report any physically
+  unqualified lower assumption separately.
+
+Do not wait for a globally optimized TreeRAM or generalized parallel bus
+before completing that small vertical slice. An explicitly proved bounded
+baseline is preferable to a speculative fast design.
+
+### Gate 1B — Marbly-32 and TreeRAM scale-up (locked until 1A)
+
+Scale the real word hardware and controller to 32-bit, 16/32 registers,
+TreeRAM(20,32) (4 MiB) and the Observer Curtain MMIO boundary.
+Generalize the shared bus and improve memory/addressing cost only after
+1A. Prove actual logarithmic-depth routing and measure memory footprint,
+address setup, transport/calls/debt separately. Do not assert O(k+w) if
+the real implementation does not establish it. Maintain explicit
+Blueprint/Spec, complete state/cost and native-schedule correspondence.
+
+**Gate 1 exit:** verified Marbly-32 assembly execution with exact modeled
+room/contact telemetry and automated UMC-Zoom fuzzing against the actual
+VTech-Net. Full pinned clean Lean build and audit; zero sorry or custom
+axioms. Only then unlock Gate 2.
 
 ## Gate 2 — real MarbleC frontend (locked)
 

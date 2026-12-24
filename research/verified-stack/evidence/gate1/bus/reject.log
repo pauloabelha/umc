@@ -1,0 +1,3 @@
+reject-old.json rc=1
+reject-state.json rc=1
+reject-skip.json rc=1
