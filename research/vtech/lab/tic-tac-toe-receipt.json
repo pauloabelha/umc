@@ -1,0 +1,10 @@
+{
+  "sites": 558,
+  "wires": 1674,
+  "distinctNonterminalPositions": 4520,
+  "transitions": 40680,
+  "invalid": 24513,
+  "terminal": 2862,
+  "maxVisits": 506,
+  "brokenWireRejected": true
+}

@@ -1,0 +1,2 @@
+390 PASS input wait, illegal move, win, halt, reset
+1440 PASS input wait, illegal move, win, halt, reset

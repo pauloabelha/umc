@@ -93,3 +93,27 @@ Reproduce: `node research/vtech/lab/test-semantic-ladder.mjs` (52 cases);
 `npm run build`; serve the build on port 4294 and run
 `CHROMIUM_EXECUTABLE=/path/to/chromium node research/vtech/lab/test-highlight-ui.mjs`.
 Both 390px and 1440px viewport checks passed. Stock qualification remains open.
+
+### Tic-tac-toe: an interactive input/output experiment
+
+`tic-tac-toe.html` is a separate ideal switch-network experiment, **not** a
+qualified physical assembly or a Lean universal-interpreter program. It
+compiles a finite interactive two-player game into 558 S/L sites and 1,674
+static destinations. S branches on the old bit and flips it; L flips and exits
+independently. The paired switches and duplicated blind entrances follow the
+construction in `research/shared-toggle/q2-compiler/q2.py` (Ani et al.).
+Each logical X/O/turn bit has separate synchronized read replicas. A read
+restores its selected copy along a fixed branch-specific return; a write
+traverses all replicas. The input station supplies only the chosen inlet and
+releases one abstract control marble. No board evaluation occurs in the
+runtime's `step()`: it flips a retained bit and indexes one fixed wire.
+The UI decodes the board only after a terminal/wait boundary.
+
+`node research/vtech/lab/test-tic-tac-toe.mjs` explores all 4,520 reachable
+nonterminal boards and each of nine entrance choices (40,680 transitions,
+including 24,513 invalid requests and 2,862 terminal moves). It compares each
+result with an independent game oracle, checks every replica and auxiliary
+return flag is canonical, and rejects a cut control. Maximum 506 primitive
+crossings per move. The two browser sizes were tested with a deliberate
+occupied-square request, an X win, a halt, and reset. This does not establish
+a stock mechanical waiting latch or prove the game in Lean.
