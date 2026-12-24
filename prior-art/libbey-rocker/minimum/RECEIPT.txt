@@ -1,0 +1,43 @@
+Lean 4.24.0, 2026-12-24. Exact modular build receipt (temporary .olean output directory).
+All tool exits 0. Warnings are errors. All ten case sources byte-compared with archived sources.
+Modules LowerBound Routes Normalize Relabel Canonical Witness compiled from archived source; Final compiled from archived source.
+Case modules compiled sequentially in temporary orbit directory, identical source bytes.
+Fresh build script: LEAN=/absolute/path/to/lean ./check.sh
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+'Libbey.LowerBound.a_b' does not depend on any axioms
+'Libbey.LowerBound.reject_if_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libbey.LowerBound.one_rocker_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libbey.LowerBound.c011' does not depend on any axioms
+'Libbey.LowerBound.c012' does not depend on any axioms
+'Libbey.LowerBound.c013' does not depend on any axioms
+'Libbey.LowerBound.c021' does not depend on any axioms
+'Libbey.LowerBound.c022' does not depend on any axioms
+'Libbey.LowerBound.c023' does not depend on any axioms
+'Libbey.LowerBound.c031' does not depend on any axioms
+'Libbey.LowerBound.c033' does not depend on any axioms
+'Libbey.LowerBound.c102' does not depend on any axioms
+'Libbey.LowerBound.c122' does not depend on any axioms
+'Libbey.LowerBound.representatives_rejected' depends on axioms: [propext]
+'Libbey.LowerBound.no_two_rocker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libbey.LowerBound.minimum_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+Full dependency set of model, soundness, normalization, symmetry and minimum: propext, Classical.choice, Quot.sound only.
+Rejected performance trial: parallel workers killed with exit 137; stopped. Sequential ten representatives all exit 0.
+Rejected bitvector approach: small independent bv_decide test depended on Lean.ofReduceBool and Lean.trustCompiler; excluded.
+f81f96301c7c0edcf89063cf4df01ac6fdc26a8d34aa90c377a9d34f25369a39  Canonical.lean
+aa2d82f3fe75a573ed3eb370fec2df1a6627ad7c6c97ffb2357e92c3a067cfe2  Final.lean
+aa2cbca481206b2a0b7fdfe7ae0af58cf474f6ec12fc94582caf7158c769f4f4  LowerBound.lean
+b3974a75c611cc04fe9fce15379933e3a435273736e4cc9a829a6ee990a65239  Normalize.lean
+0d63c10ea9ff85dcce7cdebf77c41eaaa3b1f612dfa9dc42fbcec438fed497be  Relabel.lean
+2edd54b32c9d49afb0915402cbc6706a5f38116c9dd98c9c66de31750a9d36a9  Routes.lean
+f7448bc591bef28e43d8268aff12331b4e59a38eaf12f976144cf82dbe0a23cb  Witness.lean
+3dd9cac763f9c56179a917b0fcf0378d2ac802b84ebcbeb4273925fb751d6a1d  cases/Case011.lean
+f839304e5ba3c8b102dee1c0ec2966e5b5970b2830cf7ff3dbf9f197cc6c5d5f  cases/Case012.lean
+da8141fd4a9575ece40e2178a2c8b6510ce7ff8b69c2c825e14cb12065ecaf57  cases/Case013.lean
+fc9977b5485be3c81b40b7164043cf39080365eb541fa21f97fc7776d1f6e29a  cases/Case021.lean
+481b27d59cc4f088c5578162c9d70548e3185d0c454cfece254c60a48b89a68e  cases/Case022.lean
+22777e7dabd5e751a1d742e154aa94231889c9b082137c2780bd0ce8664833ae  cases/Case023.lean
+29668be8ca9a690f9be81ac0e121396c06305b718b5b442278c52d276e946a21  cases/Case031.lean
+e6d9adb8e95ff47c026200f95bddfdf0c4b441fb01f5da5bd0653c2670f90909  cases/Case033.lean
+abf233e63f41ab24d0670c289b06fa891a0192d35f2d97738b5ba0167d944770  cases/Case102.lean
+3207bd4abbf2f2ff472215835f5590deddc7f896bab19d3d04b2814361765043  cases/Case122.lean
+8a0866afb54c8608a5670baacb307015db0f470bf63975ccc84529a4f90bb3a5  check.sh

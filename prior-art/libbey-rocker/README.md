@@ -70,8 +70,11 @@ completions, with the same explicit repeated-state rejection. Its branch
 count need not match an enumeration that uses an alternative pruning order;
 both reproduce zero survivors. Together with the Lean-checked witness this
 is an exact three-rocker minimum in this **ideal finite wiring model**,
-supported by executable exhaustive search. The exclusion is not itself
-kernel-formalised. There is no inference about other primitive laws,
+supported by executable exhaustive search. The original finite exclusion is independently reproduced in Lean in
+[minimum/](minimum/README.md): `minimum_three` also proves the
+unbounded first-exit interpretation and exact symmetry reduction to ten
+representatives, then rejects each by kernel reduction. There is no
+timeout assumption or compiler-trust axiom. There is no inference about other primitive laws,
 nondeterministic routing, multiple marbles, hidden state, or non-singleton
 ready encodings.
 
