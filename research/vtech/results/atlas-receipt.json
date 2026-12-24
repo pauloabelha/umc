@@ -1,0 +1,280 @@
+{
+  "counts": {
+    "pdfs": 24,
+    "pages": 224,
+    "raster_occurrences": 6064
+  },
+  "documents": [
+    {
+      "file": "5022_Discovery-Set_full_IM.pdf",
+      "sha256": "395fbc4a2c5d0ee202f7b2729a45cee88d1b0e75712353cc1d146887bc5321ed",
+      "pages": 5,
+      "raster_occurrences": 199
+    },
+    {
+      "file": "5036_FR_Adventure-Set-S100_Guide-de-Construction.pdf",
+      "sha256": "1a8e4b040b0a3d46f384ebb09724caf35fffb9f41f6a6be37cf03cf51c34ce7d",
+      "pages": 10,
+      "raster_occurrences": 10
+    },
+    {
+      "file": "559805-Marble-Rush---Space-Magnetic-Mission-Set-XL300E.pdf",
+      "sha256": "9a5860688c9b0579131089e452bcd1a0003ad42d2458131786dac3c5342f15d3",
+      "pages": 12,
+      "raster_occurrences": 804
+    },
+    {
+      "file": "571805-Marble-Rush-Gaming-Set-S300.pdf",
+      "sha256": "4ad95f30e7839cf0d0684963b76db53feb1262af3c8e23db9b09c078d9ab62af",
+      "pages": 7,
+      "raster_occurrences": 336
+    },
+    {
+      "file": "5801-Ultimate-Vertical-Run-V100.pdf",
+      "sha256": "f23629f457fd1f9da5176110a269c4ac35128be7b7b7ce6568b053ef9a920561",
+      "pages": 24,
+      "raster_occurrences": 25
+    },
+    {
+      "file": "5802-Marble-Rush-Fairy-Garden-Set.pdf",
+      "sha256": "e41f7a54115642ebb62e2328c19079aae42f9b2b0be25f18632554f4b28586c5",
+      "pages": 28,
+      "raster_occurrences": 28
+    },
+    {
+      "file": "580204-Marble-Rush_Fairy-Garden-Set-M500-E.pdf",
+      "sha256": "8d2750b5fca15796080acb670fd076644d80558f957a3306b8ab5ecfd8e349d1",
+      "pages": 9,
+      "raster_occurrences": 283
+    },
+    {
+      "file": "580205-Fairy-Garden-Set-M500E.pdf",
+      "sha256": "c34a307985531b18828c1317c4552cae42e46fc5cc8b5bfed4c9c0189ae47656",
+      "pages": 9,
+      "raster_occurrences": 326
+    },
+    {
+      "file": "587704-FULL-IM-V2.pdf",
+      "sha256": "6a0861e69b740adba5974c517542ba23229273641edd6ced44fe1977aa1a04dc",
+      "pages": 6,
+      "raster_occurrences": 77
+    },
+    {
+      "file": "587705-Marble-Rush-Junior-Animal-Set-J100-RC.pdf",
+      "sha256": "b8ae82ab91afe1a682a7cf03bc0cf6096d66b1d1b949c6e8fead60c4a8815a1a",
+      "pages": 5,
+      "raster_occurrences": 73
+    },
+    {
+      "file": "80-559603_Marble-Rush-Rocket.pdf",
+      "sha256": "9eefc2bd3497f6d37e67c6fc6135f824a0b8843afee863a19f55f9df60eeb606",
+      "pages": 6,
+      "raster_occurrences": 184
+    },
+    {
+      "file": "Marble-Rush---Build-Store-Box-Set-M400-5717.pdf",
+      "sha256": "eaddca6dc446dcbe9c588cc3bdd38f247b5af15c0ed296fbf23227e83b92aa2d",
+      "pages": 5,
+      "raster_occurrences": 244
+    },
+    {
+      "file": "Marble-Rush---Super-Sky-Tower-Set-XL300-E-5599.pdf",
+      "sha256": "ffdca556a297e5739d700448be0d1b21c0699ea7832a92e82871630ea95a3023",
+      "pages": 13,
+      "raster_occurrences": 13
+    },
+    {
+      "file": "PM-VTech-Fr-hjahrsneuheiten-2022.pdf",
+      "sha256": "429bf3d443a3004c24cb13efa2b70a07a2204328200a16d13d8d0285821cca19",
+      "pages": 3,
+      "raster_occurrences": 16
+    },
+    {
+      "file": "PM-VTech-Marble-Rush-Fr-hjahrsneuheiten-2025.pdf",
+      "sha256": "3e2451d5a365da7d62fb854ad4f7439219330ec8e18c9d1482241b818a51154a",
+      "pages": 1,
+      "raster_occurrences": 2
+    },
+    {
+      "file": "PM-VTech-Marble-Rush-Fr-hjahrsneuheiten-2026.pdf",
+      "sha256": "f0b6339ed3f04fa03eabc655252f379146da40c5bc970f3e78211028b2e98230",
+      "pages": 1,
+      "raster_occurrences": 4
+    },
+    {
+      "file": "PM-VTech-Marble-Rush-interaktive-Kugelbahnen-Herbstneuheiten-2021.pdf",
+      "sha256": "ccb2e680b56d2fc97e73fdddbe539aaf77feb082466b1d7c9a2ea17ca8b84d04",
+      "pages": 3,
+      "raster_occurrences": 3
+    },
+    {
+      "file": "VTech-Manual-de-instrucciones-542349-no-definitivo.pdf",
+      "sha256": "801f2ae2fe2accfdccbf836cc454f0681fd1c8c02ebd11535854f02fe024ce0b",
+      "pages": 10,
+      "raster_occurrences": 686
+    },
+    {
+      "file": "space-magnetic-xl300e-manual-de.pdf",
+      "sha256": "24dda94f576fd28dcb454091a84073fd96fa00ef2a81f9966310e0eb6ab07504",
+      "pages": 12,
+      "raster_occurrences": 721
+    },
+    {
+      "file": "super-action-5194-build.pdf",
+      "sha256": "95fc7c7fa98375bc131919b67569756e998c644e4930ed6d72c3c365024abdc7",
+      "pages": 10,
+      "raster_occurrences": 204
+    },
+    {
+      "file": "super-action-5194-manual-de.pdf",
+      "sha256": "eb50017c464656f5a17193bfa142a515f0342e069ee1542ff6fa13cc29538b04",
+      "pages": 11,
+      "raster_occurrences": 952
+    },
+    {
+      "file": "ultimate-xl100e-build.pdf",
+      "sha256": "19615590ed907d5505cae11af96e8708ad9cd2165c3086c3c34afc1980cab58b",
+      "pages": 14,
+      "raster_occurrences": 14
+    },
+    {
+      "file": "ultimate-xl100e-manual-fr.pdf",
+      "sha256": "c2d4055aa7d357aaf5da898013b136f26fcbad33c6bf949ac55b575636fe8921",
+      "pages": 10,
+      "raster_occurrences": 796
+    },
+    {
+      "file": "vertical-run-manual-fr.pdf",
+      "sha256": "9b93a40507cdff545bf098591f0a533e6e46f3b2236721941bfce66ef78262b8",
+      "pages": 10,
+      "raster_occurrences": 64
+    }
+  ],
+  "full_index_sha256": "afcacbe99f1bc4ceacb0815576b83a5f2a1e21109cc5a4bc77ee4e01002f139e",
+  "online_page_screenshots": [
+    {
+      "file": "online/5296-tip-build/page-1.jpg",
+      "sha256": "f4552b6900d0b4c223955c5be239d0424923d017bb3d68a9392d5ab0bfa98efe"
+    },
+    {
+      "file": "online/5296-tip-build/page-2.png",
+      "sha256": "5165b8e557e909d068426e34f80f74e86318a6f495705d56941b5991cf5cc44f"
+    },
+    {
+      "file": "online/5296-tip-build/page-3.png",
+      "sha256": "b35d0151549324df10910be041b0db1886f1e36ab946ca26ad078e30c9093964"
+    },
+    {
+      "file": "online/5296-tip-build/page-4.jpg",
+      "sha256": "e5345a8ce309711b381c057eb62a6154c6ae239bd1875b28bf080532064b0efb"
+    },
+    {
+      "file": "online/5296-tip-build/page-5.png",
+      "sha256": "ce53f3d3ad4ec510d22de77700cd63d4047937dd9fcb7cc9264f46dee625bc1e"
+    },
+    {
+      "file": "online/5296-tip-build/page-6.png",
+      "sha256": "7ede9aafea9f03a3a1152886af3033dd390391eb09a5205b652296762cc0b8e9"
+    },
+    {
+      "file": "online/5716-dino-build/page-1.jpg",
+      "sha256": "a44229f47e6f3e19dd81316cdb89db694af123476806692aebf4812b7cbe5e4e"
+    },
+    {
+      "file": "online/5716-dino-build/page-10.jpg",
+      "sha256": "821b1c3c91a36daddf6b59f81b0927eef0ff72e27482fb556392b258eb1bb526"
+    },
+    {
+      "file": "online/5716-dino-build/page-11.jpg",
+      "sha256": "4399205e3841a477c44dcc403ce35a890fcec062af51d087fa4c878f6470bbb2"
+    },
+    {
+      "file": "online/5716-dino-build/page-12.jpg",
+      "sha256": "8f5a805a7877d2979d0a547bade8db1602f737a451b27e2f0cc514e19c8fa9fa"
+    },
+    {
+      "file": "online/5716-dino-build/page-13.jpg",
+      "sha256": "b02fce86e6ba34550502a3451dffd1cec52148912a7e8ef8da45345f04bdefe1"
+    },
+    {
+      "file": "online/5716-dino-build/page-14.jpg",
+      "sha256": "36c15acbe0088c9b75cfbe5e4a473dec0f8fc8e4010ad9ab098c0eade41fbc17"
+    },
+    {
+      "file": "online/5716-dino-build/page-15.jpg",
+      "sha256": "ffaf06f521fd2dc47fa1538198b34d5cc831b63df7784eba3142dfc746a4ad5f"
+    },
+    {
+      "file": "online/5716-dino-build/page-16.jpg",
+      "sha256": "38ce4def2defcdb5eabdb42f50fdb74791bfb4631eed3dc2ede1ee82a0b87722"
+    },
+    {
+      "file": "online/5716-dino-build/page-17.jpg",
+      "sha256": "87cc54f690444793763bfa8f1490cc79ea8b9b1acb78285d12cff3de35bb3a95"
+    },
+    {
+      "file": "online/5716-dino-build/page-18.jpg",
+      "sha256": "19eb55078cbd9d14b1e7a0a0d1f8b408a909038fc309dd52067b3af2f104f325"
+    },
+    {
+      "file": "online/5716-dino-build/page-19.jpg",
+      "sha256": "caa1b318537071b35b4ada8e9cfa709d144a499101cdf5612dfb208f348b93a6"
+    },
+    {
+      "file": "online/5716-dino-build/page-2.jpg",
+      "sha256": "dd07f109f32ae1e9e48365bbb04e6a5b2998f8ce17f483ebcb55853393c02474"
+    },
+    {
+      "file": "online/5716-dino-build/page-20.jpg",
+      "sha256": "810365dfa1898fad2d3f7dd09cc3643bcb2387973c5ff243571a8522eab25b74"
+    },
+    {
+      "file": "online/5716-dino-build/page-21.jpg",
+      "sha256": "8f7b03f0362f43018bfb2e8799e5552c2d778288fc6b2ad99e1a2fc0e1baed4f"
+    },
+    {
+      "file": "online/5716-dino-build/page-22.jpg",
+      "sha256": "2d6d51cd14f473cea6cedd52c1b9e5043ddd4873cbbbe99951e598744432f7e4"
+    },
+    {
+      "file": "online/5716-dino-build/page-23.jpg",
+      "sha256": "df5460c677e766e3e0d78932d570698713de5a1816a5ddb4ecaa6db9137c66a7"
+    },
+    {
+      "file": "online/5716-dino-build/page-24.jpg",
+      "sha256": "e637ea9551d68995d250e4faa6201510950488b96ccf274d050b4b7591c70d4b"
+    },
+    {
+      "file": "online/5716-dino-build/page-3.jpg",
+      "sha256": "58898e8058df2a55e8ff7614a7e03f4a828ef0a2df4d0d27c643436119675951"
+    },
+    {
+      "file": "online/5716-dino-build/page-4.jpg",
+      "sha256": "2ab73c3c0b61ccccb19e0fe654de98003bdb8cfc681cc30f52faa24e1e74adb1"
+    },
+    {
+      "file": "online/5716-dino-build/page-5.jpg",
+      "sha256": "f875d49a23f1370942a454ae0746787efa0c04cc7b5392cda68c66500e9cc550"
+    },
+    {
+      "file": "online/5716-dino-build/page-6.jpg",
+      "sha256": "68105e55574058ccb5287d833e53234c721c92c6253d9f1318a1e639042297e3"
+    },
+    {
+      "file": "online/5716-dino-build/page-7.jpg",
+      "sha256": "784516c3c1ccbd83b57196967a3f6ab0b7e40342144935d255989d323d42ea0a"
+    },
+    {
+      "file": "online/5716-dino-build/page-8.jpg",
+      "sha256": "d185d602df7d24243fc65454ef3d32f0c9da057ca99ac0d52f11c2bac8a551d4"
+    },
+    {
+      "file": "online/5716-dino-build/page-9.jpg",
+      "sha256": "35b47bff428f9608e8f9df676362864f1073dd761a1eae51ae07c425a4cde41c"
+    }
+  ],
+  "online_sources": {
+    "5296-tip-build": "https://www.vtechtoys.com/assets/images/default/brands/marblerush/529600_web_manual_build-1_level-1.pdf",
+    "5716-dino-build": "https://www.vtechkids.com/assets/data/products/%7B177B35F1-9A16-8112-E063-0A7104678112%7D/manuals/571600_Constuction_Plans.pdf"
+  }
+}
