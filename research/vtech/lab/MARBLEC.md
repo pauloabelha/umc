@@ -171,3 +171,19 @@ and occupied-square requests, including pause and no premature crossing.
 The compact segment reconstruction is checked against all full plans for
 2-, 4-, and 8-word machines. No change to game CPU, program or physical
 qualification.
+
+### Crossing integrity across playback modes
+
+An independent browser test attaches to the real workbench CPU's step
+method, evaluates each expected local transition using only a separate
+store and the fixed wire array, checks the event and crossing counter,
+and verifies the full store at every completed move. The host input
+boundary is checked against the expected four paired latch updates.
+The eight-move test runs at 256/2048/16384 crossings per frame, single
+step, and gated connection watch, on 390px and 1440px viewports.
+All ten runs performed the same 125,024 crossings, totaling
+1,250,240 checked local transitions; exact trace SHA-256 and final
+state SHA-256 match. No shortcut across switches was found. This is
+a tested semantic execution property, not a physical travel guarantee.
+`test-game-crossing-integrity.mjs` and `game-crossing-integrity.jsonl`
+preserve the reproducible audit.
