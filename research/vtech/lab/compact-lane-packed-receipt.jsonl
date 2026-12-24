@@ -1,0 +1,12 @@
+{"allocatorParity":512,"seed":12345}
+{"slots":2,"order":"original","routes":896,"bounds":[8968,10741,2253],"cut":5392,"lowerBound":563,"sha256":"19fb0e22d1c86824144cb3c30d7e51abc9fce4d8923c53fba296239c14d3cb1f"}
+{"slots":2,"order":"rcm","routes":896,"bounds":[8968,2457,517],"cut":2880,"lowerBound":129,"sha256":"0be1c637fb785bb77444471ca2e6ea71c52c0840ffed80bf97a4963fccf7f60b"}
+{"slots":4,"order":"original","routes":1600,"bounds":[16008,19125,4029],"cut":9616,"lowerBound":1007,"sha256":"a42a29db82cc1dbe4cd8e08d7205cee9442e12969f5bb79864fb07165314ca1d"}
+{"slots":4,"order":"rcm","routes":1600,"bounds":[16008,2881,597],"cut":4288,"lowerBound":149,"sha256":"ce27e93811aaebe98229f904c539d6b969811fc2faf33456431fcbc1b9b2b62b"}
+{"slots":8,"order":"original","routes":3776,"bounds":[37768,45109,9501],"cut":22672,"lowerBound":2375,"sha256":"e82c840428b18d13446833117bff250cfda1b73c80e179fbf96b756d016b4ac8"}
+{"slots":8,"order":"rcm","routes":3776,"bounds":[37768,10097,2153],"cut":21776,"lowerBound":538,"sha256":"bcf0dc0aa30cae7b82133411ca9d0ded9ac7b9ae1973ec8b1fc963bdb35570b9"}
+{"slots":16,"order":"original","routes":11200,"bounds":[112008,133941,28125],"cut":67216,"lowerBound":7031,"sha256":"961ec2e15c93e65d4ad8d5ee64398b6ec122595589661cc59fcfaa8bd92b37ba"}
+{"slots":16,"order":"rcm","routes":11200,"bounds":[112008,38689,8269],"cut":50320,"lowerBound":2067,"sha256":"defb50a0b11c303ff5944cfe5e0f81f887fc04989142ca3c3b8d0f32d22e0f34"}
+{"negativeControls":3,"restored":true}
+{"game":true,"order":"original","sites":165760,"routes":663040,"bounds":[6630408,7951541,1658397],"baseline":[6630408,9939069,2652161],"lanes":414599,"buildMs":581,"rssMiB":426,"cut":3978256,"lowerBound":414599,"sha256":"c21e4514f51a5d95ba4f8d053c542d0f824c58bc75832ad1ef05f24696cf90b5"}
+{"game":true,"order":"rcm","sites":165760,"routes":663040,"bounds":[6630408,1989329,423513],"baseline":[6630408,9939069,2652161],"lanes":105878,"buildMs":703,"rssMiB":442,"cut":4360608,"lowerBound":105878,"sha256":"3710e8054da50540721105cb530b6ebc4f042c9158e19b3c8914da7e305da56d"}
