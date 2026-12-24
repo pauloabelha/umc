@@ -1,15 +1,12 @@
 \section{Proof and experiment correspondence}
 \label{sec:artifact}
 
-The formal development uses Lean 4.24.0. The principal declarations
-below are in the namespace \texttt{PriorArt.}. The semantic
-equivalences and $N^2$ witness bound are kernel-checked;
-the polynomial enumeration, encoding size and complexity-class
-arguments remain explicit mathematical arguments in the paper.
+The proofs use Lean 4.24.0 and the namespace \texttt{PriorArt}.
+The list identifies the main declarations. The reductions on languages,
+literal visits, sharp distances and full-reset table counts are checked.
+Polynomial running time, encoding conventions, imported hardness and
+complexity classes are paper arguments.
 \begin{itemize}\raggedright\small\setlength{\itemsep}{1pt}
-\item Terminating separation:
-\texttt{ChungTerminatingSeparation}.\allowbreak\texttt{all\_completed},
-\texttt{hidden\_cross\_equal}, \texttt{terminating\_separation}.
 \item Selective visits and state:
 \texttt{SelectiveInsulation}.\allowbreak\texttt{selected\_completion},
 \texttt{selected\_trace};
@@ -52,33 +49,26 @@ arguments remain explicit mathematical arguments in the paper.
 \texttt{LabelCutGap}.\allowbreak\texttt{quotient\_gap\_realized},
 \texttt{quotient\_count\_lower\_bounds},
 \texttt{uniform\_quotient\_gap\_family}.
+\item Theorem~\ref{thm:bit} and Corollary~\ref{cor:complexity}:
+\texttt{OneBitGap.one\_bit\_gap}, \texttt{TwoLetterCover.quotient\_iff\_cover},
+\texttt{missed}, \texttt{zero\_or\_one}.
+\item Theorem~\ref{thm:reset}:
+\texttt{ResetTable.hidden\_constant}, \texttt{ResetCut.reset\_every\_call},
+\texttt{quotient\_iff\_cut}, \texttt{quotient\_budget\_iff},
+\texttt{ResetCompiler.compile\_correct}, \texttt{materialize\_correct},
+\texttt{materialize\_unique}, \texttt{materialize\_length}.
+The injective case uses \texttt{InjectiveCalls.quotient\_least}.
+\item Theorems~\ref{thm:length} and~\ref{thm:quad}:
+\texttt{Sharp.sharp\_quotient\_bound}, \texttt{small\_quotient\_cut},
+\texttt{one\_terminal\_bound}, \texttt{twice\_bound},
+\texttt{Sharp.Linear.exact\_linear}, \texttt{exact\_literal\_classes},
+\texttt{Sharp.Quadratic.exact\_quadratic}, \texttt{diverges}.
 \end{itemize}
-
-The \texttt{prior-art} directory includes
-\texttt{verify\_integrity.py}; with Lean 4.24.0 on PATH, run it
-for a clean rebuild and locked declaration/dependency audit.
-The new graph relation is a mathematical closure, not a verified
-implementation of polynomial enumeration. The reverse proof
-uses the actual cyclic order of finitely indexed outgoing
-edges, literal crossing table and static wires, and connects to the
-ordinary quotient. It assumes a distinct control input for each
-colour, which the explicit finite reduction provides by
-padding as necessary.
-
-\smallskip\noindent
-The original finite experiments are stored in
-\texttt{prior-art/}\allowbreak\texttt{selective-insulation/}.
-Run the following scripts in that directory:
-\begin{itemize}\raggedright\small\setlength{\itemsep}{0pt}
-\item \texttt{python3 screen.py}
-\item \texttt{python3 check.py}
-\item \texttt{python3 alternatives.py}
-\item \texttt{python3 native\_examples.py}
-\end{itemize}
-Their archived JSON files record circuit certificate hashes and masks.
-The independent reviewer program is archived verbatim in
-\texttt{prior-art/label-cut/}. Run \texttt{reviewer\_replay.py}
-with Python 3.10 or later, assertions enabled, and compare
-the output with the archived \texttt{reviewer\_replay.txt}.
-The verification scripts and standalone paper build do not
-establish any physical feasibility or priority claim.
+In \texttt{prior-art}, run \texttt{python3 verify\_integrity.py} for
+a clean build and dependency audit. For the finite replays run
+\texttt{python3 protection-experiments/run.py} with assertions enabled.
+The original scripts remain in \texttt{selective-insulation} and
+\texttt{label-cut}. The new runner includes the full certificate search,
+the augmented compact replay, stars, covers, reset cuts, and 5,050
+terminating and 99 divergent distance checks. The scripts use equivalent
+variants of several constructions, as described in their README.

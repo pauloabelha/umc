@@ -20,13 +20,13 @@
 <circle cx="425" cy="143" r="6" fill="#bd613b" stroke="#172e31"/>
 <circle cx="487" cy="143" r="6" fill="#345f59"/>
 <path d="M448 127 L466 143 L448 159Z" fill="#f7cc82" stroke="#345f59" stroke-width="1.5"/>
-<text x="25" y="172">public A</text><text x="133" y="133">core</text><text x="133" y="155">state s</text>
-<text x="300" y="169">exit O</text><text x="146" y="63" font-size="13">feedback</text>
-<text x="407" y="174">A</text><text x="433" y="190" font-size="12">identity</text><text x="469" y="214" font-size="12">private old A</text>
-<text x="525" y="133">same core</text><text x="525" y="155">state s</text><text x="690" y="169">exit O</text>
+<text x="25" y="172">public a</text><text x="133" y="133">core</text><text x="133" y="155">state s</text>
+<text x="300" y="169">exit z</text><text x="146" y="63" font-size="13">feedback</text>
+<text x="407" y="174">a</text><text x="433" y="190" font-size="12">identity</text><text x="469" y="214" font-size="12">private old a</text>
+<text x="525" y="133">same core</text><text x="525" y="155">state s</text><text x="690" y="169">exit z</text>
 <text x="538" y="63" font-size="13">same feedback</text>
-<text x="20" y="250" font-size="14">A return to A can be observed as a stop.</text>
-<text x="410" y="250" font-size="14">No internal wire reaches the fresh A.</text>
+<text x="20" y="250" font-size="14">A return to a can be observed as a stop.</text>
+<text x="410" y="250" font-size="14">No internal wire reaches the fresh a.</text>
 <text x="20" y="280" fill="#7b492d">Orange: observed public entry</text>
 <text x="410" y="280" fill="#345f59">Green: private junction</text>
 </g></svg>

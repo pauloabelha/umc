@@ -1,0 +1,568 @@
+\documentclass[a4paper,UKenglish,anonymous]{lipics-v2021}
+\hideLIPIcs
+\nolinenumbers
+\title{How Much Can Two Visits Compute?}
+\titlerunning{Entrance Protection in Networks of Short Calls}
+\author{Anonymous}{Author information withheld for review}{}{}{}
+\authorrunning{Anonymous}
+\Copyright{Anonymous}
+\ccsdesc[500]{Theory of computation~Problems, reductions and completeness}
+\ccsdesc[300]{Theory of computation~Models of computation}
+\keywords{Input/output gadgets, bipartite vertex cover, reachability, PSPACE, automata networks}
+\usepackage{booktabs,tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\microtypesetup{expansion=false}
+\definecolor{deep}{HTML}{16505B}
+\definecolor{rust}{HTML}{A24428}
+\tikzset{box/.style={draw=deep,rounded corners=2pt,fill=deep!5,minimum height=8mm,inner xsep=6pt},
+line/.style={-{Stealth[length=2mm]},thick,draw=deep},signal/.style={line,draw=rust},
+lab/.style={font=\sffamily\scriptsize,align=center}}
+\newcommand{\PS}{\mathsf{PSPACE}}
+\newcommand{\Ptime}{\mathsf{P}}
+\begin{document}
+\maketitle
+\begin{abstract}
+A player sends a marble through a network of switches. Every call from every store reaches the same exit after at most $h$ site visits. A player who interrupts a call at a public entrance can leave the switches in a different state. We ask which entrances must be protected so that, from a fixed start, interruptions add no observable histories. For binary sites and $h=2$, the safe sets are precisely the supersets of a forced set that cover a computable bipartite graph. Conversely every bipartite graph occurs. Increasing either bound by one makes safety and the protection budget problem PSPACE-complete, even at budget zero over fixed finite libraries. Uniform safety remains polynomial for every fixed visit bound. We give explicit constructions, a proof of the boundary between the cases and Lean proofs of the cover equivalence and both simulations.
+\end{abstract}
+\section{A question about short turns}
+
+Start a marble at a marked entrance, follow it to the exit and record
+both ends of the trip. Repeat as often as desired. Every trip takes at
+most two visits to switches. The switch positions can still encode
+exponentially many global states. How hard is it to tell whether some
+sequence of turns can expose a marked junction midway through a trip?
+
+A direct trip from entrance $p$ back to $p$ makes this question subtle.
+A player allowed to stop there can record $(p,p)$ and change a switch.
+An observer of completed calls interprets the same pair as waiting.
+Only later may the changed switch allow a trip from one entrance to
+a different entrance. That pair has no completed interpretation.
+Moving a public mark upstream through a one-way passage prevents
+interruptions at the old junction while preserving direct access.
+
+The input lists the local tables, wires, public marks and initial
+switch positions. Let $d$ bound states per site and $h$ bound visits
+per original public call, even from stores unreachable in play.
+A mask names the entrances to protect. Safety asks whether it suffices.
+The budget problem asks whether some mask of size at most $k$ suffices.
+Both questions refer to a designated initial store unless stated otherwise.
+
+\begin{theorem}[Classification]\label{main}
+For deterministic one-terminal networks in this representation,
+the following bounds hold for both fixed-start problems.
+\begin{center}
+\begin{tabular}{@{}ccl@{}}
+\toprule
+$d$ & $h$ & Complexity and structure\\
+\midrule
+2 & 2 & $\Ptime$, forced labels and bipartite vertex cover\\
+2 & 3 & $\PS$-complete at $k=0$, fixed finite library\\
+3 & 2 & $\PS$-complete at $k=0$, fixed finite library\\
+\bottomrule
+\end{tabular}
+\end{center}
+The hard cases extend to larger bounds. With one state per site or
+one visit per call both problems are polynomial. For every fixed $h$
+the uniform variant over all initial stores has a polynomial-time
+least solution, even for unbounded explicitly listed local state sets.
+\end{theorem}
+
+The positive result rests on a limited form of reachability. A marker
+for site $j$ means that some allowed history leaves $j$ in its second
+state. A collection of markers generally has different witnesses. We
+will prove that each question relevant to safety needs just one marker.
+The second step of the proof exploits a physical restriction on where
+a wire can lead if a third visit is forbidden.
+
+The negative results use a different feature of the same model.
+Completed calls may leave a pending instruction for a later call.
+A third visit lets the machine read a bit and deliver the next
+instruction in one turn. With three local states one can instead keep
+a pending report at the site that was read. Both simulations admit
+arbitrary choices of the next public input. We prove that these choices
+cannot manufacture a false success.
+
+\paragraph*{Relation to earlier work.}
+Input/output gadgets support PSPACE-hard deterministic reachability
+\cite[Theorem 2.6]{ani}. That result supplies our source problem.
+A bound on the number of state changes in the lifetime of a gadget
+\cite[Theorem 2.3]{ani} differs from a bound on visits per public call.
+Our switches may change indefinitely. The distinction between a
+completed traversal and a public intermediate junction is motivated
+by the composition question of Chung et al.~\cite[\S6.2]{chung}.
+
+Paulev\'e et al.\ study cut sets that prevent a local state from being reached in an automata network~\cite{pauleve}. Critical observability in
+synchronising networks is already PSPACE-complete \cite[Theorem 5]{maso}.
+Classical planning results also distinguish the effects of limiting
+preconditions and updates \cite{bylander}. In our model wires prescribe the order of visits. Protection removes only a stop, and the first violation tests a single destination. These conditions
+matter to both the exact marker argument and the bipartition.
+
+The companion study \emph{When May a Marble Stop?} gives a directed
+label-cut characterisation for tables listing every global store.
+One cannot enumerate that graph in polynomial time here merely by
+observing that each turn is short. All definitions and arguments
+needed for the present classification follow below.
+
+\section{Observations and the decision problems}
+A site $j$ has a finite nonempty local state set $S_j$ and a list of
+inlets. A primitive visit reads the inlet and the local state, writes
+a local successor, and emits an output tag. A static wire takes this
+tag to one inlet or to the sole terminal $z$. We display rows using
+the wired destination. Such a row is implemented by giving that
+destination its own output tag. Merges are allowed. Only the visited
+site is updated. A store is a tuple in $\prod_j S_j$.
+Distinct public names $P$ designate distinct inlets. All other inlets
+are private. The terminal has an actual output representative.
+
+A call starts at any public inlet and follows these rules to $z$.
+We require completion in at most $h$ visits from every store. A second
+visit to the same site reads its updated state. Rows that cannot occur
+during a public call can be filled arbitrarily. For fixed $h$ the
+promise can itself be checked by enumerating local traces and testing
+consistency of repeated visits. No global state enumeration is assumed.
+
+\paragraph*{Two languages.}
+A letter is an ordered pair of public names or terminal marks.
+The strict semantics allows a completed call $(p,z)$ with its actual
+update, or an idle $(b,b)$ leaving the store unchanged at any public
+mark, including $z$. The ordinary semantics also allows any positive
+prefix ending at a public input $q$ and recording $(p,q)$ with the
+intermediate store. Between letters a new call can start anywhere.
+We accept every finite history, including the empty history. Protecting
+$q$ places a stateless identity before its old inlet and moves the
+public name to that identity. Old wires still end at the old inlet.
+Thus a mask $W$ removes precisely positive stops ending in $W$.
+The visit bound is measured before these optional extra identities.
+
+\begin{lemma}[Operational interpretation]\label{oper}
+These histories are the public ordinary tensor/quotient histories of
+the wrapped network with branchless wiring. The strict language from
+every store is the Kleene star of the completed and idle letters.
+\end{lemma}
+\begin{proof}
+Take the interleaving of locally legal site histories, including inert
+port stutters. Identify each output with its wire destination. A
+sequence of adjacent contractions $(a,b),(b,c)\mapsto(a,c)$ partitions
+the original events into consecutive composable blocks, and conversely
+each such block contracts to its endpoints. Inside a block erase the
+inert stutters. If anything remains, the unique next inlet and the
+site updates make it a primitive path. Otherwise its endpoints coincide
+and no state changes. Conversely, ordinary paths supply these blocks
+by listing their visits, using a port representative for an idle.
+Consecutive blocks use the retained store left by their predecessors.
+
+A leading identity can be erased from a positive block without changing
+an old store. Its output alone is private by injectivity and no wire
+returns to its inlet. Hence exactly the indicated stops are lost.
+Every strict letter is available in every store because all public
+calls finish at the same terminal. This proves the last assertion.
+\end{proof}
+
+Call a return from $p$ to a different input $q$ a \emph{cross-return}.
+Write $R_W$ for stores reachable from the initial tuple by completed
+calls and genuine self-returns ending outside $W$. Inert letters can
+be ignored.
+\begin{lemma}[First violation]\label{first}
+A mask is unsafe exactly when some store in $R_W$ admits a
+cross-return to an unprotected input.
+\end{lemma}
+\begin{proof}
+Take the first letter outside the strict alphabet of Lemma~\ref{oper}.
+Every earlier letter has a completed, idle or self-return witness.
+Conversely such a prefix followed by a cross-return is forbidden.
+A completed traversal is always allowed to pass an exposed inlet.
+\end{proof}
+
+\section{Binary sites and two visits}
+Rename the designated starting state of each site $0$ and the other
+state $1$. A one-state site can be padded with a duplicate that is
+never entered from the designated store. Let $s(p)$ be the site of
+$p$. A stop can occur only after the first visit, since the second
+must exit. Define $M_W(j)$ by the existence of a store in $R_W$ with
+bit $j$ set to one.
+
+\subsection{An exact graph of single-site reachability}
+Compute the following objects once, independently of the mask.
+\begin{itemize}
+\item $U$ contains each site left at one by some completed call from
+the all-zero store. Simulate the two visits in order.
+\item A \emph{seed} is a public $a$ whose first visit from local zero
+returns to $a$ and leaves its site at one. Write $A$ for the seeds.
+\item Draw $i\to j$ for $i\ne j$ if a public first visit at $i$ from
+one sends the marble to an inlet at $j$ whose row from zero writes
+one. That receiving row must exit by the all-store bound.
+\end{itemize}
+Write $\operatorname{cl}(T)$ for forward closure in this graph,
+including $T$.
+\begin{lemma}[Marker lemma]\label{marker}
+The exact set of marked sites is
+\[
+ \{j:M_W(j)\}=\operatorname{cl}(U)\ \cup\
+ \bigcup_{a\in A\setminus W}\operatorname{cl}(\{s(a)\}).
+\]
+\end{lemma}
+\begin{proof}
+Consider the first observation boundary at which site $j$ is one.
+A self-return that creates it is an open seed. If a completed call
+starts at a zero bit, it has the same effect on $j$ as at the
+all-zero store. For a first visit at $j$ this uses locality and, on
+a second visit there, the updated bit. A visit elsewhere cannot feed
+back a third time. For a second visit at $j$ its incoming bit is zero
+by choice of the boundary. Thus $j\in U$ in this case. The remaining
+possibility starts at a one bit at $i\ne j$ and sets $j$ on the second
+visit, giving the implication $i\to j$ with $i$ previously marked.
+Induction on the prefix gives containment in the right side.
+
+Conversely $U$ is witnessed by individual completed calls, and each
+open seed by its interrupted first visit. Given a witness for $i$ and
+an edge $i\to j$, inspect $j$ at the end of this witness. If it is
+already one we are done. Otherwise complete the inducing call and it
+becomes one. The call may destroy the witness bit at $i$. The claim
+only asks whether $j$ can be one. Induction on the implication path
+proves the reverse containment.
+\end{proof}
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[font=\small\sffamily]
+\node[box] (a) at (0,0) {seed $a$};
+\node[box] (i) at (3,0) {$i=1$};
+\node[box] (j) at (6,0) {$j=1$};
+\node[box] (q) at (9.5,0) {entrance $q$};
+\draw[line] (a) -- node[above,lab]{stop at $a$} (i);
+\draw[line] (i) -- node[above,lab]{complete $d$} (j);
+\draw[signal] (j) -- node[above,lab]{stop from $p$} (q);
+\draw[draw=deep!50] (0,-.65) -- (9.5,-.65);
+\node[lab] at (4.75,-1.08) {A witness may pass through $00\ \to\ 10\ \to\ 01$ without ever reaching $11$.};
+\end{tikzpicture}
+\caption{A clause with a remote cause. At $i$, $a$ toggles and returns
+only on zero. From one, $d$ clears $i$ and sends a private write of
+one to $j$. From one at $j$, $p$ returns to $q$, which always exits.
+All unspecified rows exit unchanged. The only constraint is to
+protect $a$ or $q$.}\label{fig:remote}
+\end{figure}
+
+\subsection{Why the clauses are bipartite}
+For each first visit from $p$ in bit $b$ leading to public $q\ne p$,
+make the following constraints.
+\begin{enumerate}
+\item If $b=0$, force $q$. If $b=1$ and $s(p)\in\operatorname{cl}(U)$,
+also force $q$.
+\item For $b=1$ and each seed $a$ with $s(p)$ reachable from $s(a)$,
+impose $a\in W$ or $q\in W$.
+\end{enumerate}
+Lemmas~\ref{first} and~\ref{marker} prove necessity and sufficiency.
+In particular a seed may lead to many clauses and an incoming target
+may depend on many seeds.
+
+\begin{lemma}[A seed as destination]\label{seed}
+If a cross-return can end at a seed $q$, every safe mask contains $q$.
+\end{lemma}
+\begin{proof}
+A first visit from a different site could be combined with an
+independent initial zero at the receiving site. The second visit
+would then return to $q$ and require a third visit. This contradicts
+the all-store bound. Thus the source and target are at the same site.
+Its zero state is initial and its one state is reachable by the seed
+itself if $q$ is open. Either source state of the cross-return is
+therefore available whenever $q$ is open.
+\end{proof}
+
+Collect the forced labels in $F$ and delete clauses incident to
+$F$. Every remaining pair joins a seed to a nonseed. Let $G$ be this
+bipartite graph.
+\begin{theorem}[Exact cover]\label{cover}
+A mask $W$ is safe if and only if $F\subseteq W$ and $W\setminus F$
+covers $G$. The minimum size is $|F|+\nu(G)$, where $\nu$ is maximum
+matching size. The graph and a minimum mask are computable in polynomial time.
+\end{theorem}
+\begin{proof}
+The equivalence follows from the constraints above and Lemma~\ref{seed}.
+Computing the table tests, graph closure and at most $|P|^2$ distinct
+pairs takes polynomial time. Find a maximum matching \cite{hk}.
+From unmatched left vertices follow unmatched edges to the right and
+matched edges to the left. Select the unreached left and reached right
+vertices. Every edge is covered, since a reached left vertex has all
+its neighbours reached. No unmatched right vertex is reached by
+maximality of the matching size. Each matched pair contributes exactly
+one selected endpoint and unmatched vertices contribute none. This
+is the usual proof of K\H{o}nig's equality. A cover must hit each of
+the disjoint matching edges, proving optimality.
+\end{proof}
+
+\begin{theorem}[Converse]\label{converse}
+Every finite bipartite graph is realised, up to irrelevant control
+inputs, by a binary two-visit network with the same feasible masks.
+\end{theorem}
+\begin{proof}
+Give each left vertex $a$ a site with input $a$. From zero it sets
+one and returns to $a$. From one it clears and exits. Each right
+vertex has an input $b$ at its own site which always exits. At $a$ add
+an input $p_{ab}$ for each right vertex. From one, if $ab$ is an edge,
+it sends the marble to $b$ without changing the bit. Otherwise it
+exits unchanged. These controls never receive a wire.
+Every second visit exits from every store. An uncovered edge gives
+$(a,a)(p_{ab},b)$. Conversely the only way to enable this cross-return
+from the all-zero start is to interrupt at $a$. This proves exactness.
+If both sides are empty, add a dummy site with an unused output to $z$. The selectors may give a site many ports. Fixed port counts will
+only be needed for the hardness constructions.
+\end{proof}
+\section{One more visit or one more state}
+\subsection{The source problem and the common interface}
+Take the zero-player switch/set-up line/set-down line problem of
+Ani et al.~\cite[Theorem 2.6]{ani}. Its deterministic instances can be
+written as programs on $n$ bits. Each bit $i$ has three instruction
+inlets. A read $R_i$ preserves the bit and chooses successor $D_{i,b}$
+according to its value $b$. A write $W_{i,b}$ sets the bit to $b$
+and has fixed successor $E_{i,b}$. Each successor is an instruction,
+a dead end or the goal. This is a direct description of the three
+inputs and four outputs of one source gadget. Follow the unique
+connecting wire from each output, recording arrival at the designated
+goal before any next instruction. An unconnected output is dead.
+The wiring can merge signals. There is no choice of instruction along
+the source run. An initial goal or dead end can be settled immediately,
+so it suffices to consider an initial instruction and initial memory.
+Winning means reaching the goal after finitely many instructions.
+The source hardness is the external theorem used here.
+
+In both constructions, the only wire that can reach a public input
+goes to a special entrance $g$ on its own site. That entrance always
+exits and changes nothing. Sending a successor means doing one of
+three things. For an instruction send the marble to a private
+\emph{load} inlet that activates its relay and exits. For a dead end
+exit directly. For the goal go to $g$, which exits on the next visit.
+We test the empty mask. A call beginning at $g$ exits harmlessly,
+whereas stopping on an internal arrival at $g$ gives a cross-return.
+
+A relay is pending when the corresponding instruction is due.
+All unspecified public actions exit without updating anything.
+In particular a player can waste turns, including by calling a relay
+out of order. Every site has its own public names. A tick or report
+at one site cannot directly start work at an arbitrary site.
+
+\subsection{Two states with at most three visits}
+Use one bit site and three relay sites per source bit, plus the goal
+site. A relay stores idle or pending. A bit site stores the memory
+value. Each relay has a public tick and a private load.
+Table~\ref{binarytable} lists all effective visits.
+\begin{table}[tb]
+\centering
+\caption{Binary construction. A private execution inlet on bit $i$
+is wired only from the corresponding relay. The last column gives
+the next position after this one primitive visit.}
+\label{binarytable}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Site & Inlet and guard & Local update & Destination\\
+\midrule
+Relay $a$ & load, either & pending & $z$\\
+Relay $a$ & tick, pending & idle & execute $a$ at its bit\\
+Bit $i$ & execute $R_i$, value $b$ & keep $b$ & send $D_{i,b}$\\
+Bit $i$ & execute $W_{i,b}$, either & set $b$ & send $E_{i,b}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{lemma}\label{hthree}
+The binary network takes at most three visits from every store and
+admits a cross-return from its encoded start exactly when the source
+wins.
+\end{lemma}
+\begin{proof}
+An active tick visits its relay, then the bit, then at most one
+receiving inlet, either a load or $g$. The latter two exit in any
+state. This proves the bound even with many simultaneously pending
+relays. Initially only the starting instruction is pending. From a
+store with a unique pending instruction, only its tick can progress.
+It clears the relay before executing the corresponding read or write.
+This order permits the instruction to reactivate itself. The result
+is the source memory and the new unique pending relay, or no relay
+on a dead end or goal. Only the goal offers a cross-return.
+Induction on the number of effective ticks proves both directions,
+including the case of an infinite source run with no goal.
+\end{proof}
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[font=\small\sffamily]
+\node[box] (a) at (0,0) {pending $R_i$};
+\node[box] (b) at (4,0) {bit $i$};
+\node[box] (c) at (8,0) {load next relay};
+\draw[line] (a)--node[lab,above]{execute read}(b);
+\draw[line] (b)--node[lab,above]{send branch}(c);
+\node[lab] at (-2.35,0) {one turn};
+\node[box] (d) at (0,-1.65) {pending $R_i$};
+\node[box] (e) at (4,-1.65) {test $T_{i,b}$};
+\node[box] (f) at (4,-3.1) {report $T_{i,b}$};
+\node[box] (g) at (8,-3.1) {load next relay};
+\draw[line] (d)--node[lab,above]{guess $b$}(e);
+\draw[signal,dashed] (e)--node[lab,right]{remember success}(f);
+\draw[line] (f)--node[lab,above]{send branch}(g);
+\node[lab] at (-2.35,-1.65) {first turn};
+\node[lab] at (-2.35,-3.1) {second turn};
+\end{tikzpicture}
+\caption{Two implementations of a read. Solid arrows are wires within
+a call. The dashed arrow is a retained test state across calls.
+An incorrect guess never enables a report.}\label{read}
+\end{figure}
+
+\subsection{Three states with at most two visits}
+The read in Figure~\ref{read} now spans two calls. Each bit $i$ has
+one reader relay, two test sites $T_{i,0},T_{i,1}$, and four writer
+relays $L_{i,b,r}$ with desired value $b$ and stage $r\in\{0,1\}$.
+At instruction boundaries, test $T_{i,r}$ is in state $1$ exactly
+when the memory value equals $r$. The third test state $2$ means
+that a true probe awaits a report. For relays, states $0,1,2$ mean
+idle, pending, done. Reader relays only need the first two.
+
+A load of $R_i$ sets the reader to pending. A load of $W_{i,b}$ sets
+$L_{i,b,0}$ to pending. Each such load exits, as does a load of the
+second writer. Table~\ref{ternarytable} gives the other rules. The
+set operation is delivered at a private input that writes the indicated
+value and exits. All omitted rows exit unchanged.
+\begin{table}[tb]
+\centering
+\caption{The two-visit simulation. A report and a guess are public.
+Probes and sets can be reached only by wires. Here $[b=r]$ is one
+when the two indices agree and zero otherwise.}
+\label{ternarytable}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Site & Inlet and state & New state & Destination\\
+\midrule
+Reader $i$ & guess $b$, 1 & 0 & probe $T_{i,b}$\\
+$T_{i,b}$ & probe, 1 & 2 & $z$\\
+$T_{i,b}$ & report, 2 & 1 & send $D_{i,b}$\\
+$L_{i,b,r}$ & tick, 1 & 2 & set $T_{i,r}$ to $[b=r]$\\
+$L_{i,b,0}$ & tick, 2 & 0 & load $L_{i,b,1}$\\
+$L_{i,b,1}$ & tick, 2 & 0 & send $E_{i,b}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{lemma}\label{dthree}
+The ternary network takes at most two visits from every store and
+admits a cross-return from its encoded start exactly when the source
+wins.
+\end{lemma}
+\begin{proof}
+Every wire from an effective public action goes directly to a
+terminal, a private receiving inlet that exits, or $g$ which exits.
+This proves the all-store bound.
+
+At an instruction boundary exactly one relay is pending, no writer
+is done and no test is awaiting a report. The tests encode the memory.
+For a read, a public guess consumes the pending relay. The false
+test stays zero, so a wrong guess leaves every action inert forever.
+The true test changes from one to two, enabling just its report.
+That report restores one and sends the correct read branch.
+For a write, the first active tick sets test zero to the appropriate
+truth value and leaves the writer done. Its next tick loads the second
+writer and clears the first. Two further ticks update test one and
+send the successor. Although the tests can temporarily disagree with
+the complementary encoding, no reader can act during this interval.
+
+At each intermediate stage only the indicated action can progress,
+apart from the two guesses at a pending read. Thus a finite run to
+$g$ parses into complete simulated instructions interspersed with
+inert calls, since no such run can have used a wrong guess. Conversely
+correct guesses and the indicated ticks implement every finite
+winning run. This proves the equivalence.
+\end{proof}
+
+\paragraph*{An example with a write.}
+Take a single zero bit. Let $W_{1,1}$ lead to $R_1$, whose one branch
+reaches the goal and whose zero branch is dead. In the binary network
+two active ticks suffice. In the ternary network the two test values
+start at $(1,0)$. The four writer ticks leave them successively at
+$(0,0),(0,0),(0,1),(0,1)$. Only now can the reader consume a guess.
+Guessing one yields $(0,2)$. A report restores $(0,1)$ and offers
+the forbidden letter $(\mathrm{report}_{1,1},g)$. Guessing zero
+leaves $(0,1)$ with no active work. The rejecting choice cannot turn a
+losing source instance into a win.
+
+\section{Complexity and representation}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Theorem~\ref{cover} gives the positive case. Lemmas~\ref{hthree}
+and~\ref{dthree} reduce winning to unsafety at the empty mask.
+Taking complements gives hardness of safety because deterministic
+polynomial space is closed under complement. At budget zero the only
+candidate is the empty mask, so this proves budget hardness too.
+In these particular hard families protecting $g$ alone always works.
+The hard question is whether the minimum is zero or one.
+
+The two constructions use $4n+1$ and $7n+1$ sites, respectively,
+with a linear number of ports and wires. Addresses require logarithmic
+bits. The local tables are fixed by role. For example the binary
+memory site has three private inputs, two branch outputs and two
+write outputs. The ternary tests have probe, report and two set
+inputs. A writer has a load and a tick. Separate the two stages by
+their fixed wiring. The gate for $g$ exits immediately. The program
+enters through successor wires and initial states only.
+Global port names used to describe the tables may be replaced by
+role-local names at each site. Preserve each wired destination under
+this relabelling. Induction on visits gives the same locations and
+stores up to those names. This establishes the fixed-library claim.
+
+For membership let $M=\prod_j |S_j|$. A witness for
+Lemma~\ref{first} needs at most $M-1$ steps to reach a source store
+and one final cross-return. Delete cycles in a shortest prefix.
+Store a tuple, a counter of $O(\log(M+1))$ bits and a current
+call position. Guess successive inputs and permitted prefixes,
+simulating each in polynomial space. Savitch's theorem
+\cite{savitch} gives deterministic polynomial space, also for the
+complement. One can enumerate masks within budget reusing this space.
+
+With $h=1$ there is no positive stop. With $d=1$ there is a single
+store, so the following uniform argument suffices. From all starts
+exactly the targets of possible cross-returns must be protected by
+Lemma~\ref{first}. For each public start explore all consistent
+prefixes of at most $h$ visits. On first encountering a site choose
+any listed initial state, then remember its updates on revisits.
+Each consistent partial assignment extends to a global store. Conversely
+every real prefix occurs in this enumeration. At fixed $h$ the number
+of branches per input is bounded by the largest local state count
+raised to $h$. This gives a polynomial-time least mask.
+\end{proof}
+
+\paragraph*{Why the quantifiers matter.}
+With only a reachable-store visit guarantee the independent zero used
+in Lemma~\ref{seed} would require justification. With multiple terminals
+a changed bit might first be detectable by a different completed output,
+even without a cross-return. Neither extension follows from the
+classification. An interesting next problem is to describe the
+two-terminal, two-state, two-visit case.
+
+\section{Verification and reproducibility}
+The Lean 4.24.0 proofs use the ordinary quotient of literal networks.
+The following declarations are in \texttt{PriorArt.ShortCalls} unless
+otherwise indicated.
+\begin{itemize}\raggedright
+\item \texttt{Calls.safe\_iff} proves the first-violation criterion.
+\texttt{Binary.marker\_iff}, \texttt{Binary.bipartite} and
+\texttt{Binary.quotient\_iff\_cover} prove the marker, partition and
+cover claims. \texttt{PriorArt.BipartiteRealization.quotient\_realizes}
+proves the converse.
+\item \texttt{Binary.matching\_optimal} checks a minimum mask given
+a cover and a matching of equal size. \texttt{Uniform.quotient\_iff\_cross}
+proves the all-store criterion for total one-terminal networks.
+\item \texttt{Program.Wins} specifies finite acceptance.
+\texttt{ThreeVisits} and \texttt{ThreeStates} each prove
+\texttt{realizes}, \texttt{simulation} and
+\texttt{quotient\_iff\_not\_wins}. The arbitrary scheduler and wrong
+guesses are included. The visit proofs quantify over all stores.
+\end{itemize}
+The complexity bounds, construction of the matching, encoding sizes, restriction
+to role-local ports, uniform enumeration and the external hardness
+result are mathematical arguments in this paper. In the artifact
+directory \texttt{prior-art}, run \texttt{python3 verify\_integrity.py}
+and \texttt{python3 protection-experiments/run.py}. The latter includes
+32,352 small binary networks, 1,500 generated networks, an alternative
+realisation of all 512 bipartite graphs on two sets of size three, and
+10,500 simulations over 5,250 initialised source instances. These are
+finite cross-checks. The small exhaustive class contained no residual
+pairs and the generated sample had six networks with pairs. The 512
+structured cases therefore test an essential part of the algorithm.
+The replay notes describe the executable variants.
+\input{references.tex}
+\end{document}

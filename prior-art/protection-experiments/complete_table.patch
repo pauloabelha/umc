@@ -1,0 +1,21 @@
+--- a/prior-art/label-cut/reviewer_replay.py
++++ b/prior-art/label-cut/reviewer_replay.py
+@@ -30,15 +30,15 @@
+             ready, paused = 2*i, 2*i+1
+             nxt = 2*ids[(j+1) % len(ids)]
+             delta[ready] = [(OUT, ready)]*k
++            delta[paused] = [(OUT, paused)]*k
++            delta[paused][p] = (OUT, ready)
++            delta[paused][c] = (OUT, head(v))
+             if v == target:
+                 delta[ready][c] = (p, ready)
+                 delta[ready][p] = (OUT, nxt)
+             else:
+                 delta[ready][c] = (OUT, nxt)
+                 delta[ready][p] = (p, paused)
+-                delta[paused] = [(OUT, paused)]*k
+-                delta[paused][p] = (OUT, ready)
+-                delta[paused][c] = (OUT, head(v))
+     return head(source), delta
+ 
+ def blocks(delta, mask):

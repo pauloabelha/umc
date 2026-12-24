@@ -1,0 +1,5 @@
+Exhaustive binary: 32,352 networks, 129,408 masks, 0 networks with residual pairs, maximum matching 0
+Generated binary (seed 239017): 1,500 networks, 320,904 masks, 6 networks with residual pairs, maximum matching 1
+Binary bipartite: 512 graphs, 32,768 projected masks
+Ternary vertex cover: 1,528 oriented graphs, 36,470 projected masks
+All comparisons agree.

@@ -1,0 +1,81 @@
+\section{How long can failure stay hidden?}\label{sec:length}
+
+\begin{theorem}[Sharp terminating bound]\label{thm:length}
+Suppose all original public calls terminate. With $N$ stores and $q$
+distinct strict languages, an insufficient mask has a separating
+word of length at most $N+q-1$. Before free-edge elimination one
+needs only $N+1$ graph vertices. Consequently the worst case is $N$ for one terminal and at most $2N-1$ in general. The bound is attained for every
+$1\le q\le N$ by tables with two inputs and at most two visits.
+\end{theorem}
+\begin{proof}
+Two different strict languages are incomparable under inclusion.
+Indeed, follow the same chosen inputs on both sides, ignoring idle
+letters. At the first unequal output either side can exhibit a word
+the other rejects. Totality is essential here.
+
+Partition stores by agreement on strict words of length at most $j$.
+At $j=0$ there is one class. The partition at $j+1$ is determined by
+the available letters and the $j$-classes of their successors.
+One stationary round therefore implies stability. After at most $q-1$
+proper refinements all languages have been separated. The first-output
+argument works in either direction within that length. This is the
+classical refinement method of Moore~\cite[Theorems 6--7]{moore},
+whose comparison bound for two $N$-state machines is $2N-1$ under
+his observation convention.
+
+For each actual step $s\xrightarrow{\alpha}t$ compare $L_D(t)$ with
+$\alpha^{-1}L_D(s)$. If equal, keep the edge to $t$. Otherwise send it
+to $\bot$, retaining its original tag. Strict edges always pass.
+Along kept edges the strict residual after the prefix is exactly
+the strict language of the current actual store, by induction.
+Thus a separating path must encounter a redirected edge. Conversely,
+at such an edge the letter fails immediately or a strict continuation
+of length at most $q-1$ separates in the required direction.
+A simple path to the sink uses at most $N$ edges. This proves
+the upper bound and the smaller cut construction.
+
+For sharpness, number stores $0,\ldots,N-1$, starting at $N-1$.
+First take $q>1$. Input $x$ decrements the store, wrapping zero to
+$q-1$. It emits $y$ at stores congruent to $1$ modulo $q$, and $z$
+elsewhere. Input $p$ exits at $z$ resetting to $N-1$, except that at
+zero it first returns to $p$ with store $q-1$. The next $p$ visit
+exits and resets. Residues are exactly the strict classes, since the
+position of the next $y$ distinguishes their phases.
+
+Leave all entrances open. The first effective stop needs at least
+$N-1$ ticks to reach zero, then one $(p,p)$. The actual and strict
+stores are now $q-1$ and zero. The next $q-2$ ticks agree, and the
+following tick yields $y$ only on the actual side. No earlier stop
+is possible during these ticks, and completing $p$ resynchronises the
+stores. This proves both bounds. For $q=1$ let $x$ wrap to $N-1$ and
+always emit $z$. At zero let $p$ return to $x$ at zero, so completing
+it still resets. This cross-input stop first occurs on letter $N$.
+\end{proof}
+
+Quadratic delays in a product of two automata are classical.
+Ang and Shallit~\cite{ang} attain $mn-1$ for intersection of two
+regular languages. Here both runs must arise from one literal table,
+starting together, and only failure in one direction counts.
+
+\begin{theorem}[Divergent calls]\label{thm:quad}
+For $n\ge2$ there is a one-terminal, two-input table with $N=2n+1$
+stores and all primitive rows defined whose shortest separating word
+has length $n^2+1$. Thus the general quadratic bound is tight in order.
+\end{theorem}
+\begin{proof}
+Input $x$ advances around either of two disjoint cycles
+$B_0,\ldots,B_{n-1}$ and $A_0,\ldots,A_n$, always exiting at $z$.
+Start at $B_0$. A completed $p$ exits at $z$ and resets to $B_0$.
+It is enabled everywhere on $B$ except $B_{n-1}$ and only at $A_0$
+on $A$. A disabled $p$ returns to itself forever without changing
+store. At $B_0$, $p$ first returns to $p$ at $A_0$. All other enabled
+rows exit directly.
+
+Only stopping on this last kind of return can separate the stores.
+After it the actual run is at $A_0$ and the strict run remains at
+$B_0$. A successful common $p$ resets both. Inert moves and stops in
+a disabled loop do nothing. A failure therefore needs a number $j$
+of ticks with $j\equiv0\pmod{n+1}$ and $j\equiv-1\pmod n$.
+The least is $(n-1)(n+1)=n^2-1$. The initial stop and the final
+$(p,z)$ give precisely $n^2+1$ letters.
+\end{proof}

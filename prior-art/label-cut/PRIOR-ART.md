@@ -1,67 +1,51 @@
-# Selective entrance protection and directed label cut: literature positioning
+# Entrance protection in the literature
 
-The supplied independent review of the 39b729c manuscript proposes a
-word-endpoint correction and a two-way directed minimum label s–t cut
-equivalence. Its companion code was materialized exactly and independently
-replayed: 32,768 table-mask-start triples and 127,884 graph-mask pairs,
-all passing. These are finite checks, not a proof or priority claim.
+Research notes for [When May a Marble Stop?](../fun-label-cut-edition/FUN.pdf) and [How Much Can Two Visits Compute?](../short-call-edition/SHORT-CALLS.pdf), 23 December 2026. The [proof map](README.md) and [finite checks](../protection-experiments/README.md) give a different kind of evidence.
 
-## Closest established ideas
+## Assessment
 
-- [Zhang, Tang, Zhao, Cai, Li, *Approximation and Hardness Results for
-  Label Cut and Related Problems* (2011)](https://pages.cs.wisc.edu/~jyc/papers/label-cut.pdf),
-  §1: directed or undirected graphs with repeated edge labels, minimum
-  selected-label cost separating source from sink, and interpretation
-  as an implicit hitting set over paths. This is the known optimization
-  problem. We do not claim to discover it. See also
-  [Zhang and Tang (2019)](https://arxiv.org/abs/1908.11491) and
-  [Zhang (2020)](https://arxiv.org/abs/2011.06204) for later complexity and
-  approximation work. Costs transfer only under the exact reduction's
-  declared representation.
-- [Rohloff, Khuller, Kortsarz, *Approximating the Minimal Sensor Selection
-  for Supervisory Control* (2006)](https://sites.rutgers.edu/guy-kortsarz/wp-content/uploads/sites/855/2022/07/Approximating-the-Minimal-Sensor-Selection-for-Supervisory-Control.pdf),
-  §§4.1–4.2, Theorem 2: a bidirectional conversion between colored
-  directed cuts and sensor selection for observability of discrete-event
-  supervisory specifications. In one direction observability makes
-  previously ambiguous transitions distinguishable; in the other, a
-  product construction detects control conflicts. This is a particularly
-  important precedent for **optimization of an automata interface via
-  label cuts**. It is not our operation (moving selected public entrances
-  away from feedback junctions while preserving every completed call);
-  it invalidates any claim that the abstract reduction pattern is new.
-  The concluding discussion also distinguishes a minimum unique
-  controllable-event set for a specified language from harder sublanguage
-  selection. Compare the quantifiers carefully; do not identify the
-  two results.
-- [Zhu and Yang, *Label Cuts in Layered Automata: Short Explanations for
-  the Regular Constraint* (2026)](https://arxiv.org/abs/2610.00121), abstract
-  and Theorem 1: finite layered-automaton explanation labels remove all
-  transitions with that position/value pair; minimum explanations
-  are label cuts. This is another exact automaton/label-cut interpretation,
-  but for bounded words and disequality literals rather than indefinitely
-  repeatable gadget calls and selective entrance wrapping.
-- Chung et al., *Gadgets and Gizmos*, arXiv:2612.10147v1 §6.2, suggest
-  diode protection for I/O gadgets; their ordinary traversal-language
-  contraction is the exact model studied here. Bosboom's thesis §2.3.2
-  already implements forced continuation by hiding joined locations.
-  Our question is about a designated boundary and the minimum selected
-  protection set, not inventing diode protection, recursive
-  composition, residual languages or finite product reachability.
+The closest precedents already contain the diode suggestion, two-way reductions between sensor selection and coloured cuts, the state-refinement bound and the deterministic PSPACE-hard source machine. The research claims concern what survives the constraints of this particular interface. These constraints include a fixed wire per output, an arbitrary public start for every new turn, harmless inert letters, a protection that changes only permissible stops, and in the most restricted cases a global bound on visits from **every** store.
 
-## Candidate contribution and claim restrictions
+| Result | Closest established technique | Claim supported by the present proofs |
+|---|---|---|
+| 1. Directed cut under full reset | Sensor selection via coloured cuts, graph closure, path hitting | Every labelled graph has a literal one-site table with at most two visits and one constant completed output **and final store**. The feasibility predicate holds on every mask after projection. |
+| 2. One retained bit and two-letter failures | Stars and Vertex Cover as path-hitting problems | One bit suffices for an arbitrarily large gap between the two starting conventions. General cover instances use a growing store set. Every failing mask there has shortest evidence of length two. |
+| 3. Locally specified networks | Local reachability cuts, planning and zero-player gadget reachability | Exact unary propagation and the seed restriction force a bipartite cover at two states and two visits. One additional state or visit permits PSPACE-hardness with fixed local roles, even at zero budget. |
+| 4. Shortest evidence | Moore refinement, automata products and modular counters | The reduced cut graph has one node per actual store and one sink when calls terminate. Two-input, two-visit tables attain every $N+q-1$. A single table with divergent calls gives one-sided distance $n^2+1$ on $2n+1$ stores. |
 
-The relevant result is the literal gadget realization: optimum-preserving
-correspondence with directed label cut, even for a growing explicitly
-tabulated deterministic one-site core, a single terminal, every original
-call completed in at most two visits, and identical completed-call
-languages from every store. The uniform-vs-fixed-start distinction
-does not require any difference in those strict languages. A lower
-bound using a growing state/port table is not a fixed toy-kit primitive
-hardness theorem, a physical cost bound or a result about arbitrary
-rewiring. The proof of the reduction must be anchored in the actual
-ordinary quotient and wrapper. The polynomial-size/algorithm proof
-is stated separately from the Lean semantic bridge unless formalized.
+The search found no earlier statement combining the exact restrictions in a row. This is a scoped assessment of the sources below. Priority remains open, especially for equivalent formulations in discrete-event control and compositional verification.
 
-A focused primary-source search found the preceding relevant, closely
-related ideas, but not the precise two-visit gadget realization.
-This is not an exhaustive priority survey or acceptance prediction.
+## Where may a traversal end?
+
+- [Demaine, Grosof, Lynch and Rudoy, FUN 2018](https://doi.org/10.4230/LIPIcs.FUN.2018.18) develop complexity questions for motion planning through simple gadgets. [Ani, Demaine, Hendrickson and Lynch, TCS 2023](https://erikdemaine.org/papers/GadgetsIO_TCS/paper.pdf) study input/output gadgets and their computational power. A claim about language equality for independently restarted turns needs its own semantics.
+- [Bosboom, MIT thesis, 2020](https://erikdemaine.org/theses/jbosboom.pdf), §2.3.2, specifies the *connect* operation. A newly connected pair is hidden and the agent continues immediately across the connection. This anticipates compulsory continuation. In our problem the chosen entrance remains directly callable, even though old feedback cannot reach its new public mark.
+- [Hendrickson, MIT thesis, 2021](https://erikdemaine.org/theses/dhendricksonM.pdf) and [Chung et al., Gadgets and Gizmos, v1](https://arxiv.org/abs/2612.10147v1) develop histories and composition. In [§6.2](https://arxiv.org/pdf/2612.10147) Chung et al. explicitly discuss how input/output gadgets fit the model and suggest one-way protection. The present bridge specialises to branchless wiring, injective marks and represented terminal ports. It leaves general simulation questions outside its scope.
+- [Bickford's account of the G4G11 marble runs](https://nbickford.wordpress.com/2014/03/25/images-from-marble-runs-and-turing-machines/) and [Pitt's Turing Tumble paper](https://doi.org/10.1016/j.tcs.2023.113734) motivate retained switches and restoration. The archived circuit certificates examine particular ideal local protocols. The mechanics, energy supply and complete machines require separate evidence.
+
+## Coloured cuts and interface selection
+
+1. [Yoo and Lafortune, IEEE TAC 2002](https://doi.org/10.1109/TAC.2002.802762) prove NP-completeness for sensor selection problems involving diagnosability, normality and observability. Optimising an interface over finite automata has a substantial prior history.
+2. The most direct comparison is [Rohloff, Khuller and Kortsarz, 2006, author manuscript](https://sites.rutgers.edu/guy-kortsarz/wp-content/uploads/sites/855/2022/07/Approximating-the-Minimal-Sensor-Selection-for-Supervisory-Control.pdf), §§4.1–4.2. Theorem 2 encodes a coloured graph as a sensor problem. Lemma 1 and Theorem 3 relate a product automaton and its conflicting state to removing edges. Theorem 4 gives the coloured directed cut after handling uncuttable transitions. Even the bidirectionality and setwise correspondence have a precedent. Here a selected name removes a *real stop* while preserving completed calls, the inert self-loop and the possibility of starting at that name. A reset also rules out using a completed call to store the current graph vertex. The two-open-colour construction is what resolves this extra constraint.
+3. [Zhang, Cai, Tang and Zhao, Journal of Combinatorial Optimization 2011](https://doi.org/10.1007/s10878-009-9222-0) treats minimum label cut. The [related preprint](https://pages.cs.wisc.edu/~jyc/papers/label-cut.pdf) has a different author list. The family of source–target paths gives an implicit hitting set. [Zhang and Fu, TCS 2016](https://doi.org/10.1016/j.tcs.2016.08.006) examine maximum path length and label frequency. Encoding Vertex Cover by two-edge paths is elementary. A two-letter failure here additionally has to be a pair of legal interrupted traversals in an otherwise constant-reset table.
+4. [Zhu and Yang, 2026](https://arxiv.org/abs/2610.00121), Theorem 1, connect explanations for a regular constraint to labelled cuts in a layered unfolding. Their labels correspond to position/value choices. A public input in our model can recur at arbitrarily many positions of an unbounded history.
+5. [Abdulla et al., TACAS 2012](https://www.ida.liu.se/labs/eslab/publications/pap/db/ahmre_TACAS12.pdf) study placement of fences under TSO using counterexamples. Both problems ask which interventions exclude behaviours. The transition semantics of a fence involve memory order. Here protection deletes fixed sets of endpoint-labelled permissions, yielding a single graph independent of the mask.
+
+## The network boundary
+
+- [Paulevé, Andrieux and Koeppl, CAV 2013](https://arxiv.org/abs/1302.3365) compute cut sets for reachability of a local state in automata networks by under-approximation. Their intervention disables local states. Our intervention removes a stopping permission and preserves the completed call traversing that state. At two binary visits, testing one destination needs just one reachable source bit. Its witness need never be compatible with a second bit's witness.
+- [Bylander, Artificial Intelligence 1994](https://ai.dmi.unibas.ch/_files/teaching/hs20/po/misc/bylander-aij1994.pdf) classifies STRIPS planning fragments by preconditions and effects. Counting tested or written variables alone loses the order of visits, the static destination chosen before the second visit, and the single-bit existential test. A goal that requires simultaneous facts breaks the argument that an already set bit suffices.
+- [Masopust, Critical Observability for Automata and Petri Nets](https://users.math.cas.cz/~masopust/pubs/Preprint/critical_obs.pdf), Theorem 5, gives PSPACE-completeness for networks of NFAs, including binary restrictions. Those networks synchronise on events and compare critical with noncritical hypotheses. This differs from the sequential visit rule. Likewise [immediate observation Petri nets](https://arxiv.org/abs/1902.03025) study different update rules and initial markings.
+- [Ani et al., journal version](https://erikdemaine.org/papers/GadgetsIO_TCS/paper.pdf), Theorem 2.6, supplies PSPACE-hard zero-player reachability for a nondestructive switch with two set lines. In the earlier [WALCOM version](https://erikdemaine.org/papers/GadgetsIO_WALCOM2022/paper.pdf) the corresponding result is Theorem 2. Use the journal numbering in the manuscripts. Their bounded-gadget result, Theorem 2.3, limits lifetime changes of state. The present bound restarts on each call. The constructions supply the missing short-call simulation, including private loads and resistance to arbitrary public scheduling.
+- [Hopcroft and Karp, 1973](https://doi.org/10.1137/0202019) supply a polynomial maximum matching algorithm. The paper gives the alternating-path proof of the equal-size cover. Lean certifies a proposed mask given such a cover and matching. [Savitch, 1970](https://doi.org/10.1016/S0022-0000(70)80006-X) supplies the polynomial-space simulation used in the upper bound.
+
+## Why shortest failure is a separate question
+
+[Moore, 1956](https://www.cs.cmu.edu/~cdm/resources/Moore1956-gedanken-experiments.pdf), Theorems 6–7, gives the classical refinement argument and a $2n-1$ comparison bound via disjoint union under his experiment convention. Refinement after merging strictly equivalent states is the right baseline. A terminating deterministic call makes unequal strict languages incomparable, because the first different output produces witnesses in both directions. This justifies replacing a monitor pair by one actual store until the first incompatible step. The additional issue is sharpness while the two readings originate in the same gadget, with a legal stop and identical completed semantics.
+
+[Ang and Shallit, 2009](https://arxiv.org/abs/0910.1528) attain $mn-1$ for the shortest word in the intersection of languages of state complexities $m,n$. Product growth and cycle arithmetic are established techniques. Our divergent example compares an interrupted execution with its own strict reading. A strict completion missing from the actual run cannot by itself refute inclusion. The construction delays the first discrepancy in the permitted direction and proves the exact distance for that family. The optimal leading constant for all such tables is left open.
+
+## Search scope and limitations
+
+Searched journal records, author PDFs, theses, arXiv and conference versions using combinations of *gadget connect*, *input/output diode*, *sensor selection*, *coloured s–t cut*, *label frequency*, *regular constraint explanations*, *cut sets for local reachability*, *bounded gadgets*, *Boolean planning*, *critical observability*, *distinguishing experiments*, *shortest DFA intersection* and *partial Mealy inclusion*. Checked the original theorem statements for the closest reductions and bounds. Bibliographic and abstract records were used for broader comparisons. Differences in terminology, inaccessible full texts and work without searchable preprints can hide earlier results.
+
+All graph costs here count labels. Size-dependent approximation ratios must be translated using the actual increase in instance size. The explicit-table NP result does not classify a network given only by its local pieces. The fixed-library hardness result concerns arbitrary finite wirings of ideal components, with no claim about a particular toy catalogue or geometry.

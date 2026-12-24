@@ -1,0 +1,5 @@
+Word criterion: 32,768 table-mask-start triples. All checks passed.
+4 vertices, 2 colours: 19,683 graphs, 78,732 masks across graphs
+3 vertices, 2 colours: 4,096 graphs, 16,384 masks across graphs
+3 vertices, 3 colours: 4,096 graphs, 32,768 masks across graphs
+27,875 graph instances, 127,884 graph-mask pairs. All checks passed.

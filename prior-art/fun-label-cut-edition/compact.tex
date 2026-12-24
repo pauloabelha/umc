@@ -1,0 +1,206 @@
+\section{A smaller table when completed calls may change the store}
+\label{sec:reverse}
+
+If only the completed language must be constant, completed calls can
+move a cursor. The following alternative needs only two stores per
+edge plus one. Its only observable error
+will be an interrupted cross-input traversal on an edge entering
+the target of the original graph.
+
+Let $G=(V,F)$ be a directed labelled multigraph with distinct
+source $s$ and target $t$, and labels $P$. Delete all edges
+leaving $t$: reaching $t$ already establishes a path.
+Choose a cyclic ordering of outgoing edges at every vertex.
+For an edge $e=(u,p,v)$, let $\operatorname{next}(e)$ be the next
+edge in that ordering at $u$. Choose a control input $c(p)$
+different from $p$. If necessary add unused labels to reach
+two, and choose any distinct control for every label. The extra
+labels are used only as controls, never as feedback destinations.
+
+Construct one site with one originally public input for each
+label, one terminal $z$, and one output tag wired back to each
+input or to $z$. The wire depends only on the output tag.
+There are two stores $A_e,B_e$ per edge, called ready and paused,
+and a dead store $\dagger$. Write $\operatorname{first}(u)$ for the
+ready store of the first outgoing edge of $u$, or $\dagger$ if
+there is no such edge. The initial retained store is
+$\operatorname{first}(s)$. Table~\ref{tab:reverse} defines the
+complete transition function. The notation $[x,q]$ means
+emit the literal output tag wired to $x$ and update the retained
+store to $q$.
+
+\begin{table}[htb]
+\centering
+\caption{Complete table of the one-site encoding, with
+$p$ the colour of edge $e=(u,p,v)$ and $c=c(p)\ne p$.
+At any paused store use the two paused rows, including
+the unused paused stores of target edges. Every unlisted
+row exits at $z$ with no store change.}
+\label{tab:reverse}
+\begin{tabular}{llll}
+\toprule
+Condition & Store & Input & Destination and new store\\
+\midrule
+$v\ne t$ & $A_e$ & $c$ & $[z,A_{\operatorname{next}(e)}]$\\
+$v\ne t$ & $A_e$ & $p$ & $[p,B_e]$\\
+\midrule
+any edge & $B_e$ & $p$ & $[z,A_e]$\\
+any edge & $B_e$ & $c$ & $[z,\operatorname{first}(v)]$\\
+\midrule
+$v=t$ & $A_e$ & $c$ & $[p,A_e]$\\
+$v=t$ & $A_e$ & $p$ & $[z,A_{\operatorname{next}(e)}]$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Every original call from every store exits at $z$ in at most
+two visits. There are exactly two feedback cases: a visit to
+$p$ at a nontarget ready store sets $B_e$, and the subsequent
+visit at $p$ restores $A_e$ and exits; a visit to $c$ at a
+target ready store returns to $p$ without changing $A_e$, and
+the next visit at $p$ cycles to the next ready store and exits.
+Every other call exits after one visit. A wrapped complete call
+takes at most three visits, including its possible leading
+identity.
+
+There is no special computation in the exit. The only
+positive blocks ending at an exposed input are the single
+feedback visits just described. Since all inputs always complete
+at the sole terminal, the strict language from \emph{every}
+store is exactly the set of words whose letters are inert
+public loops or input-to-$z$ pairs. It does not distinguish
+retained stores.
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=.98\linewidth]{figures/protocol.pdf}
+\caption{The two types of graph edge realized by the table.
+For an internal edge of colour $p$, interruption at $p$ exposes
+$B_e$ and a subsequent call at $c$ advances to $v$; a completed
+$p$ call restores $A_e$. At a target edge, the exposed return
+from $c$ to $p$ is already a forbidden letter. If $p$ is
+protected, both marked interruptions disappear, without changing
+the complete calls.}
+\label{fig:protocol}
+\end{figure}
+
+\begin{theorem}[Reverse label-cut reduction]
+\label{thm:reverse}
+For every directed label-cut graph and every mask $W$ on
+its labels (with any padded labels), the constructed gadget's
+selective ordinary quotient agrees with its original strict
+language from $\operatorname{first}(s)$ if and only if
+$W\cap P$ cuts $s$ from $t$. The construction is polynomial
+in the graph's explicit representation and preserves the
+minimum cardinality. The promised properties above hold
+from every retained store.
+\end{theorem}
+\begin{proof}
+Consider the ready stores of a vertex $u$. One can cycle through
+all of them by completed calls: for a nontarget edge use $c$;
+for a target edge use $p$. This does not require any unprotected
+input because these are completed calls. For a nontarget edge
+$e=(u,p,v)$ with $p\notin W$, start at $A_e$, stop at its
+genuine $p$ return to expose $B_e$, and call $c$ to reach
+$\operatorname{first}(v)$. For a target edge of unprotected
+colour $p$, start at $A_e$ and stop on the return from $c$
+to $p$. The last letter $(c,p)$ is not a strict letter,
+since $c\ne p$ and $p$ is an input.
+Thus any surviving $s$--$t$ graph path gives an ordinary
+execution with a forbidden letter, by selecting its successive
+edges in the ready cycles. A path can first be truncated
+at its first visit to $t$.
+
+For the converse, maintain the invariant that the current
+store is dead, or a ready state of a graph-reachable vertex,
+or a paused state of a nontarget edge with graph-reachable
+tail and unprotected colour. It holds at the initial store.
+Examine the complete calls and single positive interruptions
+of the table. At a ready state, complete calls wait or cycle
+locally; an interruption of a nontarget edge may enter its
+paused state only with unprotected colour. At a paused state
+a complete call waits, restores the edge's ready state, or
+advances to the destination, which is graph-reachable because
+the corresponding edge is unprotected. At dead every call
+leaves the store unchanged. Inert loops do not change stores.
+The sole possible non-strict letter is a stopped target return
+$(c,p)$, requiring a reachable tail and unprotected colour.
+If the surviving graph has no path to $t$, that combination is
+impossible. Every ordinary word is then a sequence of strict
+letters, and every such sequence is strict-legal because the
+strict language is identical from all stores. Equation (3)
+and Theorem~\ref{thm:bridge} transfer these two statements
+to the actual selectively wrapped quotient.
+
+There are at most $2|F|+1$ stores and $|P|+2$ input labels
+(including padding). Output tags are the input labels plus $z$;
+all literal wire settings and table rows are polynomial in
+the input graph size. No padded label is a feedback destination,
+so protecting one cannot improve the condition. Hence every
+graph cut gives a sufficient mask of the same size, and any
+sufficient mask restricts to a graph cut of no larger size.
+The minima coincide.
+\end{proof}
+
+Theorems~\ref{thm:forward} and~\ref{thm:reverse} give the
+optimum-preserving polynomial equivalence. They do not identify
+the number of mechanical parts needed to realize a growing
+transition table.
+
+
+\paragraph*{Reading the table.}
+In Figure~\ref{fig:gap} take $k=2$, order the target edges $b_1,b_2$,
+and choose $c(a)=b_1$ and $c(b_i)=a$. Name each edge by its colour.
+The following four rows give a complete failing play.
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+Store & Input & Primitive result & Observed letter\\
+\midrule
+$A_a$ & $a$ & $[a,B_a]$ & $(a,a)$\\
+$B_a$ & $b_1$ & $[z,A_{b_1}]$ & $(b_1,z)$\\
+$A_{b_1}$ & $b_1$ & $[z,A_{b_2}]$ & $(b_1,z)$\\
+$A_{b_2}$ & $a$ & $[b_2,A_{b_2}]$ & $(a,b_2)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Protecting $a$ leaves the idle $(a,a)$ available but prevents entry
+to $B_a$. Protecting $b_2$ alone still permits stopping at $b_1$
+by omitting the third row and calling $a$ at $A_{b_1}$.
+The reverse construction yields a particularly simple uniform
+criterion: the uniformly sufficient masks are exactly the masks
+containing every distinct colour of edges entering $t$.
+Necessity follows by taking $A_e$ of a target edge as the initial
+store and stopping at the cross-input return $(c,p)$.
+Sufficiency follows because these are all the forbidden letters
+of the table, regardless of starting store; every other ordinary
+letter is strictly allowed. This argument does not require
+the store to be reachable from the designated fixed start.
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=.88\linewidth]{figures/gap.pdf}
+\caption{One upstream label $a$ controls access to $k$ distinct
+target colours $b_1,\ldots,b_k$ on parallel edges. Fixed-start
+protection can select $a$ alone, whereas uniform protection must
+select all $b_i$. Both masks refer to the exact same gadget table.}
+\label{fig:gap}
+\end{figure}
+
+\begin{corollary}[Unbounded quantifier gap]
+\label{cor:gap}
+For every integer $k\ge 1$ there is a total single-site table with
+one terminal, at most two visits per original call and identical
+strict languages from every store, whose minimum fixed-start
+mask has size $1$ and whose unique least uniform mask has size $k$.
+\end{corollary}
+\begin{proof}
+Use the graph of Figure~\ref{fig:gap}: one edge $s\to u$ of
+colour $a$ and $k$ parallel edges $u\to t$ of distinct
+colours $b_i\ne a$. The singleton $\{a\}$ is a fixed-start
+cut; the empty mask is not a cut. The uniform criterion
+requires all the $b_i$ and no additional labels.
+Theorem~\ref{thm:reverse} and the uniform criterion apply
+without changing the literal gadget table.
+\end{proof}
+

@@ -17,7 +17,7 @@ using their exact table and wiring data. For each we first
 expose the distinct inputs in its claims, then deliberately
 expose every primitive inlet. We replay all fourteen first-exit
 claims, enumerate every possible retained store and test
-every candidate mask using finite language comparison
+all 46 interface--mask pairs (132 cases including the store) using finite language comparison
 without a word-length cutoff.
 The results concern these small checked examples, not the
 whole published universal computers.
@@ -46,6 +46,11 @@ When all inlets are exposed, Pitt's local geared protocol
 requires protection at its two internal repair entrances
 (site 0, ports 1 and 2); the cross-wired S/L pair requires
 protection at the two S entrances (one at port 0 of each site).
+In the geared example port 0 flips the bit and routes the marble
+to port 1 or 2 according to the old bit. The second flip restores it.
+Stopping before that flip exposes the inverted bit. Protecting the two
+repair entrances keeps direct calls to them available and makes each
+internal repair compulsory once the marble has reached it.
 In both examples the unprotected expanded interface admits a
 one-letter input-to-input violation. The Bickford and Ani
 certificate tables have no internal feedback.
@@ -60,7 +65,7 @@ table with two states, two public inputs and two terminal
 locations. Each of the four state/input rows chooses one of
 four destinations and one of two next states, giving $8^4=4096$
 tables. Compare exact finite languages from both initial
-stores for all four masks. Two independent implementations,
+stores for all four masks. Two implementations,
 one building literal fresh identities, agree on the counts
 in Table~\ref{tab:screen} across 16,384 table/mask cases.
 The literal-identity implementation also checks tagged-witness hitting equivalence; these
@@ -84,8 +89,7 @@ All 2048 all-completing & 448 & 1216 & 384\\
 \end{table}
 
 
-The independent manuscript review supplied a second,
-separately implemented script. Its replay checks the
+A separate replay checks the
 word-endpoint criterion on 32,768 table--mask--initial-store
 triples of the two-state class. It also tests the label-cut
 construction, literal wrappers, reverse reachability,
@@ -93,5 +97,9 @@ compressed-product cut and uniform target-colour
 criterion on 27,875 graph instances (including cyclic,
 parallel-edge and self-loop cases), across 127,884
 graph--mask pairs. All comparisons agree.
-The original script and exact reproduced output are archived,
-not a substitute for the general theorems.
+The archived script omits unused paused stores of target edges.
+A second run including those stores as in Table~\ref{tab:reverse}
+gives the same counts. For the full-reset construction a separate
+implementation tested 527,742 graph--mask pairs over 28,572 graphs.
+It stores useful slots only and uses one order per pair of colours.
+Finite checks exercise the constructions and are separate from the proofs.

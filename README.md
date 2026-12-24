@@ -58,6 +58,12 @@ specify the component laws on which the construction depends.
 
 **Universality of stock Marble Rush remains open.**
 
+## When may a marble stop?
+
+A completed call can reset every switch and still hide a computation between visits. The [student guide](prior-art/student-label-cut-edition/STUDENT.pdf) begins with one bit. The [FUN manuscript](prior-art/fun-label-cut-edition/FUN.pdf) proves the directed label-cut equivalence and sharp bounds on the shortest failing history. A [separate paper](prior-art/short-call-edition/SHORT-CALLS.pdf) classifies networks of small switches by their local memory and visits per turn.
+
+[Lean proofs and reproduction](prior-art/label-cut/README.md) · [Literature review](prior-art/label-cut/PRIOR-ART.md) · [Finite checks](prior-art/protection-experiments/README.md)
+
 ## Try the loop
 
 1. Open [**Simple Loop**](https://umc-rust.vercel.app/simulator/?component=closed-loop&mode=cpu). Press **Run** and **Follow marble** to see the same marble return to the lift.

@@ -1,26 +1,13 @@
-# FUN scientific edition: selective entrance protection and directed label cut
+# When May a Marble Stop?
 
-This standalone anonymous edition develops the exact bidirectional
-minimum-label-cut equivalence proposed in the independent review of
-the 39b729c paper. It retains the original quotient bridge and local
-uniform residual theorem, corrects the representative-witness
-discussion for the concrete endpoint model, and proves the forward
-and reverse reductions, the N² witness bound and the 1-versus-k gap.
-The original paper editions remain unchanged.
+[Read the paper](FUN.pdf) · [Student edition](../student-label-cut-edition/STUDENT.pdf) · [Network paper](../short-call-edition/SHORT-CALLS.pdf)
 
-The semantic bridges, graph compression, bounded witness and reverse
-quotient proofs are formalized in Lean 4.24.0. Polynomial explicit
-table size, graph enumeration and NP-completeness have separate
-mathematical arguments. The appendix records exact theorem names.
-The article gives proper credit to established label-cut and automata
-work; no novelty priority or hardware realization is claimed.
+The anonymous FUN manuscript treats explicit finite tables. The opening one-bit game gives the unbounded gap. The proof of the reverse reduction works even if every original call ends with the same output and the same store. The shortest counterexample has a sharp linear bound for terminating calls. Divergence permits quadratic growth. Appendix A retains the smaller ready/paused construction and works through its four-turn example. The second paper treats locally specified networks separately.
+
+The [proof map](../label-cut/README.md) links the claims to Lean 4.24.0. The [literature notes](../label-cut/PRIOR-ART.md) distinguish the mechanisms from existing graph and automata results. The [replay guide](../protection-experiments/README.md) documents finite tests, including construction variants.
 
 ## Reproduction
 
-Run ./build.sh (three pdflatex passes; Inkscape exports local figures).
-It reuses the official LIPIcs v2021 class and resources in
-../fun-edition/template. Full TeX Live recommended.
-See ../label-cut/PRIOR-ART.md for the research positioning,
-and reviewer_replay.py/txt in that directory for the independent
-finite replay. The PDF, all TeX and SVG sources, generated figure
-PDFs, and build script are pinned by SHA256SUMS.
+Use a full TeX Live installation with the LIPIcs dependencies and Inkscape. Run `./build.sh` here. It exports the three SVGs and runs pdfLaTeX three times using the LIPIcs v2021 resources under `../fun-edition/template`. Run `sha256sum -c SHA256SUMS` on the distributed files before rebuilding. Different font installations and PDF metadata can change rebuilt bytes.
+
+From the parent directory run `python3 verify_integrity.py` and `python3 protection-experiments/run.py`. Polynomial running time, NP-completeness and the engineering interpretation are argued in the paper. The reduction semantics, executable reset compiler, table row count and shortest-word results have Lean proofs.

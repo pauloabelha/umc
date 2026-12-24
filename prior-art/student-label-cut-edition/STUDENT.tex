@@ -39,7 +39,7 @@
 \vspace{15mm}
 {\sffamily\bfseries\fontsize{32}{37}\selectfont Where does the\\ machine end?\par}
 \vspace{5mm}
-{\sffamily\Large\color{slate} A student's guide to selective entrance protection and the mathematics of boundaries\par}
+{\sffamily\Large\color{slate} A student's guide to switches, interrupted calls and graph cuts\par}
 \vspace{17mm}
 \begin{center}
 \slbox{enter $A$}\quad$\longrightarrow$\quad
@@ -47,16 +47,19 @@
 \slbox{return to $A$}
 \end{center}
 \vspace{8mm}
-A marble turns a switch on, returns, turns it off again, and leaves. If we observe only complete trips, the switch seems never to change. But if a return junction is public, another observer can see the intermediate state.
+A marble tips a switch, returns to the same entrance and tips the switch back. If you let it finish, the switch ends as it began. If you stop it halfway, the next marble can take a different route.
 
-This book studies that difference. A modest change to the boundary removes an observable interrupted block without changing a completed call. We then discover why choosing which entrances to protect is easy under one specification and computationally hard under another.
+We will build a machine in which every completed trip ends at the same exit and resets every switch. You can still use its interrupted trips to solve a graph puzzle. We will learn to go both ways, turning a machine into a graph and a graph into a machine.
+
+\mini{How to read this guide}
+Begin with a pencil and a bit that can be 0 or 1. Draw a circle around the current store after each turn. When a return looks like waiting, keep both possible stores until an observation rules one out.
 \vfill
 \textcolor{pine}{\rule{\linewidth}{1pt}}\par
 {\sffamily\small STUDENT EDITION / DECEMBER 2026\par}
 \small Mathematical results concern ideal discrete routes. Neither hardware reliability nor physical universality follows from them.
 
 \pagehead{01 / THE EXAMPLE}{One switch, two visits}
-Imagine a component which retains one bit in the tilt of a switch. In our ideal model it has entrances $A,B$. At $A$ the route depends on the old bit. At $B$ the route reports the retained bit without changing it. The output of the first $A$ crossing in state 0 is wired back to the same inlet, not to an exit.
+An inlet is a place where a marble enters a component. A wire may bring the marble to that same inlet again. Imagine a component that stores one bit in the tilt of a switch. In our ideal model it has entrances $A,B$. At $A$ the route depends on the old bit. At $B$ the route reports the retained bit without changing it. The output of the first $A$ crossing in state 0 is wired back to the same inlet, not to an exit.
 \begin{center}
 \begin{tabular}{cccc}
 \toprule Entry & Old bit & Wire destination & New bit\\\midrule
@@ -73,7 +76,7 @@ $\xrightarrow{\text{toggle}}$ \slbox{$O_0$, bit 0}
 Starting at 0, a complete $A$ call takes two crossings and ends at $O_0$ with bit 0. Starting at 1 it takes one crossing and ends in exactly the same state. The $B$ input reads the current state. This is a specified ideal transition table, not a claim that a particular toy switch already implements both actions.
 \mini{Predict before reading further}
 Run $A$, then $B$, starting at 0 and allowing both calls to finish. Which output does $B$ reach? Now imagine the first trip is cut at the feedback return. Which output would $B$ reach if a new traversal were permitted there?
-\note{Answer}{In the completed sequence $B$ reports 0. In the interrupted sequence the first $A$ visit ends at $A$ with state 1, and a subsequent $B$ visit reports 1. The ordinary observer is permitted to start its next observation at $B$; this is not the same rolling marble teleporting to $B$. The difference is observable even though $A$'s completed contract is unchanged.}
+\note{Answer}{In the completed sequence $B$ reports 0. In the interrupted sequence the first $A$ visit ends at $A$ with state 1, and a subsequent $B$ visit reports 1. After stopping a turn at $A$, the player can begin a new turn by putting a marble at $B$. The difference is observable even though $A$'s completed contract is unchanged.}
 
 \pagehead{02 / THE TWO MODELS}{What exactly can be observed?}
 The word interruption needs a careful definition. We are not allowing an agent to grab a physical marble halfway down a rail. We are comparing two mathematical observations of the same ideal network.
@@ -189,11 +192,42 @@ Choose one initialization $s_0$ and require the equality there:
 \]
 Only histories starting at this store matter. Protecting one entrance can prevent a bad intermediate store from ever being reached, making another entrance safe to leave open.
 
-\note{Do not mix the specifications}{The uniform property implies the fixed-start property at every chosen start. The converse is false. That is not just a difference of quantifiers on paper: it fundamentally changes which optimization problems arise.}
-\mini{A thought experiment}
-Suppose turning a switch into a dangerous position requires exploiting two different feedback junctions in succession. From the normal start, protecting either may prevent the bad observation. But if we also test from the dangerous intermediate configuration, the second junction may need protection regardless of the first.
+\mini{When the answers must agree}
+Suppose completed calls alone can reach every store from $s_0$. If some store $t$ admits a bad history, first follow a completed route from $s_0$ to $t$. A strict observer following those same letters must also end at $t$, since completed calls are deterministic. The bad history now works from $s_0$ too.
 
-\pagehead{07 / THE LOCAL TEST}{Residual languages}
+\note{What would separate the two questions?}{Look for a store that can be reached only by interrupting a trip. Protecting one earlier junction may keep the player from ever reaching it.}
+
+\pagehead{07 / A ONE-BIT PUZZLE}{Can one entrance do the work of a hundred?}
+Change the example. Every completed call must leave bit 0 and end at the same exit $z$. Give the player one entrance $a$ and a pair $c_i,b_i$ for each $i$ from 1 to $k$. Let $k=100$ if you like.
+
+\begin{center}
+\begin{tabular}{ccll}
+\toprule
+Old bit & Start & Destination & New bit\\\midrule
+0 & $a$ & back to $a$ & 1\\
+1 & $c_i$ & over to $b_i$ & 1\\
+either & all other cases & exit $z$ & 0\\\bottomrule
+\end{tabular}
+\end{center}
+Read a row as a single visit. In the first row, a second visit to $a$ now finds bit 1 and therefore takes the last row. In the second row, every $b_i$ leads to the last row. Both trips finish in two visits if left alone.
+
+\mini{Try to fool the observer from zero}
+Stop at $a$ after the first visit. Start again at $c_7$ and stop at $b_7$.
+\[
+ \slbox{0}\ \xrightarrow{[a\to a]}\ \slbox{1}
+ \ \xrightarrow{[c_7\to b_7]}\ \slbox{1}
+\]
+The observer can explain the first letter by waiting. The second is impossible under the completed rules because it starts and ends at different entrances.
+
+From zero, protecting $a$ prevents the only way to leave a one between turns. Alternatively, protect all $b_i$. Any other choice leaves $a$ and some $b_i$ open, so the same two turns work with that index.
+
+\mini{Now let the player start from one}
+The first turn is unnecessary. Every $b_i$ must be protected, since the player can start at the matching $c_i$. Protecting a $c_i$ never helps. Starting a trip there is still legal.
+
+\note{The minimum memory for a gap}{The two answers are 1 and $k$ on a single bit. With only one possible store, testing one start already tests all starts.}
+\src{\texttt{OneBitGap.fixed\_iff}, \texttt{uniform\_iff}, \texttt{one\_bit\_gap}.}
+
+\pagehead{08 / THE LOCAL TEST}{Residual languages}
 A store is characterized observationally by the words it allows in the future. Its strict residual language is $L_{\rm strict}(s)$.
 
 Suppose an extra interrupted block changes $s\xrightarrow{a}t$. It is locally safe exactly when
@@ -212,7 +246,7 @@ If any surviving extra block fails the test, take its strict-legal distinguishin
 Thus a unique least uniform mask consists of every endpoint having a locally unsafe extra block. Each one is individually necessary; protecting them all is sufficient.
 \src{\texttt{SelectiveResidual.uniform\_iff\_residual}, \texttt{uniform\_mask\_iff}, \texttt{least\_uniform\_sound}, \texttt{least\_uniform\_subset}.}
 
-\pagehead{08 / THE GLOBAL TEST}{Hit every bad witness}
+\pagehead{09 / THE GLOBAL TEST}{Hit every bad witness}
 At a fixed initial state $s_0$, it is not enough to decide whether each individual extra block is unsafe at some arbitrary store. We must consider how the block is reached.
 
 A \emph{bad witness} is a sequence of actual original blocks from $s_0$ whose visible word is not strict-legal from $s_0$. For each witness $w$, record the set $H(w)$ of input labels at which it stops after a genuine interrupted block. Inert observations are never tagged.
@@ -234,7 +268,7 @@ An unhit bad witness gives a legal ordinary word absent from the strict language
 \src{\texttt{SelectiveResidual.tagged\_iff}, \texttt{fixed\_mask\_iff};\\ \texttt{OperationalQuotient.fixed\_decorated\_iff}. The uniform theorem is connected to the same quotient by \texttt{uniform\_decorated\_iff}.}
 
 
-\pagehead{09 / THE WORD-LEVEL SIMPLIFICATION}{Erase only the protected idles}
+\pagehead{10 / THE WORD-LEVEL SIMPLIFICATION}{Erase only the protected idles}
 Let $D(h)$ contain every public input label that appears as the endpoint of an event in a word $h$. Unlike a genuine-interruption tag set, $D(h)$ includes even the endpoint of an idle observation $[p\to p]$.
 
 Call $h$ bad if it is ordinary-legal without any protection and is not strict-legal from the designated start. Then the following exact criterion holds:
@@ -253,7 +287,7 @@ Choose one arbitrary genuine execution witness for \emph{each} bad word. If each
 \note{The exact hypothesis}{This argument uses strict state-preserving idle observations that can be deleted and reinserted, and tags which identify interrupted endpoints. It need not hold for an arbitrary tagged transition relation.}
 \src{\texttt{WordEndpoint.endpoint\_iff}, \texttt{representative\_iff}, \texttt{quotient\_endpoint\_iff}.}
 
-\pagehead{10 / A GRAPH PUZZLE}{Three entrances, three edges}
+\pagehead{11 / A GRAPH PUZZLE}{Three entrances, three edges}
 Imagine three entrances $u,v,w$. We will build a table with exactly the following fixed-start obstruction: a bad observation can be made for any pair corresponding to an edge of a graph, if both endpoints are left open.
 \begin{center}
 \setlength{\unitlength}{1mm}
@@ -275,55 +309,62 @@ Imagine three entrances $u,v,w$. We will build a table with exactly the followin
 \end{center}
 A \emph{vertex cover} is a set of vertices meeting every edge. In a triangle, protecting only one entrance leaves the opposite edge uncovered. Protecting two meets every edge. Each pair is a minimum solution. Thus there is no unique least mask in this fixed-start example.
 
-\mini{The scientific question}
-It would be easy to declare that these graph constraints describe a marble machine. That would not prove anything. We need to construct an actual primitive transition table whose completed calls, interruptions and observable words reproduce these constraints. The next two pages give that construction.
-\note{Scope}{This example has an ideal deterministic core whose explicitly tabulated state space grows with the input graph. It does not establish computational hardness for a fixed catalogue of two-state toy parts.}
+\mini{Which bit should remember the first stop?}
+In the one-bit puzzle all the bad pairs shared $a$. In this triangle an entrance belongs to two different pairs. We need to remember \emph{which} vertex the player stopped at. We can do that with three named stores $Q_u,Q_v,Q_w$ and a common starting store 0.
 
-\pagehead{11 / THE CONSTRUCTION}{A table that remembers an edge}
-Let $G=(V,E)$ be a finite simple graph. Orient each edge arbitrarily as $(a_e,b_e)$, with distinct endpoints. The core has inputs for every vertex, an edge selector $\mathrm{sel}(e)$, and read input $R$. Outputs include $O_0,O_1$ plus feedback wires returning to the vertex inputs.
+\note{Check the difference}{The triangle has three smallest covers, each of size two. A least cover would have to be contained in all three. Their intersection is empty, which covers no edge.}
 
-The retained store is neutral $N$, or a chosen edge and phase $L_e,M_e,H_e$. A selector always sets $L_e$ and exits at $O_0$. The read input returns $O_1$ exactly at high phase, and otherwise $O_0$, preserving the store. Vertex rules are:
+\pagehead{12 / BUILDING A TABLE}{Two turns reveal an uncovered edge}
+Take any finite graph. Choose a direction for each edge just to tell us which endpoint to test first. In the triangle we can use $u\to v$, $v\to w$, $w\to u$. Give each vertex $v$ an entrance called $v$ and a separate control entrance $c_v$.
+
+\mini{The whole machine}
+Start at store 0. Every row exits at $z$ and resets to 0 unless it appears below. Write $[x,t]$ for a primitive result with destination $x$ and next store $t$.
 \begin{center}
 \begin{tabular}{ccll}
-\toprule Store & Input & Destination & New store\\\midrule
-$N$ & any vertex & $O_0$ & $N$\\
-$L_e$ & $a_e$ & $a_e$ (feedback) & $M_e$\\
-$L_e$ & other & $O_0$ & $L_e$\\
-$M_e$ & $b_e$ & $b_e$ (feedback) & $H_e$\\
-$M_e$ & $a_e$ & $O_0$ & $L_e$\\
-$M_e$ & other & $O_0$ & $M_e$\\
-$H_e$ & $b_e$ & $O_0$ & $M_e$\\
-$H_e$ & other & $O_0$ & $H_e$\\\bottomrule
+\toprule
+Store & Entrance & Primitive result & When\\\midrule
+0 & $u$ & $[u,Q_u]$ & for every vertex $u$\\
+$Q_u$ & $c_v$ & $[v,Q_u]$ & for each directed edge $u\to v$\\
+\bottomrule
 \end{tabular}
 \end{center}
-Each row specifies a deterministic crossing with static wires. A feedback return to $a_e$ from low sets mid. Continuing immediately at $a_e$ consults the mid row and returns to low via $O_0$. Similarly feedback from mid at $b_e$ sets high, then the next crossing at $b_e$ restores mid. The distinctness $a_e\ne b_e$ makes these rules unambiguous.
+Let either row continue and the marble next enters a vertex inlet in a $Q$ store. That combination always takes the default exit. So every completed call from every store has exactly the same result.
 
-Every original call completes in at most two core visits, even from an arbitrary starting store. The read and selector calls always complete in one. Protected calls add one identity visit.
-\src{\texttt{SelectiveHardness.finish\_terminal}, \texttt{positive\_routes}.}
-
-\pagehead{12 / THE REDUCTION}{The forbidden read}
-\begin{center}
-\slbox{$N$} $\xrightarrow{\text{select}}$ \slbox{$L_e$}
-$\mathrel{\color{clay}\xrightarrow{\text{stop }a_e}}$
-\slbox{$M_e$} $\mathrel{\color{clay}\xrightarrow{\text{stop }b_e}}$ \slbox{$H_e$}
-$\xrightarrow{\text{read}}$ \slbox{$O_1$}
-\end{center}
-Starting neutral, select edge $e=(a_e,b_e)$. If both endpoints remain open, stop at the return to $a_e$, then stop at the return to $b_e$. The read now reports 1:
+\mini{One failed repair}
+Protect only $u$ in the triangle. The edge from $v$ to $w$ is uncovered. Starting at 0, stop at $v$ on its return. The store is now $Q_v$. Start at $c_w$ and stop at $w$.
 \[
-[\mathrm{sel}(e)\to O_0]\ [a_e\to a_e]\
-[b_e\to b_e]\ [R\to O_1].
+             [v\to v]\quad[c_w\to w].
 \]
-Strict execution from neutral never reaches mid or high; the two self-labels can only be inert. Thus the word is illegal strictly. Every sound mask must hit every edge.
+This fails on the second letter. From 0, the first letter alone can always be explained as a completed call or an idle.
 
-Conversely, if the mask is a vertex cover, high cannot be reached. Selectors reset to low. Strict completed vertex calls from low cannot advance the phase. A genuine interruption at $a_e$ can enter mid only if $a_e$ is unprotected; in that case $b_e$ is protected, so the interruption advancing to high cannot occur. Other calls either preserve a phase or restore a lower phase. From every reachable store in an ordinary run, all completed observations therefore exit via $O_0$, and partial stops have equal visible labels.
+\mini{Why these are all the failures}
+Before the first forbidden stop, the only way to be at $Q_v$ is to have interrupted at $v$. Any completed call resets. A forbidden stop from this store must lead to a neighbour $w$ along an edge $v\to w$. Both endpoints must therefore be open. Conversely every uncovered edge gives the two turns above.
 
-Any word of these allowed labels can be realized strictly from neutral: use completed calls for input-to-$O_0$ events, inert observations for equal labels. The strict store stays neutral or low. Thus all ordinary words are strict-legal.
+\src{\texttt{TwoLetterCover.quotient\_iff\_cover}, \texttt{missed}, \texttt{zero\_or\_one}.}
 
-The minimum protection-label count is exactly the minimum vertex-cover size: selectors and read do not help. The native table proof is connected to actual circuit execution and the literal selective wrapper and ordinary quotient.
-\src{\texttt{SelectiveHardness.sound\_iff\_cover}; \texttt{SelectiveHardnessNetwork.literal\_wrapper\_iff}; \texttt{SelectiveQuotientHardness.quotient\_iff\_cover}.}
+\pagehead{13 / A COUNTERFACTUAL}{What changes if calls remember the past?}
+In the last example the machine forgets everything whenever a call finishes. Try a different rule. Suppose that for each input $p$, knowing the exit and final store of a completed call tells you its initial store uniquely. In mathematical terms, the map
+\[
+            s\longmapsto H(s,p)=(\hbox{exit},\hbox{final store})
+\]
+is injective. Assume every public call finishes.
 
+\mini{Can a return to the same input still hide a change?}
+A marble entering $p$ in store $s$ comes back to $p$ in store $t$. Now let it continue. Its remaining trip is exactly the trip you would get by starting at $p$ in store $t$. Both descriptions give the same final answer.
+\[
+                   H(s,p)=H(t,p).
+\]
+By our new rule this forces $s=t$. Every stop at its own starting input has precisely the effect of waiting.
 
-\pagehead{13 / LABEL CUT}{Cut colours, not individual rails}
+\mini{How to find the least mask}
+Start from the designated store. Follow completed calls until no more stores can be reached. From each reached store, trace every input and mark any public entrance the marble visits that differs from its starting entrance.
+
+Each marked name is compulsory. The completed calls reaching its source remain possible under any protection. If that name is open, stopping there gives a forbidden letter. Conversely, once every marked name is protected, the player can only complete a call or make a move that leaves the store unchanged. No new history is possible.
+
+\note{Why look at the final store?}{A mechanism with one exit can still meet our rule. A switch that always toggles has one exit but its final bit determines its initial bit. A switch that always resets to zero loses that information.}
+\src{\texttt{InjectiveCalls.self\_return}, \texttt{quotient\_least}.}
+
+\pagehead{14 / LABEL CUT}{What does it cost to remove a colour?}
 A directed graph has a source $s$, a target $t$, and a set of edges. Give every edge a label, or colour. A directed label cut chooses some labels and deletes \emph{every edge bearing one of them}. The remaining graph must have no directed path from $s$ to $t$.
 
 \begin{center}
@@ -346,11 +387,11 @@ Here selecting the orange label $p$ removes two edges at once and disconnects $s
 A vertex cover already hinted at this kind of optimization, because each selected vertex hits multiple obstructions. Label cut describes an even more general family: every source-to-target path is an obstruction and its distinct labels are the set to be hit.
 
 \mini{The two-way claim}
-For the explicit finite table model, the minimum number of protected entrance labels at a fixed start equals the minimum number of colours in a directed label cut constructed from that machine. Conversely, every directed label cut has an ideal deterministic one-site realization with one terminal exit, at most two visits per original call, and identical strict languages from all stores. Both transformations preserve the optimum.
+For the explicit finite table model, the minimum number of protected entrance labels at a fixed start equals the minimum number of colours in a directed label cut constructed from that machine. Conversely, every directed label cut has an ideal deterministic one-site realization with one terminal exit, at most two visits per original call, and an identical exit and final store for every completed call. Both transformations preserve the optimum.
 
-\note{Not an invention of label cut}{This graph problem and the use of labels to optimize interfaces are well established. The specific result is the exact realization by the selective entrance operation and its proven connection to ordinary and completed-call gadget languages.}
+\note{Where the mathematics enters}{This graph problem and the use of labels to optimize interfaces are well established. The specific result is the exact realization by the selective entrance operation and its proven connection to ordinary and completed-call gadget languages.}
 
-\pagehead{14 / FROM MACHINE TO GRAPH}{One path to a counterexample}
+\pagehead{15 / FROM MACHINE TO GRAPH}{One path to a counterexample}
 For every retained store, record the strict transitions and the genuinely interrupted path-block transitions of the unprotected machine. The strict relation is deterministic for each observed label: a completed call has unique output and final store, and an idle leaves the store unchanged.
 
 Form a product. Its ordinary coordinate is the store reached by one actual ordinary path. Its strict coordinate is the store reached by the same visible word under strict execution. If that execution cannot follow an event, the product moves to one rejecting node $F$.
@@ -368,8 +409,8 @@ The ordinary definition of label cut has no free edges. Make a coloured edge $u\
 Thus protection is sound exactly when the corresponding label set disconnects the product source from failure. The cost is unchanged.
 \src{\texttt{LabelCutForward.safe\_iff\_label\_cut}, \texttt{compression\_iff};\\ \texttt{LabelCutQuotient.quotient\_iff\_label\_cut}.}
 
-\pagehead{15 / FROM GRAPH TO MACHINE}{A ready state for each edge}
-Conversely take any directed coloured graph with distinct source and target. Delete outgoing edges from the target, without affecting reachability to it. Use one input per colour. Choose for each colour $p$ a different control input $c$; add unused dummy input labels if fewer than two colours exist.
+\pagehead{16 / FROM GRAPH TO MACHINE}{A ready state for each edge}
+We first build a smaller machine whose completed calls can change the store. We will then make every call reset. Take a directed coloured graph with distinct source and target. Delete outgoing edges from the target, without affecting reachability to it. Use one input per colour. Choose for each colour $p$ a different control input $c$; add unused dummy input labels if fewer than two colours exist.
 
 Order outgoing edges at each vertex cyclically. For an edge $e:u\to v$ with colour $p$, let $A_e$ be ready and $B_e$ paused. Let $next(e)$ be the next ready state at $u$; let $first(v)$ be the first ready state at $v$ or dead if there are no outgoing edges. Initialization is $first(s)$.
 
@@ -393,7 +434,7 @@ Protection of $p$ prevents the genuine stop at $p$, and therefore prevents trave
 
 \src{\texttt{LabelCutNative.step}, \texttt{finish\_exit}, \texttt{every\_ready}, \texttt{graph\_reaches\_first}.}
 
-\pagehead{16 / THE REVERSE PROOF}{Turn the last edge into an observable violation}
+\pagehead{17 / THE REVERSE PROOF}{What happens at the last edge?}
 For an edge $e:u\to t$ entering the target, use these ready-state rows instead:
 \begin{center}
 \begin{tabular}{ccll}\toprule
@@ -413,7 +454,7 @@ Hence a bad word exists from the designated initial store precisely when a graph
 
 \src{\texttt{LabelCutNative.strict\_words}, \texttt{completes\_in\_two}, \texttt{sound\_iff\_cut};\\ \texttt{LabelCutNetwork.quotient\_iff\_cut}. The ordinary-quotient correspondence is part of the checked proof, not a premise about unspecified behavior.}
 
-\pagehead{17 / THE GAP}{One entrance can replace arbitrarily many}
+\pagehead{18 / THE GAP}{One entrance can replace arbitrarily many}
 The two specifications can disagree by an arbitrarily large factor, even in the very same graph-derived one-site machine. Take vertices $s,u,t$. Give its single upstream edge $s\to u$ colour $a$; give $k$ parallel edges $u\to t$ distinct colours $b_1,\ldots,b_k$, all different from $a$.
 \begin{center}
 \setlength{\unitlength}{1mm}
@@ -436,7 +477,97 @@ Every target edge can already be the starting ready state. If its colour $b_i$ i
 \note{Why the example is sharp}{The optimum counts labels, not parts. The gap does not need different strict residual languages: all stores of this construction have identical strict languages. It comes from which ordinary paths can reach a forbidden observation.}
 \src{\texttt{LabelCutNetwork.uniform\_quotient\_iff\_target\_colors};\\ \texttt{LabelCutGap.quotient\_gap\_realized}, \texttt{quotient\_count\_lower\_bounds}, \texttt{all\_strict\_languages\_equal}.}
 
-\pagehead{18 / COMPUTATION}{Can we find the mask efficiently?}
+\pagehead{19 / FOLLOW THE MARBLE}{Four turns through the smaller machine}
+Return to the graph with one upstream edge $a$ and two downstream edges $b_1,b_2$. Call the downstream edges in that order. Each edge has a distinct colour, so we can use its colour as its name. The first ready store is $A_a$.
+
+Choose the control of $a$ to be $b_1$ and the control of either $b_i$ to be $a$. This is allowed because in each case the control differs from the colour it controls. Use $O$ for the exit.
+
+\begin{center}
+\begin{tabular}{cclll}
+\toprule
+Turn & Store & Start & First visit & Player records\\\midrule
+1 & $A_a$ & $a$ & $[a,B_a]$ & $[a\to a]$\\
+2 & $B_a$ & $b_1$ & $[O,A_{b_1}]$ & $[b_1\to O]$\\
+3 & $A_{b_1}$ & $b_1$ & $[O,A_{b_2}]$ & $[b_1\to O]$\\
+4 & $A_{b_2}$ & $a$ & $[b_2,A_{b_2}]$ & $[a\to b_2]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first turn is a genuine stop. Letting it continue would restore $A_a$. The second turn uses the control to leave the paused store. The third uses the same input again, now to cycle to the other target edge. The last turn stops at a different entrance from the one at which it began.
+
+\mini{Repeat the play with protection}
+Protect $a$. A player can still write $[a\to a]$ by waiting, but that leaves $A_a$, so the second row of this play is unavailable. Also, the player may still start a call at $a$. The protection concerns the end of an interrupted turn.
+
+Protect $b_2$ alone instead. The player can skip turn 3 and call $a$ at $A_{b_1}$. Now $[a\to b_1]$ demonstrates the same failure.
+
+\note{A useful habit}{Track the store separately from the letters. Turns 2 and 3 look identical to the player, yet one changes the vertex and the other changes which edge is ready.}
+
+\pagehead{20 / THE RESET PROBLEM}{How do we move if every call resets?}
+The last construction used completed calls to advance from one store to another. Now require every such call to erase the entire store. Only interruptions can carry information from one turn to the next.
+
+Use a fresh control $c_r$ for each colour $r$. Every unspecified row exits at $z$ and resets to 0. In particular this is true of every row in a dead store $D$. We need just two kinds of exceptional row.
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Instruction & Actual visit & If the player stops\\\midrule
+$X\xrightarrow{r}Y$ & $\delta(X,r)=[r,Y]$ & looks idle, moves to $Y$\\
+$F(X,r)$ & $\delta(X,c_r)=[r,D]$ & forbidden $[c_r\to r]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+A move on colour $r$ can work only while $r$ is open. There is a second restriction. Immediately after $X\xrightarrow{r}Y$, the row for $r$ in $Y$ must exit and reset. Otherwise completing that first trip might take three visits.
+
+\mini{The idea of the construction}
+If two different colours $p,q$ are open, we can move repeatedly by alternating them. Use them to walk through a list of possible edges. We can even absorb any number of graph edges of these two colours into the search, since we already know they are open.
+
+\mini{How the machine finds two open colours}
+For each $p$ include $0\xrightarrow{p}R_p$. If edges of colour $p$ alone give a path to the target, also include $F(0,p)$. Now consider a different $q$. If those two colours alone connect source to target, include $F(R_p,q)$. Otherwise include a move on $q$ from $R_p$ to a private copy of the search for this pair.
+
+\note{Why trust a chosen pair?}{Reaching that copy requires real stops on $p$ and $q$. Waiting produces the same visible letters but cannot move the store into the copy. No completed call ever enters a copy.}
+
+\pagehead{21 / THE RESET CONSTRUCTION}{Searching a list with two colours}
+Fix a copy for $p,q$. Call edges of either colour free. Draw a compressed edge $u\xrightarrow{r}v$ whenever we can follow free edges, one edge of colour $r$ different from both $p,q$, then more free edges. Either free part may have length zero.
+
+Give each vertex a circular list of pairs $(r,v)$, one for every colour and vertex, and a blank slot. At each slot $i$ put two stores $A_{u,i}$ and $B_{u,i}$. Start at $A_{s,0}$ in the copy. The next slot after $i$ is $i^+$.
+
+\mini{Search}
+Move on $p$ to the next slot, then on $q$ to make it ready.
+\[
+   \slbox{$A_{u,i}$}\ \xrightarrow{p}\ \slbox{$B_{u,i^+}$}\
+   \xrightarrow{q}\ \slbox{$A_{u,i^+}$}
+\]
+\mini{Take an edge}
+If the current slot names a compressed edge $u\xrightarrow{r}v$ and $v$ is not the target, allow
+\[
+   \slbox{$A_{u,i}$}\ \xrightarrow{r}\ \slbox{$B_{v,0}$}\
+   \xrightarrow{q}\ \slbox{$A_{v,0}$}.
+\]
+If it enters the target, include $F(A_{u,i},r)$ instead. In all these moves the receiving store has a default row on the colour just used. Finishing any trip therefore resets in at most two visits.
+
+\mini{Work through three colours}
+Take a single path from source to target with colours $p,q,r$ in that order. The first two colours do not suffice, so stopping at $p$ and $q$ enters their copy. That copy has a compressed edge from the source straight to the target of colour $r$. Search with $p,q$ until its slot, then start at $c_r$ and stop at $r$. Protecting any of the three colours prevents a complete failing play.
+
+\src{\texttt{ResetCut.row}, \texttt{reset\_every\_call}, \texttt{quotient\_iff\_cut}.}
+
+\pagehead{22 / PROVING THE RESET CONSTRUCTION}{Does every possible play tell the truth?}
+The construction has many states, so it is worth checking what the player could accomplish by ignoring our instructions and choosing inputs in any order.
+
+\mini{From a play to a path}
+Examine the turns since the most recent reset. In $R_p$ we know $p$ was open. In a search copy we know both its colours were open. A ready or intermediate store at vertex $u$ certifies that $u$ can be reached from the source through open edges.
+
+This last fact is an invariant. It holds at the source. Searching stays at the same vertex. Taking a compressed edge requires its colour to be open, and its free parts use the two colours already known to be open. Expanding the edge preserves reachability. A forbidden finish is therefore proof of an open path to the target, whether it occurs at the root, at a selector or in a search copy.
+
+\mini{From a path to a play}
+On a surviving path with one colour, use the forbidden row at the root. Otherwise choose any two distinct colours on the path. If together they already connect the source to the target, use the selector's forbidden row. If they do not, at least one edge remains after compression. Enter their copy, search for each required edge in sequence and stop on the forbidden return of the last edge.
+
+\mini{What did the extra store buy us?}
+We made the exit and final store of every completed call identical. If we replace every primitive row by $[z,0]$, the completed function stays the same while all the interruptions disappear. Observing every completed call could never tell us which of these two tables is inside the box.
+
+\note{Counting the table}{With $m$ colours and $n$ vertices there are $2m$ inputs. Including harmless copies for equal colour pairs, the compiler lists $2+m+2m^2 n(mn+1)$ stores. For a four-vertex path with three colours this is 941 stores and 5,646 primitive rows.}
+\src{\texttt{ResetCut.quotient\_budget\_iff}, \texttt{ResetCompiler.materialize\_length}.}
+
+\pagehead{23 / COMPUTATION}{Can we find the mask efficiently?}
 For a single explicitly tabulated deterministic core with $N$ possible stores and $n$ input ports, a path follows at most $nN$ distinct internal configurations before reaching a terminal, becoming undefined, or repeating a configuration. Record all reachable public endpoints and resulting stores for each start, including the repeated endpoint before stopping: a positive return to the starting configuration is still an observation. Record zero-work stutters too.
 
 These records are a finite nondeterministic automaton for the ordinary language. Filter the interrupted endpoints by the mask. The strict automaton is deterministic (partial), because completed calls have unique outcomes, and the inert labels are distinct from completed-call labels.
@@ -446,11 +577,82 @@ Follow a product of an ordinary state and a strict state. Begin at $(s_0,s_0)$. 
 
 In the uniform problem we test the local residual condition for each candidate endpoint. Strict residual inclusion is itself finite product reachability. This gives a polynomial-time method in the \emph{explicit table size} to compute the unique least uniform mask.
 
-In the fixed-start problem guess a mask of at most $k$ labels, then check by the product test. This shows membership in NP. For graph size $v=|V|$ and $e=|E|$, the earlier vertex-cover construction has $v+e+1$ inputs, $3e+1$ stores and polynomially many explicit rows. Since Vertex Cover is NP-complete, fixed-start selective protection is NP-complete as a decision problem, even with the two-visit call promise.
+In the fixed-start problem guess a mask of at most $k$ labels, then check by the product test. This shows membership in NP. With $v$ vertices, the two-turn cover construction has $2v$ inputs and $v+1$ stores, hence $2v(v+1)$ primitive rows. Since Vertex Cover is NP-complete, fixed-start selective protection is NP-complete as a decision problem, even with full reset, two visits and two-letter failures.
 \note{What Lean checks}{The semantic equivalence and graph reduction are kernel-checked. The polynomial verifier and complexity-accounting argument above are mathematical arguments, not a formalization of complexity-machine encodings in Lean. The bound does not apply directly to a succinct network of many sites with exponentially many joint stores.}
 
-\pagehead{19 / EXISTING CONSTRUCTIONS}{It depends on which ports you expose}
-Four repository certificate examples were independently analyzed. The first interface is the one listed by their first-exit claims. The second deliberately exposes every local primitive input. Wiring stays fixed. All enumerated stores are tested, and every one of the 14 archived first-exit claims is replayed.
+\pagehead{24 / SHORTEST EVIDENCE}{How many turns should we test?}
+The product argument gave $N^2$ as an upper bound on the number of letters needed to expose failure. We can do better when all calls finish. Let $q$ count the different strict languages among the $N$ stores. Two stores can be different internally yet agree on every future output.
+
+\mini{Step 1. Tell two stores apart}
+Group stores that agree on all strict words of length at most $j$. At $j=0$ everyone agrees on the empty word. To go one step further, compare the available first letters and the old groups of their successors. If the groups do not change, repeating that same test cannot change them later.
+
+Each genuine change adds at least one group, and there are only $q$ final groups. Hence $q-1$ letters suffice to distinguish any two different behaviours. Because all calls finish, the first differing output gives a witness in either direction. Both callers can follow the same inputs up to that difference.
+
+\mini{Step 2. Locate the first change of predicted behaviour}
+For each ordinary move, compare what a strict observer predicts after the visible letter with what the actual new store permits under strict play. If the predictions agree, continue to the actual store. If the letter is impossible or the predictions differ, draw an edge to a failure node.
+
+While the predictions keep agreeing, the actual store alone describes the strict possibilities after the whole prefix. We therefore need only one vertex per actual store plus the failure node. A shortest path to failure uses at most $N$ edges. At its last edge we need at most $q-1$ extra strict letters to exhibit the difference.
+\[
+    \underbrace{N}_{\text{reach the first bad move}}
+    + \underbrace{q-1}_{\text{show its effect}}
+    \ \le\ 2N-1.
+\]
+\note{One exit}{If every call ends at the same exit, $q=1$. All stores have the same strict language. The last move must be a forbidden letter already.}
+\src{\texttt{Sharp.sharp\_quotient\_bound}, \texttt{small\_quotient\_cut}.}
+
+\pagehead{25 / ATTAINING THE BOUND}{A clock with a hidden change of phase}
+Try $N=5$ stores and $q=3$ different behaviours. Start in 4. On input $x$ count down, with zero wrapping to 2. Emit $y$ when the old store has remainder 1 on division by 3, otherwise emit $z$.
+\[
+ \slbox{4}\xrightarrow{y}\slbox{3}\xrightarrow{z}
+ \slbox{2}\xrightarrow{z}\slbox{1}\xrightarrow{y}\slbox{0}
+ \xrightarrow{z}\slbox{2}
+\]
+Input $p$ exits at $z$ resetting to 4. Only at zero does it take two visits. Its first visit sends it to $p$ with store 2. Its second visit exits and resets.
+
+\mini{Make the observer wait}
+Four ticks are needed to reach zero. Stop on the return to $p$. The strict observer reads an idle and still thinks the store is zero. We know it is 2.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Turn & Real trip & Strict prediction\\\midrule
+5 & stop at $p$, store 2 & wait, store 0\\
+6 & tick, output $z$, store 1 & tick, output $z$, store 2\\
+7 & tick, output $y$, store 0 & tick, output $z$, store 1\\\bottomrule
+\end{tabular}
+\end{center}
+Nothing distinguishes the two earlier. Completing $p$ erases any difference. The shortest evidence has $5+3-1=7$ letters.
+
+\mini{Change the parameters}
+Start at $N-1$ and count down. For $q>1$, wrap zero to $q-1$, emit $y$ at remainder 1 modulo $q$ and use the same $p$ trick with store $q-1$. The time until the next $y$ distinguishes the $q$ remainders. The stop takes turn $N$ and exactly $q-1$ more ticks reveal the change.
+
+For $q=1$ emit only $z$, wrap zero to $N-1$, and at zero send $p$ to $x$ in store zero. This different-input stop is forbidden on turn $N$. Finishing it still resets.
+\src{\texttt{Sharp.Linear.exact\_linear}, \texttt{exact\_literal\_classes}.}
+
+\pagehead{26 / WHEN CALLS CAN LOOP}{Why two clocks can take much longer}
+What if a call can go round forever? Consider two circles of stores. Input $x$ moves one place forward on the current circle and exits at $z$. The small circle has $n$ stores $B_0,\ldots,B_{n-1}$. The large one has $n+1$ stores $A_0,\ldots,A_n$. Let $n\ge2$ and start at $B_0$.
+
+Input $p$ either finishes at $z$ resetting to $B_0$ or loops in place. On the small circle it finishes everywhere except $B_{n-1}$. On the large circle it finishes only at $A_0$. One special row does the work. At $B_0$, input $p$ first returns to $p$ at $A_0$, where a further visit would complete the call.
+
+\mini{Try $n=3$}
+Stop on that return. Now we are at $A_0$ while the strict observer expects $B_0$. Watch the two clocks advance.
+\begin{center}
+\begin{tabular}{ccl}
+\toprule
+Ticks & Actual, expected & Can we reveal failure by completing $p$?\\\midrule
+0 & $A_0,B_0$ & Both finish and reset.\\
+2 & $A_2,B_2$ & Neither finishes.\\
+4 & $A_0,B_1$ & Both finish and reset.\\
+5 & $A_1,B_2$ & Neither finishes.\\
+8 & $A_0,B_2$ & Only the actual call finishes.\\\bottomrule
+\end{tabular}
+\end{center}
+If the observer expects a completion and our actual call loops, we cannot use that to produce a forbidden finite letter. We need an actual completion that the observer rules out. After the special stop, the tick count must be a multiple of $n+1$ and have remainder $n-1$ modulo $n$.
+
+Since each multiple of $n+1$ adds one to that remainder, the first solution is $(n-1)(n+1)$. Including the stop and final completed call gives $n^2+1$ letters. There are only $2n+1$ stores. This explains why quadratic growth really occurs.
+\src{\texttt{Sharp.Quadratic.exact\_quadratic}, \texttt{diverges}.}
+
+\pagehead{27 / EXISTING CONSTRUCTIONS}{It depends on which ports you expose}
+We checked four small circuit certificates over all 46 interface and mask choices, or 132 cases including initial stores. The first interface is the one listed by their first-exit claims. The second deliberately exposes every local primitive input. Wiring stays fixed. All enumerated stores are tested, and every one of the 14 archived first-exit claims is replayed.
 \begin{center}
 \begin{tabular}{lrrr}
 \toprule Example & Stores & Declared & Expanded\\\midrule
@@ -462,30 +664,52 @@ Ani switch/line & 2 & 0 & 0\\\bottomrule
 \end{center}
 Each number in the last two columns is the minimum number of protected public labels for uniform language equality.
 
-The Pitt and UMC examples expose internal junctions in the expanded interface. Their incoming paths become observable input-to-input events. The initial declared interfaces exclude those stops, so neither requires an added entrance passage. The expanded Pitt example needs the two repair-port labels (site 0, ports 1 and 2); the UMC pair needs the two S-port labels (site 0, port 0 and site 1, port 0). Bickford and Ani have no internal feedback in these certificate tables.
+\mini{Why Pitt's example needs both repair entrances}
+Imagine the bit initially tilted to the left. The marble enters port 0, flips the bit to the right, then takes the repair route selected by the old tilt. At the repair port a second flip restores the original tilt. Starting with the opposite tilt uses the other repair port.
 
-\note{Not a claim about whole machines}{These are four small exact source-derived certificates, not exhaustive analyses of the full published universal machines. The numerical comparison is a finite operational experiment on the supplied tables. It is not physical qualification or a Lean theorem about each complete machine.}
+With both repair ports public the player can stop after the first flip. This exposes an inverted bit and records a different-input return immediately. Protecting ports 1 and 2 makes either repair compulsory during a call from port 0. A player can still begin a new call at either repair entrance.
 
-A second independent experiment screened all 4,096 total tables with two input locations, two terminal locations and two stores. Of 2,048 always-completing tables, 448 need no protection, 1,216 need one protected label, and 384 need both. All 16,384 table/mask pairs agreed between independent implementations. This is evidence alongside, not instead of, the general proof.
+In the cross-wired pair the two names to protect are the switch inputs, one at each site. The Bickford and Ani examples here have no internal feedback. These tiny certificates describe particular local operations. They do not settle how to build a complete physical computer.
 
-\pagehead{20 / WHY THIS MATTERS}{Boundaries are part of computation}
-A computer is built out of reusable mechanisms. Each mechanism has a contract. For a higher-level caller to treat its subassembly as one operation, the caller must know where an interaction may begin and end, and which retained states are observable.
+\note{A check you can repeat}{For two states and two public inputs there are four rows. With two terminals each row has four possible destinations and two possible next states. This gives $8^4=4,096$ tables. Of these, 1,024 need zero protections, 2,192 need one and 880 need both under the uniform rule.}
 
-Our result separates two questions. First, do the completed traversals implement the intended contract? Second, can an ordinary observer see more than that contract? Selective entrance protection addresses the second without altering the first.
+\pagehead{28 / MANY SMALL SWITCHES}{What if we list only the local tables?}
+A row of twenty two-state switches already gives $2^{20}=1,048,576$ global stores. Listing all those stores is a very different task from drawing twenty switches. Suppose every call from every store ends at one exit after at most two visits.
 
-It explains why a modular assembly may be correct with its declared interface and incorrect after exposing an internal feedback junction. It also explains why debugging only from a normal initialization can miss an unsafe entrance at some other store.
+\mini{An example with a remote cause}
+Two bits start at 00. At the first site an open entrance $a$ lets the player stop after changing the first bit to one. A second visit would restore it. A completed call at $d$ when the first bit is one clears that bit and sends a marble to a private inlet which sets the second bit. Now input $p$ at the second site can go to a different public inlet $q$, which always exits.
+\[
+  \slbox{00}\xrightarrow{[a\to a]}\slbox{10}
+  \xrightarrow{[d\to z]}\slbox{01}
+  \xrightarrow{[p\to q]}\slbox{failure}
+\]
+Protect $a$ or $q$. To discover this choice, we only needed to know whether each bit could ever be one, possibly at different times.
 
-\mini{Connection to universal computation}
-Bickford, Pitt, Ani et al. and UMC describe related mechanical or ideal computation constructions. The present theory supplies a tool for comparing their local interfaces. It does not supply the separate proof of unbounded memory, repeated progression and halting/output equivalence that universality requires. Nor does it certify the physical behavior of a marble-run component.
+\mini{Why a graph is enough}
+Mark every site set to one by a completed call from the start. Also mark sites set by an open self-return, called a seed. Draw an arrow $i\to j$ if a first visit at a one bit $i$ can send a second visit setting $j$ from zero to one. Follow all such arrows. If $j$ was already one when we reached $i$, our goal for $j$ was already met. If it was zero the indicated call sets it.
 
-\mini{Connection to previous work}
-The directed first-exit convention and forced continuation at connected locations are not new inventions. Bosboom's thesis discusses hiding and continuation. Chung et al. explicitly anticipate diode-protected I/O in their treatment of gadget and gizmo languages. The specific results here are the two exact selective-mask characterizations and the explicit-table fixed-start reduction, with correspondence to the literal circuit verified in Lean. Priority has not been established. Zhang et al. (2011) study directed label cut itself. Rohloff, Khuller and Kortsarz (2006) already establish a two-way conversion between coloured directed cuts and minimal sensor selection in supervisory control, an especially close precedent for automata-interface optimization. Zhu and Yang (2026) use label cuts for explanations of regular constraints in layered automata. Neither is the selective logical-boundary operation treated here.
+Any cross-return available initially or from an unconditional mark forces its destination. The other constraints say to protect a seed or a destination. A seed receiving a wire from another site would allow a third visit if its bit started at zero. A local cross-return to a seed forces that seed. After these forced choices, all remaining pairs join seeds to nonseeds, so a bipartite graph suffices.
 
-\note{One sentence to remember}{What a component computes depends not only on its internal routes and states, but also on where we agree the component ends.}
+\note{Where the easy algorithm ends}{Allow one more visit or one more local state and even testing the empty mask becomes PSPACE-complete. The companion paper \emph{How Much Can Two Visits Compute?} proves this with explicit networks.}
 
-\pagehead{21 / EXERCISES}{Try the arguments yourself}
+\pagehead{29 / A DESIGN TEST}{Which claims survive a change of boundary?}
+A switch designer specifies the terminal and the final bit after a completed call. Someone building a larger circuit then adds a branch at an internal inlet. Does the original description still predict every public history?
+
+\mini{Try these checks in order}
+First draw the ports and mark the public ones. Trace the completed route from each relevant store. Keep the store after each intermediate visit, even when the next inlet has the same name as the starting one.
+
+Next decide whether any initial setting is allowed or the machine is always reset to a designated start. With any initial setting, look for a strict continuation that exposes each questionable stop. With one designated start also ask how a player could reach the stop. An earlier protection might remove all the routes to it.
+
+Finally check the representation. A single explicit table lets us build the whole product. A local network might require exponentially many product states. The last lesson showed how much the number of visits and the memory of a single site can matter.
+
+\mini{How this relates to universality}
+An unbounded computer requires a means of extending its memory and simulating a general model of computation. The circuits here address a separate part of the design problem. If we use a mechanism as a subroutine, we need to know exactly what other components are allowed to observe between its entry and its return.
+
+\note{A practical question for a builder}{In the geared example, can a track deliver a marble to either repair port from outside without giving an internal marble an opportunity to leave at that junction? The identity passage specifies the directed behaviour a part must achieve. Testing tolerances, energy and collisions is a further engineering task.}
+
+\pagehead{30 / EXERCISES}{Try the arguments yourself}
 \mini{1. First-exit trace}
-In the one-bit table of page 2, start with bit 1. Give the output, final bit and visit count for the call sequence $A,B,A$.
+In the one-bit table in Lesson 01, start with bit 1. Give the output, final bit and visit count for the call sequence $A,B,A$.
 \mini{2. Same label, different event}
 Explain why replacing every observed label $[p\to p]$ by a stutter is unsound in the ordinary language. Find a counterexample.
 \mini{3. Private return point}
@@ -495,24 +719,24 @@ For an arbitrary extra transition $s\xrightarrow{a}t$, explain how to refute its
 \mini{5. Every witness}
 Suppose two bad witnesses for the same word have tag sets $\{a,b\}$ and $\{b,c\}$. Which of $\{a\}$, $\{b\}$, $\{a,c\}$ hit both?
 \mini{6. A path graph}
-For the vertex-cover construction with edges $(u,v),(v,w)$, determine the minimum fixed-start mask. Give a four-event counterexample if only $u$ is protected.
+For the vertex-cover construction with edges $(u,v),(v,w)$, determine the minimum fixed-start mask. Give a two-event counterexample if only $u$ is protected.
 \mini{7. Starting store matters}
 With one graph edge $(u,v)$, protect only $u$. Explain why fixed-start soundness holds but uniform soundness fails.
 \mini{8. Product verification}
 Why can the strict simulator be represented by a single automaton state, rather than a subset of states? Why is it enough to find a reachable strict failure sink?
 
-\pagehead{22 / SOLUTIONS}{Check your reasoning}
+\pagehead{31 / SOLUTIONS}{Check your reasoning}
 \mini{1.} $A$ from 1 exits $O_0$ after one visit and leaves 0. $B$ exits $O_0$, leaves 0, one visit. $A$ from 0 loops once, exits $O_0$ and leaves 0 after two visits.
 \mini{2.} A genuine $A$ feedback visit from 0 changes the bit to 1 and emits $[A\to A]$. An inert stutter with the same label does not. A subsequent $B$ read reports $O_1$ only in the former case.
 \mini{3.} No new complete calls arise. Each $A$ call gains one identity visit, and $B$ gains zero. Original states and exits are unchanged.
 \mini{4.} Find a word $h$ strict-legal at $t$ but such that $ah$ is not strict-legal at $s$. The word $ah$ distinguishes the two semantics.
 \mini{5.} $\{b\}$ and $\{a,c\}$ hit both. $\{a\}$ does not hit the second witness.
-\mini{6.} Protect only $v$; every edge is covered. If only $u$ is protected, select edge $(v,w)$, stop at $v$ and at $w$, then read 1. This is illegal strictly.
-\mini{7.} From neutral, mid can only be reached after interruption at $u$, which is protected. But from the mid store, unprotected $v$ can immediately self-return into high. The suffix read 1 distinguishes it from strict inert observation at $v$. Thus the all-store property also needs $v$.
+\mini{6.} Protect $v$. It meets both edges. If only $u$ is protected, use $[v\to v][c_w\to w]$. The first turn leaves $Q_v$, enabling the forbidden second stop.
+\mini{7.} From 0 the only way to reach $Q_u$ is blocked. Starting at $Q_u$ itself permits the forbidden stop $[c_v\to v]$ immediately.
 \mini{8.} A completed call is deterministic and an inert observation preserves the store; their labels are disjoint. Each ordinary path can be matched against at most one strict path. Every strict store accepts the empty suffix, so the only way a word is rejected is by reaching the failure sink while the ordinary path still exists.
 
 
-\pagehead{23 / MORE EXERCISES}{Cuts and the new equivalence}
+\pagehead{32 / MORE EXERCISES}{Cuts and the new equivalence}
 \mini{9. Free edges}
 A product graph has a free edge from $s$ to $x$, a $p$-labelled edge from $x$ to $y$, and a free edge from $y$ to $F$. What coloured edge appears after compression? What if a second coloured label $q$ must also be traversed?
 \mini{10. The last edge}
@@ -526,52 +750,75 @@ With $k=4$, name the fixed-start and uniform minimum masks in the upstream/paral
 
 \textbf{11.} Protect $a$ alone for fixed start; protect all four $b_i$ for uniform safety. All stores permit exactly the same strict words. The difference is the ordinary accessibility of a state that admits an interrupted forbidden letter.
 
-\pagehead{24 / REPRODUCIBILITY}{Reading the proof and the evidence}
-The mathematical source uses Lean 4.24.0 and the repository integrity checker. The central reduction is not an external numerical solver asserting a result: the local table, execution and language equivalences are definitions and lemmas. From \texttt{prior-art}:
+\pagehead{33 / FURTHER EXERCISES}{Reset, clocks and local switches}
+\mini{12. Two colours}
+Take a four-edge directed path with colours $p,p,q,p$. Why can we detect failure without entering a search copy? Would the real move $p$ followed by a second real move $p$ be a valid way to simulate the first two edges?
+
+\mini{13. Three experiments on one clock}
+Use $N=6,q=4$. How many ticks reach zero? After an interrupted $p$, how many more ticks reveal the phase difference? What does a completed $p$ do to the experiment?
+
+\mini{14. Six stores on the larger circle}
+In the divergent construction let the larger circle have six stores. Calculate the first tick count at which the actual $p$ exits and the expected one loops. Count all the letters of the witness.
+
+\mini{15. A new wire}
+On a binary two-visit network, suppose a seed $a$ returns to itself at bit zero. Someone connects a first visit at a different site directly to $a$. Can the two-visit promise survive if that first visit can take the wire?
+
+\mini{Solutions}
+\textbf{12.} Those two colours alone connect the endpoints. Stop at $p$ to reach $R_p$, then take the forbidden stop from $c_q$ to $q$. Repeating a real move on the same colour would violate the reset rule, since the second visit must exit.
+
+\textbf{13.} Five ticks, then one stop, then three ticks give nine letters. A completed $p$ sends both sides to 5 and erases the phase difference.
+
+\textbf{14.} The small circle has five stores. The first suitable multiple of six is 24, with remainder four modulo five. The stop and final call bring the length to 26.
+
+\textbf{15.} No. Start the receiving bit at zero independently of the sending site. The second visit returns to $a$ and the call still needs a third visit.
+
+\pagehead{34 / REPRODUCIBILITY}{Reading the proofs and the evidence}
+In the repository's \texttt{prior-art} directory, with Lean 4.24.0 and Python 3.10 or later available, run
 \begin{verbatim}
-lake build
-python verify_integrity.py
-python selective-insulation/native_examples.py
-python selective-insulation/screen.py
-python selective-insulation/check.py
+python3 verify_integrity.py
+python3 protection-experiments/run.py
 \end{verbatim}
-\begin{tabular}{@{}p{.45\linewidth}p{.49\linewidth}@{}}
-\toprule Source & What it verifies\\\midrule
-\texttt{SelectiveInsulation.lean} & Complete calls and exact visit increment\\
-\texttt{SelectiveResidual.lean} & Uniform least mask, fixed-start hitting sets\\
-\texttt{SelectiveOperational.lean} & Literal wrapper and interrupted paths\\
-\texttt{OperationalQuotient.lean} & Actual quotient and decorated strict languages\\
-\texttt{SelectiveHardness.lean} & Native graph table, two-visit bound and cover\\
-\texttt{SelectiveHardnessNetwork.lean} & Generic network execution\\
-\texttt{SelectiveQuotientHardness.lean} & Exact fixed-start quotient equivalence\\\bottomrule
-\end{tabular}
-\mini{Primary references}
-\begin{itemize}
-\item Chung et al., \emph{Gadgets and Gizmos}, arXiv:2612.10147v1, especially \S6.2 and Definition 5.3. \url{https://arxiv.org/abs/2612.10147}.
-\item Bosboom, J., thesis (2020), \S2.3, especially \S2.3.2 on forced continuation. \url{https://erikdemaine.org/theses/jbosboom.pdf}.
-\item Ani et al., \emph{Trains, Games, and Complexity}, Figure 3, Corollary 2.10. Repository ANI.md gives source correspondence.
-\item Karp, R. M., \emph{Reducibility among combinatorial problems} (1972). Standard NP-completeness of Vertex Cover.
-\end{itemize}
-Repository: \url{https://github.com/pauloabelha/umc}.
+The first command rebuilds the proofs and checks their dependencies. The second runs finite experiments. If you change any rows in a copy of the code, a disagreement can help you find the mistake.
 
-\pagehead{25 / FURTHER READING}{The label-cut connection}
-\begin{itemize}
-\item Zhang, Cai, Tang and Zhao (2011), \emph{Approximation and Hardness Results for Label Cut and Related Problems}, \S1. \url{https://doi.org/10.1007/s10878-009-9222-0}.
-\item Rohloff, Khuller and Kortsarz (2006), \emph{Approximating the Minimal Sensor Selection for Supervisory Control}, \S4.1--4.2 and Theorem 2. Their interface optimization modifies observation of supervisory specifications, not marble entrance wrapping.
-\item Zhu and Yang (2026), \emph{Label Cuts in Layered Automata: Short Explanations for the Regular Constraint}, Theorem 1. \url{https://arxiv.org/abs/2610.00121}. This addresses bounded layered automata and position-value explanations rather than repeatable gadget calls.
-\end{itemize}
-\mini{New proof map}
 \begin{tabular}{@{}p{.43\linewidth}p{.51\linewidth}@{}}
-\toprule Source & What it verifies\\\midrule
-\texttt{WordEndpoint.lean} & Word-level endpoint and representative criteria\\
-\texttt{LabelCutForward.lean} & Product graph, free-edge compression, labelled cut\\
-\texttt{LabelCutNative.lean} & Literal ready/paused table and graph reachability\\
-\texttt{LabelCutNetwork.lean} & Network and ordinary quotient correspondence\\
-\texttt{LabelCutQuotient.lean} & Forward equivalence for actual quotient\\
-\texttt{LabelCutGap.lean} & Arbitrary uniform/fixed-start optimum gap\\\bottomrule
+\toprule Source & Subject\\\midrule
+\texttt{OperationalQuotient.lean} & Raw visits and public words\\
+\texttt{SelectiveResidual.lean} & Least mask and bad witnesses\\
+\texttt{WordEndpoint.lean} & Why one witness per word suffices\\
+\texttt{OneBitGap.lean} & One bit and arbitrarily many entrances\\
+\texttt{TwoLetterCover.lean} & An uncovered edge in two turns\\
+\texttt{LabelCutForward.lean} & Product and free edges\\
+\texttt{LabelCutNetwork.lean} & Smaller graph construction\\
+\texttt{ResetCut.lean} & The full reset construction\\
+\texttt{ResetCompiler.lean} & Executable table and row count\\
+\texttt{SharpBound.lean} & Refinement and short evidence\\
+\texttt{SharpLinear.lean} & Attaining every $N+q-1$\\
+\texttt{SharpQuadratic.lean} & Clocks and divergence\\
+\texttt{LocalBinary.lean} & Markers and bipartite clauses\\
+\texttt{LocalThreeVisits.lean} & Binary simulation\\
+\texttt{LocalThreeStates.lean} & Ternary simulation\\\bottomrule
 \end{tabular}
 
-The review which sharpened this exposition also independently checked finite examples of the word-level and graph constructions. Those tests were subsequently replayed; the central semantic statements were then proved in Lean. Complexity accounting for explicit finite tables is separate from the kernel-checked semantic correspondence.
-\note{Open questions}{Does a fixed toy-feasible component vocabulary realize the same optimization hardness? Can a physical machine safely insulate these ports under tolerances, collision dynamics and sustained operation? Neither question is answered by an ever-growing abstract transition table.}
-\end{document}
+\mini{What is verified?}
+Lean checks the stated semantic theorems for arbitrary parameters. The papers give the separate arguments about polynomial time, space, input sizes and previously established complexity results. The compiler's exact row count has its own Lean proof.
 
+\note{Repository}{\url{https://github.com/pauloabelha/umc/tree/main/prior-art}}
+
+\pagehead{35 / FURTHER READING}{Where the ideas came from}
+\mini{Mechanisms and their boundaries}
+Chung and colleagues discuss input/output gadgets and one-way protection in Section 6.2 of \emph{Gadgets and Gizmos}. Their question motivates our choice of interface. \url{https://arxiv.org/abs/2612.10147}
+
+For a computer built from falling balls, see Lenny Pitt's \emph{Turing Tumble is Turing-complete}. Compare the work of a switch with the work needed to release the next ball. \url{https://arxiv.org/abs/2110.09343}
+
+Ani and colleagues study the switch with two set lines that supplies the source problem in our network paper. Look at Theorem 2.6 of the journal version. \url{https://doi.org/10.1016/j.tcs.2023.113945}
+
+\mini{Cuts, sensors and state comparison}
+Rohloff, Khuller and Kortsarz (2006), \emph{Approximating the Minimal Sensor Selection for Supervisory Control}, Sections 4.1 and 4.2, already give reductions in both directions between sensor selection and coloured cuts. Compare what installing a sensor does with what protecting a junction does.
+
+Zhang, Cai, Tang and Zhao (2011) give the path interpretation of label cut. A single selected label can meet many paths. \url{https://doi.org/10.1007/s10878-009-9222-0}
+
+Edward F. Moore (1956), \emph{Gedanken-experiments on sequential machines}, Theorems 6 and 7, develops the classical state comparison behind our refinement proof. Our two clocks show why the termination assumption matters for this one-sided test of observable histories.
+
+\mini{The two research papers}
+\emph{When May a Marble Stop?} gives the general quotient proof, both graph constructions and the shortest-witness results. \emph{How Much Can Two Visits Compute?} treats locally described networks and proves the sharp change in complexity when a single site can take a third state or a turn can make a third visit.
+\end{document}

@@ -1,7 +1,7 @@
 \documentclass[a4paper,UKenglish,anonymous]{lipics-v2021}
 \hideLIPIcs
 \nolinenumbers
-\title{When May a Marble Stop?\protect\\Entrance Protection and Directed Label Cut}
+\title{When May a Marble Stop?\texorpdfstring{\protect\\}{ }Entrance Protection and Directed Label Cut}
 \titlerunning{Entrance Protection and Directed Label Cut}
 \author{Anonymous}{Author information withheld for review}{}{}{}
 \authorrunning{Anonymous}
@@ -14,15 +14,18 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-A deterministic input/output gadget can agree with a second gadget on every completed call yet admit different histories when a traversal may stop at a public feedback inlet. Moving a selected public entrance upstream through a one-way identity preserves completed calls while hiding that stopping location. We characterize the minimum such protection in the ordinary gadget quotient. Requiring agreement from every retained store yields a unique least sufficient mask, computable in polynomial time for explicit finite tables. Requiring agreement only from a designated store instead gives an optimum-preserving equivalence with directed Minimum Label $s$--$t$ Cut. The forward reduction uses a product with a deterministic strict monitor, eliminates free edges, and bounds counterexample length by the square of the number of retained stores. In the reverse direction, any directed label cut admits a literal one-site deterministic table with one terminal and at most two visits per original completed call. Its strict language is identical from every store; nevertheless the uniform optimum can exceed the fixed-start optimum by an arbitrarily large factor. Semantic correspondences and the witness bound are checked in Lean, with separate polynomial-size arguments. The objective counts protected entrance labels, not mechanical parts.
+A marble tips a switch and passes an entrance on the way to its exit. May we stop there and make the next move elsewhere? We study the fewest entrances that must be moved upstream through one-way identities to preserve exactly the completed-call language. Uniform safety has a unique least solution computable in polynomial time on explicit tables. At one designated start the problem is equivalent, mask by mask, to directed Minimum Label $s$--$t$ Cut. Every such cut problem can be realised by a single site where \emph{every} call, from \emph{every} store, exits at the same terminal and resets the entire store in at most two visits. One bit already gives a gap of $1$ versus any $k$. For $N$ stores and $q$ distinct strict languages, terminating calls give a sharp $N+q-1$ bound on the shortest separating history. Allowing divergence makes quadratic length necessary. We prove the semantic results in Lean and give separate complexity arguments.
 \end{abstract}
 \input{body.tex}
 \input{labelcut.tex}
-\input{examples.tex}
+\input{reset.tex}
+\input{witness.tex}
 \input{scope.tex}
 \clearpage
 \input{bibliography.tex}
 \clearpage
 \appendix
+\input{compact.tex}
+\input{examples.tex}
 \input{artifact.tex}
 \end{document}

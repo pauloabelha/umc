@@ -1,0 +1,132 @@
+\section{Realising any cut when every call resets}
+\label{sec:reset}
+
+A reset makes a completed control call useless for advancing a
+computation. A stopped self-return can advance it, but there is a
+constraint. If the first visit at $p$ leads back to $p$, then the next
+visit at $p$ must exit and reset. How can we follow two consecutive
+graph edges of the same colour? We use two colours known to be open.
+Their alternating returns let us search a list of possible next edges.
+We absorb graph edges of those two colours into a reachability test.
+
+\begin{theorem}[Full reset]\label{thm:reset}
+Given a directed graph on $n$ vertices, with distinct source $s$ and
+target $t$ and $m$ colours $P$, one can construct in polynomial time a
+one-site table with $2m$ inputs and $2+m+2m^2n(mn+1)$ stores.
+Each original call from every store ends at $z$ with store $0$ in at
+most two visits. For every mask $W$, safety from $0$ holds exactly
+when $W\cap P$ is a label cut. The optimum is preserved.
+\end{theorem}
+
+\paragraph*{Primitive instructions.}
+For each colour $r$ give the site an input $r$ and a fresh control
+$c_r$. Outputs have fixed wires to the colour inputs or $z$.
+The default throughout is $[z,0]$. Use a dead store $D$ with
+only defaults. The two kinds of exceptional row are
+\[
+ X\xrightarrow{r}Y \ \equiv\ \delta(X,r)=[r,Y],
+ \qquad
+ F(X,r)\ \equiv\ \delta(X,c_r)=[r,D].
+\]
+An open $r$ allows a real $(r,r)$ in the first case and a forbidden
+$(c_r,r)$ in the second. Protecting a control has no effect.
+
+\paragraph*{Choosing colours.}
+Write $C(p,q)$ if $\{p,q\}$ alone permits an $s$--$t$ path.
+Include $0\xrightarrow{p}R_p$ for every $p$, and $F(0,p)$ whenever
+$C(p,p)$ holds. For each ordered pair $p\ne q$, include
+$F(R_p,q)$ if $C(p,q)$ holds. Otherwise include
+$R_p\xrightarrow{q}A_{s,0}^{pq}$. Reaching this last store by
+interruptions certifies that both $p$ and $q$ are open.
+
+\paragraph*{Moving through the graph.}
+In the copy for $p,q$, temporarily regard their edges as free.
+Use (6) to obtain the compressed edges $u\xrightarrow{r}v$,
+where $r\notin\{p,q\}$. At each vertex list all $mn$ pairs $(r,v)$
+in a cyclic order, with one extra blank slot. Let $i^+$ be the
+next slot. Use stores $A_{u,i}$ and $B_{u,i}$, suppressing $pq$.
+The following are all the additional rows for distinct $p,q$.
+Copies with $p=q$ are unreachable padding and can use the same rules,
+giving the $q$ default precedence over the $p$ move at $A$.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Condition at slot $i$ of $u$ & Exceptional rows\\
+\midrule
+Every slot & $A_{u,i}\xrightarrow{p}B_{u,i^+}$,\quad
+$B_{u,i}\xrightarrow{q}A_{u,i}$\\
+$(r,v)$ is a compressed edge, $v\ne t$ &
+$A_{u,i}\xrightarrow{r}B_{v,0}$\\
+$(r,t)$ is a compressed edge & $F(A_{u,i},r)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, on a path of three distinct colours $p,q,r$, choosing
+$p,q$ leaves a compressed $r$ edge straight from $s$ to $t$. Stop at
+$p$, then $q$, then use as many pairs $(p,p)(q,q)$ as needed to
+find its slot. The last stop records $(c_r,r)$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:reset}]
+After any return to $r$ the row at the new store on $r$ is a
+default. At $R_p$ this uses the distinctness check. At $A$ there is
+no move on $q$, and at $B$ only $q$ can move. In particular neither
+a search move on $p$ nor a compressed move on $r$ continues at $B$
+when allowed to finish. This proves the reset guarantee, even for
+unreachable stores. Every sequence of idles and input-to-$z$ calls is
+strictly legal. Hence failure is equivalent to reaching an open $F$
+stop.
+
+Before the first such stop, a completed call restarts the construction.
+At $R_p$, $p$ must be open. In any reached copy, both selected colours
+are open and the vertex of the cursor is graph-reachable through open
+colours. These assertions hold initially and persist under idles,
+search moves and compressed moves, since each compressed edge expands
+to an open path. An open $F$ at the root, at $R_p$, or in a copy thus
+certifies an open path to $t$.
+
+Conversely, take a surviving path. A single open colour suffices if the
+path is monochromatic. Otherwise choose two distinct colours $p,q$ on
+it. If $C(p,q)$ holds, stop at $p$ and use $F(R_p,q)$. If it fails,
+the path has at least one nonfree edge and compresses by (6). Enter the
+copy, search each required slot by alternating $p,q$, follow each
+internal edge with a return on $r$ and then $q$, and take the final
+$F$. Truncate at the first target if necessary. Theorem~\ref{thm:bridge}
+transfers both directions to the wrapped quotient.
+
+Two distinguished stores, $m$ selectors and two stores per ordered
+pair, vertex and slot give the stated count. Boolean reachability
+and (6) for each pair, followed by row enumeration, take polynomial
+time. Parallel copies of a triple can be merged. With no colours
+there are no inputs and the empty mask suffices. Projecting away
+controls never increases cost and extending a cut by no controls
+preserves cost.
+\end{proof}
+
+\begin{corollary}[Two letters suffice for hardness]\label{cor:complexity}
+On explicit tables the fixed-start budget problem is NP-complete even
+under full reset with at most two visits and with shortest separating
+length exactly two for every insufficient mask.
+\end{corollary}
+\begin{proof}
+Guess a mask and use Theorem~\ref{thm:forward}. For hardness orient
+each edge of a Vertex Cover instance~\cite{karp} arbitrarily. Give
+each vertex $u$ a store $Q_u$, an input $u$ and a control $c_u$.
+With the same reset default, use only
+\[
+    \delta(0,u)=[u,Q_u],\qquad
+    \delta(Q_u,c_v)=[v,Q_u]\quad\text{for }u\to v.
+\]
+Every second visit resets. From zero a real stop at $u$ is the only
+way to enter $Q_u$ before failure. The first forbidden stop then
+requires an open $v$ with $u\to v$. Conversely an uncovered edge
+gives $(u,u)(c_v,v)$. No first letter can fail. Thus the masks
+restricted to vertex names are exactly the covers.
+\end{proof}
+
+\paragraph*{When the choice disappears.}
+If all calls finish and $s\mapsto H(s,p)$ is injective for each $p$,
+a positive return from $p$ to $p$ leaving $t$ satisfies
+$H(s,p)=H(t,p)$ by determinism. Hence $s=t$. Until the first
+cross-input stop every store is reachable by completed calls alone.
+Exactly the cross-input destinations available at such stores must
+be protected, giving a least fixed-start solution.

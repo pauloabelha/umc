@@ -6,6 +6,16 @@ Lean code written by the original authors. The scope of each theorem is given
 in its accompanying source note. Neither a proved transition table nor a
 discrete simulation is, by itself, mechanical qualification.
 
+## Entrance protection
+
+| Manuscript | Question |
+|---|---|
+| [When May a Marble Stop?](fun-label-cut-edition/FUN.pdf) | Which entrances must be protected in an explicit table, even when every completed call resets it? |
+| [Where does the machine end?](student-label-cut-edition/STUDENT.pdf) | How can one trace the examples and derive the proofs by hand? |
+| [How Much Can Two Visits Compute?](short-call-edition/SHORT-CALLS.pdf) | What changes when the input lists only local switches and their wiring? |
+
+[Proof map](label-cut/README.md) · [Literature review](label-cut/PRIOR-ART.md) · [Replay guide](protection-experiments/README.md) · [Lean build receipt](verification.log)
+
 ## Sources
 
 - Neil Bickford, *Marble Runs and Turing Machines*, G4G11 (2014).
@@ -177,10 +187,10 @@ python3 verify_integrity.py
 The verifier checks all locked source bytes, cleans and rebuilds the
 integrated native and prior-art libraries, rejects nonstandard axioms and
 warnings, audits every public PriorArt theorem and checks critical native
-dependency paths. The current receipt records 136 locked files, 104 build
-jobs, 1,110 theorem declarations audited, and seven explicit dependency
-checks. This count includes supporting lemmas and generated theorem
-declarations, not 1,110 independent research discoveries.
+dependency paths. The [current receipt](verification.log) records 190 locked files, 157
+build jobs, 3,136 theorem declarations audited and 69 explicit dependency
+checks. This project-wide count includes supporting lemmas and generated
+theorems.
 
 Change a locked definition only through explicit review of its claim and
 dependent contracts; do not regenerate the lock to conceal a failure.

@@ -1,0 +1,5 @@
+One-bit gap       7 stars, 87,376 table/mask pairs, both quantifiers
+Vertex cover      75 simple graphs, 16,932 table/mask pairs, both quantifiers
+Label cut         28,572 graphs, 527,742 graph/label-mask pairs
+                  1,055,484 checks with no controls or all controls protected
+All comparisons passed.

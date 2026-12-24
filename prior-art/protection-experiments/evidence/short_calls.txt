@@ -1,0 +1,2 @@
+5,250 circuits with initial conditions, 1,490 reach the goal.
+10,500 network simulations agree. All structural visit checks passed.

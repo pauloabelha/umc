@@ -1,0 +1,5 @@
+All calls complete: 5,050 pairs with 1 <= q <= N <= 100. Every measured q and distance N+q-1 matched.
+Some calls diverge: 99 cases with 2 <= n <= 100. Every distance n^2+1 matched for N=2n+1.
+Two-store screen: 32,768 table-mask-start triples, 2,048 of 4,096 tables with all calls complete.
+Uniform minima by size 0, 1, 2: 1,024 / 2,192 / 880.
+Maximum shortest distances when all calls complete: q=1 gives 2, q=2 gives 3.
