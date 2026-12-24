@@ -56,3 +56,9 @@ and boundary with physical evidence. See PROSE-REVIEW.md. The abstract,
 all displayed equations, every literal circuit table and the bibliography
 were automatically compared with the previous version and are unchanged.
 No Lean or mechanical claims changed.
+
+## Final typography and submission review (24 Dec 2026)
+Rephrased two math-adjacent sentences, improved section headings and
+reference URLs, and verified anonymous PDF metadata and 19-page rendering.
+No mathematical content changed. See FINAL-POLISH.md and
+BUILD-RECEIPT-FINAL-POLISH.txt for evidence and provisional venue rules.

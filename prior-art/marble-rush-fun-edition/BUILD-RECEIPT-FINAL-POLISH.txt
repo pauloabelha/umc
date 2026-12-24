@@ -1,0 +1,9 @@
+24 December 2026; final typography revision, not a new proof.
+Build: pdfLaTeX 3 passes, official LIPIcs class; 19 A4 pages.
+Rendered all pages; visually inspected overview and detailed pp. 11–13, 19.
+No overfull boxes, undefined references or hyperref warnings. Optional
+fontawesome5 remains unavailable; no effect on anonymous manuscript.
+Compared against immediately preceding source: one abstract, seven display
+equations, four tabular environments, ten theorem/lemma/corollary/definition
+environments identical. Verified PDF metadata and four exact bibliography
+URI annotations; no author identity in metadata or repository URL.
