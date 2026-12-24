@@ -8,6 +8,7 @@ export const STOCK={
  'B-03':{name:'Open support',color:'gray',size:[1,1,1],ports:[['in',[0,1,.5]],['out',[1,1,.5]]],source:'5716 p2'},
  'B-05':{name:'Corner support',color:'red',size:[1,1,1],ports:[['in',[0,1,.5]],['out',[.5,1,1]]],source:'5716 p2'},
  'P-01':{name:'Grid base',color:'base',size:[4,1,2],ports:[],source:'5716 p2'},
+ 'T-04':{name:'Lime curved track',color:'green',size:[2,1,2],ports:[['in',[0,1,.5]],['out',[1.5,1,2]]],source:'5716 p21'},
  'T-06':{name:'Straight track',color:'gray',size:[2,1,1],ports:[['in',[0,1,.5]],['out',[2,1,.5]]],source:'5716 p2'},
  'T-08':{name:'Down ramp',color:'red',size:[2,2,1],ports:[['in',[0,2,.5]],['out',[2,1,.5]]],source:'5296 p5'},
  'T-14':{name:'Curved inlet',color:'yellow',size:[2,2,1],ports:[['in',[0,2,.5]],['out',[2,1,.5]]],source:'5296 p2'},

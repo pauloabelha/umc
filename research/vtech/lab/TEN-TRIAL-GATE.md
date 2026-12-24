@@ -56,3 +56,13 @@ Samples and exact guide variant retained separately. The actual B05
 internal guide remains unobserved; further blind tuning is not a stock
 realization. The next meaningful mechanical evidence is the guide's
 real swept cross section, magnetic force/gap, and pickup/discharge video.
+
+The browser now offers the failed B02/B05/T04 clearance hypothesis as a
+labeled selectable source-layout experiment, with manufacturer-family
+orange/red/lime colors. The physical top view intersects the actual
+modeled oriented collider boxes against reference cells (including
+moving bodies), excluding decorative supports. An amber marker follows
+the real sampled centre; outlined cells identify multiple intersecting
+leaf colliders. This is not declared stock lattice ownership or a
+physical clearance certificate. Browser 390/1440 tests pass. The pane
+links to this physical lab explicitly as separate component fixtures.
