@@ -1,0 +1,12 @@
+desktop metal 2.05s · metal: escaped test fixture
+1.69s · metal: departed strip
+1.62s · metal: far envelope
+1.51s · metal injected
+desktop paused Resume
+desktop barrel 0.83s · ordinary injected errors []
+mobile metal 1.92s · metal: escaped test fixture
+1.56s · metal: departed strip
+1.49s · metal: far envelope
+1.37s · metal injected
+mobile paused Resume
+mobile barrel 0.76s · ordinary injected errors []

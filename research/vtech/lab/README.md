@@ -1,0 +1,23 @@
+# VTech visual physics laboratory
+
+Launch the integrated VTech branch route `/research/vtech/lab/` after `npm run build` (Vite root multi-entry build), or after installing the pinned repository dependencies, standalone: `npx vite --host 127.0.0.1 --port 5182` from this directory, then `npx vite build`.
+
+- `catalog.mjs` gives **provisional** cell-native component dimensions, source page, named ports and coloring; `_size` values are schematic occupancy estimates, not measured stock dimensions. Tapered channels are created from the same segment boxes used as collision shapes. Rendering has no authority over physics.
+- `physics.mjs`: shared Rapier geometry and live bodies for M56 strip/T17/T06 proxy and M18 hinge/T14/T08/M07 proxy. Gravity and rigid-body impulses, joint limits and explicit static magnetic force. Drop controls are external experimental feeds. Observers record position crossings and escapes only. Support housings, base styling and magnet end clips are visual reference approximations, not collision guides; source gaps and unmeasured internals are explicitly visible in the evidence panel. Positions use cell units, with provisional SI mapping only for solver. No exact VTech molded dimensions claimed.
+- `app.mjs`: WebGL with physically based plastic material/clearcoat/procedural grain; CPU projection fallback of the same shape/body scene graph if WebGL is unavailable. Desktop/mobile, orbit, zoom, two separate material inputs, mixed sequence, pause/resume, reset, field strength including zero, collision geometry overlay and live event trace. Source links from the official manuals. No public claim of fully functional stock sorter or barrel. The component cards declare geometry/ports provisional.
+
+## Run and evidence
+
+```sh
+node test-physics.mjs
+node barrel-screen.mjs
+node barrel-clearance-screen.mjs
+# With a working Chromium binary and preview server at :5182:
+CHROME_BIN=/path/to/chromium node test-ui.mjs
+```
+
+Tests run against pinned Rapier 0.20 and Three 0.185. Desktop 1440×1050 and mobile 390×844 actual browser UI verified (CPU fallback because local Chromium cannot create WebGL). Drop both material types, first metal crossing qualified **strip envelope only**, pause/resume, tab switch and M18 feed, no page JS errors. No GPU visual verification in this environment; the three-dimensional GPU version is code-built but not claimed tested. Standalone and root multipage Vite build succeeded. Full exact source of recent UI and physics tests accompanies receipts. `ui-results.txt` records browser exercise; simulation timestamps depend on browser wall time.
+
+Actual M56 test: with field=6 the metal crosses the far-envelope test; plastic drops earlier; disabling the force makes metal fail that envelope; a mixed pair behaves accordingly. Both then escape the unqualified test fixture, so **no successful stock capture**. Near/far visible mounting clips are approximate; projected socket gaps ~0.12/0.13 cells, not claimed snapped/qualified. T17 falls and far B05 internal guide remain the most important actual hardware gaps. This is a useful interactive model for falsifying a geometry proposal, not a simulation of a verified stock sorter. The UI explicitly reports escape events.
+
+M18 feed reaches a hinged moving bowl. 32 mixed-load tests with four balance values and four stops; additional 48 clearance-variation tests with two stops, three lower ramps, four balances and two orders. None achieved two outlet-region events after both injections and empty reset. Lowering the unqualified T08 receiving ramp allows larger rotation than baseline but still fails full contract. For ramp offsets below the nominal base this is only a clearance diagnostic, not a plausible stock geometry or an attempted assembly. All negative receipts preserved. An outlet-region event is not an actual catch. Restoring mass and hinge travel are not measured. Next obtain actual empty balance, pivot/stop and rounded bowl profiles and fit the real T08 coupling. No manual action or software resets during a trial.
