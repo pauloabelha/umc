@@ -15,6 +15,8 @@ import ChungSeparation
 import ChungTerminatingSeparation
 import GoalTerminalization
 import BoundaryWrapper
+import SelectiveOperational
+import SelectiveHardness
 import Progress
 import FiniteResidual
 import ExecutableHiding
@@ -149,4 +151,13 @@ run_cmd (checkDependencies ``PriorArt.BoundaryWrapper.wrapper_language
 run_cmd (checkDependencies ``PriorArt.BoundaryWrapper.Regression.separation_removed
   [``PriorArt.BoundaryWrapper.wrapper_language,
    ``PriorArt.ChungTerminatingSeparation.hidden_cross_equal])
+run_cmd (checkDependencies ``PriorArt.SelectiveOperational.actual_uniform_iff
+  [``PriorArt.SelectiveOperational.selected_moved_iff, ``PriorArt.SelectiveResidual.uniform_mask_iff,
+   ``PriorArt.SelectiveInsulation.selected_run])
+run_cmd (checkDependencies ``PriorArt.SelectiveOperational.actual_fixed_iff
+  [``PriorArt.SelectiveOperational.selected_moved_iff, ``PriorArt.SelectiveResidual.fixed_mask_iff,
+   ``PriorArt.SelectiveResidual.tagged_iff])
+run_cmd (checkDependencies ``PriorArt.SelectiveHardness.sound_iff_cover
+  [``PriorArt.SelectiveHardness.cover_sound, ``PriorArt.SelectiveHardness.missed_edge_bad,
+   ``PriorArt.SelectiveHardness.step])
 end PriorArtIntegrity

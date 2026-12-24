@@ -127,7 +127,7 @@
     "FiniteResidual.lean": "c4b3c3cf54ba1a294290b1c0686c29a581ebb9a9c24fa4ed41b34fbb7a1488d5",
     "GoalTerminalization.lean": "d8e4600da7b23fe9d14131ac8b71bab39462a2dbb12b7f8f1fcc96c3e84bf019",
     "IOLanguage.lean": "a1cd468ee7a27d9f335d875f9a17cec7f4d93d1b41b825616bc59287bd838734",
-    "Integrity.lean": "0b31dc4a949d4397438aad15552f775ce0e0e76cbba98f02952da3120a310d9e",
+    "Integrity.lean": "c3d0ad57ce40d856d4c4132e746832597a0be316f721dfdd376cb05c437438e5",
     "Interop.lean": "9b937ed5ddb86de871b40c617b457794aea70000258664cdd86e7127155033a8",
     "InteropExamples.lean": "494d80dfbb51fbc2642b95fee5a341f852d39a27e944e0cc500cbab64c599b8d",
     "LanguageTensor.lean": "5b9cb815efa91c2a7dd77171ee5b6b0214c15843d03d85e7ce131424fe305afa",
@@ -143,6 +143,10 @@
     "ResourceBounds.lean": "2e772a4ba7ece6b9ce91a6a8d82607680a8f5ad65fba41dda0971fc35a0cfce2",
     "ResourceComparison.lean": "880b3d3a6a29f086fc9c1d1cf11c919a71a10907d8bd62bfd47734c21b444326",
     "Schema.lean": "363e83cc7b44ec37314f55b3203a3a1b17f3df49c0a28ec8427d81abffca43b2",
+    "SelectiveHardness.lean": "a2b8357c4bb8d4c832d95d3b715d543c2399c38ada018a5f5a732122268d96aa",
+    "SelectiveInsulation.lean": "7ec0b248ee13aac651768c0a63adb61b5e1328ae13131469d787270afdbaf328",
+    "SelectiveOperational.lean": "e11781b1b66bf35237a413b5f81dd4e5f804214285964b52175f30de92b356e7",
+    "SelectiveResidual.lean": "00c088c99c235f019c0b254fbc6c5bd79df9985cdc299535e8cfc8fc2f1b6b55",
     "Substitution.lean": "18ff229bef5fe551659e957f0af2f2030081b808400e545af23ec80c6c4e8bca",
     "UMCObservable.lean": "3be032d08137ae708a945a31ac8f514c82ca0e62a6552346c9f229dce14781b6",
     "certificates/ani.json": "7af58bd0aeb9a4ad4ba34e617f06592e4ad1a7e6381bd54ede0e61812f5688c4",
@@ -150,12 +154,12 @@
     "certificates/cut.json": "aac17f35d4b442ed5c9a5e0d721f8935f5a7d843d40f74eb741602ab755e3fef",
     "certificates/pitt.json": "0d44e5480a56f0b96fe017390a2bb8053a53e6a7738bcbd522b0693a97c853af",
     "certificates/umc.json": "b3ce4c927deeaf1af0f93ed0f5dc26d4be289eac7c13a0324e1e142088e66586",
-    "lakefile.toml": "9c7e2f63c5dad9de1cc674d7879861fd7e07a0d60156e91fc9380468417bc39f",
+    "lakefile.toml": "1b9162dcae5c3d6bb3164c424b84dce84fd23c76eef6e8ecbfa9530c33d9fc07",
     "lean-toolchain": "42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434",
     "vendor/UniversalityDB/ComputationalMachine.lean": "a824b63aa185bba21c7d97d3fbd49da1bf5c8c2cefbb62256e7aa728111e185c",
     "vendor/UniversalityDB/LICENSE": "a7bd11ed8e66d729ce6872eba23d96974a22c255c2f91b8c3f1e99c279b8d3f8",
     "vendor/UniversalityDB/SimulationEncoding.lean": "e1440825c13bcea7ffaf0dbbab7b1d26f51e07cb1eb93a5e75562ed721ed68d4",
-    "verify_integrity.py": "a41212f59a83df9036990e0b99b17260f04257ea92893cc4043aa38d44b73741"
+    "verify_integrity.py": "ba5d2763318d054da301fe81be47f69523404429923b080c68a42a71da67a668"
   },
   "source_baseline": "cce7444f7fce8667a2c855fae7546d946aca5c20"
 }

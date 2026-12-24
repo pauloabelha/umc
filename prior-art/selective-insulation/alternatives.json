@@ -1,0 +1,19 @@
+{
+  "tables": 4096,
+  "graph_mask_pairs": 16384,
+  "counts": {
+    "0": 1024,
+    "1": 2192,
+    "2": 880
+  },
+  "complete": {
+    "0": 448,
+    "1": 1216,
+    "2": 384
+  },
+  "bad_witness_hitting_mismatches": 0,
+  "examples": [],
+  "alternative_minimum": 0,
+  "alternative_examples": [],
+  "nontrivial_masks": 540
+}
