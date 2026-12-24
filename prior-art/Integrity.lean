@@ -1,3 +1,12 @@
+import FullImportInitialization
+import FullImportCheck
+import FlatImportFixture
+import FlatImport
+import OneBarrelReceiptExamples
+import OneBarrelScopedExamples
+import OneBarrelBoundaryExamples
+import TypedElaborationExamples
+import OneBarrelReceiptAdapter
 import ResetExecutableBridge
 import Normalize
 import ResetTable
@@ -345,4 +354,48 @@ run_cmd (checkDependencies ``PriorArt.ResetExecutableBridge.compiler_checker_com
    ``PriorArt.ResetCut.quotient_iff_cut,
    ``PriorArt.Network.advance,
    ``PriorArt.ExecutableLabelCut.backward])
+
+run_cmd (checkDependencies ``PriorArt.TypedElaboration.flatten_sound
+  [``PriorArt.HierarchicalReceipt.expand_exact,
+   ``PriorArt.TypedElaboration.flatten_event])
+run_cmd (checkDependencies ``PriorArt.OneBarrelReceiptAdapter.blueprint_metered
+  [``PriorArt.TypedElaboration.blueprint_first,
+   ``PriorArt.OneBarrelReceiptAdapter.replay_metered,
+   ``PriorArt.OneBarrelReceiptAdapter.event_refines_meter,
+   ``MarbleRelay.OneBarrel.meetings,
+   ``MarbleRelay.OneBarrel.pass])
+
+
+run_cmd (checkDependencies ``PriorArt.FlatImport.importCircuit_exact
+  [``PriorArt.FlatImport.flatten_import])
+run_cmd (checkDependencies ``PriorArt.OneBarrelReceiptAdapter.next_blueprint_metered
+  [``PriorArt.OneBarrelReceiptAdapter.nextBoundary_sound,
+   ``PriorArt.OneBarrelReceiptAdapter.replay_metered,
+   ``PriorArt.OneBarrelReceiptAdapter.event_refines_meter,
+   ``MarbleRelay.OneBarrel.meetings,
+   ``MarbleRelay.OneBarrel.pass])
+
+
+run_cmd (checkDependencies ``PriorArt.FlatImportFixture.smallCPU_roundTrip
+  [``PriorArt.FlatImport.flatten_import,
+   ``PriorArt.FlatImportFixture.smallCPU_admissible])
+
+
+run_cmd (checkDependencies ``PriorArt.FullImportCheck.replayCheck_sound
+  [``PriorArt.FlatImport.flatten_import,
+   ``PriorArt.OneBarrelReceiptAdapter.nextBoundary_sound,
+   ``PriorArt.TypedElaboration.replay_flatten])
+run_cmd (checkDependencies ``PriorArt.FullImportCheck.replayCheck_native
+  [``PriorArt.FullImportCheck.replayCheck_sound,
+   ``PriorArt.OneBarrelReceiptAdapter.replay_metered,
+   ``MarbleRelay.OneBarrel.meetings,
+   ``MarbleRelay.OneBarrel.pass])
+
+
+run_cmd (checkDependencies ``PriorArt.FullImportCheck.replayCheck_native_from_rest
+  [``PriorArt.FullImportCheck.replayCheck_prepare,
+   ``PriorArt.FullImportCheck.replayCheck_native,
+   ``MarbleRelay.OneBarrel.meetings,
+   ``MarbleRelay.OneBarrel.pass])
+
 end PriorArtIntegrity

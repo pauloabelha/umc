@@ -16,6 +16,14 @@ import subprocess
 ROOT = Path(__file__).resolve().parent
 ALLOWED = {"propext", "Quot.sound", "Classical.choice"}
 EXPECTED = {
+    "PriorArt.FullImportCheck.replayCheck_native_from_rest",
+    "PriorArt.FullImportCheck.replayCheck_sound",
+    "PriorArt.FullImportCheck.replayCheck_native",
+    "PriorArt.FlatImportFixture.smallCPU_roundTrip",
+    "PriorArt.FlatImport.importCircuit_exact",
+    "PriorArt.OneBarrelReceiptAdapter.next_blueprint_metered",
+    "PriorArt.TypedElaboration.flatten_sound",
+    "PriorArt.OneBarrelReceiptAdapter.blueprint_metered",
     "PriorArt.ResetExecutableBridge.compiler_checker_commutes",
     "PriorArt.BipartiteRealization.quotient_realizes",
     "PriorArt.InjectiveCalls.quotient_least",

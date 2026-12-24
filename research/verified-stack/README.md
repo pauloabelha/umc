@@ -6,6 +6,8 @@ end-to-end acceptance application; GPT-2 inference is the eventual
 north star. No Doom milestone, no parallel-core shortcut before the
 single-core contracts close.
 
+[Master execution gates](EXECUTION-GATES.md) · [Gate 0 evidence and proof map](GATE0-EVIDENCE.md).
+
 ## Three principal documents
 
 | Document | Purpose | Canonical source |
@@ -24,12 +26,12 @@ their original directories; no deletion or duplicate PDF is needed.
 |---|---|---|
 | MarbleC → Marbly | [compiler](https://github.com/pauloabelha/umc/blob/65475cf500e14c57034f4ea200ef85757c41625a/research/vtech/lab/marblec.mjs); [ROM tests](https://github.com/pauloabelha/umc/blob/65475cf500e14c57034f4ea200ef85757c41625a/research/vtech/lab/test-game-rom-contract.mjs) | Bounded C-like bit/word DSL; source maps, 816 small tests, 81,360 instruction-interpreter boundary cases. Not C99 or verified source compiler. |
 | Marbly → MarbleCore | [existing bit CPU](https://github.com/pauloabelha/umc/blob/65475cf500e14c57034f4ea200ef85757c41625a/research/vtech/lab/BIT-CPU.md) | TGL/TEST/JMP/HALT; fixed wiring, stored ROM. Reg8/32, general ALU, TreeRAM and formal compiler bridge open. |
-| UMC-IR | [Network](../../prior-art/Network.lean), [Certificate](../../prior-art/Certificate.lean), [Common](../../prior-art/Common.lean), [HierarchicalReceipt](../../prior-art/HierarchicalReceipt.lean), [ScopedHierarchy](../../prior-art/ScopedHierarchy.lean) | Typed local behavior, actual fixed wire and first-exit checking; checked recursive receipt/ownership; hierarchical wire elaboration remains open. |
+| UMC-IR | [Network](../../prior-art/Network.lean), [Certificate](../../prior-art/Certificate.lean), [Common](../../prior-art/Common.lean), [HierarchicalReceipt](../../prior-art/HierarchicalReceipt.lean), [ScopedHierarchy](../../prior-art/ScopedHierarchy.lean), [TypedElaboration](../../prior-art/TypedElaboration.lean), [FlatImport](../../prior-art/FlatImport.lean) | Typed hierarchical elaboration, exact flat receipt equality, balanced arbitrary S/L import and first-positive checkpoint verification are kernel-checked; full concrete game table and receipt executable validation. |
 | Ideal universality | [One Marble, Two Proofs](../shared-toggle/universality/README.md), [DirectObservable](../../prior-art/DirectObservable.lean), [UMCObservable](../../prior-art/UMCObservable.lean) | Ideal direct compiler and fixed interpreter with extensible memory; not a physically finite universal machine. |
-| VTech-Net | [OneBarrel](../shared-toggle/universality/OneBarrel.lean), [OneBarrelNetwork](../shared-toggle/universality/OneBarrelNetwork.lean), [OneBarrelBatch](../shared-toggle/universality/OneBarrelBatch.lean), [Passage](../shared-toggle/universality/Passage.lean), [one-barrel proof index](../shared-toggle/one-barrel/README.md) | Conditional all-order operational refinement for ideal part laws. Adapter to new receipt model, actual stock part qualification open. |
+| VTech-Net | [OneBarrel](../shared-toggle/universality/OneBarrel.lean), [OneBarrelNetwork](../shared-toggle/universality/OneBarrelNetwork.lean), [OneBarrelBatch](../shared-toggle/universality/OneBarrelBatch.lean), [Passage](../shared-toggle/universality/Passage.lean), [one-barrel proof index](../shared-toggle/one-barrel/README.md), [Receipt adapter](../../prior-art/OneBarrelReceiptAdapter.lean), [Boundary adapter](../../prior-art/OneBarrelBoundaryAdapter.lean), [External certificate](../../prior-art/FullImportCheck.lean) | Conditional all-order native room refinement now linked to typed hierarchy and external receipt checker; exact finite contact-debt accounting. Actual stock part qualification remains open. |
 | Restricted minimum / arithmetic | [Phase proofs](../shared-toggle/one-barrel/README.md), [DECJZ](../shared-toggle/one-barrel/DECJZ.md), [feedback cost](../shared-toggle/one-barrel/DECJZ-COUNT.md) | Restricted component-count lower bound and separate direct DECJZ; combined shared writable register still open. |
 | VTech-Geom | [stock evidence](../shared-toggle/STOCK.md), [layout proof](https://github.com/pauloabelha/umc/tree/65475cf500e14c57034f4ea200ef85757c41625a/research/vtech/layout-proof), [compact routing](https://github.com/pauloabelha/umc/blob/65475cf500e14c57034f4ea200ef85757c41625a/research/vtech/lab/COMPACT-LANES.md) | Discrete centreline proofs, custom collision simulations; stock M-56 far handoff/M-18 reset failed. No fitted game. |
-| UMC-View | [Workshop](https://github.com/pauloabelha/umc/blob/65475cf500e14c57034f4ea200ef85757c41625a/research/vtech/lab/WORKSHOP-REFINEMENT.md) · [preview](https://umc-36c6tmsi0-pauloabelhas-projects.vercel.app/) | 16 tabs, native modeled top geometry, compiled game and conditional plan, explicit blocked VTech view. |
+| UMC-View | [Workshop](https://github.com/pauloabelha/umc/blob/65475cf500e14c57034f4ea200ef85757c41625a/research/vtech/lab/WORKSHOP-REFINEMENT.md) · [Zoom evidence](https://github.com/pauloabelha/umc/blob/014391cefcf0c93db9581466ad5cf7d2f9ac229e/research/vtech/lab/GATE0-ZOOM.md) · [preview](https://umc-nhdnmfv3t-pauloabelhas-projects.vercel.app/) | 16 tabs, native modeled top geometry, actual game with independent lower event engine, five-schedule paused instruction Zoom; explicit stock geometry blocker. |
 
 [Phase 1 proof scope and replay](../../prior-art/PHASE1-RECEIPTS.md) ·
 [Lean build receipt](../../prior-art/phase1-receipt-build.txt) ·
@@ -55,21 +57,9 @@ name each new contribution only after its theorem and novelty checks.
 
 ## Gates, in order
 
-1. Typed hierarchical connections → flat graph elaboration and receipt
-   soundness; actual adapter to the existing one-barrel network semantics.
-2. Verified small shared writable register and arithmetic; use the same
-   labeled components and traces in UMC-View. The physical room must pass
-   all material-routing and reset tests before being called stock.
-3. Small 8-bit vertical slice with exact local traces and checkpoint
-   refinement. Tic-tac-toe is the first full application acceptance case:
-   source, ISA, hardware, actual VTech parts/paths, UI, pause and replay.
-4. Efficient RAM and 32-bit ISA only following executable benchmarks and
-   proofs; capacity/precision/resource accounting stays explicit.
-5. Numerical kernels → small transformer → GPT-2 inference against a
-   pinned reference. Quantization is a separately specified model with
-   measurable error, not an invisible optimization. Native fast execution
-   may summarize only verified macro-steps; no fabricated physical traffic.
-6. Parallelism, if useful, after the single-core proof and resource model.
-   Barriers and ownership transfers themselves require safety and progress.
+The detailed [master execution gates](EXECUTION-GATES.md) supersede the
+previous abbreviated sequence. The completed conditional [Gate 0 evidence](GATE0-EVIDENCE.md)
+explains what has been validated and its assumptions; no physical stock
+qualification or full source compiler correctness is implied.
 
 The [constitution](../../CONSTITUTION.md) governs every gate.

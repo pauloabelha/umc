@@ -1,0 +1,4 @@
+'PriorArt.FullImportCheck.check_sound' depends on axioms: [propext]
+'PriorArt.FullImportCheck.import_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorArt.FullImportCheck.replayCheck_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorArt.FullImportCheck.replayCheck_native' depends on axioms: [propext, Classical.choice, Quot.sound]
