@@ -1,11 +1,13 @@
 import {makeCPU,loadCPUImage,BitCPU,HALT} from './bit-cpu.mjs';
+import {OneBarrelNet,compareCrossing,equalBits} from './one-barrel-net.mjs';
+import {captureCheckpoint,zoomInstruction} from './umc-zoom.mjs';
 import {compileMarbleGame,marbleGameSource} from './marblec-game.mjs';
 import {encodeProgram,assemble,OP} from './assemblyc.mjs';
 import {INPUT,TURN,STATUS} from './cpu-tic-tac-toe.mjs';
 import {compactTopPlan,topDensity,connectionSegments,connectionCursor} from './compact-top-plan.mjs';
 const $=id=>document.getElementById(id);
 const cpu=makeCPU({dataBits:32,slots:128,strategy:'shared-alu'}),compiled=compileMarbleGame(cpu),source=marbleGameSource();
-let initial=null;const cols=512,rows=Math.ceil(cpu.initial.length/cols);
+let initial=null,lower=null,activeCheckpoint=null,lastCompletedCheckpoint=null,zoomReport=null,lowerFailure=null;const cols=512,rows=Math.ceil(cpu.initial.length/cols);
 let plan=null,machine,selected=null,playing=false,busy=false,completed=null,pc=0,moveStart=0,last=null,trace=[],lastHighlighted=-1,zoom=1,focus=0,transfer=null,finishFast=false,lastBoundary=null;
 const board=Array.from({length:9},(_,i)=>{const b=document.createElement('button');b.className='square';b.innerHTML='<small>'+String(i+1)+'</small><span></span>';b.setAttribute('aria-label','Select square '+(i+1));b.disabled=true;b.onclick=()=>play(i);$('game-board').append(b);return b;});
 const instructions=compiled.program.map((w,i)=>{const d=document.createElement('div');const name=Object.keys(OP)[w.op];d.textContent=String(i).padStart(3,'0')+'   '+name+(w.op===OP.HALT?'':w.op===OP.JMP?' '+w.lo:' '+w.addr+', '+w.lo+', '+w.hi);$('game-asm').append(d);return d;});
@@ -60,23 +62,27 @@ function drawProjection(){
 const value=(data,i)=>Math.floor(data/2**i)%2;
 function status(data){if(value(data,STATUS.X))return 'X wins';if(value(data,STATUS.O))return 'O wins';if(value(data,STATUS.draw))return 'Draw';return (value(data,STATUS.invalid)?'Occupied square · ':'')+(value(data,TURN)?'O':'X')+' to move · marble waiting';}
 function terminal(data){return Boolean(value(data,STATUS.X)||value(data,STATUS.O)||value(data,STATUS.draw));}
-function reset(){machine=new BitCPU(cpu,initial);selected=null;busy=false;playing=false;completed=machine.observe();lastBoundary=completed;pc=0;moveStart=0;last=null;trace=[];focus=0;transfer=null;finishFast=false;$('route-progress').textContent='Compressed visual time; actual route cells, not physical timing.';resetRaster();render();}
+function reset(){machine=new BitCPU(cpu,initial);lower=new OneBarrelNet(cpu.wire,initial,cpu.entries[0]);activeCheckpoint=null;lastCompletedCheckpoint=null;zoomReport=null;lowerFailure=null;$('zoom-status').textContent='Play a move, then pause to inspect the active instruction.';$('zoom-contacts').replaceChildren();$('zoom-schedules').textContent='';selected=null;busy=false;playing=false;completed=machine.observe();lastBoundary=completed;pc=0;moveStart=0;last=null;trace=[];focus=0;transfer=null;finishFast=false;$('route-progress').textContent='Compressed visual time; actual route cells, not physical timing.';resetRaster();render();}
 function play(square){
- if(!machine||busy||terminal(completed.data)||!Number.isInteger(square)||square<0||square>8)return;
+ if(!machine||lowerFailure||busy||terminal(completed.data)||!Number.isInteger(square)||square<0||square>8)return;
  // External input is only the four paired latches, at a stopped boundary.
  // The CPU performs all validation, placement, win detection and turn change.
  for(const [j,bit] of INPUT.entries()){
-  const i=cpu.copies['D'+bit][0],v=(square>>j)&1;machine.bits[i]=v;machine.bits[i+1]=v;setPixel(i);setPixel(i+1);
+  const i=cpu.copies['D'+bit][0],v=(square>>j)&1;machine.bits[i]=v;machine.bits[i+1]=v;lower.externalBit(i,v);lower.externalBit(i+1,v);setPixel(i);setPixel(i+1);
  }
- machine.cursor=cpu.entries[0];lastBoundary=machine.observe();transfer=null;finishFast=false;pc=0;selected=square;busy=true;playing=true;moveStart=machine.crossings;trace=[];render();
+ machine.cursor=cpu.entries[0];lower.externalLaunch(cpu.entries[0]);activeCheckpoint=captureCheckpoint(machine,lower);lastBoundary=machine.observe();transfer=null;finishFast=false;pc=0;selected=square;busy=true;playing=true;moveStart=machine.crossings;trace=[];render();
 }
+function assertLowerBoundary(){if(lower.cursor!==machine.cursor||!equalBits(lower.bits,machine.bits))throw Error('Full retained-memory disagreement');}
 function settleCrossing(){
- if(machine.cursor===HALT){completed=machine.observe();lastBoundary=completed;busy=false;playing=false;finishFast=false;}
+ try{
+ if(machine.cursor===HALT){assertLowerBoundary();lastCompletedCheckpoint=activeCheckpoint;activeCheckpoint=null;completed=machine.observe();lastBoundary=completed;busy=false;playing=false;finishFast=false;}
  else if(machine.cursor<0){busy=false;playing=false;finishFast=false;}
- else if(machine.pcByEntry.has(machine.cursor)){pc=machine.pcByEntry.get(machine.cursor);lastBoundary=machine.observe();}
+ else if(machine.pcByEntry.has(machine.cursor)){assertLowerBoundary();lastCompletedCheckpoint=activeCheckpoint;activeCheckpoint=captureCheckpoint(machine,lower);pc=machine.pcByEntry.get(machine.cursor);lastBoundary=machine.observe();}
+ }catch(err){lowerFailure=err.message;playing=false;busy=false;finishFast=false;}
 }
 function tick(watch=false,autoContinue=false){
  if(!busy||transfer)return;const e=machine.step();if(!e){playing=false;busy=false;return;}
+ try{compareCrossing(e,lower.step());}catch(err){lowerFailure=err.message;playing=false;busy=false;finishFast=false;render();return;}
  setPixel(e.site);last=e;
  trace.unshift(e.site.toString().padStart(6,'0')+' / '+e.entrance+' : '+e.old+' → '+e.bit+' → '+(e.next<0?'EXIT '+e.next:e.next>>1));if(trace.length>24)trace.pop();
  if(watch){transfer={segments:connectionSegments(plan,e.site,e.out),progress:0,elapsed:0,at:null,autoContinue};playing=true;return;}
@@ -85,8 +91,10 @@ function tick(watch=false,autoContinue=false){
 function finishConnection(resume=false){if(!transfer)return;const cursor=connectionCursor(transfer.segments,1);$('route-progress').textContent='Crossing '+machine.crossings.toLocaleString()+' complete · final planned port ('+cursor.cell.map(n=>n.toLocaleString()).join(', ')+')';transfer=null;playing=false;settleCrossing();if(resume&&busy)playing=true;}
 function render(){
  const data=completed.data;
- for(const [i,b] of board.entries()){const mark=value(data,i)?'X':value(data,i+9)?'O':'';b.querySelector('span').textContent=mark;b.dataset.mark=mark;b.setAttribute('aria-label','Square '+(i+1)+(mark?', '+mark:', empty'));b.classList.toggle('sel',selected===i&&busy);b.disabled=busy||terminal(data);}
- const statusText=busy?(transfer?(playing?'Following connection…':'Paused on connection'):(playing?'Computing move…':'Paused inside move')):(machine.cursor<0&&machine.cursor!==HALT?'Unexpected terminal · failed':status(data));if($('game-status').textContent!==statusText)$('game-status').textContent=statusText;
+ for(const [i,b] of board.entries()){const mark=value(data,i)?'X':value(data,i+9)?'O':'';b.querySelector('span').textContent=mark;b.dataset.mark=mark;b.setAttribute('aria-label','Square '+(i+1)+(mark?', '+mark:', empty'));b.classList.toggle('sel',selected===i&&busy);b.disabled=Boolean(lowerFailure)||busy||terminal(data);}
+ const statusText=lowerFailure?'VTech-Net refinement failure: '+lowerFailure:busy?(transfer?(playing?'Following connection…':'Paused on connection'):(playing?'Computing move…':'Paused inside move')):(machine.cursor<0&&machine.cursor!==HALT?'Unexpected terminal · failed':status(data));if($('game-status').textContent!==statusText)$('game-status').textContent=statusText;
+ $('zoom-instruction').disabled=Boolean(lowerFailure)||playing||!((activeCheckpoint??lastCompletedCheckpoint));
+ $('zoom-live').textContent=lower?lower.calls.toLocaleString()+' calls · '+lower.contacts.toLocaleString()+' executed contacts · '+lower.debt+' owed helper contacts':'Not initialized';
  $('game-pause').textContent=playing?'Pause':'Resume';for(const id of ['game-pause','finish-move'])$(id).disabled=!busy;for(const id of ['game-step','game-instruction','watch-connection'])$(id).disabled=!busy||Boolean(transfer);$('finish-connection').disabled=!transfer;
  $('game-crossings').textContent=machine.crossings.toLocaleString();$('game-move-count').textContent=(machine.crossings-moveStart).toLocaleString();$('game-pc').textContent=!transfer&&machine.cursor===HALT?'HALT':String(pc);
  if(lastHighlighted!==pc){if(lastHighlighted>=0)instructions[lastHighlighted].classList.remove('active');instructions[pc].classList.add('active');$('game-asm').scrollTop=Math.max(0,instructions[pc].offsetTop-instructions[0].offsetTop-70);lastHighlighted=pc;}
@@ -100,6 +108,22 @@ function render(){
  
  $('game-trace').replaceChildren(...trace.map(t=>{const li=document.createElement('li');li.textContent=t;return li;}));drawMap();drawProjection();
 }
+$('zoom-instruction').disabled=true;
+$('zoom-instruction').onclick=()=>{
+ const checkpoint=activeCheckpoint??lastCompletedCheckpoint;
+ if(!checkpoint||playing||lowerFailure)return;
+ try{
+  zoomReport=zoomInstruction(cpu,checkpoint);
+  const first=zoomReport.runs[0],target=first.terminal?'HALT':'PC '+first.targetPC;
+  $('zoom-status').textContent='PASS · PC '+zoomReport.sourcePC+' → '+target+' · '+first.crossings+' switch calls · '+first.retainedBits.toLocaleString()+' retained bits checked on each of '+zoomReport.runs.length+' schedules. Live state unchanged.';
+  $('zoom-schedules').textContent=zoomReport.runs.map(r=>r.schedule.priority+'/'+r.schedule.idle+' · '+r.contacts+' executed + '+r.endDebt+' owed = '+r.baseCost+' required + '+r.startDebt+' initially owed').join('\n');
+  const list=$('zoom-contacts');list.replaceChildren();
+  for(const r of zoomReport.runs){
+   const heading=document.createElement('li');heading.textContent=r.schedule.priority+'/'+r.schedule.idle+' · first crossing and any preceding residual returns';heading.className='zoom-schedule';list.append(heading);
+   for(const e of r.firstRoom){const li=document.createElement('li');li.textContent=cpu.names[e.site]+' · '+e.part+' · '+e.who+' · '+e.before.control+'/'+e.before.helper+' → '+e.room.control+'/'+e.room.helper+' · data '+e.before.bit+' → '+e.room.bit;list.append(li);}
+  }
+ }catch(err){zoomReport=null;$('zoom-status').textContent='FAIL · '+err.message;$('zoom-schedules').textContent='';$('zoom-contacts').replaceChildren();}
+};
 for(const id of ['game-reset','game-pause','game-step','game-instruction','watch-connection','finish-connection','finish-move'])$(id).disabled=true;
 $('compile-umc').onclick=()=>{
  $('compile-umc').disabled=true;$('build-state').textContent='Building the exact fixed-wire map…';
@@ -142,4 +166,4 @@ $('view-umc').onclick=()=>selectCircuitView('umc');
 $('view-vtech').onclick=()=>selectCircuitView('vtech');
 const routeSpeeds=[.25,.5,1,2,4];
 $('route-speed').oninput=()=>{$('route-speed-value').textContent=routeSpeeds[Number($('route-speed').value)]+'×';};
-$('game-status').textContent='Compile Marbly to start';instructions[0].classList.add('active');requestAnimationFrame(frame);window.__gameWorkbench={cpu,compiled,pause(){if(machine&&busy){playing=false;if(transfer)transfer.at=null;render();}},get machine(){return machine},get busy(){return busy},get playing(){return playing},get completed(){return completed},get pc(){return pc},get plan(){return plan},get transfer(){return transfer},get routeCursor(){return transfer?connectionCursor(transfer.segments,transfer.progress):null}};
+$('game-status').textContent='Compile Marbly to start';instructions[0].classList.add('active');requestAnimationFrame(frame);window.__gameWorkbench={cpu,compiled,pause(){if(machine&&busy){playing=false;if(transfer)transfer.at=null;render();}},get machine(){return machine},get lowerSnapshot(){return lower?.snapshot()},get zoomReport(){return zoomReport},get busy(){return busy},get playing(){return playing},get completed(){return completed},get pc(){return pc},get plan(){return plan},get transfer(){return transfer},get routeCursor(){return transfer?connectionCursor(transfer.segments,transfer.progress):null}};
