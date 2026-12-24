@@ -9,7 +9,10 @@ python3 many.py
     cd ../universality
     lake build >/dev/null
     lake env lean -DwarningAsError=true ../one-barrel/Counter.lean
-    lake env lean -DwarningAsError=true ../one-barrel/SorterNecessity.lean
+    bridgeDir="$(mktemp -d)"
+    trap 'rm -rf "$bridgeDir"' EXIT
+    (cd ../one-barrel; lean -DwarningAsError=true -o "$bridgeDir/SorterNecessity.olean" SorterNecessity.lean)
+    lake env bash -c 'LEAN_PATH="$1:$LEAN_PATH" lean -DwarningAsError=true ../one-barrel/SorterCorrespondence.lean' _ "$bridgeDir"
     lake env lean -DwarningAsError=true --run ../one-barrel/DirectDemo.lean
 )
 python3 line.py

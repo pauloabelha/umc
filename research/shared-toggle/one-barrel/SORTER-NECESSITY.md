@@ -70,11 +70,24 @@ See [SorterNecessity.lean](SorterNecessity.lean).
 
 The generic relational model has the same B, D/C/H and X/L/R tables as
 `replay.py` (lever IDs 0/1/2 and material sorter IDs 0/1/2 are distinct
-typed places). The next-outlet bit convention is unchanged. It freezes at
-either marble's exit, which is appropriate for the safety obstruction; the
-helper must never leave. It is an independent ideal model: a full Lean
-translation to the native `OneBarrel.lean` definitions for all start stages
-and traces is not claimed here. That original proof establishes the stronger
-bounded successful completion and repeated calls. Running `check.sh` now
-checks the new theorem alongside the existing native replay and compiler
-examples. No physics backend or geometric qualification is altered.
+typed places). The next-outlet bit convention is unchanged.
+
+[SorterCorrespondence.lean](SorterCorrespondence.lean) now proves the
+operational connection to the actual native `OneBarrel.lean` module.
+`step_options` characterizes every relational step by the executable set
+of enabled contacts. `control_corresponds` and `helper_corresponds` prove
+the exact local motion and Boolean state updates. `step_iff_native` then
+equates all relational successors to the native two-priority tick, under
+the first-exit guard on **both** marbles. Unlike raw tick, the guarded
+relation never continues after an external exit; the original successful
+runs never lose the helper, so this does not change their admitted
+behavior. `encode_injective` preserves both positions, all three bits,
+and the exact terminal channel. `reach_iff_native` extends the one-step
+equivalence to arbitrary finite prefixes from any native initial room
+state, including all three pending return stages. No time bound or
+completed-call oracle appears in this proof.
+
+The original native proof establishes the stronger bounded successful
+completion and repeated calls. Running `check.sh` checks both lower
+bound and correspondence alongside native replay and compiler examples.
+No physics backend or geometric qualification is altered.
