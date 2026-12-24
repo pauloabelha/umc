@@ -47,7 +47,7 @@ for(const w of [1,4,8]){
  for(const [a,v,c] of inputs){
   const initial=encodeOperands(p,a,v),r=checkedCall(p,initial.slice(),a,v,c);
   for(const policy of [{seed:2,priority:'control',idle:'hold'},{seed:4,priority:'helper',idle:'drain'},{seed:77,priority:'random',idle:'random'}]){
-   const lower=new OneBarrelNet(p.wire,initial,p.entries[c],policy);
+   const lower=new OneBarrelNet(p.wire,initial,p.entries[c],{...policy,terminalCount:3});
    for(const e of r.trace)compareCrossing(e,lower.step());
    assert.equal(lower.cursor,r.cursor);assert.ok(equalBits(lower.bits,r.bits));
    assert.equal(lower.contacts+lower.debt,7*r.crossings);lower.balance();

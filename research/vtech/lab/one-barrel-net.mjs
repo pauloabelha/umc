@@ -78,6 +78,17 @@ function equalBits(a,b){
  return true;
 }
 export {equalBits};
+function validTerminalCount(n){return Number.isSafeInteger(n)&&n>=1&&n<=Number.MAX_SAFE_INTEGER-1;}
+function validDestination(d,bits,terminalCount){
+ return Number.isSafeInteger(d)&&(d>=0?d<2*bits:d<=-2&&d>=-1-terminalCount);
+}
+function validateTerminals(wire,bits,terminalCount){
+ assert(validTerminalCount(terminalCount),'Invalid terminal count');
+ // Every connection is validated once upon construction/import, including
+ // currently unreachable leaves. The legacy two-terminal default is unchanged.
+ assert(wire.length===bits*3,'Wrong network wire count');
+ assert(wire.every(d=>validDestination(d,bits,terminalCount)),'Unconnected room exit or invalid terminal');
+}
 export function roomTravel(line,b,r,choose,record){
  let s=roomStart(line,b,r),n=0;
  while(out(s.control)===null){
@@ -99,23 +110,26 @@ export function roomTravel(line,b,r,choose,record){
 // representation. Inactive returns commute with active calls; inter-call delay
 // steps implement OneBarrelNetwork.rest as actual sorter/phase contacts.
 export class OneBarrelNet {
- constructor(wire,initial,cursor,{seed=7,priority='random',idle='random'}={}){
-  assert(wire.length===initial.length*3,'Wrong network wire count');
+ constructor(wire,initial,cursor,{seed=7,priority='random',idle='random',terminalCount=2}={}){
+  validateTerminals(wire,initial.length,terminalCount);
   assert(Number.isInteger(cursor)&&cursor>=0&&cursor<initial.length*2,'Invalid entry');
   assert(['random','control','helper'].includes(priority),'Unknown local priority');
   assert(['random','hold','drain'].includes(idle),'Unknown inter-call delay');
   this.wire=wire;this.bits=initial.slice();this.stages=new Uint8Array(initial.length);
-  this.pending=new Set();this.cursor=cursor;
+  this.pending=new Set();this.cursor=cursor;this.terminalCount=terminalCount;
   this.contacts=0;this.calls=0;this.baseCost=0;this.debt=0;
   this.idleContacts=0;this.activeContacts=0;
   this.configure(seed,priority,idle);
  }
  configure(seed,priority,idle){assert(['random','control','helper'].includes(priority),'Unknown local priority');assert(['random','hold','drain'].includes(idle),'Unknown inter-call delay');this.random=randomOrder(seed);this.priority=priority;this.idle=idle;}
- snapshot(){return {bits:this.bits.slice(),stages:this.stages.slice(),pending:[...this.pending],cursor:this.cursor,contacts:this.contacts,calls:this.calls,baseCost:this.baseCost,debt:this.debt,idleContacts:this.idleContacts,activeContacts:this.activeContacts};}
+ snapshot(){return {bits:this.bits.slice(),stages:this.stages.slice(),pending:[...this.pending],cursor:this.cursor,terminalCount:this.terminalCount,contacts:this.contacts,calls:this.calls,baseCost:this.baseCost,debt:this.debt,idleContacts:this.idleContacts,activeContacts:this.activeContacts};}
  // Exact reconstruction of a boundary. No stage is discarded or chosen.
- static restore(wire,s,{seed=7,priority='random',idle='random'}={}){
+ static restore(wire,s,{seed=7,priority='random',idle='random',terminalCount=2}={}){
+  assert((s.terminalCount??2)===terminalCount,'Checkpoint terminal count mismatch');
+  validateTerminals(wire,s.bits.length,terminalCount);
+  assert(validDestination(s.cursor,s.bits.length,terminalCount),'Checkpoint token address invalid');
   const x=Object.create(OneBarrelNet.prototype);
-  x.wire=wire;Object.assign(x,{...s,bits:s.bits.slice(),stages:s.stages.slice(),pending:new Set(s.pending)});
+  x.wire=wire;Object.assign(x,{...s,bits:s.bits.slice(),stages:s.stages.slice(),pending:new Set(s.pending),terminalCount});
   assert(x.bits.length*3===wire.length&&x.stages.length===x.bits.length,'Malformed checkpoint dimensions');
   let owed=0;for(let i=0;i<x.bits.length;i++){
    assert(bit(x.bits[i])&&stage(x.stages[i]),'Malformed retained room state');
@@ -159,7 +173,7 @@ export class OneBarrelNet {
   const p=roomTravel(line,b,r,chooser,record?e=>record({...e,site,idle:false}):undefined);
   // Select actual observed output *before* any ideal comparison.
   const next=this.wire[site*3+p.channel];
-  assert(Number.isInteger(next)&&next!==-1&&next>=-3&&next<this.bits.length*2,'Unconnected room exit');
+  assert(validDestination(next,this.bits.length,this.terminalCount),'Unconnected room exit');
   this.bits[site]=p.bit;this.setStage(site,p.stage);
   this.cursor=next;this.contacts+=p.n;this.activeContacts+=p.n;this.baseCost+=line?12:2;this.calls++;
   this.balance();
