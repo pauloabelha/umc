@@ -4,7 +4,7 @@ export async function initPhysics(){await R.init();return R;}
 const v=(p)=>({x:p[0]*PITCH,y:p[1]*PITCH,z:p[2]*PITCH});
 function quat(yaw=0,roll=0){const a=yaw/2,b=roll/2;return{x:Math.sin(a)*Math.sin(b),y:Math.sin(a)*Math.cos(b),z:Math.cos(a)*Math.sin(b),w:Math.cos(a)*Math.cos(b)};}
 export const DT=1/960;
-export function createLab(kind,{restoringMass=3,maxTilt=1.72,outletDrop=0,brokenTrack=false}={}){
+export function createLab(kind,{restoringMass=3,maxTilt=1.72,outletDrop=0,brokenTrack=false,sourceHandoff=false}={}){
  const world=new R.World({x:0,y:-GRAVITY,z:0});world.timestep=DT; const fixed=world.createRigidBody(R.RigidBodyDesc.fixed());
  const shapes=[], moving=[], balls=[], events=[],connections=[];let clock=0,paused=false, field=6,sigma=.30, body=null, pivot=null, strip=null;
  const add=(s,owner=fixed)=>{
@@ -36,14 +36,25 @@ export function createLab(kind,{restoringMass=3,maxTilt=1.72,outletDrop=0,broken
   // the modeled underside is the exact collision face. No unknown magnet hardware modeled.
   for(const z of [-.21,.21])add(box('M-56/mold rib',p(span/2,.18,z),[span,.14,.07],'yellow',-Math.atan(slope),false));
   // Source side profile constrains top heights; visual shells have provisional vertical scale and do not act as collision guides.
-  const mounts=[{x:-1.5,top:3.40,count:3,col:'blue',id:'B-01'},{x:1.5,top:2.78,count:3,col:'red',id:'B-05'}];
+  const mounts=[{x:-1.5,top:3.40,count:3,col:sourceHandoff?'orange':'blue',id:sourceHandoff?'B-02':'B-01'},{x:1.5,top:2.78,count:3,col:'red',id:'B-05'}];
   for(const m of mounts){const h=m.top/m.count;for(let k=0;k<m.count;k++){let col=k===m.count-1?m.col:k%2?'orange':'blue';shapes.push({kind:'support',id:k===m.count-1?m.id:(k%2?'B-02':'B-01'),p:[m.x,(k+.5)*h,0],height:h,color:col,physical:false})}}
   // Yellow clip shells connect the visible ends to the projected side sockets.
   // Only the clear strip is a measured-profile collider; socket internals remain unobserved.
   const nearEnd=p(0,0),farEnd=p(span,0);
   add(box('M-56 near mounting clip',[-1.02,nearEnd[1]+.02,0],[.30,.34,.44],'yellow',0,false));
   add(box('M-56 far mounting clip',[1.02,farEnd[1]+.02,0],[.30,.34,.44],'yellow',0,false));
-  addAll(channel('T-06 upper receiver',[[1.5,2.78,0],[2.4,2.71,0],[3.35,2.47,0]],{color:'gray'}));
+  if(sourceHandoff){
+   // 5716 p21: B02 orange at F7, B05 red at I7, then lime T04 bend.
+   // The side diagram p3 shows the receiver bed below the supporting
+   // post top; estimated 0.45 cell difference. The obscured internal
+   // B05 scoop is an expressly provisional passive channel, not CAD.
+   const floor=farEnd[1]-2*RADIUS-.05,bed=mounts[1].top-.45;
+   const guide=[[farEnd[0]-.15,floor,0],[farEnd[0]+.20,floor+.06,0],[1.35,bed-.14,0],[1.5,bed,0]];
+   const bend=[[1.5,bed,0],[1.9,bed-.04,.09],[2.3,bed-.09,.35],[2.55,bed-.14,.75],[2.57,bed-.20,1.2]];
+   addAll(channel('B-05 / hypothetical passive internal guide',guide,{color:'red',width:.74,wall:.34}));
+   addAll(channel('T-04 / source-layout exit',bend,{color:'green',width:.82,wall:.32}));
+   connect('B05 guide → T04',guide.at(-1),bend[0]);
+  }else addAll(channel('T-06 upper receiver',[[1.5,2.78,0],[2.4,2.71,0],[3.35,2.47,0]],{color:'gray'}));
   // Candidate T17 lower catch: measured shape not available; model projected location.
   addAll(channel('T-17 curved catch',[[-.88,1.65,0],[-.57,1.57,-.05],[-.22,1.50,-.24],[.1,1.40,-.60],[.25,1.32,-1.05],[.11,1.22,-1.45],[-.24,1.16,-1.73],[-.7,1.07,-1.78],[-1.45,.98,-1.78]],{color:'gray',width:.82,wall:.23}));
   base(-2.5,-2.5,6,4);

@@ -6,8 +6,8 @@ const word=s=>s.mechanisms.reduce((v,m)=>v+(m.rotation[2]*Math.sign(m.rotation[3
 const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0);
 const sub=(a,b)=>a.map((x,i)=>x-b[i]);
 function crossing(a,b,p){const x=sub(a.position,p.position),y=sub(b.position,p.position),d=dot(x,p.normal),e=dot(y,p.normal);if(!(d<0&&e>=0))return null;const f=-d/(e-d),offset=x.map((v,i)=>v+f*(y[i]-v));if(Math.abs(offset[2])>=.018||offset[1]<=.004||offset[1]>=.035)return null;return offset;}
-export async function createCounterLesson(spec,{a=0,b=0,cut=false}={}){
- const initial=2*b+a,exp=makeCounterFixture(initial,cut?'return-cut':'intact'),world=await physicalWorld(exp.circuit,{timestep:1/hz});world.addMarble(exp.marble);
+export async function createCounterLesson(spec,{a=0,b=0,cut=false,trialOffset=0}={}){
+ const initial=2*b+a,exp=makeCounterFixture(initial,cut?'return-cut':'intact'),world=await physicalWorld(exp.circuit,{timestep:1/hz});const p0=exp.circuit.port('bit-0','in'),side=[-p0.normal[2],0,p0.normal[0]];exp.marble.position=exp.marble.position.map((v,i)=>v+trialOffset*side[i]);world.addMarble(exp.marble);
  let prev=world.snapshot(exp.marble.id),state,verdict='running',tick=0,count=0,lastExit=0,readers=0,active='bit-0',lastWord=initial,expectedLane=null;
  const logs=[{t:0,what:'Single physical launch',states:{'bit-0':a?'right':'left','bit-1':b?'right':'left'}}];
  const snap=()=>({current:{...prev,component:active,laps:count},componentStates:Object.fromEntries(prev.mechanisms.map(m=>[m.id.split('/')[0],m.rotation[2]*Math.sign(m.rotation[3])>0?'right':'left']))});

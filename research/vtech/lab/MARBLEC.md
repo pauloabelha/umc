@@ -65,3 +65,20 @@ checked through explicit merge trees. Export is compressed by segment,
 never expanded into the huge number of occupied cells. Physical UMC
 is intentionally disabled. See ../layout-proof/README.md for the Lean
 centreline theorem and precise unresolved mechanical obligations.
+
+## Top-down transport inspection and cell stepping
+
+The workbench indexes the actual exported **conditional** lattice plan.
+Unique x port columns and z lanes permit cell lookup in a bounded set of
+candidate routes; a local 17×17 elevation slice is rendered without
+allocating a dense array. Each occupied square names its owning leaf
+transport segment or module port. The actual observed S/L outlet
+selects the lowered route, including explicit passive merge chains;
+the final input is verified against the switch's fixed successor.
+An optional transport execution mode prevents the next switch from
+crossing until the compressed transport cursor has reached its endpoint.
+Cell stepping and forward skip are distinct from primitive crossing;
+the latter skip advances the declared virtual route, not a physics claim.
+Unmodeled switch/merge interiors are explicit boundary gaps. No fake
+local geometry or physical collision. Both 390px and 1440px tests pass
+the cell increment/gating controls.

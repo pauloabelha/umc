@@ -1,0 +1,2 @@
+390 PASS actual routed cell cursor, no next crossing during transfer, compressed finish, layer view
+1440 PASS actual routed cell cursor, no next crossing during transfer, compressed finish, layer view

@@ -1,0 +1,38 @@
+# Ten-run physical qualification gate (24 December)
+
+A ten-run gate uses distinct, frozen launch offsets rather than ten
+deterministic copies of the same trajectory. No successful nominal replay
+is silently upgraded to stock qualification. Report separate contracts:
+
+* stock-inspired connected ramps: both materials, ten lateral offsets
+  each, crossing and 0.30 s settled capture; 20/20 pass. Remove ramp B:
+  20/20 correctly fail capture.
+* M-56 magnetic zipline, existing distributed-field boundary injection:
+  ordinary/field6 10/10 correct near T17 modeled outlet apertures,
+  metal/field0 10/10 near negative control, metal/field6 **0/10** far
+  T06 outlet apertures despite 10/10 far-region flags. Every field6 metal
+  failure is retained. No unmodified stock qualification.
+* M-18 hinged scoop, both mixed input orders at ten offsets: **0/20**
+  full batch exit through actual modeled receiver inlet plus automatic
+  empty reset. Region events alone are not exit evidence.
+
+The next M56 source-oriented variant uses 5716 p21 B02 (orange) at F7,
+B05 (red) at I7, and green T04 curved exit; the p3 side diagram shows
+receiver bed below support top. The hidden B05 internal passive scoop
+is explicitly an unmeasured candidate, not manufacturer CAD. Its
+fixed guide hypothesis passed ordinary/field6 and metal/field0 near
+controls (10/10 each) but **0/10 metal/field6 far T04 port**. The nominal
+near-center metal trial reaches x≈0.67 then loses forward momentum before
+the end; full samples preserved. This local failure motivates a new
+clearance profile, not changing acceptance or claiming successful sort.
+
+Reproduce unchanged fixtures:
+    node research/vtech/lab/ten-trial-stock.mjs
+    node research/vtech/lab/m56-handoff-screen.mjs
+
+The separate prototype ladder uses ±0.0018 m (ten distinct shifts) in
+the inlet lateral direction, only as launch fixture variation; no
+geometry, actuator, expected result or deadline changes. It is not a
+stock evidence substitute. Its full qualification run is recorded
+separately after completion. No claim of literal perfect fit without
+measured manufactured pieces.

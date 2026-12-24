@@ -18,13 +18,14 @@ export const lessons=[
  {id:'universal',title:'Universal construction',desc:'Ideal universality proof exists; stock mechanical realization and extensible memory are not qualified.',kind:'blocked'}
 ];
 const expected=(id,a,b)=>({not:1-a,and:a&b,or:a|b,nand:1-(a&b),xor:a^b}[id]);
-export async function createLesson(id,{a=0,b=0,cut=false,mode='physical'}={}){
+export async function createLesson(id,{a=0,b=0,cut=false,mode='physical',trialOffset=0}={}){
  const spec=lessons.find(l=>l.id===id);if(!spec||spec.kind==='blocked')throw new Error('No qualified physical circuit for this lesson');
- if(spec.kind==='counter'&&mode==='physical'){const {createCounterLesson}=await import('./counter-run.mjs');const run=await createCounterLesson(spec,{a,b,cut});run.mode=mode;return run;}
+ if(spec.kind==='counter'&&mode==='physical'){const {createCounterLesson}=await import('./counter-run.mjs');const run=await createCounterLesson(spec,{a,b,cut,trialOffset});run.mode=mode;return run;}
  if(mode==='semantic'&&cut)throw new Error('Floor removal is a physical intervention, not a semantic wire edit.');
  const exp=spec.kind==='counter'?makeCounterFixture(2*b+a):spec.kind==='route'?makeLogicExperiment({gate:id,a,b}):makeExperiment({component:id,bits:id==='two-bit-carry'?2:4,initialState:a?'right':'left'});
  if(spec.kind==='counter'){exp.instance=exp.circuit.instances[0];exp.entry={closed:true};exp.lapComponent='collector';}
  const semantic=mode==='semantic',backend=semantic?'semantic':'cpu';
+ if(!semantic&&trialOffset!==0){const p=exp.circuit.port(exp.instance.id,'in'),side=[-p.normal[2],0,p.normal[0]];exp.marble.position=exp.marble.position.map((v,i)=>v+trialOffset*side[i]);}
  const session=spec.kind==='route'?await createLogicSession(exp,backend):await createSession(exp,backend);
  const logs=[], start=session.snapshot();let state=start, verdict='running',last=state.current.component,lastLap=0,lastCounter=0;
  const emit=(what,extra={})=>logs.push({t:state.current.time,what,...extra});

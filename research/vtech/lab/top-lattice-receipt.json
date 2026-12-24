@@ -1,0 +1,8 @@
+{
+  "sites": 224,
+  "transfers": 672,
+  "inspectedCells": 24948,
+  "maxTransferCells": 134040,
+  "actualProgramCrossings": 118,
+  "scope": "compressed conditional lattice; no fabricated switch interior"
+}
