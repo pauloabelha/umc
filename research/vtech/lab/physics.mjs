@@ -49,7 +49,9 @@ export function createLab(kind,{restoringMass=3,maxTilt=1.72,outletDrop=0,broken
    // post top; estimated 0.45 cell difference. The obscured internal
    // B05 scoop is an expressly provisional passive channel, not CAD.
    const floor=farEnd[1]-2*RADIUS-.05,bed=mounts[1].top-.45;
-   const guide=[[farEnd[0]-.15,floor,0],[farEnd[0]+.20,floor+.06,0],[1.35,bed-.14,0],[1.5,bed,0]];
+   const guide=sourceHandoff==='clearance'
+    ? [[farEnd[0]+.04,floor-.19,0],[1.12,floor-.22,0],[1.32,bed-.22,0],[1.5,bed,0]]
+    : [[farEnd[0]-.15,floor,0],[farEnd[0]+.20,floor+.06,0],[1.35,bed-.14,0],[1.5,bed,0]];
    const bend=[[1.5,bed,0],[1.9,bed-.04,.09],[2.3,bed-.09,.35],[2.55,bed-.14,.75],[2.57,bed-.20,1.2]];
    addAll(channel('B-05 / hypothetical passive internal guide',guide,{color:'red',width:.74,wall:.34}));
    addAll(channel('T-04 / source-layout exit',bend,{color:'green',width:.82,wall:.32}));

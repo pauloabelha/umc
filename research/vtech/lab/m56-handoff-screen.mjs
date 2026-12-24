@@ -3,9 +3,10 @@
 import {initPhysics,createLab,DT} from './physics.mjs';
 import {PITCH} from './catalog.mjs';
 await initPhysics();
+const variant=process.argv.includes('--clearance')?'clearance':true;
 const offsets=Array.from({length:10},(_,i)=>-.09+.02*i);
 for(const [material,field] of [['ordinary',6],['metal',6],['metal',0]])for(const [trial,offset] of offsets.entries()){
- const l=createLab('m56',{sourceHandoff:true});l.field=field;l.drop(material,.35+offset*.2,offset);let prev=null,visits=[],samples=[];
+ const l=createLab('m56',{sourceHandoff:variant});l.field=field;l.drop(material,.35+offset*.2,offset);let prev=null,visits=[],samples=[];
  const position=()=>Object.values(l.balls[0].body.translation()).map(v=>v/PITCH);
  for(let i=0;i<4/DT;i++){
   l.step();const p=position(),vel=Object.values(l.balls[0].body.linvel());
@@ -18,5 +19,5 @@ for(const [material,field] of [['ordinary',6],['metal',6],['metal',0]])for(const
   prev=p;
  }
  const expected=material==='metal'&&field?'T04-far':'T17-near',pass=visits.length===1&&visits[0].port===expected;
- console.log(JSON.stringify({trial,offset,material,field,expected,pass,visits,ports:l.ports,events:l.events,samples}));l.free();
+ console.log(JSON.stringify({variant,trial,offset,material,field,expected,pass,visits,ports:l.ports,events:l.events,samples}));l.free();
 }

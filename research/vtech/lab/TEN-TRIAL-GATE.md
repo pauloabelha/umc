@@ -36,3 +36,23 @@ geometry, actuator, expected result or deadline changes. It is not a
 stock evidence substitute. Its full qualification run is recorded
 separately after completion. No claim of literal perfect fit without
 measured manufactured pieces.
+
+The 30-case custom prototype ladder finished **300/300** collision
+simulations with ten distinct lateral launch offsets per input/state,
+including both retained-bit starts and the preset Boolean routing gates,
+half adder, two-bit carry and four-bit INC. Raw events retained in
+ten-trial-prototype.jsonl.gz; exact summary in ten-trial-prototype-summary.json.
+Preset routing remains preset, not a writable shared-memory gate. No
+generalization to physical stock. The closed two-bit counter forty-run
+matrix is a distinct ongoing qualification; do not equate the earlier
+eight nominal increments with the 40 requested cases.
+
+A second explicitly provisional M56 guide clearance variant was tested
+after diagnosing the first guide's premature stop at x≈0.67. It delays the
+scoop entrance and lowers it underneath the magnetic strip before rising
+to the same source-oriented B05/T04 bed. Ordinary and field-zero controls
+again 10/10 correct near exits, field6 metal **0/10** far T04 exits.
+Samples and exact guide variant retained separately. The actual B05
+internal guide remains unobserved; further blind tuning is not a stock
+realization. The next meaningful mechanical evidence is the guide's
+real swept cross section, magnetic force/gap, and pickup/discharge video.

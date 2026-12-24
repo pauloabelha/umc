@@ -1,0 +1,187 @@
+{
+  "scope": "custom UMC prototype; collision simulation; 10 distinct launch offsets per case",
+  "cases": {
+    "two-tracks:00": {
+      "trials": 10,
+      "passed": 10,
+      "min_time": 1.7166666666666666,
+      "max_time": 1.7166666666666666
+    },
+    "closed-loop:00": {
+      "trials": 10,
+      "passed": 10,
+      "min_time": 15.85,
+      "max_time": 19.9
+    },
+    "t-gate:00": {
+      "trials": 10,
+      "passed": 10,
+      "min_time": 0.7239583333333334,
+      "max_time": 0.7666666666666666
+    },
+    "t-gate:10": {
+      "trials": 10,
+      "passed": 10,
+      "min_time": 0.725,
+      "max_time": 0.7666666666666666
+    },
+    "toggle-loop:00": {
+      "trials": 10,
+      "passed": 10,
+      "min_time": 21.516666666666666,
+      "max_time": 24.816666666666666
+    },
+    "toggle-loop:10": {
+      "trials": 10,
+      "passed": 10,
+      "min_time": 21.466666666666665,
+      "max_time": 24.633333333333333
+    },
+    "not:00": {
+      "trials": 10,
+      "passed": 10,
+      "min_time": 16.016666666666666,
+      "max_time": 20.03333333333333
+    },
+    "not:10": {
+      "trials": 10,
+      "passed": 10,
+      "min_time": 17.016666666666666,
+      "max_time": 21.016666666666666
+    },
+    "and:00": {
+      "trials": 10,
+      "passed": 10,
+      "min_time": 18.883333333333333,
+      "max_time": 22.916666666666668
+    },
+    "and:01": {
+      "trials": 10,
+      "passed": 10,
+      "min_time": 18.916666666666668,
+      "max_time": 22.883333333333333
+    },
+    "and:10": {
+      "trials": 10,
+      "passed": 10,
+      "min_time": 18.933333333333334,
+      "max_time": 22.883333333333333
+    },
+    "and:11": {
+      "trials": 10,
+      "passed": 10,
+      "min_time": 18.9,
+      "max_time": 22.916666666666668
+    },
+    "or:00": {
+      "trials": 10,
+      "passed": 10,
+      "min_time": 18.883333333333333,
+      "max_time": 22.916666666666668
+    },
+    "or:01": {
+      "trials": 10,
+      "passed": 10,
+      "min_time": 18.916666666666668,
+      "max_time": 22.883333333333333
+    },
+    "or:10": {
+      "trials": 10,
+      "passed": 10,
+      "min_time": 18.933333333333334,
+      "max_time": 22.883333333333333
+    },
+    "or:11": {
+      "trials": 10,
+      "passed": 10,
+      "min_time": 18.9,
+      "max_time": 22.916666666666668
+    },
+    "nand:00": {
+      "trials": 10,
+      "passed": 10,
+      "min_time": 18.883333333333333,
+      "max_time": 22.916666666666668
+    },
+    "nand:01": {
+      "trials": 10,
+      "passed": 10,
+      "min_time": 18.916666666666668,
+      "max_time": 22.883333333333333
+    },
+    "nand:10": {
+      "trials": 10,
+      "passed": 10,
+      "min_time": 18.933333333333334,
+      "max_time": 22.883333333333333
+    },
+    "nand:11": {
+      "trials": 10,
+      "passed": 10,
+      "min_time": 18.9,
+      "max_time": 22.916666666666668
+    },
+    "xor:00": {
+      "trials": 10,
+      "passed": 10,
+      "min_time": 18.883333333333333,
+      "max_time": 22.916666666666668
+    },
+    "xor:01": {
+      "trials": 10,
+      "passed": 10,
+      "min_time": 18.916666666666668,
+      "max_time": 22.883333333333333
+    },
+    "xor:10": {
+      "trials": 10,
+      "passed": 10,
+      "min_time": 18.933333333333334,
+      "max_time": 22.883333333333333
+    },
+    "xor:11": {
+      "trials": 10,
+      "passed": 10,
+      "min_time": 18.9,
+      "max_time": 22.916666666666668
+    },
+    "half-adder:00": {
+      "trials": 10,
+      "passed": 10,
+      "min_time": 28.733333333333334,
+      "max_time": 32.75
+    },
+    "half-adder:01": {
+      "trials": 10,
+      "passed": 10,
+      "min_time": 28.716666666666665,
+      "max_time": 32.766666666666666
+    },
+    "half-adder:10": {
+      "trials": 10,
+      "passed": 10,
+      "min_time": 28.75,
+      "max_time": 32.78333333333333
+    },
+    "half-adder:11": {
+      "trials": 10,
+      "passed": 10,
+      "min_time": 28.75,
+      "max_time": 32.766666666666666
+    },
+    "two-bit-carry:00": {
+      "trials": 10,
+      "passed": 10,
+      "min_time": 1.53125,
+      "max_time": 1.64375
+    },
+    "inc-register:00": {
+      "trials": 10,
+      "passed": 10,
+      "min_time": 3.05,
+      "max_time": 3.2802083333333334
+    }
+  },
+  "total": 300,
+  "passed": 300
+}
