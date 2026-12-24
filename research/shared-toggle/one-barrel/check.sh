@@ -16,6 +16,7 @@ python3 many.py
     lake env bash -c 'cd ../one-barrel; LEAN_PATH="$1:$LEAN_PATH" lean -DwarningAsError=true -o "$1/FirstDiscriminator.olean" FirstDiscriminator.lean' _ "$bridgeDir"
     lake env bash -c 'cd ../one-barrel; LEAN_PATH="$1:$LEAN_PATH" lean -DwarningAsError=true -o "$1/PhaseRace.olean" PhaseRace.lean' _ "$bridgeDir"
     lake env bash -c 'LEAN_PATH="$1:$LEAN_PATH" lean -DwarningAsError=true ../one-barrel/PhaseRoutes.lean' _ "$bridgeDir"
+    lake env bash -c 'LEAN_PATH="$1:$LEAN_PATH" lean -DwarningAsError=true ../one-barrel/ControlPhase.lean' _ "$bridgeDir"
     lake env lean -DwarningAsError=true --run ../one-barrel/DirectDemo.lean
 )
 python3 line.py

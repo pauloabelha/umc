@@ -13,3 +13,16 @@ With Python 3, reportlab, a standard LaTeX installation (including LIPIcs depend
 The checked six-site impossibility theorem is now central to Section 3.4. Its scope is precisely the three-sorter one-barrel direct-read architecture under arbitrary contact orders. The revised claim uses the actual Lean proof at 66661daa6eabf8099473d8dd692ecdb69abed946, including the fixed-initial-phase relabeling. Independent finite search provides corroboration only. New figure phase-race.pdf displays the two legal schedules of the same second discharge. All 16 FUN pages and 24 student pages were rendered and visually inspected; no unresolved references or overfull boxes. Original drafts are preserved in Git history. See REVIEW-R2.md and BUILD-RECEIPT-R2.txt.
 
 Venue status: historical FUN 2026 call (https://fun2026.limos.fr/cfp/) required a self-contained results description in the first ten pages and a 20-page camera-ready limit excluding title-page and bibliography. The revised draft describes the two compiler results and explicit counts in the introduction, and demonstrates the lower bound on pp. 6–8. The next call's requirements and submission window must be checked before submitting. This is a submission candidate, not a submitted or accepted paper. Author details and AI-use disclosure require human review and venue-specific compliance.
+
+## Revision 3 (24 Dec 2026)
+The adversarial proof and novelty audit is in REVIEW-R3.md. New
+ControlPhase.lean excludes every zero-phase architecture regardless of the
+number of stateless sorters. Combined with the previously checked theorem,
+the seven-site total minimum holds across the specified direct-read model.
+The one-phase/four-sorter case at seven sites remains open. The related-work
+section now discusses the close Factorio pair, conservative delay-insensitive
+joins including a direct 2×2-join realization, newer finite-board Turing Tumble
+universality, and Brownian circuit impossibility and recovery. No material
+sorting, rendezvous or fixed universal interpreter priority claim. This review
+copy withholds the direct repository URL, not an assertion that it is fully
+anonymous. No actual FUN review or submission.

@@ -150,3 +150,17 @@ The verifier reports 4,782,969 agreements and no accepted wiring.
 The exact earlier S/T contract need not be evaluated: every candidate
 fails even the weaker fresh-T necessary condition. No mechanical
 qualification claimed.
+
+## Corollary: seven sites even when sorter count varies
+
+The missing six-site case with four or more sorters and no phase lever is now
+excluded by `ControlPhase.controlLeverNecessary` and
+`ControlPhase.noPhaseImpossible`. No matter how many stateless sorters exist,
+a correct control terminal path must visit a nondata lever somewhere: otherwise
+the suffix after the last joint release is purely stateless. Replay it after
+the first release before any helper contact, leaving D unchanged. The theorem
+uses the same actual Step relation. Combined with the previous three-sorter
+bound and one-phase result, any six-site direct-read room is impossible.
+A seven-site alternative with four sorters and one phase lever is not yet
+excluded. The stock-kit geometry and the restriction to one barrel with
+direct-read D outlets remain unchanged. Check.sh verifies the new declarations.
