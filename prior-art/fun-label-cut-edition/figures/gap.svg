@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="240" viewBox="0 0 700 240">
+<defs><marker id="tip" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0L10 4L0 8Z" fill="#345f59"/></marker><marker id="tip2" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0L10 4L0 8Z" fill="#b9653d"/></marker></defs>
+<rect width="700" height="240" fill="#fff"/>
+<g font-family="sans-serif" fill="#172e31">
+<circle cx="60" cy="104" r="24" fill="#edf3ef" stroke="#345f59" stroke-width="2"/>
+<circle cx="275" cy="104" r="24" fill="#edf3ef" stroke="#345f59" stroke-width="2"/>
+<circle cx="635" cy="104" r="24" fill="#fff0df" stroke="#b9653d" stroke-width="2"/>
+<text x="60" y="111" text-anchor="middle" font-size="20" font-weight="bold">s</text>
+<text x="275" y="111" text-anchor="middle" font-size="20" font-weight="bold">u</text>
+<text x="635" y="111" text-anchor="middle" font-size="20" font-weight="bold">t</text>
+<path d="M84 104 H249" stroke="#345f59" stroke-width="4" fill="none" marker-end="url(#tip)"/>
+<text x="164" y="91" font-size="19" font-weight="bold" text-anchor="middle" fill="#345f59">a</text>
+<path d="M289 82 C360 16 535 16 619 81" fill="none" stroke="#b9653d" stroke-width="2.5" marker-end="url(#tip2)"/>
+<path d="M299 104 H610" fill="none" stroke="#b9653d" stroke-width="2.5" marker-end="url(#tip2)"/>
+<path d="M289 126 C360 190 535 190 619 127" fill="none" stroke="#b9653d" stroke-width="2.5" marker-end="url(#tip2)"/>
+<text x="455" y="30" font-size="16" fill="#9c4925" text-anchor="middle">b₁</text>
+<text x="455" y="96" font-size="16" fill="#9c4925" text-anchor="middle">b₂</text>
+<text x="455" y="139" font-size="16" fill="#9c4925" text-anchor="middle">⋮</text>
+<text x="455" y="186" font-size="16" fill="#9c4925" text-anchor="middle">bₖ</text>
+<path d="M98 198 H235" stroke="#345f59" stroke-width="2"/>
+<text x="166" y="215" text-anchor="middle" font-size="14" font-weight="bold" fill="#345f59">Fixed start: {a}</text>
+<text x="454" y="215" text-anchor="middle" font-size="14" font-weight="bold" fill="#9c4925">Uniform: {b₁, …, bₖ}</text>
+<text x="166" y="233" text-anchor="middle" font-size="13">1 selected label</text>
+<text x="454" y="233" text-anchor="middle" font-size="13">k selected labels</text>
+</g>
+</svg>

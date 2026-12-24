@@ -1,0 +1,97 @@
+\section{Four examples and an exhaustive screen}
+\label{sec:examples}
+
+Three marble computation designs motivated the common models:
+Bickford's marble runs \cite{bickford}, Pitt's Turing Tumble
+\cite{pitt}, and the ideal shared-bit switch/line (S/L) network.
+An S/L switch reads the old bit, branches accordingly and flips
+it, while its line flips the same retained bit and exits
+independently. It is related to the input/output gadget
+of Ani et al.~\cite{ani}. The repeated circulation or release of
+a marble also requires an energy source in any real mechanism.
+The language results here do not require a universality
+theorem or a particular energy supply.
+
+We compare four archived finite circuit certificates,
+using their exact table and wiring data. For each we first
+expose the distinct inputs in its claims, then deliberately
+expose every primitive inlet. We replay all fourteen first-exit
+claims, enumerate every possible retained store and test
+every candidate mask using finite language comparison
+without a word-length cutoff.
+The results concern these small checked examples, not the
+whole published universal computers.
+
+\begin{table}[tb]
+\centering
+\caption{Minimum uniformly sufficient mask cardinalities.
+The claims interface is the archived first-exit input set;
+the expanded interface exposes every local inlet, leaving
+the core wiring unchanged.}
+\label{tab:examples}
+\begin{tabular}{lrrr}
+\toprule
+Certificate & Stores & Claims interface & Expanded interface\\
+\midrule
+Bickford double-to-switch & 2 & 0 & 0\\
+Pitt geared protocol & 2 & 0 & 2\\
+UMC cross-wired S/L pair & 4 & 0 & 2\\
+Ani S/L & 2 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+With their claim interfaces, every example is already safe.
+When all inlets are exposed, Pitt's local geared protocol
+requires protection at its two internal repair entrances
+(site 0, ports 1 and 2); the cross-wired S/L pair requires
+protection at the two S entrances (one at port 0 of each site).
+In both examples the unprotected expanded interface admits a
+one-letter input-to-input violation. The Bickford and Ani
+certificate tables have no internal feedback.
+This is a controlled change of the mathematical interface,
+not a change in the mechanisms' completed operations.
+The Bickford example reconstructs one local behaviour and does
+not assert a complete historical netlist. Pitt's local protocol
+does not by itself implement an unlimited marble supply.
+
+As a second finite check, enumerate every total single-site
+table with two states, two public inputs and two terminal
+locations. Each of the four state/input rows chooses one of
+four destinations and one of two next states, giving $8^4=4096$
+tables. Compare exact finite languages from both initial
+stores for all four masks. Two independent implementations,
+one building literal fresh identities, agree on the counts
+in Table~\ref{tab:screen} across 16,384 table/mask cases.
+The literal-identity implementation also checks tagged-witness hitting equivalence; these
+are exhaustive checks of a finite class, not proof of the
+general theorem.
+
+\begin{table}[tb]
+\centering
+\caption{Counts of tables by size of their least uniform mask.
+All-completing means each input from each of the two stores
+reaches a terminal.}
+\label{tab:screen}
+\begin{tabular}{lrrr}
+\toprule
+Table class & Zero protected & One & Two\\
+\midrule
+All 4096 & 1024 & 2192 & 880\\
+All 2048 all-completing & 448 & 1216 & 384\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+The independent manuscript review supplied a second,
+separately implemented script. Its replay checks the
+word-endpoint criterion on 32,768 table--mask--initial-store
+triples of the two-state class. It also tests the label-cut
+construction, literal wrappers, reverse reachability,
+compressed-product cut and uniform target-colour
+criterion on 27,875 graph instances (including cyclic,
+parallel-edge and self-loop cases), across 127,884
+graph--mask pairs. All comparisons agree.
+The original script and exact reproduced output are archived,
+not a substitute for the general theorems.

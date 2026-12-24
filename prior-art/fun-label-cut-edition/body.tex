@@ -1,0 +1,417 @@
+\section{Introduction}
+
+A marble enters a component, tips a switch and follows a rail
+to an outlet. To use that component inside a larger machine,
+a designer would like to reason about its inputs and outputs
+without reopening its mechanism. When does such a description
+remain valid if the observer may stop at intermediate entrances?
+
+Consider a component with two public entrances $A,B$, two
+terminals $o_0,o_1$, and a retained bit. At $B$ it reads the
+bit and exits at $o_s$ without changing state $s$. At $A$ in
+state zero, it sets the bit and returns to $A$; the next visit
+resets the bit and exits at $o_0$. At $A$ in state one it resets
+and exits immediately. Compare a second component with the same
+read operation, but whose $A$ operation always resets and exits
+immediately. They agree on every completed call and final store.
+
+An ordinary-language observer may nevertheless stop the first
+component at its return to $A$ and then start a new traversal
+at $B$. This is an explicitly permitted choice between observation
+letters, not a claim that a falling marble spontaneously jumps
+from $A$ to $B$. From initial state zero, the first component admits
+the history $((A,A),(B,o_1))$; the second does not. An observer
+that records only completed calls would miss this difference.
+
+The repair is to expose a fresh one-way identity passage as
+the entrance $A$. Feedback remains wired to the old junction,
+which becomes private (Figure~\ref{fig:junction}). The repair
+preserves all completed output and state changes. If each
+entrance may be protected independently, which ones must we
+protect, and how many?
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=.98\linewidth]{figures/junction.pdf}
+\caption{Protection leaves the core and its feedback unchanged. It
+moves the named public entrance one stateless visit upstream.
+The old junction is now private. These are directed wiring
+diagrams, not collision-qualified parts.}
+\label{fig:junction}
+\end{figure}
+
+The answer changes sharply with a single quantifier. When equality
+of observable and completed-call languages must hold from every
+retained store, there is a unique least sufficient protection set.
+When the initial store is fixed, an upstream protection can make
+several unsafe downstream stops unreachable. In fact the second
+optimization problem is exactly directed Minimum Label $s$--$t$ Cut:
+removing one label removes all graph edges carrying it.
+
+\medskip\noindent\textbf{Contributions.}\enspace
+We derive this correspondence for the actual ordinary tensor/quotient
+of deterministic input/output gadgets:
+\begin{enumerate}
+\item An operational bridge identifies every possible ordinary
+observation after selective protection (Theorem~\ref{thm:bridge}).
+A local residual test yields the unique least uniform protection
+set (Theorem~\ref{thm:uniform}). At a fixed start, a mask instead
+hits the extra tags of bad witnesses, or equivalently the endpoint
+sets of bad words in this concrete model (Theorem~\ref{thm:fixed},
+Corollary~\ref{cor:endpoint}).
+\item A product graph reduces fixed-start protection to directed
+label cut, preserving every mask; free edges can be eliminated
+exactly. For $N$ retained stores, an insufficient mask has a
+counterexample of at most $N^2$ observed letters
+(Theorem~\ref{thm:forward}).
+\item Conversely, every directed label-cut instance has a literal
+single-core realization with one terminal, at most two primitive
+visits per original call, and the same strict language from every
+store (Theorem~\ref{thm:reverse}). The reduction preserves the
+minimum cardinality. It also yields examples whose fixed-start
+optimum is one and whose uniform optimum is arbitrarily large
+(Corollary~\ref{cor:gap}).
+\end{enumerate}
+The semantic equivalences, bounded witness theorem and gap are
+checked in Lean. We separately prove polynomial size and enumeration
+bounds for explicitly tabulated finite inputs. We count protected
+labels, not physical parts. Four existing local circuit certificates
+and independent finite checks supplement, but do not replace, the
+proofs.
+
+\medskip\noindent\textbf{Related work.}\enspace
+Motion planning through simple gadgets was formulated in
+\cite{demaine}; Ani et al.~\cite{ani} study input/output gadgets.
+Bosboom~\cite[\S2.3.2]{bosboom} joins connected locations with
+immediate continuation. Hendrickson~\cite{hendrickson} and
+Chung et al.~\cite{chung} use ordinary tensor and quotient with
+location identification and transitive contraction, and
+Chung et al.~\cite[\S6.2]{chung} explicitly suggest diode protection
+for input/output gadgets.
+
+Directed label cut is established: Zhang et al.~\cite{zhang}
+describe its implicit hitting-set formulation over paths.
+More directly, Rohloff, Khuller and Kortsarz~\cite[\S\S4.1--4.2]{rohloff}
+convert minimal sensor selection for discrete-event supervisory
+control to and from coloured cuts using product automata. In their
+setting a sensor makes an event observable; our selected entrance
+instead removes a genuine intermediate stopping permission while
+preserving every completed call. Zhu and Yang~\cite{zhu} derive label cuts
+for explanations of the regular constraint on layered automata.
+The product pattern and label-cut optimization are not new here.
+Our result concerns their exact realization by selective insulation of
+literal gadget wiring, including the one-terminal, two-visit
+restriction and its unbounded quantifier gap.
+
+The examples are motivated by Bickford's marble runs~\cite{bickford},
+Pitt's Turing Tumble~\cite{pitt}, and a shared-bit switch/line
+computer, but the results do not depend on a universality theorem.
+
+\section{A language of observable traversals}
+
+\subsection{Sites, wiring and completed calls}
+Let $J$ be a set of sites with decidable equality. Site $j$ has
+a partial deterministic crossing function with local state, input
+and output types $S,I,O$:
+\[
+   \delta_j:S\times I\rightharpoonup O\times S.
+\]
+A retained store $\sigma:J\to S$ holds the states of every site.
+The current position of the token is an inlet $(j,i)$ or a terminal
+$e\in E$. The fixed wires form a function
+$w:J\times O\to (J\times I)\sqcup E$.
+When $\delta_j(\sigma(j),i)=(o,t)$, a primitive visit is
+\[
+ ((j,i),\sigma)\longmapsto (w(j,o),\sigma[j\mapsto t]).
+ \tag{1}\label{eq:step}
+\]
+Only the visited site changes. Terminals admit no subsequent step.
+The model permits merges, feedback and undefined crossings.
+A branchless connection class contains at most one literal inlet;
+we use its unique destination as the position representing that class.
+Each exposed terminal has an actual original output-port representative.
+
+A named public entrance map $\eta:P\to J\times I$ is injective.
+Let $B=P\sqcup E$ denote tagged public locations, and
+$\ell:B\to(J\times I)\sqcup E$ their positions: an entrance maps
+to $\eta(p)$ and a terminal to itself. The alphabet of observations
+is $B\times B$.
+The hidden crossing function $H(s,p)=(e,t)$ is defined exactly when
+a finite primitive run from $(\eta(p),s)$ ends at terminal $(e,t)$.
+Determinism makes the output, target store and number of visits unique
+if a completed call exists. This is a partial semantic function, not a
+promise that computing it always terminates.
+
+\subsection{Strict and extra path blocks}
+For a labelled transition relation $R$ on stores let $L_R(s)$
+be the words admitting an $R$-path from $s$. All finite prefixes,
+including the empty word, are legal: acceptance does not test the
+last store. These languages do not encode time, liveness or fairness.
+
+The strict relation $D$ consists of
+\[
+ s\xrightarrow{(b,b)}_D s\quad(b\in B),
+ \qquad
+ s\xrightarrow{(p,e)}_D t\quad(H(s,p)=(e,t)).
+\]
+The first is inert, performing no primitive work; the second is a
+completed call. Thus $L_D(s)$ is the completed-call language with
+arbitrary inert loops at the named public locations interleaved.
+For each store and observation there is at most one strict target.
+
+For $p\in P$, an extra transition tagged by $p$ is
+\[
+ s\xrightarrow{(b,p)}_{X_p}t
+ \quad\Longleftrightarrow\quad
+ (\ell(b),s)\longmapsto^+(\eta(p),t).
+ \tag{2}\label{eq:extra}
+\]
+The superscript $+$ requires a positive finite number of actual
+visits. The endpoints are public; the intermediate positions
+need not be. An input-to-input return can be a genuine observation
+even if its two endpoints are equal. A terminal cannot start a
+positive path. Between observation letters a new call can begin
+at another public input; the word records successive observations,
+not the continuous geometrical path of a single object.
+
+\begin{lemma}[Terminating fixed-boundary separation]
+Two total deterministic one-site networks, every call of which
+terminates within two visits, can have the same hidden crossing
+function at every store and different ordinary path-block languages.
+\end{lemma}
+\begin{proof}
+Use the two components from the introduction and initial bit zero.
+The first has a genuine path block $(A,A)$ that leaves the bit one,
+followed by $(B,o_1)$. The second can only observe $(A,A)$ inertly,
+after which the read must yield $o_0$.
+The two completed crossing functions agree on both possible initial
+bits, by inspection of all four input/state pairs.
+\end{proof}
+
+\section{Selective insulation and the quotient bridge}
+
+Select a set $W\subseteq P$ of public entrances. For each selected
+entrance introduce a fresh directed identity, whose input is the
+new public position and whose output is wired to the old inlet.
+Keep the old feedback and all other wires exactly where they were.
+The unprotected public inputs and the terminal labels are unchanged.
+In the formal implementation we allocate one fresh identity site
+for every name, leaving unselected identities inaccessible from both
+old wires and public entries. They have arbitrary constant auxiliary
+stores and unused input tags are undefined. Our cost counts selected
+labels, not the number of padded sites.
+
+Every original completed call lifts to a completed call of the
+wrapped network, with exactly one additional visit if its input
+is selected and zero otherwise. Conversely a wrapped completed
+call executes its possible leading identity and then precisely the
+original route. The original final store and output are preserved.
+
+The additional path-block permissions surviving this transformation
+are exactly
+\[
+                    R_W = D\cup\bigcup_{p\notin W}X_p.
+ \tag{3}\label{eq:mask}
+\]
+To see this, lift each positive original path with the possible
+leading identity. It ends at the same named location if the endpoint
+is a terminal or unprotected input. There is no return wire to a
+fresh identity. Conversely erase the possible leading identity
+from an observed positive path. It cannot leave an empty genuine
+path between exposed locations: the starting identity alone leads
+to a private inlet, and injectivity of the original public entrance
+map precludes aliasing another named inlet. All original steps and
+stores agree, and the auxiliary stores remain constant. Inert loops
+at public locations are unaffected.
+
+\subsection{The ordinary tensor and quotient}
+
+To relate (3) to the ordinary gizmo language
+\cite{chung,hendrickson}, take raw events of two kinds:
+genuine site visits $(j,i,o)$ and inert stutters at literal tagged
+ports. A raw word is locally legal when each site's projected
+genuine visits constitute a legal local history from its initial
+retained state. The ordinary tensor interleaves those independent
+local histories. Rename each genuine visit to the pair consisting
+of its inlet class and its outlet's wire destination; the raw
+stutter maps to the equal pair of its class. The ordinary quotient
+allows adjacent transitive contraction $(a,b),(b,c)\mapsto(a,c)$,
+then restricts the resulting words to public endpoints.
+
+A contraction witness can equivalently be partitioned into
+nonempty consecutive composable raw blocks. An adjacent contraction
+merges two blocks at their common endpoint; conversely one can
+contract each block until it is a single pair. The empty history
+has the empty partition. A genuine visit with equal renamed
+endpoints is not deleted as a stutter merely because its endpoints
+coincide.
+
+\begin{theorem}[Exact selective quotient correspondence]
+\label{thm:bridge}
+Suppose the wiring is branchless, the public entrance names are
+injective, and every exposed terminal has an actual port representative.
+For any mask $W$ and any original store $s$, the ordinary
+tensor/quotient language of the selectively wrapped circuit restricted
+to its named public interface is exactly $L_{R_W}(s)$.
+The original completed-call language with inert public loops is $L_D(s)$.
+\end{theorem}
+\begin{proof}
+Consider an ordinary quotient witness before wrapping.
+Partition the raw events into the composable blocks of its
+contraction witness. Split the locally legal site histories at
+the block boundaries to obtain intermediate stores. Within each
+block, erase only the inert raw stutters. A positive remainder
+is an actual primitive path: the site's next local transition
+is legal from its current state, and branchless wiring gives exactly
+the next position. Induction on the raw block establishes both
+the path and its store update. A zero-visit block is inert: its
+endpoints are equal and the store unchanged. Injectivity of the
+public position map ensures equal observation labels. Every
+ordinary word therefore has an operational path-block witness.
+
+In the reverse direction an actual positive path emits its
+literal sequence of visits; choose an actual representative
+port for a zero-work public stutter. Concatenating these blocks
+gives locally legal site histories, since stores at each
+boundary match. Contract within each block to obtain the
+public word. The argument covers every finite mixture of
+genuine and inert blocks, including the empty word.
+
+Apply both directions to the literal wrapped circuit. As above,
+each observed positive block erases the possible leading identity,
+and its wrapped target store is still embedded with all auxiliary
+stores constant. This gives a two-way path-block correspondence
+along an arbitrary finite sequence of observations, namely (3).
+A positive block ending at an exposed terminal is a completed
+call. Adding inert loops gives exactly $L_D(s)$.
+\end{proof}
+
+For $W=P$, (3) immediately gives the full-insulation theorem.
+The transformation changes the exposed interface instead of
+asserting equality at the original boundary. It is an exact logical
+implementation of the particular diode suggestion, not a claim about
+arbitrary gadgets or physical collision behaviour.
+
+\section{Uniform safety: a local residual criterion}
+
+A mask is uniformly sufficient if $L_{R_W}(s)=L_D(s)$
+for every retained store $s$. For an extra step
+$s\xrightarrow{\alpha}_{X_p}t$, the relevant test is
+\[
+ L_D(t)\subseteq\alpha^{-1}L_D(s),
+ \qquad
+ \alpha^{-1}L_D(s)=\{x:\alpha x\in L_D(s)\}.
+ \tag{4}\label{eq:residual}
+\]
+The extra step is harmless if every strict continuation from its
+actual target is already allowed after that letter from its source.
+If the strict letter is absent, even the empty continuation
+fails the test. Otherwise the right side is the strict residual
+of its unique target. Requiring equality of the actual and strict
+target stores would be stronger than necessary; the strict
+language may not distinguish them.
+
+Define $W_*$ to consist of the public labels $p$ for which some
+extra permission of $X_p$ violates (4).
+
+\begin{theorem}[Uniform minimum]
+\label{thm:uniform}
+A mask $W$ is uniformly sufficient if and only if $W_*\subseteq W$.
+Hence $W_*$ is the unique least sufficient mask and, on a finite
+interface, the unique uniform minimum-cardinality mask.
+\end{theorem}
+\begin{proof}
+An unsafe permission at an unprotected $p$ survives (3).
+Choose its strict suffix $x$ with $\alpha x\notin L_D(s)$.
+All strict steps are ordinary, so the extra step followed
+by this suffix gives a separating word from $s$.
+
+Conversely if every unsafe permission is removed, each remaining
+ordinary step satisfies (4); a strict step trivially satisfies
+the same condition. Induct on the length of an ordinary legal
+word, simultaneously over all initial stores. The empty word
+is legal. If the first step is $s\xrightarrow{\alpha}_{R_W}t$,
+the remaining word $x$ is strict-legal from $t$ by induction.
+By (4), $\alpha x$ is strict-legal from $s$.
+The reverse language inclusion is automatic from (3).
+\end{proof}
+
+The abstract argument does not need finiteness or determinism.
+The uniform quantifier permits the induction hypothesis at
+every possible target of an ordinary step. The least mask
+can be defined nonconstructively for arbitrary systems, without
+implying a decision procedure for infinite state spaces.
+
+\section{Fixed-start safety: hitting execution witnesses}
+
+Fix a store $s_0$ and ask instead for equality only at that
+store. In the unprotected relation $R_\varnothing$, retain
+in a witnessing execution the source of each permission:
+either a strict step, or an extra step tagged by its endpoint
+$p$. If a transition belongs to both relations, either choice
+is possible. Let $T(\pi)$ be the set of extra tags used in a
+finite witness $\pi$ from $s_0$.
+A witness is bad if its observed word is not in $L_D(s_0)$.
+
+\begin{theorem}[Fixed-start characterization]
+\label{thm:fixed}
+A mask $W$ is sufficient from $s_0$ if and only if
+\[
+       W\cap T(\pi)\ne\varnothing
+       \quad\text{for every bad witness }\pi\text{ from }s_0.
+ \tag{5}\label{eq:hitting}
+\]
+\end{theorem}
+\begin{proof}
+A chosen tagged witness survives (3) precisely when none of
+its extra tags belongs to $W$. Conversely, an allowed path
+in $R_W$ admits a choice of strict or unprotected extra tags
+that witnesses it in $R_\varnothing$. If such a surviving
+witness is bad, equality fails. If equality fails, strict
+inclusion into ordinary yields an ordinary word rejected
+by the strict system and an allowed witness for that word.
+These are the two directions of (5).
+\end{proof}
+
+Every bad witness has at least one extra tag. For arbitrary
+tagged relations, alternative witnesses with the same word may
+have different tag sets. The theorem therefore quantifies over
+all witnesses. In our concrete entrance model, however, idle
+letters provide a useful stronger fact.
+
+For a word $h$, let $P(h)$ be the set of public input names
+appearing as destinations of its letters, including the
+destinations of inert loops.
+
+\begin{corollary}[Word-endpoint criterion]
+\label{cor:endpoint}
+A mask is sufficient from $s_0$ if and only if it intersects
+$P(h)$ for every $h\in L_{R_\varnothing}(s_0)\setminus L_D(s_0)$.
+Equivalently, select one arbitrary tagged witness of each such
+word and require the mask to hit the selected tag sets.
+\end{corollary}
+\begin{proof}
+If $W$ is sufficient, Theorem~\ref{thm:fixed} hits every bad
+witness, including the selected ones. Every extra tag is an
+input endpoint of the corresponding letter. Thus sufficiency
+implies both criteria.
+
+Conversely, let a bad path survive $W$. Every letter ending at
+a protected input must be an inert loop: equation~(3) removes
+all genuine blocks ending there, and strict completed calls
+end at terminals. Delete all these letters. The shortened word
+is still ordinary-legal, and it is still bad: if it had a
+strict execution, the deleted inert loops could be reinserted
+at their original places, without changing any retained store.
+The shortened bad word has no endpoint in $W$. Therefore
+it violates the endpoint criterion. Every tagged witness of
+that word also avoids $W$, so it violates the selected-witness
+criterion.
+\end{proof}
+
+This is a statement over all bad words, not a claim that
+blocking one execution of an individual word blocks all its
+other executions. It uses both endpoint-specific labels and
+freely insertable strict idles, neither of which is required
+for the abstract witness theorem.
+

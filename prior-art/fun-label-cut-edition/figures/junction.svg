@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="310" viewBox="0 0 780 310">
+<defs><marker id="ar" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><path d="M0 0 L9 3.5 L0 7Z" fill="#345f59"/></marker></defs>
+<rect width="780" height="310" fill="#ffffff"/>
+<g font-family="sans-serif" font-size="15" fill="#172e31">
+<text x="20" y="25" font-size="18" font-weight="bold">(a) Original public junction</text>
+<text x="410" y="25" font-size="18" font-weight="bold">(b) Protected entrance</text>
+<path d="M20 53 H360 M410 53 H750" stroke="#acbabb" stroke-width="1"/>
+<rect x="117" y="91" width="144" height="105" rx="9" fill="#ecf4ef" stroke="#345f59" stroke-width="2"/>
+<rect x="507" y="91" width="144" height="105" rx="9" fill="#ecf4ef" stroke="#345f59" stroke-width="2"/>
+<g fill="none" stroke="#345f59" stroke-width="3" marker-end="url(#ar)">
+<path d="M20 143 H117"/>
+<path d="M261 143 H346"/>
+<path d="M261 111 H289 V69 H78 V135"/>
+<path d="M410 143 H448"/>
+<path d="M465 143 H507"/>
+<path d="M651 143 H737"/>
+<path d="M651 111 H679 V69 H487 V135"/>
+</g>
+<circle cx="78" cy="143" r="6" fill="#bd613b" stroke="#172e31"/>
+<circle cx="425" cy="143" r="6" fill="#bd613b" stroke="#172e31"/>
+<circle cx="487" cy="143" r="6" fill="#345f59"/>
+<path d="M448 127 L466 143 L448 159Z" fill="#f7cc82" stroke="#345f59" stroke-width="1.5"/>
+<text x="25" y="172">public A</text><text x="133" y="133">core</text><text x="133" y="155">state s</text>
+<text x="300" y="169">exit O</text><text x="146" y="63" font-size="13">feedback</text>
+<text x="407" y="174">A</text><text x="433" y="190" font-size="12">identity</text><text x="469" y="214" font-size="12">private old A</text>
+<text x="525" y="133">same core</text><text x="525" y="155">state s</text><text x="690" y="169">exit O</text>
+<text x="538" y="63" font-size="13">same feedback</text>
+<text x="20" y="250" font-size="14">A return to A can be observed as a stop.</text>
+<text x="410" y="250" font-size="14">No internal wire reaches the fresh A.</text>
+<text x="20" y="280" fill="#7b492d">Orange: observed public entry</text>
+<text x="410" y="280" fill="#345f59">Green: private junction</text>
+</g></svg>

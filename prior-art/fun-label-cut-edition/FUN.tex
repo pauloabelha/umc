@@ -1,0 +1,28 @@
+\documentclass[a4paper,UKenglish,anonymous]{lipics-v2021}
+\hideLIPIcs
+\nolinenumbers
+\title{When May a Marble Stop?\protect\\Entrance Protection and Directed Label Cut}
+\titlerunning{Entrance Protection and Directed Label Cut}
+\author{Anonymous}{Author information withheld for review}{}{}{}
+\authorrunning{Anonymous}
+\Copyright{Anonymous}
+\ccsdesc[500]{Theory of computation~Models of computation}
+\ccsdesc[500]{Theory of computation~Problems, reductions and completeness}
+\keywords{Motion planning gadgets, marble computers, label cut, residual languages, formal verification}
+\usepackage{booktabs}
+\microtypesetup{expansion=false}
+\begin{document}
+\maketitle
+\begin{abstract}
+A deterministic input/output gadget can agree with a second gadget on every completed call yet admit different histories when a traversal may stop at a public feedback inlet. Moving a selected public entrance upstream through a one-way identity preserves completed calls while hiding that stopping location. We characterize the minimum such protection in the ordinary gadget quotient. Requiring agreement from every retained store yields a unique least sufficient mask, computable in polynomial time for explicit finite tables. Requiring agreement only from a designated store instead gives an optimum-preserving equivalence with directed Minimum Label $s$--$t$ Cut. The forward reduction uses a product with a deterministic strict monitor, eliminates free edges, and bounds counterexample length by the square of the number of retained stores. In the reverse direction, any directed label cut admits a literal one-site deterministic table with one terminal and at most two visits per original completed call. Its strict language is identical from every store; nevertheless the uniform optimum can exceed the fixed-start optimum by an arbitrarily large factor. Semantic correspondences and the witness bound are checked in Lean, with separate polynomial-size arguments. The objective counts protected entrance labels, not mechanical parts.
+\end{abstract}
+\input{body.tex}
+\input{labelcut.tex}
+\input{examples.tex}
+\input{scope.tex}
+\clearpage
+\input{bibliography.tex}
+\clearpage
+\appendix
+\input{artifact.tex}
+\end{document}

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="320" viewBox="0 0 780 320">
+<defs>
+<marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0 L10 4 L0 8Z" fill="#345f59"/></marker>
+<marker id="stop" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0 L10 4 L0 8Z" fill="#b9653d"/></marker>
+</defs>
+<rect width="780" height="320" fill="#fff"/>
+<path d="M390 8 V304" stroke="#cbd5d0"/>
+<g font-family="sans-serif" fill="#172e31" font-size="15">
+<text x="18" y="24" font-weight="bold" font-size="18">Internal edge e = (u, p, v)</text>
+<text x="413" y="24" font-weight="bold" font-size="18">Target edge e = (u, p, t)</text>
+<text x="18" y="48" font-size="13">The stopped return permits advancement.</text>
+<text x="413" y="48" font-size="13">The stopped cross-input return is already bad.</text>
+<rect x="28" y="90" width="106" height="52" rx="6" fill="#ecf4ef" stroke="#345f59"/>
+<rect x="242" y="90" width="106" height="52" rx="6" fill="#fff0df" stroke="#b9653d"/>
+<rect x="242" y="225" width="106" height="52" rx="6" fill="#ecf4ef" stroke="#345f59"/>
+<text x="81" y="110" font-weight="bold" text-anchor="middle">Aₑ</text>
+<text x="81" y="130" font-size="12" text-anchor="middle">ready at u</text>
+<text x="295" y="110" font-weight="bold" text-anchor="middle">Bₑ</text>
+<text x="295" y="130" font-size="12" text-anchor="middle">paused</text>
+<text x="295" y="246" font-weight="bold" text-anchor="middle">first(v)</text>
+<text x="295" y="266" font-size="12" text-anchor="middle">ready or dead</text>
+<path d="M134 102 H241" stroke="#b9653d" stroke-width="2.5" fill="none" marker-end="url(#stop)"/>
+<text x="188" y="86" text-anchor="middle" fill="#9c4925" font-size="13">stop (p,p)</text>
+<path d="M242 133 H134" stroke="#345f59" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+<text x="188" y="151" text-anchor="middle" font-size="13">next visit p → z</text>
+<path d="M295 142 V224" stroke="#345f59" stroke-width="2.5" marker-end="url(#arr)"/>
+<text x="302" y="182" font-size="13">call c → z</text>
+<text x="18" y="183" font-size="13">Complete p call:</text>
+<text x="18" y="202" font-size="13">Aₑ → Bₑ → Aₑ, exits z.</text>
+<text x="18" y="237" font-size="13">At Aₑ, call c cycles</text>
+<text x="18" y="256" font-size="13">to the next edge at u.</text>
+<rect x="425" y="90" width="110" height="52" rx="6" fill="#ecf4ef" stroke="#345f59"/>
+<rect x="635" y="90" width="110" height="52" rx="6" fill="#ecf4ef" stroke="#345f59"/>
+<text x="480" y="110" font-weight="bold" text-anchor="middle">Aₑ</text>
+<text x="480" y="130" font-size="12" text-anchor="middle">at u</text>
+<text x="690" y="111" font-weight="bold" text-anchor="middle">A<tspan baseline-shift="sub" font-size="10">next(e)</tspan></text>
+<text x="690" y="130" font-size="12" text-anchor="middle">at u</text>
+<path d="M535 116 H634" fill="none" stroke="#345f59" stroke-width="2.5" marker-end="url(#arr)"/>
+<text x="585" y="104" text-anchor="middle" font-size="13">call p → z</text>
+<path d="M450 90 C410 63 537 63 513 90" stroke="#b9653d" stroke-width="2.5" fill="none" marker-end="url(#stop)"/>
+<text x="482" y="62" font-size="13" fill="#9c4925" text-anchor="middle">stop (c,p)</text>
+<text x="423" y="183" font-size="13">Complete c call:</text>
+<text x="423" y="202" font-size="13">return to p, then exit z and cycle.</text>
+<rect x="422" y="226" width="324" height="51" rx="6" fill="#fff0df" stroke="#b9653d"/>
+<text x="584" y="246" font-size="13" text-anchor="middle" font-weight="bold" fill="#9c4925">Forbidden letter (c,p)</text>
+<text x="584" y="265" font-size="13" text-anchor="middle">c ≠ p; p is not a terminal.</text>
+<text x="18" y="305" fill="#9c4925" font-size="13">Orange = genuine interruption removed by selecting p.</text>
+</g>
+</svg>

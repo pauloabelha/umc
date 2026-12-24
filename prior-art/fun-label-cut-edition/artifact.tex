@@ -1,0 +1,84 @@
+\section{Proof and experiment correspondence}
+\label{sec:artifact}
+
+The formal development uses Lean 4.24.0. The principal declarations
+below are in the namespace \texttt{PriorArt.}. The semantic
+equivalences and $N^2$ witness bound are kernel-checked;
+the polynomial enumeration, encoding size and complexity-class
+arguments remain explicit mathematical arguments in the paper.
+\begin{itemize}\raggedright\small\setlength{\itemsep}{1pt}
+\item Terminating separation:
+\texttt{ChungTerminatingSeparation}.\allowbreak\texttt{all\_completed},
+\texttt{hidden\_cross\_equal}, \texttt{terminating\_separation}.
+\item Selective visits and state:
+\texttt{SelectiveInsulation}.\allowbreak\texttt{selected\_completion},
+\texttt{selected\_trace};
+\texttt{SelectiveOperational}.\allowbreak\texttt{selected\_moved\_iff},
+\texttt{actual\_eq}.
+\item Theorem~\ref{thm:bridge}:
+\texttt{OperationalQuotient}.\allowbreak\texttt{raw\_path\_run},
+\texttt{run\_raw\_path}, \texttt{groups\_forward},
+\texttt{groups\_backward}, \texttt{ordinary\_iff\_observed},
+\texttt{wrapped\_quotient\_iff}, \texttt{strict\_legal\_iff}.
+\item Theorems~\ref{thm:uniform} and~\ref{thm:fixed}:
+\texttt{SelectiveResidual}.\allowbreak\texttt{uniform\_mask\_iff},
+\texttt{least\_uniform\_sound}, \texttt{least\_uniform\_subset},
+\texttt{fixed\_mask\_iff}.
+\item Corollary~\ref{cor:endpoint}:
+\texttt{WordEndpoint}.\allowbreak\texttt{strip\_survivor},
+\texttt{insert\_idles}, \texttt{open\_word\_survives},
+\texttt{endpoint\_iff}, \texttt{representative\_iff},
+\texttt{quotient\_endpoint\_iff}.
+\item Theorem~\ref{thm:forward}:
+\texttt{LabelCutForward}.\allowbreak\texttt{walk\_bad},
+\texttt{bad\_walk}, \texttt{safe\_iff\_disconnect},
+\texttt{compression\_expands}, \texttt{compression\_contracts},
+\texttt{no\_free\_failure}, \texttt{safe\_iff\_label\_cut},
+\texttt{bounded\_reach}, \texttt{bounded\_bad\_witness};
+\texttt{LabelCutQuotient}.\allowbreak\texttt{strict\_functional},
+\texttt{quotient\_iff\_label\_cut},
+\texttt{bounded\_quotient\_counterexample}.
+\item Theorem~\ref{thm:reverse}:
+\texttt{LabelCutNative}.\allowbreak\texttt{finish\_exit},
+\texttt{strict\_words}, \texttt{completes\_in\_two},
+\texttt{cut\_sound}, \texttt{graph\_path\_bad},
+\texttt{sound\_iff\_cut}, \texttt{uniform\_iff\_target\_colors};
+\texttt{LabelCutNetwork}.\allowbreak\texttt{operational\_run},
+\texttt{quotient\_iff\_cut},
+\texttt{uniform\_quotient\_iff\_target\_colors};
+\texttt{LabelCutQuotient}.\allowbreak\texttt{all\_graph\_strict\_languages\_equal},
+\texttt{every\_graph\_call\_two\_visits}.
+\item Corollary~\ref{cor:gap}:
+\texttt{LabelCutGap}.\allowbreak\texttt{quotient\_gap\_realized},
+\texttt{quotient\_count\_lower\_bounds},
+\texttt{uniform\_quotient\_gap\_family}.
+\end{itemize}
+
+The \texttt{prior-art} directory includes
+\texttt{verify\_integrity.py}; with Lean 4.24.0 on PATH, run it
+for a clean rebuild and locked declaration/dependency audit.
+The new graph relation is a mathematical closure, not a verified
+implementation of polynomial enumeration. The reverse proof
+uses the actual cyclic order of finitely indexed outgoing
+edges, literal crossing table and static wires, and connects to the
+ordinary quotient. It assumes a distinct control input for each
+colour, which the explicit finite reduction provides by
+padding as necessary.
+
+\smallskip\noindent
+The original finite experiments are stored in
+\texttt{prior-art/}\allowbreak\texttt{selective-insulation/}.
+Run the following scripts in that directory:
+\begin{itemize}\raggedright\small\setlength{\itemsep}{0pt}
+\item \texttt{python3 screen.py}
+\item \texttt{python3 check.py}
+\item \texttt{python3 alternatives.py}
+\item \texttt{python3 native\_examples.py}
+\end{itemize}
+Their archived JSON files record circuit certificate hashes and masks.
+The independent reviewer program is archived verbatim in
+\texttt{prior-art/label-cut/}. Run \texttt{reviewer\_replay.py}
+with Python 3.10 or later, assertions enabled, and compare
+the output with the archived \texttt{reviewer\_replay.txt}.
+The verification scripts and standalone paper build do not
+establish any physical feasibility or priority claim.
