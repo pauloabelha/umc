@@ -16,7 +16,7 @@ const raster=document.createElement('canvas');raster.width=cols;raster.height=ro
 const rc=raster.getContext('2d'),img=rc.createImageData(cols,rows),rgba=new Uint32Array(img.data.buffer);
 const littleEndian=new Uint8Array(new Uint32Array([1]).buffer)[0]===1;
 function color(r,g,b){return littleEndian?(0xff000000|(b<<16)|(g<<8)|r)>>>0:((r<<24)|(g<<16)|(b<<8)|255)>>>0;}
-const pale=color(220,226,217),green=color(56,107,89),empty=color(241,241,232);
+const pale=color(220,230,214),green=color(49,94,84),empty=color(247,242,233);
 let dirtyMin=rows,dirtyMax=-1;
 function setPixel(i){rgba[i]=machine.bits[i]?green:pale;const y=Math.floor(i/cols);dirtyMin=Math.min(y,dirtyMin);dirtyMax=Math.max(y,dirtyMax);}
 function flushRaster(){if(dirtyMax<dirtyMin)return;rc.putImageData(img,0,0,0,dirtyMin,cols,dirtyMax-dirtyMin+1);dirtyMin=rows;dirtyMax=-1;}
@@ -27,7 +27,7 @@ function drawMap(){
  const active=(busy&&transfer)?last.site:(busy&&machine.cursor>=0)?machine.cursor>>1:null,point=active??focus;if($('game-follow').checked&&active!==null)focus=active;
  const cx=focus%cols,cy=Math.floor(focus/cols),sw=cols/zoom,sh=rows/zoom,sx=Math.max(0,Math.min(cols-sw,cx-sw/2)),sy=Math.max(0,Math.min(rows-sh,cy-sh/2));
  ctx.imageSmoothingEnabled=false;ctx.drawImage(raster,sx,sy,sw,sh,0,0,c.width,c.height);ov.clearRect(0,0,o.width,o.height);
- if(active!==null){const x=(point%cols+.5-sx)*o.width/sw,y=(Math.floor(point/cols)+.5-sy)*o.height/sh;if(x>=0&&x<o.width&&y>=0&&y<o.height){ov.beginPath();ov.arc(x,y,Math.max(4,4*devicePixelRatio),0,2*Math.PI);ov.fillStyle='#e1a33b';ov.fill();ov.strokeStyle='#fffdf8';ov.lineWidth=1.5*devicePixelRatio;ov.stroke();}}
+ if(active!==null){const x=(point%cols+.5-sx)*o.width/sw,y=(Math.floor(point/cols)+.5-sy)*o.height/sh;if(x>=0&&x<o.width&&y>=0&&y<o.height){ov.beginPath();ov.arc(x,y,Math.max(4,4*devicePixelRatio),0,2*Math.PI);ov.fillStyle='#c48a30';ov.fill();ov.strokeStyle='#fffcf5';ov.lineWidth=1.5*devicePixelRatio;ov.stroke();}}
 }
 function buildProjection(){
  plan=compactTopPlan(cpu);const c=$('layout-map'),ctx=c.getContext('2d'),w=c.width,h=c.height,counts=topDensity(plan,w,h),image=ctx.createImageData(w,h);let max=0;for(const v of counts)max=Math.max(max,v);
@@ -41,7 +41,7 @@ function drawConnectionDetail(){
  const chain=plan.chain(last.site,last.out),xs=chain.flatMap(r=>[plan.srcX[r],plan.dstX[r]]),min=Math.min(...xs),max=Math.max(...xs),maxZ=Math.max(...chain.map(r=>4*(r+1))),x=n=>25+(n-min)/Math.max(1,max-min)*(c.width-105),z=n=>22+n/Math.max(1,maxZ)*(c.height-47);
  ctx.strokeStyle='#b17b2a';ctx.lineWidth=2;for(const r of chain){const a=x(plan.srcX[r]),b=x(plan.dstX[r]),lane=z(4*(r+1));ctx.beginPath();ctx.moveTo(a,z(0));ctx.lineTo(a,lane);ctx.lineTo(b,lane);ctx.lineTo(b,z(0));ctx.stroke();}
  if(transfer){const cur=connectionCursor(transfer.segments,transfer.progress),[px,py,pz]=cur.cell;
-  ctx.fillStyle='#e1a33b';ctx.strokeStyle='#fffdf8';ctx.beginPath();ctx.arc(x(px),z(pz),6,0,2*Math.PI);ctx.fill();ctx.stroke();
+  ctx.fillStyle='#c48a30';ctx.strokeStyle='#fffcf5';ctx.beginPath();ctx.arc(x(px),z(pz),6,0,2*Math.PI);ctx.fill();ctx.stroke();
   const gaugeX=c.width-45,gaugeTop=22,gaugeBottom=c.height-25,gy=gaugeBottom-py/(plan.bounds[1]-1)*(gaugeBottom-gaugeTop);
   ctx.strokeStyle='#416b57';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(gaugeX,gaugeTop);ctx.lineTo(gaugeX,gaugeBottom);ctx.stroke();ctx.fillStyle='#df8d32';ctx.beginPath();ctx.arc(gaugeX,gy,5,0,2*Math.PI);ctx.fill();
   ctx.font='12px sans-serif';ctx.fillStyle='#546b60';ctx.fillText('Up',gaugeX-9,15);ctx.fillText('0',gaugeX-3,c.height-8);
@@ -53,9 +53,9 @@ function drawProjection(){
  if(last){ctx.strokeStyle='#d78b20';ctx.lineWidth=2.5;for(const r of plan.chain(last.site,last.out)){const a=x(plan.srcX[r]),b=x(plan.dstX[r]),lane=z(4*(r+1));ctx.beginPath();ctx.moveTo(a,0);ctx.lineTo(a,lane);ctx.lineTo(b,lane);ctx.lineTo(b,0);ctx.stroke();}}
  if(transfer){
   const cursor=connectionCursor(transfer.segments,transfer.progress),[px,py,pz]=cursor.cell;
-  ctx.fillStyle='#e1a33b';ctx.beginPath();ctx.arc(x(px),Math.max(4,z(pz)),5,0,2*Math.PI);ctx.fill();ctx.strokeStyle='#fffdf8';ctx.lineWidth=1.5;ctx.stroke();
+  ctx.fillStyle='#c48a30';ctx.beginPath();ctx.arc(x(px),Math.max(4,z(pz)),5,0,2*Math.PI);ctx.fill();ctx.strokeStyle='#fffcf5';ctx.lineWidth=1.5;ctx.stroke();
   $('route-progress').textContent='Crossing '+machine.crossings.toLocaleString()+' · route '+cursor.route+' · '+cursor.kind+' · cell ('+cursor.cell.map(n=>n.toLocaleString()).join(', ')+') · '+Math.round(transfer.progress*100)+'% · compressed time';
- }else if(machine.cursor>=0){const pos=x(plan.portX(machine.cursor));ctx.fillStyle='#e1a33b';ctx.beginPath();ctx.arc(pos,5,4,0,2*Math.PI);ctx.fill();}
+ }else if(machine.cursor>=0){const pos=x(plan.portX(machine.cursor));ctx.fillStyle='#c48a30';ctx.beginPath();ctx.arc(pos,5,4,0,2*Math.PI);ctx.fill();}
 }
 const value=(data,i)=>Math.floor(data/2**i)%2;
 function status(data){if(value(data,STATUS.X))return 'X wins';if(value(data,STATUS.O))return 'O wins';if(value(data,STATUS.draw))return 'Draw';return (value(data,STATUS.invalid)?'Occupied square · ':'')+(value(data,TURN)?'O':'X')+' to move · marble waiting';}

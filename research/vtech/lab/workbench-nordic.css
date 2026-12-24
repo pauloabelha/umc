@@ -1,0 +1,79 @@
+/* A visual-only layer. Every tile, trace and control retains its real identity. */
+main{max-width:1180px;padding-top:32px}
+header{min-height:64px;padding:10px 4vw}
+header nav a{color:var(--deep);text-decoration:none;padding:8px 10px;border-radius:8px}
+header nav a:hover{background:var(--sage)}
+.intro{align-items:center;gap:25px;margin-bottom:24px}
+.hero-copy{min-width:0;max-width:720px}
+.hero-copy h1{font-size:clamp(46px,6vw,76px);font-weight:780;line-height:1.03;margin:8px 0 13px}
+.title-period{color:#b77639}
+.flow-strip{display:flex;gap:10px;align-items:center;margin:0 0 15px;font-weight:720;font-size:12px}
+.flow-strip span{padding:7px 12px;border-radius:6px;background:var(--apricot)}
+.flow-strip span:nth-of-type(2){background:var(--blue)}
+.flow-strip span:nth-of-type(3){background:var(--sage)}
+.flow-strip i{font-style:normal;color:#65786e}
+.scope{display:grid;flex:0 1 280px;max-width:300px;padding:16px 18px;font-size:13px}
+.work{grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr);gap:18px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 4px 0 #d9d0bf55}
+.card h2{font-size:clamp(25px,3vw,32px);margin:9px 0 12px;font-weight:750}
+.stage{display:flex;gap:9px;align-items:center}
+.stage i{width:23px;height:23px;display:inline-block;background:var(--apricot);border-radius:50%;flex:none}
+.program-card .stage i{border-radius:4px;background:var(--blue)}
+.circuit-card .stage i{border-radius:2px;background:var(--sage);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.statusline{font-size:15px;background:#f1e8d3;border-radius:8px;padding:9px 12px;color:#524933}
+.board{gap:8px;max-width:306px;margin:17px auto;padding:10px;background:#e8ded0;border-radius:16px}
+.square{border:1px solid #d5cbbb;border-radius:10px;background:#fdf7ea;box-shadow:0 3px 0 #d1c4b1;aspect-ratio:1;line-height:1;min-width:0}
+.square:hover:not(:disabled){background:#f5dfaa}
+.square[data-mark=X]{background:#cdddc7;color:#315e54;border-color:#a5bda1;box-shadow:0 3px 0 #a5bda1}
+.square[data-mark=O]{background:#edc6b1;color:#8a4931;border-color:#d1a68e;box-shadow:0 3px 0 #d1a68e}
+.square small{color:#626e65;font-size:11px}
+.square.sel{outline:3px solid #b57d28;outline-offset:2px}
+.square:disabled{opacity:1}
+.controls-row{gap:8px}
+.controls-row button{min-height:44px;font-size:12px}
+.play-controls{display:grid;grid-template-columns:1fr 1fr}
+button.primary{background:#315e54;color:#fffdf5;border-color:#315e54}
+button.primary:disabled{background:#82958c;border-color:#82958c}
+.speed-label{display:flex;align-items:center;gap:12px;font-weight:650;font-size:13px;margin:13px 0}
+select{min-height:44px;max-width:100%;flex:1;background:#fffdf5;border-color:#c9cec0;color:var(--ink)}
+.readout{background:transparent;padding:0;gap:7px}
+.readout div{background:#e6eddf;border-radius:10px;padding:11px 12px}
+.readout div:nth-child(2n){background:#e3edf1}
+.readout b{font-size:20px;letter-spacing:-.04em;overflow-wrap:anywhere}
+.readout span,.muted{color:#51645d;font-weight:600}
+.asm{background:#eaf0ee;border:1px solid #d6e2dc;border-radius:11px;padding:10px;height:315px}
+.asm .active{background:#efd396;color:#46371d}
+.asm div{border-radius:5px}
+details{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+summary{cursor:pointer;color:var(--deep);font-weight:650;font-size:13px}
+pre{background:#eaf0ee}
+.full{margin-top:18px}
+.map-wrap{border:1px solid #cbd4c8;background:#e9eee3;border-radius:12px}
+.legend{font-weight:600}
+.dot{width:12px;height:12px;vertical-align:-1px}
+.cursor-label{color:#3e655b}
+input[type=range],input[type=checkbox]{accent-color:#315e54}
+@media(max-width:720px){
+ main{padding:20px 12px}
+ header{padding:12px;gap:5px}
+ header nav{gap:2px;width:100%}
+ header nav a{padding:8px 7px;min-height:36px;font-size:11px}
+ .intro{display:block;margin-bottom:16px}
+ .hero-copy h1{font-size:46px}
+ .scope{max-width:none;margin-top:12px;padding:12px 14px}
+ .work{grid-template-columns:1fr;gap:12px}
+ .card{padding:16px;border-radius:15px}
+ .board{max-width:290px}
+ .asm{height:210px}
+ .readout b{font-size:17px}
+ .full{margin-top:12px}
+ .map-wrap{height:250px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+/* Do not hide the evidence boundary on small screens. */
+.intro .scope{display:grid}
+.card .readout{background:transparent;padding:0}
+.card .readout div{min-height:60px}
+.map-wrap #connection-detail{image-rendering:auto}
+@media(min-width:721px){.program-card{display:flex;flex-direction:column}.program-card .asm{flex:1;min-height:315px;max-height:470px}.program-card .cursor-label{margin-top:auto;padding-top:10px}}
+@media(max-width:720px){.intro .scope{display:grid;max-width:none}.intro .scope span{font-size:12px}.card .readout div{min-height:56px}}

@@ -2,3 +2,31 @@
 @media(max-width:600px){.label3d{font-size:9px}.secondary-label{display:none!important}.intro h1{font-size:38px}.intro{margin-bottom:18px}}
 
 .viewport-card{min-width:0}.tabbar{overflow-x:auto}.tab{flex-shrink:0}.viewport-card .note{overflow-wrap:anywhere;min-width:0}
+
+/* The workshop palette: painted wood, paper and a little brass.
+   Physical part colours stay defined by the stock catalogue. */
+:root {
+  --paper:#f7f2e9; --white:#fffcf5; --ink:#273e3b;
+  --line:#ded8cd; --muted:#586b66; --deep:#315e54;
+  --sage:#cdddc7; --blue:#c8dce7; --apricot:#f0c6ad;
+  --ochre:#e9c77e; --rose:#e8c2bd; --lavender:#e1ddeb;
+  color:var(--ink); background:var(--paper);
+}
+header{background:#fffcf5;border-color:var(--line)}
+.brand{font-weight:800;letter-spacing:-.065em}
+.brand .mark{display:inline-block;width:16px;height:16px;border-radius:50%;background:#d99e56;color:transparent;font-size:0;vertical-align:middle;box-shadow:5px 0 0 -2px #315e54;margin-right:10px}
+h1,h2,h3{letter-spacing:-.045em}
+button{border-color:var(--line);border-radius:10px;background:var(--white);color:var(--ink)}
+button:hover:not(:disabled){background:#e9e5d8}
+button:disabled{cursor:default}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #547b83;outline-offset:3px}
+button.primary,.tab.active{background:var(--deep);color:#fffdf5;border-color:var(--deep)}
+button.primary:hover:not(:disabled),.tab.active:hover:not(:disabled){background:#244b43;color:#fff}
+.eyebrow{color:#526f67;letter-spacing:.14em}
+.scope{background:#f2e6cc;border-left-color:#b98647;border-radius:0 12px 12px 0}
+.scope span,.light{color:#596c64}
+.card,.game-card,.viewport-card,.panel,.part-card{box-shadow:0 4px 0 #d9d0bf55;background:var(--white);border-color:var(--line)}
+.statgrid div,.readout{background:#e7edde}
+.statgrid div:nth-child(2n){background:#e3edf0}
+.part-card{border-radius:12px}
+footer{background:#eee7db;color:#596c64}
