@@ -17,6 +17,7 @@ import GoalTerminalization
 import BoundaryWrapper
 import SelectiveOperational
 import SelectiveHardness
+import SelectiveQuotientHardness
 import Progress
 import FiniteResidual
 import ExecutableHiding
@@ -160,4 +161,13 @@ run_cmd (checkDependencies ``PriorArt.SelectiveOperational.actual_fixed_iff
 run_cmd (checkDependencies ``PriorArt.SelectiveHardness.sound_iff_cover
   [``PriorArt.SelectiveHardness.cover_sound, ``PriorArt.SelectiveHardness.missed_edge_bad,
    ``PriorArt.SelectiveHardness.step])
+run_cmd (checkDependencies ``PriorArt.OperationalQuotient.uniform_decorated_iff
+  [``PriorArt.OperationalQuotient.ordinary_iff_observed, ``PriorArt.SelectiveResidual.uniform_mask_iff,
+   ``PriorArt.OperationalQuotient.strict_legal_iff])
+run_cmd (checkDependencies ``PriorArt.OperationalQuotient.fixed_decorated_iff
+  [``PriorArt.ChungCompatibility.ordinary_quotient_tagged,
+   ``PriorArt.SelectiveResidual.fixed_mask_iff, ``PriorArt.OperationalQuotient.wrapper_observed_store])
+run_cmd (checkDependencies ``PriorArt.SelectiveQuotientHardness.quotient_iff_cover
+  [``PriorArt.SelectiveHardness.sound_iff_cover, ``PriorArt.SelectiveHardnessNetwork.operational_run,
+   ``PriorArt.OperationalQuotient.wrapped_quotient_iff])
 end PriorArtIntegrity

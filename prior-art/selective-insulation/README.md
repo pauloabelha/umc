@@ -96,3 +96,123 @@ characterization under the stated selective transformation, together
 with the explicit reduction. A narrow literature check did not identify
 an identical theorem, but priority is not established. No paper changed
 in this revision.
+
+## Follow-up: closed the operational/ordinary quotient bridge
+
+The limitations recorded above identify the earlier state of the research.
+The following results supersede the open source-level correspondence
+obligations, not the mechanical limitations:
+
+* `OperationalQuotient.raw_path_run` and `run_raw_path` prove exact
+  arbitrary-endpoint path execution, erasing only tagged stutters.
+  `block_iff`, `groups_forward/backward` and `ordinary_iff_observed`
+  lift this to complete finite observed histories in the ordinary
+  tensor/quotient formulation. Public entries must be injectively
+  named; exposed locations must have literal port representatives.
+* `wrapper_observed_store` proves that arbitrary observed wrapper target
+  stores are still in the image of the original-store embedding.
+  `observed_actual_iff` transfers arbitrary-length histories.
+  `uniform_decorated_iff` and `fixed_decorated_iff` now establish the
+  criteria directly for the ordinary quotient language versus original
+  completed histories plus inert public stutters.
+* `SelectiveHardnessNetwork.operational_run`, `moved_iff`,
+  `strict_iff`, `extra_iff`, and `literal_wrapper_iff` connect the native
+  explicit-table reduction to actual generic circuit execution. The
+  direct `SelectiveQuotientHardness.quotient_iff_cover` theorem composes
+  the whole proof: equality between ordinary selectively wrapped
+  quotient language and decorated original completed language, from
+  neutral, holds iff protected vertex labels cover every edge.
+  Protecting selector/read labels makes no difference to that condition.
+  This is a concrete abstract gadget construction, not a new toy
+  primitive or a physical universality claim.
+
+### Native example comparison
+
+```
+python native_examples.py
+```
+
+This reads exactly the four checked repository example certificates,
+replays their 14 first-exit claims, and independently compares
+the finite languages from every enumerated retained store. For each
+example, use first the input labels listed in its claims, then a
+deliberately expanded interface exposing all local primitive inputs.
+Both tests hold wiring fixed; protection operates on the chosen public
+interface. The comparison is about the examples, not the full
+published universal computers.
+
+| Example certificate | Starting stores | Claim-interface minimum | All-input-interface minimum |
+|---|---:|---:|---:|
+| Bickford double-to-switch | 2 | 0 | 0 |
+| Pitt geared protocol | 2 | 0 | 2 |
+| UMC cross-wired S/L pair | 4 | 0 | 2 |
+| Ani S/L | 2 | 0 | 0 |
+
+For Pitt the exposed internal repair entrances (site 0, ports 1 and 2)
+are the unique least mask. For the UMC pair, the corresponding S entrances
+(site 0, port 0; site 1, port 0) are the unique least mask. In both cases
+the one-event violation is an observed entry-to-entry traversal. At the
+intended public interfaces, neither has such an exposed stop. This is
+why the interface is part of the mathematical object, not simply a
+drawing convention. Bickford and Ani here have no internal feedback
+in their example tables. These numerical results are operational
+finite-model checks using original certificate bytes; not Lean-certified
+minimal masks for entire machines or evidence of physical behavior.
+
+### Complexity of the explicit-table decision problem
+
+The exact cost is the number of **protected public input labels**, not
+the number of sites in the padded wrapper circuit. Fix a total
+deterministic single-core-site transition table with explicit N stores,
+n input ports, m output tags, static wires to input or terminal classes,
+an injectively named public interface with actual terminal representatives,
+and a designated initial store. Given k, ask whether at most k labels
+can be protected so that the ordinary quotient equals the decorated
+completed-call language.
+
+**Polynomial verifier.** For every initial (public input, store), walk
+the deterministic position/store graph until a terminal or first repeated
+configuration. There are at most nN internal pairs. Record every
+genuine observed endpoint and resulting store, plus inert public loops.
+Filtering out protected input endpoints gives the ordinary NFA (all
+stores accepting). Recording only terminal endpoints gives the strict
+partial DFA, also with every store accepting; its failure sink is
+rejecting. For fixed mask, strict inclusion into ordinary holds by
+construction. To check ordinary inclusion into strict, walk the product
+of an ordinary NFA store and strict DFA store or rejecting sink, starting
+at the designated diagonal pair. For every ordinary edge, follow the
+same label in the strict DFA; a reachable sink is exactly a rejected
+ordinary word. This uses at most N(N+1) product vertices. The table and
+recorded transitions are polynomial in explicit size, and so is the
+verification. Guess the mask to obtain NP membership. This argument
+does not enumerate the powerset of the ordinary NFA.
+
+**Polynomial reduction.** The vertex-cover construction has v+e+1
+input labels, v+e+3 output tags, 3e+1 stores and a full transition table
+of (v+e+1)(3e+1) rows. Each row is computed directly from the two endpoints
+of one edge and the port/state tags, with polynomial bit-size.
+The kernel-checked quotient theorem makes feasible masks exactly covers
+on vertex labels; selecting additional control labels never helps.
+Therefore minimum mask cardinality equals the minimum vertex-cover
+cardinality. This proves NP-hardness, and with the verifier NP-completeness,
+for the stated explicit-table fixed-start decision problem, even under the
+promise that every original call completes within two visits (three after
+a selected identity). Vertex Cover NP-completeness is the standard Karp
+reduction premise. Lean certifies the semantic reduction and correspondence,
+**not a formal complexity-machine encoding or polynomial verifier**.
+
+For uniform safety use the local residual criterion; each possible
+extra transition and strict residual is checkable by ordinary finite
+product reachability. This computes the unique least mask in polynomial
+time in the explicit table. If a strict one-event transition is absent,
+the endpoint is dangerous immediately; otherwise compare the strict
+residual language at the reached store versus that after the strict
+event. No complexity conclusion transfers here to succinct multi-site
+networks, a fixed finite primitive library, two-state gadgets, arbitrary
+rewiring, multiple marbles, timing or physical mechanics.
+
+An independent referee rechecked the new Lean source with warnings as
+errors and found no scoped proof gap. The strongest limitation is that
+the reduction uses a single **growing** multi-state, multi-port primitive,
+not a fixed toy component. No claim of novelty or physical part
+optimality is appropriate before further review.

@@ -1,0 +1,247 @@
+{
+  "bickford": {
+    "source_sha256": "f4d3d42a5687d076156397685f37bc189cc9a0ecfa9d2a44372bd8f9e353af6e",
+    "stores": 2,
+    "claims_replayed": 4,
+    "declared_interface": [
+      [
+        "i",
+        0,
+        0
+      ],
+      [
+        "i",
+        0,
+        1
+      ]
+    ],
+    "declared_result": {
+      "min_protected": 0,
+      "min_masks": [
+        []
+      ],
+      "unprotected_bad": []
+    },
+    "expanded_interface": [
+      [
+        "i",
+        0,
+        0
+      ],
+      [
+        "i",
+        0,
+        1
+      ]
+    ],
+    "expanded_result": {
+      "min_protected": 0,
+      "min_masks": [
+        []
+      ],
+      "unprotected_bad": []
+    }
+  },
+  "pitt": {
+    "source_sha256": "0d44e5480a56f0b96fe017390a2bb8053a53e6a7738bcbd522b0693a97c853af",
+    "stores": 2,
+    "claims_replayed": 2,
+    "declared_interface": [
+      [
+        "i",
+        0,
+        0
+      ]
+    ],
+    "declared_result": {
+      "min_protected": 0,
+      "min_masks": [
+        []
+      ],
+      "unprotected_bad": []
+    },
+    "expanded_interface": [
+      [
+        "i",
+        0,
+        0
+      ],
+      [
+        "i",
+        0,
+        1
+      ],
+      [
+        "i",
+        0,
+        2
+      ]
+    ],
+    "expanded_result": {
+      "min_protected": 2,
+      "min_masks": [
+        [
+          [
+            "i",
+            0,
+            1
+          ],
+          [
+            "i",
+            0,
+            2
+          ]
+        ]
+      ],
+      "unprotected_bad": [
+        {
+          "state": [
+            0
+          ],
+          "word": [
+            [
+              [
+                "i",
+                0,
+                0
+              ],
+              [
+                "i",
+                0,
+                1
+              ]
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "umc": {
+    "source_sha256": "b3ce4c927deeaf1af0f93ed0f5dc26d4be289eac7c13a0324e1e142088e66586",
+    "stores": 4,
+    "claims_replayed": 4,
+    "declared_interface": [
+      [
+        "i",
+        0,
+        1
+      ],
+      [
+        "i",
+        1,
+        1
+      ]
+    ],
+    "declared_result": {
+      "min_protected": 0,
+      "min_masks": [
+        []
+      ],
+      "unprotected_bad": []
+    },
+    "expanded_interface": [
+      [
+        "i",
+        0,
+        0
+      ],
+      [
+        "i",
+        0,
+        1
+      ],
+      [
+        "i",
+        1,
+        0
+      ],
+      [
+        "i",
+        1,
+        1
+      ]
+    ],
+    "expanded_result": {
+      "min_protected": 2,
+      "min_masks": [
+        [
+          [
+            "i",
+            0,
+            0
+          ],
+          [
+            "i",
+            1,
+            0
+          ]
+        ]
+      ],
+      "unprotected_bad": [
+        {
+          "state": [
+            0,
+            0
+          ],
+          "word": [
+            [
+              [
+                "i",
+                0,
+                1
+              ],
+              [
+                "i",
+                1,
+                0
+              ]
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "ani": {
+    "source_sha256": "7af58bd0aeb9a4ad4ba34e617f06592e4ad1a7e6381bd54ede0e61812f5688c4",
+    "stores": 2,
+    "claims_replayed": 4,
+    "declared_interface": [
+      [
+        "i",
+        0,
+        0
+      ],
+      [
+        "i",
+        0,
+        1
+      ]
+    ],
+    "declared_result": {
+      "min_protected": 0,
+      "min_masks": [
+        []
+      ],
+      "unprotected_bad": []
+    },
+    "expanded_interface": [
+      [
+        "i",
+        0,
+        0
+      ],
+      [
+        "i",
+        0,
+        1
+      ]
+    ],
+    "expanded_result": {
+      "min_protected": 0,
+      "min_masks": [
+        []
+      ],
+      "unprotected_bad": []
+    }
+  }
+}
