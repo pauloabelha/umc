@@ -43,9 +43,16 @@ including both retained-bit starts and the preset Boolean routing gates,
 half adder, two-bit carry and four-bit INC. Raw events retained in
 ten-trial-prototype.jsonl.gz; exact summary in ten-trial-prototype-summary.json.
 Preset routing remains preset, not a writable shared-memory gate. No
-generalization to physical stock. The closed two-bit counter forty-run
-matrix is a distinct ongoing qualification; do not equate the earlier
-eight nominal increments with the 40 requested cases.
+generalization to physical stock. The closed two-bit counter forty-run matrix is now complete as a
+separate qualification: **40/40** collision simulations, four initial
+words × ten frozen launch offsets. Each run completes eight increments
+with eight 250 ms retained-state holds and seven observed returns of
+the same marble, after one launch. Totals: 320 increments, 280 returns,
+320 holds. Simulated duration 177.395–180.301 s per run. The unchanged
+custom four-lift fixture is not stock VTech. No extrapolation to
+untested tolerances or circuitry. Full events:
+`ten-trial-counter.jsonl.gz`; summary: `ten-trial-counter-summary.json`.
+Reproduce: `node research/vtech/lab/ten-trial-prototype.mjs --counter`.
 
 A second explicitly provisional M56 guide clearance variant was tested
 after diagnosing the first guide's premature stop at x≈0.67. It delays the

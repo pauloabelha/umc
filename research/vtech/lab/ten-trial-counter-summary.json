@@ -1,0 +1,40 @@
+{
+  "scope": "custom UMC 4-lift tapered counter, not stock VTech; collision simulation; 10 predeclared inlet offsets per starting word",
+  "command": "node research/vtech/lab/ten-trial-prototype.mjs --counter",
+  "raw_sha256": "62145e92b33e1b79d765fe5e1bce7961d8acae5a13747c61f00acf9c0febc7c8",
+  "gzip_sha256": "bffe88628b534a83cd276bb3ecf030bca59e75796bddaa28352a5d8a13af5f2f",
+  "trials": 40,
+  "passed": 40,
+  "completed_increments": 320,
+  "physical_returns": 280,
+  "retained_state_holds": 320,
+  "launches": 40,
+  "min_simulated_seconds": 177.39479166666666,
+  "max_simulated_seconds": 180.30104166666666,
+  "cases": {
+    "00": {
+      "trials": 10,
+      "passed": 10,
+      "min_simulated_seconds": 178.66458333333333,
+      "max_simulated_seconds": 179.68854166666665
+    },
+    "01": {
+      "trials": 10,
+      "passed": 10,
+      "min_simulated_seconds": 177.39479166666666,
+      "max_simulated_seconds": 179.41041666666666
+    },
+    "10": {
+      "trials": 10,
+      "passed": 10,
+      "min_simulated_seconds": 178.25104166666665,
+      "max_simulated_seconds": 179.29270833333334
+    },
+    "11": {
+      "trials": 10,
+      "passed": 10,
+      "min_simulated_seconds": 179.25416666666666,
+      "max_simulated_seconds": 180.30104166666666
+    }
+  }
+}
