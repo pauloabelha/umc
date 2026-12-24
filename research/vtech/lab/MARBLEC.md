@@ -187,3 +187,31 @@ state SHA-256 match. No shortcut across switches was found. This is
 a tested semantic execution property, not a physical travel guarantee.
 `test-game-crossing-integrity.mjs` and `game-crossing-integrity.jsonl`
 preserve the reproducible audit.
+
+### Finite game-ROM contract
+
+The exact emitted 128-word bit image is decoded independently and
+executed by a separate four-opcode ISA interpreter for all 4,520
+reachable nonterminal board states × 9 allowed input squares × 2
+incoming occupied-error flag values. All 81,360 complete data words
+match a game-rule oracle, and every instruction address is reached.
+This is exhaustive **ISA-level** coverage of the playable domain,
+not exhaustive primitive or physics coverage. Five longest-ISA samples
+(one per outcome class) additionally execute on the actual fixed S/L
+CPU and agree. Run `node test-game-rom-contract.mjs`.
+
+The source's input-selector precondition matters: valid input codes
+are 0–8, and no new move is permitted after a terminal game state.
+The workbench enforces this host boundary. Raw ROM codes 9–15 alias
+square 8; a future physical selector must enforce the same domain or
+the ROM must be redesigned. Do not claim raw-ROM rejection of invalid
+codes.
+
+An additional long browser fixture uses square requests
+[1,0,5,2,6,3,7,7,4] (zero-based row-major). Run
+`test-game-crossing-integrity.mjs --long`; at 390px, watched/pause/resume/
+Finish move and fast execution match every event and complete state over
+169,668 crossings each. The final move clears the previous occupied flag,
+takes 35,578 crossings and reaches data word 2,112,226. Receipt:
+game-long-crossing-receipt.jsonl. These checks complement the prior
+eight-move, ten-run browser audit.

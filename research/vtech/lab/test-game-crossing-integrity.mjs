@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 import {INPUT} from './cpu-tic-tac-toe.mjs';
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE,args:['--no-sandbox','--disable-dev-shm-usage']});
-const moves=[4,4,0,8,1,2,3,5,6];
-for(const width of [390,1440]){
+const long=process.argv.includes('--long'),moves=long?[1,0,5,2,6,3,7,7,4]:[4,4,0,8,1,2,3,5,6];
+for(const width of long?[390]:[390,1440]){
  const page=await browser.newPage({viewport:{width,height:844}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto('http://127.0.0.1:4294/research/vtech/lab/game-workbench.html');
  await page.locator('#compile-umc').click();await page.waitForFunction(()=>window.__gameWorkbench.plan);
@@ -29,7 +29,7 @@ for(const width of [390,1440]){
    });
    // Read the actual input register indices declared by the game source (also
    // verified by the separate source/ROM tests). Do not infer from output.
-   for(const square of moves){
+   for(const [move,square] of moves.entries()){
      if(await page.locator('#game-board button').nth(square).isDisabled())break;
      await page.evaluate(({square,indices})=>{
        const {cpu}=window.__gameWorkbench,o=window.__independentAudit.oracle;
@@ -45,6 +45,12 @@ for(const width of [390,1440]){
        await page.locator('#game-pause').click();
        await page.waitForTimeout(70);
        assert.equal(await page.evaluate(()=>window.__gameWorkbench.machine.crossings),n);
+       if(long&&move===moves.length-1){
+         const q=await page.evaluate(()=>window.__gameWorkbench.transfer.progress);
+         await page.locator('#game-pause').click();
+         await page.waitForFunction(q=>window.__gameWorkbench.transfer?.progress>q,q);
+         assert.equal(await page.evaluate(()=>window.__gameWorkbench.machine.crossings),n);
+       }
        await page.locator('#finish-connection').click();assert.equal(await page.evaluate(()=>window.__gameWorkbench.machine.crossings),n);
        await page.locator('#watch-connection').click();assert.equal(await page.evaluate(()=>window.__gameWorkbench.machine.crossings),n+1);
        await page.locator('#finish-move').click();
@@ -62,7 +68,8 @@ for(const width of [390,1440]){
    }
    return page.evaluate(async()=>{const o=window.__independentAudit.oracle,bytes=new Int32Array(o.events);return {crossings:o.crossings,counts:o.counts,trace:[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(n=>n.toString(16).padStart(2,'0')).join(''),state:[...new Uint8Array(await crypto.subtle.digest('SHA-256',o.bits))].map(n=>n.toString(16).padStart(2,'0')).join('')};});
  };
- const results={};for(const mode of ['256','2048','16384','1','watch'])results[mode]=await run(mode);
+ const results={};for(const mode of long?['16384','watch']:['256','2048','16384','1','watch'])results[mode]=await run(mode);
+ if(long){assert.equal(results.watch.counts.length,9);assert.equal(results.watch.counts.at(-1),35578);assert.equal(await page.evaluate(()=>window.__gameWorkbench.completed.data),2112226);}
  for(const result of Object.values(results))assert.deepEqual(result,results['16384']);
  assert.deepEqual(errors,[]);console.log(JSON.stringify({width,modes:Object.keys(results),verified:results['16384']}));
  await page.close();

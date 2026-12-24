@@ -35,3 +35,30 @@ exact candidate and receipts are reproducible with
 `node research/vtech/lab/test-compact-lane-experiment.mjs`.
 This is centreline evidence only; finite-width rail clearance, component
 footprints, ports, support and repeated collision qualification remain open.
+
+## Fixed-placement lane lower-bound certificates
+
+For this routing model and the selected module order, the lane count
+is already minimal under the 4-cell padded interval rule. At each
+witness cut, every padded interval containing the cut needs a distinct
+lane; the independently checked count matches the assigned lane count.
+Sorted first-fit opens a new lane only if all existing lanes are active
+at that start, which explains the matching witness. The theorem
+`cut_lower_bound` in ../layout-proof/ReusedDepthLanes.lean formalizes
+the finite lower bound (not the implementation of the allocator).
+
+| ROM words | Original order / reused lane lower bound | Reordered lane lower bound | Reordered witness x |
+|---:|---:|---:|---:|
+| 2 | 563 | 129 | 2880 |
+| 4 | 1007 | 149 | 4288 |
+| 8 | 2375 | 538 | 21776 |
+| 16 | 7031 | 2067 | 50320 |
+
+The 16-word candidate has 11,200 routes and bounds 112008 × 38689 ×
+8269 cells. Its topology/structural validation and cut witness passed;
+unlike smaller candidates it was **not** part of the all-pairs
+continuous intersection test. The explicit witness route IDs are in
+lane-cut-witnesses.jsonl; reproduce with test-lane-cut.mjs.
+Further lane-count improvement within this model requires a different
+module order or spacing/routing model rather than a different coloring
+of the same intervals. Not a global placement optimum or stock-fit result.

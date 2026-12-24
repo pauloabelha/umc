@@ -1,0 +1,24 @@
+{
+  "scope": "exhaustive emitted ROM on reachable nonterminal boards, inputs 0–8 and previous occupied flag 0/1; five actual primitive samples only",
+  "boards": 4520,
+  "terminalBoards": 958,
+  "checks": 81360,
+  "counts": {
+    "occupied": 24513,
+    "continue": 13305,
+    "X": 1834,
+    "O": 948,
+    "draw": 80
+  },
+  "visitedInstructions": 128,
+  "maxInstructions": 45,
+  "primitiveSampleCrossings": {
+    "continue": 35578,
+    "occupied": 6172,
+    "X": 21262,
+    "O": 27610,
+    "draw": 28942
+  },
+  "romSha256": "7a8c8ff33eb7aa49c1839e2feedf7cce99a3ba9413ed8b6ff2fbd953be2ab5ef",
+  "rawOutOfDomainCodes": "9–15 alias square 8; explicit host selector guard required"
+}

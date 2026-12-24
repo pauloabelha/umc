@@ -32,3 +32,27 @@ independent of loaded program; ROM bit image is explicit, the local S/L
 rule never reads the source or assembly. The export contains original
 initial retained bits and the topology with unresolved contracts, not
 fabricated VTech meshes. Physical UMC intentionally disabled.
+
+## Reused lanes and optimality for a fixed x-placement
+
+`ReusedDepthLanes.lean` restricts the original region to the wire's closed
+x span. All seven existing integer-cell segment families belong to this
+bounded region. The `reused_disjoint` theorem reduces the different-lane
+case to the original theorem and the shared-lane case to strictly disjoint
+x spans; `gap_separated` covers the allocator's four-cell gap. This is
+not a finite-width rail-clearance theorem.
+
+The independent `cut_lower_bound` theorem proves that any collection
+of compatible padded intervals [lo,hi+4) sharing a cut needs distinct
+lane IDs, hence at least as many lanes as intervals present. The proof
+uses pairwise incompatibility and a finite list-cardinality argument.
+For the sorted first-fit allocator, opening a fresh lane means each
+previous lane still has an interval open at the new start; this is the
+usual interval-partitioning tightness argument. The allocator's concrete
+witnesses are independently checked by `lab/test-lane-cut.mjs` rather
+than asserted as a Lean-verified implementation. The theorem's
+hypotheses are explicit and can be applied to other orderings.
+
+Lean 4.24: `LEAN_PATH=. lean -DwarningAsError=true -o DepthLanes.olean DepthLanes.lean`,
+then `LEAN_PATH=. lean -DwarningAsError=true ReusedDepthLanes.lean`.
+The checked standard axiom footprint is in reused-lean-receipt.txt.

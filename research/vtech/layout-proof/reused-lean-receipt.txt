@@ -1,0 +1,5 @@
+'UMC.DepthLanes.cut_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UMC.DepthLanes.walk_in_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UMC.DepthLanes.reused_disjoint' depends on axioms: [propext, Quot.sound]
+'UMC.DepthLanes.span_across' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UMC.DepthLanes.gap_separated' depends on axioms: [propext, Quot.sound]
