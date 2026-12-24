@@ -287,3 +287,12 @@ section and labels the six unnumbered callouts for review.
 To refresh the measurements, run `./check.sh > new-results.txt`, compare
 the completed log with `results.txt` and use the verified log when
 regenerating the PDF.
+
+### Structural lower bound (direct-read normal form)
+
+[Sorter necessity](SORTER-NECESSITY.md) proves that a safe through call starting
+at the joint barrel with two direct-terminal read sorters needs a third,
+distinct reachable material sorter. The Lean proof exchanges the marble
+labels on every material-blind prefix. It also checks the explicit incumbent
+routing invariant. This is a conditional lower bound on sorter count, not
+global minimality or mechanical qualification.
