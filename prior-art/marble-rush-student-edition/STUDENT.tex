@@ -12,7 +12,7 @@
 \newcommand{\topic}[2]{\clearpage{\color{moss}\large\textsc{#1}}\par{\color{pine}\LARGE\bfseries #2}\par\vspace{3pt}}
 \newcommand{\boxnote}[1]{\par\noindent\fcolorbox{cream}{cream}{\begin{minipage}{0.95\linewidth}#1\end{minipage}}\par}
 \newcommand{\smallcap}[1]{\par{\small\color{moss}#1}\par}
-\newcommand{\repo}{\href{https://github.com/pauloabelha/umc/tree/2f4d19b9d8f7de0ae236949ccd9462225a02a00f}{UMC repository, pinned revision}}
+\newcommand{\repo}{\href{https://github.com/pauloabelha/umc/tree/66661daa6eabf8099473d8dd692ecdb69abed946}{UMC repository, pinned revision}}
 \tikzset{cell/.style={draw=pine,thick,rounded corners=3pt,fill=cream,minimum height=8mm,minimum width=17mm,align=center},track/.style={-{Latex[length=2mm]},thick,draw=pine},ctrl/.style={-{Latex[length=2mm]},thick,draw=pine},help/.style={-{Latex[length=2mm]},thick,draw=ochre,dashed}}
 \begin{document}\color{ink}
 \thispagestyle{empty}
@@ -52,7 +52,7 @@ A marble run normally transports a marble from one end of a track to another. We
 \end{center}
 The dashed arrow remains to be qualified. The solid arrows represent mathematical constructions. The central idea is to give two approaches to the same stored bit, but without requiring that a single marble can magically read its own previous route.
 
-\textbf{Reading map.} Pages 3--7 introduce the bit, loop, counter and limitation. Pages 8--13 derive the new local construction, including asynchronous reuse and batches. Pages 14--18 build a digit, dispatcher, direct tape machine, and fixed interpreter. Pages 19--22 give related work, decisive physical tests, and exercises.
+\textbf{Reading map.} Pages 3--7 introduce the bit, loop, counter and limitation. The next chapters derive the local construction, explain why two phase levers are necessary in its direct-read architecture, and handle asynchronous reuse and batches. The remaining chapters build a digit, dispatcher, direct tape machine and fixed interpreter, then give related work, decisive physical tests and exercises.
 
 \boxnote{A universal family of finite boards is not a single bounded board with infinite memory. Each finite computation must fit some finite extension of the design. The construction is analogous to the usual unbounded-tape idealization of a Turing machine. More memory means more actual material.}
 \topic{02 / Primitive}{A bit is a retained orientation}
@@ -248,7 +248,40 @@ First release & $C_0\to B$ & $H_0\to D\to B$\\
 Second release & $C_1\to \mathrm{through}$ & $H_1\to B$\\\bottomrule
 \end{tabular}\end{center}
 The order of the two branches inside each release does not matter to the logical result. This uses a real dependency: the barrel must not tip even one helper short. If it did, the control could depart before the write. The two meetings are not two timed clock ticks; they are two conjunctions of actual arrivals.
-\topic{11 / Reuse}{A call can finish before all motion stops}
+\topic{11 / Necessity}{Could we remove a phase lever?}
+The seven sites of the preceding room look almost symmetric. Could the two phase levers be replaced by one shared lever $P$? This question has a precise answer, provided we keep the direct-read architecture: one barrel $B$, a one-mouth data lever $D$, its two material-sensitive exit sorters $L,R$, and exactly one further sorter $X$. The sorters retain no state; the two marbles act identically at every lever. Wires are fixed. Every possible order of enabled contacts must produce the right result, without control touching $D$ or the helper leaving the room. We start both marbles in the barrel and the initial phase of $P$ is the same for either initial data bit.
+
+First, why must we have a third sorter $X$? Until a material-specific decision is made, exchange the two marbles' positions and repeat the contacts in that exchanged order. The rules are identical. If the helper can reach $D$ before any material decision, control could reach $D$ instead. But control must not touch $D$ during a through call. Therefore an effective material distinction must precede the change. The first sorter that makes it cannot be $L$ or $R$, because control can arrive there and would exit through a sense outlet. The third sorter must keep control inside, even when the expected exit is through: leaving at this first contact would be too early for the bit to have changed.
+
+Now suppose there is only one phase lever $P$. Its next-exit bit begins at zero; if it begins at one, exchange the names of its two outlets. The only possible source of the through exit is $P$, because control at $D,L,R$ is forbidden, the barrel sends both marbles to the same place, and the first sorter must keep control inside.
+
+\textbf{Deriving the wiring.}
+\begin{enumerate}
+\item A barrel discharge to $B$ just repeats; discharge to $D,L,R$ permits illegal control motion; an external discharge loses the helper. Only $X$ or $P$ remains.
+\item If both marbles emerge at $P$ and its first outlet is through, control can take it before the write. If the second is through, let control take the first and helper take the second: the helper escapes (or control has already failed). Therefore the barrel must send both to $X$.
+\item Control at $X$ cannot loop or return to $B$ (then control can never leave), visit $D,L,R$, or exit. It must visit $P$.
+\item Control may visit $P$ first while the helper waits at $X$. Its first outlet cannot be through since $D$ is unchanged. Its next outlet must be through. A first outlet back to $X$ or $P$ would allow control to take through before the helper moves. The only permissible first outlet is $B$.
+\end{enumerate}
+We have forced four destinations: $B\to X$, $X_c\to P$, $P_0\to B$, and $P_1\to$ through. We did not choose them to build one failed example. Every wiring that could possibly work must satisfy them.
+\topic{12 / Race}{The second meeting undoes the write}
+Control is now waiting at $B$, and $P$ is in state one. The helper must make some trip from $X$ back to $B$. It must finish: an infinite wandering schedule is not a working through call. It cannot touch $P$, because $P$ would let it escape. The only state available to this trip is the data bit $D$; all sorters are stateless. Call the trip's effect on data $f(b)$.
+
+After the second release, we can keep the helper waiting at $X$ and let control take the through exit. That schedule never visits $D$ again. So we have proved, for both possible inputs, that the helper's trip must flip the bit:
+\[
+ f(0)=1,\qquad f(1)=0.
+\]
+But now choose the opposite schedule. Keep control waiting at $X$ and let the helper go first. The helper encounters exactly the same trip, with the updated data. It must therefore flip the data again. Finally control exits. The original bit is restored, which is wrong.
+
+\begin{center}
+\includegraphics[width=\linewidth]{phase-race.pdf}
+\end{center}
+\smallcap{These are two permitted contact orders in the same wiring, not two different physical machines. In each row the second barrel discharge has already occurred.}
+\boxnote{\textbf{Seven sites are necessary in this architecture.} The third sorter is necessary for the first material distinction, and two independent phase levers are necessary to make the helper remember which meeting it is attending. The original seven-site room succeeds because the helper has its own phase: it visits $D$ on the first return but not on the second.}
+The Lean proof derives these routes by reasoning about actual local steps. It proves that the helper's return must exist, rather than assuming its path. Two independent finite searches also checked all $9^7=4{,}782{,}969$ ways to connect the seven free outlets when there is just one phase lever, with zero successful wirings. This corroborates the proof; it is not the proof.
+
+Notice the scope: this lower bound assumes three material sorters and the exact direct-read architecture. It does not exclude four sorters, new coupled components, a different reading interface, several barrels, or a timing restriction that rules out the failed contact order. We count computational sites, not the total number of stock track pieces or the physical space required. The commercial realization still requires experiment.
+
+\topic{13 / Reuse}{A call can finish before all motion stops}
 The control might reach through before the helper reaches its home barrel. We must not forget its unfinished work. The proof admits three idle-return stages at the first control exit: the helper is at sorter $X$, at phase lever $H$, or already in barrel $B$. In the first two cases $H$ still owes one right turn. At a checkpoint, $C$ is restored; if the helper is home, $H$ is restored too. The projected data bit has already changed exactly once.
 
 \begin{center}
@@ -269,7 +302,7 @@ The single-helper Lean proof enumerates the possible local event histories from 
 Here $n$ counts modeled events; it is not seconds. For consecutive calls, intermediate debts cancel. The 560 independent replay histories and their four-call extension test this discrete model. The latter counts 442,981,040 histories via dynamic programming, not that many physical experiments.
 
 \boxnote{Read the actual retained state at the checkpoint. An unfinished but safe helper return is not a hidden reset. Jams and lost balls are outside the proof's admissible transport laws.}
-\topic{12 / Load}{What if the barrel wants more weight?}
+\topic{14 / Load}{What if the barrel wants more weight?}
 A stock barrel may need more than two marbles to tip. We can enlarge the resident group. Let one control and $m\geq1$ helpers form the full load. Every proper subload must wait; the full group must discharge and reset. If the trigger is monotone in the two counts, it suffices for the load law to check
 \[
  (0,m)\ \mathrm{waits},\quad(1,m-1)\ \mathrm{waits},
@@ -291,7 +324,7 @@ Instead of letting every helper turn $D$, select exactly one. Write $m-1$ in bin
 \end{tikzpicture}
 \end{center}
 Each appended digit $d$ doubles the earlier chain's number $r$ of returned helpers and adds $d$, giving $2r+d$. Starting with an empty chain that delivers one, induction proves precisely $m-1$ return and one is delivered. Commuting enabled contacts at distinct levers proves the same result for all orders; each completed selector resets all its levers. A room needs one barrel, three sorters, three levers plus the binary digits of $m-1$ (none for zero), and $m$ helpers. The transport pieces are additional.
-\topic{13 / Shared digits}{Addition and subtraction at last}
+\topic{15 / Shared digits}{Addition and subtraction at last}
 Make a pair of rooms P and M for each digit. Both store the same value at a completed checkpoint. The two entrances are now distinct paths through the pair.
 
 \begin{center}
@@ -322,7 +355,7 @@ Use $k$ such pairs to implement a modulo-$2^k$ counter with separate wrap exits.
  y+1=x+w2^k \quad (\mathrm{subtract}).
 \]
 This is not a second independently maintained counter. It is one represented value with two synchronized copies. The same invariant that allows a new caller also allows induction over repeated additions and subtractions. The formal certificate is \texttt{Counter.lean}: digit, ripple and count.
-\topic{14 / Caller memory}{Remember which instruction asked}
+\topic{16 / Caller memory}{Remember which instruction asked}
 Suppose a tape square holds one bit and receives requests from $r$ different sources. Rather than duplicate the entire tape bit for each source, give each source a return flag. Flag $i$ is set before caller $i$ reaches the data room. That room's sense exit chooses lane $b$, labelled by the old bit. The marble visits flags in order on lane $b$.
 \begin{center}
 \begin{tikzpicture}
@@ -345,7 +378,7 @@ If a flag is clear, the marble continues along the same lane. If the mark is set
  X\to U_1\to V_0,\qquad V_1\to X\to U_0.
 \]
 In each case $X$ ran once and the digit returned to one. The zero outlets distinguish the callers. This is edge duplication, as in Ani et al. Applying it twice on each mark copy yields the actual ten-room flag.
-\topic{15 / Exact wiring}{Follow a real return flag}
+\topic{17 / Exact wiring}{Follow a real return flag}
 A concrete wiring table is smaller than an illegible picture of ten rooms. Each room $i$ has ports $2i$ (sense) and $2i+1$ (through). The entries below are its destination ports; five symbols designate exterior exits. Rooms 0 and 1 hold the two mark copies; rooms 2 to 9 are auxiliary, initially one.
 \begin{center}
 \small
@@ -371,7 +404,7 @@ Port & Room & Call & Transition & Destination\\\midrule
 Both mark copies clear; the two temporarily changed auxiliaries return to one, and all other auxiliaries are untouched. A miss restores the mark at zero. The literal wiring is checked for both lanes and both marks in the Lean \texttt{Flag.lean} development; setting takes 18 room calls, misses 10 and hits 6. This is the mechanism behind the schematic on the previous page. No external call stack chooses the output.
 
 For caller $i$, the cost of a completed read is $18+1+10i+6=25+10i$. The one in the middle is the sense call to the data room. Note that the read changes the data bit from $b$ to $1-b$.
-\topic{16 / Tape machine}{Read, write, move}
+\topic{18 / Tape machine}{Read, write, move}
 A deterministic binary Turing machine has a tape indexed by integers, a head at one square, and a finite set of states $q\in\{0,\dots,n-1\}$. Each instruction is selected by the pair $(q,b)$, where $b$ is the scanned bit. It either halts without changing the tape or writes $w$, moves left or right and enters a new state $q'$.
 
 \begin{center}
@@ -389,7 +422,7 @@ Compile it into identical tape cells whose connections depend on the machine. Ea
 After a write, the fixed outgoing track connects to caller $2q'$ in the neighboring cell. At a halt it goes to the corresponding terminal. At all completed instructions, the flags are clear and auxiliary states restored in the logical rooms. Unvisited data rooms do not change. The tape bit itself is one room's retained lever state in the model, the head is the control's location, state $q$ is its approach route. No external interpreter is needed to choose the successor.
 
 Each cell uses $20n+1$ switch rooms, excluding transport. The exact first instruction cost is $25+20q$ for a changed symbol; an unchanged symbol or halt requires $60+40q$ calls. Induction concatenates the finite paths, proving simulation in both directions: any arrival at a halt sink decomposes into completed instructions, the last of which must represent a source halt. This is the direct Lean proof, \texttt{Direct.universal}, transferred by \texttt{Group.direct}.
-\topic{17 / Universal interpreter}{One machine, many programs}
+\topic{19 / Universal interpreter}{One machine, many programs}
 Direct compilation still rebuilds connections for each source program. The stronger goal is to fix the wiring and choose the program by initial bits. A known universal fixed machine can interpret an encoded program. The actual UMC proof uses the following chain, not an assumption that a counter alone is universal.
 \begin{center}
 \begin{tikzpicture}[node distance=5mm]
@@ -407,7 +440,7 @@ Its four tape symbols $0,y,1,A$ are encoded as $00,01,10,11$ respectively. Seven
 The fixed launch is at cell zero, port 13. The checked decoder reads the final state, the scanned bit and tape on either side of the final head (relative position). It does not need the source program or its run length. \texttt{Seven.universal} and \texttt{Group.universal} establish this equivalence. Any finite prefix fits some sufficiently large strip; a shorter strip can exit by overflow, which is distinct from halt.
 
 For example, the archived discrete replay uses a common 393-cell strip for tag-program identity and negation on each of the two inputs. Input 0 produces 0 for identity and 1 for negation, using 38,885,644 and 47,067,708 room calls respectively. The other two rows return 1 and 0 on input 1. These counts describe the model, not practical clock speeds or a constructed physical interpreter.
-\topic{18 / Context}{What was known, what is different}
+\topic{20 / Context}{What was known, what is different}
 \textbf{Bickford (2014).} A circulating marble can compute when switches are mechanically coupled. His G4G11 construction establishes a polynomial-space simulation; he explicitly asks whether using two or more marbles could simplify it. Our local room uses one global control and $m$ private helpers per room, not just two marbles in the whole machine. Bickford's original proof is not a proved unbounded fixed interpreter of Marble Rush.
 
 \textbf{Turing Tumble (Pitt, 2023).} An extended board and unlimited components simulate a Turing machine. In that toy, geared bits transfer retained state mechanically and a trigger releases fresh raised marbles. UMC's travelling control is recirculated, while resident helpers implement local synchronization. Both depend on energy and extensible memory; they differ in the physical carrier and feedback.
@@ -416,9 +449,9 @@ For example, the archived discrete replay uses a common 393-cell strip for tag-p
 
 \textbf{ARRIVAL and abelian networks (Dohrau et al.; Bond--Levine).} A token traversing alternators follows a fixed local output sequence. Exchange arguments characterize the order-insensitivity of such processing. Our bounded-stock conservation obstruction shows why buffering alone does not provide the target interface; material-dependent routing escapes it, and the same commutation principle helps prove the batch selector.
 
-\boxnote{No first-of-its-kind claim is warranted merely because no Marble Rush-specific universality proof was located. The contribution is a specific conditional construction, exact reusable event contracts, a proved obstruction for a restricted class, and two explicit simulations. The stock realization and its novelty need separate evidence.}
+\boxnote{No first-of-its-kind claim is warranted merely because no Marble Rush-specific universality proof was located. The contribution is a specific conditional construction, exact reusable event contracts, a proved obstruction for a restricted class, the seven-site lower bound for the three-sorter direct-read room, and two explicit simulations. The stock realization and its novelty need separate evidence.}
 Prior art is therefore not a list of names attached after the proof. It tells us why the mathematical gadget is already sufficient, why the missing toy behavior matters, and where the room-based construction changes the problem.
-\topic{19 / Experiments}{The decisive stock tests}
+\topic{21 / Experiments}{The decisive stock tests}
 \begin{tabularx}{\linewidth}{>{\bfseries}p{25mm}X X}\toprule
 Candidate & Required contract & Rejection criterion\\\midrule
 Green lever & Both materials flip and branch by old bit, with persistent state & Any wrong exit, failed retention, incompatible material\\
@@ -439,7 +472,7 @@ $TTS$&through, through, 0&1\\\bottomrule
 Particularly try a second T immediately after the earliest possible control exit. Count each helper still on its way home, and repeat from both orientations. In the discrete fault replay, allowing a barrel to release one helper short permits an early through exit before its data contact; this is one adversarial failure. A single successful movie of the final bit is inadequate. Record trajectories, materials, each discharge, actual contact and every unsuccessful trial.
 
 A repeatable stock room and an actual tiling scheme with transport are still missing. After qualifying those, test the two-way digit on the same retained state and connect a bounded counter. Only then move to tape cells. A finite hardware demonstration supports a design; the mathematical extension argument is still what establishes universal computation for the ideal family.
-\topic{20 / Practice}{Exercises, with answers}
+\topic{22 / Practice}{Exercises, with answers}
 \textbf{1.} An ordinary lever starts at zero, receives three marbles and is left alone. Which exits appear? \emph{Answer:} 0, 1, 0; the retained next-exit bit is one.
 
 \textbf{2.} On a three-bit counter, start at 111. What does one addition do? \emph{Answer:} It flips all three bits to zero and exits by overflow. This is not a halt of a general source machine.
@@ -454,13 +487,16 @@ A repeatable stock room and an actual tiling scheme with transport are still mis
 
 \textbf{7.} For a direct compiled instruction in state 2, the old bit is one and the desired value is one. How many calls? \emph{Answer:} $60+40\cdot2=140$. The read changed the bit to zero; a correction restores it.
 
-\textbf{8.} If a finite strip runs out of memory before the source halts, has the source halted? \emph{Answer:} No. The exhausted strip is a different outcome. Every finite prefix fits some extension; a fixed finite strip cannot guarantee unlimited capacity.
-\topic{21 / Sources}{How to reproduce the argument}
+\textbf{8.} Why does a single phase lever fail in the six-site direct-read room? \emph{Answer:} The helper must perform the same non-phase trip on both meetings. Its effect must complement either old bit, so a helper-first second release reverses the write.
+
+\textbf{9.} If a finite strip runs out of memory before the source halts, has the source halted? \emph{Answer:} No. The exhausted strip is a different outcome. Every finite prefix fits some extension; a fixed finite strip cannot guarantee unlimited capacity.
+\topic{23 / Sources}{How to reproduce the argument}
 The proof and its supporting experiments are in the \repo. Start at \texttt{research/shared-toggle/one-barrel/README.md} and \texttt{universality/README.md}. The main audit is pinned to Lean 4.24.0; \verb|python3 verify.py --jobs 3 --examples| in the universality folder builds the native proof modules and dependency checks. The one-barrel supplement's \texttt{check.sh} runs the separate counter, exported traces and replays. Its archived receipts distinguish kernel checks from independent finite enumerations.
 
 \begin{tabularx}{\linewidth}{p{45mm}X}\toprule
 Module & Mathematical role\\\midrule
 \texttt{Balance.lean}, \texttt{Counter.lean} & Fixed departure obstruction and two-way ripple\\
+\texttt{PhaseRace.lean}, \texttt{PhaseRoutes.lean} & Structural phase obstruction; both fixed initial phase labels\\
 \texttt{OneBarrel.lean} & First exits, meetings, itinerary, reuse and debt\\
 \texttt{Load.lean}, \texttt{SelectorFlow.lean} & Exact load condition and all-order selection\\
 \texttt{Flag.lean}, \texttt{Dispatch.lean}, \texttt{Design.lean}& Literal return flag and instruction steps\\

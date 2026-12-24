@@ -18,7 +18,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-A marble run with alternating levers and a powered lift can count. Can it be programmed? In a model inspired by VTech Marble Rush, we identify the obstacle to sharing a single-entrance lever between instructions: networks whose successive departure destinations are fixed in advance cannot implement a reusable two-way counter with observable overflow and bounded internal marble stock. The obstruction persists with arbitrary waiting at single-spout barrels. We overcome it with an ideal material sorter and one tipping barrel, which releases the same group twice: the first release sends a resident helper to change the stored bit, and the second certifies that it has done so. Three alternating levers, three sorters, and a barrel suffice for each two-entrance shared switch with one helper. The room is immediately reusable even if the helper has not finished returning. We construct a direct binary Turing-machine compiler and a fixed stored-program interpreter on an extensible line of these rooms. Their discrete transition proofs, including halting and output, are mechanised in Lean. Larger synchronising loads are accommodated by a logarithmic-size selector. This is a conditional universality theorem for a vocabulary with commercial counterparts, not a physical qualification of the unmodified toy; we give the component tests that would settle that remaining question.
+A marble run with alternating levers and a powered lift can count. Can it be programmed? In a model inspired by VTech Marble Rush, we identify the obstacle to sharing a single-entrance lever between instructions: networks whose successive departure destinations are fixed in advance cannot implement a reusable two-way counter with observable overflow and bounded internal marble stock. The obstruction persists with arbitrary waiting at single-spout barrels. We overcome it with an ideal material sorter and one tipping barrel, which releases the same group twice: the first release sends a resident helper to change the stored bit, and the second certifies that it has done so. Three alternating levers, three sorters, and a barrel suffice for each two-entrance shared switch with one helper. We prove that two independent phase levers are necessary in this three-sorter direct-read architecture: with only one, an admissible ordering of the second release necessarily undoes the write. The room is immediately reusable even if the helper has not finished returning. We construct a direct binary Turing-machine compiler and a fixed stored-program interpreter on an extensible line of these rooms. Their discrete transition proofs, including halting and output, are mechanised in Lean. Larger synchronising loads are accommodated by a logarithmic-size selector. This is a conditional universality theorem for a vocabulary with commercial counterparts, not a physical qualification of the unmodified toy; we give the component tests that would settle that remaining question.
 \end{abstract}
 \section{A counter is not yet a computer}
 A marble falls through a fork in the track. The fork turns under its weight and remembers the position in which it comes to rest. At the next visit it sends the marble the other way. This remarkably small mechanism can store a bit and propagate a binary carry. Give the marble a powered return lift and the counter can run without an operator choosing its next instruction.
@@ -34,9 +34,10 @@ Our negative result concerns a broad class of independent departure sequences, n
 \begin{enumerate}
 \item an inventory bound that rules out a reusable increment/decrement interface, even if single-spout barrels delay departures arbitrarily;
 \item a concrete local replacement for the two-entrance toggle switch with through-toggle line studied by Ani et al. \cite{ani}, with one control marble, resident helpers and no relative timing assumptions beyond reliable delivery;
+\item a structural lower bound: seven sites are necessary in the specified three-sorter direct-read architecture, independently of wiring or contact order;
 \item two levels of universality, direct compilation and a single fixed interpreter, with explicit state ownership, reusable boundaries, finite capacity and output decoding.
 \end{enumerate}
-The mathematical construction uses an idealised model of the parts; commercial realisation remains an experimental question. This distinction is particularly important for the magnetic sorter, whose two independently continuing outlets are not established by the manufacturer documentation.
+More precisely, the direct compiler uses $20n+1$ shared switches per square for an $n$-state binary tape machine. A fixed interpreter uses 1666 shared switches per square; it accepts an effective program-and-input inscription and decodes halting output from the retained tape. Every finite execution prefix fits a finite extension, whose capacity exit is distinct from halting. The mathematical construction uses an idealised model of the parts; commercial realisation remains an experimental question. This distinction is particularly important for the magnetic sorter, whose two independently continuing outlets are not established by the manufacturer documentation.
 
 \section{What independent departure lists cannot do}
 Represent a device by a finite set of sites, external entrances and terminal exits. Every departure is a marble that travels to a fixed destination. At a site $v$ there is a sequence $d_v(1),d_v(2),\ldots$ of destinations, determined before the first arrival. A visit may be held, released in a group or delayed. The hypothesis is not that departures occur at fixed times, only that departure number $j$ has destination $d_v(j)$. Transit can be treated as another one-outlet site. A fixed track, independent alternating switch and single-spout conserved tipping barrel all fit this model.
@@ -132,6 +133,53 @@ With the helper initially and finally home, sense uses two events and through tw
  c(\Sop)=2,\quad c(\Top)=12.
 \]
 This accounts for every discrete contact, not travel time. A through call can take ten events and leave two contacts for the next; an immediate through call can then take fourteen. Returns occurring while the control visits another room decrease the potential by exactly the events they consume.
+
+\subsection{Why two phase levers are necessary}
+The two phase levers in Figure~\ref{fig:room} are not just a convenient implementation. In the following precise architecture they are necessary. We isolate this local lower bound from the subsequent universality construction.
+
+\begin{definition}[Direct-read room]\label{def:directread}
+A room has one barrel $B$ that holds the two kinds of marble and jointly releases both to a single fixed destination, a data lever $D$ with outlets $L,R$, and two stateless material sorters $L,R$ whose control outlets are the sense exits $0,1$. Each lever sends either marble along its old-bit outlet and complements its bit. Other material sorters are stateless. All connections are fixed, and any enabled contact can precede any other. The through call starts with both marbles at $B$, with any phase lever initialized independently of $D$.
+A through call must terminate under every contact schedule, with control at exit $t$ and $D$ complemented. Control must not visit $D$ or exit at $0,1$; the helper must never leave the room. We impose no prescribed number of releases, path lengths or final helper position.
+\end{definition}
+Here an enabled contact is a local lever visit, sorter visit, or barrel release. No event moves a marble already waiting alone at $B$. A terminal arrival ends the call. With these rules a live deadlock is impossible: either a free marble can visit its next component, or both marbles wait at $B$ and the barrel releases. The universal quantifier on contact schedules is important; a circuit that works only when one ball is faster is not in this class.
+
+\begin{lemma}[The third sorter]\label{lem:thirdsorter}
+A correct through call needs a third material sorter in addition to $L,R$, regardless of the number of ordinary levers.
+\end{lemma}
+\begin{proof}
+Before any material-sensitive contact, the transition rules are invariant under exchanging the control and helper. This includes a contact at a sorter whose two outlets coincide. Immediately after a joint release the positions are identical and the stored bits are unchanged by this exchange. Thus every prefix that has not distinguished the materials admits the exchanged prefix. No such prefix may bring either marble to $D$, since its exchanged version could bring the control there. The data cannot change until some effective material discrimination has occurred. The first effective sorter reached on such a prefix is reachable by the control as well as by the helper, by exchange. Neither $L$ nor $R$ can be this sorter: the control would take a forbidden sense exit. Moreover the first effective sorter's control outlet must be internal, since taking $t$ at that contact would leave $D$ unchanged; its helper outlet must also be internal. A third sorter is required.
+\end{proof}
+
+\begin{theorem}[Seven-site lower bound in the direct-read architecture]\label{thm:seven}
+No direct-read room with three material sorters and at most one additional ordinary (phase) lever satisfies Definition~\ref{def:directread}. Consequently the seven sites of Figure~\ref{fig:room} are necessary and sufficient within this architecture with three sorters, a data lever and a barrel.
+\end{theorem}
+\begin{proof}
+Name the third sorter $X$ and the sole phase lever $P$. A room with no $P$ is a special case with an unused $P$. Relabel $P$ so that its initial bit is zero; this merely exchanges its two outlet labels. There are seven unrestricted outlet destinations,
+\[
+(B, X_c,X_h,L_h,R_h,P_0,P_1)
+\]
+each chosen from the six sites or the three exits. The fixed outlets of $D$, $L_c$ and $R_c$ have already been specified. We derive the necessary values of four of the seven destinations.
+
+\emph{The first meeting.}
+The barrel must release to $X$ or $P$: releasing to $B$ repeats the state, to $D$ puts control at the data lever, to $L,R$ permits a wrong sense exit, and to any terminal loses the helper. By Lemma~\ref{lem:thirdsorter}, $X_c$ is internal. The only remaining source of exit $t$ is therefore $P$.
+
+Suppose the barrel releases to $P$. If $P_0=t$, a control-first contact exits before the data changes. Otherwise $P_1=t$. Let control contact $P$ first; if it exits, the data has not changed. If it stays internal, the helper can immediately visit $P$ and leave through $t$. Both cases contradict the contract. Hence $B$ releases to $X$.
+
+\emph{Control must wait.}
+The control outlet of $X$ cannot return it to $X$ (a self-loop), bring it to $D$ or a sense sorter, or take it outside. If it returns to $B$, the control can visit only $B,X$ and cannot ever take $t$. Therefore $X_c=P$. Move control first through $X,P$. The data is still unchanged, so $P_0$ is internal and $P_1=t$. If $P_0=D,L,R$, the control can violate safety immediately; if $P_0=P$ or $X$, the control can revisit $P$ and exit before the helper moves. The sole remaining destination is $P_0=B$. Figure~\ref{fig:phase-race} records the resulting waiting checkpoint.
+
+\emph{The same return cannot distinguish meetings.}
+Hold the control at $B$. Advance the helper from $X$ until it reaches $B$. This solo traversal must be finite (otherwise it gives an infinite schedule), and cannot visit $P$ or a terminal (either would lose the helper). The only retained state it can change is $D$. Let $f(b)$ be the data bit after this traversal. After the joint second release, leave the helper at $X$ and move control through $X,P$ to exit $t$. No further data update occurs, so correctness requires $f(b)=1-b$ for both bits.
+
+Now use the other permitted order after the second release: hold control at $X$ while the helper makes exactly the same solo traversal. The helper cannot tell whether the first or second release has occurred; neither $X$ nor $L,R$ retains state, and $P$ was absent from its path. Its traversal therefore maps $1-b$ to $f(1-b)=b$. Let control now take $X,P$ to exit $t$. The bit is unchanged at the terminal, a contradiction.
+\end{proof}
+
+\begin{figure}[ht]
+\centering\includegraphics[width=.95\linewidth]{figures/phase-race.pdf}
+\caption{The forced control route and two permitted orders after the second release. A stateless helper path, with no visit to the shared phase lever, must implement $f(b)=1-b$ on both old bits. Scheduling it again before control exits disproves the one-phase design.}\label{fig:phase-race}
+\end{figure}
+
+The restriction to three sorters is essential to the claim about optimality. The proof does not cover rooms with additional sorters but fewer levers, coupled state, multiple barrels, material-dependent barrel outlets, alternative read encodings, or timing guarantees that prohibit the second order in Figure~\ref{fig:phase-race}. Thus this is a minimality theorem for the seven-site direct-read design under the stated hypotheses, not a universal lower bound on toy parts. In particular, we count ideal computational sites, not physical rails, supports, crossings, or lifts. Two independent implementations of the finite six-site search checked all $9^7=4{,}782{,}969$ possible assignments and found zero satisfying even the weaker fresh-through contract. The structural proof above, rather than the enumeration, establishes the theorem; the artifact formalizes the complete forced-route argument and the phase relabeling as local transition theorems.
 
 \subsection{Composition}
 Wire the three exits of every room to fixed entrances or external terminals. There is one travelling control, whereas each room owns its helper. Let $F$ be the deterministic transition of the ideal shared-switch graph and let $G_\sigma$ advance the room network to the first next control exit under an admissible schedule $\sigma$. The projection $\pi$ retains the next control port and each data bit, ignoring outstanding helper returns. Theorem~\ref{thm:local} implies
@@ -253,7 +301,7 @@ Ani et al. \cite{ani} analyse input/output gadgets, including the very toggle sw
 
 The independent departure obstruction belongs to the family of abelian networks \cite{bond} and ARRIVAL switching walks \cite{arrival}. Our inventory proof addresses the interface of a two-way counter even with buffering and arbitrary single-spout departure timing. It is neither a lower bound on all computing with independent rotors nor a proof of hardness for the commercial toy.
 
-A targeted search for an earlier published universality construction specifically for VTech Marble Rush (December 2026, exact toy name with universality, Turing and computation keywords) has not identified one; this is not an exhaustive priority claim. The established predecessor results already rule out a claim of first marble-run universality. What distinguishes the present work is the choice of a different candidate parts vocabulary, the precise limitation when no material distinction is available, the reusable one-barrel substitution and the checked direct and stored-program simulations under those laws.
+A targeted search for an earlier published universality construction specifically for VTech Marble Rush (December 2026, exact toy name with universality, Turing and computation keywords) has not identified one; this is not an exhaustive priority claim. The established predecessor results already rule out a claim of first marble-run universality. What distinguishes the present work is the choice of a different candidate parts vocabulary, the precise limitation when no material distinction is available, the reusable one-barrel substitution, the restricted seven-site minimality theorem proved by the forced phase race, and the checked direct and stored-program simulations under those laws.
 
 \section{Reproducibility and limitations}
 The source in \texttt{research/shared-toggle/} of the UMC artifact \cite{umc} uses Lean 4.24.0. The following declarations locate the proof obligations, rather than substitute a kernel check for exposition.
@@ -262,6 +310,7 @@ The source in \texttt{research/shared-toggle/} of the UMC artifact \cite{umc} us
 \begin{tabular}{p{.30\linewidth}p{.58\linewidth}}\toprule
 Mathematical step & Lean source and declaration\\\midrule
 Inventory and counter & \texttt{Balance.lean}: \texttt{SingleSpout.excess}; \texttt{one-barrel/Counter.lean}: \texttt{no\_counter}, \texttt{count}\\
+Six-site impossibility & \texttt{PhaseRoutes.lean}: \texttt{anyFixedPhaseImpossible}; \texttt{PhaseRace.lean}: \texttt{normalizedPhaseImpossible}\\
 Room local and reuse & \texttt{OneBarrel.lean}: \texttt{meetings}, \texttt{reuse\_cost}\\
 Network boundary & \texttt{OneBarrelNetwork.lean}: \texttt{project}, \texttt{agreement}\\
 Direct compiler & \texttt{Flag.lean}: \texttt{ask\_ok}; \texttt{Dispatch.lean}: \texttt{call\_exact}; \texttt{Design.lean}: \texttt{instruction\_exact}; \texttt{Direct.lean}: \texttt{Direct.universal}\\
@@ -270,9 +319,9 @@ Finite strip/output & \texttt{OneBarrelCapacity.lean}: \texttt{capacity}, \textt
 Batch construction & \texttt{Load.lean}: \texttt{three\_loads}; \texttt{SelectorFlow.lean}: \texttt{exact\_orders}, \texttt{selection\_last}; \texttt{OneBarrelBatch.lean}: \texttt{Group.direct}, \texttt{Group.universal}\\\bottomrule
 \end{tabular}
 \end{table}
-The archived clean-build receipt audits 268 declarations; the one-barrel counter supplement checks five more. The local meeting theorem uses no axioms; the universality statements use only standard Lean logical axioms. An independent replay rerun for this edition and the archived Lean exports agree on 560 single-helper first-exit histories from twelve starts and enumerate 442,981,040 four-call histories by dynamic programming. An expanded search for batches of size one to twelve covers 336,414 states and 1,116,142 edges. In every tested size a premature release with one helper too few permits an incorrect through exit. These are discrete consistency and fault checks, not empirical timing tests.
+The archived clean-build receipt audits 268 declarations; the one-barrel counter supplement checks five more. The later one-barrel check also compiles the sorter and phase obstruction proofs, including both initial phase labels, with only standard Lean axioms. The local meeting theorem uses no axioms; the universality statements use only standard Lean logical axioms. An independent replay rerun for this edition and the archived Lean exports agree on 560 single-helper first-exit histories from twelve starts and enumerate 442,981,040 four-call histories by dynamic programming. An expanded search for batches of size one to twelve covers 336,414 states and 1,116,142 edges. In every tested size a premature release with one helper too few permits an incorrect through exit. These are discrete consistency and fault checks, not empirical timing tests.
 
-The minimality of the room component counts, the cost of an actual snap-connected layout, and the stock-kit claim are open. The exact theorem concerns deterministic ideal transitions and asynchronous reliable contacts, without a hidden scheduler selecting outputs. Its conclusion is strong enough to separate the research questions: the missing commercial behaviour is now a finite set of specified local laws and a physical transport invariant, rather than an unexplained universal instruction device.
+Global minimality outside the specified three-sorter direct-read architecture, the cost of an actual snap-connected layout, and the stock-kit claim are open. The exact theorem concerns deterministic ideal transitions and asynchronous reliable contacts, without a hidden scheduler selecting outputs. Its conclusion is strong enough to separate the research questions: the missing commercial behaviour is now a finite set of specified local laws and a physical transport invariant, rather than an unexplained universal instruction device.
 
 \begin{thebibliography}{10}
 \bibitem{train} A. Chalcraft and M. Greene. Train Sets. \emph{Eureka} 53, 5--12, 1994. \url{https://monochrom.at/turingtrainterminal/Chalcraft.pdf}
@@ -284,7 +333,7 @@ The minimality of the room component counts, the cost of an actual snap-connecte
 \bibitem{arrival} J. Dohrau, B. Gärtner, M. Kohler, J. Matoušek and E. Welzl. ARRIVAL: A zero-player graph game in NP $\cap$ coNP. In \emph{A Journey Through Discrete Mathematics}, 367--374, 2017. \url{https://arxiv.org/abs/1605.03546}
 \bibitem{cocke} J. Cocke and M. Minsky. Universality of Tag Systems with $P=2$. \emph{Journal of the ACM} 11, 15--20, 1964.
 \bibitem{minsky} M. L. Minsky. \emph{Computation: Finite and Infinite Machines}. Prentice-Hall, 1967, Section 14.8.1.
-\bibitem{umc} Universal Marble Computer project. One Marble, Two Proofs; Two Meetings, sixth edition; Lean sources and replay receipts, 2026. \url{https://github.com/pauloabelha/umc/tree/2f4d19b9d8f7de0ae236949ccd9462225a02a00f/research/shared-toggle}
+\bibitem{umc} Universal Marble Computer project. One Marble, Two Proofs; Two Meetings, sixth edition; Lean sources and replay receipts, 2026. \url{https://github.com/pauloabelha/umc/tree/66661daa6eabf8099473d8dd692ecdb69abed946/research/shared-toggle}
 \bibitem{vtechbarrel} VTech. Tip \& Swirl set 5296, level 1 construction guide, p. 4. \url{https://www.vtechtoys.com/marblerush/tip-and-swirl-set-challenges}
 \bibitem{vtechzip} VTech. Magnetic Dino set 5716, configuration 6 build guide, pp. 13, 15. \url{https://www.marblerush.com/assets/images/mr/FRfre/items/1fb90a49-eed4-41a9-a29e-b2e127b01fd8/5yhyCIftHVBvLWC8I1IGeqLFxSmTIThxbrng3cBB.pdf}
 \bibitem{vtechfaq} VTech. Dino Adventures Magnetic Set, manufacturer FAQ. \url{https://www.vtech-jouets.com/marblerush/dino-adventure-magnetic-set}

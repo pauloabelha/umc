@@ -1,10 +1,5 @@
-# Can Marble Rush compute anything? — student companion
+# Can Marble Rush Compute Anything? — student companion, revision 2
 
-22-page chapter-per-page pedagogical companion, independently written from the UMC Constitution, current README, STOCK.md, One-Barrel manuscript and verified native construction. Baseline: main 2f4d19b9d8f7de0ae236949ccd9462225a02a00f (Dec 24 2026). This is a conditional ideal model, not a stock-kit universality claim. No repository source, mechanical experiment or threshold has been changed.
+24-page companion to the 16-page LIPIcs FUN research manuscript. The new two-page proof derives the six-site impossibility (restricted to three stateless material sorters and the direct-read one-barrel architecture) from actual local transitions, not enumeration. This is conditional on the ideal part laws; no unmodified stock-kit qualification or global part-count minimality is claimed. See the checked theorem at UMC revision 66661daa6eabf8099473d8dd692ecdb69abed946, research/shared-toggle/one-barrel/PhaseRoutes.lean and PhaseRace.lean.
 
-Build on a complete TeX Live installation with TikZ, Latin Modern fonts, fancyhdr, AMS and hyperref:
-
-    ./build.sh
-    sha256sum -c SHA256SUMS
-
-The PDF is prebuilt. In this environment the provided TeX Live search roots and already installed format were set by build-cloud.sh; on an ordinary complete install use build.sh. Two-pass compilation completed, no overfull boxes, undefined-reference or font warnings. All 22 pages rendered in Poppler and visually inspected in four contact sheets; the two final revised pages were rendered again in isolation. Maths and netlist follow source names; the authoring run did not separately rebuild the native Lean project. Parent independently reproduced the room replay and batch graph.
+Build with `./build.sh` using LaTeX and TikZ; the shared vector diagram phase-race.pdf is reproduced by the conference edition's figures.py. The environment-specific build was also exercised using build-cloud.sh. All 24 pages were rendered and reviewed. The first edition remains available in Git history.
