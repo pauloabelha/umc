@@ -1,0 +1,5 @@
+'MarbleRelay.OneBarrel.Decjz.terminal_trace_unique' depends on axioms: [propext]
+'MarbleRelay.OneBarrel.Decjz.every_countdown_terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarbleRelay.OneBarrel.Decjz.scan_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarbleRelay.OneBarrel.Decjz.decjz_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarbleRelay.OneBarrel.Decjz.countdown_count' depends on axioms: [propext, Classical.choice, Quot.sound]
