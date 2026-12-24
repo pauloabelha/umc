@@ -1,0 +1,7 @@
+8190 all-input width 1–12 cases passed, exact room-visit count
+00: S0:01 -> S1:11 -> T1:01 -> T0:00 -> Was zero; 00
+01: S0:00 -> Continue; 00
+10: S0:11 -> S1:01 -> Continue; 01
+11: S0:10 -> Continue; 10
+feedback loop: 3 -> 2 -> 1 -> 0 -> Was zero; 8 actual room visits
+negative control: omitted low restoration; same zero exit but wrong final 01
