@@ -1,0 +1,4 @@
+{
+  "cases": 128,
+  "scope": "Marbly word/ROM roundtrip; direct ROM loader identical; fixed wire bytes unchanged; actual local execution; malformed ROM rejected"
+}

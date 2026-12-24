@@ -3,7 +3,8 @@
 // switch state; neither program nor arithmetic is consulted by step().
 import {Builder,crossSL} from './sl-network.mjs';
 export const HALT=-2;
-export const OP=Object.freeze({HALT:0,JMP:1,TEST:2,TGL:3});
+import {encodeProgram,format} from './assemblyc.mjs';
+export {OP,assemble} from './assemblyc.mjs';
 const pow2=n=>Number.isInteger(n)&&n>=2&&(n&(n-1))===0;
 export const bitName=(pc,field,b)=>'P'+pc+'.'+field+'.'+b;
 export function makeCPU({dataBits=4,slots=8,strategy=slots>=32?'shared-decode':'shared-alu'}={}){
@@ -102,26 +103,13 @@ export function makeCPU({dataBits=4,slots=8,strategy=slots>=32?'shared-decode':'
  if(g.wires.some(row=>row.some(v=>!Number.isInteger(v)||v===-1)))throw Error('Unwired output');
  return Object.freeze({dataBits,slots,aw,pw,initial:Uint8Array.from(g.bits),wire:Int32Array.from(g.wires.flat()),names:Object.freeze(g.names),entries:Object.freeze(head.map(dest)),copies:Object.freeze(Object.fromEntries(Object.entries(copies).map(([bit,rs])=>[bit,Object.freeze(rs.map(r=>r.bitSite))])))});
 }
-export function assemble(cpu,source){
- const labels=new Map(),lines=[];
- for(const raw of source.split('\n')){
-  let s=raw.replace(/;.*/,'').trim();if(!s)continue;
-  const label=s.match(/^([A-Za-z_]\w*):\s*(.*)$/);if(label){if(labels.has(label[1]))throw Error('Duplicate label');labels.set(label[1],lines.length);s=label[2];}
-  if(s)lines.push(s.split(/[\s,]+/));
- }
- if(lines.length>cpu.slots)throw Error('Program exceeds ROM');
- const val=(x,max)=>{const n=labels.has(x)?labels.get(x):/^\d+$/.test(x??'')?Number(x):NaN;if(!Number.isInteger(n)||n<0||n>=max)throw Error('Invalid operand '+x);return n;};
- const program=lines.map(([mn,...args])=>{if(!Object.hasOwn(OP,mn))throw Error('Unknown opcode '+mn);if(mn==='HALT'){if(args.length)throw Error('HALT takes no operands');return {op:OP.HALT,addr:0,lo:0,hi:0};}if(mn==='JMP'){if(args.length!==1)throw Error('JMP takes one operand');return {op:OP.JMP,addr:0,lo:val(args[0],cpu.slots),hi:0};}if(args.length!==3)throw Error(mn+' takes bit, zero destination, one destination');return {op:OP[mn],addr:val(args[0],cpu.dataBits),lo:val(args[1],cpu.slots),hi:val(args[2],cpu.slots)};});
- while(program.length<cpu.slots)program.push({op:0,addr:0,lo:0,hi:0});return program;
-}
-export function loadCPU(cpu,program,data=0){
- if(program.length!==cpu.slots||!Number.isSafeInteger(data)||data<0||data>=2**cpu.dataBits)throw Error('Image out of range');
+export function loadCPU(cpu,program,data=0){return loadCPUImage(cpu,encodeProgram(cpu,program),data);}
+export function loadCPUImage(cpu,rom,data=0){
+ const fields=format(cpu),wordBits=fields.reduce((s,[,n])=>s+n,0);
+ if(rom.length!==cpu.slots*wordBits||Array.from(rom).some(v=>v!==0&&v!==1)||!Number.isSafeInteger(data)||data<0||data>=2**cpu.dataBits)throw Error('Image out of range');
  const bits=cpu.initial.slice(),set=(name,v)=>{for(const i of cpu.copies[name]){bits[i]=v;bits[i+1]=v;}};
  for(let i=0;i<cpu.dataBits;i++)set('D'+i,Math.floor(data/2**i)%2);
- for(const [pc,w] of program.entries())for(const [field,width] of [['op',2],['addr',cpu.aw],['lo',cpu.pw],['hi',cpu.pw]]){
-  if(!Number.isInteger(w[field])||w[field]<0||w[field]>=2**width)throw Error('Word out of range');
-  for(let b=0;b<width;b++)set(bitName(pc,field,b),(w[field]>>b)&1);
- }
+ let j=0;for(let pc=0;pc<cpu.slots;pc++)for(const [field,width] of fields)for(let b=0;b<width;b++)set(bitName(pc,field,b),rom[j++]);
  return bits;
 }
 export class BitCPU {

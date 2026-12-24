@@ -1,0 +1,158 @@
+[
+  {
+    "name": "small CPU",
+    "strategy": "height-bands",
+    "stats": {
+      "switchSites": 944,
+      "merges": 943,
+      "routedConnections": 3776,
+      "ports": 7552,
+      "bounds": [
+        37768,
+        47021557,
+        5
+      ],
+      "poweredAscentCellSteps": 93685026408,
+      "descendingRampCellSteps": 47006452,
+      "gravityDescentCellSteps": 93638019956
+    },
+    "negativeBandRejected": true,
+    "unresolved": [
+      "Reusable stock S/L realization",
+      "Port adapters with five top-facing shafts",
+      "Actual lift/ramp/merge dimensions, clearance and stable handoffs",
+      "Input/reentry and terminal contract",
+      "Structural support and energy supply; model uses unbounded finite construction resources"
+    ]
+  },
+  {
+    "name": "small CPU",
+    "strategy": "depth-lanes",
+    "stats": {
+      "switchSites": 944,
+      "merges": 943,
+      "routedConnections": 3776,
+      "ports": 7552,
+      "bounds": [
+        37768,
+        56317,
+        15105
+      ],
+      "poweredAscentCellSteps": 212649216,
+      "descendingRampCellSteps": 104024052,
+      "gravityDescentCellSteps": 108625164
+    },
+    "negativeBandRejected": true,
+    "unresolved": [
+      "Reusable stock S/L realization",
+      "Port adapters with five top-facing shafts",
+      "Actual lift/ramp/merge dimensions, clearance and stable handoffs",
+      "Input/reentry and terminal contract",
+      "Structural support and energy supply; model uses unbounded finite construction resources"
+    ]
+  },
+  {
+    "name": "MarbleC CPU",
+    "strategy": "height-bands",
+    "stats": {
+      "switchSites": 2800,
+      "merges": 2799,
+      "routedConnections": 11200,
+      "ports": 22400,
+      "bounds": [
+        112008,
+        415783797,
+        5
+      ],
+      "poweredAscentCellSteps": 2412321630424,
+      "descendingRampCellSteps": 415738996,
+      "gravityDescentCellSteps": 2411905891428
+    },
+    "negativeBandRejected": true,
+    "unresolved": [
+      "Reusable stock S/L realization",
+      "Port adapters with five top-facing shafts",
+      "Actual lift/ramp/merge dimensions, clearance and stable handoffs",
+      "Input/reentry and terminal contract",
+      "Structural support and energy supply; model uses unbounded finite construction resources"
+    ]
+  },
+  {
+    "name": "MarbleC CPU",
+    "strategy": "depth-lanes",
+    "stats": {
+      "switchSites": 2800,
+      "merges": 2799,
+      "routedConnections": 11200,
+      "ports": 22400,
+      "bounds": [
+        112008,
+        167293,
+        44801
+      ],
+      "poweredAscentCellSteps": 1873670400,
+      "descendingRampCellSteps": 917454196,
+      "gravityDescentCellSteps": 956216204
+    },
+    "negativeBandRejected": true,
+    "unresolved": [
+      "Reusable stock S/L realization",
+      "Port adapters with five top-facing shafts",
+      "Actual lift/ramp/merge dimensions, clearance and stable handoffs",
+      "Input/reentry and terminal contract",
+      "Structural support and energy supply; model uses unbounded finite construction resources"
+    ]
+  },
+  {
+    "name": "hardwired game",
+    "strategy": "height-bands",
+    "stats": {
+      "switchSites": 558,
+      "merges": 562,
+      "routedConnections": 2237,
+      "ports": 4482,
+      "bounds": [
+        22432,
+        15831301,
+        5
+      ],
+      "poweredAscentCellSteps": 18600552536,
+      "descendingRampCellSteps": 15822352,
+      "gravityDescentCellSteps": 18584730184
+    },
+    "negativeBandRejected": true,
+    "unresolved": [
+      "Reusable stock S/L realization",
+      "Port adapters with five top-facing shafts",
+      "Actual lift/ramp/merge dimensions, clearance and stable handoffs",
+      "Input/reentry and terminal contract",
+      "Structural support and energy supply; model uses unbounded finite construction resources"
+    ]
+  },
+  {
+    "name": "hardwired game",
+    "strategy": "depth-lanes",
+    "stats": {
+      "switchSites": 558,
+      "merges": 562,
+      "routedConnections": 2237,
+      "ports": 4482,
+      "bounds": [
+        22432,
+        32605,
+        8949
+      ],
+      "poweredAscentCellSteps": 72935148,
+      "descendingRampCellSteps": 35830080,
+      "gravityDescentCellSteps": 37105068
+    },
+    "negativeBandRejected": true,
+    "unresolved": [
+      "Reusable stock S/L realization",
+      "Port adapters with five top-facing shafts",
+      "Actual lift/ramp/merge dimensions, clearance and stable handoffs",
+      "Input/reentry and terminal contract",
+      "Structural support and energy supply; model uses unbounded finite construction resources"
+    ]
+  }
+]

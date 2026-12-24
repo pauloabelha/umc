@@ -52,3 +52,16 @@ and steps by actual primitive crossing or completed instruction. 390 and
 1440 viewport tests passed compilation, distinct input programs and
 capacity rejection. No claim of stock physical layout, or Lean proof of
 the compiler yet.
+
+## Unified workbench (Marbly)
+
+The assembly language is named **Marbly** (module assemblyc.mjs is a
+compatibility filename). Editable assembly is assembled independently of
+MarbleC; loading an edit clears the source variable mapping. ROM is a
+validated fixed-length bit image, loaded directly into retained switches.
+The UI displays the same fixed-wire SHA-256, live local crossings, and
+the conditional VTech routing backend. Every original destination is
+checked through explicit merge trees. Export is compressed by segment,
+never expanded into the huge number of occupied cells. Physical UMC
+is intentionally disabled. See ../layout-proof/README.md for the Lean
+centreline theorem and precise unresolved mechanical obligations.

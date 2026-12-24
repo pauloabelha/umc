@@ -1,6 +1,6 @@
 // MarbleC 0.1: a deliberately bounded, typed C-like source language.
 // Compilation only produces a bit image and actual BitCPU assembly words.
-import {assemble} from './bit-cpu.mjs';
+import {assemble,encodeProgram} from './assemblyc.mjs';
 const keywords=new Set(['bit','u4','u8','if','else','while','halt','flip']);
 function tokenize(src){
  const out=[];let i=0;while(i<src.length){
@@ -77,6 +77,7 @@ export function compileMarbleC(src,{dataBits=4,slots=8}={}){
  const order=[],pc=new Map();function visit(n){n=resolve(n);if(pc.has(n))return;pc.set(n,order.length);order.push(n);const a=ir[n];if(a.op!=='HALT'){visit(a.z);if(a.op!=='JMP')visit(a.o);}}
  visit(start);if(order.length>slots)throw Error('Program requires '+order.length+' words; hardware has '+slots);
  const assembly=order.map((id,i)=>{const a=ir[id],z=a.op==='HALT'?0:pc.get(resolve(a.z)),o=a.op==='HALT'||a.op==='JMP'?0:pc.get(resolve(a.o));return 'I'+i+': '+(a.op==='HALT'?'HALT':a.op==='JMP'?'JMP I'+z:a.op+' '+a.bit+', I'+z+', I'+o);}).join('\n');
- return Object.freeze({assembly,program:assemble({dataBits,slots},assembly),initialData:data,variables:Object.fromEntries(vars),words:order.length,allocatedBits:offset});
+ const arch={dataBits,slots},program=assemble(arch,assembly),rom=encodeProgram(arch,program);
+ return Object.freeze({assembly,program,rom,initialData:data,variables:Object.fromEntries(vars),words:order.length,allocatedBits:offset});
 }
 export const EXAMPLES=Object.freeze({increment:'u4 count = 7;\ncount++;\nhalt();',countdown:'u4 count = 7;\nwhile (count != 0) {\n  count--;\n}\nhalt();',conditional:'bit a = 1;\nbit b = 0;\nif (a && !b) {\n  flip(b);\n}\nhalt();'});

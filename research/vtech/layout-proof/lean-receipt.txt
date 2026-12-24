@@ -1,0 +1,6 @@
+'UMC.DepthLanes.walk_adjacent' depends on axioms: [propext, Quot.sound]
+'UMC.DepthLanes.across_step' depends on axioms: [propext, Quot.sound]
+'UMC.DepthLanes.lower_clearance' depends on axioms: [propext, Quot.sound]
+'UMC.DepthLanes.disjoint' depends on axioms: [propext, Quot.sound]
+'UMC.DepthLanes.across' depends on axioms: [propext, Quot.sound]
+'UMC.DepthLanes.walk_end' depends on axioms: [propext, Quot.sound]
