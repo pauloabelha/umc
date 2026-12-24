@@ -39,3 +39,10 @@ with both fixed initial phase labels. See REVIEW-R4.md and new
 counter are now acknowledged, along with exact respective distinctions from
 the target switch and shared-memory protocol. The earlier editions remain
 in Git history.
+
+## Abstract revision (24 Dec 2026)
+Rewritten after comparison with six published FUN abstracts. States the
+model, negative result, shared-bit interface, two-meeting protocol, matching
+restricted lower bound, universality and evidence scope. See ABSTRACT-REVIEW.md
+and BUILD-RECEIPT-ABSTRACT.txt; no change to mathematical claims or student
+companion.
