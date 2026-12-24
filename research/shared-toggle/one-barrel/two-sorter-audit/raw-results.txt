@@ -1,0 +1,20 @@
+k 0 range 0 6561 survivors 0
+reject 0 0 3645 909 1818 0 90 0
+reject 1 95 0 0 3 0 1 0
+reject 2 0 0 0 0 0 0 0
+k 1 range 0 1000000 survivors 0
+reject 0 0 556000 138300 276600 0 14200 0
+reject 1 14314 0 0 444 0 142 0
+reject 2 0 0 0 0 0 0 0
+FRESH 166307907 failed closure 2
+FRESH 166307918 failed closure 1
+FRESH 168050316 failed closure 1
+FRESH 168050318 failed closure 1
+FRESH 185634047 failed closure 1
+FRESH 185634048 failed closure 1
+FRESH 187376426 failed closure 2
+FRESH 187376448 failed closure 1
+k 2 range 0 214358881 survivors 0
+reject 0 0 119301281 29602397 59204794 0 3093772 0
+reject 1 3035633 0 0 92601 0 28395 0
+reject 2 6 2 0 0 0 0 0
