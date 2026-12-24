@@ -1,0 +1,2 @@
+390 PASS increment, decrement, same topology, instruction step, halt
+1440 PASS increment, decrement, same topology, instruction step, halt

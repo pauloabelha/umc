@@ -1,0 +1,13 @@
+{
+  "strategy": "shared-alu",
+  "scope": "ideal bit CPU; external input selector writes only four paired input latches at stopped boundary; no verified hardware",
+  "dataBits": 32,
+  "programWords": 128,
+  "usedWords": 127,
+  "sites": 165760,
+  "wires": 497280,
+  "moveRequests": 733,
+  "checkedInstructionBoundaries": 11955,
+  "crossings": 8636404,
+  "maxCrossingsPerMove": 43168
+}

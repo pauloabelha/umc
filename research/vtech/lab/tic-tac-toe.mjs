@@ -2,22 +2,7 @@
 // Architecture derived from research/shared-toggle/q2-compiler/q2.py
 // (Ani et al. paired switches and entry duplication). No game rule is evaluated
 // by the runtime. Only the external inlet, retained bits and static wires.
-class Builder {
- bits=[]; names=[]; wires=[]; 
- part(name,bit=0){const i=this.bits.length;this.bits.push(bit);this.names.push(name);this.wires.push([-1,-1,-1]);return i;}
- // Input encoding: 2*site + (0:S, 1:L); output 0,1 old bit, 2 straight L.
- connect([site,out],dst){if(this.wires[site][out]!==-1)throw Error('Already wired');this.wires[site][out]=dst;}
- pair(name,bit){const a=this.part(name+'.A',bit),b=this.part(name+'.B',bit);
-  this.connect([a,2],2*b);this.connect([b,2],2*a);
-  return [{input:2*b+1,outputs:[[a,0],[a,1]]},{input:2*a+1,outputs:[[b,0],[b,1]]}];}
- link(p,dst){for(const o of p.outputs)this.connect(o,dst);}
- duplicate(name,p){const [u,l]=this.pair(name,1);this.link(p,u.input);
-  this.connect(u.outputs[1],l.input);this.connect(l.outputs[1],p.input);
-  return [{input:p.input,outputs:[l.outputs[0]]},{input:l.input,outputs:[u.outputs[0]]}];}
- reader(name){const [read,blind]=this.pair(name,0);let a=[blind];
-  while(a.length<3)a.push(...this.duplicate(name+'.return',a.shift()));
-  return {read,restore:a.slice(0,2),write:a[2],bitSite:Math.floor(read.outputs[0][0])};}
-}
+import {Builder,crossSL} from './sl-network.mjs';
 // Negative destinations are exits. -1 is never a legal destination.
 export const EXIT=Object.freeze({WAIT:-2,INVALID:-3,X:-4,O:-5,DRAW:-6});
 const LINES=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
@@ -53,10 +38,9 @@ export class MarbleGame {
  // Human selects an entrance. No inspection or mutation of game state occurs.
  choose(square){if(this.cursor!==null||![null,EXIT.WAIT,EXIT.INVALID].includes(this.exit)||!Number.isInteger(square)||square<0||square>=9)throw Error('Input unavailable');this.cursor=this.circuit.entries[square];this.exit=null;}
  step(){if(this.cursor===null)return null;
-  const site=this.cursor>>1,line=this.cursor&1,old=this.bits[site];this.bits[site]=1-old;
-  const output=line?2:old,next=this.circuit.wire[site*3+output];this.visits++;
+  const {site,entrance,old,out:output,next,bit}=crossSL(this.circuit.wire,this.bits,this.cursor);this.visits++;
   if(next<0){this.exit=next;this.cursor=null;}else this.cursor=next;
-  return {site,entrance:line?'L':'S',old,output,next,bit:this.bits[site]};
+  return {site,entrance,old,output,next,bit};
  }
  run(square){this.choose(square);let step=0;while(this.cursor!==null&&step++<100000)this.step();if(this.cursor!==null)throw Error('No first exit');return this.exit;}
  // Read-only display at a completed-call boundary.

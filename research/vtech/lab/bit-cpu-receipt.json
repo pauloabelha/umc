@@ -1,0 +1,46 @@
+[
+  {
+    "strategy": "replicated",
+    "sites": 3040,
+    "wires": 9120,
+    "romBits": 80,
+    "dataBits": 4,
+    "checkedInstructionBoundaries": 131236,
+    "totalCrossings": 16804848,
+    "maxCrossingsPerInstruction": 428,
+    "brokenWireRejected": true
+  },
+  {
+    "strategy": "caller-return",
+    "sites": 1632,
+    "wires": 4896,
+    "romBits": 80,
+    "dataBits": 4,
+    "checkedInstructionBoundaries": 131236,
+    "totalCrossings": 13707928,
+    "maxCrossingsPerInstruction": 268,
+    "brokenWireRejected": true
+  },
+  {
+    "strategy": "shared-alu",
+    "sites": 944,
+    "wires": 2832,
+    "romBits": 80,
+    "dataBits": 4,
+    "checkedInstructionBoundaries": 131236,
+    "totalCrossings": 12136264,
+    "maxCrossingsPerInstruction": 202,
+    "brokenWireRejected": true
+  },
+  {
+    "strategy": "shared-decode",
+    "sites": 1906,
+    "wires": 5718,
+    "romBits": 80,
+    "dataBits": 4,
+    "checkedInstructionBoundaries": 131236,
+    "totalCrossings": 83103528,
+    "maxCrossingsPerInstruction": 1926,
+    "brokenWireRejected": true
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "strategy": "shared-decode",
+  "scope": "ideal bit CPU; external input selector writes only four paired input latches at stopped boundary; no verified hardware",
+  "dataBits": 32,
+  "programWords": 128,
+  "usedWords": 127,
+  "sites": 57680,
+  "wires": 173040,
+  "moveRequests": 733,
+  "checkedInstructionBoundaries": 11955,
+  "crossings": 154893976,
+  "maxCrossingsPerMove": 764224
+}
