@@ -8,3 +8,9 @@ Build with `./build.sh` using LaTeX and TikZ; the shared vector diagram phase-ra
 Adds the no-phase argument, the stronger seven-site count over stateless sorter
 counts, the Factorio comparison, finite-size Turing Tumble and the conservative
 join connection. See the conference edition's REVIEW-R3.md for source scope.
+
+## Revision 4
+Replaces the restricted three-sorter phase-race proof with the stronger,
+arbitrary-sorter path-pairing argument and explains its component-wise
+minimum in two pages. Adds the precise historic Libbey comparison. All
+restrictions on geometry, physics and source of unboundedness remain.

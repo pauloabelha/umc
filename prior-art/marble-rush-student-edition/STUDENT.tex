@@ -249,37 +249,42 @@ Second release & $C_1\to \mathrm{through}$ & $H_1\to B$\\\bottomrule
 \end{tabular}\end{center}
 The order of the two branches inside each release does not matter to the logical result. This uses a real dependency: the barrel must not tip even one helper short. If it did, the control could depart before the write. The two meetings are not two timed clock ticks; they are two conjunctions of actual arrivals.
 \topic{11 / Necessity}{Could we remove a phase lever?}
-The seven sites of the preceding room look almost symmetric. Could the two phase levers be replaced by one shared lever $P$? This question has a precise answer, provided we keep the direct-read architecture: one barrel $B$, a one-mouth data lever $D$, its two material-sensitive exit sorters $L,R$, and exactly one further sorter $X$. The sorters retain no state; the two marbles act identically at every lever. Wires are fixed. Every possible order of enabled contacts must produce the right result, without control touching $D$ or the helper leaving the room. We start both marbles in the barrel and the initial phase of $P$ is the same for either initial data bit.
+Could two phase levers be replaced by a single shared lever $P$? We must keep one barrel, one control and one helper, a data lever $D$, fixed wires and stateless material sorters (as many as we like). The through control may not touch $D$ or take the sense exits, and the helper cannot leave. Every contact order must terminate with the data flipped. The initial phase of $P$ is the same for either data bit, so we may call it zero.
 
-First, why must we have a third sorter $X$? Until a material-specific decision is made, exchange the two marbles' positions and repeat the contacts in that exchanged order. The rules are identical. If the helper can reach $D$ before any material decision, control could reach $D$ instead. But control must not touch $D$ during a through call. Therefore an effective material distinction must precede the change. The first sorter that makes it cannot be $L$ or $R$, because control can arrive there and would exit through a sense outlet. The third sorter must keep control inside, even when the expected exit is through: leaving at this first contact would be too early for the bit to have changed.
+First, why must a direct-read room have three sorters? Until the first contact which treats the two materials differently, exchange the positions of the two marbles and replay the contacts. The rules are unchanged. If the helper reaches $D$ before that distinction, control could reach it instead, which is forbidden. The first distinguishing sorter cannot be $L$ or $R$: control could reach one of them and wrongly take a sense exit. We need a third sorter.
 
-Now suppose there is only one phase lever $P$. Its next-exit bit begins at zero; if it begins at one, exchange the names of its two outlets. The only possible source of the through exit is $P$, because control at $D,L,R$ is forbidden, the barrel sends both marbles to the same place, and the first sorter must keep control inside.
+\textbf{The routes control must take.}
+If control never visits a phase lever, its final route from the last barrel release to through is completely stateless. Repeat it after the first release before the helper moves. The control exits without a write, which is wrong. Thus control must reach $P$. Its first approach from a release consists only of stateless sorting. We can abbreviate all those contacts as one arrow to $P$.
 
-\textbf{Deriving the wiring.}
+What can the two exits of $P$ do?
 \begin{enumerate}
-\item A barrel discharge to $B$ just repeats; discharge to $D,L,R$ permits illegal control motion; an external discharge loses the helper. Only $X$ or $P$ remains.
-\item If both marbles emerge at $P$ and its first outlet is through, control can take it before the write. If the second is through, let control take the first and helper take the second: the helper escapes (or control has already failed). Therefore the barrel must send both to $X$.
-\item Control at $X$ cannot loop or return to $B$ (then control can never leave), visit $D,L,R$, or exit. It must visit $P$.
-\item Control may visit $P$ first while the helper waits at $X$. Its first outlet cannot be through since $D$ is unchanged. Its next outlet must be through. A first outlet back to $X$ or $P$ would allow control to take through before the helper moves. The only permissible first outlet is $B$.
+\item Neither the discharge route nor the phase-zero outlet can lead straight to through: control could then leave immediately after the first release without changing $D$.
+\item The only remaining route to through starts at $P$'s phase-one outlet. It consists of stateless sorting.
+\item The phase-zero route must finish somewhere. It cannot visit $D$ or leave the room. If it reaches $P$ again, the next contact would see phase one and exit before the helper writes. Thus it must return control to the barrel.
 \end{enumerate}
-We have forced four destinations: $B\to X$, $X_c\to P$, $P_0\to B$, and $P_1\to$ through. We did not choose them to build one failed example. Every wiring that could possibly work must satisfy them.
-\topic{12 / Race}{The second meeting undoes the write}
-Control is now waiting at $B$, and $P$ is in state one. The helper must make some trip from $X$ back to $B$. It must finish: an infinite wandering schedule is not a working through call. It cannot touch $P$, because $P$ would let it escape. The only state available to this trip is the data bit $D$; all sorters are stateless. Call the trip's effect on data $f(b)$.
-
-After the second release, we can keep the helper waiting at $X$ and let control take the through exit. That schedule never visits $D$ again. So we have proved, for both possible inputs, that the helper's trip must flip the bit:
-\[
- f(0)=1,\qquad f(1)=0.
-\]
-But now choose the opposite schedule. Keep control waiting at $X$ and let the helper go first. The helper encounters exactly the same trip, with the updated data. It must therefore flip the data again. Finally control exits. The original bit is restored, which is wrong.
 
 \begin{center}
-\includegraphics[width=\linewidth]{phase-race.pdf}
+\begin{tabular}{lll}\toprule
+Phase seen at $P$ & Control goes to & New phase\\\midrule
+0 & $B$ (wait for helper)&1\\
+1 & through &0\\\bottomrule
+\end{tabular}
 \end{center}
-\smallcap{These are two permitted contact orders in the same wiring, not two different physical machines. In each row the second barrel discharge has already occurred.}
-\boxnote{\textbf{Seven sites are necessary in this architecture.} The third sorter is necessary for the first material distinction, and two independent phase levers are necessary to make the helper remember which meeting it is attending. The original seven-site room succeeds because the helper has its own phase: it visits $D$ on the first return but not on the second.}
-The Lean proof derives these routes by reasoning about actual local steps. It proves that the helper's return must exist, rather than assuming its path. Two independent finite searches also checked all $9^7=4{,}782{,}969$ ways to connect the seven free outlets when there is just one phase lever, with zero successful wirings. This corroborates the proof; it is not the proof.
+These routes are forced even if extra material sorters are available. We have not assumed what the helper does. It may visit both $D$ and $P$ repeatedly, so it may change phase as well as data. The next page shows why this freedom cannot save the single-phase design.
 
-Could extra sorters replace all phase levers? No. Without a phase lever the control's final route from a barrel release is entirely stateless. Run that route immediately after the first release while the helper waits. The control exits before the write. Thus at least one phase lever is needed however many sorters we use. Since three sorters are necessary and three plus one phase fails, seven sites are minimal in the direct-read architecture. A different seven-site design with four sorters and one phase lever is not excluded. Nor does the proof cover coupled components, different read ports, several barrels or restricted timing. We count computational sites, not the total number of stock track pieces or the physical space required. The commercial realization still requires experiment.
+\topic{12 / Race}{The helper can undo the completed write}
+From both marbles at $B$ with phase zero, release them. Run control to completion first. It passes $P$, sets phase one, and waits at $B$. Now run the helper alone back to $B$. It must return, for otherwise there would be an infinite legal contact sequence. Call its effect $(z,p)=F(x)$: starting with data $x$ and phase one, it returns with data $z$ and phase $p$. This records a real route, not a new component.
+
+If $p=0$, release again and repeat the round. If $p=1$, stop immediately before the next release. The iteration must finish, and its final data must be $1-x$: allowing the control to leave on that next release has no further effect on $D$. Call the resulting data $M(x)=1-x$.
+
+Now start at the final release of that run, when the data is $1-x$ and the phase is one. Let the helper move first. The helper can follow the very same contacts that it would have made in a normal round starting from that opposite data bit. It sees the same phase and data, regardless of whether the control waits at the barrel or the discharge. When it finishes, phase zero lets the control return and restore phase one; phase one lets the control exit. Repeat. The final data is therefore $M(1-x)=x$, exactly the wrong bit.
+
+\begin{center}
+\includegraphics[width=\linewidth]{phase-replay.pdf}
+\end{center}
+\boxnote{\textbf{Seven sites, with separate lower bounds.} Three sorters and two phase levers are both necessary in the direct-read architecture, besides $B$ and $D$. Adding more stateless sorters cannot replace the helper's own phase lever. Both bounds are achieved by our room.}
+
+This is a proof for all stateless sorter wirings, with fixed phase initialization, one barrel, one helper, and no control contact with $D$. It does not exclude other physical mechanisms that change these assumptions. The Lean proofs derive the control routes, prove that the solo helper return exists, and pair finite actual contact paths.
 
 \topic{13 / Reuse}{A call can finish before all motion stops}
 The control might reach through before the helper reaches its home barrel. We must not forget its unfinished work. The proof admits three idle-return stages at the first control exit: the helper is at sorter $X$, at phase lever $H$, or already in barrel $B$. In the first two cases $H$ still owes one right turn. At a checkpoint, $C$ is restored; if the helper is home, $H$ is restored too. The projected data bit has already changed exactly once.
@@ -441,6 +446,8 @@ The fixed launch is at cell zero, port 13. The checked decoder reads the final s
 
 For example, the archived discrete replay uses a common 393-cell strip for tag-program identity and negation on each of the two inputs. Input 0 produces 0 for identity and 1 for negation, using 38,885,644 and 47,067,708 room calls respectively. The other two rows return 1 and 0 on input 1. These counts describe the model, not practical clock speeds or a constructed physical interpreter.
 \topic{20 / Context}{What was known, what is different}
+\textbf{Libbey (1961).} A two-inlet four-output rocker sets a shared bit to zero or one according to the inlet, reporting the old bit. Its ideal law is already a universal gadget basis via Ani et al.; it is not the single-mouth lever of our construction.
+
 \textbf{Bickford (2014).} A circulating marble can compute when switches are mechanically coupled. His G4G11 construction establishes a polynomial-space simulation; he explicitly asks whether using two or more marbles could simplify it. Our local room uses one global control and $m$ private helpers per room, not just two marbles in the whole machine. Bickford's original proof is not a proved unbounded fixed interpreter of Marble Rush.
 
 \textbf{Turing Tumble (Pitt, 2023).} An extended board and unlimited components simulate a Turing machine. In that toy, geared bits transfer retained state mechanically and a trigger releases fresh raised marbles. UMC's travelling control is recirculated, while resident helpers implement local synchronization. Both depend on energy and extensible memory; they differ in the physical carrier and feedback.
@@ -491,7 +498,7 @@ A repeatable stock room and an actual tiling scheme with transport are still mis
 
 \textbf{7.} For a direct compiled instruction in state 2, the old bit is one and the desired value is one. How many calls? \emph{Answer:} $60+40\cdot2=140$. The read changed the bit to zero; a correction restores it.
 
-\textbf{8.} Why does a single phase lever fail in the six-site direct-read room? \emph{Answer:} The helper must perform the same non-phase trip on both meetings. Its effect must complement either old bit, so a helper-first second release reverses the write.
+\textbf{8.} Why does a single phase lever fail even with extra stateless sorters? \emph{Answer:} The solo helper-return iteration complements either old bit. Replaying the opposite-bit iteration helper-first at the last release complements it again.
 
 \textbf{9.} If a finite strip runs out of memory before the source halts, has the source halted? \emph{Answer:} No. The exhausted strip is a different outcome. Every finite prefix fits some extension; a fixed finite strip cannot guarantee unlimited capacity.
 \topic{23 / Sources}{How to reproduce the argument}
@@ -500,7 +507,7 @@ The proof and its supporting experiments are in the \repo. Start at \texttt{rese
 \begin{tabularx}{\linewidth}{p{45mm}X}\toprule
 Module & Mathematical role\\\midrule
 \texttt{Balance.lean}, \texttt{Counter.lean} & Fixed departure obstruction and two-way ripple\\
-\texttt{PhaseRace.lean}, \texttt{PhaseRoutes.lean}, \texttt{ControlPhase.lean} & Structural phase obstruction and arbitrary-sorter minimum\\
+\texttt{OnePhaseReplay.lean}, \texttt{OnePhaseRoutes.lean} & Arbitrary-sorter phase obstruction and separate component lower bounds\\
 \texttt{OneBarrel.lean} & First exits, meetings, itinerary, reuse and debt\\
 \texttt{Load.lean}, \texttt{SelectorFlow.lean} & Exact load condition and all-order selection\\
 \texttt{Flag.lean}, \texttt{Dispatch.lean}, \texttt{Design.lean}& Literal return flag and instruction steps\\
@@ -508,7 +515,7 @@ Module & Mathematical role\\\midrule
 \texttt{OneBarrelBatch.lean}, \texttt{OneBarrelCapacity.lean}& Refinement to the room model and finite strip capacity\\\bottomrule
 \end{tabularx}
 
-\textbf{Selected primary sources.} N. Bickford, \href{https://nbickford.wordpress.com/2014/03/25/images-from-marble-runs-and-turing-machines/}{Marble Runs and Turing Machines}, G4G11 (2014). L. Pitt, \href{https://arxiv.org/abs/2110.09343}{Turing Tumble is Turing-Complete}, TCS 948 (2023). H. Ani et al., \href{https://erikdemaine.org/papers/GadgetsIO_TCS/}{Trains, Games, and Complexity}, TCS 969 (2023). J. Dohrau et al., \href{https://arxiv.org/abs/1605.03546}{ARRIVAL} (2017). B. Bond and L. Levine, \href{https://arxiv.org/abs/1309.3445}{Abelian Networks I} (2016). J. Cocke and M. Minsky, \href{https://research.ibm.com/publications/universality-of-tag-systems-with-p-2}{Universality of Tag Systems with P=2} (1964). M. Minsky, \emph{Computation: Finite and Infinite Machines} (1967), \S14.8.1. A. Alhazov et al., \href{https://doi.org/10.1007/978-3-031-81202-6_5}{Universality of Turing Tumble of Finite Size} (2025). P. Patra, \href{https://www.seedsnet.org/darshan/TechPubs/DarshanPatraDissertation.pdf}{PhD thesis, Ch.~7} (1995). J. Lee et al., \href{https://www.oldcitypublishing.com/wp-content/uploads/2016/11/IJUCv12n5-6p341-362Lee.pdf}{Brownian Circuits: Designs} (2016).
+\textbf{Selected primary sources.} M. A. Libbey, \href{https://patents.google.com/patent/US3006082A/en}{US 3,006,082} (1961), Fig.~12. N. Bickford, \href{https://nbickford.wordpress.com/2014/03/25/images-from-marble-runs-and-turing-machines/}{Marble Runs and Turing Machines}, G4G11 (2014). L. Pitt, \href{https://arxiv.org/abs/2110.09343}{Turing Tumble is Turing-Complete}, TCS 948 (2023). H. Ani et al., \href{https://erikdemaine.org/papers/GadgetsIO_TCS/}{Trains, Games, and Complexity}, TCS 969 (2023). J. Dohrau et al., \href{https://arxiv.org/abs/1605.03546}{ARRIVAL} (2017). B. Bond and L. Levine, \href{https://arxiv.org/abs/1309.3445}{Abelian Networks I} (2016). J. Cocke and M. Minsky, \href{https://research.ibm.com/publications/universality-of-tag-systems-with-p-2}{Universality of Tag Systems with P=2} (1964). M. Minsky, \emph{Computation: Finite and Infinite Machines} (1967), \S14.8.1. A. Alhazov et al., \href{https://doi.org/10.1007/978-3-031-81202-6_5}{Universality of Turing Tumble of Finite Size} (2025). P. Patra, \href{https://www.seedsnet.org/darshan/TechPubs/DarshanPatraDissertation.pdf}{PhD thesis, Ch.~7} (1995). J. Lee et al., \href{https://www.oldcitypublishing.com/wp-content/uploads/2016/11/IJUCv12n5-6p341-362Lee.pdf}{Brownian Circuits: Designs} (2016).
 
 \textbf{Manufacturer sources.} \href{https://www.vtechtoys.com/assets/images/default/brands/marblerush/529600_web_manual_build-1_level-1.pdf}{Tip \& Swirl 5296, p. 4} (M-18); \href{https://www.vtech-jouets.com/marblerush/dino-adventure-magnetic-set}{Dino Adventure FAQ}; set 5716 configuration 6, pp. 13 and 15, archived with hashes in UMC's relay README (M-56). These establish suggested parts, not the required reliable compound behavior.
 \end{document}

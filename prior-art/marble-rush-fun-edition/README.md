@@ -26,3 +26,16 @@ universality, and Brownian circuit impossibility and recovery. No material
 sorting, rendezvous or fixed universal interpreter priority claim. This review
 copy withholds the direct repository URL, not an assertion that it is fully
 anonymous. No actual FUN review or submission.
+
+## Revision 4 (24 Dec 2026)
+The count is now **component-wise**: arbitrary stateless sorter routing does
+not allow one phase lever, even when the helper may visit it and when the
+data lever's outlets are unrestricted (control cannot visit the data lever
+during through). The direct-read restriction remains required for the
+three-sorter result. The new generic proof `OnePhaseRoutes.lean` and
+`OnePhaseReplay.lean` uses actual local contacts and finite path pairing,
+with both fixed initial phase labels. See REVIEW-R4.md and new
+`figures/phase-replay.pdf`. The 1961 Libbey rocker and 1968 Divilbiss tipping
+counter are now acknowledged, along with exact respective distinctions from
+the target switch and shared-memory protocol. The earlier editions remain
+in Git history.

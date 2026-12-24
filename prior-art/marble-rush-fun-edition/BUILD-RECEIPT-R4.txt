@@ -1,0 +1,25 @@
+Title:           Can Marble Rush Compute Anything?Two Meetings at a Barrel
+Subject:         LIPIcs, Vol., ; Copyright (C) Anonymous author(s) licensed under Creative Commons License CC-BY 4.0
+Keywords:        Marble runs, mechanical computing, shared memory, Turing universality, abelian networks
+Author:          Anonymous author(s)
+Creator:         LaTeX with lipics-v2021.cls
+Producer:        pdfTeX-1.40.26
+CreationDate:    Thu Dec 24 10:26:47 2026 -03
+ModDate:         Thu Dec 24 10:26:47 2026 -03
+Custom Metadata: yes
+Metadata Stream: no
+Tagged:          no
+UserProperties:  no
+Suspects:        no
+Form:            none
+JavaScript:      no
+Pages:           19
+Encrypted:       no
+Page size:       595.276 x 841.89 pts (A4)
+Page rot:        0
+File size:       443331 bytes
+Optimized:       no
+PDF version:     1.7
+Full one-barrel/check.sh exit 0; OnePhaseReplay and OnePhaseRoutes compile with warnings as errors, no sorry/admit or custom axioms. Stronger arbitrary-sorter obstruction uses only propext, Classical.choice, Quot.sound.
+Independent macro check: 16 return maps, 8 terminate on both inputs, one complements both inputs, zero pass reverse replay.
+FUN and student all pages rendered and visually checked. No overfull boxes or undefined references. Review draft uses anonymous artifact citation.

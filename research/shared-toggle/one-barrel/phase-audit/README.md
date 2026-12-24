@@ -164,3 +164,15 @@ bound and one-phase result, any six-site direct-read room is impossible.
 A seven-site alternative with four sorters and one phase lever is not yet
 excluded. The stock-kit geometry and the restriction to one barrel with
 direct-read D outlets remain unchanged. Check.sh verifies the new declarations.
+
+## Stronger result (24 Dec): no one-phase room with any number of sorters
+
+The earlier argument did not cover a helper that revisits a shared phase lever
+through additional material sorters. This gap is now closed by
+[onephase-audit/README.md](../onephase-audit/README.md) and the generic
+`OnePhaseRoutes.arbitrarySortersAnyPhaseImpossible`. Even arbitrary stateless
+sorter wiring with only the two reachable levers D/P cannot meet the through
+contract. This theorem does not require direct-read D outlets; the distinct
+three-sorter lower bound still does. Their combination is a component-wise
+minimum over the specified direct-read architecture. The previously checked
+finite enumeration is unchanged and remains a special-case corroboration.
