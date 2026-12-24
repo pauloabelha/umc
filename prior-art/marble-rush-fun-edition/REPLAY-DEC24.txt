@@ -1,0 +1,23 @@
+Lean and Python agree on 560 histories from 12 starts (20 S, 540 T). Longest path uses 14 events.
+Every causal itinerary and exact first-exit cost agrees.
+All 6 checkpoints are reachable and closed under S and T. 442,981,040 four-call histories restore the data bit.
+control alone tips barrel   BB000 → XX000 → CX000 → BX010 → XX010 → CX010 → 2X000
+control misses X pickup   BB000 → XX000 → HX000 → DX001 → LX101 → 0X101
+helper escapes left   BB000 → XX000 → XH000 → XD001 → XL101 → X0101
+helper escapes right   BB100 → XX100 → XH100 → XD101 → XR001 → X1001
+helper bypasses D   BB000 → XX000 → CX000 → BX010 → BH010 → BB011 → XX011 → CX011 → 2X001
+ m  checkpoints   states    edges  longest  early fault
+ 1            8      120      162       19            8
+ 2           24      344      598       31           11
+ 3           74     1010     2098       49           16
+ 4          116     1572     3556       55           18
+ 5          374     4942    12660       85           27
+ 6          566     7454    20466       91           29
+ 7          734     9654    27178       97           31
+ 8         1020    13388    39476      103           33
+ 9         3500    45644   146018      157           50
+10         4914    64042   213496      163           52
+11         6168    80360   272588      169           54
+12         8284   107884   377846      175           56
+All legal orders pass. Last column gives events to a wrong through exit
+when the barrel tips with the control and one helper too few.
