@@ -64,3 +64,7 @@ custom prototype geometry, not a certified retail VTech assembly.
 The historical receipt covers four starts × two rates. The new replay
 receipts are kept separately, with a full test command:
 `node research/vtech/lab/test-counter.mjs`.
+All four new intact runs passed eight increments at 960 Hz (32 total);
+all four matched return-floor cuts fell after one increment. Full new
+compressed receipt and summary are pinned below. Browser reproduced
+the intact 00 and cut 00 cases, with no page errors.

@@ -22,5 +22,45 @@
     "verdict": "pass",
     "time": 177.32291666666666,
     "count": 8
+  },
+  {
+    "a": 1,
+    "b": 1,
+    "cut": false,
+    "verdict": "pass",
+    "time": 178.29895833333333,
+    "count": 8
+  },
+  {
+    "a": 0,
+    "b": 0,
+    "cut": true,
+    "verdict": "fail",
+    "time": 20.589583333333334,
+    "count": 1
+  },
+  {
+    "a": 0,
+    "b": 1,
+    "cut": true,
+    "verdict": "fail",
+    "time": 20.589583333333334,
+    "count": 1
+  },
+  {
+    "a": 1,
+    "b": 0,
+    "cut": true,
+    "verdict": "fail",
+    "time": 22.58020833333333,
+    "count": 1
+  },
+  {
+    "a": 1,
+    "b": 1,
+    "cut": true,
+    "verdict": "fail",
+    "time": 25.583333333333332,
+    "count": 1
   }
 ]
