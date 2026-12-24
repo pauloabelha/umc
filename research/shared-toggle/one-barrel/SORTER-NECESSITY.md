@@ -91,3 +91,43 @@ The original native proof establishes the stronger bounded successful
 completion and repeated calls. Running `check.sh` checks both lower
 bound and correspondence alongside native replay and compiler examples.
 No physics backend or geometric qualification is altered.
+
+## A sharper statement: material-neutral components do not count
+
+[FirstDiscriminator.lean](FirstDiscriminator.lean) sharpens the symmetry
+argument without assuming that every part named a sorter separates its
+materials. A sorter with equal control and helper destinations is just
+another neutral event. The neutral relation therefore includes barrel
+release, both lever contacts, and both contacts of any equal-outlet sorter.
+
+The first non-neutral event of any finite prefix must be a sorter contact
+whose two destinations differ. If there is no such event, the entire
+prefix can be exchanged, and T safety precludes the helper ever visiting D.
+A first effective discriminator must therefore exist. More strongly, it
+is accessible to **either** marble along a neutral prefix. This is an
+explicit witness from the reachability relation, not an assumption that a
+named part is doing useful work. Its control outlet cannot be either
+direct read exit, which proves the stronger three-sorter bound; no
+finiteness or bound on the number of neutral components is needed.
+
+There is a further causality constraint. Before the first effective
+discrimination, the data bit is unchanged: a neutral control D arrival
+violates safety directly, and a neutral helper D arrival violates it
+after exchanging the history. If all control terminals are required to
+show the changed bit (a stronger explicit contract than the earlier
+safety condition), the first discriminator cannot route control directly
+to **any** terminal, even the nominal T exit. The sorter does not change
+the data bit. The helper's destination must also remain internal, by
+the no-loss condition. Thus this first effective discriminator is an
+internal separation of the two control histories, not a terminal output
+decoder. In the incumbent the shared release places both marbles at X,
+and X's two arms lead to the separate C/H levers.
+
+Kernel-checked declarations: `neutral_swap`, `neutral_or_first`,
+`first_control`, `first_helper`, `requires_first`,
+`three_sorters_effective`, `neutral_data_unchanged`,
+`first_control_internal`, `first_helper_internal`, `incumbent_first`.
+The stronger internal-control result explicitly assumes `TerminalWrite`;
+it is not claimed merely from `Safe`. All statements use the prior
+relational model and its checked native correspondence. No claim about
+physical separation, number of phase levers, or global minimum follows.
