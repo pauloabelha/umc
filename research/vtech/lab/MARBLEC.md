@@ -82,3 +82,31 @@ the latter skip advances the declared virtual route, not a physics claim.
 Unmodeled switch/merge interiors are explicit boundary gaps. No fake
 local geometry or physical collision. Both 390px and 1440px tests pass
 the cell increment/gating controls.
+
+### Explicit hardware and assembly budgets
+
+The workbench now selects 2, 4, 8 or 16 ROM words before compiling, with
+four data bits in each case. Selecting another size resets the machine
+and invalidates any older assembly; changing the program never changes
+the fixed wiring for that size. Failed compilation leaves execution and
+export disabled, rather than showing a stale circuit as a successful load.
+
+| ROM words | Ideal S/L sites | Passive mergers | Routed connections | Centreline extent in cells (x, y, z) |
+|---:|---:|---:|---:|---:|
+| 2 | 224 | 223 | 896 | 8,968 × 13,405 × 3,585 |
+| 4 | 400 | 399 | 1,600 | 16,008 × 23,869 × 6,401 |
+| 8 | 944 | 943 | 3,776 | 37,768 × 56,317 × 15,105 |
+| 16 | 2,800 | 2,799 | 11,200 | 112,008 × 167,293 × 44,801 |
+
+These are **conditional centreline envelopes**, intentionally unoptimized,
+not tray or stock-part bills of materials. The 2-word CPU is the smallest
+target for physical realization; even it needs substantial placement and
+routing optimization. The board box is entered in integer cells.
+Passing that box check establishes only centreline extent, not clearance
+or actual stock fit. Physical execution remains blocked for every size.
+
+The browser test `test-capacity-ui.mjs` checks four selected hardware
+sizes, compile rejection, stable wire fingerprint across two programs,
+actual local switch execution, independent board extent and the persistent
+physical gate at both 390px and 1440px. The original pane and cell-clock
+browser tests also pass. No hidden fallback to ideal execution.

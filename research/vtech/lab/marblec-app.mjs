@@ -3,15 +3,39 @@ import {assemble,encodeProgram,wordView,OP,format} from './assemblyc.mjs';
 import {makeCPU,loadCPUImage,BitCPU,HALT} from './bit-cpu.mjs';
 import {LatticeIndex,drawTop} from './top-lattice.mjs';
 import {lowerToLattice} from './vtech-layout.mjs';
-const $=id=>document.getElementById(id),cpu=makeCPU({slots:16}),hardware=cpu.initial.length;
+const $=id=>document.getElementById(id);
+let cpu,hardware,hardwareGeneration=0,compileStatus='No image loaded';
 let compilation,m,playing=false,history=[],stable=null,program=null,loadedData=0,lastEvent=null,plan=null,routeMap=null,latticeIndex=null,transfer=null,pending=false,cellMode=false,seen=new Set(),variables={};
 const windowTiles=Array.from({length:64},()=>{const t=document.createElement('span');$('site-window').append(t);return t;});
-const fieldLabel=format(cpu).map(([f,w])=>f+' '+w+'b').join(' · ');
-$('rom-format').textContent=fieldLabel+' · display MSB first per field; stored LSB first';
-crypto.subtle?.digest('SHA-256',new Uint8Array(cpu.wire.buffer)).then(buf=>{$('fingerprint').textContent='Fixed wire SHA-256: '+Array.from(new Uint8Array(buf),v=>v.toString(16).padStart(2,'0')).join('');}).catch(()=>{});
-function load(p,data,vars){const rom=encodeProgram(cpu,p),bits=loadCPUImage(cpu,rom,data);m=new BitCPU(cpu,bits);program=p;loadedData=data;variables=vars;playing=false;history=[];lastEvent=null;transfer=null;pending=false;seen.clear();stable=m.observe();$('rom-bits').replaceChildren(...p.map((w,i)=>{const d=document.createElement('div');d.textContent=String(i).padStart(2,'0')+'  '+wordView(cpu,w)+'  '+Object.keys(OP)[w.op];return d}));$('error').textContent='';render();}
-function compile(){try{const c=compileMarbleC($('source').value,cpu);compilation=c;$('asm').value=c.assembly;$('initial-data').value=c.initialData;$('allocation').textContent=c.allocatedBits+'/4 RAM bits · '+c.words+'/16 ROM words · compiled MarbleC';load(c.program,c.initialData,c.variables);}catch(e){playing=false;$('error').textContent=e.message;}}
-function loadMarbly(){try{const p=assemble(cpu,$('asm').value),data=Number($('initial-data').value);$('allocation').textContent='Marbly source loaded directly · '+cpu.slots+' ROM slots';load(p,data,{});}catch(e){playing=false;$('error').textContent=e.message;}}
+function capacityGates(){
+ const g=$('capacity-gates'),rows=[['Source / ROM',compileStatus],['Ideal CPU',hardware.toLocaleString()+' fixed S/L sites'],['Board fit',plan?boardFit():'Not checked'],['Physical execution','Blocked: stock shared-switch and transport contracts unqualified']];
+ g.replaceChildren(...rows.map(([k,v])=>{const d=document.createElement('div'),a=document.createElement('span'),b=document.createElement('b');a.textContent=k;b.textContent=v;d.append(a,b);return d;}));
+}
+function boardFit(){
+ const box=['x','y','z'].map(k=>Number($('board-'+k).value));if(!box.every(x=>Number.isSafeInteger(x)&&x>0))return 'Enter positive integer cells';
+ if(!plan)return 'Not checked';return plan.stats.bounds.every((n,i)=>n<=box[i])?'Centreline fits; clearance unverified':'Centreline exceeds selected box';
+}
+function updateBoard(){ $('board-fit').textContent=plan?boardFit():'Generate a layout to check centreline fit.';capacityGates();}
+function controls(enabled){for(const id of ['run','step','insn','layout','cell-mode'])$(id).disabled=!enabled;}
+function clearExecution(){
+ playing=false;m=null;compilation=null;program=null;plan=null;routeMap=null;latticeIndex=null;transfer=null;pending=false;cellMode=false;seen.clear();history=[];lastEvent=null;stable=null;variables={};
+ for(const id of ['metrics','bits','vars','cursor','boundary','trace','rom-bits','route-view'])$(id).replaceChildren();
+ for(const id of ['cell-step','finish-transfer','cell-seek','download-plan'])$(id).disabled=true;
+ $('cell-mode').checked=false;$('top-canvas').getContext('2d').clearRect(0,0,340,340);
+ $('physical-route').textContent='Run a switch crossing and generate the plan to inspect its route.';
+ $('cell-position').textContent='Generate the conditional plan and execute a crossing.';$('layout-stats').textContent='No layout loaded.';$('allocation').textContent='No image loaded.';controls(false);
+}
+function selectHardware(){
+ clearExecution();const generation=++hardwareGeneration;cpu=makeCPU({slots:Number($('hardware-slots').value)});hardware=cpu.initial.length;
+ $('hardware-scope').textContent='4 data bits · '+cpu.slots+' program words.';
+ $('rom-format').textContent=format(cpu).map(([f,w])=>f+' '+w+'b').join(' · ')+' · display MSB first per field; stored LSB first';
+ $('fingerprint').textContent='Fixed wire SHA-256: calculating…';
+ crypto.subtle?.digest('SHA-256',new Uint8Array(cpu.wire.buffer)).then(buf=>{if(generation===hardwareGeneration)$('fingerprint').textContent='Fixed wire SHA-256: '+Array.from(new Uint8Array(buf),v=>v.toString(16).padStart(2,'0')).join('');}).catch(()=>{});
+ compileStatus='No image loaded';updateBoard();
+}
+function load(p,data,vars){const rom=encodeProgram(cpu,p),bits=loadCPUImage(cpu,rom,data);m=new BitCPU(cpu,bits);program=p;loadedData=data;variables=vars;playing=false;history=[];lastEvent=null;transfer=null;pending=false;seen.clear();stable=m.observe();$('rom-bits').replaceChildren(...p.map((w,i)=>{const d=document.createElement('div');d.textContent=String(i).padStart(2,'0')+'  '+wordView(cpu,w)+'  '+Object.keys(OP)[w.op];return d}));$('error').textContent='';compileStatus='Fits selected ROM';controls(true);capacityGates();render();}
+function compile(){clearExecution();try{const c=compileMarbleC($('source').value,cpu);compilation=c;$('asm').value=c.assembly;$('initial-data').value=c.initialData;$('allocation').textContent=c.allocatedBits+'/4 RAM bits · '+c.words+'/'+cpu.slots+' ROM words · compiled MarbleC';load(c.program,c.initialData,c.variables);}catch(e){playing=false;compileStatus='Rejected: '+e.message;$('error').textContent=e.message;updateBoard();}}
+function loadMarbly(){clearExecution();try{const p=assemble(cpu,$('asm').value),data=Number($('initial-data').value);$('allocation').textContent='Marbly source loaded directly · '+cpu.slots+' ROM slots';load(p,data,{});}catch(e){playing=false;compileStatus='Rejected: '+e.message;$('error').textContent=e.message;updateBoard();}}
 function settleBoundary(){if(m.cursor===HALT||m.pcByEntry.has(m.cursor))stable=m.observe();if(m.cursor<0)playing=false;}
 function finishTransfer(){if(transfer){transfer.seek(transfer.total);pending=false;settleBoundary();}}
 function tick(){
@@ -38,11 +62,11 @@ function render(){if(!m)return;const at=!pending&&(m.cursor===HALT||m.pcByEntry.
  Array.from($('rom-bits').children).forEach((el,i)=>el.classList.toggle('selected',i===stable.pc));
  const current=m.cursor>=0?m.cursor>>1:lastEvent?.site??0,start=Math.min(Math.max(0,Math.floor(current/64)*64),hardware-64);windowTiles.forEach((el,j)=>{const i=start+j;el.className=(m.bits[i]?'one ':'')+(i===current?'active ':'')+(seen.has(i)?'visited':'');el.title=i+' '+cpu.names[i]+' · '+m.bits[i]});
  $('trace').replaceChildren(...history.map(x=>{const li=document.createElement('li');li.textContent=x;return li}));renderRoute();renderTop();}
- $('example').onchange=()=>{$('source').value=EXAMPLES[$('example').value];compile()};$('compile').onclick=compile;$('assemble').onclick=loadMarbly;$('run').onclick=()=>{if(m?.cursor>=0||pending)playing=!playing;};$('step').onclick=()=>{playing=false;tick();render();};$('insn').onclick=()=>{playing=false;let steps=0;if(pending)finishTransfer();do{tick();if(pending)finishTransfer();if(++steps>10000){$('error').textContent='No completed boundary within budget';break;}}while(m.cursor>=0&&!m.pcByEntry.has(m.cursor));render();};
-$('layout').onclick=()=>{try{playing=false;plan=lowerToLattice(cpu);routeMap=new Map(plan.routes.map(r=>[r.from,r]));latticeIndex=new LatticeIndex(plan);if(lastEvent)transfer=latticeIndex.transfer(lastEvent.site,lastEvent.out,lastEvent.next);const s=plan.stats;$('layout-stats').textContent=s.switchSites.toLocaleString()+' ideal switches · '+s.merges.toLocaleString()+' passive mergers · '+s.routedConnections.toLocaleString()+' connections. Centreline extent (x, y, z): '+s.bounds.map(v=>v.toLocaleString()).join(' × ')+' cells. This is a deliberately simple existence layout, not optimized or qualified. '+plan.unresolved.join(' · ');$('download-plan').disabled=false;renderRoute();renderTop();}catch(e){$('layout-stats').textContent=e.message;}};
+ $('example').onchange=()=>{$('source').value=EXAMPLES[$('example').value];compile()};$('compile').onclick=compile;$('assemble').onclick=loadMarbly;$('run').onclick=()=>{if(m?.cursor>=0||pending)playing=!playing;};$('step').onclick=()=>{playing=false;tick();render();};$('insn').onclick=()=>{playing=false;let steps=0;if(!m)return;if(pending)finishTransfer();do{tick();if(pending)finishTransfer();if(++steps>10000){$('error').textContent='No completed boundary within budget';break;}}while(m.cursor>=0&&!m.pcByEntry.has(m.cursor));render();};
+$('layout').onclick=()=>{try{playing=false;plan=lowerToLattice(cpu);routeMap=new Map(plan.routes.map(r=>[r.from,r]));latticeIndex=new LatticeIndex(plan);if(lastEvent)transfer=latticeIndex.transfer(lastEvent.site,lastEvent.out,lastEvent.next);const s=plan.stats;$('layout-stats').textContent=s.switchSites.toLocaleString()+' ideal switches · '+s.merges.toLocaleString()+' passive mergers · '+s.routedConnections.toLocaleString()+' connections. Centreline extent (x, y, z): '+s.bounds.map(v=>v.toLocaleString()).join(' × ')+' cells. This is a deliberately simple existence layout, not optimized or qualified. '+plan.unresolved.join(' · ');$('download-plan').disabled=false;updateBoard();renderRoute();renderTop();}catch(e){$('layout-stats').textContent=e.message;}};
 $('download-plan').onclick=()=>{if(!plan)return;const blob=new Blob([JSON.stringify({plan,initialSwitchBits:[...loadCPUImage(cpu,encodeProgram(cpu,program),loadedData)],entry:cpu.entries[0]},null,2)],{type:'application/json'});const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='umc-vtech-conditional-plan.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
  $('cell-mode').onchange=()=>{cellMode=$('cell-mode').checked;if(cellMode&&!plan){$('layout').click();cellMode=Boolean(plan);$('cell-mode').checked=cellMode;}if(!cellMode&&pending)finishTransfer();render();};
 $('cell-step').onclick=()=>{playing=false;if(transfer){if(!transfer.done){transfer.advance();if(pending&&transfer.done)finishTransfer();}else if(m.cursor>=0)tick();render();}};
 $('finish-transfer').onclick=()=>{playing=false;if(pending)finishTransfer();else transfer?.seek(transfer.total);render();};
 $('cell-seek').oninput=()=>{playing=false;if(transfer){const v=Number($('cell-seek').value);if(!pending||v>=transfer.offset){transfer.seek(v);if(pending&&transfer.done)finishTransfer();}render();}};
-$('source').value=EXAMPLES.increment;compile();let last=0;function frame(now){requestAnimationFrame(frame);if(!playing||now-last<40)return;last=now;for(let i=0;i<Number($('speed').value)&&(m.cursor>=0||pending);i++)tick();render();}requestAnimationFrame(frame);window.__marblec={cpu,get machine(){return m},get compilation(){return compilation},get plan(){return plan},get transfer(){return transfer},get pending(){return pending}};
+$('hardware-slots').onchange=()=>{selectHardware();compile();};for(const k of ['x','y','z'])$('board-'+k).oninput=updateBoard;selectHardware();$('source').value=EXAMPLES.increment;compile();let last=0;function frame(now){requestAnimationFrame(frame);if(!playing||now-last<40)return;last=now;for(let i=0;i<Number($('speed').value)&&(m.cursor>=0||pending);i++)tick();render();}requestAnimationFrame(frame);window.__marblec={get cpu(){return cpu},get machine(){return m},get compilation(){return compilation},get plan(){return plan},get transfer(){return transfer},get pending(){return pending}};
