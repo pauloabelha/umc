@@ -48,3 +48,19 @@ complete traces are reproducible outputs. `test-circuit-ui.mjs` drives the
 actual preview: positive capture, remove-track failure, three-lap loop, and
 two-bit carry, with mobile and desktop viewports. Set CHROMIUM_EXECUTABLE if
 using a system Chromium and LAB_URL if the server differs.
+
+### Bounded closed two-bit counter
+
+The circuit ladder now also exposes the independently archived
+[counter-eight fixture](../../shared-toggle/counter-eight/README.md).
+`counter-fixture.mjs` extracts the exact construction of the pinned tapered
+return replay (source SHA-256 embedded in the file); no collider, elevator,
+position, or launch is altered. `counter-run.mjs` runs it with the existing
+Rapier backend and observes actual exit apertures, rocker angles, collector
+words, incoming reader crossings and 250 ms holds. The browser rerun began at
+00 and completed all eight increments; removing the return floor produced a
+fall after one increment. Four powered lifts and the large collector are
+custom prototype geometry, not a certified retail VTech assembly.
+The historical receipt covers four starts × two rates. The new replay
+receipts are kept separately, with a full test command:
+`node research/vtech/lab/test-counter.mjs`.

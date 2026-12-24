@@ -2,6 +2,7 @@ import {makeExperiment,experimentScene} from '../../../src/simulator/catalog.js'
 import {createSession} from '../../../src/simulator/session.js';
 import {makeLogicExperiment} from '../../../src/logic/circuit.js';
 import {createLogicSession} from '../../../src/logic/session.js';
+import {createCounterLesson} from './counter-run.mjs';
 import {registerValue} from '../../../src/machine/increment-register.js';
 
 export const lessons=[
@@ -12,13 +13,14 @@ export const lessons=[
  ...['not','and','or','nand','xor','half-adder'].map(id=>({id,title:id==='half-adder'?'Half adder':id.toUpperCase(),desc:'Input positions are preset static routing pieces. This is a routing truth-table demonstration, not reusable shared memory.',kind:'route',laps:1})),
  {id:'two-bit-carry',title:'Two-bit carry',desc:'01 → 10 through a contact-driven ripple carry. Open circuit, not a continuously circulating counter.',kind:'assembly',laps:0},
  {id:'inc-register',title:'Increment register',desc:'0111 → 1000. Physical exit and all four rocker angles must agree.',kind:'assembly',laps:0},
- {id:'two-bit-counter',title:'Closed two-bit counter',desc:'Not qualified. A real return and collector are required.',kind:'blocked'},
+ {id:'two-bit-counter',title:'Closed two-bit counter',desc:'One marble, four powered lifts, passive collector and the pinned return ribbon. Eight increments and seven returns; nominal custom prototype, not stock.',kind:'counter'},
  {id:'decjz',title:'DECJZ · conditional decrement',desc:'Not qualified. Requires shared read/write and two correct continuations.',kind:'blocked'},
  {id:'universal',title:'Universal construction',desc:'Ideal universality proof exists; stock mechanical realization and extensible memory are not qualified.',kind:'blocked'}
 ];
 const expected=(id,a,b)=>({not:1-a,and:a&b,or:a|b,nand:1-(a&b),xor:a^b}[id]);
-export async function createLesson(id,{a=0,b=0}={}){
+export async function createLesson(id,{a=0,b=0,cut=false}={}){
  const spec=lessons.find(l=>l.id===id);if(!spec||spec.kind==='blocked')throw new Error('No qualified physical circuit for this lesson');
+ if(spec.kind==='counter')return createCounterLesson(spec,{a,b,cut});
  const exp=spec.kind==='route'?makeLogicExperiment({gate:id,a,b}):makeExperiment({component:id,bits:id==='two-bit-carry'?2:4,initialState:a?'right':'left'});
  const session=spec.kind==='route'?await createLogicSession(exp,'cpu'):await createSession(exp,'cpu');
  const logs=[], start=session.snapshot();let state=start, verdict='running',last=state.current.component,lastLap=0;

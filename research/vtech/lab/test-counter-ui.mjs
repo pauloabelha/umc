@@ -1,0 +1,16 @@
+import {chromium} from 'playwright';
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE,args:['--no-sandbox','--disable-dev-shm-usage']});
+const page=await browser.newPage({viewport:{width:390,height:844}});let errors=[];page.on('pageerror',e=>errors.push(e.message));
+await page.goto(process.env.LAB_URL||'http://127.0.0.1:4291/research/vtech/lab/circuits.html');
+await page.waitForFunction(()=>window.__curriculum?.run?.spec.id==='closed-loop');
+await page.locator('[data-id="two-bit-counter"]').click();
+await page.waitForFunction(()=>window.__curriculum?.run?.spec.id==='two-bit-counter');
+await page.waitForFunction(()=>window.__curriculum.run.state.current.laps>=1,{},{timeout:90000});
+await page.screenshot({path:'/tmp/counter-ui-390.png',fullPage:true});
+await page.waitForFunction(()=>window.__curriculum.run.verdict==='pass',{},{timeout:240000});
+await page.screenshot({path:'/tmp/counter-ui-final-390.png',fullPage:true});
+console.log('Counter live:',await page.locator('#status-value').innerText(),await page.locator('#laps').innerText(),errors);
+await page.locator('#cut').click();
+await page.waitForFunction(()=>window.__curriculum.run.verdict==='fail',{},{timeout:90000});
+console.log('Counter return cut:',await page.locator('#status-value').innerText(),await page.locator('#laps').innerText(),errors);
+if(errors.length)throw Error(errors.join('\n'));await browser.close();

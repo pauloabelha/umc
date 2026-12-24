@@ -1,0 +1,26 @@
+[
+  {
+    "a": 0,
+    "b": 0,
+    "cut": false,
+    "verdict": "pass",
+    "time": 179.70625,
+    "count": 8
+  },
+  {
+    "a": 0,
+    "b": 1,
+    "cut": false,
+    "verdict": "pass",
+    "time": 179.24166666666667,
+    "count": 8
+  },
+  {
+    "a": 1,
+    "b": 0,
+    "cut": false,
+    "verdict": "pass",
+    "time": 177.32291666666666,
+    "count": 8
+  }
+]

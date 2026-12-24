@@ -1,0 +1,2 @@
+Counter live: PASS 8 []
+Counter return cut: FAIL 1 []
