@@ -1,0 +1,21 @@
+{
+  "source": "https://www.vtechkids.com/assets/data/products/%7B177B35F1-9A16-8112-E063-0A7104678112%7D/manuals/571600_Constuction_Plans.pdf#page=3",
+  "image_sha256": "58898e8058df2a55e8ff7614a7e03f4a828ef0a2df4d0d27c643436119675951",
+  "source_frame_px": [724, 1024],
+  "crop_px_xyxy": [300,465,704,601],
+  "coordinate_method": "Manual annotation in source screenshot pixel coordinates, estimated +/-2 px per point; illustration not calibrated orthographic CAD. Rail and center annotations approximate.",
+  "points_px": {
+    "near_post_center_x": 389,
+    "far_post_center_x": 543,
+    "near_post_top_y": 495,
+    "far_post_top_y": 527,
+    "near_rail_underside": [420,513],
+    "far_rail_underside": [510,542],
+    "metal_marble_center": [494,550],
+    "metal_marble_visible_diameter": 28,
+    "gray_receiving_track_top_y": 540
+  },
+  "grid_evidence": "Page 21 step 3-14 places support axes at F7 and I7, three cells apart. The illustration on page 3 may use a different projection or setup; scale using that distance only as a candidate ratio.",
+  "derived_model": "normalize length to post span 3; strip begins at x=.604 and ends x=2.357, span 1.753; downward slope 29/90=.322; marble diameter 28*3/154=.545; far post top is .623 cell lower than near top. Rail underside projected below receiving track top by 2 px at far end, so a marble center tangent beneath strip must gain roughly one diameter in height to reach a center above that surface. Exact handoff path and geometry not visible.",
+  "unknowns": ["actual rail magnetic field end profile", "rail cross section and clearance", "incoming guide and release shape within B01/B02/B05", "T17 catch path", "real cell pitch and marble mass", "whether source diagram uses identical support heights as step 3-14"]
+}
