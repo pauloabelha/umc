@@ -110,3 +110,39 @@ sizes, compile rejection, stable wire fingerprint across two programs,
 actual local switch execution, independent board extent and the persistent
 physical gate at both 390px and 1440px. The original pane and cell-clock
 browser tests also pass. No hidden fallback to ideal execution.
+
+### Interactive game front page
+
+The VTech branch home opens the programmable game workbench. The visible
+128-word Marbly listing is the assembled output of the MarbleC game.
+Press **Compile Marbly → UMC** to assemble the labels and operands, load
+the actual fixed 32-bit/128-word shared-ALU CPU ROM, and build the maps.
+The same CPU topology executes all moves and reads only input latches set
+at the stopped boundary. Board evaluation and turn changes are performed
+by the ROM program, not by UI logic. An occupied square still reaches the
+CPU. Physical latch and switch contracts remain open.
+
+The first canvas shows all 165,760 retained switch sites, one indexed
+pixel per site. Sparse per-crossing writes and dirty-row uploads update
+its bit state; a separate amber overlay locates the next entrance. Zoom
+and follow are visual only. Single-step, one-second crossings, accelerated
+batches and one-instruction controls all call the same local transition.
+
+The second canvas is the **exact top projection of the conditional depth-lane
+layout**, not an invented picture of stock rails. The compact lowering
+implements the same port spacing, module order, merger tree and route IDs
+as `lowerToLattice`. Its 663,040 explicit routes require integer arrays
+proportional to route count rather than enumerating trillions of cells.
+A difference-array raster accumulates all projected segments; the amber
+overlay shows the last switch output's chain of fixed transport connections.
+The physical estimate is deliberately unoptimized (6,630,408 × 9,939,069 ×
+2,652,161 cells). This is a centreline construction, not a stock fit,
+physical path timing, or collision certificate.
+
+`node research/vtech/lab/test-compact-top.mjs` checks the compact plan
+against every route and merge chain of the 2-, 4- and 8-word full plans,
+then all individual output destinations on the game CPU. The root-entry
+browser test `test-game-workbench-ui.mjs` checks compile, map, one crossing,
+one instruction, speed changes, invalid moves, X win and reset at both
+390px and 1440px. Prior independent game receipt: 733 move requests,
+12,292 instruction boundaries and 8,227,660 primitive crossings.

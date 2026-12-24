@@ -1,0 +1,30 @@
+import assert from 'node:assert/strict';
+import {chromium} from 'playwright';
+const b=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE,args:['--no-sandbox','--disable-dev-shm-usage']});
+for(const width of [390,1440]){
+ const p=await b.newPage({viewport:{width,height:844}}),errors=[];p.on('pageerror',e=>errors.push(e.message));
+ await p.goto('http://127.0.0.1:4294/');
+ await p.waitForURL('**/game-workbench.html');
+ await p.locator('#compile-umc').waitFor();assert.equal(await p.locator('#game-board button').first().isDisabled(),true);
+ await p.locator('#compile-umc').click();await p.waitForFunction(()=>window.__gameWorkbench?.plan?.routeN===663040);
+ assert.equal(await p.locator('#game-asm > div').count(),128);
+ assert.equal(await p.evaluate(()=>window.__gameWorkbench.cpu.initial.length),165760);
+ await p.locator('#game-speed').selectOption('1');await p.locator('#game-board button').nth(0).click();
+ await p.waitForFunction(()=>window.__gameWorkbench.busy&&!window.__gameWorkbench.playing);
+ const before=await p.evaluate(()=>window.__gameWorkbench.machine.crossings);await p.locator('#game-step').click();assert.equal(await p.evaluate(()=>window.__gameWorkbench.machine.crossings),before+1);
+ assert.ok(await p.locator('#game-board button').nth(1).isDisabled());
+ await p.locator('#game-instruction').click();
+ assert.ok(await p.locator('#game-asm > div.active').count()===1);
+ await p.locator('#game-zoom').fill('8');await p.locator('#game-overview').click();
+ await p.locator('#game-speed').selectOption('2048');await p.locator('#game-pause').click();await p.waitForFunction(()=>!window.__gameWorkbench.busy);
+ assert.equal(await p.locator('#game-board button').nth(0).getAttribute('data-mark'),'X');
+ const play=async i=>{await p.locator('#game-board button').nth(i).click();await p.waitForFunction(()=>!window.__gameWorkbench.busy);};
+ await play(0);assert.match(await p.locator('#game-status').innerText(),/Occupied/);
+ await play(3);await play(1);await play(4);await play(2);assert.match(await p.locator('#game-status').innerText(),/X wins/);
+ assert.equal(await p.locator('#game-board button').nth(8).isDisabled(),true);
+ assert.equal(await p.evaluate(()=>window.__gameWorkbench.machine.cursor),-2);
+ await p.screenshot({path:'/tmp/game-workbench-'+width+'.png',fullPage:true});
+ await p.locator('#game-reset').click();assert.match(await p.locator('#game-status').innerText(),/X to move/);
+ assert.deepEqual(errors,[]);console.log(width,'PASS root→compile→fixed CPU→map→slow/fast→invalid→win→reset, 663040 routed connections');await p.close();
+}
+await b.close();
