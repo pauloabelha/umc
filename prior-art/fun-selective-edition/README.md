@@ -36,3 +36,11 @@ names, build audit and finite screen commands.
 The historical FUN 2026 20-page limit is respected even including
 references and appendices. Verify the chosen venue's current requirements,
 authorship, conflicts and disclosures before submission.
+
+**Erratum:** Theorem 4's general tagged witness condition is correct.
+For the concrete model studied here, the commentary immediately
+after it overstates the need for multiple witnesses per bad word.
+See `../label-cut/README.md` and the Lean theorem
+`PriorArt.WordEndpoint.representative_iff` for the corrected
+word-level criterion and stronger label-cut equivalence.
+This historical edition is retained rather than silently replaced.

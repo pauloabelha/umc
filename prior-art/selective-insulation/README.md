@@ -215,3 +215,17 @@ errors and found no scoped proof gap. The strongest limitation is that
 the reduction uses a single **growing** multi-state, multi-port primitive,
 not a fixed toy component. No claim of novelty or physical part
 optimality is appropriate before further review.
+
+## Erratum and stronger result (next revision)
+
+The abstract tagged-witness characterization is correct, but the
+commentary that one representative per bad word is insufficient
+was overly broad for the concrete circuit model. Because a
+surviving word's protected input-ending letters must be inert
+self-loops, deleting them yields another bad word whose witnesses
+all survive. `WordEndpoint.representative_iff` verifies that one
+arbitrary witness per bad word suffices **when all bad words are
+considered**; `quotient_endpoint_iff` checks the direct word criterion.
+The new `label-cut/README.md` records the stronger exact equivalence
+with directed label cut, the one-terminal/two-visit reverse
+construction, and the exact uniform/fixed-start gap family.

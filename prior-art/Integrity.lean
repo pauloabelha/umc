@@ -18,6 +18,9 @@ import BoundaryWrapper
 import SelectiveOperational
 import SelectiveHardness
 import SelectiveQuotientHardness
+import LabelCutQuotient
+import LabelCutGap
+import ReachableResidual
 import Progress
 import FiniteResidual
 import ExecutableHiding
@@ -170,4 +173,25 @@ run_cmd (checkDependencies ``PriorArt.OperationalQuotient.fixed_decorated_iff
 run_cmd (checkDependencies ``PriorArt.SelectiveQuotientHardness.quotient_iff_cover
   [``PriorArt.SelectiveHardness.sound_iff_cover, ``PriorArt.SelectiveHardnessNetwork.operational_run,
    ``PriorArt.OperationalQuotient.wrapped_quotient_iff])
+run_cmd (checkDependencies ``PriorArt.WordEndpoint.quotient_endpoint_iff
+  [``PriorArt.WordEndpoint.endpoint_iff, ``PriorArt.WordEndpoint.strip_survivor,
+   ``PriorArt.WordEndpoint.insert_idles, ``PriorArt.OperationalQuotient.wrapped_quotient_iff])
+run_cmd (checkDependencies ``PriorArt.WordEndpoint.representative_iff
+  [``PriorArt.WordEndpoint.endpoint_iff, ``PriorArt.SelectiveResidual.fixed_mask_iff,
+   ``PriorArt.WordEndpoint.tag_is_endpoint])
+run_cmd (checkDependencies ``PriorArt.LabelCutQuotient.quotient_iff_label_cut
+  [``PriorArt.LabelCutForward.safe_iff_label_cut, ``PriorArt.LabelCutForward.compression_iff,
+   ``PriorArt.OperationalQuotient.wrapped_quotient_iff])
+run_cmd (checkDependencies ``PriorArt.LabelCutNetwork.quotient_iff_cut
+  [``PriorArt.LabelCutNative.sound_iff_cut, ``PriorArt.LabelCutNetwork.operational_run,
+   ``PriorArt.OperationalQuotient.wrapped_quotient_iff])
+run_cmd (checkDependencies ``PriorArt.LabelCutGap.quotient_gap_realized
+  [``PriorArt.LabelCutNetwork.quotient_iff_cut, ``PriorArt.LabelCutNetwork.uniform_quotient_iff_target_colors,
+   ``PriorArt.LabelCutGap.masks_realize_gap])
+run_cmd (checkDependencies ``PriorArt.LabelCutQuotient.bounded_quotient_counterexample
+  [``PriorArt.LabelCutForward.bounded_bad_witness, ``PriorArt.LabelCutForward.compression_expands,
+   ``PriorArt.LabelCutQuotient.quotient_iff_label_cut])
+run_cmd (checkDependencies ``PriorArt.ReachableResidual.safe_confined_iff
+  [``PriorArt.ReachableResidual.forced_necessary, ``PriorArt.ReachableResidual.confined_sufficient,
+   ``PriorArt.ReachableResidual.confinement_iff])
 end PriorArtIntegrity
