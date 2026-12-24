@@ -73,7 +73,42 @@ a lower bound for all possible marble computers or all sorter
 architectures. In particular it does not cover a sorter that also
 retains a phase bit, distinct-material barrel outlets, alternative
 read-port decoding, or systems with physical constraints on event
-order. The hand proof's new phase argument is not yet checked in Lean.
+order. The proof is now kernel-checked, independently of the enumeration:
+[PhaseRoutes.lean](../PhaseRoutes.lean), [PhaseRace.lean](../PhaseRace.lean).
+The exact top-level theorem is `MarbleRoom.PhaseRoutes.anyFixedPhaseImpossible`.
+It quantifies over every assignment of the seven free outlets and either
+data-independent initial phase. Safety excludes control at D, control
+exit 0/1 and helper exit. `TerminalWrite` requires the complemented bit
+at every control terminal. Accessibility of the reversed actual `Step`
+relation prohibits infinite schedules; the finite wiring closure and
+`liveProgress` ensure there is no live deadlock. The only allowed transitions
+are the joint release and local material-independent lever or material-sensitive
+sorter contacts in `SorterNecessity.lean`. There is no assumed helper path
+or fixed number of releases.
+
+## Lean proof map
+
+| Claim | Declaration |
+|---|---|
+| B can release only to X or P | `PhaseRoutes.dischargeCases` |
+| Termination forces the helper to contact D | `PhaseRoutes.helperVisits` |
+| X's control outlet is internal | `PhaseRoutes.xcInternal` |
+| Some phase outlet must be 2 | `PhaseRoutes.pExit` |
+| B releases to X, X sends control to P | `PhaseRoutes.dischargeX`, `PhaseRoutes.xcP` |
+| The two P outlets are B then exit 2 | `PhaseRoutes.phaseRoutes` |
+| These routes force the normalized network | `PhaseRoutes.forcedNetwork` |
+| Accessibility forces helper return and solo paths lift to actual Steps | `PhaseRace.mustReturnAux`, `PhaseRace.soloReplay` |
+| Helper's first return complements the data for either input | `PhaseRace.returnComplements` |
+| Opposite schedule after the second release undoes the write | `PhaseRace.normalizedPhaseImpossible` |
+| All seven-coordinate wirings excluded | `PhaseRoutes.sixSiteImpossible` |
+| Both fixed initial phase labels covered by a transition involution | `PhaseRoutes.anyFixedPhaseImpossible` |
+
+The phase relabeling theorem swaps P's two outlets and flips its retained bit
+without changing any other storage or position. It transports actual steps,
+finite traces and accessibility. The Lean proof is structural, not an
+evaluation of 4.78 million search results. Run `../check.sh` from this
+directory (with pinned Lean 4.24 on PATH); printed theorem dependencies
+are limited to the standard Lean axioms.
 
 ## Executable corroboration
 
