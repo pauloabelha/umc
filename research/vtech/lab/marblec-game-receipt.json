@@ -1,0 +1,14 @@
+{
+  "strategy": "shared-alu",
+  "scope": "ideal bit CPU; external input selector writes only four paired input latches at stopped boundary; no verified hardware",
+  "dataBits": 32,
+  "programWords": 128,
+  "source": "MarbleC",
+  "usedWords": 128,
+  "sites": 165760,
+  "wires": 497280,
+  "moveRequests": 733,
+  "checkedInstructionBoundaries": 12292,
+  "crossings": 8227660,
+  "maxCrossingsPerMove": 30610
+}

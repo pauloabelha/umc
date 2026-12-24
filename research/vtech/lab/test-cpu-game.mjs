@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import {makeCPU,assemble,loadCPU,BitCPU,HALT} from './bit-cpu.mjs';
 import {gameAssembly,INPUT,STATUS,TURN} from './cpu-tic-tac-toe.mjs';
-const strategy=process.argv[2]??'shared-decode';const cpu=makeCPU({dataBits:32,slots:128,strategy}),program=assemble(cpu,gameAssembly());
+import {compileMarbleGame} from './marblec-game.mjs';
+const strategy=process.argv[2]??'shared-decode';const cpu=makeCPU({dataBits:32,slots:128,strategy}),compiled=process.argv.includes('--marblec')?compileMarbleGame(cpu):null,program=compiled?compiled.program:assemble(cpu,gameAssembly());
 const init=loadCPU(cpu,program,0),lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
 let calls=0,crossings=0,max=0,boundaries=0;
 function value(m,i){return m.bits[cpu.copies['D'+i][0]];}
@@ -23,4 +24,4 @@ const fixed=[[0,0,3,1,4,2],[0,4,1,2,6,3,5,7,8],[0,1,3,4,8,7]];
 for(const moves of fixed){const m=new BitCPU(cpu,init),o=Array(9).fill('');let turn='X';for(const s of moves){const r=play(m,s,o,turn);if(r&&r!=='invalid')break;if(!r)turn=turn==='X'?'O':'X';}}
 let seed=41;const rand=n=>{seed=(1664525*seed+1013904223)>>>0;return seed%n;};
 for(let trial=0;trial<40;trial++){const m=new BitCPU(cpu,init),o=Array(9).fill('');let turn='X';for(let attempt=0;attempt<40;attempt++){const s=rand(9),r=play(m,s,o,turn);if(r&&r!=='invalid')break;if(!r)turn=turn==='X'?'O':'X';}}
-console.log(JSON.stringify({strategy,scope:'ideal bit CPU; external input selector writes only four paired input latches at stopped boundary; no verified hardware',dataBits:32,programWords:128,usedWords:gameAssembly().split('\n').length,sites:cpu.initial.length,wires:cpu.wire.length,moveRequests:calls,checkedInstructionBoundaries:boundaries,crossings,maxCrossingsPerMove:max},null,2));
+console.log(JSON.stringify({strategy,scope:'ideal bit CPU; external input selector writes only four paired input latches at stopped boundary; no verified hardware',dataBits:32,programWords:128,source:compiled?'MarbleC':'hand assembly',usedWords:compiled?.words??gameAssembly().split('\n').length,sites:cpu.initial.length,wires:cpu.wire.length,moveRequests:calls,checkedInstructionBoundaries:boundaries,crossings,maxCrossingsPerMove:max},null,2));

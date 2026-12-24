@@ -1,0 +1,2 @@
+390 PASS compiled increment and countdown, unchanged hardware, capacity rejection
+1440 PASS compiled increment and countdown, unchanged hardware, capacity rejection

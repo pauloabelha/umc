@@ -1,0 +1,360 @@
+increment 5 I0: TGL 0, I1, I2
+I1: HALT
+I2: TGL 1, I1, I3
+I3: TGL 2, I1, I4
+I4: TGL 3, I1, I1
+countdown 9 I0: TEST 0, I1, I5
+I1: TEST 1, I2, I5
+I2: TEST 2, I3, I5
+I3: TEST 3, I4, I5
+I4: HALT
+I5: TGL 0, I6, I0
+I6: TGL 1, I7, I0
+I7: TGL 2, I8, I0
+I8: TGL 3, I0, I0
+conditional 4 I0: TEST 0, I1, I2
+I1: HALT
+I2: TEST 1, I3, I1
+I3: TGL 1, I1, I1
+{
+  "cases": 816,
+  "examples": [
+    {
+      "name": "increment",
+      "d": 0,
+      "result": 1,
+      "crossings": 142,
+      "words": 5
+    },
+    {
+      "name": "increment",
+      "d": 1,
+      "result": 2,
+      "crossings": 292,
+      "words": 5
+    },
+    {
+      "name": "increment",
+      "d": 2,
+      "result": 3,
+      "crossings": 142,
+      "words": 5
+    },
+    {
+      "name": "increment",
+      "d": 3,
+      "result": 4,
+      "crossings": 454,
+      "words": 5
+    },
+    {
+      "name": "increment",
+      "d": 4,
+      "result": 5,
+      "crossings": 142,
+      "words": 5
+    },
+    {
+      "name": "increment",
+      "d": 5,
+      "result": 6,
+      "crossings": 292,
+      "words": 5
+    },
+    {
+      "name": "increment",
+      "d": 6,
+      "result": 7,
+      "crossings": 142,
+      "words": 5
+    },
+    {
+      "name": "increment",
+      "d": 7,
+      "result": 8,
+      "crossings": 628,
+      "words": 5
+    },
+    {
+      "name": "increment",
+      "d": 8,
+      "result": 9,
+      "crossings": 142,
+      "words": 5
+    },
+    {
+      "name": "increment",
+      "d": 9,
+      "result": 10,
+      "crossings": 292,
+      "words": 5
+    },
+    {
+      "name": "increment",
+      "d": 10,
+      "result": 11,
+      "crossings": 142,
+      "words": 5
+    },
+    {
+      "name": "increment",
+      "d": 11,
+      "result": 12,
+      "crossings": 454,
+      "words": 5
+    },
+    {
+      "name": "increment",
+      "d": 12,
+      "result": 13,
+      "crossings": 142,
+      "words": 5
+    },
+    {
+      "name": "increment",
+      "d": 13,
+      "result": 14,
+      "crossings": 292,
+      "words": 5
+    },
+    {
+      "name": "increment",
+      "d": 14,
+      "result": 15,
+      "crossings": 142,
+      "words": 5
+    },
+    {
+      "name": "increment",
+      "d": 15,
+      "result": 0,
+      "crossings": 628,
+      "words": 5
+    },
+    {
+      "name": "countdown",
+      "d": 0,
+      "result": 0,
+      "crossings": 568,
+      "words": 9
+    },
+    {
+      "name": "countdown",
+      "d": 1,
+      "result": 0,
+      "crossings": 874,
+      "words": 9
+    },
+    {
+      "name": "countdown",
+      "d": 2,
+      "result": 0,
+      "crossings": 1510,
+      "words": 9
+    },
+    {
+      "name": "countdown",
+      "d": 3,
+      "result": 0,
+      "crossings": 1816,
+      "words": 9
+    },
+    {
+      "name": "countdown",
+      "d": 4,
+      "result": 0,
+      "crossings": 2806,
+      "words": 9
+    },
+    {
+      "name": "countdown",
+      "d": 5,
+      "result": 0,
+      "crossings": 3112,
+      "words": 9
+    },
+    {
+      "name": "countdown",
+      "d": 6,
+      "result": 0,
+      "crossings": 3748,
+      "words": 9
+    },
+    {
+      "name": "countdown",
+      "d": 7,
+      "result": 0,
+      "crossings": 4054,
+      "words": 9
+    },
+    {
+      "name": "countdown",
+      "d": 8,
+      "result": 0,
+      "crossings": 5422,
+      "words": 9
+    },
+    {
+      "name": "countdown",
+      "d": 9,
+      "result": 0,
+      "crossings": 5728,
+      "words": 9
+    },
+    {
+      "name": "countdown",
+      "d": 10,
+      "result": 0,
+      "crossings": 6364,
+      "words": 9
+    },
+    {
+      "name": "countdown",
+      "d": 11,
+      "result": 0,
+      "crossings": 6670,
+      "words": 9
+    },
+    {
+      "name": "countdown",
+      "d": 12,
+      "result": 0,
+      "crossings": 7660,
+      "words": 9
+    },
+    {
+      "name": "countdown",
+      "d": 13,
+      "result": 0,
+      "crossings": 7966,
+      "words": 9
+    },
+    {
+      "name": "countdown",
+      "d": 14,
+      "result": 0,
+      "crossings": 8602,
+      "words": 9
+    },
+    {
+      "name": "countdown",
+      "d": 15,
+      "result": 0,
+      "crossings": 8908,
+      "words": 9
+    },
+    {
+      "name": "conditional",
+      "d": 0,
+      "result": 0,
+      "crossings": 136,
+      "words": 4
+    },
+    {
+      "name": "conditional",
+      "d": 1,
+      "result": 3,
+      "crossings": 442,
+      "words": 4
+    },
+    {
+      "name": "conditional",
+      "d": 2,
+      "result": 2,
+      "crossings": 136,
+      "words": 4
+    },
+    {
+      "name": "conditional",
+      "d": 3,
+      "result": 3,
+      "crossings": 280,
+      "words": 4
+    },
+    {
+      "name": "conditional",
+      "d": 4,
+      "result": 4,
+      "crossings": 136,
+      "words": 4
+    },
+    {
+      "name": "conditional",
+      "d": 5,
+      "result": 7,
+      "crossings": 442,
+      "words": 4
+    },
+    {
+      "name": "conditional",
+      "d": 6,
+      "result": 6,
+      "crossings": 136,
+      "words": 4
+    },
+    {
+      "name": "conditional",
+      "d": 7,
+      "result": 7,
+      "crossings": 280,
+      "words": 4
+    },
+    {
+      "name": "conditional",
+      "d": 8,
+      "result": 8,
+      "crossings": 136,
+      "words": 4
+    },
+    {
+      "name": "conditional",
+      "d": 9,
+      "result": 11,
+      "crossings": 442,
+      "words": 4
+    },
+    {
+      "name": "conditional",
+      "d": 10,
+      "result": 10,
+      "crossings": 136,
+      "words": 4
+    },
+    {
+      "name": "conditional",
+      "d": 11,
+      "result": 11,
+      "crossings": 280,
+      "words": 4
+    },
+    {
+      "name": "conditional",
+      "d": 12,
+      "result": 12,
+      "crossings": 136,
+      "words": 4
+    },
+    {
+      "name": "conditional",
+      "d": 13,
+      "result": 15,
+      "crossings": 442,
+      "words": 4
+    },
+    {
+      "name": "conditional",
+      "d": 14,
+      "result": 14,
+      "crossings": 136,
+      "words": 4
+    },
+    {
+      "name": "conditional",
+      "d": 15,
+      "result": 15,
+      "crossings": 280,
+      "words": 4
+    }
+  ],
+  "maxCrossings": 8908
+}
