@@ -146,3 +146,28 @@ browser test `test-game-workbench-ui.mjs` checks compile, map, one crossing,
 one instruction, speed changes, invalid moves, X win and reset at both
 390px and 1440px. Prior independent game receipt: 733 move requests,
 12,292 instruction boundaries and 8,227,660 primitive crossings.
+
+### Watching a connection without skipping computation
+
+The opening centre move of the compiled game needs 12,988 separate
+switch crossings; the repeated occupied-centre request needs 5,818.
+One crossing per second therefore takes over three hours for the opening.
+The workbench adds a short, compressed-time **Watch one connection** mode,
+with **Finish connection** and **Finish move**. Each watched crossing first
+executes the local switch exactly once, then gates the next primitive and
+the board checkpoint until its planned connection is finished. The
+projected cursor follows the exact seven integer-cell segments of each
+depth-lane route, with separate elevation readout and zoomed connection
+projection. At a merger the internal geometry is an unresolved boundary,
+not an interpolated fictitious path. Time compression is per segment,
+not physical simulation. Faster playback still executes every crossing;
+only rendering is sampled.
+
+The user tap sets the four input latches and starts the semantic token at
+PC 0; the HALT-to-next-launch path is an explicit host boundary, not a
+claimed physical recirculation. Browser tests compare complete retained-bit
+SHA-256, crossing counts and decoded checkpoint after watched/fast opening
+and occupied-square requests, including pause and no premature crossing.
+The compact segment reconstruction is checked against all full plans for
+2-, 4-, and 8-word machines. No change to game CPU, program or physical
+qualification.

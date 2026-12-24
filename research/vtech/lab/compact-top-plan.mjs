@@ -32,3 +32,29 @@ export function topDensity(plan,w,h){
  for(let i=0;i<w;i++){let s=0;for(let j=0;j<h;j++){s+=vertical[i*(h+1)+j];counts[j*w+i]+=s;}}
  return counts;
 }
+
+// Reconstruct the same seven integer-cell segments as lowerToLattice using
+// compact route IDs. A merge is an abstract local boundary: its unqualified
+// internal motion is NOT drawn as a rail.
+export function connectionSegments(plan,site,out){
+ const segments=[];
+ const H=plan.bounds[1]-1;
+ for(const route of plan.chain(site,out)){
+  const a=plan.srcX[route],b=plan.dstX[route],z=4*(route+1),high=H-z,mid=high-1,end=mid-Math.abs(b-a),low=z+4;
+  const pts=[[a,0,0],[a,H,0],[a,high,z],[a,mid,z],[b,end,z],[b,low,z],[b,4,0],[b,0,0]];
+  const kinds=['powered-up','descending-ramp','gravity-down','descending-ramp','gravity-down','descending-ramp','gravity-down'];
+  for(let i=0;i<kinds.length;i++){
+   const from=pts[i],to=pts[i+1],steps=Math.max(...from.map((v,j)=>Math.abs(v-to[j])));
+   if(steps)segments.push({route,kind:kinds[i],from,to,steps});
+  }
+ }
+ return segments;
+}
+// Uniform *visual* time per existing segment, not physical elapsed time.
+// The integer offset makes every displayed point a member of the actual
+// planned segment. Consecutive merge routes have an explicit boundary gap.
+export function connectionCursor(segments,progress){
+ if(!segments.length)throw Error('Empty connection');
+ const q=Math.max(0,Math.min(segments.length,progress*segments.length)),index=Math.min(segments.length-1,Math.floor(q)),s=segments[index],offset=q===segments.length?s.steps:Math.floor((q-index)*s.steps);
+ return {index,route:s.route,kind:s.kind,offset,steps:s.steps,cell:s.from.map((v,i)=>v+Math.sign(s.to[i]-v)*offset)};
+}
