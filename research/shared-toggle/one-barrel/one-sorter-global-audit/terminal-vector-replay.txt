@@ -1,0 +1,7 @@
+incumbent n=1: positive=1, negative=1, L1=2, budget=2
+incumbent n=2: positive=2, negative=2, L1=4, budget=4
+incumbent n=10: positive=10, negative=10, L1=20, budget=20
+incumbent n=100: positive=100, negative=100, L1=200, budget=200
+incumbent n=1000: positive=1000, negative=1000, L1=2000, budget=2000
+tight witness: signed output=[1, -1, -1, 1], positive=2, budget=2, individual maximum=1
+coalesced witness: identical outputs, effective budget=0
