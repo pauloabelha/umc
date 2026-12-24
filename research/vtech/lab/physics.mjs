@@ -4,7 +4,7 @@ export async function initPhysics(){await R.init();return R;}
 const v=(p)=>({x:p[0]*PITCH,y:p[1]*PITCH,z:p[2]*PITCH});
 function quat(yaw=0,roll=0){const a=yaw/2,b=roll/2;return{x:Math.sin(a)*Math.sin(b),y:Math.sin(a)*Math.cos(b),z:Math.cos(a)*Math.sin(b),w:Math.cos(a)*Math.cos(b)};}
 export const DT=1/960;
-export function createLab(kind,{restoringMass=3,maxTilt=1.72,outletDrop=0}={}){
+export function createLab(kind,{restoringMass=3,maxTilt=1.72,outletDrop=0,brokenTrack=false}={}){
  const world=new R.World({x:0,y:-GRAVITY,z:0});world.timestep=DT; const fixed=world.createRigidBody(R.RigidBodyDesc.fixed());
  const shapes=[], moving=[], balls=[], events=[],connections=[];let clock=0,paused=false, field=6,sigma=.30, body=null, pivot=null, strip=null;
  const add=(s,owner=fixed)=>{
@@ -18,7 +18,15 @@ export function createLab(kind,{restoringMass=3,maxTilt=1.72,outletDrop=0}={}){
  }
  function base(x,z,cols,rows){for(let i=0;i<cols;i++)for(let j=0;j<rows;j++)shapes.push({kind:'base',id:`P-01/${i}/${j}`,p:[x+i,0,z+j],color:kind==='m56'?'baseDark':'base',physical:false});}
  function connect(id,a,b){connections.push({id,a,b});}
- if(kind==='m56'){
+ if(kind==='track'){
+  // Two stock-inspired ramps with a connected integer-cell boundary; inferred geometry.
+  base(-3,-1,7,3);for(const [x,h] of [[-2,3],[0,2],[2,1]]) for(let y=0;y<h;y++)support(x,y+.5,0,'B-01',y%2?'orange':'blue');
+  addAll(channel('T-08 / ramp A',[[-3,3,0],[-2,2.75,0],[0,2,0]],{color:'red',width:.85,wall:.34}));
+  if(!brokenTrack)addAll(channel('T-08 / ramp B',[[0,2,0],[2,1.25,0],[3,1,0]],{color:'gray',width:.85,wall:.34}));
+  addAll(channel('M-07 / catch',[[3,1,0],[3.7,.9,0],[4.5,.9,0]],{color:'yellow',width:1.15,wall:.45}));
+  add(box('M-07 / end stop',[4.5,1.15,0],[.10,.55,1.15],'yellow'));
+  connect('Ramp A → ramp B',[0,2,0],brokenTrack?[0,0,0]:[0,2,0]);connect('Ramp B → receiver',[3,1,0],[3,1,0]);
+ }else if(kind==='m56'){
   // 5716 p3 normalized by post span. Rail start and end use the visible clear segment.
   const slope=29/90,norm=Math.hypot(1,slope),e=[1/norm,-slope/norm],up=[slope/norm,1/norm],span=90*3/154*norm;
   const origin=[-.88,3.05,0],p=(s,n,z=0)=>[origin[0]+e[0]*s+up[0]*n,origin[1]+e[1]*s+up[1]*n,z];
@@ -68,15 +76,17 @@ export function createLab(kind,{restoringMass=3,maxTilt=1.72,outletDrop=0}={}){
  function drop(material='ordinary',speed=.35,offset=0){
    if(balls.length>=24) return false;let pos,vel=[0,0,0];
    if(strip){pos=strip.p(.04,-RADIUS-.012,offset);vel=[speed*strip.e[0],speed*strip.e[1],0]}
-   else {pos=[-2.62,4.27,offset]}
+   else if(kind==='track'){pos=[-2.8,3.45,offset]}else {pos=[-2.62,4.27,offset]}
    if(balls.some(b=>{const p=b.body.translation();return Math.hypot(p.x-pos[0]*PITCH,p.y-pos[1]*PITCH,p.z-pos[2]*PITCH)<2*RADIUS*PITCH}))return false;
-   const b=world.createRigidBody(R.RigidBodyDesc.dynamic().setTranslation(...Object.values(v(pos))).setLinvel(...vel).setCcdEnabled(true));let m=.002*(material==='metal'?2:1);world.createCollider(R.ColliderDesc.ball(RADIUS*PITCH).setMass(m).setFriction(.10).setRestitution(.018),b);balls.push({body:b,material,m,seen:false,drop:false,far:false,nearCaught:false,out:false,escaped:false});events.push({t:clock,what:`${material} injected`});return true;
+   const b=world.createRigidBody(R.RigidBodyDesc.dynamic().setTranslation(...Object.values(v(pos))).setLinvel(...vel).setCcdEnabled(true));let m=.002*(material==='metal'?2:1);world.createCollider(R.ColliderDesc.ball(RADIUS*PITCH).setMass(m).setFriction(.10).setRestitution(.018),b);balls.push({body:b,material,m,start:clock,seen:false,drop:false,far:false,nearCaught:false,out:false,escaped:false});events.push({t:clock,what:`${material} injected`});return true;
  }
  function step(){
   if(paused)return;for(const b of balls){const p=b.body.translation();if(strip){const f={x:0,y:0,z:0};if(b.material==='metal'&&field){let sig=sigma*PITCH,C=field*b.m*GRAVITY*sig/strip.spots.length;for(const q of strip.spots){let dx=q[0]*PITCH-p.x,dy=q[1]*PITCH-p.y,dz=q[2]*PITCH-p.z,weight=C*Math.exp(-(dx*dx+dy*dy+dz*dz)/(2*sig*sig))/(sig*sig);f.x+=weight*dx;f.y+=weight*dy;f.z+=weight*dz;}}b.body.resetForces(true);b.body.addForce(f,true);}}
   world.step();clock+=DT;
   for(const b of balls){const q=b.body.translation(),p=[q.x/PITCH,q.y/PITCH,q.z/PITCH];if(strip){const x=p[0]-strip.origin[0],y=p[1]-strip.origin[1],s=x*strip.e[0]+y*strip.e[1],n=x*strip.up[0]+y*strip.up[1];if(!b.drop&&n< -RADIUS-.45){b.drop=true;events.push({t:clock,what:`${b.material}: departed strip`});}if(!b.far&&s>=strip.span){b.far=true;let vel=b.body.linvel();b.seen=!b.drop&&Math.abs(n+RADIUS)<.15&&Math.abs(p[2])<strip.width/2&&vel.x*strip.e[0]+vel.y*strip.e[1]>0;events.push({t:clock,what:`${b.material}: ${b.seen?'far envelope':'far plane only'}`});}}
+  else if(kind==='track'){if(!b.seen&&p[0]>0&&p[1]>1.95&&p[1]<2.6&&Math.abs(p[2])<.3){b.seen=true;events.push({t:clock,what:'Observed marble crossing ramp A exit plane'});}if(!b.out&&b.seen&&p[0]>3.25&&p[0]<4.45&&p[1]>.87+RADIUS-.05&&p[1]<1.65&&Math.abs(p[2])<.32&&Math.hypot(...Object.values(b.body.linvel()))<.04){b.settle=(b.settle??0)+DT;if(b.settle>=.30){b.out=true;events.push({t:clock,what:'PASS · marble captured and settled for 0.30 s in receiver'});}}else b.settle=0; if(!b.out&&!b.failure&&clock-(b.start??0)>4){b.failure=true;events.push({t:clock,what:'FAIL · receiver not reached and settled within 4 s'});}}
   else if(!b.out&&p[1]<1.0&&p[0]>1&&p[0]<4){b.out=true;events.push({t:clock,what:`${b.material}: below barrel, toward receiver`});}
+    if(kind!=='track'&&!b.failure&&clock-b.start>4){b.failure=true;events.push({t:clock,what:'NOT QUALIFIED · no verified complete stock traversal and receiver capture'});}
     if(!b.escaped&&(p[1]<-.6||Math.abs(p[0])>6||Math.abs(p[2])>4.5)){b.escaped=true;events.push({t:clock,what:`${b.material}: escaped test fixture`});}
   }
  }

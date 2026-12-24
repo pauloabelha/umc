@@ -1,0 +1,326 @@
+[
+  {
+    "brokenTrack": false,
+    "material": "ordinary",
+    "offset": -0.09,
+    "pass": true,
+    "position": {
+      "x": 0.16634632647037506,
+      "y": 0.046839337795972824,
+      "z": -0.010446957312524319
+    },
+    "events": [
+      {
+        "t": 0,
+        "what": "ordinary injected"
+      },
+      {
+        "t": 0.37083333333333235,
+        "what": "Observed marble crossing ramp A exit plane"
+      },
+      {
+        "t": 0.897916666666685,
+        "what": "PASS · marble captured and settled for 0.30 s in receiver"
+      }
+    ]
+  },
+  {
+    "brokenTrack": false,
+    "material": "ordinary",
+    "offset": 0,
+    "pass": true,
+    "position": {
+      "x": 0.16710543632507324,
+      "y": 0.0467345155775547,
+      "z": -3.843393381330884e-10
+    },
+    "events": [
+      {
+        "t": 0,
+        "what": "ordinary injected"
+      },
+      {
+        "t": 0.36562499999999903,
+        "what": "Observed marble crossing ramp A exit plane"
+      },
+      {
+        "t": 0.9010416666666852,
+        "what": "PASS · marble captured and settled for 0.30 s in receiver"
+      }
+    ]
+  },
+  {
+    "brokenTrack": false,
+    "material": "ordinary",
+    "offset": 0.09,
+    "pass": true,
+    "position": {
+      "x": 0.15835340321063995,
+      "y": 0.04683948680758476,
+      "z": 0.007139929570257664
+    },
+    "events": [
+      {
+        "t": 0,
+        "what": "ordinary injected"
+      },
+      {
+        "t": 0.37083333333333235,
+        "what": "Observed marble crossing ramp A exit plane"
+      },
+      {
+        "t": 0.8958333333333516,
+        "what": "PASS · marble captured and settled for 0.30 s in receiver"
+      }
+    ]
+  },
+  {
+    "brokenTrack": false,
+    "material": "metal",
+    "offset": -0.09,
+    "pass": true,
+    "position": {
+      "x": 0.16634632647037506,
+      "y": 0.046839337795972824,
+      "z": -0.010446957312524319
+    },
+    "events": [
+      {
+        "t": 0,
+        "what": "metal injected"
+      },
+      {
+        "t": 0.37083333333333235,
+        "what": "Observed marble crossing ramp A exit plane"
+      },
+      {
+        "t": 0.897916666666685,
+        "what": "PASS · marble captured and settled for 0.30 s in receiver"
+      }
+    ]
+  },
+  {
+    "brokenTrack": false,
+    "material": "metal",
+    "offset": 0,
+    "pass": true,
+    "position": {
+      "x": 0.16710543632507324,
+      "y": 0.0467345155775547,
+      "z": -3.843393381330884e-10
+    },
+    "events": [
+      {
+        "t": 0,
+        "what": "metal injected"
+      },
+      {
+        "t": 0.36562499999999903,
+        "what": "Observed marble crossing ramp A exit plane"
+      },
+      {
+        "t": 0.9010416666666852,
+        "what": "PASS · marble captured and settled for 0.30 s in receiver"
+      }
+    ]
+  },
+  {
+    "brokenTrack": false,
+    "material": "metal",
+    "offset": 0.09,
+    "pass": true,
+    "position": {
+      "x": 0.15835340321063995,
+      "y": 0.04683948680758476,
+      "z": 0.007139929570257664
+    },
+    "events": [
+      {
+        "t": 0,
+        "what": "metal injected"
+      },
+      {
+        "t": 0.37083333333333235,
+        "what": "Observed marble crossing ramp A exit plane"
+      },
+      {
+        "t": 0.8958333333333516,
+        "what": "PASS · marble captured and settled for 0.30 s in receiver"
+      }
+    ]
+  },
+  {
+    "brokenTrack": true,
+    "material": "ordinary",
+    "offset": -0.09,
+    "pass": true,
+    "position": {
+      "x": 5.169519901275635,
+      "y": -259.6279296875,
+      "z": -0.03231953829526901
+    },
+    "events": [
+      {
+        "t": 0,
+        "what": "ordinary injected"
+      },
+      {
+        "t": 0.37083333333333235,
+        "what": "Observed marble crossing ramp A exit plane"
+      },
+      {
+        "t": 0.723958333333343,
+        "what": "ordinary: escaped test fixture"
+      },
+      {
+        "t": 4.00104166666652,
+        "what": "FAIL · receiver not reached and settled within 4 s"
+      }
+    ]
+  },
+  {
+    "brokenTrack": true,
+    "material": "ordinary",
+    "offset": 0,
+    "pass": true,
+    "position": {
+      "x": 5.2326765060424805,
+      "y": -260.15362548828125,
+      "z": 1.3545645716206423e-9
+    },
+    "events": [
+      {
+        "t": 0,
+        "what": "ordinary injected"
+      },
+      {
+        "t": 0.36562499999999903,
+        "what": "Observed marble crossing ramp A exit plane"
+      },
+      {
+        "t": 0.7156250000000093,
+        "what": "ordinary: escaped test fixture"
+      },
+      {
+        "t": 4.00104166666652,
+        "what": "FAIL · receiver not reached and settled within 4 s"
+      }
+    ]
+  },
+  {
+    "brokenTrack": true,
+    "material": "ordinary",
+    "offset": 0.09,
+    "pass": true,
+    "position": {
+      "x": 5.169517517089844,
+      "y": -259.6278991699219,
+      "z": 0.032319530844688416
+    },
+    "events": [
+      {
+        "t": 0,
+        "what": "ordinary injected"
+      },
+      {
+        "t": 0.37083333333333235,
+        "what": "Observed marble crossing ramp A exit plane"
+      },
+      {
+        "t": 0.723958333333343,
+        "what": "ordinary: escaped test fixture"
+      },
+      {
+        "t": 4.00104166666652,
+        "what": "FAIL · receiver not reached and settled within 4 s"
+      }
+    ]
+  },
+  {
+    "brokenTrack": true,
+    "material": "metal",
+    "offset": -0.09,
+    "pass": true,
+    "position": {
+      "x": 5.169519901275635,
+      "y": -259.6279296875,
+      "z": -0.03231953829526901
+    },
+    "events": [
+      {
+        "t": 0,
+        "what": "metal injected"
+      },
+      {
+        "t": 0.37083333333333235,
+        "what": "Observed marble crossing ramp A exit plane"
+      },
+      {
+        "t": 0.723958333333343,
+        "what": "metal: escaped test fixture"
+      },
+      {
+        "t": 4.00104166666652,
+        "what": "FAIL · receiver not reached and settled within 4 s"
+      }
+    ]
+  },
+  {
+    "brokenTrack": true,
+    "material": "metal",
+    "offset": 0,
+    "pass": true,
+    "position": {
+      "x": 5.2326765060424805,
+      "y": -260.15362548828125,
+      "z": 1.3545645716206423e-9
+    },
+    "events": [
+      {
+        "t": 0,
+        "what": "metal injected"
+      },
+      {
+        "t": 0.36562499999999903,
+        "what": "Observed marble crossing ramp A exit plane"
+      },
+      {
+        "t": 0.7156250000000093,
+        "what": "metal: escaped test fixture"
+      },
+      {
+        "t": 4.00104166666652,
+        "what": "FAIL · receiver not reached and settled within 4 s"
+      }
+    ]
+  },
+  {
+    "brokenTrack": true,
+    "material": "metal",
+    "offset": 0.09,
+    "pass": true,
+    "position": {
+      "x": 5.169517517089844,
+      "y": -259.6278991699219,
+      "z": 0.032319530844688416
+    },
+    "events": [
+      {
+        "t": 0,
+        "what": "metal injected"
+      },
+      {
+        "t": 0.37083333333333235,
+        "what": "Observed marble crossing ramp A exit plane"
+      },
+      {
+        "t": 0.723958333333343,
+        "what": "metal: escaped test fixture"
+      },
+      {
+        "t": 4.00104166666652,
+        "what": "FAIL · receiver not reached and settled within 4 s"
+      }
+    ]
+  }
+]

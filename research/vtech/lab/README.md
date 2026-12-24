@@ -21,3 +21,30 @@ Tests run against pinned Rapier 0.20 and Three 0.185. Desktop 1440×1050 and mob
 Actual M56 test: with field=6 the metal crosses the far-envelope test; plastic drops earlier; disabling the force makes metal fail that envelope; a mixed pair behaves accordingly. Both then escape the unqualified test fixture, so **no successful stock capture**. Near/far visible mounting clips are approximate; projected socket gaps ~0.12/0.13 cells, not claimed snapped/qualified. T17 falls and far B05 internal guide remain the most important actual hardware gaps. This is a useful interactive model for falsifying a geometry proposal, not a simulation of a verified stock sorter. The UI explicitly reports escape events.
 
 M18 feed reaches a hinged moving bowl. 32 mixed-load tests with four balance values and four stops; additional 48 clearance-variation tests with two stops, three lower ramps, four balances and two orders. None achieved two outlet-region events after both injections and empty reset. Lowering the unqualified T08 receiving ramp allows larger rotation than baseline but still fails full contract. For ramp offsets below the nominal base this is only a clearance diagnostic, not a plausible stock geometry or an attempted assembly. All negative receipts preserved. An outlet-region event is not an actual catch. Restoring mass and hinge travel are not measured. Next obtain actual empty balance, pivot/stop and rounded bowl profiles and fit the real T08 coupling. No manual action or software resets during a trial.
+
+### Transport and circuit ladder (Dec 24)
+
+The lab now starts with a complete stock-inspired gravity transport experiment,
+with an actual physical receiver and two connected ramps. The inferred dimensions
+are **not manufacturer measurements**. Success requires crossing the exit plane
+then remaining in the receiver below the speed threshold for 0.30 s. Removing
+ramp B gives the negative control. Six material/offset combinations for each
+configuration give six successful captures and six correct failures.
+
+The separate `circuits.html` ladder reuses the existing UMC contact simulator,
+wiring and geometry instead of substituting semantic movement. Thirty replay
+cases cover two rails, three powered laps, two initial rocker states, three
+toggle laps for each initial bit, the complete truth tables of NOT/AND/OR/NAND/
+XOR/half-adder, open two-bit carry and open four-bit INC. Preset input switches
+are static paths, **not** shared writable logic; the older general logic
+demonstration remains withdrawn as a universality witness. The closed two-bit
+counter, DECJZ, and physical universal construction are marked open. No
+conclusions about stock fit, material selection, or M18 shared memory follow
+from the prototype replay.
+
+From repository root: `node research/vtech/lab/test-track.mjs`;
+`node research/vtech/lab/test-curriculum.mjs`. JSON summary and gzip-compressed
+complete traces are reproducible outputs. `test-circuit-ui.mjs` drives the
+actual preview: positive capture, remove-track failure, three-lap loop, and
+two-bit carry, with mobile and desktop viewports. Set CHROMIUM_EXECUTABLE if
+using a system Chromium and LAB_URL if the server differs.

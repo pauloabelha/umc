@@ -1,0 +1,242 @@
+[
+  {
+    "id": "two-tracks",
+    "a": 0,
+    "b": 0,
+    "verdict": "pass",
+    "time": 1.7166666666666666,
+    "eventCount": 5
+  },
+  {
+    "id": "closed-loop",
+    "a": 0,
+    "b": 0,
+    "verdict": "pass",
+    "time": 15.85,
+    "eventCount": 32
+  },
+  {
+    "id": "t-gate",
+    "a": 0,
+    "b": 0,
+    "verdict": "pass",
+    "time": 0.7416666666666667,
+    "eventCount": 5
+  },
+  {
+    "id": "t-gate",
+    "a": 1,
+    "b": 0,
+    "verdict": "pass",
+    "time": 0.7416666666666667,
+    "eventCount": 5
+  },
+  {
+    "id": "toggle-loop",
+    "a": 0,
+    "b": 0,
+    "verdict": "pass",
+    "time": 21.75,
+    "eventCount": 38
+  },
+  {
+    "id": "toggle-loop",
+    "a": 1,
+    "b": 0,
+    "verdict": "pass",
+    "time": 21.666666666666668,
+    "eventCount": 38
+  },
+  {
+    "id": "not",
+    "a": 0,
+    "b": 0,
+    "verdict": "pass",
+    "time": 16.03333333333333,
+    "eventCount": 23
+  },
+  {
+    "id": "not",
+    "a": 1,
+    "b": 0,
+    "verdict": "pass",
+    "time": 17.016666666666666,
+    "eventCount": 23
+  },
+  {
+    "id": "and",
+    "a": 0,
+    "b": 0,
+    "verdict": "pass",
+    "time": 18.9,
+    "eventCount": 26
+  },
+  {
+    "id": "and",
+    "a": 0,
+    "b": 1,
+    "verdict": "pass",
+    "time": 18.933333333333334,
+    "eventCount": 26
+  },
+  {
+    "id": "and",
+    "a": 1,
+    "b": 0,
+    "verdict": "pass",
+    "time": 18.916666666666668,
+    "eventCount": 26
+  },
+  {
+    "id": "and",
+    "a": 1,
+    "b": 1,
+    "verdict": "pass",
+    "time": 18.883333333333333,
+    "eventCount": 26
+  },
+  {
+    "id": "or",
+    "a": 0,
+    "b": 0,
+    "verdict": "pass",
+    "time": 18.9,
+    "eventCount": 26
+  },
+  {
+    "id": "or",
+    "a": 0,
+    "b": 1,
+    "verdict": "pass",
+    "time": 18.933333333333334,
+    "eventCount": 26
+  },
+  {
+    "id": "or",
+    "a": 1,
+    "b": 0,
+    "verdict": "pass",
+    "time": 18.916666666666668,
+    "eventCount": 26
+  },
+  {
+    "id": "or",
+    "a": 1,
+    "b": 1,
+    "verdict": "pass",
+    "time": 18.883333333333333,
+    "eventCount": 26
+  },
+  {
+    "id": "nand",
+    "a": 0,
+    "b": 0,
+    "verdict": "pass",
+    "time": 18.9,
+    "eventCount": 26
+  },
+  {
+    "id": "nand",
+    "a": 0,
+    "b": 1,
+    "verdict": "pass",
+    "time": 18.933333333333334,
+    "eventCount": 26
+  },
+  {
+    "id": "nand",
+    "a": 1,
+    "b": 0,
+    "verdict": "pass",
+    "time": 18.916666666666668,
+    "eventCount": 26
+  },
+  {
+    "id": "nand",
+    "a": 1,
+    "b": 1,
+    "verdict": "pass",
+    "time": 18.883333333333333,
+    "eventCount": 26
+  },
+  {
+    "id": "xor",
+    "a": 0,
+    "b": 0,
+    "verdict": "pass",
+    "time": 18.9,
+    "eventCount": 26
+  },
+  {
+    "id": "xor",
+    "a": 0,
+    "b": 1,
+    "verdict": "pass",
+    "time": 18.933333333333334,
+    "eventCount": 26
+  },
+  {
+    "id": "xor",
+    "a": 1,
+    "b": 0,
+    "verdict": "pass",
+    "time": 18.916666666666668,
+    "eventCount": 26
+  },
+  {
+    "id": "xor",
+    "a": 1,
+    "b": 1,
+    "verdict": "pass",
+    "time": 18.883333333333333,
+    "eventCount": 26
+  },
+  {
+    "id": "half-adder",
+    "a": 0,
+    "b": 0,
+    "verdict": "pass",
+    "time": 28.7,
+    "eventCount": 36
+  },
+  {
+    "id": "half-adder",
+    "a": 0,
+    "b": 1,
+    "verdict": "pass",
+    "time": 28.75,
+    "eventCount": 36
+  },
+  {
+    "id": "half-adder",
+    "a": 1,
+    "b": 0,
+    "verdict": "pass",
+    "time": 28.766666666666666,
+    "eventCount": 36
+  },
+  {
+    "id": "half-adder",
+    "a": 1,
+    "b": 1,
+    "verdict": "pass",
+    "time": 28.716666666666665,
+    "eventCount": 36
+  },
+  {
+    "id": "two-bit-carry",
+    "a": 0,
+    "b": 0,
+    "verdict": "pass",
+    "time": 1.6291666666666667,
+    "eventCount": 9
+  },
+  {
+    "id": "inc-register",
+    "a": 0,
+    "b": 0,
+    "verdict": "pass",
+    "time": 3.2572916666666667,
+    "eventCount": 15
+  }
+]
