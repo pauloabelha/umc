@@ -1,3 +1,13 @@
+import SerialRAMMetered
+import RippleNative
+import RegisterALUExamples
+import RegisterExamples
+import TreeRAMTransport
+import RippleTyped
+import RegisterBlueprint
+import RippleBit
+import TreeRAM12Interfaces
+import TreeRAMCapacity
 import FullImportInitialization
 import FullImportCheck
 import FlatImportFixture
@@ -88,7 +98,7 @@ private def auditNamespace : CommandElabM Unit := do
   let env ← getEnv
   let mut count := 0
   for (name, _) in env.constants do
-    if (`PriorArt).isPrefixOf name then
+    if (`PriorArt).isPrefixOf name || (`MarbleCore).isPrefixOf name then
       match getOriginalConstKind? env name with
       | some .thm =>
         checkAxioms name
@@ -96,7 +106,7 @@ private def auditNamespace : CommandElabM Unit := do
       | _ => pure ()
   unless count > 200 do
     throwError "Unexpectedly few prior-art theorems: {count}"
-  logInfo s!"INTEGRITY PASS: {count} public PriorArt theorems audited"
+  logInfo s!"INTEGRITY PASS: {count} public PriorArt/MarbleCore theorems audited"
 
 private def checkDependencies (root : Name) (required : List Name) : CommandElabM Unit := do
   let env ← getEnv
@@ -397,5 +407,80 @@ run_cmd (checkDependencies ``PriorArt.FullImportCheck.replayCheck_native_from_re
    ``PriorArt.FullImportCheck.replayCheck_native,
    ``MarbleRelay.OneBarrel.meetings,
    ``MarbleRelay.OneBarrel.pass])
+
+run_cmd (checkDependencies ``MarbleCore.RegisterCell.native_honesty
+  [``MarbleCore.RegisterCell.honesty,
+   ``PriorArt.OneBarrelReceiptAdapter.replay_metered,
+   ``MarbleRelay.OneBarrel.pass])
+
+run_cmd (checkDependencies ``MarbleCore.RegisterBank.bank_honesty
+  [``MarbleCore.RegisterCell.honesty,
+   ``MarbleCore.RegisterBank.replay_lift,
+   ``MarbleCore.RegisterBank.first_lift])
+
+run_cmd (checkDependencies ``PriorArt.RippleBit.full_adder
+  [``PriorArt.Certificate.check_sound,
+   ``PriorArt.RippleBit.checked,
+   ``PriorArt.RippleBitBlueprint.circuit])
+
+run_cmd (checkDependencies ``PriorArt.TreeRAM12.read_native
+  [``PriorArt.TreeRAM12.read_metered,
+   ``PriorArt.OneBarrelReceiptAdapter.replay_metered,
+   ``MarbleRelay.OneBarrel.pass])
+
+run_cmd (checkDependencies ``PriorArt.TreeRAMCapacity.four_mebibyte_retained_lower_bound
+  [``PriorArt.TreeRAMCapacity.retained_binary_lower_bound,
+   ``PriorArt.TreeRAMCapacity.cut_capacity])
+
+run_cmd (checkDependencies ``MarbleCore.RegisterBank.bank_native_honesty
+  [``MarbleCore.RegisterBank.bank_blueprint_honesty,
+   ``PriorArt.OneBarrelReceiptAdapter.replay_metered,
+   ``MarbleRelay.OneBarrel.pass])
+
+run_cmd (checkDependencies ``PriorArt.RippleWord.word_first
+  [``PriorArt.RippleWord.word_run,
+   ``PriorArt.RippleSeries.low_run,
+   ``PriorArt.RippleSeries.high_run])
+
+run_cmd (checkDependencies ``PriorArt.RippleTyped.typed_block_first
+  [``PriorArt.RippleWord.word_first,
+   ``PriorArt.RippleTyped.typed_block_exact,
+   ``PriorArt.RippleTyped.typed_entry_exact])
+
+run_cmd (checkDependencies ``PriorArt.RippleMeter.word_meter
+  [``PriorArt.RippleMeter.bit_meter,
+   ``PriorArt.RippleMeter.low_meter,
+   ``PriorArt.RippleMeter.high_meter])
+
+run_cmd (checkDependencies ``PriorArt.TreeRAMCapacity.transport_cube_bound
+  [``PriorArt.TreeRAMCapacity.cube_length,
+   ``PriorArt.TreeRAMCapacity.cube_covered])
+
+run_cmd (checkDependencies ``PriorArt.RippleNative.native_word
+  [``PriorArt.RippleMeter.word_meter,
+   ``PriorArt.RippleNative.meter_events,
+   ``PriorArt.OneBarrelReceiptAdapter.replay_metered,
+   ``MarbleRelay.OneBarrel.pass])
+
+run_cmd (checkDependencies ``MarbleCore.RegisterALU.native_honesty
+  [``MarbleCore.RegisterALU.honesty,
+   ``PriorArt.OneBarrelReceiptAdapter.replay_metered,
+   ``MarbleRelay.OneBarrel.pass])
+
+run_cmd (checkDependencies ``MarbleCore.RegisterALU.preserves_register_wires
+  [``MarbleCore.RegisterCell.routes,
+   ``MarbleCore.RegisterALUData.routes,
+   ``MarbleCore.RegisterALU.embeddedWire])
+
+run_cmd (checkDependencies ``MarbleCore.SerialRAM12.command_native
+  [``MarbleCore.SerialRAM12.command_honest,
+   ``PriorArt.OneBarrelReceiptAdapter.replay_metered,
+   ``MarbleRelay.OneBarrel.pass])
+
+run_cmd (checkDependencies ``MarbleCore.SerialRAM12.command_honest
+  [``MarbleCore.SerialRAM12.accumulate_refines,
+   ``MarbleCore.SerialRAM12.routed_with_cut,
+   ``MarbleCore.SerialRAM12.replay_redirect,
+   ``MarbleCore.RegisterBank.replay_lift])
 
 end PriorArtIntegrity

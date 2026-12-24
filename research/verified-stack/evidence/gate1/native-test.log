@@ -1,0 +1,15 @@
+PASS exhaustive width 1 all starting words, addressed operations, 10 schedules
+PASS exhaustive width 2 all starting words, addressed operations, 10 schedules
+PASS exhaustive width 4 all starting words, addressed operations, 10 schedules
+PASS exhaustive width 8 all starting words, addressed operations, 10 schedules
+PASS persistent 128-call sequences at widths 1/8/32 ×10 schedules
+PASS severed READ wire rejected
+{
+  "calls": 67500,
+  "visits": 855028,
+  "contacts": 6871381,
+  "charged": 5985196,
+  "startDebt": 4285113,
+  "endDebt": 3398928,
+  "scope": "native abstract one-barrel event traces only, no physical geometry"
+}

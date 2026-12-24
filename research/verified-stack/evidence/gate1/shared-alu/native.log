@@ -1,0 +1,13 @@
+PASS 4 initial A/B states ×8 first ops ×8 second ops ×10 schedules; actual state carried forward
+PASS 128 persistent mixed read/write/ADD calls ×10 schedules
+PASS actual AW1→ADD0→BR sequence and severed add-entry wire rejection
+{
+  "sites": 108,
+  "calls": 6403,
+  "visits": 263312,
+  "contacts": 1915438,
+  "charged": 1843184,
+  "startDebt": 249926,
+  "endDebt": 177672,
+  "scope": "abstract native one-barrel event model"
+}

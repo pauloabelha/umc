@@ -1,0 +1,1 @@
+{"cases":128,"sites":54,"wires":162,"counts":{"read":["24:168","28:196","32:224","36:252"],"low":["18:126","22:154"],"high":["28:196","32:224"],"address":["30:210"]},"mergedCollision":"READ 0 vs READ 1 at address 0: same exterior exit after merge"}

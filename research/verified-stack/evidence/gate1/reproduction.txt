@@ -1,0 +1,40 @@
+Build completed successfully (203 jobs).
+PASS exhaustive width 1 all starting words, addressed operations, 10 schedules
+PASS exhaustive width 2 all starting words, addressed operations, 10 schedules
+PASS exhaustive width 4 all starting words, addressed operations, 10 schedules
+PASS exhaustive width 8 all starting words, addressed operations, 10 schedules
+PASS persistent 128-call sequences at widths 1/8/32 ×10 schedules
+PASS severed READ wire rejected
+{
+  "calls": 67500,
+  "visits": 855028,
+  "contacts": 6871381,
+  "charged": 5985196,
+  "startDebt": 4285113,
+  "endDebt": 3398928,
+  "scope": "native abstract one-barrel event traces only, no physical geometry"
+}
+PASS exhaustive width 1 sites 34 cases 8
+PASS exhaustive width 2 sites 68 cases 32
+PASS exhaustive width 3 sites 102 cases 128
+PASS exhaustive width 4 sites 136 cases 512
+PASS exhaustive width 5 sites 170 cases 2048
+PASS exhaustive width 6 sites 204 cases 8192
+{"cases":12920,"visits":3347500,"lowerCases":384,"lowerCalls":92640,"contacts":621914,"owed":26566,"completedCost":648480}
+PASS all supported JS widths, complete flat wiring/entries/initial and every operand unit vector 672 rows 374048 numbers
+{"cases":128,"sites":54,"wires":162,"counts":{"read":["24:168","28:196","32:224","36:252"],"low":["18:126","22:154"],"high":["28:196","32:224"],"address":["30:210"]},"mergedCollision":"READ 0 vs READ 1 at address 0: same exterior exit after merge"}
+PASS 4 initial A/B states ×8 first ops ×8 second ops ×10 schedules; actual state carried forward
+PASS 128 persistent mixed read/write/ADD calls ×10 schedules
+PASS actual AW1→ADD0→BR sequence and severed add-entry wire rejection
+{
+  "sites": 108,
+  "calls": 6403,
+  "visits": 263312,
+  "contacts": 1915438,
+  "charged": 1843184,
+  "startDebt": 249926,
+  "endDebt": 177672,
+  "scope": "abstract native one-barrel event model"
+}
+PASS exact Lean typed flatten: all 576 destinations and 4 declared entries
+{"cases":512,"sites":192,"wires":576,"counts":{"load":[64,74,84],"store":[64,74,84],"set0":[48,108],"set1":[108,48]}}

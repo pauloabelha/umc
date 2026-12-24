@@ -6,7 +6,7 @@ end-to-end acceptance application; GPT-2 inference is the eventual
 north star. No Doom milestone, no parallel-core shortcut before the
 single-core contracts close.
 
-[Master execution gates](EXECUTION-GATES.md) · [Gate 0 evidence and proof map](GATE0-EVIDENCE.md).
+[Master execution gates](EXECUTION-GATES.md) · [Gate 0 evidence and proof map](GATE0-EVIDENCE.md) · [Gate 1 evidence (open)](GATE1-EVIDENCE.md).
 
 ## Three principal documents
 
@@ -25,7 +25,7 @@ their original directories; no deletion or duplicate PDF is needed.
 | Layer | Canonical module/evidence | Current status |
 |---|---|---|
 | MarbleC → Marbly | [compiler](https://github.com/pauloabelha/umc/blob/65475cf500e14c57034f4ea200ef85757c41625a/research/vtech/lab/marblec.mjs); [ROM tests](https://github.com/pauloabelha/umc/blob/65475cf500e14c57034f4ea200ef85757c41625a/research/vtech/lab/test-game-rom-contract.mjs) | Bounded C-like bit/word DSL; source maps, 816 small tests, 81,360 instruction-interpreter boundary cases. Not C99 or verified source compiler. |
-| Marbly → MarbleCore | [existing bit CPU](https://github.com/pauloabelha/umc/blob/65475cf500e14c57034f4ea200ef85757c41625a/research/vtech/lab/BIT-CPU.md) | TGL/TEST/JMP/HALT; fixed wiring, stored ROM. Reg8/32, general ALU, TreeRAM and formal compiler bridge open. |
+| Marbly → MarbleCore | [existing bit CPU](https://github.com/pauloabelha/umc/blob/65475cf500e14c57034f4ea200ef85757c41625a/research/vtech/lab/BIT-CPU.md) | TGL/TEST/JMP/HALT; fixed wiring, stored ROM. Bit-addressed Reg(w) proved; literal isolated ripple addition and bounded RAM tested/proved. Word/controller and formal compiler bridge open. |
 | UMC-IR | [Network](../../prior-art/Network.lean), [Certificate](../../prior-art/Certificate.lean), [Common](../../prior-art/Common.lean), [HierarchicalReceipt](../../prior-art/HierarchicalReceipt.lean), [ScopedHierarchy](../../prior-art/ScopedHierarchy.lean), [TypedElaboration](../../prior-art/TypedElaboration.lean), [FlatImport](../../prior-art/FlatImport.lean) | Typed hierarchical elaboration, exact flat receipt equality, balanced arbitrary S/L import and first-positive checkpoint verification are kernel-checked; full concrete game table and receipt executable validation. |
 | Ideal universality | [One Marble, Two Proofs](../shared-toggle/universality/README.md), [DirectObservable](../../prior-art/DirectObservable.lean), [UMCObservable](../../prior-art/UMCObservable.lean) | Ideal direct compiler and fixed interpreter with extensible memory; not a physically finite universal machine. |
 | VTech-Net | [OneBarrel](../shared-toggle/universality/OneBarrel.lean), [OneBarrelNetwork](../shared-toggle/universality/OneBarrelNetwork.lean), [OneBarrelBatch](../shared-toggle/universality/OneBarrelBatch.lean), [Passage](../shared-toggle/universality/Passage.lean), [one-barrel proof index](../shared-toggle/one-barrel/README.md), [Receipt adapter](../../prior-art/OneBarrelReceiptAdapter.lean), [Boundary adapter](../../prior-art/OneBarrelBoundaryAdapter.lean), [External certificate](../../prior-art/FullImportCheck.lean) | Conditional all-order native room refinement now linked to typed hierarchy and external receipt checker; exact finite contact-debt accounting. Actual stock part qualification remains open. |

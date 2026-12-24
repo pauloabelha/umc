@@ -16,6 +16,25 @@ import subprocess
 ROOT = Path(__file__).resolve().parent
 ALLOWED = {"propext", "Quot.sound", "Classical.choice"}
 EXPECTED = {
+    "MarbleCore.SerialRAM12.command_native",
+    "MarbleCore.SerialRAM12.command_honest",
+
+    "PriorArt.RippleNative.native_word",
+    "MarbleCore.RegisterALU.native_honesty",
+    "MarbleCore.RegisterALU.preserves_register_wires",
+
+    "MarbleCore.RegisterBank.bank_native_honesty",
+    "PriorArt.RippleWord.word_first",
+    "PriorArt.RippleTyped.typed_block_first",
+    "PriorArt.RippleMeter.word_meter",
+    "PriorArt.TreeRAMCapacity.transport_cube_bound",
+
+    "MarbleCore.RegisterCell.native_honesty",
+    "MarbleCore.RegisterBank.bank_honesty",
+    "PriorArt.RippleBit.full_adder",
+    "PriorArt.TreeRAM12.read_native",
+    "PriorArt.TreeRAMCapacity.four_mebibyte_retained_lower_bound",
+
     "PriorArt.FullImportCheck.replayCheck_native_from_rest",
     "PriorArt.FullImportCheck.replayCheck_sound",
     "PriorArt.FullImportCheck.replayCheck_native",
@@ -127,7 +146,7 @@ def main() -> None:
         unexpected = {a.strip() for a in axes.split(",") if a.strip()} - ALLOWED
         if unexpected:
             raise SystemExit(f"Nonstandard axioms: {sorted(unexpected)}")
-    audited = re.search(r"INTEGRITY PASS: (\d+) public PriorArt theorems audited", text)
+    audited = re.search(r"INTEGRITY PASS: (\d+) public PriorArt/MarbleCore theorems audited", text)
     if not audited or int(audited[1]) < 200:
         raise SystemExit("Namespace-wide audit missing or incomplete")
     found = set(re.findall(r"DEPENDENCY PASS: ([\w.]+)", text))

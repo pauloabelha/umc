@@ -1,0 +1,2 @@
+PASS exact Lean typed flatten: all 576 destinations and 4 declared entries
+{"cases":512,"sites":192,"wires":576,"counts":{"load":[64,74,84],"store":[64,74,84],"set0":[48,108],"set1":[108,48]}}
