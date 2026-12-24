@@ -19,6 +19,7 @@ import SelectiveOperational
 import SelectiveHardness
 import SelectiveQuotientHardness
 import LabelCutQuotient
+import ExecutableLabelCut
 import LabelCutGap
 import ReachableResidual
 import Progress
@@ -194,4 +195,11 @@ run_cmd (checkDependencies ``PriorArt.LabelCutQuotient.bounded_quotient_countere
 run_cmd (checkDependencies ``PriorArt.ReachableResidual.safe_confined_iff
   [``PriorArt.ReachableResidual.forced_necessary, ``PriorArt.ReachableResidual.confined_sufficient,
    ``PriorArt.ReachableResidual.confinement_iff])
+run_cmd (checkDependencies ``PriorArt.ExecutableLabelCut.safe_correct
+  [``PriorArt.ExecutableLabelCut.backward_iff, ``PriorArt.ExecutableLabelCut.adjacency_iff,
+   ``PriorArt.LabelCutForward.bounded_reach, ``PriorArt.LabelCutForward.safe_iff_disconnect])
+run_cmd (checkDependencies ``PriorArt.ExecutableLabelCut.quotient_correct
+  [``PriorArt.ExecutableLabelCut.safe_correct, ``PriorArt.ExecutableLabelCut.compile_strict,
+   ``PriorArt.ExecutableLabelCut.compile_extra, ``PriorArt.ExecutableLabelCut.positive_iff,
+   ``PriorArt.LabelCutQuotient.quotient_iff_label_cut, ``PriorArt.Network.advance])
 end PriorArtIntegrity

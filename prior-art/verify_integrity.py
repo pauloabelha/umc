@@ -47,6 +47,8 @@ EXPECTED = {
     "PriorArt.LabelCutQuotient.quotient_iff_label_cut",
     "PriorArt.LabelCutNetwork.quotient_iff_cut",
     "PriorArt.LabelCutGap.quotient_gap_realized",
+    "PriorArt.ExecutableLabelCut.safe_correct",
+    "PriorArt.ExecutableLabelCut.quotient_correct",
     "PriorArt.LabelCutQuotient.bounded_quotient_counterexample",
     "PriorArt.ReachableResidual.safe_confined_iff",
     "PriorArt.Progress.scan_classifies",
