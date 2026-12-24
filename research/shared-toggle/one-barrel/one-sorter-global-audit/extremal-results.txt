@@ -1,0 +1,3 @@
+k 0 total 7776 after S control-first 300 after T control-first 0 after S helper-first 0 after T helper-first 0
+k 1 total 823543 after S control-first 32001 after T control-first 0 after S helper-first 0 after T helper-first 0
+k 2 total 134217728 after S control-first 5216572 after T control-first 0 after S helper-first 0 after T helper-first 0

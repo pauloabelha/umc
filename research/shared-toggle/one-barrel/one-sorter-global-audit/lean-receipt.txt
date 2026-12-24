@@ -1,0 +1,8 @@
+'MarbleRoom.ColorTraffic.splitDiscord_eq_cross' depends on axioms: [propext, Quot.sound]
+'MarbleRoom.ColorTraffic.single_sorter_cross' depends on axioms: [propext, Quot.sound]
+'MarbleRoom.ColorTraffic.singleton_visit_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarbleRoom.ColorTraffic.local_bound' depends on axioms: [propext, Quot.sound]
+'MarbleRoom.ColorTraffic.exit_excess_hold_diff' depends on axioms: [propext, Quot.sound]
+'MarbleRoom.ColorTraffic.exit_excess' depends on axioms: [propext, Quot.sound]
+'MarbleRoom.ColorTraffic.equal_stock_discord' depends on axioms: [propext, Quot.sound]
+'MarbleRoom.ColorTraffic.repeated_discord' depends on axioms: [propext, Quot.sound]
