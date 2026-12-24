@@ -10,6 +10,9 @@ roots = ["Common", "Observable", "MemoryFamily", "Interop", "InteropExamples", "
   "SharpBound", "SharpMachine", "SharpLinear", "SharpQuadratic",
   "LocalObservation", "LocalBinary", "LocalBinaryBridge", "LocalUniform", "LocalMatching", "LocalSource",
   "LocalRoute", "LocalThreeVisits", "LocalThreeStates", "BipartiteRealization",
+  "BoundaryCuts", "BoundaryAlternator", "BoundaryUndecidable", "BoundaryFixedLine",
+  "BoundaryCapacity", "BoundaryLocal", "BoundaryLocalBridge", "BoundarySwitch",
+  "BoundaryInjective", "BoundaryMerge", "BoundaryPolicy",
 ]
 
 [[lean_lib]]

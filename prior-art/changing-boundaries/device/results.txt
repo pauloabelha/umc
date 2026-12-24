@@ -1,0 +1,21 @@
+Matched 81 tile rows, 96 hub rows, 10 flag triples from Lean and 4 player rows.
+sealed {'switches': 6111, 'wires': 18333, 'pitch': 8188, 'height': 12276, 'max_wire': 32730, 'total_walk': 276496892, 'max_pin_fanin': 53}
+    0 gate0  2987 hub/gate0  11624 z
+    0 gate1  5522 z
+plug {'switches': 6144, 'wires': 18432, 'pitch': 8188, 'height': 12276, 'max_wire': 32730, 'total_walk': 276937961, 'max_pin_fanin': 53}
+    0 gate0  2987 player/gate0  3024 hub/gate1  9496 player/gate1  9543 hub/gate0  9815 player/gate1  9887 WIN
+plug SHA256 (uncompressed) d47bfd149ff0630de903aefff321776b2d8cf59e2723639bb359f88b84205f4b
+sealed SHA256 (uncompressed) 50e96d6fc8a57d4e30001f59690b1c075d945e08097d73c1ecda6dcb45106bb7
+Halt at 0, safety for masks empty/A/B/AB = [0, 0, 1, 1]
+Halt at 1, safety for masks empty/A/B/AB = [0, 1, 0, 1]
+Halt at 2, safety for masks empty/A/B/AB = [0, 1, 1, 1]
+Signed-tape comparisons with full reset probes passed for 48 additional launches.
+P0 input 0 WIN on 9934 unchanged switches
+P0 input 1 exact full-state cycle on 9934 unchanged switches
+P1 input 0 exact full-state cycle on 9934 unchanged switches
+P1 input 1 WIN on 9934 unchanged switches
+Always-right writer, depth 1 EXHAUSTED after 3226 visits
+Always-right writer, depth 2 EXHAUSTED after 8125 visits
+Always-right writer, depth 4 EXHAUSTED after 23473 visits
+Always-right writer, depth 8 EXHAUSTED after 76129 visits
+Removed first pad L wire, saw FAULT at visit 2.

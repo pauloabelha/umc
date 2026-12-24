@@ -1,0 +1,6 @@
+sealed {'switches': 8548, 'wires': 25644, 'pitch': 11464, 'height': 17190, 'max_wire': 41676, 'total_walk': 563555842, 'max_pin_fanin': 2}
+    gate0 14012 z projected visits 11624
+    gate1 6598 z projected visits 5522
+plug {'switches': 8592, 'wires': 25776, 'pitch': 11464, 'height': 17190, 'max_wire': 41676, 'total_walk': 564505670, 'max_pin_fanin': 2}
+    gate0 12151 WIN projected visits 9887
+binary plug SHA256 (uncompressed) 614933a958b524956e6acef63bc40af106874addb10fd76bdfd295531ada6b4c

@@ -12,9 +12,10 @@ discrete simulation is, by itself, mechanical qualification.
 |---|---|
 | [When May a Marble Stop?](fun-label-cut-edition/FUN.pdf) | Which entrances must be protected in an explicit table, even when every completed call resets it? |
 | [Where does the machine end?](student-label-cut-edition/STUDENT.pdf) | How can one trace the examples and derive the proofs by hand? |
+| [What Can a Reset Machine Compute?](changing-boundaries/BOUNDARIES.pdf) | How can local returns expose an arbitrary tape machine, and what do reset time and predecessor counts bound? |
 | [How Much Can Two Visits Compute?](short-call-edition/SHORT-CALLS.pdf) | What changes when the input lists only local switches and their wiring? |
 
-[Proof map](label-cut/README.md) · [Literature review](label-cut/PRIOR-ART.md) · [Replay guide](protection-experiments/README.md) · [Lean build receipt](verification.log)
+[Extensible machines and switch replay](changing-boundaries/README.md) · [Proof map](label-cut/README.md) · [Literature review](label-cut/PRIOR-ART.md) · [Replay guide](protection-experiments/README.md) · [Lean build receipt](verification.log)
 
 ## Sources
 
@@ -187,8 +188,8 @@ python3 verify_integrity.py
 The verifier checks all locked source bytes, cleans and rebuilds the
 integrated native and prior-art libraries, rejects nonstandard axioms and
 warnings, audits every public PriorArt theorem and checks critical native
-dependency paths. The [current receipt](verification.log) records 190 locked files, 157
-build jobs, 3,136 theorem declarations audited and 69 explicit dependency
+dependency paths. The [current receipt](verification.log) records 201 locked files, 168
+build jobs, 3,654 theorem declarations audited and 117 explicit dependency
 checks. This project-wide count includes supporting lemmas and generated
 theorems.
 

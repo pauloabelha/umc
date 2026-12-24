@@ -1,0 +1,892 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=22mm,bottom=23mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array,xcolor,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\definecolor{ink}{HTML}{19313B}
+\definecolor{pine}{HTML}{056554}
+\definecolor{rust}{HTML}{A33D21}
+\definecolor{mist}{HTML}{EAF4F1}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine]{hyperref}
+\hypersetup{pdftitle={What Can a Reset Machine Compute? Physical computation under changes of boundary},pdfauthor={UMC research notes}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{12pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\PS}{\mathsf{PSPACE}}
+\newcommand{\Hit}{\operatorname{Hit}}
+\newcommand{\fst}{\mathsf{first}}
+\newcommand{\sym}[1]{\textsf{\small #1}}
+\newcommand{\src}[2]{\href{https://github.com/pauloabelha/umc/blob/main/prior-art/#1}{#2}}
+\newcommand{\file}[2]{\src{changing-boundaries/#1}{#2}}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\tikzset{pathway/.style={-{Latex[length=2mm]},thick,draw=ink},
+cell/.style={draw=pine,fill=mist,rounded corners=2pt,line width=.7pt,minimum height=9mm,minimum width=15mm,align=center},
+routecap/.style={font=\footnotesize,align=center,fill=white,inner sep=2pt}}
+\pagestyle{myheadings}
+\markright{\textsf{\footnotesize UMC\quad / \quad PHYSICAL COMPUTATION UNDER CHANGES OF BOUNDARY}}
+\raggedbottom
+\begin{document}
+\color{ink}
+\thispagestyle{plain}
+{\color{pine}\sffamily\small UNIVERSAL MARBLE COMPUTER \hfill RESEARCH MANUSCRIPT \quad 24 DECEMBER 2026}\par
+\vspace{5mm}
+{\huge\bfseries What Can a Reset Machine Compute?}\par
+{\Large Physical computation under changes of boundary}\par
+\vspace{4mm}
+\textbf{Abstract.}
+A device has two entrances. Every call finishes at the same exit with the entire
+store restored. An operator may also catch the token at an entrance and put it
+back at either entrance. We ask whether this permission changes the finite
+histories of the device. For an effective family of such machines, equality
+is $\Pi^0_1$-complete. A halt after $n$ instructions first becomes visible in
+$n+1$ letters. A nearest-neighbour implementation uses two extensible stacks,
+a finite controller and local sweeps. Its finite truncations give a
+$\PS$-complete problem on constant-bandwidth strips of one-bit switches.
+We quantify how many intermediate configurations can reach a finite set
+of full reset states in bounded time. A second constraint holds at every latency. With at most one predecessor, a common endpoint forces
+one entrance to visit the other. Two predecessors suffice for undecidability.
+We give Lean proofs of the semantic results and a replayable switch network.
+
+\section{A choice at the return track}
+Send a marble in at $A$. It moves some switches, rolls back through $A$,
+and reaches a cup $z$ with every switch back in its starting position.
+On a second run, catch it just as it passes $A$. Put it into $B$. This
+time the switches that moved on the first leg are still set. The new
+run can use them. Figure~\ref{fig:hook} shows the first step of the device we construct.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\node[cell] (s) at (0,0) {$A,\ C_0$};
+\node[cell] (t) at (4.1,0) {$A,\ C_1$};
+\node[cell] (z) at (9.8,0) {$z,\ C_0$};
+\node[cell,draw=rust,fill=rust!5] (b) at (4.1,-1.45) {$B,\ C_1$};
+\node[cell,draw=rust,fill=rust!5] (c) at (9.8,-1.45) {$B,\ C_2$};
+\draw[pathway] (s) -- node[routecap,above]{one instruction} (t);
+\draw[pathway] (t) -- node[routecap,above]{continue through $A$} node[routecap,below]{restore} (z);
+\draw[pathway,rust,dashed] (t) -- node[routecap,left,text=rust]{move the marble} node[routecap,right,text=rust]{keep the store} (b);
+\draw[pathway,rust] (b) -- node[routecap,above,text=rust]{next instruction} (c);
+\end{tikzpicture}
+\caption{Each box records a position and a source configuration. The active entrance
+alternates, so $A$ is inactive at $C_1$. The dashed move is an interface operation.
+Watching the marble pass $A$ leaves it on the upper route.}
+\label{fig:hook}
+\end{figure}
+
+There is a deliberate ambiguity in the observation. The record $(A,A)$ can mean
+that the marble waited at $A$, or that it travelled and came back. Time and
+distance are omitted. A different entrance at the end of the letter, for
+example $(A,B)$, certifies a discrepancy. We will arrange that the first
+such discrepancy signals the halt of a prescribed machine.
+
+Our decision problems use three different inputs to a decision procedure.
+An explicit list of global stores supports ordinary finite graph algorithms.
+A strip of $N$ switches describes up to $2^N$ stores. A finite rule for an
+extensible strip need give no finite bound at all. For each individual
+machine we keep the internal dynamics fixed when comparing its interfaces.
+Changing a permission on a finite board cannot give the board infinite memory.
+
+\section{Sections, observations and restarts}\label{sec:boundary}
+A substrate consists of complete configurations $X$ and a step relation
+$R\subseteq X\times\mathbb N\times X$. The middle coordinate records a cost.
+An ordinary primitive step costs one. A boundary specifies where we can cut
+a run, how the cut is reported, and which states may start the next segment.
+This separates two operations often both called taking a quotient.
+
+\subsection{Following the same trajectory}
+Write $\Hit_A(R)$ for all nonempty finite paths to a point of $A\subseteq X$
+whose proper positive prefixes avoid $A$. Retain both endpoints and the
+sum of the costs. A start in $A$ still requires a positive number of edges.
+The definition permits nonreturn and needs no recurrence assumption.
+
+\begin{prop}[Nested sections]\label{thm:hit}
+If $B\subseteq A$, then
+\[
+  \Hit_B(\Hit_A(R))=\Hit_B(R).
+\]
+In particular, two arbitrary sections give the same result after each is
+coarsened to their intersection.
+\end{prop}
+\begin{proof}
+Split a path to its first $B$ at every positive visit to $A$. Its last
+piece ends in $B$ and no earlier piece does. Conversely concatenate a sequence
+of first-$A$ paths up to its first $B$ endpoint. No piece can conceal a $B$
+in its interior. Addition preserves the total cost in both directions.
+\end{proof}
+
+This is induction on a section in the sense of return maps~\cite{kaku},
+with partial trajectories and no measure. In relational notation the
+external return through private positions $U$ is
+\[
+ R_{EE}\ \cup\ R_{EU}\,(R_{UU})^* R_{UE},
+\]
+with relations composed from left to right and the star using finite paths.
+Here $E$ denotes the retained positions. This is the execution formula
+for feedback~\cite{hagh}. For nested sections, the restriction operations
+compose and the identity section does nothing. This gives a precise
+composition law on the poset of sections. It says nothing about replacing
+the endpoint of a path by a different start.
+
+\subsection{Changing the next launch}
+In the device model a full configuration is a token position and a retained
+store $s\in\Sigma$. Entrances $P$ name distinct inlet positions. Exits $Z$
+are terminal and disjoint from $P$. A letter is a pair of public names.
+A finite history concatenates letters by passing on the store. The operator
+chooses the next starting name afresh. We compare the following two rules.
+\begin{itemize}
+\item A strict step $D$ is an idle $(a,a)$ with unchanged store or an
+uninterrupted call $(p,z)$ to an exit with its actual final store.
+\item With $U\subseteq P$ exposed, $R_U$ additionally permits a positive
+path from $p$ to any $q\in U$, reporting $(p,q)$ and retaining its store.
+One may pass an exposed mark without stopping. A protected mark still
+accepts fresh launches.
+\end{itemize}
+Write $L_T(s)$ for the finite histories executable from $s$ under rule $T$.
+Every store accepts the empty history. Safety at $s$ means
+$L_{R_U}(s)=L_D(s)$. Strict histories always remain possible. Operationally,
+protection moves a mark to the upstream side of a one-way identity. The
+feedback wire lands downstream. The UMC wrapper correspondence identifies
+the resulting literal histories with these rules~\cite{fun}.
+
+A general restart policy can instead specify individual allowed
+endpoint-to-start moves, with a controller state included if required.
+Only policies with a common reporting alphabet, fixed base moves and optional
+additional moves are ordered here. Requiring a stop, changing the clock
+readout or identifying two letters changes the comparison.
+
+\subsection{Why the starting quantifier matters}
+A strict deterministic transition system with missing transitions completed
+by a rejecting state maps a store to its future language. Its $\alpha$
+transition maps that language to the derivative
+$\alpha^{-1}L=\{w:\alpha w\in L\}$. This is the language semantics of a
+deterministic coalgebra~\cite{rutten}. For safety from \emph{every} store
+it suffices and is necessary to check each extra step separately,
+\begin{equation}\label{eq:res}
+ s\xrightarrow{\alpha}t\quad\Longrightarrow\quad
+ L_D(t)\subseteq\alpha^{-1}L_D(s).
+\end{equation}
+Necessity follows by appending any strict continuation. Sufficiency follows by
+induction on the length of an ordinary history, applying the condition to
+its first letter once its suffix has been made strict. Each offending step
+forces protection of its destination. This explains the unique least mask.
+With one designated start, the two executions may already be in different
+stores when the next letter is read. The reachable pairs depend on the
+permissions chosen. A self-return at each of two different ports can be
+harmless separately and dangerous together. Final language semantics is
+common to both tests. The difference lies in which obligations must hold.
+
+For example, the earlier explicit-table result~\cite{fun} gives a polynomial
+uniform algorithm and a fixed-start minimum equivalent to directed Minimum
+Label Cut. It gives a sharp $N+q-1$ bound on the shortest violation for
+terminating calls with $N$ stores and $q$ strict languages. Divergence
+allows quadratic length. Those statements count letters and assume an
+explicit global store space for the polynomial enumeration.
+
+\begin{prop}[One entrance]\label{thm:one}
+With at most one entrance, every mask is safe, even with divergent runs
+and many exits.
+\end{prop}
+\begin{proof}
+Every extra step is a self-return at the sole inlet $p$. Consider a strict
+continuation from its final store. Ignore leading idles. If a call follows,
+it must launch at $p$, so following the self-return and then that call is
+already an uninterrupted call from the old store, with exactly the same
+exit and new store. If there is no call the continuation consists of idles.
+Thus \eqref{eq:res} holds, as the original self-return letter can be read
+as idle. With no entrance there is no extra step.
+\end{proof}
+
+\section{Which sets of permissions can be safe?}\label{sec:policy}
+Let $P$ index optional permissions and write $U\subseteq P$ for those enabled.
+The ambient order is inclusion. Its joins are unions, its meets intersections.
+A finite execution $\pi$ uses a finite support $F(\pi)\subseteq P$. Assume
+a move depending on several permissions requires all of a specified finite
+set. One can split alternative certificates into separate choices. For a
+fixed base language $L$ always available, the unsafe policies have the form
+\begin{equation}\label{eq:open}
+ \bigcup_{\pi:\,\mathrm{word}(\pi)\notin L}
+ \uparrow F(\pi),\qquad
+ \uparrow F=\{U:F\subseteq U\}.
+\end{equation}
+Indeed the same finite execution works for every superset of its support.
+The safe policies are downward closed and closed under directed unions,
+since a finite support in a directed union is contained in one member.
+Arbitrary unions can fail. This is Scott closedness on a powerset.
+For enumerable finite executions with computable supports and decidable
+strict word membership the union in \eqref{eq:open} is effective. The
+finite-information connection is classical~\cite{rice}.
+
+\begin{thm}[Realising finite obstructions]\label{thm:policy}
+Every effectively enumerated union of the form $\bigcup_F \uparrow F$ on
+a countable computably named set is exactly the unsafe region of an effective
+two-visit, one-exit reset table with three additional always-exposed inlets.
+For finitely many permissions and a finite list of obstructions, a finite
+table suffices.
+\end{thm}
+\begin{proof}
+Use distinct control inlets $A,B,C$. At stage $n$ a total procedure returns
+either a finite list of names or no list. This schedule is obtained by
+running a listing procedure one tick at a time with buffered output. At
+stage $n$, one of $A,B$ makes a self-return and advances to stage $n+1$,
+where the other is active. Initially $A$ is active. If there is a list,
+$C$ can instead self-return and select it.
+
+In the selected list each successive name must make a self-return,
+followed by a self-return of $C$ as separator. This permits repeated names.
+After the list, including the empty list, $A$ returns to $B$ in a state
+with no further returns. All unspecified calls exit and restore stage zero.
+Every positive return lands at an inlet whose immediate continuation resets.
+Thus every completed call resets in at most two visits.
+
+Only the last cross can violate strictness. A path to it has selected a
+listed obstruction and stopped at each of its names since its last reset.
+Conversely those stops suffice. For a finite enumeration end the scan at a
+state with only reset calls. The list suffixes and scan states now form a
+finite table.
+\end{proof}
+
+For two-visit tables the converse is particularly concrete. Enumerate
+finite lists of proposed launch inlets, starting at the root. On each
+trial follow the first row, recording the optional destination of each
+return. Report that list of requirements at the first cross. Discard
+trials that exit before a cross. This is complete because all completions
+reset and all genuine idles can be removed. The last segment of any
+violating history thus supplies a successful trial.
+
+The three controls are held exposed when taking this slice of the policy
+lattice. They allow failure even when the optional set is empty. Without
+any compulsory stops the empty exposure is always safe. In the finite case
+the earlier label-cut realisation gives another construction for nonempty
+obstructions. Give each obstruction a private path from source to target
+carrying its labels in sequence. A surviving path witnesses precisely one
+fully enabled obstruction. The theorem above also allows an unbounded
+enumeration. Its countably many named ports are an abstract interface.
+The next result uses just two ports in total.
+
+\section{Two entrances suffice}\label{sec:two}
+Let $F:C\to C\cup\{\bot\}$ be a deterministic instruction rule. The value
+$\bot$ reports a halt. Fix $x\in C$ and put $s_0=(x,A)$. A store $(c,i)$
+names the currently active inlet. Write $\bar i$ for its opposite. The
+following table gives one visit, with the first column naming the input.
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Enter & Condition & Next position & New store\\
+\midrule
+$\bar i$ & any & $z$ & $(x,A)$\\
+$i$ & $F(c)=d\in C$ & $i$ & $(d,\bar i)$\\
+$i$ & $F(c)=\bot$ & $\bar i$ & $(c,i)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every return is to an inactive inlet. On the last row the phase
+\emph{stays put}. Continuation therefore takes the reset row, in all cases.
+
+\begin{thm}[Exact alternating simulation]\label{thm:sim}
+Every completed call from every store ends at $(z,s_0)$ within two visits.
+With both entrances exposed, safety at $s_0$ holds precisely when the source
+never halts from $x$. If the source halts after $n$ successful instructions,
+the shortest separating history has length $n+1$. The necessary and
+sufficient conditions on the protected set $W$ are
+\[
+\begin{array}{c|cccc}
+  & n=0 & n=1 & n\ge 2 & \text{no halt}\\ \hline
+\text{safety} & B\in W & A\in W & W\ne\varnothing & \text{always}.
+\end{array}
+\]
+\end{thm}
+\begin{proof}
+A strict word is any sequence of idles and calls to $z$. The first
+illegal letter must therefore be a cross. In a path producing it, discard
+the prefix through the last completed call and delete genuine idles.
+The remaining preliminary steps are stopped self-returns. Each uniquely
+advances $F$ and changes the active inlet. Thus $n$ such steps precede
+the cross. Conversely make exactly those stops and then stop on the
+halt return. Protection forbids a stop by its \emph{destination}.
+At zero moves the only required destination is $B$. At one move both
+stops land at $A$. From two moves onward the first two stops require both
+inlets.
+\end{proof}
+
+Two harmless preparatory instructions remove the exceptional cases.
+Move right and then left, each time writing back the scanned symbol.
+The tape and head position are unchanged and the phase is again $A$.
+The control now begins the original computation. The modified instance
+has either no obstruction or two incomparable singleton repairs.
+Proposition~\ref{thm:one} and the lack of any positive intermediate
+point in a one-visit exit show that both counts in this table are minimal.
+
+\begin{cor}[Effective family]\label{cor:comp}
+For finite descriptions of deterministic binary tape machines and finite
+inputs, the safe instances of the construction form a $\Pi^0_1$-complete
+set under computable many-one reductions.
+\end{cor}
+\begin{proof}
+Simulate $n$ steps to decide whether a halt has occurred by then. Safety
+is the universal quantification of the negative answer over $n$.
+Conversely, for any decidable predicate $R(e,n)$, compile a machine
+testing successive $n$ and stopping at the first failure. Its table is safe
+exactly for $e$ satisfying $\forall n\,R(e,n)$. This uses the usual effective
+binary machine encoding~\cite{marks}. It does not require a test for
+totality of arbitrary candidate devices.
+\end{proof}
+
+There is also a direct diagonal proof. Suppose program $D$ halts on the
+code of $p$ precisely when the table for $p$ running on that code is safe.
+Taking $p=D$ gives a contradiction. A decider yields such a recogniser
+by diverting its negative answers to a moving infinite loop. Lean proves
+this statement with concrete finite binary machine tables and any assigned
+code function. The hierarchy classification uses the effective conventions
+in Corollary~\ref{cor:comp}.
+
+\textbf{A fixed source.}
+One may take $F$ to be one literal primitive step of the previously verified
+UMC signed line~\cite{umc}. The input is an inscription at a fixed start
+port, number 13. Two steps are always available there. The earlier
+simulation and a trace argument therefore give the two singleton repairs
+on every halting inscription, without a preliminary program. At this stage
+the row restoring the entire inscription remains an abstract operation.
+We next ask what its implementation costs.
+
+\section{How much can a reset conceal?}\label{sec:capacity}
+Let $f:X\rightharpoonup X$ now denote one primitive step on full
+configurations. Choose admitted call starts $S$. Count predecessors of $y$
+only among configurations on forward routes from $S$. Suppose each $y$
+has at most $b$ such predecessors. Each admitted call reaches a stuck
+configuration in a finite set $T$ in at most $h$ steps. Let $I$ contain
+all configurations reached after at least one step and still having a next
+step. Public stops are a subset of these proper prefixes.
+
+\begin{thm}[Reset capacity]\label{thm:cap}
+The following estimate is sharp for partial deterministic dynamics,
+where an empty sum is zero.
+\begin{equation}\label{eq:cone}
+ |I|\ \le\ |T|\sum_{j=1}^{h-1} b^j.
+\end{equation}
+For one endpoint $z$, let $d(u)$ be the distance from $u$ to $z$. If
+$K\subseteq I$ is an antichain under forward reachability and $b\ge1$, then
+\begin{equation}\label{eq:kraft}
+ \sum_{u\in K} b^{-d(u)}\le 1.
+\end{equation}
+\end{thm}
+\begin{proof}
+By determinism any positive unfinished prefix has between one and $h-1$
+steps left on its original route. At reverse depth $j$ each root has at
+most $b^j$ descendants. For equality take disjoint complete $b$-ary trees
+of depth $h$ oriented toward their roots, admitting all depth-$h$ leaves
+as starts. Every intermediate level is attained. Degenerate bounds with
+no intermediate levels are attained by an empty set of prefixes.
+
+For the second assertion number each node's predecessor branches with
+distinct digits from a $b$-letter alphabet. The reversed paths to members
+of $K$ give prefix-free words. Extend each to length $h-1$ in every
+possible way. The sets of extensions are disjoint, so the sum of their
+sizes is at most $b^{h-1}$. For $b=1$ the antichain has at most one member.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=.8cm, font=\small]
+\foreach \i in {0,...,7} {
+ \node[circle,draw=ink,fill=white,inner sep=1.45pt] (a\i) at (0,2.8-.8*\i) {};
+}
+\foreach \i in {0,...,3} {
+ \node[circle,draw=pine,fill=pine,inner sep=2.3pt] (b\i) at (2,2.4-1.6*\i) {};
+ \pgfmathtruncatemacro{\lo}{2*\i}\pgfmathtruncatemacro{\hi}{2*\i+1}
+ \draw[pathway] (a\lo) -- (b\i);\draw[pathway] (a\hi) -- (b\i);
+}
+\foreach \i in {0,1} {
+ \node[circle,draw=pine,fill=pine,inner sep=2.3pt] (c\i) at (4,1.6-3.2*\i) {};
+ \pgfmathtruncatemacro{\lo}{2*\i}\pgfmathtruncatemacro{\hi}{2*\i+1}
+ \draw[pathway] (b\lo) -- (c\i);\draw[pathway] (b\hi) -- (c\i);
+}
+\node[cell,minimum width=9mm] (z) at (6,0) {$z$};
+\draw[pathway] (c0) -- (z);\draw[pathway] (c1) -- (z);
+\foreach \p in {c0,b2,b3} \draw[rust,line width=1.1pt] (\p) circle[radius=5pt];
+\node[routecap] at (0,-3.45) {starts};
+\node[routecap] at (2,-3.45) {$d=2$};
+\node[routecap] at (4,-3.45) {$d=1$};
+\node[routecap] at (6,-3.45) {reset};
+\node[align=left,anchor=west,text width=5.7cm] at (7.05,0)
+{With $b=2$ and $h=3$, six distinct unfinished configurations occur.\\[6pt]
+The three circled points are incomparable. Their weights use the full capacity,\\[4pt]
+$\frac12+\frac14+\frac14=1$.};
+\end{tikzpicture}
+\caption{Counting all intermediate states and counting mutually incomparable states give
+different bounds. In each case the endpoint is a complete configuration.}
+\label{fig:tree}
+\end{figure}
+
+Equation~\eqref{eq:kraft} is the prefix-code argument of Kraft's
+inequality~\cite{kraft}. For $b>1$ it gives
+$\log_2 |K|\le(h-1)\log_2 b$ for nonempty $K$. More generally, for a
+probability distribution $p$ on $K$, normalise $b^{-d(u)}$ to a distribution
+$q$. Nonnegativity of $D(p\Vert q)$ gives
+$H_2(p)\le \mathbb E_p[d]\log_2 b$. These estimates apply to incomparable
+alternatives. A long single chain can contain many comparable positions,
+even though no step merges two pasts.
+
+\textbf{A decidability consequence.}
+Suppose the public alphabet is finite, the admitted starts include every
+restart from reachable boundary stores and every such call terminates.
+Assume effective stepping, effective restart, decidable equality of
+represented stores, and finite $T,b,h$. By \eqref{eq:cone} only finitely
+many different stopped stores occur. They are projections of $I$,
+the initial store or final configurations. Breadth-first exploration
+terminates by simulating each call and recording all eligible prefixes.
+A product with the deterministic strict machine decides equality.
+The algorithm need not be told $b$ or $h$ on this promise.
+
+\textbf{What counts as an endpoint.}
+A device that emits the same symbol while leaving an arbitrary tape behind
+can have infinitely many full endpoints. A parallel rule that clears every
+cell simultaneously has local neighbourhoods but can have infinitely many
+predecessor tapes. Conversely an infinite execution can revisit the same
+two stores forever. The capacity bound concerns distinct full states,
+with a specified step granularity. No claim about infinite memory follows
+from infinite running time alone.
+
+\section{A threshold independent of latency}\label{sec:merge}
+\begin{thm}[One predecessor versus two]\label{thm:threshold}
+Take distinct public entrances at a common starting store whose completed
+calls reach the same full terminal configuration. If $b=1$, exposing both
+is unsafe in one letter, regardless of their finite completion times.
+With $b\le2$ and finite but unbounded completion times, safety of an
+effective family with two entrances and one full reset is $\Pi^0_1$-complete.
+\end{thm}
+\begin{proof}
+Let the two paths to the same terminal have lengths $m\ge n$.
+Cancel the last $n$ steps backwards. The predecessor is unique at every
+step, so the longer path reaches the other starting configuration at
+time $m-n$. The starts are distinct, hence $m>n$. Stopping there produces
+a forbidden cross. In fact the nearer entrance must be protected.
+
+For the second claim take the alternator and give each predecessor $u$ of
+$v$ a natural-number code $r(u)$, distinct within that fibre. A computable
+injection of full configurations suffices. Replace the edge $u\to v$ by
+\[
+ u \longrightarrow (v,r(u)) \longrightarrow
+ (v,r(u)-1)\longrightarrow\cdots\longrightarrow (v,0)\longrightarrow v .
+\]
+The tagged positions are private. For rank zero the path is just two
+steps. A private point has at most one direct arrival and one arrival
+from above. Each original point has at most one new predecessor.
+The first original endpoint is exactly $v$ after $r(u)+2$ steps. Hence
+all positive public reaches and all untimed histories are preserved.
+Apply Corollary~\ref{cor:comp}. The next section implements binary merging
+by local tracks without a global code register.
+\end{proof}
+
+Protecting only the nearer entrance need not suffice. In the one-bit
+chain $B_1\to A_0\to B_0\to A_1\to z_0$, subscripts denote stores.
+From store zero either exposed destination permits a cross.
+There is a useful general two-port test when just $A$ remains exposed.
+Assume every reachable call restores the initial store at the same exit.
+A violation exists exactly when one of
+\[
+ (B,A) \quad\text{or}\quad (A,A)(B,A)
+\]
+is possible. Indeed after the last completion all genuine preliminary
+stops are at $A$ from $A$. They concatenate into one positive self-return.
+This argument holds for arbitrary $b$. The chain
+$B_1\to A_0\to A_1\to B_0\to z_0$ requires the second word.
+
+An injective step rule at a fixed duration cannot carry distinct initial
+points to one final point. Allowing variable duration makes a common
+endpoint possible only through the ordering just proved. A reversible
+implementation can instead leave a record outside the observed subsystem
+as in reversible simulation~\cite{bennett}. Equation~\eqref{eq:cone}
+then counts that record if it belongs to the model. Reversible
+elements can support universal machines~\cite{morita}. The obstruction
+is the common full endpoint. The logarithms above
+measure distinguishable alternatives. A heat estimate would require a
+physical protocol, an ensemble and an account of the environment
+as in the thermodynamics of erasure~\cite{land,wolpert}. Neither $b$ nor $h$
+specifies those data.
+
+\section{A local machine with no bulk reset}\label{sec:strip}
+We now realise Theorem~\ref{thm:sim} with a single moving token, finite
+local state and links only within or between neighbouring blocks. A block
+visit consults and writes only that block. The machine is idealised.
+Infinite arms specify how to extend a finite board to either side. Every
+finite computation uses a finite interval.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\node[cell,minimum width=25mm,minimum height=12mm] (h) at (0,0) {hub\\$q,r,i$};
+\foreach \x/\p/\a/\b in {-5/l1/0/0,-2.75/l0/1/0,2.75/r0/1/1,5/r1/\epsilon/0} {
+\node[cell,minimum height=12mm] (\p) at (\x,0) {$\a$ \\ $\b$};
+}
+\foreach \u/\v in {h/l0,l0/l1}{
+ \draw[pathway] ([yshift=2mm]\u.west) -- ([yshift=2mm]\v.east);
+ \draw[pathway,pine] ([yshift=-2mm]\v.east) -- ([yshift=-2mm]\u.west);
+}
+\foreach \u/\v in {h/r0,r0/r1}{
+ \draw[pathway] ([yshift=2mm]\u.east) -- ([yshift=2mm]\v.west);
+ \draw[pathway,pine] ([yshift=-2mm]\v.west) -- ([yshift=-2mm]\u.east);
+}
+\node at (-6.3,0) {$\cdots$};\node at (6.3,0) {$\cdots$};
+\node at (0,1.25) {$A\qquad B$};
+\draw[pathway] (-.45,1) -- (-.45,.61);
+\draw[pathway] (.45,1) -- (.45,.61);
+\draw[pathway] (0,-.61) -- (0,-1.25) node[below] {$z$};
+\node[routecap] at (-3.85,1) {left arm};
+\node[routecap] at (3.85,1) {right arm};
+\node[routecap] at (-3.85,-1.08) {upper lane sends a request};
+\node[routecap,text=pine] at (3.85,-1.08) {lower lane brings a reply};
+\end{tikzpicture}
+\caption{The hub carries control $q$, read bit $r$ and phase $i$. A tile
+shows its live symbol above its seed. The symbol $\epsilon$ denotes a free
+slot. The diagram groups lanes by direction. The full port table has
+four requests and five replies.}
+\label{fig:arms}
+\end{figure}
+
+Two stacks represent the tape strictly to the left and right of the head,
+nearest symbol first. An occupied zero differs from a free slot. Beyond
+the occupied prefix the mathematical tape reads zero. Each tile has a
+second symbol giving its initial content. Seed symbols are logically
+read-only at the end of each visit. A compiled visit may temporarily
+complement them. The hub knows its own initial control and read bit.
+The seed is fixed for a given comparison of histories.
+
+\textbf{Push.} A received bit takes the current slot. If it displaced a
+bit, carry that bit one tile farther. At the first free slot send
+\sym{pushed} back through the chain without further modification.
+
+\textbf{Pop.} Send the request outward through occupied tiles. The first
+free tile replies \sym{empty}. Each occupied tile on the way back installs
+the reply in its own slot and returns its previous symbol. The hub reads
+an empty reply as zero.
+
+\textbf{Restore.} Copy each tile's seed into its live slot. Continue
+outwards if either old symbol was occupied. At the first jointly free slot
+reply \sym{restored}. A sweep that stopped at the first free live slot
+could silently lose a longer seed. A sweep stopping at the end of the seed
+could leave a longer live tail.
+
+\begin{thm}[Local realisation]\label{thm:local}
+For any finite binary tape program and finite input, the strip agrees
+with the table of Theorem~\ref{thm:sim} on all public histories for every
+mask. In particular its completed calls from well-formed stores restore
+the fixed initial image. Let $\ell,r$ be the initial lengths for a given
+instruction and $\ell_0,r_0$ the seed lengths. Costs in block visits for
+one table row are
+\[
+\begin{array}{rl}
+ \text{successful instruction} & 2(\ell+r)+5,\\
+ \text{halt return} & 1,\\
+ \text{inactive reset} & 2(\max(\ell,\ell_0)+\max(r,r_0))+5 .
+\end{array}
+\]
+An uninterrupted active call adds the reset cost evaluated \emph{after}
+the first row.
+\end{thm}
+\begin{proof}
+For a stack of length $m$, push and pop visit $m$ occupied tiles, one free
+slot and $m$ tiles on return. The descriptions above prove the stack effects
+by induction on $m$. The same induction on the larger length gives restoration
+in $2\max(m,m_0)+1$ visits. The joint free slot is sufficient because each
+field occupies a prefix.
+
+At an active successful instruction the hub commits the next state,
+clears the temporary read bit and changes phase. A right move pushes
+the written bit onto the left stack and then pops right. Reverse sides
+for a left move. A third hub visit installs the new read bit and returns
+to the old inlet. The cost is that of the two stack operations and three
+hub visits. A halt instead returns to the opposite inlet in one visit
+without changing phase. An inactive launch restores left, then right,
+then the hub, and exits.
+
+No arm or reply port is public. Thus these paths have exactly the public
+endpoints in the table and have no public interior. Passing a returning
+gate necessarily completes the reset. Induction on letters now transfers
+both strict and ordinary histories. For a direct comparison with a binary
+tape, decode a stack $a::s$ as $a+2\,\mathrm{value}(s)$, with empty value
+zero. Push has that arithmetic effect. Pop takes the low bit and divides
+by two. This also handles trailing occupied zeros.
+\end{proof}
+
+For a fixed finite program all tiles come from a finite library. A fixed
+universal binary interpreter can also keep the hub wiring fixed while the
+program varies on the seed tape. That standard encoding introduces its own
+time overhead. The direct cost formulas apply to instructions actually
+executed. An always-right writer shows why a uniform bound fails. From a
+blank start the left length after $n$ steps is $n$, and an inactive reset
+costs $2n+5$. In general, $n$ successful interrupted moves from a seed of
+total length $s$ cost at most $n(2s+5)+n(n-1)$ block visits, since total
+length grows by at most one each time.
+
+\subsection{From finite tables to one-bit parts}
+A UMC shared-bit element has two approaches. Both flip the bit. The
+switch lane $S$ has two outlets selected by the old bit. The line $L$
+always takes a third outlet. These are the toggle switch and toggle line
+of the input/output gadget literature~\cite{ani}. Each block can be
+implemented by finitely many such elements and directed merges.
+
+Encode a block by $k$ bits. At each inlet read all $k$ bits in order,
+branching on the old values. At the selected leaf the field has been
+complemented. Flip back precisely the bits where the desired value equals
+the old one, and go to the row's destination. All choices at a leaf
+are made when wiring the board.
+
+Several callers need the same bit. Each caller first sets a private
+marker. The common switch sends the marble along the lane of the old
+bit through a sequence of markers. Each miss advances along that lane.
+A hit clears the marker and selects the caller's continuation. The UMC
+ten-switch marker~\cite{umc} restores all its auxiliary pairs. Caller
+index $j$, starting at zero, costs $18+1+10j+6=25+10j$ primitive
+visits. With $m$ slots per data bit the table path therefore costs between
+$25k$ and $2k(15+10m)$ visits. For one tree,
+$(k+1)2^k-1$ slots suffice by counting all internal nodes and allowing
+$k$ repairs at every leaf. Separate inlets can use disjoint intervals.
+
+The public pad at each hub gate is a fresh switch whose two $S$ outlets
+both feed its own $L$. It restores itself in two visits. Only intended
+returns land at its $S$ position. A dispatcher flag used as an inlet mark
+instead could be crossed during a private scan. Hiding the pad interiors
+and the dispatchers therefore preserves each positive public reach. This
+is a concrete use of Proposition~\ref{thm:hit}.
+
+At a switch, the outgoing lane and the new bit determine the incoming
+lane and old bit. Use distinct tracks out of the switch, separating track
+motion from switch visits. Combine incoming tracks only at binary junctions.
+Each track point then has at most two predecessor full configurations.
+In particular, bounded fan-in here follows from a single moving token,
+reversible local switch visits and explicit merges. It does not follow
+from the number of neighbours alone. Private subdivisions preserve the
+untimed language. The switch counts above exclude travel and merges.
+
+\subsection{A board that can be replayed}
+The two-state example starts on a blank tape. In state 0 write one, move
+right and enter state 1. In state 1 on zero write one and move left in
+state 1. On one halt. The left stack goes from empty to $[1]$ and back
+to empty. The right stack ends at $[1]$. The head is on the first one.
+\begin{center}
+\begin{tabular}{@{}llllr@{}}
+\toprule
+Launch & State, read & Returned letter & New phase & Block visits\\
+\midrule
+$A$ & $0,0$ & $(A,A)$ & $B$ & 5\\
+$B$ & $1,0$ & $(B,B)$ & $A$ & 7\\
+$A$ & $1,1$ & $(A,B)$ & $A$ & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+If the first return rolls through instead, the reset costs seven more
+block visits and the call ends at $z$. The shortest failing history has
+three letters. These lengths count visits to the hub and tiles, including the sentinel.
+
+A detachable controller witnesses the interruption policy without an
+operator. Its expected return mark starts at $A$. On a match the controller
+toggles this bit and relaunches at the new mark. On a mismatch it routes
+the marble to a signal cup. The controller is part of the environment.
+The unmodified plant still admits both continuations. Attaching the
+controller implements one particular sequence of choices.
+
+\begin{center}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Two tiles per arm & Switches & Switch visits & Endpoint\\
+\midrule
+Continue from $A$ & 6,111 & 11,624 & $z$, exact initial image\\
+Continue from $B$ & 6,111 & 5,522 & $z$, exact initial image\\
+Controller from $A$ & 6,144 & 9,887 & signal cup\\
+\bottomrule
+\end{tabular}
+\end{center}
+The controller sees $A,B,B$ at visits $2{,}987$, $9{,}496$ and $9{,}815$.
+It expects $A,B,A$. A runner needs only the current pin, the bits and
+an array of outlet wires. The \file{device/README.md}{replay archive}
+includes the flat graph, both compilation modes, a symbolic three-dimensional
+routing check and a wire deletion test. All 81 tile and 96 example hub rows
+agree with executable Lean exports. A separate, unchanged 9,934-switch
+graph takes a program bit and a data bit. Equal bits reach the signal.
+Unequal bits repeat an entire configuration. A growing writer instead
+reaches a distinct exhaustion socket on finite truncations.
+
+We also compiled every join to fan-in at most two. Wire the two incoming
+tracks to the $S$ inlet of a fresh restoring pad. Both branches go to
+its $L$, whose outlet continues up the merge tree. This limits the number
+of incoming wires even if a wire traversal and its source toggle count
+as one step. A given incoming wire determines at most one previous store,
+obtained by undoing the source flip. The binary version has 8,548 switches
+without the controller and 8,592 with it. The first sealed call now takes
+14,012 switch visits and the signal takes 12,151. Deleting the added pad
+visits reproduces both original switch traces exactly.
+
+This is an ideal local realisation. It requires routing, power for upward
+transport, reliable merges and a shared latch. The embedding is large.
+We have not established clearances, impact response, operation with stock
+parts or a physical timing budget.
+
+\section{A finite strip}\label{sec:finite}
+\begin{thm}[Succinct safety]\label{thm:finite}
+On finite, explicitly wired networks with the global store implicit,
+fixed-start safety and the protection budget problem are $\PS$-complete.
+Hardness holds with two marked entrances, one exit, budget zero and
+literal S/L sites on a strip of constant bandwidth. For all publicly
+reachable stores on these instances an uninterrupted call restores the
+same full store after $O(N)$ switch visits, where $N$ counts sites.
+\end{thm}
+\begin{proof}
+Let $M$ be the product of the local state counts and $Q$ the number of
+token positions. After $QM$ primitive steps a path has either stopped or
+repeated a configuration. This suffices to find any positive public reach
+and to test for a missing completion. Guess an ordinary execution alongside
+the unique strict one, looking for a missing strict step. A shortest failure
+uses at most $M^2$ letters by deleting repeated store pairs. Both counters
+and current stores take polynomial space. Apply Savitch's theorem and
+deterministic complementation~\cite{savitch}. Enumerate masks in the same
+space for the budget question.
+
+Fix a polynomial-space decider for true quantified Boolean formulae on
+a binary tape. Acceptance halts. Replace rejection by a perpetual shuttle
+between two reserved cells. Use the preparatory pair of moves from
+Section~\ref{sec:two}. Allocate a polynomial window of $B$ cells with
+sufficient slack and end markers, representing even blank cells as
+occupied. The head stays inside that window. The lengths at instruction
+boundaries sum to $B-1$. During push the sum is at most $B$. Put $B+1$
+tiles on each side, so every operation finds its sentinel. This bounds
+storage even on the perpetual shuttle.
+
+The controller and tiles are fixed, hence have constant switch counts.
+Only adjacent blocks are connected. Order sites block by block, placing
+the exit beside the hub. Unused faults can terminate in private local
+loops. This gives constant bandwidth. Theorem~\ref{thm:local} gives
+linear completed cost and exact reset on reachable stores. The unprotected
+strip is safe exactly on false formulae, a $\PS$-complete set. The two
+preparatory steps ensure that either singleton protection always suffices.
+\end{proof}
+
+The promise covers every store reached with arbitrary public stops enabled.
+Corrupt flag settings are outside that invariant. Earlier work gives
+constant-bandwidth hardness for gadget reachability~\cite{sand}. The extra
+constraints here concern the common completed behaviour and two public
+marks. The companion \file{SUCCINCT.md}{finite-strip note} proves additive
+composition using a reset sweep through several strips, with consequences
+for positive budgets and computing a minimum mask. The earlier short-call
+classification~\cite{short} concerns a different promise, namely constant
+visits from \emph{all} stores over small finite libraries.
+
+\section{Interpretation and limits}
+Persistent Turing machines retain work between interactions and distinguish
+persistent from amnesic semantics~\cite{goldin}. Reactive Turing machines
+attach visible actions to machine transitions~\cite{rtm}. Cooperative
+threads expose explicit yield points~\cite{abadi}. Here the operator gets
+its persistent computation from intermediate returns of a device that
+already implements complete restoration. A synchronising word instead
+asks which input sequence can merge states~\cite{volkov,fernau}. Restoration
+is guaranteed in our hard family.
+
+Universality through dynamical reachability and model checking has a long
+history~\cite{moore,delvenne}. First returns alone preserve the underlying
+trajectory. Our simulation needs a second operation, making the next
+launch at a different inlet while retaining the updated store. An untimed
+language can conceal even the duration of a reset. A timed observer can
+distinguish the two sealed calls in the example on the very first trial.
+No assertion about metric entropy or positive topological entropy follows
+from the halting reduction.
+
+A physical interpretation must say how a source state is encoded, how it
+is recovered, and which interventions are available~\cite{horsman,janzing}.
+In this example the tape projection specifies the representation, the
+marked pads fix the observation sites, and the detachable controller
+pays for relaunch. The same representation gives a direct falsification
+test. Interrupt a move that shortens one stack below its seed length,
+then let the next inactive call run to the cup. Even one lost seed bit,
+uncleared flag or unintended public crossing invalidates the implementation.
+The most useful next experiment is a physical tile that passes this test
+in both directions with no access to a global reset.
+
+\subsection{What changes as a boundary moves?}
+For a single plant the language grows monotonically as stops are enabled.
+The cost of deciding equality belongs to a family of descriptions.
+The examples below keep the observation convention fixed.
+\begin{center}\small
+\begin{tabular}{@{}p{.37\linewidth}p{.30\linewidth}p{.26\linewidth}@{}}
+\toprule
+Descriptions & Question & Result\\
+\midrule
+Explicit global table & Uniform minimum & Unique least, in P\\
+Explicit global table & Fixed-start budget & NP-complete\\
+Finite S/L strip & Fixed-start safety & $\PS$-complete\\
+Extensible strip, finite seed & Fixed-start safety & $\Pi^0_1$-complete\\
+Two starts, one full end, $b=1$ & Expose both & Always unsafe\\
+Finite $b,h,T$, effective calls & Fixed-start safety & Decidable\\
+\bottomrule
+\end{tabular}
+\end{center}
+These rows are compatible. On the finite strips $h$ can grow with the
+input size. On the infinite strip even a single input can have no bound
+on completion times across reachable stores. With one full endpoint and
+injective steps, more time cannot eliminate the cross.
+\clearpage
+\section{Verification boundary}
+The following are Lean 4.24.0 declarations in the \texttt{PriorArt}
+namespace. The links lead to the sources. The integrated
+\src{verification.log}{build receipt} checks dependencies and axioms.
+\begin{center}
+\small
+\begin{tabular}{@{}p{.34\linewidth}p{.60\linewidth}@{}}
+\toprule
+Module & Selected declarations\\
+\midrule
+\src{BoundaryCuts.lean}{BoundaryCuts} & \texttt{nested}, \texttt{common\_section}, \texttt{one\_inlet}\\
+\src{BoundaryPolicy.lean}{BoundaryPolicy} & \texttt{unsafe\_iff}, \texttt{basis\_iff}\\
+\src{BoundaryAlternator.lean}{BoundaryAlternator} & \texttt{bounded\_visits}, \texttt{exact\_length}, \texttt{mask\_at\_halt}\\
+\src{BoundaryUndecidable.lean}{BoundaryUndecidable} & \texttt{no\_safety\_recognizer}, \texttt{no\_safety\_decider}\\
+\src{BoundaryFixedLine.lean}{BoundaryFixedLine} & \texttt{halts\_iff\_stops}, \texttt{live\_two}, \texttt{exact\_masks}\\
+\src{BoundaryCapacity.lean}{BoundaryCapacity} & \texttt{interruption\_bound}, \texttt{interruption\_kraft}, \texttt{wrapped\_bound}\\
+\src{BoundaryInjective.lean}{BoundaryInjective} & \texttt{forced\_gate}, \texttt{singleton\_iff}, \texttt{Both.necessary}\\
+\src{BoundaryMerge.lean}{BoundaryMerge} & \texttt{binary}, \texttt{first\_iff}, \texttt{agrees\_iff}, \texttt{alternator}\\
+\src{BoundaryLocal.lean}{BoundaryLocal} & \texttt{move\_path}, \texttt{reset\_path}, \texttt{row\_path}\\
+\src{BoundaryLocalBridge.lean}{BoundaryLocalBridge} & \texttt{source\_iff}, \texttt{mask\_correct}, \texttt{no\_recognizer} in \texttt{BoundaryLocal}\\
+\src{BoundarySwitch.lean}{BoundarySwitch} & \texttt{table\_steps}, \texttt{allocated\_steps}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The capacity statements use finite lists and natural-number weights,
+so they also apply to infinite underlying spaces. The diagonal theorems
+concern explicit machine predicates. The effective coding arguments,
+complexity classes, sharpness trees, entropy corollary, physical assembly
+of compiled blocks, finite truncation and layout are paper arguments.
+The executable shares identical continuations. Lean provides a compiler
+with separate slots and a general theorem conditional on wiring consistency.
+The exact packed Python graph has replay evidence, without a kernel proof
+of the generated file.
+
+\subsection{Reproducing the finite witness}
+From the repository's \texttt{prior-art} directory, run
+\texttt{python3 verify\_integrity.py}. The command verifies the locked
+inputs and rebuilds the Lean project. In \texttt{changing-boundaries},
+run \texttt{./check.sh} to compare the Lean row export, switch runs
+and both compressed graphs against the archived receipts.
+
+For an independent trace, decompress
+\file{device/writer-binary.json.gz}{\texttt{writer-binary.json.gz}}.
+Copy the array \texttt{initial} and take the start pin from
+\texttt{gates.gate0}. For a pin $p$ put $j=\lfloor p/2\rfloor$.
+Take outlet $2$ for odd $p$, or the old bit at $j$ for even $p$.
+Flip that bit and follow the selected entry in row $j$ of \texttt{wires}.
+Repeat until a string names a socket. The output should be \texttt{WIN}.
+Neither the program table nor a controller outside the file is needed.
+
+The \file{device/binary-results.txt}{binary receipt} includes an independent
+comparison with the compact graph. For every original outlet the checker
+traverses its added pads and recovers the intended destination. It also
+checks that no inlet has more than two incoming wires. The two sealed
+runs end at \texttt{z} and restore the entire initial bit array. After
+the controller signals, the live bits still encode the halted computation.
+Conflating those endpoints would erase the very distinction under study.
+\clearpage
+\input{references.tex}
+\end{document}

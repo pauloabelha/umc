@@ -51,6 +51,17 @@ import LocalRoute
 import LocalThreeVisits
 import LocalThreeStates
 import BipartiteRealization
+import BoundaryCuts
+import BoundaryAlternator
+import BoundaryUndecidable
+import BoundaryFixedLine
+import BoundaryCapacity
+import BoundaryLocal
+import BoundaryLocalBridge
+import BoundarySwitch
+import BoundaryInjective
+import BoundaryMerge
+import BoundaryPolicy
 
 /-!
 # Independent axiom and dependency gate
@@ -330,4 +341,201 @@ run_cmd (checkDependencies ``PriorArt.ShortCalls.Binary.matching_optimal
 run_cmd (checkDependencies ``PriorArt.ShortCalls.Uniform.quotient_iff_cross
   [``PriorArt.ShortCalls.Uniform.dangerous_iff_cross,
    ``PriorArt.OperationalQuotient.quotient_uniform_iff])
+run_cmd (checkDependencies ``PriorArt.BoundaryCuts.nested
+  [``PriorArt.BoundaryCuts.forget,
+   ``PriorArt.BoundaryCuts.join])
+run_cmd (checkDependencies ``PriorArt.BoundaryCuts.common_section
+  [``PriorArt.BoundaryCuts.nested])
+run_cmd (checkDependencies ``PriorArt.BoundaryCuts.one_inlet
+  [``PriorArt.BoundaryCuts.suffix,
+   ``PriorArt.BoundaryCuts.resume,
+   ``PriorArt.OperationalQuotient.quotient_uniform_iff,
+   ``PriorArt.Common.run_append])
+run_cmd (checkDependencies ``PriorArt.BoundaryAlternator.hidden_reset
+  [``PriorArt.BoundaryAlternator.complete_reset,
+   ``PriorArt.ResetTable.hidden_constant])
+run_cmd (checkDependencies ``PriorArt.BoundaryAlternator.bounded_visits
+  [``PriorArt.ResetTable.network_reset_in_two,
+   ``PriorArt.Network.advance])
+run_cmd (checkDependencies ``PriorArt.BoundaryAlternator.exact_length
+  [``PriorArt.BoundaryAlternator.signal_obstruction,
+   ``PriorArt.BoundaryAlternator.obstruction_lower,
+   ``PriorArt.BoundaryAlternator.obstruction_iff,
+   ``PriorArt.BoundaryAlternator.earlier])
+run_cmd (checkDependencies ``PriorArt.BoundaryAlternator.quotient_iff_not_halts
+  [``PriorArt.BoundaryAlternator.agreement_iff,
+   ``PriorArt.BoundaryAlternator.exact_length,
+   ``PriorArt.ResetTable.safe_quotient_iff,
+   ``PriorArt.OperationalQuotient.wrapped_quotient_iff])
+run_cmd (checkDependencies ``PriorArt.BoundaryAlternator.mask_at_halt
+  [``PriorArt.BoundaryAlternator.masked_iff,
+   ``PriorArt.BoundaryAlternator.native_with_mask,
+   ``PriorArt.ResetTable.safe_quotient_iff])
+run_cmd (checkDependencies ``PriorArt.BoundaryAlternator.one_entrance
+  [``PriorArt.BoundaryAlternator.necessary_cross])
+run_cmd (checkDependencies ``PriorArt.BoundaryAlternator.one_visit
+  [``PriorArt.BoundaryAlternator.necessary_cross])
+run_cmd (checkDependencies ``PriorArt.BoundaryUndecidable.no_safety_recognizer
+  [``PriorArt.BoundaryUndecidable.no_recognizer,
+   ``PriorArt.BoundaryUndecidable.safe_iff_nonhalting,
+   ``PriorArt.BoundaryAlternator.quotient_iff_not_halts])
+run_cmd (checkDependencies ``PriorArt.BoundaryUndecidable.no_safety_decider
+  [``PriorArt.BoundaryUndecidable.no_decider,
+   ``PriorArt.BoundaryUndecidable.no_recognizer,
+   ``PriorArt.BoundaryUndecidable.recognizes_of_decides,
+   ``PriorArt.BoundaryUndecidable.run_lift,
+   ``PriorArt.BoundaryUndecidable.lifted_halt,
+   ``PriorArt.BoundaryAlternator.quotient_iff_not_halts])
+run_cmd (checkDependencies ``PriorArt.BoundaryFixedLine.halts_iff_stops
+  [``PriorArt.BoundaryFixedLine.domain,
+   ``PriorArt.BoundaryFixedLine.run_steps,
+   ``PriorArt.BoundaryUndecidable.run_trace,
+   ``Seven.table_domain,
+   ``FixedNeighbor.SignedReplay.unbounded_exact,
+   ``FixedNeighbor.SignedReplay.source_nonhalting_iff_arbitrarily_long_traces])
+run_cmd (checkDependencies ``PriorArt.BoundaryFixedLine.exact_masks
+  [``PriorArt.BoundaryFixedLine.halts_iff_stops,
+   ``PriorArt.BoundaryFixedLine.live_two,
+   ``PriorArt.BoundaryAlternator.masked_iff])
+run_cmd (checkDependencies ``PriorArt.BoundaryFixedLine.no_safety_recognizer
+  [``PriorArt.BoundaryUndecidable.no_recognizer,
+   ``PriorArt.BoundaryFixedLine.safe_iff_nonhalting,
+   ``PriorArt.BoundaryFixedLine.halts_iff_stops])
+run_cmd (checkDependencies ``PriorArt.BoundaryFixedLine.no_safety_decider
+  [``PriorArt.BoundaryUndecidable.no_decider,
+   ``PriorArt.BoundaryFixedLine.safe_iff_nonhalting,
+   ``PriorArt.BoundaryFixedLine.halts_iff_stops,
+   ``PriorArt.BoundaryAlternator.quotient_iff_not_halts])
+run_cmd (checkDependencies ``PriorArt.BoundaryCapacity.interruption_bound
+  [``PriorArt.BoundaryCapacity.interruption_cover,
+   ``PriorArt.BoundaryCapacity.residual,
+   ``PriorArt.BoundaryCapacity.ball_cover,
+   ``PriorArt.BoundaryCapacity.exact_cover])
+run_cmd (checkDependencies ``PriorArt.BoundaryCapacity.single_reset_bound
+  [``PriorArt.BoundaryCapacity.interruption_bound])
+run_cmd (checkDependencies ``PriorArt.BoundaryCapacity.injective_bound
+  [``PriorArt.BoundaryCapacity.single_reset_bound])
+run_cmd (checkDependencies ``PriorArt.BoundaryCapacity.wrapped_bound
+  [``PriorArt.BoundaryCapacity.single_reset_bound,
+   ``PriorArt.BoundaryCapacity.stop_of_positive,
+   ``PriorArt.SelectiveOperational.selected_moved_iff])
+run_cmd (checkDependencies ``PriorArt.BoundaryCapacity.interruption_kraft
+  [``PriorArt.BoundaryCapacity.kraft,
+   ``PriorArt.BoundaryCapacity.residual])
+run_cmd (checkDependencies ``PriorArt.BoundaryLocal.row_path
+  [``PriorArt.BoundaryLocal.reset_path,
+   ``PriorArt.BoundaryLocal.restore,
+   ``PriorArt.BoundaryLocal.move_path,
+   ``PriorArt.BoundaryLocal.push,
+   ``PriorArt.BoundaryLocal.pop,
+   ``PriorArt.BoundaryLocal.halt_path,
+   ``PriorArt.Network.advance])
+run_cmd (checkDependencies ``PriorArt.BoundaryLocal.hidden_reset
+  [``PriorArt.BoundaryLocal.completion,
+   ``PriorArt.BoundaryLocal.row_path,
+   ``PriorArt.DirectedWiring.hidden_iff])
+run_cmd (checkDependencies ``PriorArt.BoundaryLocal.agreement_iff
+  [``PriorArt.BoundaryLocal.public_words,
+   ``PriorArt.BoundaryLocal.strict_words,
+   ``PriorArt.BoundaryLocal.gate_move,
+   ``PriorArt.BoundaryLocal.exit_move,
+   ``PriorArt.BoundaryLocal.row_path,
+   ``PriorArt.OperationalQuotient.wrapped_quotient_iff])
+run_cmd (checkDependencies ``PriorArt.BoundaryLocal.mask_correct
+  [``PriorArt.BoundaryLocal.agreement_iff,
+   ``PriorArt.BoundaryAlternator.native_with_mask,
+   ``PriorArt.BoundaryLocal.haltAt_iff,
+   ``PriorArt.BoundaryLocal.decode_step])
+run_cmd (checkDependencies ``PriorArt.BoundaryLocal.exact_length
+  [``PriorArt.BoundaryLocal.bad_iff,
+   ``PriorArt.BoundaryAlternator.exact_length,
+   ``PriorArt.BoundaryLocal.haltAt_iff])
+run_cmd (checkDependencies ``PriorArt.BoundaryLocal.source_iff
+  [``PriorArt.BoundaryLocal.quotient_iff_not_halts,
+   ``PriorArt.BoundaryLocal.decode_encode,
+   ``PriorArt.BoundaryLocal.agreement_iff,
+   ``PriorArt.BoundaryAlternator.quotient_iff_not_halts])
+run_cmd (checkDependencies ``PriorArt.BoundaryLocal.no_recognizer
+  [``PriorArt.BoundaryUndecidable.no_recognizer,
+   ``PriorArt.BoundaryLocal.source_iff])
+run_cmd (checkDependencies ``PriorArt.BoundaryLocal.no_decider
+  [``PriorArt.BoundaryUndecidable.no_decider,
+   ``PriorArt.BoundaryLocal.source_iff,
+   ``PriorArt.BoundaryLocal.push,
+   ``PriorArt.BoundaryLocal.pop,
+   ``PriorArt.BoundaryLocal.restore])
+run_cmd (checkDependencies ``PriorArt.BoundarySwitch.table_steps
+  [``PriorArt.BoundarySwitch.trace,
+   ``PriorArt.BoundarySwitch.compile_correct,
+   ``PriorArt.BoundarySwitch.inspect_eval,
+   ``PriorArt.BoundarySwitch.repair_eval,
+   ``Direct.call_exact])
+run_cmd (checkDependencies ``PriorArt.BoundarySwitch.allocated_steps
+  [``PriorArt.BoundarySwitch.table_steps,
+   ``PriorArt.BoundarySwitch.allocated,
+   ``PriorArt.BoundarySwitch.compile_slots,
+   ``Direct.call_exact])
+run_cmd (checkDependencies ``PriorArt.BoundaryInjective.chain
+  [``PriorArt.BoundaryInjective.prefix_of_le,
+   ``PriorArt.BoundaryCapacity.exact_cover,
+   ``PriorArt.BoundaryCapacity.onRoute_run])
+run_cmd (checkDependencies ``PriorArt.BoundaryInjective.forced_gate
+  [``PriorArt.BoundaryInjective.chain,
+   ``PriorArt.BoundaryInjective.bad_cross,
+   ``PriorArt.OperationalQuotient.wrapped_quotient_iff])
+run_cmd (checkDependencies ``PriorArt.BoundaryInjective.unsafe_empty
+  [``PriorArt.BoundaryInjective.forced_gate,
+   ``PriorArt.BoundaryInjective.safe_iff])
+run_cmd (checkDependencies ``PriorArt.BoundaryInjective.singleton_iff
+  [``PriorArt.BoundaryInjective.short_failure,
+   ``PriorArt.BoundaryInjective.extend_context,
+   ``PriorArt.BoundaryInjective.bad_iff,
+   ``PriorArt.OperationalQuotient.strict_step_iff])
+run_cmd (checkDependencies ``PriorArt.BoundaryInjective.Both.one
+  [``PriorArt.BoundaryInjective.Both.inverse])
+run_cmd (checkDependencies ``PriorArt.BoundaryInjective.Both.restored
+  [``PriorArt.BoundaryInjective.Both.board,
+   ``PriorArt.Network.advance])
+run_cmd (checkDependencies ``PriorArt.BoundaryInjective.Both.necessary
+  [``PriorArt.BoundaryInjective.bad_cross,
+   ``PriorArt.BoundaryInjective.safe_iff,
+   ``PriorArt.BoundaryInjective.Both.board])
+run_cmd (checkDependencies ``PriorArt.BoundaryMerge.binary
+  [``PriorArt.BoundaryMerge.Codes,
+   ``PriorArt.BoundaryCapacity.BoundedPred])
+run_cmd (checkDependencies ``PriorArt.BoundaryMerge.first_iff
+  [``PriorArt.BoundaryMerge.first,
+   ``PriorArt.BoundaryMerge.countdown,
+   ``PriorArt.Common.FirstExit.unique])
+run_cmd (checkDependencies ``PriorArt.BoundaryMerge.runs_iff
+  [``PriorArt.BoundaryMerge.lift,
+   ``PriorArt.BoundaryMerge.first,
+   ``PriorArt.BoundaryMerge.countdown,
+   ``PriorArt.Common.run_append])
+run_cmd (checkDependencies ``PriorArt.BoundaryMerge.positive_iff
+  [``PriorArt.BoundaryMerge.runs_iff])
+run_cmd (checkDependencies ``PriorArt.BoundaryMerge.agrees_iff
+  [``PriorArt.BoundaryMerge.observed_eq,
+   ``PriorArt.BoundaryMerge.positive_iff,
+   ``PriorArt.OperationalQuotient.wrapped_quotient_iff,
+   ``PriorArt.OperationalQuotient.strict_legal_iff])
+run_cmd (checkDependencies ``PriorArt.BoundaryMerge.alternator
+  [``PriorArt.BoundaryMerge.binary,
+   ``PriorArt.BoundaryMerge.agrees_iff,
+   ``PriorArt.BoundaryAlternator.quotient_iff_not_halts])
+run_cmd (checkDependencies ``PriorArt.BoundaryPolicy.bounded_visits
+  [``PriorArt.BoundaryPolicy.complete_reset,
+   ``PriorArt.ResetTable.network_reset_in_two])
+run_cmd (checkDependencies ``PriorArt.BoundaryPolicy.quotient_iff
+  [``PriorArt.BoundaryPolicy.safety_iff,
+   ``PriorArt.ResetTable.safe_of_invariant,
+   ``PriorArt.ResetTable.safe_stop,
+   ``PriorArt.ResetTable.safe_quotient_iff])
+run_cmd (checkDependencies ``PriorArt.BoundaryPolicy.unsafe_iff
+  [``PriorArt.BoundaryPolicy.quotient_iff])
+run_cmd (checkDependencies ``PriorArt.BoundaryPolicy.basis_iff
+  [``PriorArt.BoundaryPolicy.trial,
+   ``PriorArt.ResetTable.safe_of_invariant,
+   ``PriorArt.ResetTable.safe_stop,
+   ``PriorArt.ResetTable.safe_quotient_iff])
 end PriorArtIntegrity

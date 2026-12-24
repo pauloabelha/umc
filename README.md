@@ -64,6 +64,12 @@ A completed call can reset every switch and still hide a computation between vis
 
 [Lean proofs and reproduction](prior-art/label-cut/README.md) · [Literature review](prior-art/label-cut/PRIOR-ART.md) · [Finite checks](prior-art/protection-experiments/README.md)
 
+## What can a reset machine compute?
+
+The [boundary paper](prior-art/changing-boundaries/BOUNDARIES.pdf) builds a two-entrance machine that restores its entire store on every completed call. Catching and relaunching the marble can run a binary tape program. The paper proves a bound on the number of intermediate states and shows why a common endpoint forces a visible cross when each state has at most one predecessor.
+
+[Lean proofs](prior-art/changing-boundaries/README.md) · [Switch wiring and replay](prior-art/changing-boundaries/device/README.md) · [Finite strips](prior-art/changing-boundaries/SUCCINCT.md) · [Prior art](prior-art/changing-boundaries/PRIOR-ART.md)
+
 ## Try the loop
 
 1. Open [**Simple Loop**](https://umc-rust.vercel.app/simulator/?component=closed-loop&mode=cpu). Press **Run** and **Follow marble** to see the same marble return to the lift.
