@@ -65,3 +65,14 @@ ascents. A stock-wheel count is still undefined. All 112,704 original
 wire destinations are rechecked after translating the global port
 locations. This is a parametric integer-centreline candidate with
 tested topology; no claim of practical size, finite clearance or fit.
+
+## Orbitable 3D room viewer
+`crystal-room-3d.mjs` projects the same conditional room manifest from an
+orbitable 3D camera; it does not call a physics evaluator or alter native
+state. It reuses repository M09 FerryElevator, T-gate and merge model-body
+descriptors plus M18/M56 source-profile approximations. Transport
+envelopes follow the actual directed route segments; they are not stock
+part counts or qualified supports. Drag, two-finger pinch, +/- and Focus
+work without WebGL (software projection of 3D geometry). Cubes and
+static models preserve camera and the native contact cursor. The 2D
+reference-sprite version is still available.
