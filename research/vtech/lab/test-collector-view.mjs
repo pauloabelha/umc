@@ -1,0 +1,30 @@
+import {chromium} from 'playwright';
+import assert from 'node:assert/strict';
+const browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE??undefined,headless:true,args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+try {
+ const page=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto(process.env.COLLECTOR_VIEW_URL??'http://127.0.0.1:4192/research/vtech/lab/collector-adder.html');
+ await page.waitForFunction(()=>document.querySelector('#model').dataset.cursor);
+ const cursor=()=>page.locator('#model').getAttribute('data-cursor');
+ const initial=await cursor();
+ assert.equal(await page.locator('#inventory-count').innerText(),'250 MODEL LEAVES · 255 MATES');
+ assert.equal(await page.locator('#lift-count').innerText(),'41');
+ assert.match(await page.locator('#stock-gaps').innerText(),/0 rail-to-rail/);
+ await page.locator('#lattice').click();assert.equal(await cursor(),initial);
+ assert.ok(Number(await page.locator('#model').getAttribute('data-voxels'))>0);
+ await page.locator('#models').click();assert.equal(await cursor(),initial);
+ await page.locator('#follow').click();assert.equal(await page.locator('#follow').getAttribute('aria-pressed'),'true');
+ await page.locator('#step').click();assert.notEqual(await cursor(),initial);assert.equal(await page.locator('#visits').innerText(),'1');
+ await page.locator('#speed').selectOption('1');await page.locator('#play').click();
+ await page.waitForFunction(()=>Boolean(document.querySelector('#model').dataset.flight));
+ await page.locator('#play').click();assert.equal(await page.locator('#visits').innerText(),'1');
+ const flight=JSON.parse(await page.locator('#model').getAttribute('data-flight'));assert.equal(flight.component,JSON.parse(await cursor()).component);assert.ok(flight.fraction<1);
+ await page.locator('#finish').click();assert.equal(await page.locator('#sum').innerText(),'8');
+ assert.equal(await page.locator('#status').innerText(),'Halted');
+ await page.locator('#a').selectOption('7');await page.locator('#b').selectOption('7');await page.locator('#lattice').click();await page.locator('#finish').click();
+ assert.equal(await page.locator('#sum').innerText(),'14');assert.equal(await page.locator('#status').innerText(),'Halted');
+ await page.locator('#models').click();await page.locator('#overview').click();
+ assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),390);
+ assert.deepEqual(errors,[]);await page.screenshot({path:'/tmp/collector-mobile.png',fullPage:true});console.log('mobile: same cursor across both representations; one-leaf step, follow, 3+5=8, 7+7=14, zero page errors');
+} finally {await browser.close();}

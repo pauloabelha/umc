@@ -1,0 +1,5822 @@
+{
+  "format": "umc-placed-model-candidate-v1",
+  "placements": [
+    {
+      "id": "b0",
+      "position": [
+        0.72,
+        0.24,
+        1.08
+      ],
+      "yaw": 3.141592653589793,
+      "recipe": {
+        "kind": "core",
+        "name": "b0"
+      }
+    },
+    {
+      "id": "b1",
+      "position": [
+        0.8999999999999999,
+        0.18,
+        0.8999999999999999
+      ],
+      "yaw": 3.141592653589793,
+      "recipe": {
+        "kind": "core",
+        "name": "b1"
+      }
+    },
+    {
+      "id": "b2",
+      "position": [
+        1.08,
+        0.12,
+        0.72
+      ],
+      "yaw": 3.141592653589793,
+      "recipe": {
+        "kind": "core",
+        "name": "b2"
+      }
+    },
+    {
+      "id": "s0",
+      "position": [
+        1.26,
+        0.24,
+        1.26
+      ],
+      "yaw": 0,
+      "recipe": {
+        "kind": "core",
+        "name": "s0"
+      }
+    },
+    {
+      "id": "s1",
+      "position": [
+        1.44,
+        0.18,
+        1.44
+      ],
+      "yaw": 0,
+      "recipe": {
+        "kind": "core",
+        "name": "s1"
+      }
+    },
+    {
+      "id": "s2",
+      "position": [
+        1.6199999999999999,
+        0.12,
+        1.6199999999999999
+      ],
+      "yaw": 0,
+      "recipe": {
+        "kind": "core",
+        "name": "s2"
+      }
+    },
+    {
+      "id": "s3",
+      "position": [
+        1.7999999999999998,
+        0.06,
+        1.7999999999999998
+      ],
+      "yaw": 0,
+      "recipe": {
+        "kind": "core",
+        "name": "s3"
+      }
+    },
+    {
+      "id": "dm0-m03",
+      "position": [
+        -0.12,
+        0.18,
+        1.3499999999999999
+      ],
+      "yaw": 3.141592653589793,
+      "recipe": {
+        "kind": "core",
+        "name": "dm0-m03"
+      }
+    },
+    {
+      "id": "dm0-t10",
+      "position": [
+        -0.12,
+        0.18,
+        1.3499999999999999
+      ],
+      "yaw": 3.141592653589793,
+      "recipe": {
+        "kind": "core",
+        "name": "dm0-t10"
+      }
+    },
+    {
+      "id": "dm1-m03",
+      "position": [
+        -0.54,
+        0.12,
+        0.57
+      ],
+      "yaw": 3.141592653589793,
+      "recipe": {
+        "kind": "core",
+        "name": "dm1-m03"
+      }
+    },
+    {
+      "id": "dm1-t10",
+      "position": [
+        -0.54,
+        0.12,
+        0.57
+      ],
+      "yaw": 3.141592653589793,
+      "recipe": {
+        "kind": "core",
+        "name": "dm1-t10"
+      }
+    },
+    {
+      "id": "im0-m03",
+      "position": [
+        0.6,
+        0.18,
+        2.31
+      ],
+      "yaw": 3.141592653589793,
+      "recipe": {
+        "kind": "core",
+        "name": "im0-m03"
+      }
+    },
+    {
+      "id": "im0-t10",
+      "position": [
+        0.6,
+        0.18,
+        2.31
+      ],
+      "yaw": 3.141592653589793,
+      "recipe": {
+        "kind": "core",
+        "name": "im0-t10"
+      }
+    },
+    {
+      "id": "im1-m03",
+      "position": [
+        1.3199999999999998,
+        0.12,
+        2.85
+      ],
+      "yaw": 3.141592653589793,
+      "recipe": {
+        "kind": "core",
+        "name": "im1-m03"
+      }
+    },
+    {
+      "id": "im1-t10",
+      "position": [
+        1.3199999999999998,
+        0.12,
+        2.85
+      ],
+      "yaw": 3.141592653589793,
+      "recipe": {
+        "kind": "core",
+        "name": "im1-t10"
+      }
+    },
+    {
+      "id": "im2-m03",
+      "position": [
+        -0.24,
+        0.18,
+        2.67
+      ],
+      "yaw": 3.141592653589793,
+      "recipe": {
+        "kind": "core",
+        "name": "im2-m03"
+      }
+    },
+    {
+      "id": "im2-t10",
+      "position": [
+        -0.24,
+        0.18,
+        2.67
+      ],
+      "yaw": 3.141592653589793,
+      "recipe": {
+        "kind": "core",
+        "name": "im2-t10"
+      }
+    },
+    {
+      "id": "exitStub5",
+      "position": [
+        0.54,
+        0.24,
+        0.99
+      ],
+      "yaw": 3.141592653589793,
+      "recipe": {
+        "kind": "stub",
+        "cells": 2
+      }
+    },
+    {
+      "id": "exitStub5-B01",
+      "position": [
+        0.48000000000000004,
+        0.24,
+        0.99
+      ],
+      "yaw": 3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "B01"
+      }
+    },
+    {
+      "id": "entryStub5",
+      "position": [
+        0,
+        0.24,
+        1.3499999999999999
+      ],
+      "yaw": 3.141592653589793,
+      "recipe": {
+        "kind": "stub",
+        "cells": 2
+      }
+    },
+    {
+      "id": "entryStub5-B01",
+      "position": [
+        0.06,
+        0.24,
+        1.3499999999999999
+      ],
+      "yaw": 3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "B01"
+      }
+    },
+    {
+      "id": "exitStub6",
+      "position": [
+        0.72,
+        0.18,
+        0.8099999999999998
+      ],
+      "yaw": 3.141592653589793,
+      "recipe": {
+        "kind": "stub",
+        "cells": 2
+      }
+    },
+    {
+      "id": "exitStub6-B01",
+      "position": [
+        0.6599999999999999,
+        0.18,
+        0.8099999999999998
+      ],
+      "yaw": 3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "B01"
+      }
+    },
+    {
+      "id": "entryStub6",
+      "position": [
+        -0.24,
+        0.24,
+        1.3499999999999999
+      ],
+      "yaw": -1.2246467991473532e-16,
+      "recipe": {
+        "kind": "stub",
+        "cells": 2
+      }
+    },
+    {
+      "id": "entryStub6-B01",
+      "position": [
+        -0.3,
+        0.24,
+        1.3499999999999999
+      ],
+      "yaw": -1.2246467991473532e-16,
+      "recipe": {
+        "kind": "route",
+        "name": "B01"
+      }
+    },
+    {
+      "id": "exitStub7",
+      "position": [
+        -0.18,
+        0.06,
+        1.2899999999999998
+      ],
+      "yaw": 3.141592653589793,
+      "recipe": {
+        "kind": "stub",
+        "cells": 2
+      }
+    },
+    {
+      "id": "exitStub7-B01",
+      "position": [
+        -0.24,
+        0.06,
+        1.2899999999999998
+      ],
+      "yaw": 3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "B01"
+      }
+    },
+    {
+      "id": "entryStub7",
+      "position": [
+        -0.42000000000000004,
+        0.18,
+        0.57
+      ],
+      "yaw": 3.141592653589793,
+      "recipe": {
+        "kind": "stub",
+        "cells": 2
+      }
+    },
+    {
+      "id": "entryStub7-B01",
+      "position": [
+        -0.36000000000000004,
+        0.18,
+        0.57
+      ],
+      "yaw": 3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "B01"
+      }
+    },
+    {
+      "id": "exitStub8",
+      "position": [
+        0.9000000000000001,
+        0.12,
+        0.6299999999999999
+      ],
+      "yaw": 3.141592653589793,
+      "recipe": {
+        "kind": "stub",
+        "cells": 2
+      }
+    },
+    {
+      "id": "exitStub8-B01",
+      "position": [
+        0.8400000000000001,
+        0.12,
+        0.6299999999999999
+      ],
+      "yaw": 3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "B01"
+      }
+    },
+    {
+      "id": "entryStub8",
+      "position": [
+        -0.6600000000000001,
+        0.18,
+        0.57
+      ],
+      "yaw": -1.2246467991473532e-16,
+      "recipe": {
+        "kind": "stub",
+        "cells": 2
+      }
+    },
+    {
+      "id": "entryStub8-B01",
+      "position": [
+        -0.7200000000000002,
+        0.18,
+        0.57
+      ],
+      "yaw": -1.2246467991473532e-16,
+      "recipe": {
+        "kind": "route",
+        "name": "B01"
+      }
+    },
+    {
+      "id": "exitStub9",
+      "position": [
+        -0.6,
+        0,
+        0.5099999999999999
+      ],
+      "yaw": 3.141592653589793,
+      "recipe": {
+        "kind": "stub",
+        "cells": 2
+      }
+    },
+    {
+      "id": "exitStub9-B01",
+      "position": [
+        -0.6599999999999999,
+        0,
+        0.5099999999999999
+      ],
+      "yaw": 3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "B01"
+      }
+    },
+    {
+      "id": "entryStub9",
+      "position": [
+        1.35,
+        0.3,
+        1.2
+      ],
+      "yaw": -1.5707963267948966,
+      "recipe": {
+        "kind": "stub",
+        "cells": 2
+      }
+    },
+    {
+      "id": "entryStub9-B01",
+      "position": [
+        1.35,
+        0.3,
+        1.14
+      ],
+      "yaw": -1.5707963267948966,
+      "recipe": {
+        "kind": "route",
+        "name": "B01"
+      }
+    },
+    {
+      "id": "exitStub10",
+      "position": [
+        1.26,
+        0.24,
+        1.35
+      ],
+      "yaw": -3.141592653589793,
+      "recipe": {
+        "kind": "stub",
+        "cells": 2
+      }
+    },
+    {
+      "id": "exitStub10-B01",
+      "position": [
+        1.2,
+        0.24,
+        1.35
+      ],
+      "yaw": -3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "B01"
+      }
+    },
+    {
+      "id": "entryStub10",
+      "position": [
+        0.72,
+        0.24,
+        2.31
+      ],
+      "yaw": 3.141592653589793,
+      "recipe": {
+        "kind": "stub",
+        "cells": 2
+      }
+    },
+    {
+      "id": "entryStub10-B01",
+      "position": [
+        0.78,
+        0.24,
+        2.31
+      ],
+      "yaw": 3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "B01"
+      }
+    },
+    {
+      "id": "exitStub11",
+      "position": [
+        1.44,
+        0.18,
+        1.53
+      ],
+      "yaw": -3.141592653589793,
+      "recipe": {
+        "kind": "stub",
+        "cells": 2
+      }
+    },
+    {
+      "id": "exitStub11-B01",
+      "position": [
+        1.38,
+        0.18,
+        1.53
+      ],
+      "yaw": -3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "B01"
+      }
+    },
+    {
+      "id": "entryStub11",
+      "position": [
+        0.48000000000000004,
+        0.24,
+        2.31
+      ],
+      "yaw": -1.2246467991473532e-16,
+      "recipe": {
+        "kind": "stub",
+        "cells": 2
+      }
+    },
+    {
+      "id": "entryStub11-B01",
+      "position": [
+        0.42000000000000004,
+        0.24,
+        2.31
+      ],
+      "yaw": -1.2246467991473532e-16,
+      "recipe": {
+        "kind": "route",
+        "name": "B01"
+      }
+    },
+    {
+      "id": "exitStub12",
+      "position": [
+        1.6199999999999999,
+        0.12,
+        1.71
+      ],
+      "yaw": -3.141592653589793,
+      "recipe": {
+        "kind": "stub",
+        "cells": 2
+      }
+    },
+    {
+      "id": "exitStub12-B01",
+      "position": [
+        1.5599999999999998,
+        0.12,
+        1.71
+      ],
+      "yaw": -3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "B01"
+      }
+    },
+    {
+      "id": "entryStub12",
+      "position": [
+        1.44,
+        0.18,
+        2.85
+      ],
+      "yaw": 3.141592653589793,
+      "recipe": {
+        "kind": "stub",
+        "cells": 2
+      }
+    },
+    {
+      "id": "entryStub12-B01",
+      "position": [
+        1.5,
+        0.18,
+        2.85
+      ],
+      "yaw": 3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "B01"
+      }
+    },
+    {
+      "id": "exitStub13",
+      "position": [
+        1.7999999999999998,
+        0.06,
+        1.89
+      ],
+      "yaw": -3.141592653589793,
+      "recipe": {
+        "kind": "stub",
+        "cells": 2
+      }
+    },
+    {
+      "id": "exitStub13-B01",
+      "position": [
+        1.7399999999999998,
+        0.06,
+        1.89
+      ],
+      "yaw": -3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "B01"
+      }
+    },
+    {
+      "id": "entryStub13",
+      "position": [
+        1.1999999999999997,
+        0.18,
+        2.85
+      ],
+      "yaw": -1.2246467991473532e-16,
+      "recipe": {
+        "kind": "stub",
+        "cells": 2
+      }
+    },
+    {
+      "id": "entryStub13-B01",
+      "position": [
+        1.1399999999999997,
+        0.18,
+        2.85
+      ],
+      "yaw": -1.2246467991473532e-16,
+      "recipe": {
+        "kind": "route",
+        "name": "B01"
+      }
+    },
+    {
+      "id": "exitStub14",
+      "position": [
+        0.54,
+        0.06,
+        2.25
+      ],
+      "yaw": 3.141592653589793,
+      "recipe": {
+        "kind": "stub",
+        "cells": 2
+      }
+    },
+    {
+      "id": "exitStub14-B01",
+      "position": [
+        0.48000000000000004,
+        0.06,
+        2.25
+      ],
+      "yaw": 3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "B01"
+      }
+    },
+    {
+      "id": "entryStub14",
+      "position": [
+        -0.12,
+        0.24,
+        2.67
+      ],
+      "yaw": 3.141592653589793,
+      "recipe": {
+        "kind": "stub",
+        "cells": 2
+      }
+    },
+    {
+      "id": "entryStub14-B01",
+      "position": [
+        -0.06,
+        0.24,
+        2.67
+      ],
+      "yaw": 3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "B01"
+      }
+    },
+    {
+      "id": "exitStub15",
+      "position": [
+        1.2599999999999998,
+        0,
+        2.79
+      ],
+      "yaw": 3.141592653589793,
+      "recipe": {
+        "kind": "stub",
+        "cells": 2
+      }
+    },
+    {
+      "id": "exitStub15-B01",
+      "position": [
+        1.1999999999999997,
+        0,
+        2.79
+      ],
+      "yaw": 3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "B01"
+      }
+    },
+    {
+      "id": "entryStub15",
+      "position": [
+        -0.36,
+        0.24,
+        2.67
+      ],
+      "yaw": -1.2246467991473532e-16,
+      "recipe": {
+        "kind": "stub",
+        "cells": 2
+      }
+    },
+    {
+      "id": "entryStub15-B01",
+      "position": [
+        -0.42,
+        0.24,
+        2.67
+      ],
+      "yaw": -1.2246467991473532e-16,
+      "recipe": {
+        "kind": "route",
+        "name": "B01"
+      }
+    },
+    {
+      "id": "exitStub16",
+      "position": [
+        -0.3,
+        0.06,
+        2.61
+      ],
+      "yaw": 3.141592653589793,
+      "recipe": {
+        "kind": "stub",
+        "cells": 2
+      }
+    },
+    {
+      "id": "exitStub16-B01",
+      "position": [
+        -0.36,
+        0.06,
+        2.61
+      ],
+      "yaw": 3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "B01"
+      }
+    },
+    {
+      "id": "entryStub16",
+      "position": [
+        0.63,
+        0.3,
+        1.1400000000000001
+      ],
+      "yaw": 1.5707963267948966,
+      "recipe": {
+        "kind": "stub",
+        "cells": 2
+      }
+    },
+    {
+      "id": "entryStub16-B01",
+      "position": [
+        0.63,
+        0.3,
+        1.2000000000000002
+      ],
+      "yaw": 1.5707963267948966,
+      "recipe": {
+        "kind": "route",
+        "name": "B01"
+      }
+    },
+    {
+      "id": "wire0-0",
+      "position": [
+        0.72,
+        0.24,
+        0.99
+      ],
+      "yaw": 0,
+      "recipe": {
+        "kind": "route",
+        "name": "carry-curve-left"
+      }
+    },
+    {
+      "id": "wire1-0",
+      "position": [
+        0.8999999999999999,
+        0.18,
+        0.8099999999999999
+      ],
+      "yaw": 0,
+      "recipe": {
+        "kind": "route",
+        "name": "carry-curve-left"
+      }
+    },
+    {
+      "id": "wire2-0",
+      "position": [
+        1.44,
+        0.24,
+        1.3499999999999999
+      ],
+      "yaw": 0,
+      "recipe": {
+        "kind": "route",
+        "name": "carry-curve-right"
+      }
+    },
+    {
+      "id": "wire3-0",
+      "position": [
+        1.6199999999999999,
+        0.18,
+        1.53
+      ],
+      "yaw": 0,
+      "recipe": {
+        "kind": "route",
+        "name": "carry-curve-right"
+      }
+    },
+    {
+      "id": "wire4-0",
+      "position": [
+        1.7999999999999998,
+        0.12,
+        1.71
+      ],
+      "yaw": 0,
+      "recipe": {
+        "kind": "route",
+        "name": "carry-curve-right"
+      }
+    },
+    {
+      "id": "wire10-0",
+      "position": [
+        1.14,
+        0.24,
+        1.3499999999999999
+      ],
+      "yaw": -3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "carry-curve-left"
+      }
+    },
+    {
+      "id": "wire10-1",
+      "position": [
+        1.05,
+        0.24,
+        1.44
+      ],
+      "yaw": -1.5707963267948966,
+      "recipe": {
+        "kind": "route",
+        "name": "lift-M09"
+      }
+    },
+    {
+      "id": "wire10-2",
+      "position": [
+        1.05,
+        0.3,
+        1.6199999999999999
+      ],
+      "yaw": -1.5707963267948966,
+      "recipe": {
+        "kind": "route",
+        "name": "ramp"
+      }
+    },
+    {
+      "id": "wire10-3",
+      "position": [
+        1.05,
+        0.24,
+        1.7999999999999998
+      ],
+      "yaw": -1.5707963267948966,
+      "recipe": {
+        "kind": "route",
+        "name": "B01"
+      }
+    },
+    {
+      "id": "wire10-4",
+      "position": [
+        1.05,
+        0.24,
+        1.8599999999999999
+      ],
+      "yaw": -1.5707963267948966,
+      "recipe": {
+        "kind": "route",
+        "name": "ramp"
+      }
+    },
+    {
+      "id": "wire10-5",
+      "position": [
+        1.05,
+        0.18,
+        2.04
+      ],
+      "yaw": -1.5707963267948966,
+      "recipe": {
+        "kind": "route",
+        "name": "lift-M09"
+      }
+    },
+    {
+      "id": "wire10-6",
+      "position": [
+        1.05,
+        0.24,
+        2.2199999999999998
+      ],
+      "yaw": -1.5707963267948966,
+      "recipe": {
+        "kind": "route",
+        "name": "carry-curve-right"
+      }
+    },
+    {
+      "id": "wire10-7",
+      "position": [
+        0.96,
+        0.24,
+        2.31
+      ],
+      "yaw": -3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "B01"
+      }
+    },
+    {
+      "id": "wire10-8",
+      "position": [
+        0.8999999999999999,
+        0.24,
+        2.31
+      ],
+      "yaw": -3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "straight-4"
+      }
+    },
+    {
+      "id": "wire11-0",
+      "position": [
+        1.3199999999999998,
+        0.18,
+        1.53
+      ],
+      "yaw": -3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "ramp"
+      }
+    },
+    {
+      "id": "wire11-1",
+      "position": [
+        1.14,
+        0.12,
+        1.53
+      ],
+      "yaw": -3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "B01"
+      }
+    },
+    {
+      "id": "wire11-2",
+      "position": [
+        1.08,
+        0.12,
+        1.53
+      ],
+      "yaw": -3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "straight-4"
+      }
+    },
+    {
+      "id": "wire11-3",
+      "position": [
+        0.96,
+        0.12,
+        1.53
+      ],
+      "yaw": -3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "B01"
+      }
+    },
+    {
+      "id": "wire11-4",
+      "position": [
+        0.8999999999999999,
+        0.12,
+        1.53
+      ],
+      "yaw": -3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "carry-curve-left"
+      }
+    },
+    {
+      "id": "wire11-5",
+      "position": [
+        0.8099999999999999,
+        0.12,
+        1.6199999999999999
+      ],
+      "yaw": -1.5707963267948966,
+      "recipe": {
+        "kind": "route",
+        "name": "lift-M09"
+      }
+    },
+    {
+      "id": "wire11-6",
+      "position": [
+        0.8099999999999999,
+        0.18,
+        1.7999999999999998
+      ],
+      "yaw": -1.5707963267948966,
+      "recipe": {
+        "kind": "route",
+        "name": "straight-4"
+      }
+    },
+    {
+      "id": "wire11-7",
+      "position": [
+        0.8099999999999999,
+        0.18,
+        1.92
+      ],
+      "yaw": -1.5707963267948966,
+      "recipe": {
+        "kind": "route",
+        "name": "B01"
+      }
+    },
+    {
+      "id": "wire11-8",
+      "position": [
+        0.8099999999999999,
+        0.18,
+        1.98
+      ],
+      "yaw": -1.5707963267948966,
+      "recipe": {
+        "kind": "route",
+        "name": "carry-curve-right"
+      }
+    },
+    {
+      "id": "wire11-9",
+      "position": [
+        0.72,
+        0.18,
+        2.07
+      ],
+      "yaw": -3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "lift-M09"
+      }
+    },
+    {
+      "id": "wire11-10",
+      "position": [
+        0.54,
+        0.24,
+        2.07
+      ],
+      "yaw": -3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "straight-2"
+      }
+    },
+    {
+      "id": "wire11-11",
+      "position": [
+        0.48,
+        0.24,
+        2.07
+      ],
+      "yaw": -3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "B01"
+      }
+    },
+    {
+      "id": "wire11-12",
+      "position": [
+        0.42,
+        0.24,
+        2.07
+      ],
+      "yaw": -3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "carry-curve-left"
+      }
+    },
+    {
+      "id": "wire11-13",
+      "position": [
+        0.32999999999999996,
+        0.24,
+        2.16
+      ],
+      "yaw": -1.5707963267948966,
+      "recipe": {
+        "kind": "route",
+        "name": "B01"
+      }
+    },
+    {
+      "id": "wire11-14",
+      "position": [
+        0.32999999999999996,
+        0.24,
+        2.2199999999999998
+      ],
+      "yaw": -1.5707963267948966,
+      "recipe": {
+        "kind": "route",
+        "name": "carry-curve-left"
+      }
+    },
+    {
+      "id": "wire6-0",
+      "position": [
+        0.6,
+        0.18,
+        0.8099999999999999
+      ],
+      "yaw": -3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "ramp"
+      }
+    },
+    {
+      "id": "wire6-1",
+      "position": [
+        0.42,
+        0.12,
+        0.8099999999999999
+      ],
+      "yaw": -3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "lift-M09"
+      }
+    },
+    {
+      "id": "wire6-2",
+      "position": [
+        0.24,
+        0.18,
+        0.8099999999999999
+      ],
+      "yaw": -3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "ramp"
+      }
+    },
+    {
+      "id": "wire6-3",
+      "position": [
+        0.06,
+        0.12,
+        0.8099999999999999
+      ],
+      "yaw": -3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "B01"
+      }
+    },
+    {
+      "id": "wire6-4",
+      "position": [
+        0,
+        0.12,
+        0.8099999999999999
+      ],
+      "yaw": -3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "straight-4"
+      }
+    },
+    {
+      "id": "wire6-5",
+      "position": [
+        -0.12,
+        0.12,
+        0.8099999999999999
+      ],
+      "yaw": -3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "lift-M09"
+      }
+    },
+    {
+      "id": "wire6-6",
+      "position": [
+        -0.3,
+        0.18,
+        0.8099999999999999
+      ],
+      "yaw": -3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "carry-curve-left"
+      }
+    },
+    {
+      "id": "wire6-7",
+      "position": [
+        -0.39,
+        0.18,
+        0.8999999999999999
+      ],
+      "yaw": -1.5707963267948966,
+      "recipe": {
+        "kind": "route",
+        "name": "lift-M09"
+      }
+    },
+    {
+      "id": "wire6-8",
+      "position": [
+        -0.39,
+        0.24,
+        1.08
+      ],
+      "yaw": -1.5707963267948966,
+      "recipe": {
+        "kind": "route",
+        "name": "straight-4"
+      }
+    },
+    {
+      "id": "wire6-9",
+      "position": [
+        -0.39,
+        0.24,
+        1.2
+      ],
+      "yaw": -1.5707963267948966,
+      "recipe": {
+        "kind": "route",
+        "name": "B01"
+      }
+    },
+    {
+      "id": "wire6-10",
+      "position": [
+        -0.39,
+        0.24,
+        1.26
+      ],
+      "yaw": -1.5707963267948966,
+      "recipe": {
+        "kind": "route",
+        "name": "carry-curve-left"
+      }
+    },
+    {
+      "id": "wire5-0",
+      "position": [
+        0.42,
+        0.24,
+        0.99
+      ],
+      "yaw": -3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "carry-curve-left"
+      }
+    },
+    {
+      "id": "wire5-1",
+      "position": [
+        0.32999999999999996,
+        0.24,
+        1.08
+      ],
+      "yaw": -1.5707963267948966,
+      "recipe": {
+        "kind": "route",
+        "name": "B01"
+      }
+    },
+    {
+      "id": "wire5-2",
+      "position": [
+        0.32999999999999996,
+        0.24,
+        1.14
+      ],
+      "yaw": -1.5707963267948966,
+      "recipe": {
+        "kind": "route",
+        "name": "straight-2"
+      }
+    },
+    {
+      "id": "wire5-3",
+      "position": [
+        0.32999999999999996,
+        0.24,
+        1.2
+      ],
+      "yaw": -1.5707963267948966,
+      "recipe": {
+        "kind": "route",
+        "name": "B01"
+      }
+    },
+    {
+      "id": "wire5-4",
+      "position": [
+        0.32999999999999996,
+        0.24,
+        1.26
+      ],
+      "yaw": -1.5707963267948966,
+      "recipe": {
+        "kind": "route",
+        "name": "carry-curve-right"
+      }
+    },
+    {
+      "id": "wire5-5",
+      "position": [
+        0.24,
+        0.24,
+        1.3499999999999999
+      ],
+      "yaw": -3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "B01"
+      }
+    },
+    {
+      "id": "wire5-6",
+      "position": [
+        0.18,
+        0.24,
+        1.3499999999999999
+      ],
+      "yaw": -3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "straight-4"
+      }
+    },
+    {
+      "id": "wire8-0",
+      "position": [
+        0.78,
+        0.12,
+        0.63
+      ],
+      "yaw": -3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "ramp"
+      }
+    },
+    {
+      "id": "wire8-1",
+      "position": [
+        0.6,
+        0.06,
+        0.63
+      ],
+      "yaw": -3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "lift-M09"
+      }
+    },
+    {
+      "id": "wire8-2",
+      "position": [
+        0.42,
+        0.12,
+        0.63
+      ],
+      "yaw": -3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "ramp"
+      }
+    },
+    {
+      "id": "wire8-3",
+      "position": [
+        0.24,
+        0.06,
+        0.63
+      ],
+      "yaw": -3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "lift-M09"
+      }
+    },
+    {
+      "id": "wire8-4",
+      "position": [
+        0.06,
+        0.12,
+        0.63
+      ],
+      "yaw": -3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "ramp"
+      }
+    },
+    {
+      "id": "wire8-5",
+      "position": [
+        -0.12,
+        0.06,
+        0.63
+      ],
+      "yaw": -3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "B01"
+      }
+    },
+    {
+      "id": "wire8-6",
+      "position": [
+        -0.18,
+        0.06,
+        0.63
+      ],
+      "yaw": -3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "carry-curve-right"
+      }
+    },
+    {
+      "id": "wire8-7",
+      "position": [
+        -0.27,
+        0.06,
+        0.54
+      ],
+      "yaw": -4.71238898038469,
+      "recipe": {
+        "kind": "route",
+        "name": "B01"
+      }
+    },
+    {
+      "id": "wire8-8",
+      "position": [
+        -0.27,
+        0.06,
+        0.48
+      ],
+      "yaw": -4.71238898038469,
+      "recipe": {
+        "kind": "route",
+        "name": "straight-4"
+      }
+    },
+    {
+      "id": "wire8-9",
+      "position": [
+        -0.27,
+        0.06,
+        0.36
+      ],
+      "yaw": -4.71238898038469,
+      "recipe": {
+        "kind": "route",
+        "name": "B01"
+      }
+    },
+    {
+      "id": "wire8-10",
+      "position": [
+        -0.27,
+        0.06,
+        0.3
+      ],
+      "yaw": -4.71238898038469,
+      "recipe": {
+        "kind": "route",
+        "name": "carry-curve-left"
+      }
+    },
+    {
+      "id": "wire8-11",
+      "position": [
+        -0.36,
+        0.06,
+        0.21
+      ],
+      "yaw": -3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "lift-M09"
+      }
+    },
+    {
+      "id": "wire8-12",
+      "position": [
+        -0.54,
+        0.12,
+        0.21
+      ],
+      "yaw": -3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "straight-4"
+      }
+    },
+    {
+      "id": "wire8-13",
+      "position": [
+        -0.6599999999999999,
+        0.12,
+        0.21
+      ],
+      "yaw": -3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "B01"
+      }
+    },
+    {
+      "id": "wire8-14",
+      "position": [
+        -0.72,
+        0.12,
+        0.21
+      ],
+      "yaw": -3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "carry-curve-left"
+      }
+    },
+    {
+      "id": "wire8-15",
+      "position": [
+        -0.8099999999999999,
+        0.12,
+        0.3
+      ],
+      "yaw": -1.5707963267948966,
+      "recipe": {
+        "kind": "route",
+        "name": "lift-M09"
+      }
+    },
+    {
+      "id": "wire8-16",
+      "position": [
+        -0.8099999999999999,
+        0.18,
+        0.48
+      ],
+      "yaw": -1.5707963267948966,
+      "recipe": {
+        "kind": "route",
+        "name": "carry-curve-left"
+      }
+    },
+    {
+      "id": "wire7-0",
+      "position": [
+        -0.3,
+        0.06,
+        1.29
+      ],
+      "yaw": -3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "carry-curve-right"
+      }
+    },
+    {
+      "id": "wire7-1",
+      "position": [
+        -0.39,
+        0.06,
+        1.2
+      ],
+      "yaw": -4.71238898038469,
+      "recipe": {
+        "kind": "route",
+        "name": "B01"
+      }
+    },
+    {
+      "id": "wire7-2",
+      "position": [
+        -0.39,
+        0.06,
+        1.14
+      ],
+      "yaw": -4.71238898038469,
+      "recipe": {
+        "kind": "route",
+        "name": "ramp"
+      }
+    },
+    {
+      "id": "wire7-3",
+      "position": [
+        -0.39,
+        0,
+        0.96
+      ],
+      "yaw": -4.71238898038469,
+      "recipe": {
+        "kind": "route",
+        "name": "B01"
+      }
+    },
+    {
+      "id": "wire7-4",
+      "position": [
+        -0.39,
+        0,
+        0.8999999999999999
+      ],
+      "yaw": -4.71238898038469,
+      "recipe": {
+        "kind": "route",
+        "name": "carry-curve-right"
+      }
+    },
+    {
+      "id": "wire7-5",
+      "position": [
+        -0.3,
+        0,
+        0.8099999999999999
+      ],
+      "yaw": 0,
+      "recipe": {
+        "kind": "route",
+        "name": "B01"
+      }
+    },
+    {
+      "id": "wire7-6",
+      "position": [
+        -0.24,
+        0,
+        0.8099999999999999
+      ],
+      "yaw": 0,
+      "recipe": {
+        "kind": "route",
+        "name": "straight-4"
+      }
+    },
+    {
+      "id": "wire7-7",
+      "position": [
+        -0.12,
+        0,
+        0.8099999999999999
+      ],
+      "yaw": 0,
+      "recipe": {
+        "kind": "route",
+        "name": "B01"
+      }
+    },
+    {
+      "id": "wire7-8",
+      "position": [
+        -0.06,
+        0,
+        0.8099999999999999
+      ],
+      "yaw": 0,
+      "recipe": {
+        "kind": "route",
+        "name": "ramp"
+      }
+    },
+    {
+      "id": "wire7-9",
+      "position": [
+        0.12,
+        -0.06,
+        0.8099999999999999
+      ],
+      "yaw": 0,
+      "recipe": {
+        "kind": "route",
+        "name": "lift-M09"
+      }
+    },
+    {
+      "id": "wire7-10",
+      "position": [
+        0.3,
+        0,
+        0.8099999999999999
+      ],
+      "yaw": 0,
+      "recipe": {
+        "kind": "route",
+        "name": "carry-curve-left"
+      }
+    },
+    {
+      "id": "wire7-11",
+      "position": [
+        0.39,
+        0,
+        0.72
+      ],
+      "yaw": -4.71238898038469,
+      "recipe": {
+        "kind": "route",
+        "name": "B01"
+      }
+    },
+    {
+      "id": "wire7-12",
+      "position": [
+        0.39,
+        0,
+        0.6599999999999999
+      ],
+      "yaw": -4.71238898038469,
+      "recipe": {
+        "kind": "route",
+        "name": "straight-2"
+      }
+    },
+    {
+      "id": "wire7-13",
+      "position": [
+        0.39,
+        0,
+        0.6
+      ],
+      "yaw": -4.71238898038469,
+      "recipe": {
+        "kind": "route",
+        "name": "lift-M09"
+      }
+    },
+    {
+      "id": "wire7-14",
+      "position": [
+        0.39,
+        0.06,
+        0.42
+      ],
+      "yaw": -4.71238898038469,
+      "recipe": {
+        "kind": "route",
+        "name": "carry-curve-left"
+      }
+    },
+    {
+      "id": "wire7-15",
+      "position": [
+        0.3,
+        0.06,
+        0.32999999999999996
+      ],
+      "yaw": -3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "lift-M09"
+      }
+    },
+    {
+      "id": "wire7-16",
+      "position": [
+        0.12,
+        0.12,
+        0.32999999999999996
+      ],
+      "yaw": -3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "straight-4"
+      }
+    },
+    {
+      "id": "wire7-17",
+      "position": [
+        0,
+        0.12,
+        0.32999999999999996
+      ],
+      "yaw": -3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "lift-M09"
+      }
+    },
+    {
+      "id": "wire7-18",
+      "position": [
+        -0.18,
+        0.18,
+        0.32999999999999996
+      ],
+      "yaw": -3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "carry-curve-left"
+      }
+    },
+    {
+      "id": "wire7-19",
+      "position": [
+        -0.27,
+        0.18,
+        0.42
+      ],
+      "yaw": -1.5707963267948966,
+      "recipe": {
+        "kind": "route",
+        "name": "B01"
+      }
+    },
+    {
+      "id": "wire7-20",
+      "position": [
+        -0.27,
+        0.18,
+        0.48
+      ],
+      "yaw": -1.5707963267948966,
+      "recipe": {
+        "kind": "route",
+        "name": "carry-curve-right"
+      }
+    },
+    {
+      "id": "wire9-0",
+      "position": [
+        -0.72,
+        0,
+        0.51
+      ],
+      "yaw": -3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "carry-curve-left"
+      }
+    },
+    {
+      "id": "wire9-1",
+      "position": [
+        -0.8099999999999999,
+        0,
+        0.6
+      ],
+      "yaw": -1.5707963267948966,
+      "recipe": {
+        "kind": "route",
+        "name": "lift-M09"
+      }
+    },
+    {
+      "id": "wire9-2",
+      "position": [
+        -0.8099999999999999,
+        0.06,
+        0.78
+      ],
+      "yaw": -1.5707963267948966,
+      "recipe": {
+        "kind": "route",
+        "name": "ramp"
+      }
+    },
+    {
+      "id": "wire9-3",
+      "position": [
+        -0.8099999999999999,
+        0,
+        0.96
+      ],
+      "yaw": -1.5707963267948966,
+      "recipe": {
+        "kind": "route",
+        "name": "lift-M09"
+      }
+    },
+    {
+      "id": "wire9-4",
+      "position": [
+        -0.8099999999999999,
+        0.06,
+        1.14
+      ],
+      "yaw": -1.5707963267948966,
+      "recipe": {
+        "kind": "route",
+        "name": "straight-4"
+      }
+    },
+    {
+      "id": "wire9-5",
+      "position": [
+        -0.8099999999999999,
+        0.06,
+        1.26
+      ],
+      "yaw": -1.5707963267948966,
+      "recipe": {
+        "kind": "route",
+        "name": "lift-M09"
+      }
+    },
+    {
+      "id": "wire9-6",
+      "position": [
+        -0.8099999999999999,
+        0.12,
+        1.44
+      ],
+      "yaw": -1.5707963267948966,
+      "recipe": {
+        "kind": "route",
+        "name": "carry-curve-left"
+      }
+    },
+    {
+      "id": "wire9-7",
+      "position": [
+        -0.72,
+        0.12,
+        1.53
+      ],
+      "yaw": 0,
+      "recipe": {
+        "kind": "route",
+        "name": "lift-M09"
+      }
+    },
+    {
+      "id": "wire9-8",
+      "position": [
+        -0.54,
+        0.18,
+        1.53
+      ],
+      "yaw": 0,
+      "recipe": {
+        "kind": "route",
+        "name": "ramp"
+      }
+    },
+    {
+      "id": "wire9-9",
+      "position": [
+        -0.36,
+        0.12,
+        1.53
+      ],
+      "yaw": 0,
+      "recipe": {
+        "kind": "route",
+        "name": "lift-M09"
+      }
+    },
+    {
+      "id": "wire9-10",
+      "position": [
+        -0.18,
+        0.18,
+        1.53
+      ],
+      "yaw": 0,
+      "recipe": {
+        "kind": "route",
+        "name": "ramp"
+      }
+    },
+    {
+      "id": "wire9-11",
+      "position": [
+        0,
+        0.12,
+        1.53
+      ],
+      "yaw": 0,
+      "recipe": {
+        "kind": "route",
+        "name": "lift-M09"
+      }
+    },
+    {
+      "id": "wire9-12",
+      "position": [
+        0.18,
+        0.18,
+        1.53
+      ],
+      "yaw": 0,
+      "recipe": {
+        "kind": "route",
+        "name": "ramp"
+      }
+    },
+    {
+      "id": "wire9-13",
+      "position": [
+        0.36,
+        0.12,
+        1.53
+      ],
+      "yaw": 0,
+      "recipe": {
+        "kind": "route",
+        "name": "lift-M09"
+      }
+    },
+    {
+      "id": "wire9-14",
+      "position": [
+        0.54,
+        0.18,
+        1.53
+      ],
+      "yaw": 0,
+      "recipe": {
+        "kind": "route",
+        "name": "carry-curve-left"
+      }
+    },
+    {
+      "id": "wire9-15",
+      "position": [
+        0.63,
+        0.18,
+        1.44
+      ],
+      "yaw": -4.71238898038469,
+      "recipe": {
+        "kind": "route",
+        "name": "B01"
+      }
+    },
+    {
+      "id": "wire9-16",
+      "position": [
+        0.63,
+        0.18,
+        1.38
+      ],
+      "yaw": -4.71238898038469,
+      "recipe": {
+        "kind": "route",
+        "name": "carry-curve-right"
+      }
+    },
+    {
+      "id": "wire9-17",
+      "position": [
+        0.72,
+        0.18,
+        1.29
+      ],
+      "yaw": 0,
+      "recipe": {
+        "kind": "route",
+        "name": "lift-M09"
+      }
+    },
+    {
+      "id": "wire9-18",
+      "position": [
+        0.8999999999999999,
+        0.24,
+        1.29
+      ],
+      "yaw": 0,
+      "recipe": {
+        "kind": "route",
+        "name": "carry-curve-left"
+      }
+    },
+    {
+      "id": "wire9-19",
+      "position": [
+        0.99,
+        0.24,
+        1.2
+      ],
+      "yaw": -4.71238898038469,
+      "recipe": {
+        "kind": "route",
+        "name": "B01"
+      }
+    },
+    {
+      "id": "wire9-20",
+      "position": [
+        0.99,
+        0.24,
+        1.14
+      ],
+      "yaw": -4.71238898038469,
+      "recipe": {
+        "kind": "route",
+        "name": "carry-curve-right"
+      }
+    },
+    {
+      "id": "wire9-21",
+      "position": [
+        1.08,
+        0.24,
+        1.05
+      ],
+      "yaw": 0,
+      "recipe": {
+        "kind": "route",
+        "name": "lift-M09"
+      }
+    },
+    {
+      "id": "wire9-22",
+      "position": [
+        1.26,
+        0.3,
+        1.05
+      ],
+      "yaw": 0,
+      "recipe": {
+        "kind": "route",
+        "name": "carry-curve-right"
+      }
+    },
+    {
+      "id": "wire12-0",
+      "position": [
+        1.5,
+        0.12,
+        1.71
+      ],
+      "yaw": -3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "carry-curve-left"
+      }
+    },
+    {
+      "id": "wire12-1",
+      "position": [
+        1.41,
+        0.12,
+        1.7999999999999998
+      ],
+      "yaw": -1.5707963267948966,
+      "recipe": {
+        "kind": "route",
+        "name": "lift-M09"
+      }
+    },
+    {
+      "id": "wire12-2",
+      "position": [
+        1.41,
+        0.18,
+        1.98
+      ],
+      "yaw": -1.5707963267948966,
+      "recipe": {
+        "kind": "route",
+        "name": "ramp"
+      }
+    },
+    {
+      "id": "wire12-3",
+      "position": [
+        1.41,
+        0.12,
+        2.16
+      ],
+      "yaw": -1.5707963267948966,
+      "recipe": {
+        "kind": "route",
+        "name": "B01"
+      }
+    },
+    {
+      "id": "wire12-4",
+      "position": [
+        1.41,
+        0.12,
+        2.2199999999999998
+      ],
+      "yaw": -1.5707963267948966,
+      "recipe": {
+        "kind": "route",
+        "name": "straight-4"
+      }
+    },
+    {
+      "id": "wire12-5",
+      "position": [
+        1.41,
+        0.12,
+        2.34
+      ],
+      "yaw": -1.5707963267948966,
+      "recipe": {
+        "kind": "route",
+        "name": "B01"
+      }
+    },
+    {
+      "id": "wire12-6",
+      "position": [
+        1.41,
+        0.12,
+        2.4
+      ],
+      "yaw": -1.5707963267948966,
+      "recipe": {
+        "kind": "route",
+        "name": "carry-curve-left"
+      }
+    },
+    {
+      "id": "wire12-7",
+      "position": [
+        1.5,
+        0.12,
+        2.4899999999999998
+      ],
+      "yaw": 0,
+      "recipe": {
+        "kind": "route",
+        "name": "B01"
+      }
+    },
+    {
+      "id": "wire12-8",
+      "position": [
+        1.56,
+        0.12,
+        2.4899999999999998
+      ],
+      "yaw": 0,
+      "recipe": {
+        "kind": "route",
+        "name": "ramp"
+      }
+    },
+    {
+      "id": "wire12-9",
+      "position": [
+        1.74,
+        0.06,
+        2.4899999999999998
+      ],
+      "yaw": 0,
+      "recipe": {
+        "kind": "route",
+        "name": "B01"
+      }
+    },
+    {
+      "id": "wire12-10",
+      "position": [
+        1.7999999999999998,
+        0.06,
+        2.4899999999999998
+      ],
+      "yaw": 0,
+      "recipe": {
+        "kind": "route",
+        "name": "carry-curve-right"
+      }
+    },
+    {
+      "id": "wire12-11",
+      "position": [
+        1.89,
+        0.06,
+        2.58
+      ],
+      "yaw": -1.5707963267948966,
+      "recipe": {
+        "kind": "route",
+        "name": "lift-M09"
+      }
+    },
+    {
+      "id": "wire12-12",
+      "position": [
+        1.89,
+        0.12,
+        2.76
+      ],
+      "yaw": -1.5707963267948966,
+      "recipe": {
+        "kind": "route",
+        "name": "carry-curve-right"
+      }
+    },
+    {
+      "id": "wire12-13",
+      "position": [
+        1.7999999999999998,
+        0.12,
+        2.85
+      ],
+      "yaw": -3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "lift-M09"
+      }
+    },
+    {
+      "id": "wire12-14",
+      "position": [
+        1.6199999999999999,
+        0.18,
+        2.85
+      ],
+      "yaw": -3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "straight-4"
+      }
+    },
+    {
+      "id": "wire13-0",
+      "position": [
+        1.68,
+        0.06,
+        1.89
+      ],
+      "yaw": -3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "ramp"
+      }
+    },
+    {
+      "id": "wire13-1",
+      "position": [
+        1.5,
+        0,
+        1.89
+      ],
+      "yaw": -3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "B01"
+      }
+    },
+    {
+      "id": "wire13-2",
+      "position": [
+        1.44,
+        0,
+        1.89
+      ],
+      "yaw": -3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "straight-4"
+      }
+    },
+    {
+      "id": "wire13-3",
+      "position": [
+        1.3199999999999998,
+        0,
+        1.89
+      ],
+      "yaw": -3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "lift-M09"
+      }
+    },
+    {
+      "id": "wire13-4",
+      "position": [
+        1.14,
+        0.06,
+        1.89
+      ],
+      "yaw": -3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "carry-curve-left"
+      }
+    },
+    {
+      "id": "wire13-5",
+      "position": [
+        1.05,
+        0.06,
+        1.98
+      ],
+      "yaw": -1.5707963267948966,
+      "recipe": {
+        "kind": "route",
+        "name": "B01"
+      }
+    },
+    {
+      "id": "wire13-6",
+      "position": [
+        1.05,
+        0.06,
+        2.04
+      ],
+      "yaw": -1.5707963267948966,
+      "recipe": {
+        "kind": "route",
+        "name": "straight-4"
+      }
+    },
+    {
+      "id": "wire13-7",
+      "position": [
+        1.05,
+        0.06,
+        2.16
+      ],
+      "yaw": -1.5707963267948966,
+      "recipe": {
+        "kind": "route",
+        "name": "lift-M09"
+      }
+    },
+    {
+      "id": "wire13-8",
+      "position": [
+        1.05,
+        0.12,
+        2.34
+      ],
+      "yaw": -1.5707963267948966,
+      "recipe": {
+        "kind": "route",
+        "name": "straight-4"
+      }
+    },
+    {
+      "id": "wire13-9",
+      "position": [
+        1.05,
+        0.12,
+        2.46
+      ],
+      "yaw": -1.5707963267948966,
+      "recipe": {
+        "kind": "route",
+        "name": "B01"
+      }
+    },
+    {
+      "id": "wire13-10",
+      "position": [
+        1.05,
+        0.12,
+        2.52
+      ],
+      "yaw": -1.5707963267948966,
+      "recipe": {
+        "kind": "route",
+        "name": "straight-2"
+      }
+    },
+    {
+      "id": "wire13-11",
+      "position": [
+        1.05,
+        0.12,
+        2.58
+      ],
+      "yaw": -1.5707963267948966,
+      "recipe": {
+        "kind": "route",
+        "name": "lift-M09"
+      }
+    },
+    {
+      "id": "wire13-12",
+      "position": [
+        1.05,
+        0.18,
+        2.76
+      ],
+      "yaw": -1.5707963267948966,
+      "recipe": {
+        "kind": "route",
+        "name": "carry-curve-left"
+      }
+    },
+    {
+      "id": "wire14-0",
+      "position": [
+        0.42,
+        0.06,
+        2.25
+      ],
+      "yaw": -3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "straight-4"
+      }
+    },
+    {
+      "id": "wire14-1",
+      "position": [
+        0.3,
+        0.06,
+        2.25
+      ],
+      "yaw": -3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "lift-M09"
+      }
+    },
+    {
+      "id": "wire14-2",
+      "position": [
+        0.12,
+        0.12,
+        2.25
+      ],
+      "yaw": -3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "carry-curve-left"
+      }
+    },
+    {
+      "id": "wire14-3",
+      "position": [
+        0.03,
+        0.12,
+        2.34
+      ],
+      "yaw": -1.5707963267948966,
+      "recipe": {
+        "kind": "route",
+        "name": "B01"
+      }
+    },
+    {
+      "id": "wire14-4",
+      "position": [
+        0.03,
+        0.12,
+        2.4
+      ],
+      "yaw": -1.5707963267948966,
+      "recipe": {
+        "kind": "route",
+        "name": "ramp"
+      }
+    },
+    {
+      "id": "wire14-5",
+      "position": [
+        0.03,
+        0.06,
+        2.58
+      ],
+      "yaw": -1.5707963267948966,
+      "recipe": {
+        "kind": "route",
+        "name": "B01"
+      }
+    },
+    {
+      "id": "wire14-6",
+      "position": [
+        0.03,
+        0.06,
+        2.6399999999999997
+      ],
+      "yaw": -1.5707963267948966,
+      "recipe": {
+        "kind": "route",
+        "name": "straight-4"
+      }
+    },
+    {
+      "id": "wire14-7",
+      "position": [
+        0.03,
+        0.06,
+        2.76
+      ],
+      "yaw": -1.5707963267948966,
+      "recipe": {
+        "kind": "route",
+        "name": "lift-M09"
+      }
+    },
+    {
+      "id": "wire14-8",
+      "position": [
+        0.03,
+        0.12,
+        2.94
+      ],
+      "yaw": -1.5707963267948966,
+      "recipe": {
+        "kind": "route",
+        "name": "carry-curve-left"
+      }
+    },
+    {
+      "id": "wire14-9",
+      "position": [
+        0.12,
+        0.12,
+        3.03
+      ],
+      "yaw": 0,
+      "recipe": {
+        "kind": "route",
+        "name": "B01"
+      }
+    },
+    {
+      "id": "wire14-10",
+      "position": [
+        0.18,
+        0.12,
+        3.03
+      ],
+      "yaw": 0,
+      "recipe": {
+        "kind": "route",
+        "name": "carry-curve-left"
+      }
+    },
+    {
+      "id": "wire14-11",
+      "position": [
+        0.27,
+        0.12,
+        2.94
+      ],
+      "yaw": -4.71238898038469,
+      "recipe": {
+        "kind": "route",
+        "name": "lift-M09"
+      }
+    },
+    {
+      "id": "wire14-12",
+      "position": [
+        0.27,
+        0.18,
+        2.76
+      ],
+      "yaw": -4.71238898038469,
+      "recipe": {
+        "kind": "route",
+        "name": "carry-curve-left"
+      }
+    },
+    {
+      "id": "wire14-13",
+      "position": [
+        0.18,
+        0.18,
+        2.67
+      ],
+      "yaw": -3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "lift-M09"
+      }
+    },
+    {
+      "id": "wire14-14",
+      "position": [
+        0,
+        0.24,
+        2.67
+      ],
+      "yaw": -3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "straight-2"
+      }
+    },
+    {
+      "id": "wire15-0",
+      "position": [
+        1.14,
+        0,
+        2.79
+      ],
+      "yaw": -3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "ramp"
+      }
+    },
+    {
+      "id": "wire15-1",
+      "position": [
+        0.96,
+        -0.06,
+        2.79
+      ],
+      "yaw": -3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "lift-M09"
+      }
+    },
+    {
+      "id": "wire15-2",
+      "position": [
+        0.78,
+        0,
+        2.79
+      ],
+      "yaw": -3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "carry-curve-left"
+      }
+    },
+    {
+      "id": "wire15-3",
+      "position": [
+        0.69,
+        0,
+        2.88
+      ],
+      "yaw": -1.5707963267948966,
+      "recipe": {
+        "kind": "route",
+        "name": "lift-M09"
+      }
+    },
+    {
+      "id": "wire15-4",
+      "position": [
+        0.69,
+        0.06,
+        3.06
+      ],
+      "yaw": -1.5707963267948966,
+      "recipe": {
+        "kind": "route",
+        "name": "carry-curve-right"
+      }
+    },
+    {
+      "id": "wire15-5",
+      "position": [
+        0.6,
+        0.06,
+        3.15
+      ],
+      "yaw": -3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "lift-M09"
+      }
+    },
+    {
+      "id": "wire15-6",
+      "position": [
+        0.42,
+        0.12,
+        3.15
+      ],
+      "yaw": -3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "ramp"
+      }
+    },
+    {
+      "id": "wire15-7",
+      "position": [
+        0.24,
+        0.06,
+        3.15
+      ],
+      "yaw": -3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "B01"
+      }
+    },
+    {
+      "id": "wire15-8",
+      "position": [
+        0.18,
+        0.06,
+        3.15
+      ],
+      "yaw": -3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "straight-4"
+      }
+    },
+    {
+      "id": "wire15-9",
+      "position": [
+        0.06,
+        0.06,
+        3.15
+      ],
+      "yaw": -3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "lift-M09"
+      }
+    },
+    {
+      "id": "wire15-10",
+      "position": [
+        -0.12,
+        0.12,
+        3.15
+      ],
+      "yaw": -3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "straight-4"
+      }
+    },
+    {
+      "id": "wire15-11",
+      "position": [
+        -0.24,
+        0.12,
+        3.15
+      ],
+      "yaw": -3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "lift-M09"
+      }
+    },
+    {
+      "id": "wire15-12",
+      "position": [
+        -0.42,
+        0.18,
+        3.15
+      ],
+      "yaw": -3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "carry-curve-right"
+      }
+    },
+    {
+      "id": "wire15-13",
+      "position": [
+        -0.51,
+        0.18,
+        3.06
+      ],
+      "yaw": -4.71238898038469,
+      "recipe": {
+        "kind": "route",
+        "name": "B01"
+      }
+    },
+    {
+      "id": "wire15-14",
+      "position": [
+        -0.51,
+        0.18,
+        3
+      ],
+      "yaw": -4.71238898038469,
+      "recipe": {
+        "kind": "route",
+        "name": "straight-2"
+      }
+    },
+    {
+      "id": "wire15-15",
+      "position": [
+        -0.51,
+        0.18,
+        2.94
+      ],
+      "yaw": -4.71238898038469,
+      "recipe": {
+        "kind": "route",
+        "name": "lift-M09"
+      }
+    },
+    {
+      "id": "wire15-16",
+      "position": [
+        -0.51,
+        0.24,
+        2.76
+      ],
+      "yaw": -4.71238898038469,
+      "recipe": {
+        "kind": "route",
+        "name": "carry-curve-right"
+      }
+    },
+    {
+      "id": "wire16-0",
+      "position": [
+        -0.42,
+        0.06,
+        2.61
+      ],
+      "yaw": -3.141592653589793,
+      "recipe": {
+        "kind": "route",
+        "name": "carry-curve-right"
+      }
+    },
+    {
+      "id": "wire16-1",
+      "position": [
+        -0.51,
+        0.06,
+        2.52
+      ],
+      "yaw": -4.71238898038469,
+      "recipe": {
+        "kind": "route",
+        "name": "lift-M09"
+      }
+    },
+    {
+      "id": "wire16-2",
+      "position": [
+        -0.51,
+        0.12,
+        2.34
+      ],
+      "yaw": -4.71238898038469,
+      "recipe": {
+        "kind": "route",
+        "name": "ramp"
+      }
+    },
+    {
+      "id": "wire16-3",
+      "position": [
+        -0.51,
+        0.06,
+        2.16
+      ],
+      "yaw": -4.71238898038469,
+      "recipe": {
+        "kind": "route",
+        "name": "lift-M09"
+      }
+    },
+    {
+      "id": "wire16-4",
+      "position": [
+        -0.51,
+        0.12,
+        1.98
+      ],
+      "yaw": -4.71238898038469,
+      "recipe": {
+        "kind": "route",
+        "name": "carry-curve-right"
+      }
+    },
+    {
+      "id": "wire16-5",
+      "position": [
+        -0.42,
+        0.12,
+        1.89
+      ],
+      "yaw": 0,
+      "recipe": {
+        "kind": "route",
+        "name": "lift-M09"
+      }
+    },
+    {
+      "id": "wire16-6",
+      "position": [
+        -0.24,
+        0.18,
+        1.89
+      ],
+      "yaw": 0,
+      "recipe": {
+        "kind": "route",
+        "name": "straight-4"
+      }
+    },
+    {
+      "id": "wire16-7",
+      "position": [
+        -0.12,
+        0.18,
+        1.89
+      ],
+      "yaw": 0,
+      "recipe": {
+        "kind": "route",
+        "name": "lift-M09"
+      }
+    },
+    {
+      "id": "wire16-8",
+      "position": [
+        0.06,
+        0.24,
+        1.89
+      ],
+      "yaw": 0,
+      "recipe": {
+        "kind": "route",
+        "name": "carry-curve-left"
+      }
+    },
+    {
+      "id": "wire16-9",
+      "position": [
+        0.15,
+        0.24,
+        1.7999999999999998
+      ],
+      "yaw": -4.71238898038469,
+      "recipe": {
+        "kind": "route",
+        "name": "lift-M09"
+      }
+    },
+    {
+      "id": "wire16-10",
+      "position": [
+        0.15,
+        0.3,
+        1.6199999999999999
+      ],
+      "yaw": -4.71238898038469,
+      "recipe": {
+        "kind": "route",
+        "name": "carry-curve-right"
+      }
+    },
+    {
+      "id": "wire16-11",
+      "position": [
+        0.24,
+        0.3,
+        1.53
+      ],
+      "yaw": 0,
+      "recipe": {
+        "kind": "route",
+        "name": "B01"
+      }
+    },
+    {
+      "id": "wire16-12",
+      "position": [
+        0.3,
+        0.3,
+        1.53
+      ],
+      "yaw": 0,
+      "recipe": {
+        "kind": "route",
+        "name": "straight-2"
+      }
+    },
+    {
+      "id": "wire16-13",
+      "position": [
+        0.36,
+        0.3,
+        1.53
+      ],
+      "yaw": 0,
+      "recipe": {
+        "kind": "route",
+        "name": "lift-M09"
+      }
+    },
+    {
+      "id": "wire16-14",
+      "position": [
+        0.54,
+        0.36,
+        1.53
+      ],
+      "yaw": 0,
+      "recipe": {
+        "kind": "route",
+        "name": "carry-curve-left"
+      }
+    },
+    {
+      "id": "wire16-15",
+      "position": [
+        0.63,
+        0.36,
+        1.44
+      ],
+      "yaw": -4.71238898038469,
+      "recipe": {
+        "kind": "route",
+        "name": "B01"
+      }
+    },
+    {
+      "id": "wire16-16",
+      "position": [
+        0.63,
+        0.36,
+        1.38
+      ],
+      "yaw": -4.71238898038469,
+      "recipe": {
+        "kind": "route",
+        "name": "ramp"
+      }
+    }
+  ],
+  "wires": [
+    {
+      "from": {
+        "component": "b0",
+        "port": "right"
+      },
+      "to": {
+        "component": "exitStub5",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "exitStub5",
+        "port": "out"
+      },
+      "to": {
+        "component": "exitStub5-B01",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "entryStub5",
+        "port": "out"
+      },
+      "to": {
+        "component": "dm0-m03",
+        "port": "left"
+      }
+    },
+    {
+      "from": {
+        "component": "entryStub5-B01",
+        "port": "out"
+      },
+      "to": {
+        "component": "entryStub5",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "b1",
+        "port": "right"
+      },
+      "to": {
+        "component": "exitStub6",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "exitStub6",
+        "port": "out"
+      },
+      "to": {
+        "component": "exitStub6-B01",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "entryStub6",
+        "port": "out"
+      },
+      "to": {
+        "component": "dm0-m03",
+        "port": "right"
+      }
+    },
+    {
+      "from": {
+        "component": "entryStub6-B01",
+        "port": "out"
+      },
+      "to": {
+        "component": "entryStub6",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "dm0-t10",
+        "port": "out"
+      },
+      "to": {
+        "component": "exitStub7",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "exitStub7",
+        "port": "out"
+      },
+      "to": {
+        "component": "exitStub7-B01",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "entryStub7",
+        "port": "out"
+      },
+      "to": {
+        "component": "dm1-m03",
+        "port": "left"
+      }
+    },
+    {
+      "from": {
+        "component": "entryStub7-B01",
+        "port": "out"
+      },
+      "to": {
+        "component": "entryStub7",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "b2",
+        "port": "right"
+      },
+      "to": {
+        "component": "exitStub8",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "exitStub8",
+        "port": "out"
+      },
+      "to": {
+        "component": "exitStub8-B01",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "entryStub8",
+        "port": "out"
+      },
+      "to": {
+        "component": "dm1-m03",
+        "port": "right"
+      }
+    },
+    {
+      "from": {
+        "component": "entryStub8-B01",
+        "port": "out"
+      },
+      "to": {
+        "component": "entryStub8",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "dm1-t10",
+        "port": "out"
+      },
+      "to": {
+        "component": "exitStub9",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "exitStub9",
+        "port": "out"
+      },
+      "to": {
+        "component": "exitStub9-B01",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "entryStub9",
+        "port": "out"
+      },
+      "to": {
+        "component": "s0",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "entryStub9-B01",
+        "port": "out"
+      },
+      "to": {
+        "component": "entryStub9",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "s0",
+        "port": "left"
+      },
+      "to": {
+        "component": "exitStub10",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "exitStub10",
+        "port": "out"
+      },
+      "to": {
+        "component": "exitStub10-B01",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "entryStub10",
+        "port": "out"
+      },
+      "to": {
+        "component": "im0-m03",
+        "port": "left"
+      }
+    },
+    {
+      "from": {
+        "component": "entryStub10-B01",
+        "port": "out"
+      },
+      "to": {
+        "component": "entryStub10",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "s1",
+        "port": "left"
+      },
+      "to": {
+        "component": "exitStub11",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "exitStub11",
+        "port": "out"
+      },
+      "to": {
+        "component": "exitStub11-B01",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "entryStub11",
+        "port": "out"
+      },
+      "to": {
+        "component": "im0-m03",
+        "port": "right"
+      }
+    },
+    {
+      "from": {
+        "component": "entryStub11-B01",
+        "port": "out"
+      },
+      "to": {
+        "component": "entryStub11",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "s2",
+        "port": "left"
+      },
+      "to": {
+        "component": "exitStub12",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "exitStub12",
+        "port": "out"
+      },
+      "to": {
+        "component": "exitStub12-B01",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "entryStub12",
+        "port": "out"
+      },
+      "to": {
+        "component": "im1-m03",
+        "port": "left"
+      }
+    },
+    {
+      "from": {
+        "component": "entryStub12-B01",
+        "port": "out"
+      },
+      "to": {
+        "component": "entryStub12",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "s3",
+        "port": "left"
+      },
+      "to": {
+        "component": "exitStub13",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "exitStub13",
+        "port": "out"
+      },
+      "to": {
+        "component": "exitStub13-B01",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "entryStub13",
+        "port": "out"
+      },
+      "to": {
+        "component": "im1-m03",
+        "port": "right"
+      }
+    },
+    {
+      "from": {
+        "component": "entryStub13-B01",
+        "port": "out"
+      },
+      "to": {
+        "component": "entryStub13",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "im0-t10",
+        "port": "out"
+      },
+      "to": {
+        "component": "exitStub14",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "exitStub14",
+        "port": "out"
+      },
+      "to": {
+        "component": "exitStub14-B01",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "entryStub14",
+        "port": "out"
+      },
+      "to": {
+        "component": "im2-m03",
+        "port": "left"
+      }
+    },
+    {
+      "from": {
+        "component": "entryStub14-B01",
+        "port": "out"
+      },
+      "to": {
+        "component": "entryStub14",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "im1-t10",
+        "port": "out"
+      },
+      "to": {
+        "component": "exitStub15",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "exitStub15",
+        "port": "out"
+      },
+      "to": {
+        "component": "exitStub15-B01",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "entryStub15",
+        "port": "out"
+      },
+      "to": {
+        "component": "im2-m03",
+        "port": "right"
+      }
+    },
+    {
+      "from": {
+        "component": "entryStub15-B01",
+        "port": "out"
+      },
+      "to": {
+        "component": "entryStub15",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "im2-t10",
+        "port": "out"
+      },
+      "to": {
+        "component": "exitStub16",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "exitStub16",
+        "port": "out"
+      },
+      "to": {
+        "component": "exitStub16-B01",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "entryStub16",
+        "port": "out"
+      },
+      "to": {
+        "component": "b0",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "entryStub16-B01",
+        "port": "out"
+      },
+      "to": {
+        "component": "entryStub16",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "b0",
+        "port": "left"
+      },
+      "to": {
+        "component": "wire0-0",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire0-0",
+        "port": "out"
+      },
+      "to": {
+        "component": "b1",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "b1",
+        "port": "left"
+      },
+      "to": {
+        "component": "wire1-0",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire1-0",
+        "port": "out"
+      },
+      "to": {
+        "component": "b2",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "s0",
+        "port": "right"
+      },
+      "to": {
+        "component": "wire2-0",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire2-0",
+        "port": "out"
+      },
+      "to": {
+        "component": "s1",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "s1",
+        "port": "right"
+      },
+      "to": {
+        "component": "wire3-0",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire3-0",
+        "port": "out"
+      },
+      "to": {
+        "component": "s2",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "s2",
+        "port": "right"
+      },
+      "to": {
+        "component": "wire4-0",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire4-0",
+        "port": "out"
+      },
+      "to": {
+        "component": "s3",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire10-0",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire10-1",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire10-1",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire10-2",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire10-2",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire10-3",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire10-3",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire10-4",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire10-4",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire10-5",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire10-5",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire10-6",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire10-6",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire10-7",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire10-7",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire10-8",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "exitStub10-B01",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire10-0",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire10-8",
+        "port": "out"
+      },
+      "to": {
+        "component": "entryStub10-B01",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire11-0",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire11-1",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire11-1",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire11-2",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire11-2",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire11-3",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire11-3",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire11-4",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire11-4",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire11-5",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire11-5",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire11-6",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire11-6",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire11-7",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire11-7",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire11-8",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire11-8",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire11-9",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire11-9",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire11-10",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire11-10",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire11-11",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire11-11",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire11-12",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire11-12",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire11-13",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire11-13",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire11-14",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "exitStub11-B01",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire11-0",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire11-14",
+        "port": "out"
+      },
+      "to": {
+        "component": "entryStub11-B01",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire6-0",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire6-1",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire6-1",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire6-2",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire6-2",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire6-3",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire6-3",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire6-4",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire6-4",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire6-5",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire6-5",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire6-6",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire6-6",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire6-7",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire6-7",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire6-8",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire6-8",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire6-9",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire6-9",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire6-10",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "exitStub6-B01",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire6-0",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire6-10",
+        "port": "out"
+      },
+      "to": {
+        "component": "entryStub6-B01",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire5-0",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire5-1",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire5-1",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire5-2",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire5-2",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire5-3",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire5-3",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire5-4",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire5-4",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire5-5",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire5-5",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire5-6",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "exitStub5-B01",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire5-0",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire5-6",
+        "port": "out"
+      },
+      "to": {
+        "component": "entryStub5-B01",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire8-0",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire8-1",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire8-1",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire8-2",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire8-2",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire8-3",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire8-3",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire8-4",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire8-4",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire8-5",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire8-5",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire8-6",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire8-6",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire8-7",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire8-7",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire8-8",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire8-8",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire8-9",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire8-9",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire8-10",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire8-10",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire8-11",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire8-11",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire8-12",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire8-12",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire8-13",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire8-13",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire8-14",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire8-14",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire8-15",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire8-15",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire8-16",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "exitStub8-B01",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire8-0",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire8-16",
+        "port": "out"
+      },
+      "to": {
+        "component": "entryStub8-B01",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire7-0",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire7-1",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire7-1",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire7-2",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire7-2",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire7-3",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire7-3",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire7-4",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire7-4",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire7-5",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire7-5",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire7-6",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire7-6",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire7-7",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire7-7",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire7-8",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire7-8",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire7-9",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire7-9",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire7-10",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire7-10",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire7-11",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire7-11",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire7-12",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire7-12",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire7-13",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire7-13",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire7-14",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire7-14",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire7-15",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire7-15",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire7-16",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire7-16",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire7-17",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire7-17",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire7-18",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire7-18",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire7-19",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire7-19",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire7-20",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "exitStub7-B01",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire7-0",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire7-20",
+        "port": "out"
+      },
+      "to": {
+        "component": "entryStub7-B01",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire9-0",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire9-1",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire9-1",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire9-2",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire9-2",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire9-3",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire9-3",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire9-4",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire9-4",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire9-5",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire9-5",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire9-6",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire9-6",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire9-7",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire9-7",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire9-8",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire9-8",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire9-9",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire9-9",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire9-10",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire9-10",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire9-11",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire9-11",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire9-12",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire9-12",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire9-13",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire9-13",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire9-14",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire9-14",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire9-15",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire9-15",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire9-16",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire9-16",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire9-17",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire9-17",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire9-18",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire9-18",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire9-19",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire9-19",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire9-20",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire9-20",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire9-21",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire9-21",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire9-22",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "exitStub9-B01",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire9-0",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire9-22",
+        "port": "out"
+      },
+      "to": {
+        "component": "entryStub9-B01",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire12-0",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire12-1",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire12-1",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire12-2",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire12-2",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire12-3",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire12-3",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire12-4",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire12-4",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire12-5",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire12-5",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire12-6",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire12-6",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire12-7",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire12-7",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire12-8",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire12-8",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire12-9",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire12-9",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire12-10",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire12-10",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire12-11",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire12-11",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire12-12",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire12-12",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire12-13",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire12-13",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire12-14",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "exitStub12-B01",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire12-0",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire12-14",
+        "port": "out"
+      },
+      "to": {
+        "component": "entryStub12-B01",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire13-0",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire13-1",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire13-1",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire13-2",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire13-2",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire13-3",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire13-3",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire13-4",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire13-4",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire13-5",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire13-5",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire13-6",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire13-6",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire13-7",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire13-7",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire13-8",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire13-8",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire13-9",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire13-9",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire13-10",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire13-10",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire13-11",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire13-11",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire13-12",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "exitStub13-B01",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire13-0",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire13-12",
+        "port": "out"
+      },
+      "to": {
+        "component": "entryStub13-B01",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire14-0",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire14-1",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire14-1",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire14-2",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire14-2",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire14-3",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire14-3",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire14-4",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire14-4",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire14-5",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire14-5",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire14-6",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire14-6",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire14-7",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire14-7",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire14-8",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire14-8",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire14-9",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire14-9",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire14-10",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire14-10",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire14-11",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire14-11",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire14-12",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire14-12",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire14-13",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire14-13",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire14-14",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "exitStub14-B01",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire14-0",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire14-14",
+        "port": "out"
+      },
+      "to": {
+        "component": "entryStub14-B01",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire15-0",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire15-1",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire15-1",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire15-2",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire15-2",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire15-3",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire15-3",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire15-4",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire15-4",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire15-5",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire15-5",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire15-6",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire15-6",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire15-7",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire15-7",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire15-8",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire15-8",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire15-9",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire15-9",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire15-10",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire15-10",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire15-11",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire15-11",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire15-12",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire15-12",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire15-13",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire15-13",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire15-14",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire15-14",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire15-15",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire15-15",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire15-16",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "exitStub15-B01",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire15-0",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire15-16",
+        "port": "out"
+      },
+      "to": {
+        "component": "entryStub15-B01",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire16-0",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire16-1",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire16-1",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire16-2",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire16-2",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire16-3",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire16-3",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire16-4",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire16-4",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire16-5",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire16-5",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire16-6",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire16-6",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire16-7",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire16-7",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire16-8",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire16-8",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire16-9",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire16-9",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire16-10",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire16-10",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire16-11",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire16-11",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire16-12",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire16-12",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire16-13",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire16-13",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire16-14",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire16-14",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire16-15",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire16-15",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire16-16",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "exitStub16-B01",
+        "port": "out"
+      },
+      "to": {
+        "component": "wire16-0",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "wire16-16",
+        "port": "out"
+      },
+      "to": {
+        "component": "entryStub16-B01",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "dm0-m03",
+        "port": "out"
+      },
+      "to": {
+        "component": "dm0-t10",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "dm1-m03",
+        "port": "out"
+      },
+      "to": {
+        "component": "dm1-t10",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "im0-m03",
+        "port": "out"
+      },
+      "to": {
+        "component": "im0-t10",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "im1-m03",
+        "port": "out"
+      },
+      "to": {
+        "component": "im1-t10",
+        "port": "in"
+      }
+    },
+    {
+      "from": {
+        "component": "im2-m03",
+        "port": "out"
+      },
+      "to": {
+        "component": "im2-t10",
+        "port": "in"
+      }
+    }
+  ],
+  "entry": {
+    "component": "b0",
+    "port": "in"
+  },
+  "halt": {
+    "component": "b2",
+    "port": "left"
+  },
+  "fault": {
+    "component": "s3",
+    "port": "right"
+  },
+  "clearanceCertified": false,
+  "stockFit": false,
+  "qualification": "Modeled port frames agree; not stock connector fit, swept clearance, or support certification."
+}

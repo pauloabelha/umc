@@ -1,0 +1,620 @@
+{
+  "connectedModel": true,
+  "modelParts": 250,
+  "modelMates": 255,
+  "families": [
+    {
+      "family": "unknown-toggle",
+      "partIds": [
+        "b0",
+        "b1",
+        "b2",
+        "s0",
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "unresolved": [
+        "manufacturer part identity",
+        "alternation in both retained states",
+        "measured port frames",
+        "mount and clearance"
+      ]
+    },
+    {
+      "family": "M03",
+      "partIds": [
+        "dm0-m03",
+        "dm1-m03",
+        "im0-m03",
+        "im1-m03",
+        "im2-m03"
+      ],
+      "unresolved": [
+        "measured capture region for both approaches",
+        "measured port frames",
+        "mount and clearance"
+      ]
+    },
+    {
+      "family": "T10",
+      "partIds": [
+        "dm0-t10",
+        "dm1-t10",
+        "im0-t10",
+        "im1-t10",
+        "im2-t10"
+      ],
+      "unresolved": [
+        "measured M03 seat and rail outlet",
+        "rolling clearance",
+        "mount and clearance"
+      ]
+    },
+    {
+      "family": "rail-model",
+      "partIds": [
+        "exitStub5",
+        "entryStub5",
+        "exitStub6",
+        "entryStub6",
+        "exitStub7",
+        "entryStub7",
+        "exitStub8",
+        "entryStub8",
+        "exitStub9",
+        "entryStub9",
+        "exitStub10",
+        "entryStub10",
+        "exitStub11",
+        "entryStub11",
+        "exitStub12",
+        "entryStub12",
+        "exitStub13",
+        "entryStub13",
+        "exitStub14",
+        "entryStub14",
+        "exitStub15",
+        "entryStub15",
+        "exitStub16",
+        "entryStub16",
+        "wire0-0",
+        "wire1-0",
+        "wire2-0",
+        "wire3-0",
+        "wire4-0",
+        "wire10-0",
+        "wire10-2",
+        "wire10-4",
+        "wire10-6",
+        "wire10-8",
+        "wire11-0",
+        "wire11-2",
+        "wire11-4",
+        "wire11-6",
+        "wire11-8",
+        "wire11-10",
+        "wire11-12",
+        "wire11-14",
+        "wire6-0",
+        "wire6-2",
+        "wire6-4",
+        "wire6-6",
+        "wire6-8",
+        "wire6-10",
+        "wire5-0",
+        "wire5-2",
+        "wire5-4",
+        "wire5-6",
+        "wire8-0",
+        "wire8-2",
+        "wire8-4",
+        "wire8-6",
+        "wire8-8",
+        "wire8-10",
+        "wire8-12",
+        "wire8-14",
+        "wire8-16",
+        "wire7-0",
+        "wire7-2",
+        "wire7-4",
+        "wire7-6",
+        "wire7-8",
+        "wire7-10",
+        "wire7-12",
+        "wire7-14",
+        "wire7-16",
+        "wire7-18",
+        "wire9-0",
+        "wire9-2",
+        "wire9-4",
+        "wire9-6",
+        "wire9-8",
+        "wire9-10",
+        "wire9-12",
+        "wire9-14",
+        "wire9-16",
+        "wire9-18",
+        "wire9-20",
+        "wire9-22",
+        "wire9-24",
+        "wire12-0",
+        "wire12-2",
+        "wire12-4",
+        "wire12-6",
+        "wire12-8",
+        "wire12-10",
+        "wire12-12",
+        "wire12-14",
+        "wire13-0",
+        "wire13-2",
+        "wire13-4",
+        "wire13-6",
+        "wire13-8",
+        "wire13-10",
+        "wire13-12",
+        "wire14-0",
+        "wire14-2",
+        "wire14-4",
+        "wire14-6",
+        "wire14-8",
+        "wire14-10",
+        "wire14-12",
+        "wire14-14",
+        "wire15-0",
+        "wire15-2",
+        "wire15-4",
+        "wire15-6",
+        "wire15-8",
+        "wire15-10",
+        "wire15-12",
+        "wire15-14",
+        "wire15-16",
+        "wire16-0",
+        "wire16-2",
+        "wire16-4",
+        "wire16-6",
+        "wire16-8",
+        "wire16-10",
+        "wire16-12",
+        "wire16-14",
+        "wire16-16"
+      ],
+      "unresolved": [
+        "measured connector and channel section",
+        "rolling clearance",
+        "mount and clearance"
+      ]
+    },
+    {
+      "family": "B01",
+      "partIds": [
+        "exitStub5-B01",
+        "entryStub5-B01",
+        "exitStub6-B01",
+        "entryStub6-B01",
+        "exitStub7-B01",
+        "entryStub7-B01",
+        "exitStub8-B01",
+        "entryStub8-B01",
+        "exitStub9-B01",
+        "entryStub9-B01",
+        "exitStub10-B01",
+        "entryStub10-B01",
+        "exitStub11-B01",
+        "entryStub11-B01",
+        "exitStub12-B01",
+        "entryStub12-B01",
+        "exitStub13-B01",
+        "entryStub13-B01",
+        "exitStub14-B01",
+        "entryStub14-B01",
+        "exitStub15-B01",
+        "entryStub15-B01",
+        "exitStub16-B01",
+        "entryStub16-B01",
+        "wire10-3",
+        "wire10-7",
+        "wire11-1",
+        "wire11-5",
+        "wire11-7",
+        "wire11-9",
+        "wire11-11",
+        "wire6-3",
+        "wire6-9",
+        "wire5-1",
+        "wire5-3",
+        "wire5-5",
+        "wire8-5",
+        "wire8-7",
+        "wire8-9",
+        "wire8-13",
+        "wire7-1",
+        "wire7-3",
+        "wire7-5",
+        "wire7-7",
+        "wire7-15",
+        "wire7-17",
+        "wire9-1",
+        "wire9-3",
+        "wire9-7",
+        "wire9-9",
+        "wire9-23",
+        "wire12-3",
+        "wire12-5",
+        "wire12-7",
+        "wire12-9",
+        "wire12-13",
+        "wire13-1",
+        "wire13-5",
+        "wire13-11",
+        "wire14-1",
+        "wire14-3",
+        "wire14-7",
+        "wire15-7",
+        "wire15-9",
+        "wire15-15",
+        "wire16-3",
+        "wire16-13"
+      ],
+      "unresolved": [
+        "measured rail seats",
+        "rolling clearance",
+        "mount and clearance"
+      ]
+    },
+    {
+      "family": "M09",
+      "partIds": [
+        "wire10-1",
+        "wire10-5",
+        "wire11-3",
+        "wire11-13",
+        "wire6-1",
+        "wire6-5",
+        "wire6-7",
+        "wire8-1",
+        "wire8-3",
+        "wire8-11",
+        "wire8-15",
+        "wire7-9",
+        "wire7-11",
+        "wire7-13",
+        "wire9-5",
+        "wire9-11",
+        "wire9-13",
+        "wire9-15",
+        "wire9-17",
+        "wire9-19",
+        "wire9-21",
+        "wire12-1",
+        "wire12-11",
+        "wire13-3",
+        "wire13-7",
+        "wire13-9",
+        "wire14-5",
+        "wire14-9",
+        "wire14-11",
+        "wire14-13",
+        "wire15-1",
+        "wire15-3",
+        "wire15-5",
+        "wire15-11",
+        "wire15-13",
+        "wire16-1",
+        "wire16-5",
+        "wire16-7",
+        "wire16-9",
+        "wire16-11",
+        "wire16-15"
+      ],
+      "unresolved": [
+        "measured inlet/outlet and wheel rise",
+        "repeated capture and release",
+        "mount and clearance"
+      ]
+    }
+  ],
+  "openConnectionFamilies": [
+    {
+      "from": "b0/right",
+      "to": "exitStub5/in",
+      "types": [
+        "unknown-toggle",
+        "rail-model"
+      ],
+      "status": "unidentified-component",
+      "reason": "No stock part ID or connector contract for the toggle."
+    },
+    {
+      "from": "entryStub5/out",
+      "to": "dm0-m03/left",
+      "types": [
+        "rail-model",
+        "M03"
+      ],
+      "status": "capture-not-demonstrated",
+      "reason": "No documented horizontal inlet connector on the funnel lip."
+    },
+    {
+      "from": "b1/right",
+      "to": "exitStub6/in",
+      "types": [
+        "unknown-toggle",
+        "rail-model"
+      ],
+      "status": "unidentified-component",
+      "reason": "No stock part ID or connector contract for the toggle."
+    },
+    {
+      "from": "entryStub6/out",
+      "to": "dm0-m03/right",
+      "types": [
+        "rail-model",
+        "M03"
+      ],
+      "status": "capture-not-demonstrated",
+      "reason": "No documented horizontal inlet connector on the funnel lip."
+    },
+    {
+      "from": "entryStub7/out",
+      "to": "dm1-m03/left",
+      "types": [
+        "rail-model",
+        "M03"
+      ],
+      "status": "capture-not-demonstrated",
+      "reason": "No documented horizontal inlet connector on the funnel lip."
+    },
+    {
+      "from": "b2/right",
+      "to": "exitStub8/in",
+      "types": [
+        "unknown-toggle",
+        "rail-model"
+      ],
+      "status": "unidentified-component",
+      "reason": "No stock part ID or connector contract for the toggle."
+    },
+    {
+      "from": "entryStub8/out",
+      "to": "dm1-m03/right",
+      "types": [
+        "rail-model",
+        "M03"
+      ],
+      "status": "capture-not-demonstrated",
+      "reason": "No documented horizontal inlet connector on the funnel lip."
+    },
+    {
+      "from": "entryStub9/out",
+      "to": "s0/in",
+      "types": [
+        "rail-model",
+        "unknown-toggle"
+      ],
+      "status": "unidentified-component",
+      "reason": "No stock part ID or connector contract for the toggle."
+    },
+    {
+      "from": "s0/left",
+      "to": "exitStub10/in",
+      "types": [
+        "unknown-toggle",
+        "rail-model"
+      ],
+      "status": "unidentified-component",
+      "reason": "No stock part ID or connector contract for the toggle."
+    },
+    {
+      "from": "entryStub10/out",
+      "to": "im0-m03/left",
+      "types": [
+        "rail-model",
+        "M03"
+      ],
+      "status": "capture-not-demonstrated",
+      "reason": "No documented horizontal inlet connector on the funnel lip."
+    },
+    {
+      "from": "s1/left",
+      "to": "exitStub11/in",
+      "types": [
+        "unknown-toggle",
+        "rail-model"
+      ],
+      "status": "unidentified-component",
+      "reason": "No stock part ID or connector contract for the toggle."
+    },
+    {
+      "from": "entryStub11/out",
+      "to": "im0-m03/right",
+      "types": [
+        "rail-model",
+        "M03"
+      ],
+      "status": "capture-not-demonstrated",
+      "reason": "No documented horizontal inlet connector on the funnel lip."
+    },
+    {
+      "from": "s2/left",
+      "to": "exitStub12/in",
+      "types": [
+        "unknown-toggle",
+        "rail-model"
+      ],
+      "status": "unidentified-component",
+      "reason": "No stock part ID or connector contract for the toggle."
+    },
+    {
+      "from": "entryStub12/out",
+      "to": "im1-m03/left",
+      "types": [
+        "rail-model",
+        "M03"
+      ],
+      "status": "capture-not-demonstrated",
+      "reason": "No documented horizontal inlet connector on the funnel lip."
+    },
+    {
+      "from": "s3/left",
+      "to": "exitStub13/in",
+      "types": [
+        "unknown-toggle",
+        "rail-model"
+      ],
+      "status": "unidentified-component",
+      "reason": "No stock part ID or connector contract for the toggle."
+    },
+    {
+      "from": "entryStub13/out",
+      "to": "im1-m03/right",
+      "types": [
+        "rail-model",
+        "M03"
+      ],
+      "status": "capture-not-demonstrated",
+      "reason": "No documented horizontal inlet connector on the funnel lip."
+    },
+    {
+      "from": "entryStub14/out",
+      "to": "im2-m03/left",
+      "types": [
+        "rail-model",
+        "M03"
+      ],
+      "status": "capture-not-demonstrated",
+      "reason": "No documented horizontal inlet connector on the funnel lip."
+    },
+    {
+      "from": "entryStub15/out",
+      "to": "im2-m03/right",
+      "types": [
+        "rail-model",
+        "M03"
+      ],
+      "status": "capture-not-demonstrated",
+      "reason": "No documented horizontal inlet connector on the funnel lip."
+    },
+    {
+      "from": "entryStub16/out",
+      "to": "b0/in",
+      "types": [
+        "rail-model",
+        "unknown-toggle"
+      ],
+      "status": "unidentified-component",
+      "reason": "No stock part ID or connector contract for the toggle."
+    },
+    {
+      "from": "b0/left",
+      "to": "wire0-0/in",
+      "types": [
+        "unknown-toggle",
+        "rail-model"
+      ],
+      "status": "unidentified-component",
+      "reason": "No stock part ID or connector contract for the toggle."
+    },
+    {
+      "from": "wire0-0/out",
+      "to": "b1/in",
+      "types": [
+        "rail-model",
+        "unknown-toggle"
+      ],
+      "status": "unidentified-component",
+      "reason": "No stock part ID or connector contract for the toggle."
+    },
+    {
+      "from": "b1/left",
+      "to": "wire1-0/in",
+      "types": [
+        "unknown-toggle",
+        "rail-model"
+      ],
+      "status": "unidentified-component",
+      "reason": "No stock part ID or connector contract for the toggle."
+    },
+    {
+      "from": "wire1-0/out",
+      "to": "b2/in",
+      "types": [
+        "rail-model",
+        "unknown-toggle"
+      ],
+      "status": "unidentified-component",
+      "reason": "No stock part ID or connector contract for the toggle."
+    },
+    {
+      "from": "s0/right",
+      "to": "wire2-0/in",
+      "types": [
+        "unknown-toggle",
+        "rail-model"
+      ],
+      "status": "unidentified-component",
+      "reason": "No stock part ID or connector contract for the toggle."
+    },
+    {
+      "from": "wire2-0/out",
+      "to": "s1/in",
+      "types": [
+        "rail-model",
+        "unknown-toggle"
+      ],
+      "status": "unidentified-component",
+      "reason": "No stock part ID or connector contract for the toggle."
+    },
+    {
+      "from": "s1/right",
+      "to": "wire3-0/in",
+      "types": [
+        "unknown-toggle",
+        "rail-model"
+      ],
+      "status": "unidentified-component",
+      "reason": "No stock part ID or connector contract for the toggle."
+    },
+    {
+      "from": "wire3-0/out",
+      "to": "s2/in",
+      "types": [
+        "rail-model",
+        "unknown-toggle"
+      ],
+      "status": "unidentified-component",
+      "reason": "No stock part ID or connector contract for the toggle."
+    },
+    {
+      "from": "s2/right",
+      "to": "wire4-0/in",
+      "types": [
+        "unknown-toggle",
+        "rail-model"
+      ],
+      "status": "unidentified-component",
+      "reason": "No stock part ID or connector contract for the toggle."
+    },
+    {
+      "from": "wire4-0/out",
+      "to": "s3/in",
+      "types": [
+        "rail-model",
+        "unknown-toggle"
+      ],
+      "status": "unidentified-component",
+      "reason": "No stock part ID or connector contract for the toggle."
+    }
+  ],
+  "openAssemblyChecks": [
+    "stock connector dimensions and mating",
+    "support and structural retention",
+    "whole-assembly swept rolling clearance",
+    "external input cradle and halt catcher",
+    "repeated physical execution"
+  ],
+  "stockFitCertified": false,
+  "physicalTrials": 0,
+  "scope": "Model evidence only: source illustrations are not measurements or physical observations."
+}

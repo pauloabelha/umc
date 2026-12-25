@@ -1,0 +1,7 @@
+{
+  "variant": 2,
+  "reserveJunctions": true,
+  "status": "unresolved",
+  "reason": "Stub support conflict exitStub7: body -10,1,44 crosses entryStub6-B01",
+  "audit": []
+}

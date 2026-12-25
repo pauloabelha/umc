@@ -1,0 +1,7 @@
+{
+  "variant": 2,
+  "reserveJunctions": true,
+  "status": "unresolved",
+  "reason": "Reserved junction support conflict exitStub9-B01: body -26,0,17 crosses entryStub8-B01",
+  "audit": []
+}

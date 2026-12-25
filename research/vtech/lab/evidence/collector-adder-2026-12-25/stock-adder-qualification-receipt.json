@@ -1,0 +1,55 @@
+{
+  "parts": 156,
+  "mates": 161,
+  "unresolvedPairings": 109,
+  "families": [
+    {
+      "family": "unknown-toggle",
+      "instances": 7,
+      "unresolved": [
+        "manufacturer part identity",
+        "alternation in both retained states",
+        "measured port frames",
+        "mount and clearance"
+      ]
+    },
+    {
+      "family": "M03",
+      "instances": 5,
+      "unresolved": [
+        "measured capture region for both approaches",
+        "measured port frames",
+        "mount and clearance"
+      ]
+    },
+    {
+      "family": "T10",
+      "instances": 5,
+      "unresolved": [
+        "measured M03 seat and rail outlet",
+        "rolling clearance",
+        "mount and clearance"
+      ]
+    },
+    {
+      "family": "rail-model",
+      "instances": 118,
+      "unresolved": [
+        "measured connector and channel section",
+        "rolling clearance",
+        "mount and clearance"
+      ]
+    },
+    {
+      "family": "M09",
+      "instances": 21,
+      "unresolved": [
+        "measured inlet/outlet and wheel rise",
+        "repeated capture and release",
+        "mount and clearance"
+      ]
+    }
+  ],
+  "stockFit": false,
+  "physicalTrials": 0
+}

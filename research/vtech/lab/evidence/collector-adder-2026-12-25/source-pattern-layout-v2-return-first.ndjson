@@ -1,0 +1,17 @@
+{"edge":0,"from":{"component":"b0","port":"left"},"to":{"component":"b1","port":"in"},"status":"port-mated-model-route","visited":2,"parts":1}
+{"edge":1,"from":{"component":"b1","port":"left"},"to":{"component":"b2","port":"in"},"status":"port-mated-model-route","visited":2,"parts":1}
+{"edge":2,"from":{"component":"s0","port":"right"},"to":{"component":"s1","port":"in"},"status":"port-mated-model-route","visited":2,"parts":1}
+{"edge":3,"from":{"component":"s1","port":"right"},"to":{"component":"s2","port":"in"},"status":"port-mated-model-route","visited":2,"parts":1}
+{"edge":4,"from":{"component":"s2","port":"right"},"to":{"component":"s3","port":"in"},"status":"port-mated-model-route","visited":2,"parts":1}
+{"edge":14,"from":{"component":"exitStub14-B01","port":"out"},"to":{"component":"entryStub14-B01","port":"in"},"status":"port-mated-model-route","visited":6499,"parts":13}
+{"edge":16,"from":{"component":"exitStub16-B01","port":"out"},"to":{"component":"entryStub16-B01","port":"in"},"status":"port-mated-model-route","visited":17890,"parts":17}
+{"edge":15,"from":{"component":"exitStub15-B01","port":"out"},"to":{"component":"entryStub15-B01","port":"in"},"status":"port-mated-model-route","visited":19592,"parts":17}
+{"edge":10,"from":{"component":"exitStub10-B01","port":"out"},"to":{"component":"entryStub10-B01","port":"in"},"status":"port-mated-model-route","visited":11953,"parts":15}
+{"edge":11,"from":{"component":"exitStub11-B01","port":"out"},"to":{"component":"entryStub11-B01","port":"in"},"status":"port-mated-model-route","visited":1251,"parts":11}
+{"edge":12,"from":{"component":"exitStub12-B01","port":"out"},"to":{"component":"entryStub12-B01","port":"in"},"status":"port-mated-model-route","visited":8944,"parts":15}
+{"edge":13,"from":{"component":"exitStub13-B01","port":"out"},"to":{"component":"entryStub13-B01","port":"in"},"status":"port-mated-model-route","visited":389,"parts":11}
+{"edge":6,"from":{"component":"exitStub6-B01","port":"out"},"to":{"component":"entryStub6-B01","port":"in"},"status":"port-mated-model-route","visited":2479,"parts":11}
+{"edge":5,"from":{"component":"exitStub5-B01","port":"out"},"to":{"component":"entryStub5-B01","port":"in"},"status":"port-mated-model-route","visited":283,"parts":7}
+{"edge":8,"from":{"component":"exitStub8-B01","port":"out"},"to":{"component":"entryStub8-B01","port":"in"},"status":"port-mated-model-route","visited":25900,"parts":17}
+{"edge":7,"from":{"component":"exitStub7-B01","port":"out"},"to":{"component":"entryStub7-B01","port":"in"},"status":"port-mated-model-route","visited":116594,"parts":21}
+{"edge":9,"from":{"component":"exitStub9-B01","port":"out"},"to":{"component":"entryStub9-B01","port":"in"},"status":"port-mated-model-route","visited":141618,"parts":25}

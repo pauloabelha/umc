@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {makeCollectorAdder} from './collector-adder-machine.mjs';
+import {auditStockConnections} from './stock-connector-contract.mjs';
+import {b01Fixture,validateStructuralMounts,validateBaseMates} from './source-b01-fixture.mjs';
+import {partProjection} from './bound-scene.mjs';
+const a=makeCollectorAdder(0,0).assembly;
+const audit=auditStockConnections(a.manifest);
+assert.equal(audit.total,161);assert.equal(audit.sourcePatternOnly,false);assert.equal(audit.byStatus['capture-not-demonstrated'],10);assert.ok(audit.byStatus['requires-junction-evidence']>0);
+const f=b01Fixture();
+assert.equal(f.stock.sourcePatternOnly,true);assert.equal(f.mounts.modelSeatMates,3);assert.equal(f.mounts.modelBaseMates,1);
+assert.throws(()=>validateBaseMates(f.plates,[]),/Disconnected/);
+const visit=[];while(f.assembly.cursor)visit.push(f.assembly.step().component);
+assert.deepEqual(visit,Array.from({length:5},(_,i)=>'leaf-'+i));
+assert.equal(f.scene().length,7);assert.equal(new Set(f.scene().map(p=>p.id)).size,7);for(const p of f.scene())assert.ok(partProjection(p).cells.size>0);
+assert.throws(()=>validateStructuralMounts(f.assembly.manifest.parts,f.plates,f.mates.slice(1)),/Unseated/);
+assert.throws(()=>validateStructuralMounts(f.assembly.manifest.parts,f.plates,[{part:'leaf-0',seat:'base0/1/0'},...f.mates.slice(1)]),/does not mate/);
+console.log(JSON.stringify({adder:audit.byStatus,stockFitCertified:false,fixture:{visits:visit.length,structuralMates:f.mounts.modelSeatMates,plates:f.plates.length,illustratedFamilyWires:f.stock.byStatus['illustrated-family'],negativeMountTests:3,baseMates:f.mounts.modelBaseMates}}));
