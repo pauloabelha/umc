@@ -8,7 +8,7 @@ import P01 from './part-sprites/P01.png';
 const urls={M09,M18,T08,T06,B01,P01},colors={barrel:'#8dc92f',sorter:'#f3c22b','phase lever':'#2563EB','data lever':'#2563EB',merge:'#8fa6b7','boundary inlet':'#9aaea3','boundary exit':'#9aaea3'};
 const rails={'powered-up':'#3730A3','descending-ramp':'#d85044','gravity-down':'#258bd6'};
 export class RoomAssemblyView {
- constructor(canvas,info){this.canvas=canvas;this.info=info;this.layout=elaborateRoom();this.images={};for(const [id,url] of Object.entries(urls)){const im=new Image();im.src=url;this.images[id]=im;}this.sprite=true;}
+ constructor(canvas,info){this.canvas=canvas;this.info=info;this.layout=elaborateRoom();this.stride=this.layout.bounds[0]+8;this.images={};for(const [id,url] of Object.entries(urls)){const im=new Image();im.src=url;this.images[id]=im;}this.sprite=true;}
  draw(site,state,event,sprite=true){
   const c=this.canvas.getContext('2d'),rect=this.canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio,1.5),w=Math.max(300,Math.round(rect.width*d)),h=Math.max(240,Math.round(rect.height*d)),L=this.layout;
   if(this.canvas.width!==w||this.canvas.height!==h){this.canvas.width=w;this.canvas.height=h;}c.fillStyle='#F4F3EF';c.fillRect(0,0,w,h);
@@ -34,7 +34,7 @@ export class RoomAssemblyView {
    if(p.id===helper)this.dot(c,x+5,y-size-5,'#00C8FF');
    c.fillStyle='#253f34';c.font='bold 10px system-ui';c.textAlign='center';c.fillText(p.id,x,y+18);c.textAlign='left';
   }
-  c.fillStyle='#253f34';c.font='bold 14px system-ui';c.fillText('Connected room #'+site.toLocaleString()+' · '+(sprite?'VTech part models':'Colored model blocks'),18,22);
+  c.fillStyle='#253f34';c.font='bold 14px system-ui';c.fillText('Connected room #'+site.toLocaleString()+' · x='+String(site*this.stride)+' · '+(sprite?'VTech part models':'Colored model blocks'),18,22);
   c.font='11px system-ui';c.fillText('Same 7 sites, 5 mergers and 20 powered transport connections in both views',18,40);
   c.fillText('Conditional port routing, compressed axes · actual stock fit remains open',18,h-12);
   this.info.textContent='Room '+site+' · data '+state.bit+' · control phase '+state.cPhase+' · helper phase '+state.hPhase+(event?' · '+event.part+' · '+active.size+' routed connection(s) highlighted':' · boundary snapshot')+'. M-18 and M-09 use archived manual sprites; M-56, unnumbered lever and passive merger are source-inspired model proxies. Transport runs are compressed, not counted stock wheels.';

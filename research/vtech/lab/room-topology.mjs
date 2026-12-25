@@ -23,7 +23,7 @@ export const roomEdges=Object.freeze([
 export const canonicalRoomPosition=(p,who)=>({barrel:'B',sorter:'X',phase:who==='control'?'C':'H',mouth:'D',arm0:'S0',arm1:'S1',out0:'0',out1:'1',out2:'Lexit'})[p];
 // Desugar fan-in explicitly; no incoming rail shares a socket.
 export function elaborateRoom(){
- const modules=[...roomParts,{id:'L',role:'boundary inlet',inputs:[],outputs:['out']},{id:'S',role:'boundary inlet',inputs:[],outputs:['out']},...['0','1','Lexit'].map(id=>({id,role:'boundary exit',inputs:['in'],outputs:[]}))];
+ const modules=[...roomParts,{id:'L',role:'boundary inlet',inputs:['external'],outputs:['out']},{id:'S',role:'boundary inlet',inputs:['external'],outputs:['out']},...['0','1','Lexit'].map(id=>({id,role:'boundary exit',inputs:['in'],outputs:['external']}))];
  const groups=new Map(),links=[],byOutput=new Map();
  for(const {from,to} of roomEdges){if(!groups.has(to))groups.set(to,[]);groups.get(to).push(from);}
  let counter=0;

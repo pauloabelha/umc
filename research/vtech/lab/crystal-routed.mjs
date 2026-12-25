@@ -1,12 +1,13 @@
 // L0 conditional centreline backend, reusing the repository's exact compact
 // lowering, including its binary fan-in merges and powered-up segments.
 // No actual VTech stock elevator or fitted part count is inferred here.
-import {compactTopPlan,connectionSegments,connectionCursor,topDensity} from './compact-top-plan.mjs';
+import {connectionSegments,connectionCursor,topDensity} from './compact-top-plan.mjs';
+import {hierarchicalVTechLayout} from './hierarchical-vtech-layout.mjs';
 const pretty=n=>n.toLocaleString('en-US');
 const palette={'powered-up':'#3730A3','descending-ramp':'#547e77','gravity-down':'#869ca2'};
 export class RoutedView {
  constructor(cpu,canvas,info){this.cpu=cpu;this.canvas=canvas;this.info=info;this.plan=null;this.progress=1;this.focus=true;this.lastKey=null;}
- init(){if(this.plan)return;this.plan=compactTopPlan(this.cpu);this.density=topDensity(this.plan,640,240);this.raster=document.createElement('canvas');this.raster.width=640;this.raster.height=240;const ctx=this.raster.getContext('2d'),im=ctx.createImageData(640,240);for(let i=0;i<this.density.length;i++){const d=Math.min(1,Math.log2(1+this.density[i])/16);im.data[4*i]=Math.round(244-155*d);im.data[4*i+1]=Math.round(243-118*d);im.data[4*i+2]=Math.round(239-115*d);im.data[4*i+3]=255;}ctx.putImageData(im,0,0);}
+ init(){if(this.plan)return;this.hierarchy=hierarchicalVTechLayout(this.cpu);this.plan=this.hierarchy.global;this.density=topDensity(this.plan,640,240);this.raster=document.createElement('canvas');this.raster.width=640;this.raster.height=240;const ctx=this.raster.getContext('2d'),im=ctx.createImageData(640,240);for(let i=0;i<this.density.length;i++){const d=Math.min(1,Math.log2(1+this.density[i])/16);im.data[4*i]=Math.round(244-155*d);im.data[4*i+1]=Math.round(243-118*d);im.data[4*i+2]=Math.round(239-115*d);im.data[4*i+3]=255;}ctx.putImageData(im,0,0);}
  update(last,top,progress=1){
   this.init();const site=last?.site??this.plan.n,out=last?.out??0,key=site+':'+out;
   if(key!==this.lastKey){this.lastKey=key;this.segments=connectionSegments(this.plan,site,out);}
@@ -16,7 +17,7 @@ export class RoutedView {
   const c=this.canvas.getContext('2d');c.fillStyle='#F4F3EF';c.fillRect(0,0,w,h);
   if(top)this.overview(c,w,h,current);else this.detail(c,w,h,current);
   const lifts=this.segments.filter(s=>s.kind==='powered-up'),steps=lifts.reduce((a,s)=>a+s.steps,0),bounds=this.plan.bounds.map(pretty).join(' × ');
-  this.info.textContent=(last?'Actual crossing '+last.site+' → '+(last.next<0?'terminal':(last.next>>1)):'Launch → initial instruction')+' · '+lifts.length+' powered lift segment(s), '+pretty(steps)+' ascent cells · '+current.kind+' at ('+current.cell.map(pretty).join(', ')+') · full conditional plan '+pretty(this.plan.routeN)+' routes / '+bounds+' cells. Axes independently compressed; support, port fit and stock drives unqualified.';
+  this.info.textContent=(last?'Actual crossing '+last.site+' → '+(last.next<0?'terminal':(last.next>>1)):'Launch → initial instruction')+' · '+lifts.length+' powered lift segment(s), '+pretty(steps)+' ascent cells · '+current.kind+' at ('+current.cell.map(pretty).join(', ')+') · full conditional plan '+pretty(this.plan.routeN)+' global routes / '+bounds+' cells; '+pretty(this.hierarchy.localTransportRuns)+' local transport runs in disjoint room blocks. Axes independently compressed; support, port fit and stock drives unqualified.';
  }
  overview(c,w,h,current){
   const pad=30,x=v=>pad+v/(this.plan.bounds[0]-1)*(w-2*pad),z=v=>pad+v/(this.plan.bounds[2]-1)*(h-2*pad);

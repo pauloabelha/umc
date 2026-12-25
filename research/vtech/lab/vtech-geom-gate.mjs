@@ -1,6 +1,6 @@
 // The static assembly boundary. This is a fail-closed inventory/qualification
 // gate, not a new physical model or a renderer-specific success condition.
-import {compactTopPlan} from './compact-top-plan.mjs';
+import {hierarchicalVTechLayout} from './hierarchical-vtech-layout.mjs';
 const obligations=Object.freeze([
  {id:'barrel',part:'M-18',reference:'USEFUL-ITEMS.md; 5296 build p4',open:'Load table, complete release, reset, ports'},
  {id:'sorter',part:'M-56',reference:'5716 build pp3,21',open:'Two reusable captured outputs, stock fit and ports'},
@@ -12,9 +12,9 @@ const obligations=Object.freeze([
  {id:'room',part:null,reference:'OneBarrelNetwork.lean',open:'Seven-site stock port fitting, five directed boundary adapters, internal helper routing'}
 ].map(Object.freeze));
 export function stockAssemblyGate(cpu){
- const p=compactTopPlan(cpu),sites=p.n;
+ const h=hierarchicalVTechLayout(cpu),p=h.global,sites=p.n;
  // A routed connection needs a powered ascent; its stock-part count is
  // unknown until measured rise and an actual handoff composition exist.
- const counts={idealSwitches:sites,nativeLeaves:7*sites,barrelSites:sites,sorterSites:3*sites,leverSites:3*sites,passiveMerges:p.mergerCount,transportConnections:p.routeN,poweredAscentSegments:p.routeN,stockLiftPieces:null,fittedStockParts:null};
- return {schema:'umc-vtech-geom-gate-v1',counts,centrelineBounds:p.bounds,physicalReady:false,staticStockFitReady:false,obligations};
+ const counts={idealSwitches:sites,nativeLeaves:7*sites,barrelSites:sites,sorterSites:3*sites,leverSites:3*sites,passiveMerges:p.mergerCount,transportConnections:p.routeN,poweredAscentSegments:p.routeN+h.localTransportRuns,localPassiveMerges:h.localMergeCount,localTransportRuns:h.localTransportRuns,stockLiftPieces:null,fittedStockParts:null};
+ return {schema:'umc-vtech-geom-gate-v1',counts,centrelineBounds:h.globalBounds,physicalReady:false,staticStockFitReady:false,obligations};
 }

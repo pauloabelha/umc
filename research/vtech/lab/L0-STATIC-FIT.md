@@ -50,3 +50,18 @@ M-56 and merge forms are explicitly unqualified proxies.
 Each transport run includes a powered ascent; the wheel sprite identifies
 the candidate stock mechanism, not the unknown count of actual wheels.
 This is the connected local-room placement candidate, not a fitted CPU.
+
+## Whole-machine hierarchical candidate
+`hierarchical-vtech-layout.mjs` places all 37,568 instances of the
+same connected seven-site room. Each room has five separate external
+boundary sockets. All local routes lie on negative-z lanes inside
+that room's own disjoint x interval; global routes use positive-z lanes
+and the translated external sockets. The boundary adapters are
+explicit unresolved port-fitting obligations, not hidden shares.
+It includes **262,976 native sites, 187,840 internal passive mergers,
+751,360 internal transport runs, 37,567 external mergers and
+150,272 global transport runs**, hence 901,632 conditional powered
+ascents. A stock-wheel count is still undefined. All 112,704 original
+wire destinations are rechecked after translating the global port
+locations. This is a parametric integer-centreline candidate with
+tested topology; no claim of practical size, finite clearance or fit.
