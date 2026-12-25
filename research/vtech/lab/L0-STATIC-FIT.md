@@ -139,3 +139,11 @@ levels (0.06 m per stage in the source estimate), less explicit seam loss.
 This is a separate reference, not a fitted replacement for the CPU's
 unbuilt lift paths. Stock dimensions, stacking support, swept clearance
 and full layout remain open. No new physics qualification is claimed.
+
+All provisional transport segments (not just powered ascents) are now
+excluded from the room solid/voxel manifest. Optional dashed routing is
+off by default and cannot affect geometry IDs, voxel occupancy or picking.
+The room is explicitly an **unplaced model inventory**, not an assembled
+stock circuit. Its layout fits the component models rather than the
+discarded long transport envelopes. The separate lift-stack reference
+retains the exact existing modeled fixture joins.

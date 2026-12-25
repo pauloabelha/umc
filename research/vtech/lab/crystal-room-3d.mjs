@@ -87,15 +87,22 @@ export function roomGeometryManifest(layout=elaborateRoom()){
    return {p,variants};
   });
   const connections=connectStaticRoom(layout,modelPorts,wheel.ports);
-  const staticRuns=connections.routes.map(r=>({id:r.id,unbuiltAscents:r.segments.filter(s=>s.kind==='powered-up'),groups:[...r.segments.flatMap((s,i)=>s.kind==='powered-up'?[]:[group('route/'+r.id+'/geom/'+i,routeGeometry(s))]),group('route/'+r.id+'/lift-model',copyAt(wheel,r.anchor))]}));
+  // Route centrelines are planning data ONLY. None of these segments is a
+  // selected physical track piece, nor a valid voxel owner. Keep modeled
+  // wheel instances separate from provisional links, without inventing
+  // physical connections or long diagonal track shapes.
+  const staticRuns=connections.routes.map(r=>({id:r.id,unbuiltSegments:r.segments,groups:[group('route/'+r.id+'/lift-model',copyAt(wheel,r.anchor))]}));
  return {modelPorts,staticPieces,connections,staticRuns,liftPorts:wheel.ports};
 }
 export class RoomAssembly3D {
  constructor(canvas,info){
   this.canvas=canvas;this.info=info;this.layout=elaborateRoom();this.enabled=false;this.data=null;
   this.yaw=.52;this.pitch=.39;this.zoom=1;this.pan=[0,0];this.target=V([this.layout.bounds[0]/2,this.layout.bounds[1]*.40,this.layout.bounds[2]/2]);this.focused=false;
-  this.pointers=new Map();this.lastPinch=null;this.topMode=false;this.tapStart=null;this.multiTouch=false;this.pickFaces=[];this.selectedOwner=null;this.following=false;this.onManualFocus=null;
+  this.pointers=new Map();this.lastPinch=null;this.topMode=false;this.tapStart=null;this.multiTouch=false;this.pickFaces=[];this.selectedOwner=null;this.following=false;this.onManualFocus=null;this.showRoutingSketch=false;
   Object.assign(this,roomGeometryManifest(this.layout));
+  const parts=[...this.staticPieces.flatMap(p=>p.variants),...this.staticRuns.flatMap(r=>r.groups)];
+  this.partBounds=new THREE.Box3().setFromPoints(parts.flatMap(r=>r.polys.flatMap(p=>p.v)));
+  this.partExtent=this.partBounds.getSize(new THREE.Vector3());this.target=this.partBounds.getCenter(new THREE.Vector3());
   this.installControls();
  }
  installControls(){const c=this.canvas;c.addEventListener('wheel',e=>{if(!this.enabled)return;e.preventDefault();this.changeZoom(Math.exp(-e.deltaY*.002));},{passive:false});
@@ -104,8 +111,10 @@ export class RoomAssembly3D {
   const release=e=>{const tap=e.type==='pointerup'&&!this.multiTouch&&this.tapStart&&this.pointers.size===1&&Math.hypot(e.clientX-this.tapStart[0],e.clientY-this.tapStart[1])<6;this.pointers.delete(e.pointerId);this.lastPinch=null;if(tap)this.pick(e.clientX,e.clientY);if(!this.pointers.size)this.tapStart=null;};c.addEventListener('pointerup',release);c.addEventListener('pointercancel',release);c.addEventListener('dblclick',()=>{if(this.enabled)this.focus();});
  }
  pinch(){const [a,b]=[...this.pointers.values()];return {d:Math.hypot(a[0]-b[0],a[1]-b[1]),x:(a[0]+b[0])/2,y:(a[1]+b[1])/2};}
+ setRoutingSketch(on){this.showRoutingSketch=on;this.draw();}
+ fit(w,h){const e=this.partExtent;return Math.min(w/(e.x+e.z+14),h/(e.y+10));}
  changeZoom(f){this.zoom=Math.max(.35,Math.min(120,this.zoom*f));this.draw();}
- reset(){this.following=false;this.yaw=.52;this.pitch=.39;this.zoom=1;this.pan=[0,0];this.target=V([this.layout.bounds[0]/2,this.layout.bounds[1]*.40,this.layout.bounds[2]/2]);this.focused=false;this.selectedOwner=null;this.canvas.dataset.selectedOwner='';this.draw();}
+ reset(){this.following=false;this.yaw=.52;this.pitch=.39;this.zoom=1;this.pan=[0,0];this.target=this.partBounds.getCenter(new THREE.Vector3());this.focused=false;this.selectedOwner=null;this.canvas.dataset.selectedOwner='';this.draw();}
  hitAt(x,y){
   function inside(p){let hit=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const [a,b]=p[i],[c,d]=p[j];if((b>y)!==(d>y)&&x<(c-a)*(y-b)/(d-b)+a)hit=!hit;}return hit;}
   // Reverse paint order matches visible software-projected faces.
@@ -120,18 +129,18 @@ export class RoomAssembly3D {
   const {state}=this.data,part=this.staticPieces.find(({p})=>'piece/'+p.id===id),bit=part?(part.p.id==='D'?state.bit:part.p.id==='C'?state.cPhase:part.p.id==='H'?state.hPhase:0):0;
   const rec=part?.variants[bit]??this.staticRuns.flatMap(r=>r.groups).find(g=>g.id===id);if(!rec)return;
   const bounds=new THREE.Box3().setFromPoints(rec.polys.flatMap(p=>p.v)),extent=bounds.getSize(new THREE.Vector3());this.target=bounds.getCenter(new THREE.Vector3());this.selectedOwner=id;this.canvas.dataset.selectedOwner=id;this.pan=[0,0];
-  const w=this.canvas.width,h=this.canvas.height,L=this.layout,fit=Math.min(w/(L.bounds[0]+L.bounds[2]+20),h/(L.bounds[1]+20));this.zoom=Math.max(.35,Math.min(120,Math.min(w,h)*.60/(Math.max(extent.x,extent.y,extent.z,.7)*fit)));
+  const w=this.canvas.width,h=this.canvas.height,fit=this.fit(w,h);this.zoom=Math.max(.35,Math.min(120,Math.min(w,h)*.60/(Math.max(extent.x,extent.y,extent.z,.7)*fit)));
   this.focused=true;this.draw();
  }
- focus(){if(!this.data)return;if(this.selectedOwner){this.focusOwner(this.selectedOwner);return;}const {state,event}=this.data,id=event?canonicalRoomPosition(event.before[event.who==='helper'?'helper':'control'],event.who==='helper'?'helper':'control'):canonicalRoomPosition(state.control,'control'),p=this.layout.pieces.find(p=>p.id===id)??this.layout.pieces[0];this.target=V(p.anchor).add(new THREE.Vector3(0,1,0));this.zoom=38;this.pan=[0,0];this.pitch=.44;this.focused=true;this.draw();}
+ focus(){if(!this.data)return;if(this.selectedOwner){this.focusOwner(this.selectedOwner);return;}const {state,event}=this.data,id=event?canonicalRoomPosition(event.before[event.who==='helper'?'helper':'control'],event.who==='helper'?'helper':'control'):canonicalRoomPosition(state.control,'control'),p=this.layout.pieces.find(p=>p.id===id)??this.layout.pieces[0];this.target=V(p.anchor).add(new THREE.Vector3(0,1,0));this.zoom=18;this.pan=[0,0];this.pitch=.44;this.focused=true;this.draw();}
  controlMouth(state){const id=canonicalRoomPosition(state.control,'control'),p=this.layout.pieces.find(p=>p.id===id);if(!p)return null;return {id,point:this.modelPorts.get(id+'.in')?.position??this.modelPorts.get(id+'.left')?.position??this.modelPorts.get(id+'.external')?.position??p.anchor};}
- setFollow(on){if(on&&!this.following){this.zoom=Math.max(38,this.zoom);this.selectedOwner=null;this.canvas.dataset.selectedOwner='';this.focused=true;}this.following=on;if(on&&this.data)this.centerControl();this.draw();}
+ setFollow(on){if(on&&!this.following){this.zoom=Math.max(18,this.zoom);this.selectedOwner=null;this.canvas.dataset.selectedOwner='';this.focused=true;}this.following=on;if(on&&this.data)this.centerControl();this.draw();}
  centerControl(){const loc=this.controlMouth(this.data.state);if(!loc)return;this.target=V(loc.point);this.pan=[0,0];}
  update(site,state,event,sprite,top=false){this.topMode=top;this.data={site,state,event,sprite};if(this.following)this.centerControl();this.draw();}
  draw(){
   if(!this.enabled||!this.data)return;
   const {site,state,event,sprite}=this.data,L=this.layout,canvas=this.canvas,c=canvas.getContext('2d'),rect=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio,1.5),w=Math.max(200,Math.round(rect.width*d)),h=Math.max(200,Math.round(rect.height*d));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
-  const fit=Math.min(w/(L.bounds[0]+L.bounds[2]+20),h/(L.bounds[1]+20)),scale=fit*this.zoom;
+  const fit=this.fit(w,h),scale=fit*this.zoom;
   const yaw=this.topMode?0:this.yaw,pitch=this.topMode?Math.PI/2:this.pitch;const cs=Math.cos(yaw),sn=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
   const project=v=>{const x=v.x-this.target.x,y=v.y-this.target.y,z=v.z-this.target.z,X=cs*x-sn*z,Z=sn*x+cs*z;return [w/2+X*scale+this.pan[0]*d,h/2-(cp*y-sp*Z)*scale+this.pan[1]*d,sp*y+cp*Z];};
   const active=event?new Set(nativeEventPath(L,event)):new Set(),polys=[],labels=[],control=canonicalRoomPosition(state.control,'control'),helper=canonicalRoomPosition(state.helper,'helper');
@@ -140,11 +149,13 @@ export class RoomAssembly3D {
   // support bases are added; only the existing modeled leaf/run solids.
   const manifest=[],voxelRecords=[],opacities=new Map(),voxels=!sprite,detail=this.zoom>7;let numCells=0,shared=0;
   const add=(record,opacity=1)=>{manifest.push(record.id);opacities.set(record.id,opacity);if(voxels){if(!record.cells)record.cells=voxelizeBoxFaces(record.polys);voxelRecords.push(record);return;}for(const p of record.polys)polys.push({...p,opacity,owners:[record.id]});};
-  const missingAscents=[];
-  for(const run of this.staticRuns){const a=active.has(run.id),r=L.routes[run.id],near=Math.abs(r.segments[0].from[0]-this.target.x)<12||Math.abs(r.segments.at(-1).to[0]-this.target.x)<12;if(!this.focused||near){for(const [i,g] of run.groups.entries())add(g,a?1:(i===run.groups.length-1?.85:this.focused?.13:.28));for(const seg of run.unbuiltAscents)missingAscents.push({seg,a});}}
-  // Unbuilt ascent is not a plastic shape or an occupied voxel. Draw only
-  // a labelled dashed plan annotation, identically in both display modes.
-  c.save();c.setLineDash([4*d,5*d]);for(const {seg,a} of missingAscents){const A=project(V(seg.from)),B=project(V(seg.to));c.globalAlpha=a?.8:.15;c.strokeStyle='#3730A3';c.lineWidth=a?1.8:1;c.beginPath();c.moveTo(...A.slice(0,2));c.lineTo(...B.slice(0,2));c.stroke();}c.restore();
+  const unbuilt=[];
+  for(const run of this.staticRuns){const a=active.has(run.id),r=L.routes[run.id],near=Math.abs(r.segments[0].from[0]-this.target.x)<12||Math.abs(r.segments.at(-1).to[0]-this.target.x)<12;
+   if(!this.focused||near){for(const g of run.groups)add(g,a?1:.8);if(this.showRoutingSketch)for(const seg of run.unbuiltSegments)unbuilt.push({seg,a});}}
+  // Optional route sketch: a dashed, non-material overlay only. This cannot
+  // enter geometryIds, voxelization, picking, or modeled-part accounting.
+  c.save();c.setLineDash([4*d,5*d]);for(const {seg,a} of unbuilt){const A=project(V(seg.from)),B=project(V(seg.to));c.globalAlpha=a?.8:.15;c.strokeStyle=seg.kind==='powered-up'?'#3730A3':'#547e77';c.lineWidth=a?1.8:1;c.beginPath();c.moveTo(...A.slice(0,2));c.lineTo(...B.slice(0,2));c.stroke();}c.restore();
+  canvas.dataset.routeOverlay=String(this.showRoutingSketch);canvas.dataset.unbuiltSegmentCount=String(this.staticRuns.reduce((n,r)=>n+r.unbuiltSegments.length,0));
   for(const {p,variants} of this.staticPieces){const bit=p.id==='D'?state.bit:p.id==='C'?state.cPhase:p.id==='H'?state.hPhase:0,a=p.anchor;
    add(variants[bit]);
    const defaultMouth=this.modelPorts.get(p.id+'.in')??this.modelPorts.get(p.id+'.left')??this.modelPorts.get(p.id+'.external');const mp=defaultMouth?.position??a;
@@ -167,11 +178,11 @@ export class RoomAssembly3D {
   for(const p of visible){c.globalAlpha=p.opacity;c.beginPath();p.pp.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.fillStyle=p.color;c.fill();if(this.selectedOwner&&p.owners.includes(this.selectedOwner)){c.strokeStyle='#FF5500';c.lineWidth=1.1;c.stroke();}else if(this.zoom>7){c.strokeStyle=p.voxel?'rgba(31,45,37,.27)':'rgba(32,45,38,.13)';c.lineWidth=p.voxel?.65:.45;c.stroke();}}
   c.globalAlpha=1;c.font=11*d+'px system-ui';c.textAlign='center';
   for(const p of labels){const [x,y]=p.p;if(x>=0&&x<=w&&y>=0&&y<=h){c.fillStyle='#253f34';c.fillText(p.text,x,y-4);}if(p.control||p.helper){for(const [i,on] of [p.control,p.helper].entries())if(on){const hx=p.marble[0]+(p.control&&p.helper?(i?1:-1)*5*d:0),hy=p.marble[1],g=c.createRadialGradient(hx,hy,2*d,hx,hy,18*d),rgb=i?'0,200,255':'255,85,0';g.addColorStop(0,'rgba('+rgb+',.55)');g.addColorStop(.35,'rgba('+rgb+',.23)');g.addColorStop(1,'rgba('+rgb+',0)');c.fillStyle=g;c.fillRect(hx-18*d,hy-18*d,36*d,36*d);c.beginPath();c.arc(hx,hy,5*d,0,Math.PI*2);c.fillStyle=i?'#00C8FF':'#FF5500';c.fill();c.strokeStyle='white';c.lineWidth=1;c.stroke();}}}
-  c.textAlign='left';c.fillStyle='#253f34';c.font='bold '+13*d+'px system-ui';c.fillText('Room #'+site+' · '+(this.topMode?'Top · ':'3D · ')+(sprite?'VTech models':'Geometry voxels'),12*d,19*d);c.font=11*d+'px system-ui';c.fillText(this.following?'Following control marble · pinch to zoom':'Tap part to center · drag orbit · pinch to zoom',12*d,35*d);c.fillText((this.focused?'Focused portion · ':'')+'Dashed ascents = unbuilt lift chains · L0 open',12*d,h-10*d);const probe=visible.slice().reverse().find(f=>f.owners.some(id=>id.startsWith('piece/'))&&f.pp.every(([x,y])=>x>8&&x<w-8&&y>45&&y<h-12)&&Math.abs(f.pp.reduce((a,p,i)=>{const q=f.pp[(i+1)%f.pp.length];return a+p[0]*q[1]-q[0]*p[1];},0))>6);
+  c.textAlign='left';c.fillStyle='#253f34';c.font='bold '+13*d+'px system-ui';c.fillText('Room #'+site+' · '+(this.topMode?'Top · ':'3D · ')+(sprite?'Unplaced part models':'Part voxels'),12*d,19*d);c.font=11*d+'px system-ui';c.fillText(this.following?'Following control marble · pinch to zoom':'Tap part to center · drag orbit · pinch to zoom',12*d,35*d);c.fillText((this.focused?'Focused portion · ':'')+(this.showRoutingSketch?'Dashed lines: unbuilt routing':'Unplaced parts only · L0 routing open'),12*d,h-10*d);const probe=visible.slice().reverse().find(f=>f.owners.some(id=>id.startsWith('piece/'))&&f.pp.every(([x,y])=>x>8&&x<w-8&&y>45&&y<h-12)&&Math.abs(f.pp.reduce((a,p,i)=>{const q=f.pp[(i+1)%f.pp.length];return a+p[0]*q[1]-q[0]*p[1];},0))>6);
   if(probe){const x=probe.pp.reduce((a,p)=>a+p[0],0)/probe.pp.length,y=probe.pp.reduce((a,p)=>a+p[1],0)/probe.pp.length,hit=this.hitAt(x,y);if(hit)canvas.dataset.pickProbe=JSON.stringify({x:x/w,y:y/h,owner:hit.owners[0]});}
   canvas.dataset.camera=JSON.stringify({yaw:this.yaw,pitch:this.pitch,zoom:this.zoom,focused:this.focused,top:this.topMode,following:this.following,target:this.target.toArray()});
   const controlPoint=this.controlMouth(state);canvas.dataset.controlPosition=JSON.stringify({site,id:controlPoint?.id,world:controlPoint?.point,screen:controlPoint?project(V(controlPoint.point)).slice(0,2):null,viewport:[w,h]});
-  this.info.textContent=(this.selectedOwner?'Selected '+this.selectedOwner+' · ':'')+(voxels?numCells.toLocaleString()+' unique occupied cells, '+shared.toLocaleString()+' shared-owner cells marked rose · ':'Continuous geometry · ' )+'Same connected room manifest · data '+state.bit+' · control phase '+state.cPhase+' · helper phase '+state.hPhase+(event?' · '+event.part:'')+'. 40 model mouth joins + 20 wheel inlet/outlet chains endpoint-checked; source geometry and proposed adapters are voxelized together. Dashed ascents are unbuilt lift chains, not solid parts or voxels. Clearance, stock fit, orientation and physics remain unqualified.';
+  this.info.textContent=(this.selectedOwner?'Selected '+this.selectedOwner+' · ':'')+(voxels?numCells.toLocaleString()+' unique occupied cells, '+shared.toLocaleString()+' shared-owner cells marked rose · ':'Continuous geometry · ' )+'Unplaced room model inventory · data '+state.bit+' · control phase '+state.cPhase+' · helper phase '+state.hPhase+(event?' · '+event.part:'')+'. No provisional wire or track is rendered as a solid or occupied voxel. The room is NOT a connected stock assembly. The optional routing sketch has no geometry or collision meaning. Clearance, stock placement, orientation and physics remain open.';
  }
 }
 

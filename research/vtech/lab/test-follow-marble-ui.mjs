@@ -24,6 +24,15 @@ try {
    seen.add(x.site+':'+x.id);
  }
  await centered();
+ const modelIds=await room.getAttribute('data-geometry-ids');
+ assert.ok(modelIds.split('|').every(id=>id.startsWith('piece/')||/^route\/\d+\/lift-model$/.test(id)));
+ assert.equal(await room.getAttribute('data-route-overlay'),'false');
+ assert.ok(Number(await room.getAttribute('data-unbuilt-segment-count'))>200);
+ await p.locator('#routing-sketch').check();
+ assert.equal(await room.getAttribute('data-route-overlay'),'true');
+ assert.equal(await room.getAttribute('data-geometry-ids'),modelIds);
+ await p.locator('#routing-sketch').uncheck();
+ assert.equal(await room.getAttribute('data-route-overlay'),'false');
  for(let i=0;i<8;i++){await p.locator('#step').click();await centered();}
  assert.equal(await p.locator('#contacts').textContent(),'8');
  assert.ok(seen.size>=3);
