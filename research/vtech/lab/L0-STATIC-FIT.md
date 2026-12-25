@@ -76,3 +76,15 @@ part counts or qualified supports. Drag, two-finger pinch, +/- and Focus
 work without WebGL (software projection of 3D geometry). Cubes and
 static models preserve camera and the native contact cursor. The 2D
 reference-sprite version is still available.
+
+## Single-source sparse occupancy
+The 3D room renderer no longer constructs independent cubes. Its source
+geometry records have stable leaf/run IDs and complete oriented-box faces
+from the static models. `voxel-projector.mjs` computes sparse unit
+occupancy by OBB intersection; air has no record. Long rotated solids
+are subdivided only for candidate enumeration, tested against the same
+geometric union. Both model and voxel modes use the same geometry records,
+state-dependent lever pose and camera; the top projection is also of
+those same solids. Greedy faces at distance preserve the occupied-voxel
+surface; when zoomed individual exposed cell faces show the integer
+grid. The halo follows the actual observed control/helper role. Counts are unique occupied cells of approximate model geometry. Cells shared by multiple model owners are retained once with all owners and marked rose; the conservative voxel overlap is not a stock collision verdict or clearance certificate. No invisible support or filler cubes.

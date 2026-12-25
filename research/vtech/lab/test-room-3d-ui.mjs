@@ -15,8 +15,8 @@ try{
  await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x-55,y,id:1},{x:x+55,y,id:2}]});
  await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
  assert.ok((await cam()).zoom>z0,'pinch should enlarge viewport');
- const prev=await cam();await p.locator('#room-cubes').click();assert.equal((await cam()).zoom,prev.zoom);
- await p.locator('#room-sprites').click();assert.equal((await cam()).zoom,prev.zoom);
+ const prev=await cam(),geometry=await room.getAttribute('data-geometry-ids');await p.locator('#room-cubes').click();assert.equal((await cam()).zoom,prev.zoom);assert.equal(await room.getAttribute('data-geometry-ids'),geometry);assert.ok(Number(await room.getAttribute('data-voxel-count'))>0);
+ await p.locator('#room-sprites').click();assert.equal((await cam()).zoom,prev.zoom);assert.equal(await room.getAttribute('data-geometry-ids'),geometry);
  await p.locator('#focus-room').click();assert.equal((await cam()).focused,true);
  
  await p.locator('#overview').click();assert.equal((await cam()).zoom,1);

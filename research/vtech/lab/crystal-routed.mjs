@@ -41,5 +41,5 @@ export class RoutedView {
   c.fillStyle='#34463d';c.font='12px system-ui';c.fillText('Source port',first[0]-35,first[1]+19);c.fillText('Destination port',end[0]-46,end[1]+19);
   this.dot(c,...p(current.cell),'#FF5500');c.fillStyle='#34463d';c.font='bold 13px system-ui';c.fillText('CONDITIONAL ROUTE · one connection chain',20,22);c.font='11px system-ui';c.fillText('Powered ascent / gravity descent · ground reference, not support design',20,h-12);
  }
- dot(c,x,y,color){c.beginPath();c.arc(x,y,6,0,Math.PI*2);c.fillStyle=color;c.fill();c.strokeStyle='white';c.lineWidth=1.5;c.stroke();}
+ dot(c,x,y,color){if(color==='#FF5500'){const g=c.createRadialGradient(x,y,2,x,y,22);g.addColorStop(0,'rgba(255,85,0,.5)');g.addColorStop(1,'rgba(255,85,0,0)');c.fillStyle=g;c.fillRect(x-22,y-22,44,44);}c.beginPath();c.arc(x,y,6,0,Math.PI*2);c.fillStyle=color;c.fill();c.strokeStyle='white';c.lineWidth=1.5;c.stroke();}
 }
