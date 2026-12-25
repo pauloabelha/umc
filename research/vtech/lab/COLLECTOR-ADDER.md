@@ -102,3 +102,20 @@ and test fixtures. The stock-kit claim remains gated on exact part
 identity, measured mating frames and channel geometry, support and
 swept rolling clearance, dual capture, actual repeated lift/toggle
 behavior, supported entry and catchers, and physical execution.
+
+## Live execution log
+
+`collector-trace.mjs` is a read-only observer of the returned, committed
+component events. The viewer displays each leaf visit's actual input,
+output, old/new state and next destination, and marks DEC completion,
+INC completion and terminal underflow/fault using the actual retained
+gate exit. A paused preview has not committed and is not logged. No
+Marbly program runs in this direct component graph; those labels are
+observed component-level boundaries, not fictional assembly opcodes.
+The visible list retains the latest 40 rows; the JSON export retains
+the complete trace, source placement digest, inputs and event frames.
+
+`node test-collector-trace.mjs` from the lab checks all 64 input pairs:
+29,696 exact committed events and 512 observed boundaries, no invented
+event, exact continuation and old/new state. The mobile test also checks
+step, mid-leaf pause, filtered boundary count, and complete export.
