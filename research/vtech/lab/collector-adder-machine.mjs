@@ -8,9 +8,9 @@ import {collectorAdderBlueprint} from './collector-adder-blueprint.mjs';
 import {modelRoutePart} from './model-port-router.mjs';
 import placement from './collector-adder-plan.json' with {type:'json'};
 const key=p=>p.component+'/'+p.port;
-export function makeCollectorAdder(a,b,{plan=placement}={}){
+export function makeCollectorAdder(a,b,{plan=placement,width=3}={}){
  if(plan.format!=='umc-placed-model-candidate-v1')throw Error('Unrecognized plan format');
- const graph=collectorAdderBlueprint(a,b);
+ const graph=collectorAdderBlueprint(a,b,{width});
  const ids=new Set(),core=new Set(),passThrough=new Set(),instances=plan.placements.map(p=>{
   if(ids.has(p.id))throw Error('Duplicate placement '+p.id);
   ids.add(p.id);let def;
@@ -47,10 +47,10 @@ export function makeCollectorAdder(a,b,{plan=placement}={}){
  if(visitedRoutes.size!==passThrough.size||visitedLinks.size!==plan.wires.length)throw Error('Unaccounted assembly parts or wires');
  if(key(plan.entry)!==key(graph.entry)||key(plan.halt)!==key(graph.halt)||key(plan.fault)!==key(graph.fault))throw Error('Boundary contract mismatch');
  const circuit=new Circuit(instances,{connections:plan.wires});
- const assembly=new BoundAssembly(circuit,{entry:graph.entry,externalOutputs:[graph.halt,graph.fault]});
- return {assembly,plan,halt:graph.halt,fault:graph.fault};
+ const assembly=new BoundAssembly(circuit,{entry:graph.entry,externalInputs:graph.unusedInputs,externalOutputs:[graph.halt,graph.fault]});
+ return {assembly,plan,width,halt:graph.halt,fault:graph.fault};
 }
 export function collectorAdderResult(machine,event){
  if(!event?.halted||event.component!==machine.halt.component||event.output!==machine.halt.port)return null;
- return [0,1,2,3].reduce((n,i)=>n+(machine.assembly.stateOf('s'+i)==='right'?1<<i:0),0);
+ return Array.from({length:machine.width+1},(_,i)=>i).reduce((n,i)=>n+(machine.assembly.stateOf('s'+i)==='right'?1<<i:0),0);
 }

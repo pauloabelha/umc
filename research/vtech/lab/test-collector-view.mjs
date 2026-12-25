@@ -1,15 +1,16 @@
 import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
+const width=Number(process.env.ADDER_WIDTH??3),two=width===2;
 const browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE??undefined,headless:true,args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
 try {
  const page=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
- await page.goto(process.env.COLLECTOR_VIEW_URL??'http://127.0.0.1:4192/research/vtech/lab/collector-adder.html');
+ await page.goto(process.env.COLLECTOR_VIEW_URL??'http://127.0.0.1:4192/research/vtech/lab/collector-adder'+(two?'2':'')+'.html');
  await page.waitForFunction(()=>document.querySelector('#model').dataset.cursor);
  const cursor=()=>page.locator('#model').getAttribute('data-cursor');
  const initial=await cursor();
- assert.equal(await page.locator('#inventory-count').innerText(),'250 MODEL LEAVES · 255 MATES');
- assert.equal(await page.locator('#lift-count').innerText(),'41');
+ assert.equal(await page.locator('#inventory-count').innerText(),two?'208 MODEL LEAVES · 211 MATES':'250 MODEL LEAVES · 255 MATES');
+ assert.equal(await page.locator('#lift-count').innerText(),two?'34':'41');
  assert.match(await page.locator('#stock-gaps').innerText(),/0 rail-to-rail/);
  await page.locator('#lattice').click();assert.equal(await cursor(),initial);
  assert.ok(Number(await page.locator('#model').getAttribute('data-voxels'))>0);
@@ -20,20 +21,20 @@ try {
  await page.waitForFunction(()=>Boolean(document.querySelector('#model').dataset.flight));
  await page.locator('#play').click();assert.equal(await page.locator('#visits').innerText(),'1');assert.equal(await page.locator('#trace-count').innerText(),'1 committed visits');assert.match(await page.locator('#trace-list').innerText(),/#0001/);
  const flight=JSON.parse(await page.locator('#model').getAttribute('data-flight'));assert.equal(flight.component,JSON.parse(await cursor()).component);assert.ok(flight.fraction<1);
- await page.locator('#finish').click();assert.equal(await page.locator('#sum').innerText(),'8');
+ await page.locator('#finish').click();assert.equal(await page.locator('#sum').innerText(),two?'6':'8');
  assert.equal(await page.locator('#status').innerText(),'Halted');
  assert.equal(await page.locator('#trace-count').innerText(),(await page.locator('#visits').innerText())+' committed visits');
  await page.locator('#trace-filter').selectOption('boundary');
- assert.equal(await page.locator('#trace-list li').count(),11);
+ assert.equal(await page.locator('#trace-list li').count(),two?7:11);
  assert.match(await page.locator('#trace-list li').first().innerText(),/DEC underflow \/ HALT/);
  const [download]=await Promise.all([page.waitForEvent('download'),page.locator('#export-trace').click()]);
  const path=await download.path();
  const {readFile}=await import('node:fs/promises');const trace=JSON.parse(await readFile(path,'utf8'));
  assert.equal(trace.events.length,Number(await page.locator('#visits').innerText()));
- assert.deepEqual(trace.inputs,{a:3,b:5});assert.equal(trace.events.at(-1).boundary,'DEC underflow / HALT');
- await page.locator('#a').selectOption('7');await page.locator('#b').selectOption('7');await page.locator('#lattice').click();await page.locator('#finish').click();
- assert.equal(await page.locator('#sum').innerText(),'14');assert.equal(await page.locator('#trace-list li').count(),15);assert.equal(await page.locator('#status').innerText(),'Halted');
+ assert.deepEqual(trace.inputs,{a:3,b:two?3:5});assert.equal(trace.events.at(-1).boundary,'DEC underflow / HALT');
+ await page.locator('#a').selectOption(two?'2':'7');await page.locator('#b').selectOption(two?'2':'7');await page.locator('#lattice').click();await page.locator('#finish').click();
+ assert.equal(await page.locator('#sum').innerText(),two?'4':'14');assert.equal(await page.locator('#trace-list li').count(),two?5:15);assert.equal(await page.locator('#status').innerText(),'Halted');
  await page.locator('#models').click();await page.locator('#overview').click();
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),390);
- assert.deepEqual(errors,[]);await page.screenshot({path:'/tmp/collector-mobile.png',fullPage:true});console.log('mobile: same cursor across both representations; one-leaf step, follow, 3+5=8, 7+7=14, exact traversal log + export, zero page errors');
+ assert.deepEqual(errors,[]);await page.screenshot({path:two?'/tmp/collector2-mobile.png':'/tmp/collector-mobile.png',fullPage:true});console.log('mobile: same cursor across both representations; one-leaf step, follow, legal sums, exact traversal log + export, zero page errors');
 } finally {await browser.close();}
