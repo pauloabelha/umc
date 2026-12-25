@@ -1,8 +1,10 @@
 import {Adder3Machine,adder3Blueprint as p} from './adder3-engine.mjs';
+import {AdderScene3D} from './adder3-scene.mjs';
 import {RoomAssembly3D} from './crystal-room-3d.mjs';
 import {canonicalRoomPosition} from './room-topology.mjs';
 const $=s=>document.getElementById(s),fmt=n=>n.toLocaleString('en-US');
-let m=new Adder3Machine(3,5),playing=false,follow=true,lower=true,pinned=null,models=true,modelView=null,carry=0,last=performance.now(),error=null;
+let mode3d='lattice',m=new Adder3Machine(3,5),playing=false,follow=true,lower=true,pinned=null,models=true,modelView=null,carry=0,last=performance.now(),error=null;
+const scene=new AdderScene3D($('adder-scene'),p,(s)=>{playing=false;follow=false;pinned=s;$('scene-follow').setAttribute('aria-pressed','false');show();});
 const roleIds=['B','X','C','H','D','S0','S1'],rolenames=['Barrel','Sorter','Control phase','Helper phase','Data lever','Arm 0','Arm 1'];
 for(const id of ['a','b'])for(let n=0;n<8;n++)$(id).add(new Option(n,n));$('a').value=3;$('b').value=5;
 const els=[],digits=[];
@@ -25,12 +27,24 @@ function show(){
  $('room-state').replaceChildren(...roleIds.map((role,i)=>{const div=document.createElement('div');div.className='part '+(s===active&&!end&&role===c?'control ':'')+(role===h?'helper':'');const v=role==='D'?room.bit:role==='C'?room.cPhase:role==='H'?room.hPhase:null;div.innerHTML='<strong>'+role+(v===null?'':' · '+v)+'</strong>'+rolenames[i];return div;}));
  $('event').textContent=error??(m.event?'Last real contact: #'+m.event.site+' · '+m.event.part+' · '+m.event.who+(m.event.idle?' (returning helper)':''):'Ready at '+cursorName(m.cursor))+ (m.last?' · Last completed wire #'+m.last.site+' → '+cursorName(m.last.next):'');
  $('wires').replaceChildren(...[0,1,2].map(o=>{const dest=p.wire[3*s+o],b=document.createElement('button');b.textContent=(o===2?'L exit':'old '+o)+' → '+cursorName(dest);if(m.last?.site===s&&m.last.out===o)b.className='actual';b.disabled=dest<0;b.onclick=()=>{playing=false;follow=false;pinned=dest>>1;show();};return b;}));
- if(modelView&&$('room-canvas').closest('details').open){modelView.enabled=true;modelView.update(s,room,m.event?.site===s?m.event:null,models,false);}
+ if(mode3d==='room'&&modelView){modelView.enabled=true;modelView.update(s,room,m.event?.site===s?m.event:null,models,false);}else{scene.update(m,s);$('scene-follow').setAttribute('aria-pressed',String(scene.follow));}
 }
 function advance(n,hop=false){try{for(let i=0;i<n&&!m.done;i++)hop?m.stepHop():m.stepContact();if(m.done)playing=false;}catch(e){error=e.message;playing=false;}show();}
 $('a').onchange=$('b').onchange=load;$('reset').onclick=load;$('play').onclick=()=>{playing=!playing;carry=0;show();};$('step').onclick=()=>{playing=false;advance(1);};$('hop').onclick=()=>{playing=false;advance(1,true);};$('finish').onclick=()=>{playing=false;advance(10000);};$('follow').onclick=()=>{follow=!follow;pinned=m.active;if(modelView)modelView.setFollow(follow);show();};
 $('ideal').onclick=()=>{lower=false;$('ideal').setAttribute('aria-pressed','true');$('native').setAttribute('aria-pressed','false');show();};$('native').onclick=()=>{lower=true;$('native').setAttribute('aria-pressed','true');$('ideal').setAttribute('aria-pressed','false');show();};
-const details=$('room-canvas').closest('details');details.addEventListener('toggle',()=>{if(details.open){if(!modelView){modelView=new RoomAssembly3D($('room-canvas'),$('model-info'));modelView.onManualFocus=()=>{follow=false;pinned=m.active;modelView.setFollow(false);};}modelView.enabled=true;modelView.setFollow(follow);show();}});
-$('models').onclick=()=>{models=true;$('models').setAttribute('aria-pressed','true');$('voxels').setAttribute('aria-pressed','false');show();};$('voxels').onclick=()=>{models=false;$('models').setAttribute('aria-pressed','false');$('voxels').setAttribute('aria-pressed','true');show();};$('overview').onclick=()=>{follow=false;pinned=m.active;modelView?.reset();show();};
+function setView(mode){
+ mode3d=mode;const room=mode==='room';$('adder-scene').hidden=room;$('room-canvas').hidden=!room;$('room-model-tools').hidden=!room;
+ for(const [id,k] of [['all-3d','lattice'],['all-models','models'],['room-3d','room'],['top-3d','top']])$(id).setAttribute('aria-pressed',String(k===mode));
+ if(room){if(!modelView){modelView=new RoomAssembly3D($('room-canvas'),$('model-info'));modelView.onManualFocus=()=>{follow=false;pinned=m.active;modelView.setFollow(false);$('scene-follow').setAttribute('aria-pressed','false');};}modelView.enabled=true;modelView.setFollow(scene.follow);$('scene-note').textContent='Selected room: source part models, not fitted or connected. No placeholder shafts or diagonal tracks.';}
+ else{if(modelView)modelView.enabled=false;scene.top=mode==='top';scene.shapes=mode==='models';$('scene-note').textContent=mode==='models'?'Same 714 logical leaf IDs; simplified part silhouettes appear when zoomed in. Not stock placement.':'Every cell is an actual conditional primitive ID. Logical placement, not a stock VTech track assembly. Tap a cell to inspect, then choose Room models.';}
+ show();
+}
+$('all-3d').onclick=()=>setView('lattice');$('all-models').onclick=()=>setView('models');$('room-3d').onclick=()=>setView('room');$('top-3d').onclick=()=>setView('top');
+$('scene-follow').onclick=()=>{if(mode3d==='room'){follow=true;pinned=null;modelView.setFollow(!modelView.following);scene.follow=modelView.following;}else{scene.setFollow(!scene.follow);if(scene.follow){follow=true;pinned=null;}}$('scene-follow').setAttribute('aria-pressed',String(scene.follow));show();};
+$('scene-overview').onclick=()=>{scene.overview();if(mode3d==='room'){modelView.reset();} $('scene-follow').setAttribute('aria-pressed','false');show();};
+$('scene-in').onclick=()=>mode3d==='room'?modelView.changeZoom(1.3):scene.changeZoom(1.3);$('scene-out').onclick=()=>mode3d==='room'?modelView.changeZoom(1/1.3):scene.changeZoom(1/1.3);
+$('wire-overlay').onchange=()=>{scene.wires=$('wire-overlay').checked;scene.draw();};
+$('models').onclick=()=>{models=true;$('models').setAttribute('aria-pressed','true');$('voxels').setAttribute('aria-pressed','false');show();};$('voxels').onclick=()=>{models=false;$('voxels').setAttribute('aria-pressed','true');$('models').setAttribute('aria-pressed','false');show();};$('overview').onclick=()=>{$('scene-overview').click();};
+new ResizeObserver(()=>{if(mode3d==='room')modelView?.draw();else scene.draw();}).observe($('adder-scene').parentElement);
 function tick(now){const dt=Math.min(.1,(now-last)/1000);last=now;if(playing){carry+=dt*+$('speed').value;const n=Math.floor(carry);if(n){carry-=n;advance(n);}}requestAnimationFrame(tick);}
 show();requestAnimationFrame(tick);

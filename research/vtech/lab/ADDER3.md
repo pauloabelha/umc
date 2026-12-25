@@ -36,3 +36,14 @@ The 714 primitive markers correspond to seven conditional L1 sites at
 each actual switch. They are **not** a placed stock VTech assembly.
 Physical L0 routing and stock qualification remain open. The optional
 model inventory does not render provisional routes.
+
+## 3D-first observability
+
+The front panel renders the complete 714-leaf conditional L1 netlist in
+an orbitable logical lattice with one injective leaf identity per
+(site, role). The 3D lattice, top projection and close-up silhouettes
+observe the same state and cursor. Pinch/zoom and tap-to-focus are
+camera operations, not computation. The optional last-wire annotation is
+a dashed logical edge, not a track or part. The detailed source model
+inventory is a front-panel tab, with no proposed transport geometry.
+No L0 assembly is implied by these representations.
