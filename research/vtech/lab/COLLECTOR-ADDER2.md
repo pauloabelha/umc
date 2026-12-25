@@ -15,3 +15,13 @@ node research/vtech/lab/test-collector-trace.mjs
 All 16 pairs ×10 repeated deterministic executions passed; 32,400 actual semantic leaf visits, 5,580 lift visits, 640 observed instruction boundaries, all 208 leaves reached, longest run 407 visits. Every 211 single-wire cut and 208 single-part vertical displacements rejected. Three sampled state assignments cover both poses of every toggle; 12,565 occupied coarse cells, 1,387 nearby mating seam pairs, no nonmate or distant overlap in coarse screen. This is not continuous swept-clearance or support qualification. 21 connection families/edges remain open (8 collector approaches, 13 unidentified toggle connections). Stock identity, measured dimensions, supports, reliable capture, input cradle and catcher and physical tests remain open. No physical trials or new Lean theorem claimed.
 
 Mobile tests: actual same cursor across both render modes, one-leaf step and pause, camera follow, 3+3=6 and 2+2=4, exact log/export, 390px viewport. Existing 3-bit test also passes. Build via root Vite config; `ADDER_WIDTH=2` runs the two-bit UI test.
+
+## L0 qualification follow-up
+
+[Stock qualification dossier](evidence/adder2-stock-qualification-2026-12-25/README.md):
+the exact placed circuit's minimum integrated coverage suite, all 21
+unqualified edge witnesses, local rule fault tests, source-backed candidate
+identification and ordered physical acceptance protocol. A single 3+3
+run covers every connected edge and nine reachable local rules; this is
+not a substitute for all-input correctness or testing the inaccessible
+overflow rule separately. The stock and hardware verdicts remain open.
