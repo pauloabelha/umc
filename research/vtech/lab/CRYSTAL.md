@@ -42,3 +42,33 @@ motion, helpers, and data come from the existing native boundary state.
 Changing views, inspecting, or focusing does not step the simulator.
 Run `node research/vtech/lab/test-crystal-parts.mjs` to reproduce the
 ID and complete native-event audit.
+
+## Native contacts playback
+
+**Native contacts** switches the clock from ideal crossings to actual
+recorded native contacts. Each local before/after room snapshot comes from
+the existing native evaluator, including asynchronous helper returns.
+The viewer exposes the trace one event at a time; its presentation clock is
+behind the evaluator during an in-flight call. Data/phase highlights and
+control/helper positions are the recorded states. Completed ideal hops
+and instruction counts do not advance until the last contact is shown.
+Debt is labelled at entry while a call is in flight. Zoom is available at
+completed boundaries only; no geometry, timing, or continuous trajectory
+is asserted. The full crystal uses low-poly role silhouettes, while Focus
+reveals a detailed static miniature to keep display cost bounded.
+
+## Routed plan (L0 toggle)
+
+The L0 display uses `compactTopPlan` and `connectionSegments` from the
+previous conditional depth-lane compiler, not Manhattan edges between
+floating L2 glyphs. It includes every inserted passive merge, the exact
+integer port locations, powered ascents and gravity-descending segments.
+The full projection is a density atlas; the focused route is an axonometric
+projection with independently compressed axes. A slider inspects actual
+integer points in the most recent recorded connection. Its velocity is
+not physical time. The ground is a reference plane, not a support claim.
+`test-crystal-routed.mjs` verifies the last port of all 112,704 original
+wire chains, powered ascent versus descending segments, launch, and all
+933,940 native contact presentations. Stock VTech lever/room, lift
+handoff, finite-width clearance, support and fitted geometry remain
+open. No alternative geometry is silently used to execute instructions.

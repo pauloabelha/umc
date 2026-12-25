@@ -1,0 +1,32 @@
+import {chromium} from 'playwright';
+import assert from 'node:assert/strict';
+import {pathToFileURL} from 'node:url';
+import {resolve} from 'node:path';
+const url=process.env.CRYSTAL_TEST_URL??pathToFileURL(resolve('dist/research/vtech/lab/crystal.html')).href;
+const executablePath=process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE;
+const b=await chromium.launch({executablePath,headless:true,args:['--no-sandbox','--allow-file-access-from-files','--disable-webgl']});
+try{
+ const p=await b.newPage({viewport:{width:1440,height:900}}),errs=[];
+ p.on('pageerror',e=>errs.push(e.message));
+ await p.goto(url);await p.waitForFunction(()=>document.querySelector('#registers').children.length===4);
+ await p.locator('#contact-play').click();await p.locator('#step').click();
+ assert.equal(await p.locator('#contacts').textContent(),'1');assert.equal(await p.locator('#hops').textContent(),'0');
+ assert.equal(await p.locator('#contact-play').isDisabled(),true);
+ await p.locator('#reset').click();await p.locator('#contact-play').click();await p.locator('#parts').click();
+ assert.equal(await p.locator('#partcount').textContent(),'262,976 native model parts');
+ await p.locator('#step').click();assert.equal(await p.locator('#hops').textContent(),'1');
+ await p.locator('#switches').click();assert.equal(await p.locator('#hops').textContent(),'1');
+ await p.locator('#parts').click();assert.equal(await p.locator('#hops').textContent(),'1');
+ await p.locator('#next').click();assert.equal(await p.locator('#instructions').textContent(),'1');
+ await p.locator('#zoom').click();assert.ok((await p.locator('#zoomresult').textContent()).includes('bits agree'));
+ await p.locator('#inspect-id').fill('11281');await p.locator('#inspect-go').click();
+ assert.ok((await p.locator('#partname').textContent()).startsWith('#11281'));
+ await p.locator('#routed').click();await p.locator('#three').click();
+ assert.ok((await p.locator('#route-info').textContent()).includes('powered lift'));
+ await p.locator('#route-progress').evaluate(el=>{el.value=250;el.dispatchEvent(new Event('input'));});
+ assert.ok((await p.locator('#route-info').textContent()).includes('cells'));
+ await p.locator('#top').click();await p.locator('#parts').click();
+ await p.setViewportSize({width:390,height:844});
+ assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+ assert.deepEqual(errs,[]);console.log('PASS contact, representation, route inspection, pin, replay, mobile width, no page errors.');
+}finally{await b.close();}
