@@ -56,3 +56,7 @@ hypotheses are explicit and can be applied to other orderings.
 Lean 4.24: `LEAN_PATH=. lean -DwarningAsError=true -o DepthLanes.olean DepthLanes.lean`,
 then `LEAN_PATH=. lean -DwarningAsError=true ReusedDepthLanes.lean`.
 The checked standard axiom footprint is in reused-lean-receipt.txt.
+
+## Single powered return: height budget
+
+[Two-bit adder height relaxation](evidence/single-return-height-2026-12-25/README.md): exact source-derived functional traces, two unary-stack contractions, a closed-walk potential theorem and a verified 38-cell minimum in the stated model. Not a fitted physical assembly.

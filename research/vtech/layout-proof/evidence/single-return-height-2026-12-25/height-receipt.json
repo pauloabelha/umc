@@ -1,0 +1,733 @@
+{
+  "scope": "Height constraints and source-model trace only; no physical assembly, collision or fit claim.",
+  "planSha256": "f038f4fda48eba7e43f595ba9295568ee3cfa22f2a901b5cc75bc61291b469bb",
+  "all16Pairs": true,
+  "placedVisits": 3240,
+  "originalVisits": 298,
+  "reducedVisits": 238,
+  "retainedStatesCompared": 80,
+  "originalModelWheels": 34,
+  "liftRiseCells": 2,
+  "receipts": [
+    {
+      "gap": 0,
+      "original": {
+        "parts": 15,
+        "wires": 18,
+        "gap": 0,
+        "cut": {
+          "u": "im2-t10",
+          "v": "b0",
+          "from": "im2-t10/out",
+          "to": "b0/in",
+          "mate": false,
+          "weight": 6
+        },
+        "depth": {
+          "b0": 0,
+          "b1": 2,
+          "dm0-m03": 4,
+          "dm0-t10": 4,
+          "dm1-m03": 10,
+          "dm1-t10": 10,
+          "s0": 16,
+          "s1": 18,
+          "im0-m03": 20,
+          "s2": 20,
+          "im1-m03": 22,
+          "im0-t10": 20,
+          "im1-t10": 22,
+          "im2-m03": 28,
+          "im2-t10": 28
+        },
+        "all": [
+          {
+            "u": "b0",
+            "v": "b1",
+            "from": "b0/left",
+            "to": "b1/in",
+            "mate": false,
+            "weight": 2
+          },
+          {
+            "u": "s0",
+            "v": "s1",
+            "from": "s0/right",
+            "to": "s1/in",
+            "mate": false,
+            "weight": 2
+          },
+          {
+            "u": "s1",
+            "v": "s2",
+            "from": "s1/right",
+            "to": "s2/in",
+            "mate": false,
+            "weight": 2
+          },
+          {
+            "u": "b0",
+            "v": "dm0-m03",
+            "from": "b0/right",
+            "to": "dm0-m03/left",
+            "mate": false,
+            "weight": 2
+          },
+          {
+            "u": "b1",
+            "v": "dm0-m03",
+            "from": "b1/right",
+            "to": "dm0-m03/right",
+            "mate": false,
+            "weight": 2
+          },
+          {
+            "u": "dm0-t10",
+            "v": "dm1-m03",
+            "from": "dm0-t10/out",
+            "to": "dm1-m03/left",
+            "mate": false,
+            "weight": 6
+          },
+          {
+            "u": "dm1-t10",
+            "v": "s0",
+            "from": "dm1-t10/out",
+            "to": "s0/in",
+            "mate": false,
+            "weight": 6
+          },
+          {
+            "u": "s0",
+            "v": "im0-m03",
+            "from": "s0/left",
+            "to": "im0-m03/left",
+            "mate": false,
+            "weight": 2
+          },
+          {
+            "u": "s1",
+            "v": "im0-m03",
+            "from": "s1/left",
+            "to": "im0-m03/right",
+            "mate": false,
+            "weight": 2
+          },
+          {
+            "u": "s2",
+            "v": "im1-m03",
+            "from": "s2/left",
+            "to": "im1-m03/left",
+            "mate": false,
+            "weight": 2
+          },
+          {
+            "u": "im0-t10",
+            "v": "im2-m03",
+            "from": "im0-t10/out",
+            "to": "im2-m03/left",
+            "mate": false,
+            "weight": 6
+          },
+          {
+            "u": "im1-t10",
+            "v": "im2-m03",
+            "from": "im1-t10/out",
+            "to": "im2-m03/right",
+            "mate": false,
+            "weight": 6
+          },
+          {
+            "u": "im2-t10",
+            "v": "b0",
+            "from": "im2-t10/out",
+            "to": "b0/in",
+            "mate": false,
+            "weight": 6
+          },
+          {
+            "u": "dm0-m03",
+            "v": "dm0-t10",
+            "from": "dm0-m03/out",
+            "to": "dm0-t10/in",
+            "mate": true,
+            "weight": 0
+          },
+          {
+            "u": "dm1-m03",
+            "v": "dm1-t10",
+            "from": "dm1-m03/out",
+            "to": "dm1-t10/in",
+            "mate": true,
+            "weight": 0
+          },
+          {
+            "u": "im0-m03",
+            "v": "im0-t10",
+            "from": "im0-m03/out",
+            "to": "im0-t10/in",
+            "mate": true,
+            "weight": 0
+          },
+          {
+            "u": "im1-m03",
+            "v": "im1-t10",
+            "from": "im1-m03/out",
+            "to": "im1-t10/in",
+            "mate": true,
+            "weight": 0
+          },
+          {
+            "u": "im2-m03",
+            "v": "im2-t10",
+            "from": "im2-m03/out",
+            "to": "im2-t10/in",
+            "mate": true,
+            "weight": 0
+          }
+        ],
+        "criticalCycle": [
+          "b0",
+          "b1",
+          "dm0-m03",
+          "dm0-t10",
+          "dm1-m03",
+          "dm1-t10",
+          "s0",
+          "s1",
+          "s2",
+          "im1-m03",
+          "im1-t10",
+          "im2-m03",
+          "im2-t10",
+          "b0"
+        ],
+        "witness": {
+          "a": 3,
+          "b": 2
+        },
+        "minimumReturnGainCells": 34,
+        "minimumModelWheelRises": 17
+      },
+      "reduced": {
+        "parts": 11,
+        "wires": 14,
+        "gap": 0,
+        "cut": {
+          "u": "im2-t10",
+          "v": "b0",
+          "from": "im2-t10/out",
+          "to": "b0/in",
+          "mate": false,
+          "weight": 6
+        },
+        "depth": {
+          "b0": 0,
+          "b1": 2,
+          "dm0-m03": 4,
+          "dm0-t10": 4,
+          "s0": 10,
+          "s1": 12,
+          "im0-m03": 14,
+          "s2": 14,
+          "im2-m03": 20,
+          "im0-t10": 14,
+          "im2-t10": 20
+        },
+        "all": [
+          {
+            "u": "b0",
+            "v": "b1",
+            "from": "b0/left",
+            "to": "b1/in",
+            "mate": false,
+            "weight": 2
+          },
+          {
+            "u": "s0",
+            "v": "s1",
+            "from": "s0/right",
+            "to": "s1/in",
+            "mate": false,
+            "weight": 2
+          },
+          {
+            "u": "s1",
+            "v": "s2",
+            "from": "s1/right",
+            "to": "s2/in",
+            "mate": false,
+            "weight": 2
+          },
+          {
+            "u": "b0",
+            "v": "dm0-m03",
+            "from": "b0/right",
+            "to": "dm0-m03/left",
+            "mate": false,
+            "weight": 2
+          },
+          {
+            "u": "b1",
+            "v": "dm0-m03",
+            "from": "b1/right",
+            "to": "dm0-m03/right",
+            "mate": false,
+            "weight": 2
+          },
+          {
+            "u": "s0",
+            "v": "im0-m03",
+            "from": "s0/left",
+            "to": "im0-m03/left",
+            "mate": false,
+            "weight": 2
+          },
+          {
+            "u": "s1",
+            "v": "im0-m03",
+            "from": "s1/left",
+            "to": "im0-m03/right",
+            "mate": false,
+            "weight": 2
+          },
+          {
+            "u": "im0-t10",
+            "v": "im2-m03",
+            "from": "im0-t10/out",
+            "to": "im2-m03/left",
+            "mate": false,
+            "weight": 6
+          },
+          {
+            "u": "im2-t10",
+            "v": "b0",
+            "from": "im2-t10/out",
+            "to": "b0/in",
+            "mate": false,
+            "weight": 6
+          },
+          {
+            "u": "dm0-m03",
+            "v": "dm0-t10",
+            "from": "dm0-m03/out",
+            "to": "dm0-t10/in",
+            "mate": true,
+            "weight": 0
+          },
+          {
+            "u": "im0-m03",
+            "v": "im0-t10",
+            "from": "im0-m03/out",
+            "to": "im0-t10/in",
+            "mate": true,
+            "weight": 0
+          },
+          {
+            "u": "im2-m03",
+            "v": "im2-t10",
+            "from": "im2-m03/out",
+            "to": "im2-t10/in",
+            "mate": true,
+            "weight": 0
+          },
+          {
+            "u": "dm0-t10",
+            "v": "s0",
+            "from": "dm0-t10/out",
+            "to": "s0/in",
+            "mate": false,
+            "weight": 6
+          },
+          {
+            "u": "s2",
+            "v": "im2-m03",
+            "from": "s2/left",
+            "to": "im2-m03/right",
+            "mate": false,
+            "weight": 2
+          }
+        ],
+        "criticalCycle": [
+          "b0",
+          "b1",
+          "dm0-m03",
+          "dm0-t10",
+          "s0",
+          "s1",
+          "im0-m03",
+          "im0-t10",
+          "im2-m03",
+          "im2-t10",
+          "b0"
+        ],
+        "witness": {
+          "a": 1,
+          "b": 2
+        },
+        "minimumReturnGainCells": 26,
+        "minimumModelWheelRises": 13
+      }
+    },
+    {
+      "gap": 2,
+      "original": {
+        "parts": 15,
+        "wires": 18,
+        "gap": 2,
+        "cut": {
+          "u": "im2-t10",
+          "v": "b0",
+          "from": "im2-t10/out",
+          "to": "b0/in",
+          "mate": false,
+          "weight": 6
+        },
+        "depth": {
+          "b0": 0,
+          "b1": 4,
+          "dm0-m03": 8,
+          "dm0-t10": 8,
+          "dm1-m03": 16,
+          "dm1-t10": 16,
+          "s0": 24,
+          "s1": 28,
+          "im0-m03": 32,
+          "s2": 32,
+          "im1-m03": 36,
+          "im0-t10": 32,
+          "im1-t10": 36,
+          "im2-m03": 44,
+          "im2-t10": 44
+        },
+        "all": [
+          {
+            "u": "b0",
+            "v": "b1",
+            "from": "b0/left",
+            "to": "b1/in",
+            "mate": false,
+            "weight": 4
+          },
+          {
+            "u": "s0",
+            "v": "s1",
+            "from": "s0/right",
+            "to": "s1/in",
+            "mate": false,
+            "weight": 4
+          },
+          {
+            "u": "s1",
+            "v": "s2",
+            "from": "s1/right",
+            "to": "s2/in",
+            "mate": false,
+            "weight": 4
+          },
+          {
+            "u": "b0",
+            "v": "dm0-m03",
+            "from": "b0/right",
+            "to": "dm0-m03/left",
+            "mate": false,
+            "weight": 4
+          },
+          {
+            "u": "b1",
+            "v": "dm0-m03",
+            "from": "b1/right",
+            "to": "dm0-m03/right",
+            "mate": false,
+            "weight": 4
+          },
+          {
+            "u": "dm0-t10",
+            "v": "dm1-m03",
+            "from": "dm0-t10/out",
+            "to": "dm1-m03/left",
+            "mate": false,
+            "weight": 8
+          },
+          {
+            "u": "dm1-t10",
+            "v": "s0",
+            "from": "dm1-t10/out",
+            "to": "s0/in",
+            "mate": false,
+            "weight": 8
+          },
+          {
+            "u": "s0",
+            "v": "im0-m03",
+            "from": "s0/left",
+            "to": "im0-m03/left",
+            "mate": false,
+            "weight": 4
+          },
+          {
+            "u": "s1",
+            "v": "im0-m03",
+            "from": "s1/left",
+            "to": "im0-m03/right",
+            "mate": false,
+            "weight": 4
+          },
+          {
+            "u": "s2",
+            "v": "im1-m03",
+            "from": "s2/left",
+            "to": "im1-m03/left",
+            "mate": false,
+            "weight": 4
+          },
+          {
+            "u": "im0-t10",
+            "v": "im2-m03",
+            "from": "im0-t10/out",
+            "to": "im2-m03/left",
+            "mate": false,
+            "weight": 8
+          },
+          {
+            "u": "im1-t10",
+            "v": "im2-m03",
+            "from": "im1-t10/out",
+            "to": "im2-m03/right",
+            "mate": false,
+            "weight": 8
+          },
+          {
+            "u": "im2-t10",
+            "v": "b0",
+            "from": "im2-t10/out",
+            "to": "b0/in",
+            "mate": false,
+            "weight": 6
+          },
+          {
+            "u": "dm0-m03",
+            "v": "dm0-t10",
+            "from": "dm0-m03/out",
+            "to": "dm0-t10/in",
+            "mate": true,
+            "weight": 0
+          },
+          {
+            "u": "dm1-m03",
+            "v": "dm1-t10",
+            "from": "dm1-m03/out",
+            "to": "dm1-t10/in",
+            "mate": true,
+            "weight": 0
+          },
+          {
+            "u": "im0-m03",
+            "v": "im0-t10",
+            "from": "im0-m03/out",
+            "to": "im0-t10/in",
+            "mate": true,
+            "weight": 0
+          },
+          {
+            "u": "im1-m03",
+            "v": "im1-t10",
+            "from": "im1-m03/out",
+            "to": "im1-t10/in",
+            "mate": true,
+            "weight": 0
+          },
+          {
+            "u": "im2-m03",
+            "v": "im2-t10",
+            "from": "im2-m03/out",
+            "to": "im2-t10/in",
+            "mate": true,
+            "weight": 0
+          }
+        ],
+        "criticalCycle": [
+          "b0",
+          "b1",
+          "dm0-m03",
+          "dm0-t10",
+          "dm1-m03",
+          "dm1-t10",
+          "s0",
+          "s1",
+          "s2",
+          "im1-m03",
+          "im1-t10",
+          "im2-m03",
+          "im2-t10",
+          "b0"
+        ],
+        "witness": {
+          "a": 3,
+          "b": 2
+        },
+        "minimumReturnGainCells": 50,
+        "minimumModelWheelRises": 25
+      },
+      "reduced": {
+        "parts": 11,
+        "wires": 14,
+        "gap": 2,
+        "cut": {
+          "u": "im2-t10",
+          "v": "b0",
+          "from": "im2-t10/out",
+          "to": "b0/in",
+          "mate": false,
+          "weight": 6
+        },
+        "depth": {
+          "b0": 0,
+          "b1": 4,
+          "dm0-m03": 8,
+          "dm0-t10": 8,
+          "s0": 16,
+          "s1": 20,
+          "im0-m03": 24,
+          "s2": 24,
+          "im2-m03": 32,
+          "im0-t10": 24,
+          "im2-t10": 32
+        },
+        "all": [
+          {
+            "u": "b0",
+            "v": "b1",
+            "from": "b0/left",
+            "to": "b1/in",
+            "mate": false,
+            "weight": 4
+          },
+          {
+            "u": "s0",
+            "v": "s1",
+            "from": "s0/right",
+            "to": "s1/in",
+            "mate": false,
+            "weight": 4
+          },
+          {
+            "u": "s1",
+            "v": "s2",
+            "from": "s1/right",
+            "to": "s2/in",
+            "mate": false,
+            "weight": 4
+          },
+          {
+            "u": "b0",
+            "v": "dm0-m03",
+            "from": "b0/right",
+            "to": "dm0-m03/left",
+            "mate": false,
+            "weight": 4
+          },
+          {
+            "u": "b1",
+            "v": "dm0-m03",
+            "from": "b1/right",
+            "to": "dm0-m03/right",
+            "mate": false,
+            "weight": 4
+          },
+          {
+            "u": "s0",
+            "v": "im0-m03",
+            "from": "s0/left",
+            "to": "im0-m03/left",
+            "mate": false,
+            "weight": 4
+          },
+          {
+            "u": "s1",
+            "v": "im0-m03",
+            "from": "s1/left",
+            "to": "im0-m03/right",
+            "mate": false,
+            "weight": 4
+          },
+          {
+            "u": "im0-t10",
+            "v": "im2-m03",
+            "from": "im0-t10/out",
+            "to": "im2-m03/left",
+            "mate": false,
+            "weight": 8
+          },
+          {
+            "u": "im2-t10",
+            "v": "b0",
+            "from": "im2-t10/out",
+            "to": "b0/in",
+            "mate": false,
+            "weight": 6
+          },
+          {
+            "u": "dm0-m03",
+            "v": "dm0-t10",
+            "from": "dm0-m03/out",
+            "to": "dm0-t10/in",
+            "mate": true,
+            "weight": 0
+          },
+          {
+            "u": "im0-m03",
+            "v": "im0-t10",
+            "from": "im0-m03/out",
+            "to": "im0-t10/in",
+            "mate": true,
+            "weight": 0
+          },
+          {
+            "u": "im2-m03",
+            "v": "im2-t10",
+            "from": "im2-m03/out",
+            "to": "im2-t10/in",
+            "mate": true,
+            "weight": 0
+          },
+          {
+            "u": "dm0-t10",
+            "v": "s0",
+            "from": "dm0-t10/out",
+            "to": "s0/in",
+            "mate": false,
+            "weight": 8
+          },
+          {
+            "u": "s2",
+            "v": "im2-m03",
+            "from": "s2/left",
+            "to": "im2-m03/right",
+            "mate": false,
+            "weight": 4
+          }
+        ],
+        "criticalCycle": [
+          "b0",
+          "b1",
+          "dm0-m03",
+          "dm0-t10",
+          "s0",
+          "s1",
+          "im0-m03",
+          "im0-t10",
+          "im2-m03",
+          "im2-t10",
+          "b0"
+        ],
+        "witness": {
+          "a": 1,
+          "b": 2
+        },
+        "minimumReturnGainCells": 38,
+        "minimumModelWheelRises": 19
+      }
+    }
+  ]
+}

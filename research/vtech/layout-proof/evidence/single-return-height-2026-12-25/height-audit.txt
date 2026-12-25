@@ -1,0 +1,4 @@
+'UMC.L0.HeightBudget.walk_budget' depends on axioms: [propext, Quot.sound]
+'UMC.L0.HeightBudget.cycle_budget' depends on axioms: [propext, Quot.sound]
+'UMC.L0.HeightBudget.one_return_certificate' depends on axioms: [propext]
+'UMC.L0.HeightBudget.one_return_minimal' depends on axioms: [propext, Quot.sound]
