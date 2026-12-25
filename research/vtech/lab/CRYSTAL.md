@@ -28,3 +28,17 @@ and final register/memory values. This is a semantic prototype, not Gate 3
 closure or a claim of 60 FPS on any device. No accelerated macro execution
 is used. Slider rates are requested visits per second; actual rendering
 throughput depends on the device.
+
+## Static VTech parts lens
+
+The optional VTech parts representation expands each ideal-switch glyph into
+exactly seven native-site glyphs (262,976 unique indexed leaves). M-18
+barrel and M-56 sorter silhouettes are manual/catalog-inspired static
+miniatures, not measured CAD. The three lever silhouettes explicitly have
+no qualified stock mapping. The three output ports are annotations, never
+additional physical sites. The view uses static instanced shapes and a
+cached unfolded atlas. Selection maps to native IDs `7 * switch + role`;
+motion, helpers, and data come from the existing native boundary state.
+Changing views, inspecting, or focusing does not step the simulator.
+Run `node research/vtech/lab/test-crystal-parts.mjs` to reproduce the
+ID and complete native-event audit.
