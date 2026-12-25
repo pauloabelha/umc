@@ -5,3 +5,7 @@
 #route-tools{border:1px solid #d4dcd3;border-radius:9px;padding:10px;margin:0 0 10px;background:#f4f3ef}#route-tools[hidden]{display:none}#route-tools .speed{justify-content:space-between;margin:0}#route-progress{flex:1;max-width:240px}#routedview{background:#F4F3EF}#route-info{font-variant-numeric:tabular-nums}
 .route-active .floating,.route-active .gesture{display:none}
 #room-tools{padding:10px;border:1px solid #d4dcd3;border-radius:10px;margin:0 0 10px;background:#F4F3EF}#room-tools[hidden]{display:none}
+
+#follow-marble[aria-pressed=true]{background:#FF5500;border-color:#e35314;color:white}#follow-marble{white-space:nowrap}
+
+#lift-reference{margin-top:8px;font-size:12px}#lift-view{display:block;width:100%;height:190px;border-radius:8px;background:#F4F3EF}#lift-n{font:inherit;padding:3px 9px}

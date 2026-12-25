@@ -118,3 +118,24 @@ bodies) without running physics. The existing modeled dynamics receipts
 show four eight-lap successes and four cut failures; this is not
 manufacturer stock qualification. Its geometry includes trimesh shapes,
 which the current box-based voxel renderer must not pretend to support.
+
+## Follow camera and discrete lift stacks
+
+The Follow marble control observes the current control position, not the last
+inspected room or an idle helper event. In the room view it uses the native
+contact clock at 10 contacts/s initially, with the same center in model and
+voxel styles. A part selection or Overview releases follow mode. Camera
+motion never changes the interpreter or its state. At fast playback only
+the most recent displayed boundary is rendered; this is not continuous
+physics.
+
+An unbuilt powered ascent no longer creates a solid shaft or occupied
+voxel. It is a dashed plan annotation. A modeled M09 at the foot does not
+realize the remainder of that ascent. The 1–4 stage lift reference is
+extracted from the actual port-mated four-lift counter fixture; each stage
+is a separate modeled FerryElevator and each intermediate transfer is an
+existing passive seam. For n stages the modeled total gain is n lattice
+levels (0.06 m per stage in the source estimate), less explicit seam loss.
+This is a separate reference, not a fitted replacement for the CPU's
+unbuilt lift paths. Stock dimensions, stacking support, swept clearance
+and full layout remain open. No new physics qualification is claimed.
