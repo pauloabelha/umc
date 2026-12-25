@@ -35,3 +35,18 @@ Next engineering work: reusable source-anchored room footprint plus lift
 handoff template, validate all ports and support, then use the existing
 packed/reused lane routing to reduce the size. Do not attempt to certify
 the full CPU by painting over unqualified modules. Preserve Gate 1A.
+
+## Connected room dual representation
+
+`room-topology.mjs` maps the actual native room transition relation into
+15 directed logical paths, elaborating the B/D fan-in into five explicit
+passive mergers and 20 transport connections. Every native transition
+is checked against its corresponding path through these mergers:
+192 reachable local states, 324 scheduler transitions.
+`crystal-room-view.mjs` renders the same placement as colored blocks
+or static stock-reference sprites. The M-18, M-09, track and base images
+are clipped from archived manufacturer inventories; unidentified levers,
+M-56 and merge forms are explicitly unqualified proxies.
+Each transport run includes a powered ascent; the wheel sprite identifies
+the candidate stock mechanism, not the unknown count of actual wheels.
+This is the connected local-room placement candidate, not a fitted CPU.

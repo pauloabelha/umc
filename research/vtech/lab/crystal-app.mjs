@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {roleParts,roleIndex,partColor,partSource,partBoxes,nativeId} from './crystal-parts.mjs';
+import {RoomAssemblyView} from './crystal-room-view.mjs';
 import {RoutedView} from './crystal-routed.mjs';
 import {stockAssemblyGate} from './vtech-geom-gate.mjs';
 import {ContactPlayer} from './crystal-contact-player.mjs';
@@ -12,7 +13,7 @@ import reg from './register-cell.json';
 import source from './programs/fibonacci.marbly?raw';
 
 const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US'),m=new CrystalMachine(reg,source);
-const player=new ContactPlayer(m);const routed=new RoutedView(m.cpu,$('routedview'),$('route-info'));let contactMode=false,routedMode=false,stockGate=null;
+const player=new ContactPlayer(m);const routed=new RoutedView(m.cpu,$('routedview'),$('route-info'));let contactMode=false,routedMode=false,roomMode=false,roomSprites=true,stockGate=null;const assemblyView=new RoomAssemblyView($('roomview'),$('room-view-info'));
 const {cpu,layout}=m,zero=new THREE.Color('#E2E8F0'),one=new THREE.Color('#2563EB'),hot=new THREE.Color('#FF5500');
 const wp=s=>new THREE.Vector3(layout.cells[3*s]-31.5,layout.cells[3*s+1]*2.0-18,layout.cells[3*s+2]-15.5);
 const topCanvas=$('topview'),canvas=$('crystal'),ctx=topCanvas.getContext('2d');
@@ -44,7 +45,7 @@ function buildPieces(){
  }
 }
 function setRepresentation(parts){
- routedMode=false;$('three').disabled=!renderer;$('focus-room').disabled=!renderer;$('overview').disabled=!renderer;$('routed').setAttribute('aria-pressed','false');$('route-tools').hidden=true;$('routedview').hidden=true;$('viewport').classList.remove('route-active');canvas.hidden=topMode;topCanvas.hidden=!topMode;partsMode=parts;selectedRole=null;lastRoute=null;
+ roomMode=false;$('connected-room').setAttribute('aria-pressed','false');$('roomview').hidden=true;$('room-tools').hidden=true;routedMode=false;$('three').disabled=!renderer;$('focus-room').disabled=!renderer;$('overview').disabled=!renderer;$('routed').setAttribute('aria-pressed','false');$('route-tools').hidden=true;$('routedview').hidden=true;$('viewport').classList.remove('route-active');canvas.hidden=topMode;topCanvas.hidden=!topMode;partsMode=parts;selectedRole=null;lastRoute=null;
  $('switches').setAttribute('aria-pressed',String(!parts));$('parts').setAttribute('aria-pressed',String(parts));
  $('partcount').textContent=parts?fmt(cpu.sites*7)+' native model parts':fmt(cpu.sites)+' switches';
  $('representation-note').textContent=parts?'Static M-18/M-56 silhouettes at overview; Focus reveals the detailed miniature. Levers are unqualified model pieces. Each part is a real VTech-Net site, not a fitted stock assembly. L0 open.':'Logical cubes represent switch IDs. Tangelo Manhattan connectors identify actual wire transitions, not gravity tracks. L0 physical geometry remains open.';
@@ -70,8 +71,8 @@ function build3d(){
   canvas.addEventListener('dblclick',()=>{$('room').scrollIntoView({behavior:'smooth',block:'nearest'});});
  }catch(e){console.warn('3-D unavailable, exact 2-D fallback',e);$('three').disabled=true;$('focus-room').disabled=true;$('overview').disabled=true;$('three').title='WebGL unavailable on this device';setMode(true);}
 }
-function setMode(top){topMode=top;canvas.hidden=routedMode||top;topCanvas.hidden=routedMode||!top;$('routedview').hidden=!routedMode;$('three').setAttribute('aria-pressed',String(!top));$('top').setAttribute('aria-pressed',String(top));if(routedMode)drawRoute();else if(top)drawTop();}
-function resize(){const w=$('viewport').clientWidth,h=$('viewport').clientHeight;if(renderer){renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}topCanvas.width=w*devicePixelRatio;topCanvas.height=h*devicePixelRatio;if(routedMode)drawRoute();else if(topMode)drawTop();}
+function setMode(top){topMode=top;canvas.hidden=roomMode||routedMode||top;topCanvas.hidden=roomMode||routedMode||!top;$('routedview').hidden=!routedMode;$('three').setAttribute('aria-pressed',String(!top));$('top').setAttribute('aria-pressed',String(top));if(roomMode)drawRoomAssembly();else if(routedMode)drawRoute();else if(top)drawTop();}
+function resize(){const w=$('viewport').clientWidth,h=$('viewport').clientHeight;if(renderer){renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}topCanvas.width=w*devicePixelRatio;topCanvas.height=h*devicePixelRatio;if(roomMode)drawRoomAssembly();else if(routedMode)drawRoute();else if(topMode)drawTop();}
 const topcols=5,gap=4,tw=64,td=32,th=Math.ceil(layout.height/topcols);
 const atlas=document.createElement('canvas');atlas.width=(topcols*(tw+gap)-gap)*3;atlas.height=(th*(td+gap)-gap)*3;
 const atlasCtx=atlas.getContext('2d'),atlasImage=atlasCtx.createImageData(atlas.width,atlas.height);
@@ -100,7 +101,7 @@ function drawTop(){const {scale,x,y}=topTransform();ctx.fillStyle=slate?'#14171A
 topCanvas.addEventListener('click',e=>{const r=topCanvas.getBoundingClientRect(),{scale,x,y}=topTransform(),a=Math.floor(((e.clientX-r.left)*devicePixelRatio-x)/scale),b=Math.floor(((e.clientY-r.top)*devicePixelRatio-y)/scale);if(a<0||b<0)return;const layer=Math.floor(b/(td+gap))*topcols+Math.floor(a/(tw+gap)),site=layout.cellToSite(a%(tw+gap),layer,b%(td+gap));if(site>=0&&Math.floor(a/(tw+gap))<topcols){playing=false;selected=site;const ax=((e.clientX-r.left)*devicePixelRatio-x)/scale,by=((e.clientY-r.top)*devicePixelRatio-y)/scale;const ri=roleParts.findIndex(p=>p.x===Math.floor((ax-a)*3)&&p.z===Math.floor((by-b)*3));selectedRole=partsMode&&ri>=0?ri:null;microIndex=0;refresh();}});
 function activeSite(){return player.controlRoom();}
 let lastRoute=null;
-function update3d(){if(!renderer||topMode||routedMode)return;
+function update3d(){if(!renderer||topMode||routedMode||roomMode)return;
  for(const s of dirty){mesh.setColorAt(s,shade(s));if(pieces.length)for(const [i,r] of roleParts.entries())pieces[i].setColorAt(s,pieceShade(s,r));}if(dirty.size){mesh.instanceColor.needsUpdate=true;for(const p of pieces)p.instanceColor.needsUpdate=true;dirty.clear();}
  if(partsMode&&detailGroup){detailGroup.visible=focusedRoom!==null;if(detailGroup.visible){detailGroup.position.copy(wp(focusedRoom));for(const [i,r] of roleParts.entries())detailMeshes[i].material.color.copy(pieceShade(focusedRoom,r));}}
  const aRoom=activeSite(),ctrlState=player.room(aRoom),cursorRole=player.shownCursor>=0?roleIndex(ctrlState.control,'control'):-1;
@@ -128,7 +129,7 @@ function refresh(){
  $('ram').innerHTML=o.mem.map((n,i)=>'<div class="'+(n?'marked':'')+'"><small>'+i.toString(16).toUpperCase()+'</small><strong>'+n+'</strong></div>').join('');
  programRows.forEach((r,i)=>r.classList.toggle('current',!o.halt&&!o.fault&&i===pc));
  $('play').textContent=playing?'Ⅱ Pause':'▶ Play';$('play').disabled=!player.inFlight&&m.cursor<0;$('step').disabled=!player.inFlight&&m.cursor<0;$('next').disabled=!player.inFlight&&m.cursor<0;$('contact-play').disabled=player.inFlight;$('step').textContent=contactMode?'One contact':'Step';
- $('hops').textContent=fmt(player.shownHops);$('instructions').textContent=fmt(player.shownInstructions);$('contacts').textContent=fmt(player.shownContacts);$('debt').textContent=fmt(player.shownDebt);$('debt-label').textContent=player.inFlight?'DEBT AT ENTRY':'HELPER DEBT';$('zoom').disabled=player.inFlight||!m.lastCompleted;showRoom();update3d();if(routedMode)drawRoute();else if(topMode)drawTop();
+ $('hops').textContent=fmt(player.shownHops);$('instructions').textContent=fmt(player.shownInstructions);$('contacts').textContent=fmt(player.shownContacts);$('debt').textContent=fmt(player.shownDebt);$('debt-label').textContent=player.inFlight?'DEBT AT ENTRY':'HELPER DEBT';$('zoom').disabled=player.inFlight||!m.lastCompleted;showRoom();update3d();if(roomMode)drawRoomAssembly();else if(routedMode)drawRoute();else if(topMode)drawTop();
 }
 function touch(s){dirty.add(s);dirtyTop.add(s);}
 function advance(n){for(let i=0;i<n&&(player.inFlight||m.cursor>=0);i++){if(contactMode){
@@ -138,18 +139,22 @@ $('play').onclick=()=>{playing=!playing;carry=0;if(playing)$('route-progress').v
 $('reset').onclick=()=>{playing=false;player.reset();m.reset();selected=null;selectedRole=null;microIndex=0;for(let i=0;i<cpu.sites;i++){dirty.add(i);dirtyTop.add(i);}$('zoomresult').textContent='Compare retained bits under another schedule.';refresh();};
 function showRate(){$('rate').textContent=fmt(rates[+$('speed').value])+(contactMode?' contacts/s':' hops/s');}
 $('speed').oninput=()=>{showRate();carry=0;};
-$('contact-play').onclick=()=>{if(player.inFlight)return;playing=false;contactMode=!contactMode;$('contact-play').setAttribute('aria-pressed',String(contactMode));if(contactMode){if(!routedMode)setRepresentation(true);$('speed').value=1;}showRate();carry=0;refresh();};
+$('contact-play').onclick=()=>{if(player.inFlight)return;playing=false;contactMode=!contactMode;$('contact-play').setAttribute('aria-pressed',String(contactMode));if(contactMode){if(!routedMode&&!roomMode)setRepresentation(true);$('speed').value=1;}showRate();carry=0;refresh();};
 $('follow').onclick=()=>{selected=null;selectedRole=null;microIndex=0;refresh();};
 $('inspect-go').onclick=()=>{const s=Number($('inspect-id').value);if(!Number.isInteger(s)||s<0||s>=cpu.sites)return;playing=false;selected=s;selectedRole=null;microIndex=0;refresh();};
 $('switches').onclick=()=>setRepresentation(false);$('parts').onclick=()=>setRepresentation(true);
+function drawRoomAssembly(){const s=selected??player.contact?.site??m.last?.site??activeSite(),events=m.roomEvents.filter(e=>e.site===s),e=player.inFlight?(player.contact?.site===s?player.contact:null):(events.length?events[Math.min(microIndex,events.length-1)]:null);assemblyView.draw(s,e?.room??player.room(s),e,roomSprites);}
+$('connected-room').onclick=()=>{playing=false;roomMode=true;routedMode=false;canvas.hidden=true;topCanvas.hidden=true;$('routedview').hidden=true;$('route-tools').hidden=true;$('roomview').hidden=false;$('room-tools').hidden=false;$('viewport').classList.add('route-active');for(const id of ['switches','parts','routed'])$(id).setAttribute('aria-pressed','false');$('connected-room').setAttribute('aria-pressed','true');$('partcount').textContent='7 sites · 5 mergers · 20 transports';$('representation-note').textContent='One connected room of the real semantic circuit; cubes and sprites reuse the exact same conditional placement and paths. Stock geometry not certified.';refresh();for(const im of Object.values(assemblyView.images))im.addEventListener('load',()=>{if(roomMode)drawRoomAssembly();},{once:true});};
+$('room-cubes').onclick=()=>{roomSprites=false;$('room-cubes').setAttribute('aria-pressed','true');$('room-sprites').setAttribute('aria-pressed','false');drawRoomAssembly();};
+$('room-sprites').onclick=()=>{roomSprites=true;$('room-cubes').setAttribute('aria-pressed','false');$('room-sprites').setAttribute('aria-pressed','true');drawRoomAssembly();};
 function drawRoute(){routed.update(player.inFlight?player.pending.previous:m.last,topMode,+$('route-progress').value/1000);}
-$('routed').onclick=()=>{playing=false;routedMode=true;partsMode=false;$('three').disabled=false;canvas.hidden=true;topCanvas.hidden=true;$('routedview').hidden=false;$('route-tools').hidden=false;$('viewport').classList.add('route-active');if(!stockGate){stockGate=stockAssemblyGate(m.cpu);$('stock-count').textContent=fmt(stockGate.counts.poweredAscentSegments)+' powered ascent segments · stock M-09 wheel count unknown';$('stock-obligations').replaceChildren(...stockGate.obligations.map(o=>{const li=document.createElement('li');li.textContent=(o.part??'Unidentified '+o.id)+': '+o.open;return li;}));}$('focus-room').disabled=false;$('overview').disabled=false;$('switches').setAttribute('aria-pressed','false');$('parts').setAttribute('aria-pressed','false');$('routed').setAttribute('aria-pressed','true');$('partcount').textContent='L0 · conditional routed plan';$('representation-note').textContent='Actual compiler-produced route centreline including powered lifts and explicit passive merge boundaries. No stock assembly or support geometry yet certified.';refresh();};
+$('routed').onclick=()=>{roomMode=false;$('connected-room').setAttribute('aria-pressed','false');$('roomview').hidden=true;$('room-tools').hidden=true;playing=false;routedMode=true;partsMode=false;$('three').disabled=false;canvas.hidden=true;topCanvas.hidden=true;$('routedview').hidden=false;$('route-tools').hidden=false;$('viewport').classList.add('route-active');if(!stockGate){stockGate=stockAssemblyGate(m.cpu);$('stock-count').textContent=fmt(stockGate.counts.poweredAscentSegments)+' powered ascent segments · stock M-09 wheel count unknown';$('stock-obligations').replaceChildren(...stockGate.obligations.map(o=>{const li=document.createElement('li');li.textContent=(o.part??'Unidentified '+o.id)+': '+o.open;return li;}));}$('focus-room').disabled=false;$('overview').disabled=false;$('switches').setAttribute('aria-pressed','false');$('parts').setAttribute('aria-pressed','false');$('routed').setAttribute('aria-pressed','true');$('partcount').textContent='L0 · conditional routed plan';$('representation-note').textContent='Actual compiler-produced route centreline including powered lifts and explicit passive merge boundaries. No stock assembly or support geometry yet certified.';refresh();};
 $('route-progress').oninput=()=>{playing=false;drawRoute();};
 
 $('focus-room').onclick=()=>{if(routedMode){setMode(false);return;}if(!renderer)return;playing=false;setMode(false);focusedRoom=selected??activeSite();const target=wp(focusedRoom),direction=camera.position.clone().sub(orbit.target).normalize();orbit.target.copy(target);camera.position.copy(target).addScaledVector(direction,4.5);orbit.update();refresh();};
 $('overview').onclick=()=>{if(routedMode){setMode(true);return;}if(!renderer)return;setMode(false);focusedRoom=null;orbit.target.set(0,0,0);camera.position.set(95,75,105);orbit.update();refresh();};$('contact').onclick=()=>{playing=false;const s=selected??m.last?.site??activeSite(),n=m.roomEvents.filter(e=>e.site===s).length;if(n)microIndex=(microIndex+1)%n;refresh();};
 $('zoom').onclick=()=>{playing=false;try{const z=m.zoom();$('zoomresult').textContent=z?'✓ PC '+z.pc+' · '+fmt(z.crossings)+' crossings · '+fmt(z.contacts)+' contacts · debt '+z.startDebt+' → '+z.endDebt+' · all '+fmt(cpu.sites)+' bits agree.':'No completed instruction yet.';}catch(e){$('zoomresult').textContent='FAILED: '+e.message;}refresh();};
 $('three').onclick=()=>{if(renderer||routedMode){setMode(false);refresh();}};$('top').onclick=()=>setMode(true);$('theme').onclick=()=>{slate=!slate;document.body.classList.toggle('slate',slate);renderer?.setClearColor(slate?'#14171A':'#e8e9e5');$('theme').textContent=slate?'☾':'☀';refresh();};
-showRate();build3d();new ResizeObserver(resize).observe($('viewport'));resize();refresh();if(new URLSearchParams(location.search).get('view')==='routed'){$('routed').click();setMode(false);}
-function tick(now){const dt=Math.min(.1,(now-lastTime)/1000);lastTime=now;if(playing){carry+=rates[+$('speed').value]*dt;const n=Math.min(1500,Math.floor(carry));if(n){carry-=n;advance(n);refresh();}}if(renderer&&!topMode&&!routedMode){orbit.update();renderer.render(scene,camera);}requestAnimationFrame(tick);}
+showRate();build3d();new ResizeObserver(resize).observe($('viewport'));resize();refresh();if(new URLSearchParams(location.search).get('view')==='routed'){$('routed').click();setMode(false);}else if(new URLSearchParams(location.search).get('view')==='room')$('connected-room').click();
+function tick(now){const dt=Math.min(.1,(now-lastTime)/1000);lastTime=now;if(playing){carry+=rates[+$('speed').value]*dt;const n=Math.min(1500,Math.floor(carry));if(n){carry-=n;advance(n);refresh();}}if(renderer&&!topMode&&!routedMode&&!roomMode){orbit.update();renderer.render(scene,camera);}requestAnimationFrame(tick);}
 requestAnimationFrame(tick);
