@@ -1,0 +1,11 @@
+import {modeledCounterManifest} from './modeled-counter-manifest.mjs';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const initial=modeledCounterManifest();assert.equal(initial.components.length,19);assert.equal(initial.wires.length,21);assert.equal(initial.bodies.length,66);
+const lifts=initial.components.filter(p=>p.elevation==='rise');assert.equal(lifts.length,4);assert.ok(lifts.every(x=>x.ports.out.position[1]>x.ports.in.position[1]));
+assert.equal(initial.modeledPhysicalSupported,true);assert.equal(initial.stockFit,false);
+const cut=modeledCounterManifest(0,'approach-cut');assert.ok(cut.wires.length<initial.wires.length);assert.ok(cut.components.length<initial.components.length);
+const receipts=JSON.parse(readFileSync(new URL('./counter-new-summary.json',import.meta.url)));
+assert.equal(receipts.filter(r=>r.cut===false&&r.verdict==='pass'&&r.count===8).length,4);
+assert.equal(receipts.filter(r=>r.cut===true&&r.verdict==='fail').length,4);
+console.log('PASS existing modeled 2-bit fixture: 19 components, 21 exact port-frame mates, 4 lifts, 66 transformed bodies; approach cut loses real wiring; prior simulated 4×8 laps / 4 cuts distinguished from stock qualification.');

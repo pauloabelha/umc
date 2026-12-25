@@ -88,3 +88,33 @@ state-dependent lever pose and camera; the top projection is also of
 those same solids. Greedy faces at distance preserve the occupied-voxel
 surface; when zoomed individual exposed cell faces show the integer
 grid. The halo follows the actual observed control/helper role. Counts are unique occupied cells of approximate model geometry. Cells shared by multiple model owners are retained once with all owners and marked rose; the conservative voxel overlap is not a stock collision verdict or clearance certificate. No invisible support or filler cubes.
+
+## Model mouth joins and pick-to-focus
+`vtech-port-adapters.mjs` distinguishes model mouths from abstract datum
+sockets. `roomGeometryManifest` obtains actual declared TGate/MergeTrack/
+FerryElevator ports transformed in the **same frame as their mesh** and
+uses the prior M18 scoop/M56 strip-and-catch approximations for unresolved
+mouths. It adds explicit candidate adapter segments and places the
+M09 model by its inlet, joins its outlet to the remaining conditional
+ascent, and checks continuity across all 40 endpoint joins and 20
+wheel chains. Increases in height are tagged as powered, not passive.
+This proposal does NOT establish finite clearance, support, compatible
+stock adapters, lift capacity or physical operation; it changes only local
+display geometry and must not be mistaken for the prior global
+centreline proof. All voxels are derived from the new actual model solids
+and proposed adapter geometry; overlap cells are surfaced instead of
+silently repaired.
+
+Tap-to-focus uses projected visible faces and their actual part owner
+IDs; the camera targets the corresponding model box, not an unrelated
+logical coordinate. It does not execute a semantic step. Both display
+modes preserve that owner and camera.
+
+The independent small positive reference is
+`modeled-counter-manifest.mjs`, which extracts the existing
+`makeCounterFixture` Circuit (19 components, 21 exact port-frame
+connections, four actual modeled FerryElevator instances, 66 transformed
+bodies) without running physics. The existing modeled dynamics receipts
+show four eight-lap successes and four cut failures; this is not
+manufacturer stock qualification. Its geometry includes trimesh shapes,
+which the current box-based voxel renderer must not pretend to support.
