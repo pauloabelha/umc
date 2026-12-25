@@ -16,3 +16,15 @@ parts/cutaway and L5–L0 comparison. The model is not stock-fit qualified.
   (NumPy, Matplotlib). The toggle cutaway deliberately makes the housing translucent.
 - Rebuild PDF with `python make_paper.py`. Run the model regression from repo root:
   `node research/vtech/lab/test-collector-adder2.mjs`.
+
+## Extension to the exercise: retained-state fault injection
+
+Run `node research/vtech/lab/test-collector-adder2-retained-state.mjs`.
+The cut-wire exercise checks that construction refuses an incomplete assembly.
+An independent test-only mutation suppresses the writing of s2 at visit 205
+in 2+3. Actual BoundAssembly and the production result decoder execute the
+unchanged 208-part manifest. Both traces visit the same 399 ordered component
+ports and halt at b1/left, but the observed output changes from 5 to 1. Only
+s2's retained state differs. The normal result is restored after the test.
+This checks state-dependent readout, not mechanical reliability or an
+additional Lean theorem. No production mutation hook or state setter is added.
