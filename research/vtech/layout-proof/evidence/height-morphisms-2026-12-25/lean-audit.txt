@@ -1,0 +1,22 @@
+'UMC.L0.HeightBudget.shift_identity' depends on axioms: [propext]
+'UMC.L0.HeightBudget.shift_compose' depends on axioms: [propext, Quot.sound]
+'UMC.L0.HeightBudget.tight_layout_morphism' depends on axioms: [propext, Quot.sound]
+'UMC.L0.HeightBudget.tight_meets' depends on axioms: [propext, Quot.sound]
+'UMC.L0.HeightBudget.shift_preserves_slack' depends on axioms: [propext, Quot.sound]
+'UMC.L0.HeightBudget.shift_path_gain' depends on axioms: [propext, Quot.sound]
+'UMC.L0.HeightBudget.shift_cycle_gain' depends on axioms: [propext, Quot.sound]
+'UMC.L0.HeightBudget.tight_cycle_gain' depends on axioms: [propext, Quot.sound]
+'UMC.L0.HeightBudget.distributed_nonnegative' depends on axioms: [propext]
+'UMC.L0.HeightBudget.compact_nonnegative' depends on axioms: [propext]
+'UMC.L0.HeightBudget.distributed_budget' does not depend on any axioms
+'UMC.L0.HeightBudget.compact_budget' does not depend on any axioms
+'UMC.L0.HeightBudget.installed_minimal' depends on axioms: [propext, Quot.sound]
+'UMC.L0.HeightBudget.minimum_budget_span' depends on axioms: [propext, Quot.sound]
+'UMC.L0.HeightBudget.compact_span' does not depend on any axioms
+'UMC.L0.HeightBudget.maxplus_serial' depends on axioms: [propext, Quot.sound]
+'UMC.L0.HeightBudget.ThreeBit.compact_bounds' does not depend on any axioms
+'UMC.L0.HeightBudget.ThreeBit.compact_nonnegative' depends on axioms: [propext]
+'UMC.L0.HeightBudget.ThreeBit.compact_tight' depends on axioms: [propext, Quot.sound]
+'UMC.L0.HeightBudget.ThreeBit.compact_budget' depends on axioms: [propext]
+'UMC.L0.HeightBudget.ThreeBit.installed_minimal' depends on axioms: [propext, Quot.sound]
+'UMC.L0.HeightBudget.ThreeBit.minimum_budget_span' depends on axioms: [propext, Quot.sound]

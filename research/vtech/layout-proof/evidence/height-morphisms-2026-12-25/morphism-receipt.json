@@ -1,0 +1,396 @@
+[
+  {
+    "width": 2,
+    "vertices": 11,
+    "edges": 14,
+    "inputPairs": 16,
+    "graphCycles": 6,
+    "cycleLossCounts": {
+      "30": 12,
+      "34": 10,
+      "38": 2
+    },
+    "minInstalledGain": 38,
+    "minComponentAnchorSpan": 8,
+    "singleReturnClosedCycleGain": 912,
+    "tightClosedCycleGain": 776,
+    "compactDepths": {
+      "b0": 0,
+      "b1": 0,
+      "s0": 0,
+      "s1": 0,
+      "s2": 4,
+      "dm0-m03": 4,
+      "dm0-t10": 4,
+      "im0-m03": 4,
+      "im0-t10": 4,
+      "im2-m03": 8,
+      "im2-t10": 8
+    },
+    "compactEdgeGains": [
+      {
+        "u": "b0",
+        "v": "b1",
+        "from": "b0/left",
+        "to": "b1/in",
+        "mate": false,
+        "weight": 4,
+        "gain": 4
+      },
+      {
+        "u": "s0",
+        "v": "s1",
+        "from": "s0/right",
+        "to": "s1/in",
+        "mate": false,
+        "weight": 4,
+        "gain": 4
+      },
+      {
+        "u": "s1",
+        "v": "s2",
+        "from": "s1/right",
+        "to": "s2/in",
+        "mate": false,
+        "weight": 4,
+        "gain": 0
+      },
+      {
+        "u": "b0",
+        "v": "dm0-m03",
+        "from": "b0/right",
+        "to": "dm0-m03/left",
+        "mate": false,
+        "weight": 4,
+        "gain": 0
+      },
+      {
+        "u": "b1",
+        "v": "dm0-m03",
+        "from": "b1/right",
+        "to": "dm0-m03/right",
+        "mate": false,
+        "weight": 4,
+        "gain": 0
+      },
+      {
+        "u": "s0",
+        "v": "im0-m03",
+        "from": "s0/left",
+        "to": "im0-m03/left",
+        "mate": false,
+        "weight": 4,
+        "gain": 0
+      },
+      {
+        "u": "s1",
+        "v": "im0-m03",
+        "from": "s1/left",
+        "to": "im0-m03/right",
+        "mate": false,
+        "weight": 4,
+        "gain": 0
+      },
+      {
+        "u": "im0-t10",
+        "v": "im2-m03",
+        "from": "im0-t10/out",
+        "to": "im2-m03/left",
+        "mate": false,
+        "weight": 8,
+        "gain": 4
+      },
+      {
+        "u": "im2-t10",
+        "v": "b0",
+        "from": "im2-t10/out",
+        "to": "b0/in",
+        "mate": false,
+        "weight": 6,
+        "gain": 14
+      },
+      {
+        "u": "dm0-m03",
+        "v": "dm0-t10",
+        "from": "dm0-m03/out",
+        "to": "dm0-t10/in",
+        "mate": true,
+        "weight": 0,
+        "gain": 0
+      },
+      {
+        "u": "im0-m03",
+        "v": "im0-t10",
+        "from": "im0-m03/out",
+        "to": "im0-t10/in",
+        "mate": true,
+        "weight": 0,
+        "gain": 0
+      },
+      {
+        "u": "im2-m03",
+        "v": "im2-t10",
+        "from": "im2-m03/out",
+        "to": "im2-t10/in",
+        "mate": true,
+        "weight": 0,
+        "gain": 0
+      },
+      {
+        "u": "dm0-t10",
+        "v": "s0",
+        "from": "dm0-t10/out",
+        "to": "s0/in",
+        "mate": false,
+        "weight": 8,
+        "gain": 12
+      },
+      {
+        "u": "s2",
+        "v": "im2-m03",
+        "from": "s2/left",
+        "to": "im2-m03/right",
+        "mate": false,
+        "weight": 4,
+        "gain": 0
+      }
+    ]
+  },
+  {
+    "width": 3,
+    "vertices": 17,
+    "edges": 22,
+    "inputPairs": 64,
+    "graphCycles": 12,
+    "cycleLossCounts": {
+      "38": 80,
+      "42": 72,
+      "46": 36,
+      "50": 28,
+      "54": 8
+    },
+    "minInstalledGain": 54,
+    "minComponentAnchorSpan": 12,
+    "singleReturnClosedCycleGain": 12096,
+    "tightClosedCycleGain": 9552,
+    "compactDepths": {
+      "b0": 0,
+      "b1": 0,
+      "b2": 4,
+      "s0": 0,
+      "s1": 0,
+      "s2": 0,
+      "s3": 0,
+      "dm0-m03": 4,
+      "dm0-t10": 4,
+      "dm1-m03": 8,
+      "dm1-t10": 8,
+      "im0-m03": 4,
+      "im0-t10": 4,
+      "im1-m03": 4,
+      "im1-t10": 4,
+      "im2-m03": 12,
+      "im2-t10": 12
+    },
+    "compactEdgeGains": [
+      {
+        "u": "b0",
+        "v": "b1",
+        "from": "b0/left",
+        "to": "b1/in",
+        "mate": false,
+        "weight": 4,
+        "gain": 4
+      },
+      {
+        "u": "b1",
+        "v": "b2",
+        "from": "b1/left",
+        "to": "b2/in",
+        "mate": false,
+        "weight": 4,
+        "gain": 0
+      },
+      {
+        "u": "s0",
+        "v": "s1",
+        "from": "s0/right",
+        "to": "s1/in",
+        "mate": false,
+        "weight": 4,
+        "gain": 4
+      },
+      {
+        "u": "s1",
+        "v": "s2",
+        "from": "s1/right",
+        "to": "s2/in",
+        "mate": false,
+        "weight": 4,
+        "gain": 4
+      },
+      {
+        "u": "s2",
+        "v": "s3",
+        "from": "s2/right",
+        "to": "s3/in",
+        "mate": false,
+        "weight": 4,
+        "gain": 4
+      },
+      {
+        "u": "b0",
+        "v": "dm0-m03",
+        "from": "b0/right",
+        "to": "dm0-m03/left",
+        "mate": false,
+        "weight": 4,
+        "gain": 0
+      },
+      {
+        "u": "b1",
+        "v": "dm0-m03",
+        "from": "b1/right",
+        "to": "dm0-m03/right",
+        "mate": false,
+        "weight": 4,
+        "gain": 0
+      },
+      {
+        "u": "dm0-t10",
+        "v": "dm1-m03",
+        "from": "dm0-t10/out",
+        "to": "dm1-m03/left",
+        "mate": false,
+        "weight": 8,
+        "gain": 4
+      },
+      {
+        "u": "b2",
+        "v": "dm1-m03",
+        "from": "b2/right",
+        "to": "dm1-m03/right",
+        "mate": false,
+        "weight": 4,
+        "gain": 0
+      },
+      {
+        "u": "dm1-t10",
+        "v": "s0",
+        "from": "dm1-t10/out",
+        "to": "s0/in",
+        "mate": false,
+        "weight": 8,
+        "gain": 16
+      },
+      {
+        "u": "s0",
+        "v": "im0-m03",
+        "from": "s0/left",
+        "to": "im0-m03/left",
+        "mate": false,
+        "weight": 4,
+        "gain": 0
+      },
+      {
+        "u": "s1",
+        "v": "im0-m03",
+        "from": "s1/left",
+        "to": "im0-m03/right",
+        "mate": false,
+        "weight": 4,
+        "gain": 0
+      },
+      {
+        "u": "s2",
+        "v": "im1-m03",
+        "from": "s2/left",
+        "to": "im1-m03/left",
+        "mate": false,
+        "weight": 4,
+        "gain": 0
+      },
+      {
+        "u": "s3",
+        "v": "im1-m03",
+        "from": "s3/left",
+        "to": "im1-m03/right",
+        "mate": false,
+        "weight": 4,
+        "gain": 0
+      },
+      {
+        "u": "im0-t10",
+        "v": "im2-m03",
+        "from": "im0-t10/out",
+        "to": "im2-m03/left",
+        "mate": false,
+        "weight": 8,
+        "gain": 0
+      },
+      {
+        "u": "im1-t10",
+        "v": "im2-m03",
+        "from": "im1-t10/out",
+        "to": "im2-m03/right",
+        "mate": false,
+        "weight": 8,
+        "gain": 0
+      },
+      {
+        "u": "im2-t10",
+        "v": "b0",
+        "from": "im2-t10/out",
+        "to": "b0/in",
+        "mate": false,
+        "weight": 6,
+        "gain": 18
+      },
+      {
+        "u": "dm0-m03",
+        "v": "dm0-t10",
+        "from": "dm0-m03/out",
+        "to": "dm0-t10/in",
+        "mate": true,
+        "weight": 0,
+        "gain": 0
+      },
+      {
+        "u": "dm1-m03",
+        "v": "dm1-t10",
+        "from": "dm1-m03/out",
+        "to": "dm1-t10/in",
+        "mate": true,
+        "weight": 0,
+        "gain": 0
+      },
+      {
+        "u": "im0-m03",
+        "v": "im0-t10",
+        "from": "im0-m03/out",
+        "to": "im0-t10/in",
+        "mate": true,
+        "weight": 0,
+        "gain": 0
+      },
+      {
+        "u": "im1-m03",
+        "v": "im1-t10",
+        "from": "im1-m03/out",
+        "to": "im1-t10/in",
+        "mate": true,
+        "weight": 0,
+        "gain": 0
+      },
+      {
+        "u": "im2-m03",
+        "v": "im2-t10",
+        "from": "im2-m03/out",
+        "to": "im2-t10/in",
+        "mate": true,
+        "weight": 0,
+        "gain": 0
+      }
+    ]
+  }
+]

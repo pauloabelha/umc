@@ -60,3 +60,7 @@ The checked standard axiom footprint is in reused-lean-receipt.txt.
 ## Single powered return: height budget
 
 [Two-bit adder height relaxation](evidence/single-return-height-2026-12-25/README.md): exact source-derived functional traces, two unary-stack contractions, a closed-walk potential theorem and a verified 38-cell minimum in the stated model. Not a fitted physical assembly.
+
+## Height-potential transformations and compact gain
+
+[Two- and three-bit adder height morphisms](evidence/height-morphisms-2026-12-25/README.md): zero-slack depth transformations, optimal installed gain and anchor span, source-bound replay and a compositional max-plus law. Model only; no fitted stock claim.
