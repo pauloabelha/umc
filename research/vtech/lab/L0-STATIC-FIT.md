@@ -1,0 +1,37 @@
+# L0 static VTech fit — do not skip layers
+
+A picture of all model leaves is not an assembly. Rigid-body simulation is
+optional for the static viewer; physical geometry and wiring are not.
+
+## Qualification chain
+1. **L2** immutable shared-switch graph. **Closed** for the Marbly-8
+   named graph and uniform instruction proof.
+2. **L1** actual seven-site room event model. **Closed conditionally**:
+   stock part contracts are premises, not observations.
+3. **L0-centreline** verified constructive routing, including explicit
+   fan-in merges, powered ascents, descending ramps and port endpoints.
+   **Closed mathematically in the stated centreline model**, not finite
+   stock geometry. Marbly-8 has 150,272 point-to-point connections,
+   37,567 passive mergers, and extent 1,502,728 × 2,624,877 × 601,089
+   cells. The route is deliberately not optimized for toy-scale fit.
+4. **L0-stock** not closed. A stock assembly manifest must enumerate each
+   actual leaf transport/control part, give source dimensions and facing
+   ports, support/occupancy, and match every boundary connection to the
+   L1 topology and every ascent to a declared lift mechanism. In
+   particular, M-09 Ferris-wheel lift is documented in the archived
+   Ultimate XL100E build guide, p.2, 2-2 and 3-21; no qualified repeated
+   handoff, stock rise, or elevator count for this circuit is known.
+   The green single-entrance lever has no confirmed stock part number.
+5. **VTech sprites** render only a static placement manifest once it
+   exists; semantic events are sufficient to animate it. Unknown parts
+   and branches may be shown as explicit unqualified proposals, never
+   presented as fitted stock.
+
+The printable/machine-readable inventory gate is `vtech-geom-gate.mjs`.
+It deliberately exports null counts for fitted stock pieces and lifts.
+Use `node research/vtech/lab/test-vtech-geom-gate.mjs`.
+
+Next engineering work: reusable source-anchored room footprint plus lift
+handoff template, validate all ports and support, then use the existing
+packed/reused lane routing to reduce the size. Do not attempt to certify
+the full CPU by painting over unqualified modules. Preserve Gate 1A.

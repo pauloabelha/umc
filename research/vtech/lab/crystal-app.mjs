@@ -3,6 +3,7 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {roleParts,roleIndex,partColor,partSource,partBoxes,nativeId} from './crystal-parts.mjs';
 import {RoutedView} from './crystal-routed.mjs';
+import {stockAssemblyGate} from './vtech-geom-gate.mjs';
 import {ContactPlayer} from './crystal-contact-player.mjs';
 import {CrystalMachine,regions} from './crystal-engine.mjs';
 import {OPCODES} from './marbly8.mjs';
@@ -11,7 +12,7 @@ import reg from './register-cell.json';
 import source from './programs/fibonacci.marbly?raw';
 
 const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US'),m=new CrystalMachine(reg,source);
-const player=new ContactPlayer(m);const routed=new RoutedView(m.cpu,$('routedview'),$('route-info'));let contactMode=false,routedMode=false;
+const player=new ContactPlayer(m);const routed=new RoutedView(m.cpu,$('routedview'),$('route-info'));let contactMode=false,routedMode=false,stockGate=null;
 const {cpu,layout}=m,zero=new THREE.Color('#E2E8F0'),one=new THREE.Color('#2563EB'),hot=new THREE.Color('#FF5500');
 const wp=s=>new THREE.Vector3(layout.cells[3*s]-31.5,layout.cells[3*s+1]*2.0-18,layout.cells[3*s+2]-15.5);
 const topCanvas=$('topview'),canvas=$('crystal'),ctx=topCanvas.getContext('2d');
@@ -142,13 +143,13 @@ $('follow').onclick=()=>{selected=null;selectedRole=null;microIndex=0;refresh();
 $('inspect-go').onclick=()=>{const s=Number($('inspect-id').value);if(!Number.isInteger(s)||s<0||s>=cpu.sites)return;playing=false;selected=s;selectedRole=null;microIndex=0;refresh();};
 $('switches').onclick=()=>setRepresentation(false);$('parts').onclick=()=>setRepresentation(true);
 function drawRoute(){routed.update(player.inFlight?player.pending.previous:m.last,topMode,+$('route-progress').value/1000);}
-$('routed').onclick=()=>{playing=false;routedMode=true;partsMode=false;$('three').disabled=false;canvas.hidden=true;topCanvas.hidden=true;$('routedview').hidden=false;$('route-tools').hidden=false;$('viewport').classList.add('route-active');$('focus-room').disabled=false;$('overview').disabled=false;$('switches').setAttribute('aria-pressed','false');$('parts').setAttribute('aria-pressed','false');$('routed').setAttribute('aria-pressed','true');$('partcount').textContent='L0 · conditional routed plan';$('representation-note').textContent='Actual compiler-produced route centreline including powered lifts and explicit passive merge boundaries. No stock assembly or support geometry yet certified.';refresh();};
+$('routed').onclick=()=>{playing=false;routedMode=true;partsMode=false;$('three').disabled=false;canvas.hidden=true;topCanvas.hidden=true;$('routedview').hidden=false;$('route-tools').hidden=false;$('viewport').classList.add('route-active');if(!stockGate){stockGate=stockAssemblyGate(m.cpu);$('stock-count').textContent=fmt(stockGate.counts.poweredAscentSegments)+' powered ascent segments · stock M-09 wheel count unknown';$('stock-obligations').replaceChildren(...stockGate.obligations.map(o=>{const li=document.createElement('li');li.textContent=(o.part??'Unidentified '+o.id)+': '+o.open;return li;}));}$('focus-room').disabled=false;$('overview').disabled=false;$('switches').setAttribute('aria-pressed','false');$('parts').setAttribute('aria-pressed','false');$('routed').setAttribute('aria-pressed','true');$('partcount').textContent='L0 · conditional routed plan';$('representation-note').textContent='Actual compiler-produced route centreline including powered lifts and explicit passive merge boundaries. No stock assembly or support geometry yet certified.';refresh();};
 $('route-progress').oninput=()=>{playing=false;drawRoute();};
 
 $('focus-room').onclick=()=>{if(routedMode){setMode(false);return;}if(!renderer)return;playing=false;setMode(false);focusedRoom=selected??activeSite();const target=wp(focusedRoom),direction=camera.position.clone().sub(orbit.target).normalize();orbit.target.copy(target);camera.position.copy(target).addScaledVector(direction,4.5);orbit.update();refresh();};
 $('overview').onclick=()=>{if(routedMode){setMode(true);return;}if(!renderer)return;setMode(false);focusedRoom=null;orbit.target.set(0,0,0);camera.position.set(95,75,105);orbit.update();refresh();};$('contact').onclick=()=>{playing=false;const s=selected??m.last?.site??activeSite(),n=m.roomEvents.filter(e=>e.site===s).length;if(n)microIndex=(microIndex+1)%n;refresh();};
 $('zoom').onclick=()=>{playing=false;try{const z=m.zoom();$('zoomresult').textContent=z?'✓ PC '+z.pc+' · '+fmt(z.crossings)+' crossings · '+fmt(z.contacts)+' contacts · debt '+z.startDebt+' → '+z.endDebt+' · all '+fmt(cpu.sites)+' bits agree.':'No completed instruction yet.';}catch(e){$('zoomresult').textContent='FAILED: '+e.message;}refresh();};
 $('three').onclick=()=>{if(renderer||routedMode){setMode(false);refresh();}};$('top').onclick=()=>setMode(true);$('theme').onclick=()=>{slate=!slate;document.body.classList.toggle('slate',slate);renderer?.setClearColor(slate?'#14171A':'#e8e9e5');$('theme').textContent=slate?'☾':'☀';refresh();};
-showRate();build3d();new ResizeObserver(resize).observe($('viewport'));resize();refresh();
+showRate();build3d();new ResizeObserver(resize).observe($('viewport'));resize();refresh();if(new URLSearchParams(location.search).get('view')==='routed'){$('routed').click();setMode(false);}
 function tick(now){const dt=Math.min(.1,(now-lastTime)/1000);lastTime=now;if(playing){carry+=rates[+$('speed').value]*dt;const n=Math.min(1500,Math.floor(carry));if(n){carry-=n;advance(n);refresh();}}if(renderer&&!topMode&&!routedMode){orbit.update();renderer.render(scene,camera);}requestAnimationFrame(tick);}
 requestAnimationFrame(tick);
