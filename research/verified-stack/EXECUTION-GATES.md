@@ -52,7 +52,7 @@ Owner priority refinement, 24 December 2026, 20:51 and 21:13 Rio:
 complete Gate 1A before addressing Gate 1B. Keep the original Gate 1
 exit criteria and never substitute a fast host operation for a circuit.
 
-### Gate 1A — Marbly-8 complete vertical slice
+### Gate 1A — Marbly-8 complete vertical slice (passed)
 
 * Use the existing verified Reg and word ALU contracts; finish only the
   minimal actual comparison/branch flags (Z, C/N) and one-bit shift
@@ -71,7 +71,7 @@ exit criteria and never substitute a fast host operation for a circuit.
 Do not touch Gate 1B or Gates 2–6 until Gate 1A closes. The sole work objective is the remaining uniform instruction/body/caller-return proof and final clean audit. Do not wait for a globally optimized TreeRAM or generalized parallel bus before completing that small vertical slice. An explicitly proved bounded
 baseline is preferable to a speculative fast design.
 
-### Gate 1B — Marbly-32 and TreeRAM scale-up (locked until 1A)
+### Gate 1B — Marbly-32 and TreeRAM scale-up (locked pending owner direction)
 
 Scale the real word hardware and controller to 32-bit, 16/32 registers,
 TreeRAM(20,32) (4 MiB) and the Observer Curtain MMIO boundary.
@@ -135,3 +135,7 @@ alone. No submission is implied by this plan.
 
 The existing FUN paper, FUN Student, engineering booklet and independent
 abstract research papers remain separate, versioned and indexed.
+
+## Gate 1A acceptance, 24 December 2026 at 21:51 Rio
+
+See [final evidence](GATE1A-EVIDENCE.md), [proof index](GATE1A-PROOF-INDEX.md), and [checklist](CHECKLIST.md). The all-16 uniform instruction theorem, conditional native schedule refinement, freshly regenerated named program and randomized Zoom checks passed. The clean-output build was resumed after an isolated process exit 137 in ResourceComparison; 333 jobs, 7,417 declarations, 144 dependency checks, 440 locked files, zero sorry and standard axioms only. Do not start Gate 1B without fresh owner direction.

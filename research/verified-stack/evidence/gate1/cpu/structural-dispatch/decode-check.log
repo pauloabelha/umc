@@ -1,0 +1,2 @@
+Accepted 256 structural opcode fetch paths (all 16 PCs × all 16 opcodes)
+Accepted 256 structural JMP paths (all 16 PCs × all 16 target locations)

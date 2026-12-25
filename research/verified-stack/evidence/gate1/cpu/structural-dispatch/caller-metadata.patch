@@ -1,0 +1,21 @@
+--- marbly8.mjs
++++ marbly8.mjs
+@@ -108,6 +108,7 @@
+    nodes[gr.callers[j]].entry=banks[0][j].set.input;
+    for(let v=0;v<k;v++)g.link(banks[v][j].set,v+1<k?banks[v+1][j].set.input:gr.entry);
+   }
++  gr.proofBanks=banks.map(bank=>bank.map(m=>({base:(m.scan.input-3)/2,scan:m.scan.input,set:m.set.input,restore:m.restore.input,clear:m.clear?.input??null})));
+   gr.returnInputs=banks.map(b=>b[nc-1].scan.input);
+   gr.outs.forEach((src,v)=>{
+    link(src,banks[v][nc-1].scan.input);
+@@ -138,8 +139,9 @@
+   ram.exitProjection=Array.from(doneGroup.entries()).map(([code,name])=>({name,port:resolve(code)}));
+   ram.rawStoreEntry=resolve(ram.storeEntry);
+  }
++ const callerMetadata=Array.from(groups.values()).filter(g=>g.callers.length).map(gr=>({name:gr.name,entry:resolve(gr.entry),returnInputs:gr.returnInputs,banks:gr.proofBanks,outputs:gr.outs,callers:gr.callers.map((id,index)=>({id,index,entry:nodes[id].entry,next:nodes[id].next.map(x=>resolve(x))}))}));
+  const entries=pcRefs.map(x=>resolve(x));if(new Set(entries).size!==slots)throw Error('PC entry alias');
+- return {sites:g.bits.length,wire,entries,names:g.names,initial:Uint8Array.from(g.bits),rom:rom.map(({pc,field,k,site})=>({pc,field,k,site})),regBases,reg,slots,ram,canonicalBase};
++ return {sites:g.bits.length,wire,entries,names:g.names,initial:Uint8Array.from(g.bits),rom:rom.map(({pc,field,k,site})=>({pc,field,k,site})),regBases,reg,slots,ram,canonicalBase,callerMetadata};
+ }
+ function assertOutletCount(gr,a){if(gr.outs.length!==a.next.length||gr.outs.some(o=>!Array.isArray(o)))throw Error('Output mismatch '+gr.name);}
+ export function romWord(op,arg=0){if(typeof op==='string')op=OPCODES.indexOf(op);if(!Number.isInteger(op)||!Number.isInteger(arg)||op<0||op>15||arg<0||arg>255)throw Error('Invalid word');return {op,arg};}

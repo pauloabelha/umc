@@ -16,6 +16,40 @@ import subprocess
 ROOT = Path(__file__).resolve().parent
 ALLOWED = {"propext", "Quot.sound", "Classical.choice"}
 EXPECTED = {
+    "MarbleCore.RAMControlPath.stages_segment",
+    "MarbleCore.RAMControlPath.ram_honesty_progress",
+    "MarbleCore.Marbly8Uniform.instruction_honesty_progress",
+    "MarbleCore.Marbly8Uniform.instruction_initial_matches",
+    "MarbleCore.Marbly8Uniform.instruction_legal_end",
+    "MarbleCore.Marbly8Uniform.instruction_native",
+
+    "MarbleCore.CanonicalRAMCommand.load_command",
+    "MarbleCore.CanonicalRAMCommand.store_command",
+    "MarbleCore.CanonicalRAMCommand.set_command",
+
+    "MarbleCore.Marbly8Uniform.canonical_native_from_rest",
+
+    "MarbleCore.CPUMoveBody.body_segment",
+    "MarbleCore.Marbly8Uniform.fourteen_opcode_honesty_progress",
+    "MarbleCore.Marbly8Uniform.move_honesty",
+    "MarbleCore.Marbly8Uniform.move_honesty_progress",
+    "MarbleCore.LoadWordBody.load_word",
+    "MarbleCore.StoreWordBody.store_word",
+    "MarbleCore.RAMQuiet.segment_of_visits",
+
+    "MarbleCore.CPUArith.arith_honesty_progress",
+    "MarbleCore.CPUArith.exact_arithmetic_instruction",
+    "MarbleCore.DecdHonestyProgress.decd_honesty_progress",
+    "MarbleCore.Marbly8Uniform.six_opcode_honesty_progress",
+
+    "MarbleCore.Marbly8ISALegal.step_legal",
+    "MarbleCore.Marbly8Canonical.canonical_halt",
+    "MarbleCore.Marbly8Uniform.halt_honesty_progress",
+    "MarbleCore.Marbly8Uniform.jump_honesty_progress",
+    "MarbleCore.Marbly8Uniform.branch_honesty_progress",
+    "MarbleCore.Dispatcher.dispatch_native",
+    "MarbleCore.Marbly8Uniform.native_of_honesty_progress",
+
     "MarbleCore.Marbly8Halt.halt_checkpoint_uniform",
     "MarbleCore.Marbly8Halt.halt_native",
 

@@ -1,15 +1,15 @@
 # UMC master checklist
 
-Updated 24 December 2026, 21:12 Rio. Checkmarks are scoped to the
+Updated 24 December 2026, 21:51 Rio. Checkmarks are scoped to the
 corresponding formal or tested model. Never read a mathematical
 checkmark as stock mechanical qualification.
 
 | Layer / gate | Goal | State |
 |---|---|---|
 | L5 MarbleC / 2 | verified source lowering | locked |
-| L4 Marbly / 1A | complete Marbly-8 instruction correctness | partial, named program certified |
-| L4 Marbly / 1B | Marbly-32 and scalable memory | locked until 1A |
-| L3 MarbleCore | actual reusable Blueprint/Spec | scoped word and memory contracts checked; CPU composition open |
+| L4 Marbly / 1A | complete Marbly-8 instruction correctness | passed, all 16 opcodes uniform |
+| L4 Marbly / 1B | Marbly-32 and scalable memory | locked pending owner direction |
+| L3 MarbleCore | actual reusable Blueprint/Spec | passed for actual bounded Marbly-8 |
 | L2 UMC-IR / 0 | typed shared-switch hierarchy and receipts | passed |
 | L1 VTech-Net / 0 | actual conditional native room refinement | passed |
 | L0 VTech-Geom | actual toy layout and physical behavior | open |
@@ -25,7 +25,7 @@ checkmark as stock mechanical qualification.
 - [x] Conditional native one-barrel refinement and exact contact-debt accounting
 - [x] Live Tic-tac-toe Zoom on actual graph, negative controls
 
-## Gate 1A: current
+## Gate 1A: PASSED (conditional model)
 
 - [x] Arbitrary-width bit-addressed register and whole-word arithmetic
 - [x] ADD/SUB/AND/OR/XOR; comparison/equality/left/right shift word proof
@@ -38,9 +38,9 @@ checkmark as stock mechanical qualification.
 - [x] Zoom with actual native events and alternative schedules
 - [x] Full CPU RAM wire projection checked
 - [x] Structural HALT instruction proof for locally ready actual zero-encoded ROM, all 16 PCs
-- [ ] Uniform structural instruction progress/correctness for remaining legal opcodes and states
-- [ ] Compose canonical loader, actual data/caller-frame proofs and boundary fault policy
-- [ ] Final fresh clean build, zero sorry, complete dependency audit; close 1A only after acceptance
+- [x] Uniform structural instruction progress/correctness for all 16 legal opcodes and states
+- [x] Compose canonical loader, actual data/caller-frame proofs and boundary fault policy
+- [x] Fresh-output build resumed after isolated exit-137 retry; full zero-sorry audit (333 jobs, 7,417 theorems, 144 dependency checks, 440 locks) and complete named replay
 
 ## Gate 1B: then, not now
 

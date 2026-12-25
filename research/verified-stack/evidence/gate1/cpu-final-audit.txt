@@ -1,0 +1,1667 @@
+ℹ [2/333] Replayed Common
+info: Common.lean:141:0: 'PriorArt.Common.run_append' depends on axioms: [propext]
+info: Common.lean:142:0: 'PriorArt.Common.FirstExit.unique' does not depend on any axioms
+info: Common.lean:143:0: 'PriorArt.Common.extract_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Common.lean:144:0: 'PriorArt.Common.Simulation.simulate' depends on axioms: [propext, Quot.sound]
+info: Common.lean:145:0: 'PriorArt.Common.terminal_stops' depends on axioms: [propext]
+ℹ [3/333] Replayed Observable
+info: Observable.lean:81:0: 'PriorArt.Observable.reflect_ready' depends on axioms: [propext, Quot.sound]
+info: Observable.lean:82:0: 'PriorArt.Observable.observation_iff' depends on axioms: [propext, Quot.sound]
+ℹ [4/333] Replayed MemoryFamily
+info: MemoryFamily.lean:144:0: 'PriorArt.MemoryFamily.finite_extent' depends on axioms: [propext]
+info: MemoryFamily.lean:145:0: 'PriorArt.MemoryFamily.lift_fitting_prefix' depends on axioms: [propext, Quot.sound]
+info: MemoryFamily.lean:146:0: 'PriorArt.MemoryFamily.every_finite_prefix' depends on axioms: [propext, Quot.sound]
+info: MemoryFamily.lean:147:0: 'PriorArt.MemoryFamily.literal_extension' depends on axioms: [propext]
+ℹ [7/333] Replayed Interop
+info: Interop.lean:77:0: 'PriorArt.Interop.iteration_eq' depends on axioms: [propext]
+info: Interop.lean:78:0: 'PriorArt.Interop.toSimulationEncoding' depends on axioms: [propext]
+info: Interop.lean:79:0: 'PriorArt.Interop.toSimulation' depends on axioms: [propext]
+info: Interop.lean:80:0: 'PriorArt.Interop.retained_observation' depends on axioms: [propext, Quot.sound]
+ℹ [8/333] Replayed Bickford
+info: Bickford.lean:305:0: 'PriorArt.Bickford.cross_twice' depends on axioms: [propext]
+info: Bickford.lean:306:0: 'PriorArt.Bickford.readReturn_correct' does not depend on any axioms
+info: Bickford.lean:307:0: 'PriorArt.Bickford.nSwitch' depends on axioms: [propext, Quot.sound]
+info: Bickford.lean:308:0: 'PriorArt.Bickford.nSwitch_beforeExit' depends on axioms: [propext, Quot.sound]
+info: Bickford.lean:309:0: 'PriorArt.Bickford.exit_absorbing' does not depend on any axioms
+info: Bickford.lean:310:0: 'PriorArt.Bickford.callerSearch' depends on axioms: [propext, Quot.sound]
+ℹ [9/333] Replayed BickfordRefinement
+info: BickfordRefinement.lean:571:0: 'PriorArt.BickfordRefinement.anchorBy_perm' depends on axioms: [propext]
+info: BickfordRefinement.lean:572:0: 'PriorArt.BickfordRefinement.decodeDoor_id' depends on axioms: [propext, Quot.sound]
+info: BickfordRefinement.lean:573:0: 'PriorArt.BickfordRefinement.oneVisit' depends on axioms: [propext, Quot.sound]
+info: BickfordRefinement.lean:574:0: 'PriorArt.BickfordRefinement.oneVisit_notEarlier' depends on axioms: [propext, Quot.sound]
+info: BickfordRefinement.lean:575:0: 'PriorArt.BickfordRefinement.cell_correct' depends on axioms: [propext, Quot.sound]
+info: BickfordRefinement.lean:576:0: 'PriorArt.BickfordRefinement.cell_correct_any' depends on axioms: [propext, Quot.sound]
+info: BickfordRefinement.lean:577:0: 'PriorArt.BickfordRefinement.anchorBy_rotation' depends on axioms: [propext, Quot.sound]
+info: BickfordRefinement.lean:578:0: 'PriorArt.BickfordRefinement.anchorBy_offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BickfordRefinement.lean:579:0: 'PriorArt.BickfordRefinement.staticOffset_stateIndependent' does not depend on any axioms
+info: BickfordRefinement.lean:580:0: 'PriorArt.BickfordRefinement.native_tags' depends on axioms: [propext]
+info: BickfordRefinement.lean:581:0: 'PriorArt.BickfordRefinement.board_correct' depends on axioms: [propext, Quot.sound]
+info: BickfordRefinement.lean:582:0: 'PriorArt.BickfordRefinement.board_prefix' depends on axioms: [propext, Quot.sound]
+info: BickfordRefinement.lean:583:0: 'PriorArt.BickfordRefinement.readCell_correct' depends on axioms: [propext, Quot.sound]
+info: BickfordRefinement.lean:584:0: 'PriorArt.BickfordRefinement.haltAt_iff' depends on axioms: [propext, Quot.sound]
+info: BickfordRefinement.lean:585:0: 'PriorArt.BickfordRefinement.capacityAt_iff' depends on axioms: [propext, Quot.sound]
+info: BickfordRefinement.lean:586:0: 'PriorArt.BickfordRefinement.finite_readout' depends on axioms: [propext, Quot.sound]
+info: BickfordRefinement.lean:587:0: 'PriorArt.BickfordRefinement.site_count' depends on axioms: [propext, Quot.sound]
+ℹ [10/333] Replayed BickfordSchema
+info: BickfordSchema.lean:426:0: 'PriorArt.BickfordSchema.ring_prefix' depends on axioms: [propext, Quot.sound]
+info: BickfordSchema.lean:427:0: 'PriorArt.BickfordSchema.ring_exit' depends on axioms: [propext, Quot.sound]
+info: BickfordSchema.lean:428:0: 'PriorArt.BickfordSchema.cell_firstExit' depends on axioms: [propext, Quot.sound]
+info: BickfordSchema.lean:429:0: 'PriorArt.BickfordSchema.liftCellRun' depends on axioms: [propext, Quot.sound]
+info: BickfordSchema.lean:430:0: 'PriorArt.BickfordSchema.board_firstExit' depends on axioms: [propext, Quot.sound]
+info: BickfordSchema.lean:431:0: 'PriorArt.BickfordSchema.board_simulation' depends on axioms: [propext, Quot.sound]
+info: BickfordSchema.lean:432:0: 'PriorArt.BickfordSchema.board_primitive_prefix' depends on axioms: [propext, Quot.sound]
+info: BickfordSchema.lean:433:0: 'PriorArt.BickfordSchema.board_ready_reflect' depends on axioms: [propext, Quot.sound]
+info: BickfordSchema.lean:434:0: 'PriorArt.BickfordSchema.related_unique' depends on axioms: [propext, Quot.sound]
+info: BickfordSchema.lean:435:0: 'PriorArt.BickfordSchema.primitive_halt_iff' depends on axioms: [propext, Quot.sound]
+info: BickfordSchema.lean:436:0: 'PriorArt.BickfordSchema.primitive_capacity_iff' depends on axioms: [propext, Quot.sound]
+info: BickfordSchema.lean:437:0: 'PriorArt.BickfordSchema.haltTable_noWrite' depends on axioms: [propext, Quot.sound]
+ℹ [11/333] Replayed BickfordObservable
+info: BickfordObservable.lean:87:0: 'PriorArt.BickfordObservable.decodeList' depends on axioms: [propext, Quot.sound]
+info: BickfordObservable.lean:88:0: 'PriorArt.BickfordObservable.agrees' depends on axioms: [propext, Quot.sound]
+info: BickfordObservable.lean:89:0: 'PriorArt.BickfordObservable.refinement' depends on axioms: [propext, Quot.sound]
+info: BickfordObservable.lean:90:0: 'PriorArt.BickfordObservable.observation_iff' depends on axioms: [propext, Quot.sound]
+ℹ [12/333] Replayed Pitt
+info: Pitt.lean:577:0: 'PriorArt.Pitt.visit_twice' does not depend on any axioms
+info: Pitt.lean:578:0: 'PriorArt.Pitt.read_contract' does not depend on any axioms
+info: Pitt.lean:579:0: 'PriorArt.Pitt.write_contract' does not depend on any axioms
+info: Pitt.lean:580:0: 'PriorArt.Pitt.cut_restoration' does not depend on any axioms
+info: Pitt.lean:581:0: 'PriorArt.Pitt.destructiveScan_branch' depends on axioms: [propext, Quot.sound]
+info: Pitt.lean:582:0: 'PriorArt.Pitt.destructive_rewrite_contract' depends on axioms: [propext, Quot.sound]
+info: Pitt.lean:583:0: 'PriorArt.Pitt.pair_correct' depends on axioms: [propext, Quot.sound]
+info: Pitt.lean:584:0: 'PriorArt.Pitt.pair_halts' depends on axioms: [propext, Quot.sound]
+info: Pitt.lean:585:0: 'PriorArt.Pitt.pair_boundary_left' depends on axioms: [propext, Quot.sound]
+info: Pitt.lean:586:0: 'PriorArt.Pitt.pair_capacity' depends on axioms: [propext, Quot.sound]
+info: Pitt.lean:587:0: 'PriorArt.Pitt.finite_prefix' depends on axioms: [propext, Quot.sound]
+info: Pitt.lean:588:0: 'PriorArt.Pitt.every_finite_run' depends on axioms: [propext, Quot.sound]
+info: Pitt.lean:589:0: 'PriorArt.Pitt.compiled_pair_correct' depends on axioms: [propext, Quot.sound]
+info: Pitt.lean:590:0: 'PriorArt.Pitt.ladder_delivery' depends on axioms: [propext, Quot.sound]
+ℹ [13/333] Replayed Schema
+info: Schema.lean:125:0: 'PriorArt.Schema.simulate_prefix' depends on axioms: [propext, Quot.sound]
+info: Schema.lean:126:0: 'PriorArt.Schema.forward' depends on axioms: [propext, Quot.sound]
+info: Schema.lean:127:0: 'PriorArt.Schema.reflect' depends on axioms: [propext, Quot.sound]
+info: Schema.lean:128:0: 'PriorArt.Schema.halt_iff' depends on axioms: [propext, Quot.sound]
+ℹ [14/333] Replayed Cycle
+info: Cycle.lean:112:0: 'PriorArt.Cycle.power_step' depends on axioms: [propext]
+info: Cycle.lean:113:0: 'PriorArt.Cycle.reservoir_step' depends on axioms: [propext]
+info: Cycle.lean:114:0: 'PriorArt.Cycle.exhausted' does not depend on any axioms
+info: Cycle.lean:115:0: 'PriorArt.Cycle.reservoir_prefix' depends on axioms: [propext]
+ℹ [15/333] Replayed PittRefinement
+info: PittRefinement.lean:627:0: 'PriorArt.PittRefinement.write_same' depends on axioms: [propext, Quot.sound]
+info: PittRefinement.lean:628:0: 'PriorArt.PittRefinement.actionBus_oneHot' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PittRefinement.lean:629:0: 'PriorArt.PittRefinement.actionBus_head' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PittRefinement.lean:630:0: 'PriorArt.PittRefinement.neighbor_empty' depends on axioms: [propext, Quot.sound]
+info: PittRefinement.lean:631:0: 'PriorArt.PittRefinement.bus_refines_native' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PittRefinement.lean:632:0: 'PriorArt.PittRefinement.pair_first_exit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PittRefinement.lean:633:0: 'PriorArt.PittRefinement.halt_first_exit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PittRefinement.lean:634:0: 'PriorArt.PittRefinement.finite_reservoir_replay' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PittRefinement.lean:635:0: 'PriorArt.PittRefinement.finite_prefix_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PittRefinement.lean:636:0: 'PriorArt.PittRefinement.finite_prefix_halts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PittRefinement.lean:637:0: 'PriorArt.PittRefinement.fault_effects' depends on axioms: [propext, Quot.sound]
+info: PittRefinement.lean:638:0: 'PriorArt.PittRefinement.unaryOne_halt' does not depend on any axioms
+info: PittRefinement.lean:639:0: 'PriorArt.PittRefinement.unaryOne_exhausted' does not depend on any axioms
+info: PittRefinement.lean:640:0: 'PriorArt.PittRefinement.unaryOne_capacity' does not depend on any axioms
+info: PittRefinement.lean:641:0: 'PriorArt.PittRefinement.safeRefinement' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PittRefinement.lean:642:0: 'PriorArt.PittRefinement.safe_halt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [16/333] Replayed PittObservable
+info: PittObservable.lean:155:0: 'PriorArt.PittObservable.faults_unobserved' does not depend on any axioms
+info: PittObservable.lean:156:0: 'PriorArt.PittObservable.localStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PittObservable.lean:157:0: 'PriorArt.PittObservable.refinement' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PittObservable.lean:158:0: 'PriorArt.PittObservable.observation_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [17/333] Replayed InteropExamples
+info: InteropExamples.lean:56:0: 'PriorArt.InteropExamples.Bickford.decode_related' depends on axioms: [propext, Quot.sound]
+info: InteropExamples.lean:57:0: 'PriorArt.InteropExamples.Bickford.exported' depends on axioms: [propext, Quot.sound]
+info: InteropExamples.lean:60:0: 'PriorArt.InteropExamples.pitt' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [18/333] Replayed Network
+info: Network.lean:159:0: 'PriorArt.Network.merged_histories' does not depend on any axioms
+info: Network.lean:160:0: 'PriorArt.Network.merge_requires_memory' does not depend on any axioms
+info: Network.lean:161:0: 'PriorArt.Network.three_callers_one_bit' depends on axioms: [propext, Quot.sound]
+info: Network.lean:162:0: 'PriorArt.Network.cross_wire' depends on axioms: [propext]
+info: Network.lean:163:0: 'PriorArt.Network.cross_frame' depends on axioms: [propext]
+info: Network.lean:164:0: 'PriorArt.Network.rewire_components' does not depend on any axioms
+info: Network.lean:165:0: 'PriorArt.Network.assemble_left_frame' depends on axioms: [propext]
+info: Network.lean:166:0: 'PriorArt.Network.transaction_compose' depends on axioms: [propext]
+ℹ [19/333] Replayed Basis
+info: Basis.lean:135:0: 'PriorArt.Basis.pair_network_step' depends on axioms: [propext, Quot.sound]
+info: Basis.lean:136:0: 'PriorArt.Basis.double_to_sl' does not depend on any axioms
+info: Basis.lean:137:0: 'PriorArt.Basis.sl_to_double' depends on axioms: [propext, Quot.sound]
+info: Basis.lean:138:0: 'PriorArt.Basis.cut_pair' does not depend on any axioms
+ℹ [20/333] Replayed Substitution
+info: Substitution.lean:401:0: 'PriorArt.Substitution.Example.pair_contract' depends on axioms: [propext, Quot.sound]
+info: Substitution.lean:402:0: 'PriorArt.Substitution.Example.feedback_exit' does not depend on any axioms
+info: Substitution.lean:403:0: 'PriorArt.Substitution.Example.feedback_no_early_exit' depends on axioms: [propext, Quot.sound]
+info: Substitution.lean:404:0: 'PriorArt.Substitution.Example.cut_blocks' does not depend on any axioms
+info: Substitution.lean:405:0: 'PriorArt.Substitution.Example.failed_contract' does not depend on any axioms
+info: Substitution.lean:406:0: 'PriorArt.Substitution.Example.blocked_dead_end' does not depend on any axioms
+info: Substitution.lean:407:0: 'PriorArt.Substitution.Example.divergent_active' depends on axioms: [propext, Quot.sound]
+info: Substitution.lean:410:0: 'PriorArt.Substitution.active_lift' depends on axioms: [propext, Quot.sound]
+info: Substitution.lean:411:0: 'PriorArt.Substitution.first_exit_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Substitution.lean:412:0: 'PriorArt.Substitution.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Substitution.lean:413:0: 'PriorArt.Substitution.finite_context' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Substitution.lean:414:0: 'PriorArt.Substitution.active_no_exit' depends on axioms: [propext]
+info: Substitution.lean:415:0: 'PriorArt.Substitution.undefined_no_boundary' depends on axioms: [propext, Quot.sound]
+info: Substitution.lean:416:0: 'PriorArt.Substitution.reflect_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Substitution.lean:417:0: 'PriorArt.Substitution.context_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [21/333] Replayed IOLanguage
+info: IOLanguage.lean:318:0: 'PriorArt.IOLanguage.no_strict_selfloop' depends on axioms: [propext]
+info: IOLanguage.lean:319:0: 'PriorArt.IOLanguage.not_unrestricted_selfloop' depends on axioms: [propext]
+info: IOLanguage.lean:320:0: 'PriorArt.IOLanguage.equivalent_step' depends on axioms: [propext, Quot.sound]
+info: IOLanguage.lean:321:0: 'PriorArt.IOLanguage.equivalent_blocked' depends on axioms: [propext, Quot.sound]
+info: IOLanguage.lean:322:0: 'PriorArt.IOLanguage.context_step' depends on axioms: [propext, Quot.sound]
+info: IOLanguage.lean:323:0: 'PriorArt.IOLanguage.context_run' depends on axioms: [propext, Quot.sound]
+info: IOLanguage.lean:324:0: 'PriorArt.IOLanguage.trace_split' depends on axioms: [propext, Quot.sound]
+info: IOLanguage.lean:325:0: 'PriorArt.IOLanguage.trace_unique' does not depend on any axioms
+info: IOLanguage.lean:326:0: 'PriorArt.IOLanguage.next_functional' depends on axioms: [propext, Quot.sound]
+info: IOLanguage.lean:327:0: 'PriorArt.IOLanguage.residual_native' depends on axioms: [propext, Quot.sound]
+info: IOLanguage.lean:328:0: 'PriorArt.IOLanguage.realize_language' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [22/333] Replayed DirectedGizmos
+info: DirectedGizmos.lean:99:0: 'PriorArt.DirectedGizmos.substitute_behavior' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DirectedGizmos.lean:100:0: 'PriorArt.DirectedGizmos.positions_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [23/333] Replayed DirectedWiring
+info: DirectedWiring.lean:152:0: 'PriorArt.DirectedWiring.completion_positive' depends on axioms: [propext, Quot.sound]
+info: DirectedWiring.lean:153:0: 'PriorArt.DirectedWiring.completion_unique' depends on axioms: [propext, Quot.sound]
+info: DirectedWiring.lean:154:0: 'PriorArt.DirectedWiring.hidden_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DirectedWiring.lean:155:0: 'PriorArt.DirectedWiring.public_step' depends on axioms: [propext, Quot.sound]
+info: DirectedWiring.lean:156:0: 'PriorArt.DirectedWiring.hidden_equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [24/333] Replayed DirectedTensor
+info: DirectedTensor.lean:186:0: 'PriorArt.DirectedTensor.tensor_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DirectedTensor.lean:187:0: 'PriorArt.DirectedTensor.tensor_language' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [25/333] Replayed LanguageTensor
+info: LanguageTensor.lean:222:0: 'PriorArt.LanguageTensor.project_append' depends on axioms: [propext]
+info: LanguageTensor.lean:223:0: 'PriorArt.LanguageTensor.stores_cons' depends on axioms: [propext]
+info: LanguageTensor.lean:224:0: 'PriorArt.LanguageTensor.routed_run' depends on axioms: [propext, Quot.sound]
+info: LanguageTensor.lean:225:0: 'PriorArt.LanguageTensor.run_routed' depends on axioms: [propext, Quot.sound]
+info: LanguageTensor.lean:226:0: 'PriorArt.LanguageTensor.stores_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LanguageTensor.lean:227:0: 'PriorArt.LanguageTensor.hidden_trace_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LanguageTensor.lean:228:0: 'PriorArt.LanguageTensor.public_language_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [26/333] Replayed DirectedQuotient
+info: DirectedQuotient.lean:286:0: 'PriorArt.DirectedQuotient.ClassMap.connection_equivalence' does not depend on any axioms
+info: DirectedQuotient.lean:287:0: 'PriorArt.DirectedQuotient.Admissible.unique_inlet' does not depend on any axioms
+info: DirectedQuotient.lean:288:0: 'PriorArt.DirectedQuotient.Admissible.no_inlet_terminal' does not depend on any axioms
+info: DirectedQuotient.lean:289:0: 'PriorArt.DirectedQuotient.fromClasses' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DirectedQuotient.lean:290:0: 'PriorArt.DirectedQuotient.quotient_branchless_iff' depends on axioms: [propext, Quot.sound]
+info: DirectedQuotient.lean:291:0: 'PriorArt.DirectedQuotient.fromEquivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DirectedQuotient.lean:292:0: 'PriorArt.DirectedQuotient.quotient_connections_exact' depends on axioms: [propext, Quot.sound]
+info: DirectedQuotient.lean:293:0: 'PriorArt.DirectedQuotient.class_route_iff' does not depend on any axioms
+info: DirectedQuotient.lean:294:0: 'PriorArt.DirectedQuotient.class_expands_iff' does not depend on any axioms
+info: DirectedQuotient.lean:295:0: 'PriorArt.DirectedQuotient.class_execution_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DirectedQuotient.lean:296:0: 'PriorArt.DirectedQuotient.wire_roundtrip' does not depend on any axioms
+info: DirectedQuotient.lean:297:0: 'PriorArt.DirectedQuotient.bad_no_destination' does not depend on any axioms
+ℹ [27/333] Replayed ChungCompatibility
+info: ChungCompatibility.lean:716:0: 'PriorArt.ChungCompatibility.embedded_prefix' depends on axioms: [propext]
+info: ChungCompatibility.lean:717:0: 'PriorArt.ChungCompatibility.public_locations_distinct' does not depend on any axioms
+info: ChungCompatibility.lean:718:0: 'PriorArt.ChungCompatibility.allSinkExits' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ChungCompatibility.lean:719:0: 'PriorArt.ChungCompatibility.quotient_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ChungCompatibility.lean:721:0: 'PriorArt.ChungCompatibility.ordinary_tensor_iff' depends on axioms: [propext, Quot.sound]
+info: ChungCompatibility.lean:722:0: 'PriorArt.ChungCompatibility.ordinary_quotient_tagged' depends on axioms: [propext, Quot.sound]
+info: ChungCompatibility.lean:723:0: 'PriorArt.ChungCompatibility.ordinary_restricted_execution_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ChungCompatibility.lean:725:0: 'PriorArt.ChungCompatibility.embedded_is_gizmo' depends on axioms: [propext]
+info: ChungCompatibility.lean:727:0: 'PriorArt.ChungCompatibility.path_to_route' does not depend on any axioms
+info: ChungCompatibility.lean:728:0: 'PriorArt.ChungCompatibility.route_to_path' does not depend on any axioms
+info: ChungCompatibility.lean:729:0: 'PriorArt.ChungCompatibility.groups_to_expands' depends on axioms: [propext]
+info: ChungCompatibility.lean:730:0: 'PriorArt.ChungCompatibility.expands_to_groups' depends on axioms: [propext]
+info: ChungCompatibility.lean:731:0: 'PriorArt.ChungCompatibility.contracted_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ChungCompatibility.lean:732:0: 'PriorArt.ChungCompatibility.projected_execution_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ChungCompatibility.lean:734:0: 'PriorArt.ChungCompatibility.contraction_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [28/333] Replayed ChungSeparation
+info: ChungSeparation.lean:262:0: 'PriorArt.ChungSeparation.total_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ChungSeparation.lean:263:0: 'PriorArt.ChungSeparation.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [29/333] Replayed ChungTerminatingSeparation
+info: ChungTerminatingSeparation.lean:123:0: 'PriorArt.ChungTerminatingSeparation.terminating_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [30/333] Replayed GoalTerminalization
+info: GoalTerminalization.lean:234:0: 'PriorArt.GoalTerminalization.bounded_reach_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GoalTerminalization.lean:235:0: 'PriorArt.GoalTerminalization.terminal_trace_firstHit' depends on axioms: [propext]
+info: GoalTerminalization.lean:236:0: 'PriorArt.GoalTerminalization.class_destination_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GoalTerminalization.lean:237:0: 'PriorArt.GoalTerminalization.class_bounded_reach_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [31/333] Replayed BoundaryInsulation
+info: BoundaryInsulation.lean:152:0: 'PriorArt.BoundaryInsulation.insulated_ordinary_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [32/333] Replayed BoundaryWrapper
+info: BoundaryWrapper.lean:274:0: 'PriorArt.BoundaryWrapper.Regression.separation_removed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BoundaryWrapper.lean:275:0: 'PriorArt.BoundaryWrapper.Regression.old_witness_now_rejected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: BoundaryWrapper.lean:276:0: 'PriorArt.BoundaryWrapper.wrapper_language' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BoundaryWrapper.lean:277:0: 'PriorArt.BoundaryWrapper.wrapped_run' depends on axioms: [propext, Quot.sound]
+ℹ [33/333] Replayed SelectiveInsulation
+info: SelectiveInsulation.lean:99:0: 'PriorArt.SelectiveInsulation.selected_run' depends on axioms: [propext, Quot.sound]
+info: SelectiveInsulation.lean:100:0: 'PriorArt.SelectiveInsulation.selected_completion' depends on axioms: [propext, Quot.sound]
+info: SelectiveInsulation.lean:101:0: 'PriorArt.SelectiveInsulation.selected_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [34/333] Replayed SelectiveResidual
+info: SelectiveResidual.lean:114:0: 'PriorArt.SelectiveResidual.least_uniform_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SelectiveResidual.lean:115:0: 'PriorArt.SelectiveResidual.least_uniform_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SelectiveResidual.lean:187:0: 'PriorArt.SelectiveResidual.tagged_iff' depends on axioms: [propext, Quot.sound]
+info: SelectiveResidual.lean:188:0: 'PriorArt.SelectiveResidual.fixed_mask_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SelectiveResidual.lean:189:0: 'PriorArt.SelectiveResidual.uniform_iff_residual' does not depend on any axioms
+info: SelectiveResidual.lean:190:0: 'PriorArt.SelectiveResidual.uniform_mask_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [35/333] Replayed SelectiveOperational
+info: SelectiveOperational.lean:186:0: 'PriorArt.SelectiveOperational.selected_moved_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SelectiveOperational.lean:238:0: 'PriorArt.SelectiveOperational.actual_fixed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SelectiveOperational.lean:239:0: 'PriorArt.SelectiveOperational.actual_uniform_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SelectiveOperational.lean:242:0: 'PriorArt.SelectiveOperational.uniform_operational_mask_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [36/333] Replayed SelectiveHardness
+info: SelectiveHardness.lean:366:0: 'PriorArt.SelectiveHardness.block_iff' depends on axioms: [propext]
+info: SelectiveHardness.lean:367:0: 'PriorArt.SelectiveHardness.finish_terminal' depends on axioms: [propext]
+info: SelectiveHardness.lean:368:0: 'PriorArt.SelectiveHardness.sound_iff_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [37/333] Replayed SelectiveHardnessNetwork
+info: SelectiveHardnessNetwork.lean:214:0: 'PriorArt.SelectiveHardnessNetwork.operational_run' depends on axioms: [propext, Quot.sound]
+info: SelectiveHardnessNetwork.lean:215:0: 'PriorArt.SelectiveHardnessNetwork.literal_wrapper_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [38/333] Replayed OperationalQuotient
+info: OperationalQuotient.lean:210:0: 'PriorArt.OperationalQuotient.strict_legal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OperationalQuotient.lean:380:0: 'PriorArt.OperationalQuotient.uniform_decorated_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OperationalQuotient.lean:381:0: 'PriorArt.OperationalQuotient.fixed_decorated_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OperationalQuotient.lean:382:0: 'PriorArt.OperationalQuotient.quotient_fixed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OperationalQuotient.lean:383:0: 'PriorArt.OperationalQuotient.quotient_uniform_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OperationalQuotient.lean:386:0: 'PriorArt.OperationalQuotient.ordinary_iff_observed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OperationalQuotient.lean:387:0: 'PriorArt.OperationalQuotient.raw_path_run' depends on axioms: [propext, Quot.sound]
+info: OperationalQuotient.lean:388:0: 'PriorArt.OperationalQuotient.run_raw_path' depends on axioms: [propext, Quot.sound]
+ℹ [39/333] Replayed SelectiveQuotientHardness
+info: SelectiveQuotientHardness.lean:33:0: 'PriorArt.SelectiveQuotientHardness.quotient_iff_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [40/333] Replayed WordEndpoint
+info: WordEndpoint.lean:200:0: 'PriorArt.WordEndpoint.quotient_endpoint_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: WordEndpoint.lean:203:0: 'PriorArt.WordEndpoint.representative_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: WordEndpoint.lean:204:0: 'PriorArt.WordEndpoint.endpoint_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [41/333] Replayed LabelCutForward
+info: LabelCutForward.lean:300:0: 'PriorArt.LabelCutForward.safe_iff_label_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LabelCutForward.lean:301:0: 'PriorArt.LabelCutForward.compression_iff' does not depend on any axioms
+info: LabelCutForward.lean:389:0: 'PriorArt.LabelCutForward.bounded_bad_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [42/333] Replayed LabelCutNative
+info: LabelCutNative.lean:463:0: 'PriorArt.LabelCutNative.uniform_iff_target_colors' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LabelCutNative.lean:464:0: 'PriorArt.LabelCutNative.sound_iff_cut' depends on axioms: [propext, Quot.sound]
+info: LabelCutNative.lean:465:0: 'PriorArt.LabelCutNative.strict_words' depends on axioms: [propext, Quot.sound]
+info: LabelCutNative.lean:466:0: 'PriorArt.LabelCutNative.completes_in_two' depends on axioms: [propext]
+ℹ [43/333] Replayed LabelCutNetwork
+info: LabelCutNetwork.lean:253:0: 'PriorArt.LabelCutNetwork.uniform_quotient_iff_target_colors' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LabelCutNetwork.lean:254:0: 'PriorArt.LabelCutNetwork.operational_run' depends on axioms: [propext, Quot.sound]
+info: LabelCutNetwork.lean:255:0: 'PriorArt.LabelCutNetwork.literal_wrapper_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LabelCutNetwork.lean:256:0: 'PriorArt.LabelCutNetwork.quotient_iff_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [44/333] Replayed LabelCutGap
+info: LabelCutGap.lean:233:0: 'PriorArt.LabelCutGap.quotient_gap_realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LabelCutGap.lean:234:0: 'PriorArt.LabelCutGap.quotient_count_lower_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LabelCutGap.lean:235:0: 'PriorArt.LabelCutGap.empty_quotient_not_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LabelCutGap.lean:236:0: 'PriorArt.LabelCutGap.all_strict_languages_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LabelCutGap.lean:237:0: 'PriorArt.LabelCutGap.masks_realize_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LabelCutGap.lean:238:0: 'PriorArt.LabelCutGap.uniform_count_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LabelCutGap.lean:239:0: 'PriorArt.LabelCutGap.fixed_count_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LabelCutGap.lean:240:0: 'PriorArt.LabelCutGap.fixed_gap_family' depends on axioms: [propext, Quot.sound]
+info: LabelCutGap.lean:241:0: 'PriorArt.LabelCutGap.uniform_gap_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [45/333] Replayed LabelCutQuotient
+info: LabelCutQuotient.lean:92:0: 'PriorArt.LabelCutQuotient.all_graph_strict_languages_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LabelCutQuotient.lean:93:0: 'PriorArt.LabelCutQuotient.every_graph_call_two_visits' depends on axioms: [propext, Quot.sound]
+info: LabelCutQuotient.lean:96:0: 'PriorArt.LabelCutQuotient.bounded_quotient_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LabelCutQuotient.lean:97:0: 'PriorArt.LabelCutQuotient.quotient_iff_label_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [46/333] Replayed ExecutableLabelCut
+info: ExecutableLabelCut.lean:157:0: 'PriorArt.ExecutableLabelCut.safe_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ExecutableLabelCut.lean:298:0: 'PriorArt.ExecutableLabelCut.quotient_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ExecutableLabelCut.lean:358:0: [false, true, true, false]
+info: ExecutableLabelCut.lean:391:0: 'PriorArt.ExecutableLabelCut.Regression.repaired_ordinary_language' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [47/333] Replayed ResetTable
+info: ResetTable.lean:391:0: 'PriorArt.ResetTable.safe_quotient_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ResetTable.lean:392:0: 'PriorArt.ResetTable.network_reset_in_two' depends on axioms: [propext, Quot.sound]
+info: ResetTable.lean:393:0: 'PriorArt.ResetTable.hidden_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [48/333] Replayed ResetCut
+info: ResetCut.lean:501:0: 'PriorArt.ResetCut.safe_iff_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ResetCut.lean:502:0: 'PriorArt.ResetCut.quotient_iff_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ResetCut.lean:503:0: 'PriorArt.ResetCut.reset_every_call' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ResetCut.lean:504:0: 'PriorArt.ResetCut.quotient_budget_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ResetCut.lean:505:0: 'PriorArt.ResetCut.states_all' depends on axioms: [propext, Quot.sound]
+info: ResetCut.lean:506:0: 'PriorArt.ResetCut.states_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ResetCut.lean:507:0: 'PriorArt.ResetCut.states_length' depends on axioms: [propext]
+ℹ [49/333] Replayed ResetCompiler
+info: ResetCompiler.lean:165:0: 'PriorArt.ResetCompiler.levels_correct' depends on axioms: [propext, Quot.sound]
+info: ResetCompiler.lean:166:0: 'PriorArt.ResetCompiler.compileRow_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ResetCompiler.lean:167:0: 'PriorArt.ResetCompiler.compile_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ResetCompiler.lean:168:0: 'PriorArt.ResetCompiler.materialize_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ResetCompiler.lean:169:0: 'PriorArt.ResetCompiler.materialize_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ResetCompiler.lean:170:0: 'PriorArt.ResetCompiler.materialize_length' depends on axioms: [propext]
+ℹ [50/333] Replayed ResetExecutableBridge
+info: ResetExecutableBridge.lean:191:0: 'PriorArt.ResetExecutableBridge.compiler_checker_commutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ResetExecutableBridge.lean:192:0: 'PriorArt.ResetExecutableBridge.oneEdge_compiled' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [54/333] Replayed BipartiteRealization
+info: BipartiteRealization.lean:116:0: 'PriorArt.BipartiteRealization.quotient_realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [55/333] Replayed Certificate
+info: Certificate.lean:222:0: 'PriorArt.Certificate.check_complete' depends on axioms: [propext, Quot.sound]
+info: Certificate.lean:223:0: 'PriorArt.Certificate.check_sound' depends on axioms: [propext, Quot.sound]
+info: Certificate.lean:224:0: 'PriorArt.Certificate.document_sound' depends on axioms: [propext, Quot.sound]
+ℹ [56/333] Replayed CertificateExamples
+info: CertificateExamples.lean:71:0: 'PriorArt.Certificate.Examples.umc_checked' does not depend on any axioms
+info: CertificateExamples.lean:72:0: 'PriorArt.Certificate.Examples.bickford_checked' does not depend on any axioms
+info: CertificateExamples.lean:73:0: 'PriorArt.Certificate.Examples.pitt_checked' does not depend on any axioms
+info: CertificateExamples.lean:74:0: 'PriorArt.Certificate.Examples.ani_checked' does not depend on any axioms
+info: CertificateExamples.lean:75:0: 'PriorArt.Certificate.Examples.umc_contract' depends on axioms: [propext, Quot.sound]
+info: CertificateExamples.lean:76:0: 'PriorArt.Certificate.Examples.cut_rejected' does not depend on any axioms
+info: CertificateExamples.lean:77:0: 'PriorArt.Certificate.Examples.wrong_result_rejected' does not depend on any axioms
+ℹ [58/333] Replayed ReachableResidual
+info: ReachableResidual.lean:153:0: 'PriorArt.ReachableResidual.safe_confined_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ReachableResidual.lean:154:0: 'PriorArt.ReachableResidual.reachable_all_iff_uniform' does not depend on any axioms
+info: ReachableResidual.lean:155:0: 'PriorArt.ReachableResidual.forced_necessary' does not depend on any axioms
+info: ReachableResidual.lean:156:0: 'PriorArt.ReachableResidual.confined_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [59/333] Replayed InjectiveCalls
+info: InjectiveCalls.lean:82:0: 'PriorArt.InjectiveCalls.quotient_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [60/333] Replayed LocalMatching
+info: LocalMatching.lean:118:0: 'PriorArt.ShortCalls.Binary.matching_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LocalMatching.lean:119:0: 'PriorArt.ShortCalls.Binary.matching_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [65/333] Replayed LocalUniform
+info: LocalUniform.lean:80:0: 'PriorArt.ShortCalls.Calls.uniform_iff_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LocalUniform.lean:81:0: 'PriorArt.ShortCalls.Uniform.quotient_iff_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [66/333] Replayed OneBitGap
+info: OneBitGap.lean:124:0: 'PriorArt.OneBitGap.reset' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OneBitGap.lean:125:0: 'PriorArt.OneBitGap.one_bit_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [67/333] Replayed SharpBound
+info: SharpBound.lean:290:0: 'PriorArt.Sharp.sharp_quotient_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SharpBound.lean:291:0: 'PriorArt.Sharp.reduced_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SharpBound.lean:414:0: 'PriorArt.Sharp.small_quotient_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SharpBound.lean:415:0: 'PriorArt.Sharp.one_terminal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SharpBound.lean:416:0: 'PriorArt.Sharp.twice_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [68/333] Replayed SharpMachine
+info: SharpMachine.lean:312:0: 'PriorArt.Sharp.to_literal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SharpMachine.lean:313:0: 'PriorArt.Sharp.Machine.two_visits' depends on axioms: [propext, Quot.sound]
+ℹ [69/333] Replayed SharpLinear
+info: SharpLinear.lean:262:0: 'PriorArt.Sharp.Linear.exact_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SharpLinear.lean:263:0: 'PriorArt.Sharp.Linear.exact_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SharpLinear.lean:264:0: 'PriorArt.Sharp.Linear.one_terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SharpLinear.lean:265:0: 'PriorArt.Sharp.Linear.two_terminals' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SharpLinear.lean:266:0: 'PriorArt.Sharp.Linear.visits' depends on axioms: [propext, Quot.sound]
+info: SharpLinear.lean:298:0: 'PriorArt.Sharp.Linear.exact_literal_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [70/333] Replayed SharpQuadratic
+info: SharpQuadratic.lean:176:0: 'PriorArt.Sharp.Quadratic.exact_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SharpQuadratic.lean:177:0: 'PriorArt.Sharp.Quadratic.diverges' depends on axioms: [propext, Quot.sound]
+ℹ [71/333] Replayed TwoLetterCover
+info: TwoLetterCover.lean:105:0: 'PriorArt.TwoLetterCover.quotient_iff_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TwoLetterCover.lean:106:0: 'PriorArt.TwoLetterCover.zero_or_one' depends on axioms: [propext]
+ℹ [72/333] Replayed Progress
+info: Progress.lean:460:0: 'PriorArt.Progress.Examples.toggle_diverges' depends on axioms: [propext, Quot.sound]
+info: Progress.lean:461:0: 'PriorArt.Progress.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Progress.lean:462:0: 'PriorArt.Progress.completes_not_blocked' depends on axioms: [propext, Quot.sound]
+info: Progress.lean:463:0: 'PriorArt.Progress.completes_not_diverges' does not depend on any axioms
+info: Progress.lean:464:0: 'PriorArt.Progress.blocked_not_diverges' depends on axioms: [propext, Quot.sound]
+info: Progress.lean:465:0: 'PriorArt.Progress.lasso_diverges' depends on axioms: [propext, Quot.sound]
+info: Progress.lean:466:0: 'PriorArt.Progress.finite_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Progress.lean:467:0: 'PriorArt.Progress.bounded_lasso' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Progress.lean:468:0: 'PriorArt.Progress.finite_diverges_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Progress.lean:469:0: 'PriorArt.Progress.scan_valid' depends on axioms: [propext, Quot.sound]
+info: Progress.lean:470:0: 'PriorArt.Progress.scan_classifies' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Progress.lean:471:0: 'PriorArt.Progress.checkLoop_sound' depends on axioms: [propext, Quot.sound]
+info: Progress.lean:472:0: 'PriorArt.Progress.checkLoop_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Progress.lean:473:0: 'PriorArt.Progress.network_blocked_inlet' depends on axioms: [propext]
+info: Progress.lean:474:0: 'PriorArt.Progress.exposed_label' depends on axioms: [propext]
+ℹ [73/333] Replayed FiniteResidual
+info: FiniteResidual.lean:465:0: 'PriorArt.FiniteResidual.native_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FiniteResidual.lean:466:0: 'PriorArt.FiniteResidual.finite_component_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FiniteResidual.lean:467:0: 'PriorArt.FiniteResidual.quotient_accepts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FiniteResidual.lean:468:0: 'PriorArt.FiniteResidual.quotient_realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FiniteResidual.lean:469:0: 'PriorArt.FiniteResidual.finite_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FiniteResidual.lean:470:0: 'PriorArt.FiniteResidual.finite_realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FiniteResidual.lean:471:0: 'PriorArt.FiniteResidual.finite_residual_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FiniteResidual.lean:472:0: 'PriorArt.FiniteResidual.quotientMap_injective' depends on axioms: [propext, Quot.sound]
+info: FiniteResidual.lean:473:0: 'PriorArt.FiniteResidual.quotientMap_surjective' depends on axioms: [propext, Quot.sound]
+info: FiniteResidual.lean:474:0: 'PriorArt.FiniteResidual.finite_cover_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FiniteResidual.lean:475:0: 'PriorArt.FiniteResidual.history_cover_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FiniteResidual.lean:476:0: 'PriorArt.FiniteResidual.table_realizes' depends on axioms: [propext, Quot.sound]
+info: FiniteResidual.lean:477:0: 'PriorArt.FiniteResidual.toggle_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FiniteResidual.lean:478:0: 'PriorArt.FiniteResidual.toggle_not_one' depends on axioms: [propext, Quot.sound]
+ℹ [74/333] Replayed ExecutableHiding
+info: ExecutableHiding.lean:118:0: 'PriorArt.ExecutableHiding.public_residual_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ExecutableHiding.lean:119:0: 'PriorArt.ExecutableHiding.finite_cross_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ExecutableHiding.lean:120:0: 'PriorArt.ExecutableHiding.finite_hidden_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [76/333] Replayed Neighbor
+info: ../research/shared-toggle/fixed-neighbor/Neighbor.lean:127:0: 'FixedNeighbor.embedded_step' depends on axioms: [propext]
+info: ../research/shared-toggle/fixed-neighbor/Neighbor.lean:128:0: 'FixedNeighbor.first_exit_substitution' depends on axioms: [propext, Quot.sound]
+ℹ [79/333] Replayed Arcs.A00
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A00.lean:5:0: 'arc0' does not depend on any axioms
+ℹ [80/333] Replayed Arcs.A01
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A01.lean:5:0: 'arc1' does not depend on any axioms
+ℹ [81/333] Replayed Arcs.A02
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A02.lean:5:0: 'arc2' does not depend on any axioms
+ℹ [82/333] Replayed Arcs.A03
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A03.lean:5:0: 'arc3' does not depend on any axioms
+ℹ [83/333] Replayed Arcs.A04
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A04.lean:5:0: 'arc4' does not depend on any axioms
+ℹ [84/333] Replayed Arcs.A05
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A05.lean:5:0: 'arc5' does not depend on any axioms
+ℹ [85/333] Replayed Arcs.A06
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A06.lean:5:0: 'arc6' does not depend on any axioms
+ℹ [86/333] Replayed Arcs.A07
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A07.lean:5:0: 'arc7' does not depend on any axioms
+ℹ [87/333] Replayed Arcs.A08
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A08.lean:5:0: 'arc8' does not depend on any axioms
+ℹ [88/333] Replayed Arcs.A09
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A09.lean:5:0: 'arc9' does not depend on any axioms
+ℹ [89/333] Replayed Arcs.A10
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A10.lean:5:0: 'arc10' does not depend on any axioms
+ℹ [90/333] Replayed Arcs.A11
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A11.lean:5:0: 'arc11' does not depend on any axioms
+ℹ [91/333] Replayed Arcs.A12
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A12.lean:5:0: 'arc12' does not depend on any axioms
+ℹ [92/333] Replayed Arcs.A13
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A13.lean:5:0: 'arc13' does not depend on any axioms
+ℹ [93/333] Replayed Arcs.A14
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A14.lean:5:0: 'arc14' does not depend on any axioms
+ℹ [94/333] Replayed Arcs.A15
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A15.lean:5:0: 'arc15' does not depend on any axioms
+ℹ [95/333] Replayed Arcs.A16
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A16.lean:5:0: 'arc16' does not depend on any axioms
+ℹ [96/333] Replayed Arcs.A17
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A17.lean:5:0: 'arc17' does not depend on any axioms
+ℹ [97/333] Replayed Arcs.A18
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A18.lean:5:0: 'arc18' does not depend on any axioms
+ℹ [98/333] Replayed Arcs.A19
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A19.lean:5:0: 'arc19' does not depend on any axioms
+ℹ [99/333] Replayed Arcs.A20
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A20.lean:5:0: 'arc20' does not depend on any axioms
+ℹ [100/333] Replayed Arcs.A21
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A21.lean:5:0: 'arc21' does not depend on any axioms
+ℹ [101/333] Replayed Arcs.A22
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A22.lean:5:0: 'arc22' does not depend on any axioms
+ℹ [102/333] Replayed Arcs.A23
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A23.lean:5:0: 'arc23' does not depend on any axioms
+ℹ [103/333] Replayed Arcs.A24
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A24.lean:5:0: 'arc24' does not depend on any axioms
+ℹ [104/333] Replayed Arcs.A25
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A25.lean:5:0: 'arc25' does not depend on any axioms
+ℹ [105/333] Replayed Arcs.A26
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A26.lean:5:0: 'arc26' does not depend on any axioms
+ℹ [106/333] Replayed Arcs.A27
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A27.lean:5:0: 'arc27' does not depend on any axioms
+ℹ [107/333] Replayed Check
+info: ../research/shared-toggle/minsky-cell-lean/Check.lean:60:0: 'allArcs' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/minsky-cell-lean/Check.lean:88:0: 'cellContract' depends on axioms: [propext, Quot.sound]
+ℹ [108/333] Replayed Flag
+info: ../research/shared-toggle/universality/Flag.lean:90:0: 'Direct.flag_read' does not depend on any axioms
+info: ../research/shared-toggle/universality/Flag.lean:91:0: 'Direct.set_ok' does not depend on any axioms
+info: ../research/shared-toggle/universality/Flag.lean:92:0: 'Direct.ask_ok' does not depend on any axioms
+info: ../research/shared-toggle/universality/Flag.lean:93:0: 'Direct.set_trace' does not depend on any axioms
+info: ../research/shared-toggle/universality/Flag.lean:94:0: 'Direct.ask_trace' does not depend on any axioms
+ℹ [109/333] Replayed MinskyNeighbor
+info: ../research/shared-toggle/fixed-neighbor/MinskyNeighbor.lean:35:0: 'FixedNeighbor.minsky_inlet_inside' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/fixed-neighbor/MinskyNeighbor.lean:36:0: 'FixedNeighbor.minsky_cell_frame' depends on axioms: [propext, Quot.sound]
+ℹ [110/333] Replayed Signed
+info: ../research/shared-toggle/fixed-neighbor/Signed.lean:79:0: 'FixedNeighbor.signed_transaction' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/fixed-neighbor/Signed.lean:80:0: 'FixedNeighbor.signed_left_in_bounds' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/fixed-neighbor/Signed.lean:81:0: 'FixedNeighbor.signed_right_in_bounds' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/fixed-neighbor/Signed.lean:82:0: 'FixedNeighbor.signed_left_at_bound' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/fixed-neighbor/Signed.lean:83:0: 'FixedNeighbor.signed_right_at_bound' depends on axioms: [propext, Quot.sound]
+ℹ [111/333] Replayed Replay
+info: ../research/shared-toggle/signed-prefix/Replay.lean:133:0: 'FixedNeighbor.SignedReplay.signed_source_step' depends on axioms: [propext, Quot.sound]
+ℹ [112/333] Replayed Prefix
+info: ../research/shared-toggle/signed-prefix/Prefix.lean:92:0: 'FixedNeighbor.SignedReplay.replay_prefix' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/signed-prefix/Prefix.lean:93:0: 'FixedNeighbor.SignedReplay.replay_to_terminal' depends on axioms: [propext, Quot.sound]
+ℹ [113/333] Replayed Dispatch
+info: ../research/shared-toggle/universality/Dispatch.lean:225:0: 'Direct.call_exact' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Dispatch.lean:226:0: 'Direct.call_bound' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Dispatch.lean:227:0: 'Direct.call' depends on axioms: [propext, Quot.sound]
+ℹ [116/333] Replayed BinaryTape
+info: ../research/shared-toggle/universality/BinaryTape.lean:264:0: 'Cocke.Ordinary.matches_encode' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/BinaryTape.lean:265:0: 'Cocke.Ordinary.Matches.step' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/BinaryTape.lean:266:0: 'Cocke.Ordinary.trace_iff' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/BinaryTape.lean:267:0: 'Cocke.Ordinary.halt_iff' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/BinaryTape.lean:268:0: 'Cocke.Ordinary.encode_unique' depends on axioms: [propext, Quot.sound]
+ℹ [117/333] Replayed Design
+info: ../research/shared-toggle/universality/Design.lean:124:0: 'Direct.instruction_exact' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Design.lean:125:0: 'Direct.cost' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Design.lean:126:0: 'Direct.transaction' depends on axioms: [propext, Quot.sound]
+ℹ [118/333] Replayed Capacity
+info: ../research/shared-toggle/signed-prefix/Capacity.lean:73:0: 'FixedNeighbor.SignedReplay.some_capacity' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/signed-prefix/Capacity.lean:74:0: 'FixedNeighbor.SignedReplay.finite_prefix_with_inscription' depends on axioms: [propext, Quot.sound]
+ℹ [119/333] Replayed Transfer
+info: ../research/shared-toggle/universality/Transfer.lean:118:0: 'FixedNeighbor.SignedReplay.readSymbol_initial' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Transfer.lean:119:0: 'FixedNeighbor.SignedReplay.halt_write' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Transfer.lean:120:0: 'FixedNeighbor.SignedReplay.readTape_after_prefix' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Transfer.lean:121:0: 'FixedNeighbor.SignedReplay.halt_transfer' depends on axioms: [propext, Quot.sound]
+ℹ [120/333] Replayed Reflection
+info: ../research/shared-toggle/universality/Reflection.lean:100:0: 'FixedNeighbor.SignedReplay.reflect_halt' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Reflection.lean:101:0: 'FixedNeighbor.SignedReplay.board_halt_iff' depends on axioms: [propext, Quot.sound]
+ℹ [121/333] Replayed Direct
+info: ../research/shared-toggle/universality/Direct.lean:144:0: 'Direct.stop' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Direct.lean:145:0: 'Direct.reflect' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Direct.lean:146:0: 'Direct.universal' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Direct.lean:147:0: 'Direct.divergence' depends on axioms: [propext, Quot.sound]
+ℹ [122/333] Replayed Unbounded
+info: ../research/shared-toggle/universality/Unbounded.lean:212:0: 'FixedNeighbor.SignedReplay.unbounded_transaction' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Unbounded.lean:213:0: 'FixedNeighbor.SignedReplay.unbounded_prefix' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Unbounded.lean:214:0: 'FixedNeighbor.SignedReplay.unbounded_halt' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Unbounded.lean:215:0: 'FixedNeighbor.SignedReplay.unbounded_reflect' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Unbounded.lean:216:0: 'FixedNeighbor.SignedReplay.unbounded_tape' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Unbounded.lean:217:0: 'FixedNeighbor.SignedReplay.source_nonhalting_iff_arbitrarily_long_traces' depends on axioms: [propext, Quot.sound]
+ℹ [124/333] Replayed Book
+info: ../research/shared-toggle/universality/Book.lean:145:0: 'Seven.code_injective' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Book.lean:146:0: 'Seven.locate' depends on axioms: [propext, Quot.sound]
+ℹ [125/333] Replayed Select
+info: ../research/shared-toggle/universality/Select.lean:133:0: 'Seven.select' depends on axioms: [propext, Quot.sound]
+ℹ [126/333] Replayed Copy
+info: ../research/shared-toggle/universality/Copy.lean:211:0: 'Seven.sweep' depends on axioms: [propext]
+info: ../research/shared-toggle/universality/Copy.lean:212:0: 'Seven.copy' depends on axioms: [propext]
+ℹ [127/333] Replayed Sound
+info: ../research/shared-toggle/universality/Sound.lean:232:0: 'Seven.tape_inside' depends on axioms: [propext]
+info: ../research/shared-toggle/universality/Sound.lean:233:0: 'Seven.tape_outside' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Sound.lean:234:0: 'Seven.wordImage_finite' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Sound.lean:235:0: 'Seven.cfg_halt' depends on axioms: [propext]
+info: ../research/shared-toggle/universality/Sound.lean:236:0: 'Seven.Path.sound' depends on axioms: [propext, Quot.sound]
+ℹ [128/333] Replayed Interpret
+info: ../research/shared-toggle/universality/Interpret.lean:102:0: '_private.Interpret.0.Seven.pass_second' depends on axioms: [propext]
+info: ../research/shared-toggle/universality/Interpret.lean:103:0: 'Seven.pair_path' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Interpret.lean:104:0: 'Seven.interpret' depends on axioms: [propext, Quot.sound]
+ℹ [129/333] Replayed Drain
+info: ../research/shared-toggle/universality/Drain.lean:96:0: 'Cocke.drain' depends on axioms: [propext]
+info: ../research/shared-toggle/universality/Drain.lean:97:0: 'Cocke.drain_head' depends on axioms: [propext]
+info: ../research/shared-toggle/universality/Drain.lean:98:0: 'Cocke.drain_shift' depends on axioms: [propext]
+ℹ [130/333] Replayed Decode
+info: ../research/shared-toggle/universality/Decode.lean:109:0: 'Cocke.macro_halt' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Decode.lean:110:0: 'Cocke.decode_payload' depends on axioms: [propext]
+info: ../research/shared-toggle/universality/Decode.lean:111:0: 'Cocke.decode_iff' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Decode.lean:112:0: 'Cocke.payload_stable' depends on axioms: [propext, Quot.sound]
+ℹ [131/333] Replayed Read
+info: ../research/shared-toggle/universality/Read.lean:175:0: 'Seven.recover_ok' depends on axioms: [propext, Quot.sound]
+ℹ [132/333] Replayed CockeMachine
+info: ../research/shared-toggle/universality/CockeMachine.lean:199:0: 'Cocke.macro_step' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/CockeMachine.lean:200:0: 'Cocke.macro_trace' depends on axioms: [propext, Quot.sound]
+ℹ [133/333] Replayed Finish
+info: ../research/shared-toggle/universality/Finish.lean:93:0: 'Seven.finish' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Finish.lean:94:0: 'Seven.run_to_answer' depends on axioms: [propext, Quot.sound]
+ℹ [134/333] Replayed Exact
+info: ../research/shared-toggle/universality/Exact.lean:88:0: 'FixedNeighbor.SignedReplay.exact_tape' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Exact.lean:89:0: 'FixedNeighbor.SignedReplay.stable_tape' depends on axioms: [propext, Quot.sound]
+ℹ [135/333] Replayed Universality
+info: ../research/shared-toggle/universality/Universality.lean:120:0: 'FixedNeighbor.SignedReplay.BoardResult.extend' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Universality.lean:121:0: 'FixedNeighbor.SignedReplay.boards_agree' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Universality.lean:122:0: 'FixedNeighbor.SignedReplay.main_theorem' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Universality.lean:123:0: 'FixedNeighbor.SignedReplay.reuse_encoding' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Universality.lean:124:0: 'FixedNeighbor.SignedReplay.same_interpreter' depends on axioms: [propext, Quot.sound]
+ℹ [136/333] Replayed Origin
+info: ../research/shared-toggle/universality/Origin.lean:110:0: 'Seven.shift_cancel' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Origin.lean:111:0: 'Seven.shift_result' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Origin.lean:112:0: 'Seven.unshift_result' depends on axioms: [propext, Quot.sound]
+ℹ [137/333] Replayed Window
+info: ../research/shared-toggle/universality/Window.lean:62:0: 'Seven.sample_tape' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Window.lean:63:0: 'Seven.board_contains' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Window.lean:64:0: 'Seven.sample_board' depends on axioms: [propext, Quot.sound]
+ℹ [138/333] Replayed ExactMinsky
+info: ../research/shared-toggle/universality/ExactMinsky.lean:128:0: 'Seven.same_inlet' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/ExactMinsky.lean:129:0: 'Seven.reflect_program' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/ExactMinsky.lean:130:0: 'Seven.writes_answer' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/ExactMinsky.lean:131:0: 'Seven.reads_answer' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/ExactMinsky.lean:132:0: 'Seven.output_at' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/ExactMinsky.lean:133:0: 'Seven.table_domain' depends on axioms: [propext, Quot.sound]
+ℹ [139/333] Replayed Line
+info: ../research/shared-toggle/universality/Line.lean:88:0: 'Seven.fixed_start' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Line.lean:89:0: 'Seven.simulate' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Line.lean:90:0: 'Seven.reflect' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Line.lean:91:0: 'Seven.halting' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Line.lean:92:0: 'Seven.divergence' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Line.lean:93:0: 'Seven.window' depends on axioms: [propext, Quot.sound]
+ℹ [140/333] Replayed Codes
+info: ../research/shared-toggle/universality/Codes.lean:62:0: 'Seven.code_state' depends on axioms: [propext, Quot.sound]
+ℹ [141/333] Replayed UniversalRead
+info: ../research/shared-toggle/universality/UniversalRead.lean:66:0: 'Seven.readUniversal_ok' depends on axioms: [propext, Quot.sound]
+ℹ [142/333] Replayed Full
+info: ../research/shared-toggle/universality/Full.lean:151:0: 'Seven.canonical' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Full.lean:152:0: 'Seven.universal' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Full.lean:153:0: 'Seven.finite_universal' depends on axioms: [propext, Quot.sound]
+ℹ [143/333] Replayed Footprint
+info: ../research/shared-toggle/universality/Footprint.lean:162:0: 'Direct.wire_live' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Footprint.lean:163:0: 'Direct.live_steps' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Footprint.lean:164:0: 'Direct.siteAt_valid' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Footprint.lean:165:0: 'Direct.siteAt_inj' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Footprint.lean:166:0: 'Direct.footprint' depends on axioms: [propext, Quot.sound]
+ℹ [144/333] Replayed UMCObservable
+info: UMCObservable.lean:344:0: 'PriorArt.UMCObservable.UniversalLine.native_observation' depends on axioms: [propext]
+info: UMCObservable.lean:345:0: 'PriorArt.UMCObservable.UniversalLine.table_observation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: UMCObservable.lean:346:0: 'PriorArt.UMCObservable.UniversalLine.memory_extension' depends on axioms: [propext, Quot.sound]
+info: UMCObservable.lean:347:0: 'PriorArt.UMCObservable.UniversalLine.arbitrary_program' depends on axioms: [propext, Quot.sound]
+info: UMCObservable.lean:354:0: 'PriorArt.UMCObservable.UniversalLine.exportSimulation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: UMCObservable.lean:355:0: 'PriorArt.UMCObservable.UniversalLine.refinement' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: UMCObservable.lean:356:0: 'PriorArt.UMCObservable.UniversalLine.exact_observation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: UMCObservable.lean:527:0: 'PriorArt.UMCObservable.FiniteLine.read_clip' depends on axioms: [propext, Quot.sound]
+info: UMCObservable.lean:528:0: 'PriorArt.UMCObservable.FiniteLine.overflow_route' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: UMCObservable.lean:529:0: 'PriorArt.UMCObservable.FiniteLine.refinement' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: UMCObservable.lean:530:0: 'PriorArt.UMCObservable.FiniteLine.exact_observation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: UMCObservable.lean:538:0: 'PriorArt.UMCObservable.FiniteLine.exportSimulation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: UMCObservable.lean:539:0: 'PriorArt.UMCObservable.FiniteLine.distinct_sinks' depends on axioms: [propext]
+info: UMCObservable.lean:839:0: 'PriorArt.UMCObservable.RadiusFamily.wire_embed' depends on axioms: [propext, Quot.sound]
+info: UMCObservable.lean:840:0: 'PriorArt.UMCObservable.RadiusFamily.embed_initialized' depends on axioms: [propext, Quot.sound]
+info: UMCObservable.lean:841:0: 'PriorArt.UMCObservable.RadiusFamily.embed_step' depends on axioms: [propext, Quot.sound]
+info: UMCObservable.lean:842:0: 'PriorArt.UMCObservable.RadiusFamily.widening' depends on axioms: [propext, Quot.sound]
+info: UMCObservable.lean:843:0: 'PriorArt.UMCObservable.RadiusFamily.literal_extension' depends on axioms: [propext, Quot.sound]
+info: UMCObservable.lean:845:0: 'PriorArt.UMCObservable.RadiusFamily.fits_of_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: UMCObservable.lean:846:0: 'PriorArt.UMCObservable.RadiusFamily.crop_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: UMCObservable.lean:847:0: 'PriorArt.UMCObservable.RadiusFamily.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: UMCObservable.lean:848:0: 'PriorArt.UMCObservable.RadiusFamily.every_finite_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: UMCObservable.lean:935:0: 'PriorArt.UMCObservable.DirectCompiler.unary_trace' depends on axioms: [propext, Quot.sound]
+info: UMCObservable.lean:936:0: 'PriorArt.UMCObservable.DirectCompiler.unary_run' depends on axioms: [propext, Quot.sound]
+info: UMCObservable.lean:937:0: 'PriorArt.UMCObservable.DirectCompiler.universal_run' depends on axioms: [propext, Quot.sound]
+info: UMCObservable.lean:940:0: 'PriorArt.UMCObservable.raw_run_iff' depends on axioms: [propext]
+info: UMCObservable.lean:941:0: 'PriorArt.UMCObservable.erase_run' depends on axioms: [propext]
+info: UMCObservable.lean:942:0: 'PriorArt.UMCObservable.lift_run' depends on axioms: [propext]
+info: UMCObservable.lean:943:0: 'PriorArt.UMCObservable.within_first_exit' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [145/333] Replayed DirectObservable
+info: DirectObservable.lean:369:0: 'PriorArt.DirectObservable.reconnect_wire' depends on axioms: [propext, Quot.sound]
+info: DirectObservable.lean:370:0: 'PriorArt.DirectObservable.restore_path' depends on axioms: [propext, Quot.sound]
+info: DirectObservable.lean:371:0: 'PriorArt.DirectObservable.instruction_square' depends on axioms: [propext, Quot.sound]
+info: DirectObservable.lean:372:0: 'PriorArt.DirectObservable.square_first_exit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DirectObservable.lean:373:0: 'PriorArt.DirectObservable.refinement' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DirectObservable.lean:374:0: 'PriorArt.DirectObservable.exact_observation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DirectObservable.lean:438:0: 'PriorArt.DirectObservable.square_erase' depends on axioms: [propext]
+info: DirectObservable.lean:439:0: 'PriorArt.DirectObservable.native_observation' depends on axioms: [propext, Quot.sound]
+info: DirectObservable.lean:440:0: 'PriorArt.DirectObservable.original_universality' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DirectObservable.lean:441:0: 'PriorArt.DirectObservable.unary_observation' depends on axioms: [propext, Quot.sound]
+ℹ [146/333] Replayed BickfordExample
+info: BickfordExample.lean:121:0: 'PriorArt.BickfordExample.unaryOne' depends on axioms: [propext, Quot.sound]
+info: BickfordExample.lean:122:0: 'PriorArt.BickfordExample.noExtraStep' depends on axioms: [propext, Quot.sound]
+info: BickfordExample.lean:123:0: 'PriorArt.BickfordExample.narrowCapacity' depends on axioms: [propext, Quot.sound]
+info: BickfordExample.lean:124:0: 'PriorArt.BickfordExample.Flat.checked' depends on axioms: [propext, Quot.sound]
+info: BickfordExample.lean:125:0: 'PriorArt.BickfordExample.Flat.allSix' depends on axioms: [propext, Quot.sound]
+info: BickfordExample.lean:126:0: 'PriorArt.BickfordExample.Flat.cutRejected' depends on axioms: [propext, Quot.sound]
+ℹ [147/333] Replayed ResourceComparison
+info: ResourceComparison.lean:214:0: 'PriorArt.ResourceComparison.countRun_erases' depends on axioms: [propext, Quot.sound]
+info: ResourceComparison.lean:215:0: 'PriorArt.ResourceComparison.native_counts' depends on axioms: [propext, Quot.sound]
+info: ResourceComparison.lean:216:0: 'PriorArt.ResourceComparison.pair_context_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ResourceComparison.lean:217:0: 'PriorArt.ResourceComparison.substituted_sites' depends on axioms: [propext, Quot.sound]
+info: ResourceComparison.lean:218:0: 'PriorArt.ResourceComparison.footprint_comparison' depends on axioms: [propext, Quot.sound]
+info: ResourceComparison.lean:219:0: 'PriorArt.ResourceComparison.Flat.expand_count' depends on axioms: [propext, Quot.sound]
+info: ResourceComparison.lean:220:0: 'PriorArt.ResourceComparison.Flat.translated_site_count' depends on axioms: [propext, Quot.sound]
+info: ResourceComparison.lean:221:0: 'PriorArt.ResourceComparison.Flat.translated_checked' depends on axioms: [propext, Quot.sound]
+info: ResourceComparison.lean:222:0: 'PriorArt.ResourceComparison.Flat.translated_allSix' depends on axioms: [propext, Quot.sound]
+info: ResourceComparison.lean:223:0: 'PriorArt.ResourceComparison.Flat.translated_cut_rejected' depends on axioms: [propext, Quot.sound]
+info: ResourceComparison.lean:224:0: 'PriorArt.ResourceComparison.Flat.nativeBoard_checked' depends on axioms: [propext, Quot.sound]
+info: ResourceComparison.lean:225:0: 'PriorArt.ResourceComparison.Flat.boardCounts' depends on axioms: [propext, Quot.sound]
+info: ResourceComparison.lean:226:0: 'PriorArt.ResourceComparison.Flat.translatedBoard_checked' depends on axioms: [propext, Quot.sound]
+info: ResourceComparison.lean:227:0: 'PriorArt.ResourceComparison.Flat.translatedBoard_contract' depends on axioms: [propext, Quot.sound]
+info: ResourceComparison.lean:228:0: 'PriorArt.ResourceComparison.literal_unary_comparison' does not depend on any axioms
+ℹ [148/333] Replayed ResourceBounds
+info: ResourceBounds.lean:317:0: 'PriorArt.ResourceBounds.desired_agrees' depends on axioms: [propext]
+info: ResourceBounds.lean:318:0: 'PriorArt.ResourceBounds.bick_local_exact' depends on axioms: [propext, Quot.sound]
+info: ResourceBounds.lean:319:0: 'PriorArt.ResourceBounds.umc_cost_exact' depends on axioms: [propext]
+info: ResourceBounds.lean:320:0: 'PriorArt.ResourceBounds.umc_local_exact' depends on axioms: [propext, Quot.sound]
+info: ResourceBounds.lean:321:0: 'PriorArt.ResourceBounds.halt_costs' depends on axioms: [propext, Quot.sound]
+info: ResourceBounds.lean:322:0: 'PriorArt.ResourceBounds.changed_all_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ResourceBounds.lean:323:0: 'PriorArt.ResourceBounds.unchanged_all_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ResourceBounds.lean:324:0: 'PriorArt.ResourceBounds.unchanged_all_weak' depends on axioms: [propext, Quot.sound]
+info: ResourceBounds.lean:325:0: 'PriorArt.ResourceBounds.changed_counterexamples' does not depend on any axioms
+info: ResourceBounds.lean:326:0: 'PriorArt.ResourceBounds.unchanged_counterexamples' does not depend on any axioms
+info: ResourceBounds.lean:327:0: 'PriorArt.ResourceBounds.double_counterexamples' does not depend on any axioms
+info: ResourceBounds.lean:328:0: 'PriorArt.ResourceBounds.bick_path_formula' depends on axioms: [propext, Quot.sound]
+info: ResourceBounds.lean:329:0: 'PriorArt.ResourceBounds.direct_path_formula' depends on axioms: [propext, Quot.sound]
+info: ResourceBounds.lean:330:0: 'PriorArt.ResourceBounds.path_comparison' depends on axioms: [propext, Quot.sound]
+info: ResourceBounds.lean:331:0: 'PriorArt.ResourceBounds.unchanged_mixed_every' depends on axioms: [propext, Quot.sound]
+info: ResourceBounds.lean:332:0: 'PriorArt.ResourceBounds.changed_mixed_every' depends on axioms: [propext, Quot.sound]
+info: ResourceBounds.lean:333:0: 'PriorArt.ResourceBounds.changed_witness' depends on axioms: [propext, Quot.sound]
+info: ResourceBounds.lean:334:0: 'PriorArt.ResourceBounds.unchanged_witness' depends on axioms: [propext, Quot.sound]
+ℹ [149/333] Replayed CompareSources
+info: CompareSources.lean:269:0: 'PriorArt.CompareSources.two_carriers_same_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CompareSources.lean:270:0: 'PriorArt.CompareSources.prefix_native' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CompareSources.lean:271:0: 'PriorArt.CompareSources.board_prefix_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CompareSources.lean:272:0: 'PriorArt.CompareSources.step_commutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CompareSources.lean:273:0: 'PriorArt.CompareSources.prefix_commutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CompareSources.lean:274:0: 'PriorArt.CompareSources.extend_write' depends on axioms: [propext, Quot.sound]
+info: CompareSources.lean:275:0: 'PriorArt.CompareSources.left_commutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CompareSources.lean:276:0: 'PriorArt.CompareSources.right_commutes' depends on axioms: [propext, Quot.sound]
+info: CompareSources.lean:277:0: 'PriorArt.CompareSources.halt_tape' depends on axioms: [propext, Quot.sound]
+ℹ [150/333] Replayed BickfordExtension
+info: BickfordExtension.lean:366:0: 'PriorArt.BickfordExtension.extend_overwrite' depends on axioms: [propext, Quot.sound]
+info: BickfordExtension.lean:367:0: 'PriorArt.BickfordExtension.widen_neighbor' depends on axioms: [propext, Quot.sound]
+info: BickfordExtension.lean:368:0: 'PriorArt.BickfordExtension.widen_compile' depends on axioms: [propext, Quot.sound]
+info: BickfordExtension.lean:369:0: 'PriorArt.BickfordExtension.widen_related' depends on axioms: [propext]
+info: BickfordExtension.lean:370:0: 'PriorArt.BickfordExtension.widen_advance' depends on axioms: [propext, Quot.sound]
+info: BickfordExtension.lean:371:0: 'PriorArt.BickfordExtension.widen_primitive_prefix' depends on axioms: [propext, Quot.sound]
+info: BickfordExtension.lean:372:0: 'PriorArt.BickfordExtension.widen_initialized_prefix' depends on axioms: [propext, Quot.sound]
+info: BickfordExtension.lean:373:0: 'PriorArt.BickfordExtension.crop_view' depends on axioms: [propext, Quot.sound]
+info: BickfordExtension.lean:374:0: 'PriorArt.BickfordExtension.transition_fits' depends on axioms: [propext]
+info: BickfordExtension.lean:375:0: 'PriorArt.BickfordExtension.crop_step' depends on axioms: [propext, Quot.sound]
+info: BickfordExtension.lean:376:0: 'PriorArt.BickfordExtension.crop_prefix' depends on axioms: [propext, Quot.sound]
+info: BickfordExtension.lean:377:0: 'PriorArt.BickfordExtension.every_finite_shared' depends on axioms: [propext, Quot.sound]
+ℹ [151/333] Replayed BickfordMemoryFamily
+info: BickfordMemoryFamily.lean:174:0: 'PriorArt.BickfordMemoryFamily.widening' depends on axioms: [propext, Quot.sound]
+info: BickfordMemoryFamily.lean:175:0: 'PriorArt.BickfordMemoryFamily.literal_extension' depends on axioms: [propext, Quot.sound]
+info: BickfordMemoryFamily.lean:176:0: 'PriorArt.BickfordMemoryFamily.configuration_step' depends on axioms: [propext, Quot.sound]
+info: BickfordMemoryFamily.lean:177:0: 'PriorArt.BickfordMemoryFamily.cropped_step' depends on axioms: [propext, Quot.sound]
+info: BickfordMemoryFamily.lean:178:0: 'PriorArt.BickfordMemoryFamily.crop_view_supported' depends on axioms: [propext, Quot.sound]
+info: BickfordMemoryFamily.lean:179:0: 'PriorArt.BickfordMemoryFamily.family' depends on axioms: [propext, Quot.sound]
+info: BickfordMemoryFamily.lean:180:0: 'PriorArt.BickfordMemoryFamily.every_finite_prefix' depends on axioms: [propext, Quot.sound]
+ℹ [152/333] Replayed PittMemoryFamily
+info: PittMemoryFamily.lean:373:0: 'PriorArt.PittMemoryFamily.ofInput' depends on axioms: [propext]
+info: PittMemoryFamily.lean:374:0: 'PriorArt.PittMemoryFamily.native_at' depends on axioms: [propext]
+info: PittMemoryFamily.lean:375:0: 'PriorArt.PittMemoryFamily.tail_blank' depends on axioms: [propext, Quot.sound]
+info: PittMemoryFamily.lean:376:0: 'PriorArt.PittMemoryFamily.local_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PittMemoryFamily.lean:377:0: 'PriorArt.PittMemoryFamily.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PittMemoryFamily.lean:378:0: 'PriorArt.PittMemoryFamily.finite_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PittMemoryFamily.lean:379:0: 'PriorArt.PittMemoryFamily.exact_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PittMemoryFamily.lean:380:0: 'PriorArt.PittMemoryFamily.scan_found_extend' depends on axioms: [propext, Quot.sound]
+info: PittMemoryFamily.lean:381:0: 'PriorArt.PittMemoryFamily.actionBus_found_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PittMemoryFamily.lean:382:0: 'PriorArt.PittMemoryFamily.phase_commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PittMemoryFamily.lean:383:0: 'PriorArt.PittMemoryFamily.literal_phase_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [153/333] Replayed HierarchicalReceipt
+info: HierarchicalReceipt.lean:225:0: 'PriorArt.HierarchicalReceipt.scoped_replay_result' depends on axioms: [propext]
+info: HierarchicalReceipt.lean:226:0: 'PriorArt.HierarchicalReceipt.scoped_prefix' depends on axioms: [propext]
+info: HierarchicalReceipt.lean:227:0: 'PriorArt.HierarchicalReceipt.scoped_first' depends on axioms: [propext, Quot.sound]
+info: HierarchicalReceipt.lean:228:0: 'PriorArt.HierarchicalReceipt.eventStep_project' depends on axioms: [propext]
+info: HierarchicalReceipt.lean:229:0: 'PriorArt.HierarchicalReceipt.checkEvent_sound' depends on axioms: [propext]
+info: HierarchicalReceipt.lean:230:0: 'PriorArt.HierarchicalReceipt.expand_exact' depends on axioms: [propext]
+info: HierarchicalReceipt.lean:231:0: 'PriorArt.HierarchicalReceipt.replay_sound' depends on axioms: [propext]
+info: HierarchicalReceipt.lean:232:0: 'PriorArt.HierarchicalReceipt.first_sound' depends on axioms: [propext, Quot.sound]
+ℹ [154/333] Replayed ScopedHierarchy
+info: ScopedHierarchy.lean:196:0: 'PriorArt.ScopedHierarchy.valid_ownership' depends on axioms: [propext, Quot.sound]
+info: ScopedHierarchy.lean:197:0: 'PriorArt.ScopedHierarchy.path_subset' depends on axioms: [propext]
+info: ScopedHierarchy.lean:198:0: 'PriorArt.ScopedHierarchy.checkTree_sound' depends on axioms: [propext, Quot.sound]
+info: ScopedHierarchy.lean:199:0: 'PriorArt.ScopedHierarchy.document_sound' depends on axioms: [propext, Quot.sound]
+ℹ [155/333] Replayed TypedElaboration
+info: TypedElaboration.lean:259:0: 'PriorArt.TypedElaboration.flatten_event' depends on axioms: [propext, Quot.sound]
+info: TypedElaboration.lean:260:0: 'PriorArt.TypedElaboration.flatten_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TypedElaboration.lean:261:0: 'PriorArt.TypedElaboration.hierarchy_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TypedElaboration.lean:262:0: 'PriorArt.TypedElaboration.flatten_sound' depends on axioms: [propext, Quot.sound]
+info: TypedElaboration.lean:263:0: 'PriorArt.TypedElaboration.blueprint_first' depends on axioms: [propext, Quot.sound]
+ℹ [156/333] Replayed FlatImport
+info: FlatImport.lean:276:0: 'PriorArt.FlatImport.combineExpose' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FlatImport.lean:277:0: 'PriorArt.FlatImport.balancedExpose' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FlatImport.lean:278:0: 'PriorArt.FlatImport.imported_wire' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FlatImport.lean:279:0: 'PriorArt.FlatImport.flatten_import' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FlatImport.lean:280:0: 'PriorArt.FlatImport.importCircuit_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [157/333] Replayed Relay
+info: ../research/shared-toggle/universality/Relay.lean:185:0: 'MarbleRelay.alternates' does not depend on any axioms
+info: ../research/shared-toggle/universality/Relay.lean:186:0: 'MarbleRelay.check' does not depend on any axioms
+info: ../research/shared-toggle/universality/Relay.lean:187:0: 'MarbleRelay.sound' does not depend on any axioms
+info: ../research/shared-toggle/universality/Relay.lean:188:0: 'MarbleRelay.relay' does not depend on any axioms
+ℹ [158/333] Replayed OneBarrel
+info: ../research/shared-toggle/universality/OneBarrel.lean:350:0: 'MarbleRelay.OneBarrel.direction' does not depend on any axioms
+info: ../research/shared-toggle/universality/OneBarrel.lean:351:0: 'MarbleRelay.OneBarrel.recover' does not depend on any axioms
+info: ../research/shared-toggle/universality/OneBarrel.lean:352:0: 'MarbleRelay.OneBarrel.sound' does not depend on any axioms
+info: ../research/shared-toggle/universality/OneBarrel.lean:353:0: 'MarbleRelay.OneBarrel.check' does not depend on any axioms
+info: ../research/shared-toggle/universality/OneBarrel.lean:354:0: 'MarbleRelay.OneBarrel.meetings' does not depend on any axioms
+info: ../research/shared-toggle/universality/OneBarrel.lean:355:0: 'MarbleRelay.OneBarrel.relay' does not depend on any axioms
+info: ../research/shared-toggle/universality/OneBarrel.lean:356:0: 'MarbleRelay.OneBarrel.reuse_cost' does not depend on any axioms
+ℹ [159/333] Replayed Passage
+info: ../research/shared-toggle/universality/Passage.lean:107:0: 'FixedNeighbor.SignedReplay.Passage.project' depends on axioms: [propext]
+info: ../research/shared-toggle/universality/Passage.lean:108:0: 'FixedNeighbor.SignedReplay.Passage.board_iff' depends on axioms: [propext, Quot.sound]
+ℹ [160/333] Replayed OneBarrelNetwork
+info: ../research/shared-toggle/universality/OneBarrelNetwork.lean:223:0: 'MarbleRelay.OneBarrel.agreement' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/OneBarrelNetwork.lean:224:0: 'MarbleRelay.OneBarrel.lift' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/OneBarrelNetwork.lean:225:0: 'MarbleRelay.OneBarrel.direct_divergence' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/OneBarrelNetwork.lean:226:0: 'MarbleRelay.OneBarrel.idle_step' does not depend on any axioms
+info: ../research/shared-toggle/universality/OneBarrelNetwork.lean:227:0: 'MarbleRelay.OneBarrel.home_after_two' does not depend on any axioms
+info: ../research/shared-toggle/universality/OneBarrelNetwork.lean:228:0: 'MarbleRelay.OneBarrel.pair_works' does not depend on any axioms
+info: ../research/shared-toggle/universality/OneBarrelNetwork.lean:229:0: 'MarbleRelay.OneBarrel.project' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/OneBarrelNetwork.lean:230:0: 'MarbleRelay.OneBarrel.observe' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/OneBarrelNetwork.lean:231:0: 'MarbleRelay.OneBarrel.live' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/OneBarrelNetwork.lean:232:0: 'MarbleRelay.OneBarrel.board_iff' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/OneBarrelNetwork.lean:233:0: 'MarbleRelay.OneBarrel.extend' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/OneBarrelNetwork.lean:234:0: 'MarbleRelay.OneBarrel.transfer' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/OneBarrelNetwork.lean:235:0: 'MarbleRelay.OneBarrel.universal' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/OneBarrelNetwork.lean:236:0: 'MarbleRelay.OneBarrel.finite_universal' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/OneBarrelNetwork.lean:237:0: 'MarbleRelay.OneBarrel.direct' depends on axioms: [propext, Quot.sound]
+ℹ [161/333] Replayed OneBarrelReceiptAdapter
+info: OneBarrelReceiptAdapter.lean:479:0: 'PriorArt.OneBarrelReceiptAdapter.blueprint_metered' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OneBarrelReceiptAdapter.lean:480:0: 'PriorArt.OneBarrelReceiptAdapter.initialCheck_sound' depends on axioms: [propext, Quot.sound]
+info: OneBarrelReceiptAdapter.lean:481:0: 'PriorArt.OneBarrelReceiptAdapter.flatten_shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OneBarrelReceiptAdapter.lean:482:0: 'PriorArt.OneBarrelReceiptAdapter.all_actual_rooms' does not depend on any axioms
+info: OneBarrelReceiptAdapter.lean:483:0: 'PriorArt.OneBarrelReceiptAdapter.sharedCheck_sound' depends on axioms: [propext, Quot.sound]
+info: OneBarrelReceiptAdapter.lean:484:0: 'PriorArt.OneBarrelReceiptAdapter.idle_balance' depends on axioms: [propext]
+info: OneBarrelReceiptAdapter.lean:485:0: 'PriorArt.OneBarrelReceiptAdapter.event_refines_meter' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OneBarrelReceiptAdapter.lean:486:0: 'PriorArt.OneBarrelReceiptAdapter.metered_balance' depends on axioms: [propext, Quot.sound]
+info: OneBarrelReceiptAdapter.lean:487:0: 'PriorArt.OneBarrelReceiptAdapter.replay_metered' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OneBarrelReceiptAdapter.lean:488:0: 'PriorArt.OneBarrelReceiptAdapter.sum_balance' depends on axioms: [propext, Quot.sound]
+info: OneBarrelReceiptAdapter.lean:489:0: 'PriorArt.OneBarrelReceiptAdapter.hierarchy_metered' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OneBarrelReceiptAdapter.lean:490:0: 'PriorArt.OneBarrelReceiptAdapter.initialize_matches' depends on axioms: [propext]
+info: OneBarrelReceiptAdapter.lean:491:0: 'PriorArt.OneBarrelReceiptAdapter.event_refines' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OneBarrelReceiptAdapter.lean:492:0: 'PriorArt.OneBarrelReceiptAdapter.replay_refines' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OneBarrelReceiptAdapter.lean:493:0: 'PriorArt.OneBarrelReceiptAdapter.hierarchy_refines' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [162/333] Replayed RegisterCell
+info: RegisterCell.lean:243:0: 'MarbleCore.RegisterCell.flatten_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RegisterCell.lean:244:0: 'MarbleCore.RegisterCell.count_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RegisterCell.lean:245:0: 'MarbleCore.RegisterCell.enter_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RegisterCell.lean:246:0: 'MarbleCore.RegisterCell.capture_replays' depends on axioms: [propext]
+info: RegisterCell.lean:247:0: 'MarbleCore.RegisterCell.audited' depends on axioms: [propext]
+info: RegisterCell.lean:248:0: 'MarbleCore.RegisterCell.honesty' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RegisterCell.lean:249:0: 'MarbleCore.RegisterCell.two_calls' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RegisterCell.lean:250:0: 'MarbleCore.RegisterCell.native_honesty' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [163/333] Replayed RegisterBank
+info: RegisterBank.lean:233:0: 'MarbleCore.RegisterBank.sitesAt_split' depends on axioms: [propext, Quot.sound]
+info: RegisterBank.lean:234:0: 'MarbleCore.RegisterBank.event_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RegisterBank.lean:235:0: 'MarbleCore.RegisterBank.replay_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RegisterBank.lean:236:0: 'MarbleCore.RegisterBank.first_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RegisterBank.lean:237:0: 'MarbleCore.RegisterBank.bank_honesty' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [164/333] Replayed RegisterBlueprint
+info: RegisterBlueprint.lean:152:0: 'MarbleCore.RegisterBank.bank_admissible' depends on axioms: [propext, Quot.sound]
+info: RegisterBlueprint.lean:153:0: 'MarbleCore.RegisterBank.bank_flatten' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RegisterBlueprint.lean:154:0: 'MarbleCore.RegisterBank.bank_enter' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RegisterBlueprint.lean:155:0: 'MarbleCore.RegisterBank.bankBlueprint_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RegisterBlueprint.lean:156:0: 'MarbleCore.RegisterBank.bank_blueprint_honesty' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RegisterBlueprint.lean:157:0: 'MarbleCore.RegisterBank.bank_native_honesty' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [166/333] Replayed RegisterALU
+info: RegisterALU.lean:209:0: 'MarbleCore.RegisterALU.preserves_register_wires' does not depend on any axioms
+info: RegisterALU.lean:210:0: 'MarbleCore.RegisterALU.flatten_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RegisterALU.lean:211:0: 'MarbleCore.RegisterALU.enter_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RegisterALU.lean:212:0: 'MarbleCore.RegisterALU.arithmetic_bit' does not depend on any axioms
+info: RegisterALU.lean:213:0: 'MarbleCore.RegisterALU.audited' depends on axioms: [propext]
+info: RegisterALU.lean:214:0: 'MarbleCore.RegisterALU.honesty' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RegisterALU.lean:215:0: 'MarbleCore.RegisterALU.two_calls' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RegisterALU.lean:216:0: 'MarbleCore.RegisterALU.native_honesty' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [168/333] Replayed RippleBit
+info: RippleBit.lean:56:0: 'PriorArt.RippleBit.checked' does not depend on any axioms
+info: RippleBit.lean:57:0: 'PriorArt.RippleBit.full_adder' depends on axioms: [propext, Quot.sound]
+info: RippleBit.lean:58:0: 'PriorArt.RippleBit.exact_port_count' does not depend on any axioms
+info: RippleBit.lean:59:0: 'PriorArt.RippleBit.rejects_broken_carry' does not depend on any axioms
+ℹ [169/333] Replayed RippleSeries
+info: RippleSeries.lean:305:0: 'PriorArt.RippleSeries.low_run' depends on axioms: [propext, Quot.sound]
+info: RippleSeries.lean:306:0: 'PriorArt.RippleSeries.high_run' depends on axioms: [propext, Quot.sound]
+info: RippleSeries.lean:307:0: 'PriorArt.RippleWord.word_first' depends on axioms: [propext, Quot.sound]
+info: RippleSeries.lean:308:0: 'PriorArt.RippleWord.arithmetic' depends on axioms: [propext, Quot.sound]
+info: RippleSeries.lean:309:0: 'PriorArt.RippleWord.wordCost_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [170/333] Replayed RippleMeter
+info: RippleMeter.lean:170:0: 'PriorArt.RippleMeter.low_meter' depends on axioms: [propext, Quot.sound]
+info: RippleMeter.lean:171:0: 'PriorArt.RippleMeter.high_meter' depends on axioms: [propext, Quot.sound]
+info: RippleMeter.lean:172:0: 'PriorArt.RippleMeter.word_meter' depends on axioms: [propext, Quot.sound]
+info: RippleMeter.lean:173:0: 'PriorArt.RippleMeter.room_cost' depends on axioms: [propext, Quot.sound]
+ℹ [171/333] Replayed RegisterALUWord
+info: RegisterALUWord.lean:261:0: 'MarbleCore.RegisterALUWord.meter_replay' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RegisterALUWord.lean:262:0: 'MarbleCore.RegisterALUWord.local_meter' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RegisterALUWord.lean:263:0: 'MarbleCore.RegisterALUWord.word_meter' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RegisterALUWord.lean:264:0: 'MarbleCore.RegisterALUWord.word_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RegisterALUWord.lean:265:0: 'MarbleCore.RegisterALUWord.arithmetic' depends on axioms: [propext, Quot.sound]
+info: RegisterALUWord.lean:266:0: 'MarbleCore.RegisterALUWord.half_cost' depends on axioms: [propext, Quot.sound]
+info: RegisterALUWord.lean:267:0: 'MarbleCore.RegisterALUWord.cost_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [172/333] Replayed ReadMarker
+info: ReadMarker.lean:138:0: 'MarbleCore.ReadMarker.arm_bank' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ReadMarker.lean:139:0: 'MarbleCore.ReadMarker.return_bank' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ReadMarker.lean:140:0: 'MarbleCore.ReadMarker.return_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ReadMarker.lean:141:0: 'MarbleCore.ReadMarker.arm_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [173/333] Replayed CallMarker
+info: CallMarker.lean:116:0: 'MarbleCore.CallMarker.arm_bank' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CallMarker.lean:117:0: 'MarbleCore.CallMarker.return_bank' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CallMarker.lean:118:0: 'MarbleCore.CallMarker.return_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CallMarker.lean:119:0: 'MarbleCore.CallMarker.arm_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [174/333] Replayed OneBarrelBoundaryAdapter
+info: OneBarrelBoundaryAdapter.lean:102:0: 'PriorArt.OneBarrelReceiptAdapter.nextBoundary_sound' depends on axioms: [propext, Quot.sound]
+info: OneBarrelBoundaryAdapter.lean:103:0: 'PriorArt.OneBarrelReceiptAdapter.next_blueprint_metered' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [175/333] Replayed FullImportCheck
+info: FullImportCheck.lean:133:0: 'PriorArt.FullImportCheck.check_sound' depends on axioms: [propext]
+info: FullImportCheck.lean:134:0: 'PriorArt.FullImportCheck.import_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FullImportCheck.lean:135:0: 'PriorArt.FullImportCheck.replayCheck_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FullImportCheck.lean:136:0: 'PriorArt.FullImportCheck.replayCheck_native' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [176/333] Replayed FullImportInitialization
+info: FullImportInitialization.lean:67:0: 'PriorArt.FullImportCheck.shared_validState_prepare' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FullImportInitialization.lean:68:0: 'PriorArt.FullImportCheck.replayCheck_prepare' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FullImportInitialization.lean:69:0: 'PriorArt.FullImportCheck.replayCheck_native_from_rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [177/333] Replayed TreeRAM12
+info: TreeRAM12.lean:163:0: 'PriorArt.TreeRAM12.read_honest' depends on axioms: [propext, Quot.sound]
+info: TreeRAM12.lean:164:0: 'PriorArt.TreeRAM12.low_honest' depends on axioms: [propext, Quot.sound]
+info: TreeRAM12.lean:165:0: 'PriorArt.TreeRAM12.high_honest' depends on axioms: [propext, Quot.sound]
+info: TreeRAM12.lean:166:0: 'PriorArt.TreeRAM12.address_honest' depends on axioms: [propext, Quot.sound]
+ℹ [178/333] Replayed TreeRAM12Costs
+info: TreeRAM12Costs.lean:138:0: 'PriorArt.TreeRAM12.read_metered' depends on axioms: [propext, Quot.sound]
+info: TreeRAM12Costs.lean:139:0: 'PriorArt.TreeRAM12.blueprint_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TreeRAM12Costs.lean:140:0: 'PriorArt.TreeRAM12.read_native' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [180/333] Replayed SerialRAM12Native
+info: SerialRAM12Native.lean:76:0: 'MarbleCore.SerialRAM12.blueprint_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SerialRAM12Native.lean:77:0: 'MarbleCore.SerialRAM12.audit_native' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [181/333] Replayed SerialRAMRouting
+info: SerialRAMRouting.lean:113:0: 'MarbleCore.SerialRAM12.event_redirect' depends on axioms: [propext, Quot.sound]
+info: SerialRAMRouting.lean:114:0: 'MarbleCore.SerialRAM12.replay_redirect' depends on axioms: [propext, Quot.sound]
+info: SerialRAMRouting.lean:115:0: 'MarbleCore.SerialRAM12.layout_redirect' depends on axioms: [propext]
+info: SerialRAMRouting.lean:116:0: 'MarbleCore.SerialRAM12.routed_call' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [182/333] Replayed CallMux
+info: CallMux.lean:147:0: 'MarbleCore.CallMux.meter_redirect' depends on axioms: [propext, Quot.sound]
+info: CallMux.lean:148:0: 'MarbleCore.CallMux.call_meter' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CallMux.lean:149:0: 'MarbleCore.CallMux.call_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [183/333] Replayed RegisterALUWordAccess
+info: RegisterALUWordAccess.lean:108:0: 'MarbleCore.RegisterALUWord.external_meter_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RegisterALUWordAccess.lean:109:0: 'MarbleCore.RegisterALUWord.external_meter' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RegisterALUWordAccess.lean:110:0: 'MarbleCore.RegisterALUWord.external_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [184/333] Replayed RegisterALUWordTyped
+info: RegisterALUWordTyped.lean:173:0: 'MarbleCore.RegisterALUWord.wordAux_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RegisterALUWordTyped.lean:174:0: 'MarbleCore.RegisterALUWord.word_flatten' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RegisterALUWordTyped.lean:175:0: 'MarbleCore.RegisterALUWord.word_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RegisterALUWordTyped.lean:176:0: 'MarbleCore.RegisterALUWord.public_enter' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RegisterALUWordTyped.lean:177:0: 'MarbleCore.RegisterALUWord.public_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RegisterALUWordTyped.lean:178:0: 'MarbleCore.RegisterALUWord.public_access' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [185/333] Replayed RegisterALUWordNative
+info: RegisterALUWordNative.lean:139:0: 'MarbleCore.RegisterALUWord.capture_complete' depends on axioms: [propext]
+info: RegisterALUWordNative.lean:140:0: 'MarbleCore.RegisterALUWord.contacts_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RegisterALUWordNative.lean:141:0: 'MarbleCore.RegisterALUWord.word_receipt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RegisterALUWordNative.lean:142:0: 'MarbleCore.RegisterALUWord.word_native' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RegisterALUWordNative.lean:143:0: 'MarbleCore.RegisterALUWord.external_native' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [186/333] Replayed CallMuxTyped
+info: CallMuxTyped.lean:175:0: 'MarbleCore.CallMux.enter_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CallMuxTyped.lean:176:0: 'MarbleCore.CallMux.circuit_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CallMuxTyped.lean:177:0: 'MarbleCore.CallMux.flatten_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CallMuxTyped.lean:178:0: 'MarbleCore.CallMux.call_receipt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CallMuxTyped.lean:179:0: 'MarbleCore.CallMux.call_native' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [187/333] Replayed ReadMux
+info: ReadMux.lean:167:0: 'MarbleCore.ReadMux.call_meter' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ReadMux.lean:168:0: 'MarbleCore.ReadMux.call_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [188/333] Replayed SerialRAMGenerator
+info: SerialRAMGenerator.lean:108:0: 'MarbleCore.SerialRAMGenerator.sites_count' depends on axioms: [propext, Quot.sound]
+info: SerialRAMGenerator.lean:109:0: 'MarbleCore.SerialRAMGenerator.leaf_address' depends on axioms: [propext, Quot.sound]
+ℹ [189/333] Replayed SerialDecoder
+info: SerialDecoder.lean:110:0: 'MarbleCore.SerialRAMGenerator.heap_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SerialDecoder.lean:111:0: 'MarbleCore.SerialRAMGenerator.decoder_step' depends on axioms: [propext, Quot.sound]
+info: SerialDecoder.lean:112:0: 'MarbleCore.SerialRAMGenerator.decoder_finish' depends on axioms: [propext, Quot.sound]
+info: SerialDecoder.lean:113:0: 'MarbleCore.SerialRAMGenerator.decoder_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [190/333] Replayed SerialGeneralRouting
+info: SerialGeneralRouting.lean:88:0: 'MarbleCore.SerialRAMGenerator.replay_same_sites' depends on axioms: [propext]
+info: SerialGeneralRouting.lean:89:0: 'MarbleCore.SerialRAMGenerator.call_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SerialGeneralRouting.lean:90:0: 'MarbleCore.SerialRAMGenerator.read_decoder_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [191/333] Replayed SerialRAMMacro
+info: SerialRAMMacro.lean:158:0: 'MarbleCore.SerialRAM12.local_cut' depends on axioms: [propext]
+info: SerialRAMMacro.lean:159:0: 'MarbleCore.SerialRAM12.routed_with_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SerialRAMMacro.lean:160:0: 'MarbleCore.SerialRAM12.macroStep_refines' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SerialRAMMacro.lean:161:0: 'MarbleCore.SerialRAM12.accumulate_refines' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [192/333] Replayed SerialDecoderProof
+info: SerialDecoderProof.lean:99:0: 'MarbleCore.SerialRAMGenerator.fold_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SerialDecoderProof.lean:100:0: 'MarbleCore.SerialRAMGenerator.decoder_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SerialDecoderProof.lean:101:0: 'MarbleCore.SerialRAMGenerator.decoder_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [193/333] Replayed SerialDecoderGeneral
+info: SerialDecoderGeneral.lean:81:0: 'MarbleCore.SerialRAMGenerator.address_frame' depends on axioms: [propext, Quot.sound]
+info: SerialDecoderGeneral.lean:82:0: 'MarbleCore.SerialRAMGenerator.decoder_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [194/333] Replayed SerialTransferBit
+info: SerialTransferBit.lean:149:0: 'MarbleCore.SerialRAMGenerator.write_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SerialTransferBit.lean:150:0: 'MarbleCore.SerialRAMGenerator.load_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SerialTransferBit.lean:151:0: 'MarbleCore.SerialRAMGenerator.store_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [195/333] Replayed SerialTransferWord
+info: SerialTransferWord.lean:161:0: 'MarbleCore.SerialRAMGenerator.source_dest_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SerialTransferWord.lean:162:0: 'MarbleCore.SerialRAMGenerator.transfer_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SerialTransferWord.lean:163:0: 'MarbleCore.SerialRAMGenerator.transfer_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SerialTransferWord.lean:164:0: 'MarbleCore.SerialRAMGenerator.whole_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [196/333] Replayed RegionEmbedding
+info: RegionEmbedding.lean:116:0: 'MarbleCore.RegionEmbedding.step_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RegionEmbedding.lean:117:0: 'MarbleCore.RegionEmbedding.meter_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RegionEmbedding.lean:184:0: 'MarbleCore.RegionEmbedding.meter_lift_visits' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RegionEmbedding.lean:185:0: 'MarbleCore.RegionEmbedding.visits_append' depends on axioms: [propext, Quot.sound]
+ℹ [198/333] Replayed Marbly8Checked
+info: Marbly8Checked.lean:393:0: 'MarbleCore.Marbly8Checked.fibonacci_native_from_rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Marbly8Checked.lean:394:0: 'MarbleCore.Marbly8Checked.fibonacci_native' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Marbly8Checked.lean:395:0: 'MarbleCore.Marbly8Checked.fibonacci_check_sound' depends on axioms: [propext, Quot.sound]
+info: Marbly8Checked.lean:396:0: 'MarbleCore.Marbly8Checked.capacity_not_checkpoint' depends on axioms: [propext]
+info: Marbly8Checked.lean:397:0: 'MarbleCore.Marbly8Checked.instruction_native' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Marbly8Checked.lean:398:0: 'MarbleCore.Marbly8Checked.native_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Marbly8Checked.lean:399:0: 'MarbleCore.Marbly8Checked.observedSpec_sound' depends on axioms: [propext, Quot.sound]
+info: Marbly8Checked.lean:400:0: 'MarbleCore.Marbly8Checked.instruction_honesty' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Marbly8Checked.lean:401:0: 'MarbleCore.Marbly8Checked.chain_sound' depends on axioms: [propext, Quot.sound]
+ℹ [199/333] Replayed SerialTransferFrame
+info: SerialTransferFrame.lean:119:0: 'MarbleCore.SerialRAMGenerator.spec_frame' depends on axioms: [propext, Quot.sound]
+info: SerialTransferFrame.lean:120:0: 'MarbleCore.SerialRAMGenerator.spec_source_unchanged' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SerialTransferFrame.lean:121:0: 'MarbleCore.SerialRAMGenerator.spec_written' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SerialTransferFrame.lean:122:0: 'MarbleCore.SerialRAMGenerator.spec_hamming' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SerialTransferFrame.lean:123:0: 'MarbleCore.SerialRAMGenerator.whole_transfer_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [200/333] Replayed SerialGeneralAdmissible
+info: SerialGeneralAdmissible.lean:149:0: 'MarbleCore.SerialRAMGenerator.continuation_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SerialGeneralAdmissible.lean:150:0: 'MarbleCore.SerialRAMGenerator.layout_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SerialGeneralAdmissible.lean:151:0: 'MarbleCore.SerialRAMGenerator.blueprint_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [201/333] Replayed SerialGeneralNative
+info: SerialGeneralNative.lean:80:0: 'MarbleCore.SerialRAMGenerator.positive_terminal_first' depends on axioms: [propext, Quot.sound]
+info: SerialGeneralNative.lean:81:0: 'MarbleCore.SerialRAMGenerator.word_native' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [202/333] Replayed Marbly8RAMProjection
+info: Marbly8RAMProjection.lean:112:0: 'MarbleCore.Marbly8RAMProjection.region_sound' depends on axioms: [propext, Quot.sound]
+info: Marbly8RAMProjection.lean:113:0: 'MarbleCore.Marbly8RAMProjection.checked_ram_region' depends on axioms: [propext, Quot.sound]
+info: Marbly8RAMProjection.lean:114:0: 'MarbleCore.Marbly8RAMProjection.checked_ram_native' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [203/333] Replayed RegisterFlagLogic
+info: RegisterFlagLogic.lean:281:0: 'MarbleCore.RegisterFlagLogic.preserves_register_wires' does not depend on any axioms
+info: RegisterFlagLogic.lean:282:0: 'MarbleCore.RegisterFlagLogic.flatten_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RegisterFlagLogic.lean:283:0: 'MarbleCore.RegisterFlagLogic.enter_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RegisterFlagLogic.lean:284:0: 'MarbleCore.RegisterFlagLogic.arithmetic_bit' does not depend on any axioms
+info: RegisterFlagLogic.lean:285:0: 'MarbleCore.RegisterFlagLogic.subtraction_bit' does not depend on any axioms
+info: RegisterFlagLogic.lean:286:0: 'MarbleCore.RegisterFlagLogic.audited' depends on axioms: [propext]
+info: RegisterFlagLogic.lean:287:0: 'MarbleCore.RegisterFlagLogic.honesty' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RegisterFlagLogic.lean:288:0: 'MarbleCore.RegisterFlagLogic.two_calls' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RegisterFlagLogic.lean:289:0: 'MarbleCore.RegisterFlagLogic.native_honesty' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [204/333] Replayed CheckedRegion
+info: CheckedRegion.lean:72:0: 'MarbleCore.CheckedRegion.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CheckedRegion.lean:73:0: 'MarbleCore.CheckedRegion.matched_slice' depends on axioms: [propext]
+info: CheckedRegion.lean:74:0: 'MarbleCore.CheckedRegion.run' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CheckedRegion.lean:101:0: 'MarbleCore.CheckedRegion.slice_from_points' depends on axioms: [propext, Quot.sound]
+info: CheckedRegion.lean:102:0: 'MarbleCore.CheckedRegion.slice_frame' depends on axioms: [propext, Quot.sound]
+info: CheckedRegion.lean:127:0: 'MarbleCore.CheckedRegion.run_visits' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [205/333] Replayed RAMRegions
+info: RAMRegions.lean:178:0: 'MarbleCore.RAMRegions.ram_cells_sound' depends on axioms: [propext, Quot.sound]
+info: RAMRegions.lean:179:0: 'MarbleCore.RAMRegions.flag_sound' depends on axioms: [propext, Quot.sound]
+info: RAMRegions.lean:180:0: 'MarbleCore.RAMRegions.caller_sound' depends on axioms: [propext, Quot.sound]
+ℹ [206/333] Replayed RAMBodyBlocks
+info: RAMBodyBlocks.lean:94:0: 'MarbleCore.RAMBodyBlocks.apply_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RAMBodyBlocks.lean:95:0: 'MarbleCore.RAMBodyBlocks.preserves_disjoint' depends on axioms: [propext, Quot.sound]
+info: RAMBodyBlocks.lean:96:0: 'MarbleCore.RAMBodyBlocks.ram_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RAMBodyBlocks.lean:97:0: 'MarbleCore.RAMBodyBlocks.flag_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [207/333] Replayed CallerBody
+info: CallerBody.lean:103:0: 'MarbleCore.CallerBody.one_arm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CallerBody.lean:104:0: 'MarbleCore.CallerBody.one_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CallerBody.lean:105:0: 'MarbleCore.CallerBody.two_arm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CallerBody.lean:106:0: 'MarbleCore.CallerBody.two_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CallerBody.lean:107:0: 'MarbleCore.CallerBody.two_clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [208/333] Replayed BWriteCall
+info: BWriteCall.lean:106:0: 'MarbleCore.BWriteCall.write_call' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [209/333] Replayed BReadCall
+info: BReadCall.lean:144:0: 'MarbleCore.BReadCall.read_call' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [210/333] Replayed RAMDecoderBody
+info: RAMDecoderBody.lean:117:0: 'MarbleCore.RAMDecoderBody.read_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RAMDecoderBody.lean:118:0: 'MarbleCore.RAMDecoderBody.decoder_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RAMDecoderBody.lean:144:0: 'MarbleCore.RAMDecoderBody.decoder_general_cpu' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [211/333] Replayed LoadBitBody
+info: LoadBitBody.lean:103:0: 'MarbleCore.LoadBitBody.load_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [212/333] Replayed StoreBitBody
+info: StoreBitBody.lean:143:0: 'MarbleCore.StoreBitBody.store_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [213/333] Replayed WordReady
+info: WordReady.lean:116:0: 'MarbleCore.WordReady.load_ready_step' depends on axioms: [propext, Quot.sound]
+info: WordReady.lean:148:0: 'MarbleCore.WordReady.store_ready_step' depends on axioms: [propext, Quot.sound]
+ℹ [214/333] Replayed LoadWordBody
+info: LoadWordBody.lean:95:0: 'MarbleCore.LoadWordBody.load_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LoadWordBody.lean:96:0: 'MarbleCore.LoadWordBody.load_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [215/333] Replayed StoreWordBody
+info: StoreWordBody.lean:88:0: 'MarbleCore.StoreWordBody.store_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StoreWordBody.lean:89:0: 'MarbleCore.StoreWordBody.store_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [216/333] Replayed SerialAddressChain
+info: SerialAddressChain.lean:131:0: 'MarbleCore.SerialRAMGenerator.replica_bound' depends on axioms: [propext, Quot.sound]
+info: SerialAddressChain.lean:132:0: 'MarbleCore.SerialRAMGenerator.replica_unique' depends on axioms: [propext, Quot.sound]
+info: SerialAddressChain.lean:133:0: 'MarbleCore.SerialRAMGenerator.setter_wire' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [217/333] Replayed SerialAddressSet
+info: SerialAddressSet.lean:209:0: 'MarbleCore.SerialRAMGenerator.setter_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SerialAddressSet.lean:210:0: 'MarbleCore.SerialRAMGenerator.address_ready_after' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SerialAddressSet.lean:211:0: 'MarbleCore.SerialRAMGenerator.set_address_honest' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [218/333] Replayed AddressBody
+info: AddressBody.lean:133:0: 'MarbleCore.AddressBody.write_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AddressBody.lean:134:0: 'MarbleCore.AddressBody.setter_walk_cpu' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AddressBody.lean:135:0: 'MarbleCore.AddressBody.set_address_cpu' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [219/333] Replayed CommandBody
+info: CommandBody.lean:72:0: 'MarbleCore.CommandBody.wrap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CommandBody.lean:73:0: 'MarbleCore.CommandBody.wrap_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CommandBody.lean:114:0: 'MarbleCore.CommandBody.wrap_spec_visits' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CommandBody.lean:175:0: 'MarbleCore.CommandBody.wrap_body' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CommandBody.lean:176:0: 'MarbleCore.CommandBody.restored_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [220/333] Replayed ROMReader
+info: ROMReader.lean:173:0: 'MarbleCore.ROMReader.reader_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ROMReader.lean:174:0: 'MarbleCore.ROMReader.framed_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ROMReader.lean:175:0: 'MarbleCore.ROMReader.reader_meter' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ROMReader.lean:176:0: 'MarbleCore.ROMReader.decode_meter' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ROMReader.lean:177:0: 'MarbleCore.ROMReader.decode_halt' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [221/333] Replayed FrameAt
+info: FrameAt.lean:100:0: 'MarbleCore.FrameAt.cut_meter_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FrameAt.lean:101:0: 'MarbleCore.FrameAt.framed_meter' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FrameAt.lean:102:0: 'MarbleCore.FrameAt.cut_shape_sound' depends on axioms: [propext, Quot.sound]
+info: FrameAt.lean:103:0: 'MarbleCore.FrameAt.cut_meter' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [222/333] Replayed QuietSegment
+info: QuietSegment.lean:105:0: 'MarbleCore.QuietSegment.cut_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: QuietSegment.lean:106:0: 'MarbleCore.QuietSegment.seg_append' depends on axioms: [propext, Quot.sound]
+info: QuietSegment.lean:107:0: 'MarbleCore.QuietSegment.seg_first' depends on axioms: [propext]
+ℹ [223/333] Replayed RAMQuiet
+info: RAMQuiet.lean:48:0: 'MarbleCore.RAMQuiet.segment_of_visits' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [224/333] Replayed CommandStatic
+info: CommandStatic.lean:58:0: 'MarbleCore.CommandStatic.sound' depends on axioms: [propext, Quot.sound]
+info: CommandStatic.lean:59:0: 'MarbleCore.CommandStatic.separate_sound' depends on axioms: [propext, Quot.sound]
+ℹ [225/333] Replayed Marbly8Halt
+info: Marbly8Halt.lean:207:0: 'MarbleCore.Marbly8Halt.halt_checkpoint_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Marbly8Halt.lean:239:0: 'MarbleCore.Marbly8Halt.halt_native' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Marbly8Halt.lean:240:0: 'MarbleCore.Marbly8Halt.reader_shape_sound' depends on axioms: [propext, Quot.sound]
+info: Marbly8Halt.lean:241:0: 'MarbleCore.Marbly8Halt.halt_decode' depends on axioms: [propext, Quot.sound]
+info: Marbly8Halt.lean:242:0: 'MarbleCore.Marbly8Halt.halt_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [226/333] Replayed Marbly8Canonical
+info: Marbly8Canonical.lean:546:0: 'MarbleCore.Marbly8Canonical.canonical_of_sites' depends on axioms: [propext, Quot.sound]
+info: Marbly8Canonical.lean:547:0: 'MarbleCore.Marbly8Canonical.canonical_control_irrelevant' depends on axioms: [propext, Quot.sound]
+info: Marbly8Canonical.lean:548:0: 'MarbleCore.Marbly8Canonical.canonical_mem_patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Marbly8Canonical.lean:549:0: 'MarbleCore.Marbly8Canonical.writeLowBits_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Marbly8Canonical.lean:550:0: 'MarbleCore.Marbly8Canonical.writeLowBits_byte' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Marbly8Canonical.lean:551:0: 'MarbleCore.Marbly8Canonical.canonical_register_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Marbly8Canonical.lean:552:0: 'MarbleCore.Marbly8Canonical.register_owns' depends on axioms: [propext, Quot.sound]
+info: Marbly8Canonical.lean:553:0: 'MarbleCore.Marbly8Canonical.canonical_ext' depends on axioms: [propext, Quot.sound]
+info: Marbly8Canonical.lean:554:0: 'MarbleCore.Marbly8Canonical.canonical_patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Marbly8Canonical.lean:555:0: 'MarbleCore.Marbly8Canonical.canonical_register_patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Marbly8Canonical.lean:556:0: 'MarbleCore.Marbly8Canonical.canonical_plan' depends on axioms: [propext, Quot.sound]
+info: Marbly8Canonical.lean:557:0: 'MarbleCore.Marbly8Canonical.canonical_halt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Marbly8Canonical.lean:558:0: 'MarbleCore.Marbly8Canonical.flags_ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Marbly8Canonical.lean:559:0: 'MarbleCore.Marbly8Canonical.markers_ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Marbly8Canonical.lean:560:0: 'MarbleCore.Marbly8Canonical.reader_ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Marbly8Canonical.lean:561:0: 'MarbleCore.Marbly8Canonical.register_ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Marbly8Canonical.lean:562:0: 'MarbleCore.Marbly8Canonical.memory_ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Marbly8Canonical.lean:563:0: 'MarbleCore.Marbly8Canonical.address_ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Marbly8Canonical.lean:564:0: 'MarbleCore.Marbly8Canonical.entry_nodup' depends on axioms: [propext]
+ℹ [227/333] Replayed Marbly8CanonicalAddress
+info: Marbly8CanonicalAddress.lean:99:0: 'MarbleCore.Marbly8Canonical.canonical_region_patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Marbly8CanonicalAddress.lean:100:0: 'MarbleCore.Marbly8Canonical.canonical_address_patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Marbly8CanonicalAddress.lean:101:0: 'MarbleCore.Marbly8Canonical.canonical_AB_patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [228/333] Replayed Marbly8CanonicalRAM
+info: Marbly8CanonicalRAM.lean:172:0: 'MarbleCore.Marbly8Canonical.canonical_RAM_patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Marbly8CanonicalRAM.lean:173:0: 'MarbleCore.Marbly8Canonical.canonical_ramReady' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Marbly8CanonicalRAM.lean:174:0: 'MarbleCore.Marbly8Canonical.canonical_addressReady' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Marbly8CanonicalRAM.lean:175:0: 'MarbleCore.Marbly8Canonical.canonical_ram_source' depends on axioms: [propext, Quot.sound]
+info: Marbly8CanonicalRAM.lean:176:0: 'MarbleCore.Marbly8Canonical.canonical_digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Marbly8CanonicalRAM.lean:177:0: 'MarbleCore.Marbly8Canonical.canonical_writeMarkers' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Marbly8CanonicalRAM.lean:178:0: 'MarbleCore.Marbly8Canonical.canonical_readMarkers' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [229/333] Replayed Marbly8CanonicalRAMPost
+info: Marbly8CanonicalRAMPost.lean:286:0: 'MarbleCore.Marbly8Canonical.canonical_address_post' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Marbly8CanonicalRAMPost.lean:287:0: 'MarbleCore.Marbly8Canonical.canonical_load_post' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Marbly8CanonicalRAMPost.lean:288:0: 'MarbleCore.Marbly8Canonical.canonical_store_post' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Marbly8CanonicalRAMPost.lean:289:0: 'MarbleCore.Marbly8Canonical.ramBits_store' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Marbly8CanonicalRAMPost.lean:290:0: 'MarbleCore.Marbly8Canonical.ram_frame_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [230/333] Replayed Marbly8CanonicalCommand
+info: Marbly8CanonicalCommand.lean:229:0: 'MarbleCore.Marbly8Canonical.armed_after_load' depends on axioms: [propext, Quot.sound]
+info: Marbly8CanonicalCommand.lean:230:0: 'MarbleCore.Marbly8Canonical.armed_after_RAM' depends on axioms: [propext, Quot.sound]
+info: Marbly8CanonicalCommand.lean:231:0: 'MarbleCore.Marbly8Canonical.canonical_load_except' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Marbly8CanonicalCommand.lean:232:0: 'MarbleCore.Marbly8Canonical.canonical_store_except' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Marbly8CanonicalCommand.lean:233:0: 'MarbleCore.Marbly8Canonical.canonical_address_except' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Marbly8CanonicalCommand.lean:234:0: 'MarbleCore.Marbly8Canonical.canonical_command_idle' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Marbly8CanonicalCommand.lean:235:0: 'MarbleCore.Marbly8Canonical.command_frame_arm' depends on axioms: [propext, Quot.sound]
+info: Marbly8CanonicalCommand.lean:236:0: 'MarbleCore.Marbly8Canonical.canonicalExcept_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [231/333] Replayed CanonicalRAMCommand
+info: CanonicalRAMCommand.lean:82:0: 'MarbleCore.CanonicalRAMCommand.load_command' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CanonicalRAMCommand.lean:145:0: 'MarbleCore.CanonicalRAMCommand.set_command' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [232/333] Replayed Marbly8CanonicalSTORE
+info: Marbly8CanonicalSTORE.lean:71:0: 'MarbleCore.CanonicalRAMCommand.store_command' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [233/333] Replayed ROMPath
+info: ROMPath.lean:100:0: 'MarbleCore.ROMPath.path_meter' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ROMPath.lean:101:0: 'MarbleCore.ROMPath.path_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ROMPath.lean:102:0: 'MarbleCore.ROMPath.path_checkpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [234/333] Replayed Marbly8Fetch
+info: Marbly8Fetch.lean:40:0: 'MarbleCore.Marbly8Fetch.fetch_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [235/333] Replayed Dispatcher
+info: Dispatcher.lean:97:0: 'MarbleCore.Dispatcher.dispatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Dispatcher.lean:98:0: 'MarbleCore.Dispatcher.dispatch_native' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [236/333] Replayed ReadGroup
+info: ReadGroup.lean:242:0: 'MarbleCore.ReadGroup.read_group_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ReadGroup.lean:243:0: 'MarbleCore.ReadGroup.read_group_meter' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [237/333] Replayed Marbly8JMP
+info: Marbly8JMP.lean:81:0: 'MarbleCore.Marbly8JMP.jump_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Marbly8JMP.lean:82:0: 'MarbleCore.Marbly8JMP.jump_native' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [238/333] Replayed Marbly8JNZ
+info: Marbly8JNZ.lean:189:0: 'MarbleCore.Marbly8JNZ.branch_arg' depends on axioms: [propext, Quot.sound]
+info: Marbly8JNZ.lean:190:0: 'MarbleCore.Marbly8JNZ.scan_body' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Marbly8JNZ.lean:191:0: 'MarbleCore.Marbly8JNZ.branch_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [239/333] Replayed Marbly8CanonicalPaths
+info: Marbly8CanonicalPaths.lean:180:0: 'MarbleCore.Marbly8Canonical.value_byte' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Marbly8CanonicalPaths.lean:181:0: 'MarbleCore.Marbly8Canonical.group_ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Marbly8CanonicalPaths.lean:182:0: 'MarbleCore.Marbly8Canonical.branch_scan_ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Marbly8CanonicalPaths.lean:183:0: 'MarbleCore.Marbly8Canonical.fetch_ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Marbly8CanonicalPaths.lean:184:0: 'MarbleCore.Marbly8Canonical.jump_ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Marbly8CanonicalPaths.lean:185:0: 'MarbleCore.Marbly8Canonical.branch_arg_ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [240/333] Replayed Marbly8ISALegal
+info: Marbly8ISALegal.lean:119:0: 'MarbleCore.Marbly8ISALegal.jump_self' depends on axioms: [propext]
+info: Marbly8ISALegal.lean:120:0: 'MarbleCore.Marbly8ISALegal.branch_self' depends on axioms: [propext]
+info: Marbly8ISALegal.lean:121:0: 'MarbleCore.Marbly8ISALegal.store_capacity' depends on axioms: [propext]
+info: Marbly8ISALegal.lean:122:0: 'MarbleCore.Marbly8ISALegal.load_capacity' depends on axioms: [propext]
+info: Marbly8ISALegal.lean:123:0: 'MarbleCore.Marbly8ISALegal.step_legal' depends on axioms: [propext, Quot.sound]
+ℹ [241/333] Replayed Marbly8UniformBase
+info: Marbly8UniformBase.lean:227:0: 'MarbleCore.Marbly8Uniform.legal_equivalence' depends on axioms: [propext, Quot.sound]
+info: Marbly8UniformBase.lean:228:0: 'MarbleCore.Marbly8Uniform.halt_honesty_progress' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Marbly8UniformBase.lean:229:0: 'MarbleCore.Marbly8Uniform.jump_honesty_progress' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Marbly8UniformBase.lean:230:0: 'MarbleCore.Marbly8Uniform.branch_honesty_progress' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Marbly8UniformBase.lean:231:0: 'MarbleCore.Marbly8Uniform.native_of_honesty_progress' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [242/333] Replayed Marbly8ControlArtifact
+info: Marbly8ControlArtifact.lean:116:0: 'MarbleCore.Marbly8Uniform.control_base' depends on axioms: [propext, Quot.sound]
+info: Marbly8ControlArtifact.lean:117:0: 'MarbleCore.Marbly8Uniform.fetch_certificate' depends on axioms: [propext, Quot.sound]
+info: Marbly8ControlArtifact.lean:118:0: 'MarbleCore.Marbly8Uniform.control_honesty_progress' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [243/333] Replayed CPUCheckpointSegment
+info: CPUCheckpointSegment.lean:54:0: 'MarbleCore.CPUCheckpointSegment.append' depends on axioms: [propext, Quot.sound]
+info: CPUCheckpointSegment.lean:55:0: 'MarbleCore.CPUCheckpointSegment.firstExit' does not depend on any axioms
+info: CPUCheckpointSegment.lean:56:0: 'MarbleCore.CPUCheckpointSegment.continueExit' depends on axioms: [propext, Quot.sound]
+ℹ [244/333] Replayed CPUFramedSlice
+info: CPUFramedSlice.lean:127:0: 'MarbleCore.CPUFramedSlice.slice_meter_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CPUFramedSlice.lean:128:0: 'MarbleCore.CPUFramedSlice.lift_meter' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CPUFramedSlice.lean:129:0: 'MarbleCore.CPUFramedSlice.slice_shape_sound' depends on axioms: [propext, Quot.sound]
+info: CPUFramedSlice.lean:130:0: 'MarbleCore.CPUFramedSlice.slice_meter' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [245/333] Replayed CPUWordCall
+info: CPUWordCall.lean:128:0: 'MarbleCore.CPUWordCall.word_call_meter' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [246/333] Replayed BidirectionalSeries
+info: BidirectionalSeries.lean:52:0: 'PriorArt.BidirectionalSeries.remap_meter' depends on axioms: [propext, Quot.sound]
+info: BidirectionalSeries.lean:53:0: 'PriorArt.BidirectionalSeries.both_high_meter' depends on axioms: [propext, Quot.sound]
+info: BidirectionalSeries.lean:54:0: 'PriorArt.BidirectionalSeries.both_low_meter' depends on axioms: [propext, Quot.sound]
+ℹ [247/333] Replayed RegisterFlagWord
+info: RegisterFlagWord.lean:382:0: 'MarbleCore.RegisterFlagWord.right_meter' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RegisterFlagWord.lean:384:0: 'MarbleCore.RegisterFlagWord.logic_pointwise' depends on axioms: [propext, Quot.sound]
+info: RegisterFlagWord.lean:385:0: 'MarbleCore.RegisterFlagWord.word_meter' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RegisterFlagWord.lean:386:0: 'MarbleCore.RegisterFlagWord.word_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RegisterFlagWord.lean:387:0: 'MarbleCore.RegisterFlagWord.addition' depends on axioms: [propext, Quot.sound]
+info: RegisterFlagWord.lean:388:0: 'MarbleCore.RegisterFlagWord.subtraction' depends on axioms: [propext, Quot.sound]
+info: RegisterFlagWord.lean:389:0: 'MarbleCore.RegisterFlagWord.room_cost' depends on axioms: [propext, Quot.sound]
+ℹ [248/333] Replayed RegisterFlagWordSpec
+info: RegisterFlagWordSpec.lean:86:0: 'MarbleCore.RegisterFlagWord.compare_preserves' depends on axioms: [propext, Quot.sound]
+info: RegisterFlagWordSpec.lean:87:0: 'MarbleCore.RegisterFlagWord.unsigned_less' depends on axioms: [propext, Quot.sound]
+info: RegisterFlagWordSpec.lean:88:0: 'MarbleCore.RegisterFlagWord.equality_flag' depends on axioms: [propext, Quot.sound]
+info: RegisterFlagWordSpec.lean:89:0: 'MarbleCore.RegisterFlagWord.shift_left_value' depends on axioms: [propext, Quot.sound]
+info: RegisterFlagWordSpec.lean:90:0: 'MarbleCore.RegisterFlagWord.shift_right_value' depends on axioms: [propext, Quot.sound]
+ℹ [249/333] Replayed RegisterFlagWordTyped
+info: RegisterFlagWordTyped.lean:203:0: 'MarbleCore.RegisterFlagWord.public_flatten' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RegisterFlagWordTyped.lean:204:0: 'MarbleCore.RegisterFlagWord.public_enter' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RegisterFlagWordTyped.lean:205:0: 'MarbleCore.RegisterFlagWord.word_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RegisterFlagWordTyped.lean:206:0: 'MarbleCore.RegisterFlagWord.word_flatten' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [250/333] Replayed RippleTyped
+info: RippleTyped.lean:155:0: 'PriorArt.RippleTyped.valid_word' depends on axioms: [propext, Quot.sound]
+info: RippleTyped.lean:156:0: 'PriorArt.RippleTyped.typed_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RippleTyped.lean:157:0: 'PriorArt.RippleTyped.typed_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RippleTyped.lean:158:0: 'PriorArt.RippleTyped.typed_block_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RippleTyped.lean:159:0: 'PriorArt.RippleTyped.typed_entry_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RippleTyped.lean:160:0: 'PriorArt.RippleTyped.typed_block_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [251/333] Replayed RippleNative
+info: RippleNative.lean:140:0: 'PriorArt.RippleNative.initial_matches' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RippleNative.lean:141:0: 'PriorArt.RippleNative.event_port' depends on axioms: [propext, Quot.sound]
+info: RippleNative.lean:142:0: 'PriorArt.RippleNative.meter_events' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RippleNative.lean:143:0: 'PriorArt.RippleNative.native_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [252/333] Replayed RegisterFlagWordNative
+info: RegisterFlagWordNative.lean:96:0: 'MarbleCore.RegisterFlagWord.right_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RegisterFlagWordNative.lean:97:0: 'MarbleCore.RegisterFlagWord.native_from_meter' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RegisterFlagWordNative.lean:98:0: 'MarbleCore.RegisterFlagWord.word_native' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RegisterFlagWordNative.lean:99:0: 'MarbleCore.RegisterFlagWord.right_native' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [253/333] Replayed CPUArith
+info: CPUArith.lean:151:0: 'MarbleCore.CPUArith.arith_body_meter' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [254/333] Replayed CPUArithReady
+info: CPUArithReady.lean:60:0: 'MarbleCore.CPUArith.arith_plan_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CPUArithReady.lean:61:0: 'MarbleCore.CPUArith.arith_ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [255/333] Replayed CPUCallQuiet
+info: CPUCallQuiet.lean:18:0: 'MarbleCore.CPUCallQuiet.slice_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [256/333] Replayed CPUWordCallSegment
+info: CPUWordCallSegment.lean:124:0: 'MarbleCore.CPUWordCallSegment.word_call_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [257/333] Replayed CPUArithSegment
+info: CPUArithSegment.lean:75:0: 'MarbleCore.CPUArith.arith_body_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [258/333] Replayed CPUArithValue
+info: CPUArithValue.lean:24:0: 'MarbleCore.CPUArith.add_value8' depends on axioms: [propext, Quot.sound]
+info: CPUArithValue.lean:25:0: 'MarbleCore.CPUArith.sub_value8' depends on axioms: [propext, Quot.sound]
+ℹ [259/333] Replayed CPUArithInstruction
+info: CPUArithInstruction.lean:54:0: 'MarbleCore.CPUArith.arithmetic_instruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [260/333] Replayed CPUArithCanonical
+info: CPUArithCanonical.lean:114:0: 'MarbleCore.CPUArith.canonical_arithmetic_instruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CPUArithCanonical.lean:115:0: 'MarbleCore.CPUArith.fetch_ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CPUArithCanonical.lean:116:0: 'MarbleCore.CPUArith.arith_canonical_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [261/333] Replayed CPUArithEncoding
+info: CPUArithEncoding.lean:69:0: 'MarbleCore.CPUArith.value_operand' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CPUArithEncoding.lean:70:0: 'MarbleCore.CPUArith.value_cut_digit' depends on axioms: [propext, Quot.sound]
+info: CPUArithEncoding.lean:71:0: 'MarbleCore.CPUArith.result_word_encoding' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [262/333] Replayed CPUArithSuccessor
+info: CPUArithSuccessor.lean:80:0: 'MarbleCore.CPUArith.canonical_successor_arith' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CPUArithSuccessor.lean:81:0: 'MarbleCore.CPUArith.exact_arithmetic_instruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [263/333] Replayed CPUArithUniform
+info: CPUArithUniform.lean:35:0: 'MarbleCore.CPUArith.arith_honesty_progress' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [264/333] Replayed DecdBody
+info: DecdBody.lean:149:0: 'MarbleCore.DecdBody.decrement_value' depends on axioms: [propext, Quot.sound]
+info: DecdBody.lean:150:0: 'MarbleCore.DecdBody.ripple_meter' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [265/333] Replayed WriteGroup
+info: WriteGroup.lean:122:0: 'MarbleCore.WriteGroup.write_group_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [266/333] Replayed DecdStage
+info: DecdStage.lean:153:0: 'MarbleCore.DecdStage.stage_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [267/333] Replayed Marbly8Decd
+info: Marbly8Decd.lean:114:0: 'MarbleCore.Marbly8Decd.decd_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Marbly8Decd.lean:115:0: 'MarbleCore.Marbly8Decd.body_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Marbly8Decd.lean:116:0: 'MarbleCore.Marbly8Decd.decd_body' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [268/333] Replayed DecdCanonical
+info: DecdCanonical.lean:345:0: 'MarbleCore.DecdCanonical.canonical_isa_decd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DecdCanonical.lean:346:0: 'MarbleCore.DecdCanonical.canonical_decd_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DecdCanonical.lean:347:0: 'MarbleCore.DecdCanonical.canonical_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DecdCanonical.lean:348:0: 'MarbleCore.DecdCanonical.canonical_decd_native' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DecdCanonical.lean:349:0: 'MarbleCore.DecdCanonical.canonical_decd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DecdCanonical.lean:350:0: 'MarbleCore.DecdCanonical.canonical_fetch_ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DecdCanonical.lean:351:0: 'MarbleCore.DecdCanonical.canonical_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [269/333] Replayed DecdHonestyProgress
+info: DecdHonestyProgress.lean:27:0: 'MarbleCore.DecdHonestyProgress.decd_honesty_progress' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [270/333] Replayed Marbly8ArithmeticControl
+info: Marbly8ArithmeticControl.lean:100:0: 'MarbleCore.Marbly8Uniform.arith_honesty' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Marbly8ArithmeticControl.lean:101:0: 'MarbleCore.Marbly8Uniform.decd_honesty' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Marbly8ArithmeticControl.lean:102:0: 'MarbleCore.Marbly8Uniform.six_opcode_honesty_progress' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [271/333] Replayed CPUReadCallProjected
+info: CPUReadCallProjected.lean:118:0: 'MarbleCore.CPUReadCallProjected.read_call_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [272/333] Replayed CPUWriteCallSegment
+info: CPUWriteCallSegment.lean:68:0: 'MarbleCore.CPUWriteCallSegment.write_call_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [273/333] Replayed CPUStaticGroup
+info: CPUStaticGroup.lean:166:0: 'MarbleCore.CPUStaticGroup.static_write' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CPUStaticGroup.lean:167:0: 'MarbleCore.CPUStaticGroup.static_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [274/333] Replayed CPUStateFrame
+info: CPUStateFrame.lean:44:0: 'MarbleCore.CPUStateFrame.two_slice_frame' depends on axioms: [propext, Quot.sound]
+ℹ [275/333] Replayed CPUCanonicalGroup
+info: CPUCanonicalGroup.lean:294:0: 'MarbleCore.CPUCanonicalGroup.canonical_write' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CPUCanonicalGroup.lean:295:0: 'MarbleCore.CPUCanonicalGroup.canonical_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [276/333] Replayed CPUMoveBody
+info: CPUMoveBody.lean:244:0: 'MarbleCore.CPUMoveBody.body_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CPUMoveBody.lean:245:0: 'MarbleCore.CPUMoveBody.arg_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CPUMoveBody.lean:246:0: 'MarbleCore.CPUMoveBody.bit_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [277/333] Replayed CPUMoveStaticCache
+info: CPUMoveStaticCache.lean:102:0: 'MarbleCore.CPUMoveStaticCache.fastBody_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [278/333] Replayed Marbly8MoveUniform
+info: Marbly8MoveUniform.lean:84:0: 'MarbleCore.Marbly8Uniform.move_honesty_progress' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [279/333] Replayed Marbly8MoveControl
+info: Marbly8MoveControl.lean:94:0: 'MarbleCore.Marbly8Uniform.move_honesty' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [280/333] Replayed Marbly8Fourteen
+info: Marbly8Fourteen.lean:30:0: 'MarbleCore.Marbly8Uniform.fourteen_opcode_honesty_progress' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [281/333] Replayed Marbly8RepresentationReady
+info: Marbly8RepresentationReady.lean:63:0: 'MarbleCore.Marbly8Uniform.canonical_valid_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Marbly8RepresentationReady.lean:64:0: 'MarbleCore.Marbly8Uniform.canonical_native_from_rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [282/333] Replayed Marbly8StaticFactors
+info: Marbly8StaticFactors.lean:23:0: 'MarbleCore.Marbly8Uniform.fourteen_factors' depends on axioms: [propext]
+ℹ [283/333] Replayed RAMControlPath
+info: RAMControlPath.lean:169:0: 'MarbleCore.RAMControlPath.addressFold_correct' depends on axioms: [propext]
+info: RAMControlPath.lean:170:0: 'MarbleCore.RAMControlPath.stage_reader' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RAMControlPath.lean:171:0: 'MarbleCore.RAMControlPath.stages_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [284/333] Replayed RAMInstruction
+info: RAMInstruction.lean:91:0: 'MarbleCore.RAMControlPath.ram_honesty_progress' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [285/333] Replayed Marbly8Uniform
+info: Marbly8Uniform.lean:128:0: 'MarbleCore.Marbly8Uniform.uniform_factors' depends on axioms: [propext]
+info: Marbly8Uniform.lean:129:0: 'MarbleCore.Marbly8Uniform.instruction_honesty_progress' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Marbly8Uniform.lean:130:0: 'MarbleCore.Marbly8Uniform.instruction_legal_end' depends on axioms: [propext, Quot.sound]
+info: Marbly8Uniform.lean:131:0: 'MarbleCore.Marbly8Uniform.instruction_initial_matches' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Marbly8Uniform.lean:132:0: 'MarbleCore.Marbly8Uniform.instruction_native' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [286/333] Replayed Marbly8CanonicalObserve
+info: Marbly8CanonicalObserve.lean:145:0: 'MarbleCore.Marbly8Canonical.canonical_rom_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Marbly8CanonicalObserve.lean:146:0: 'MarbleCore.Marbly8Canonical.canonical_reg_observe' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Marbly8CanonicalObserve.lean:147:0: 'MarbleCore.Marbly8Canonical.canonical_mem_observe' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Marbly8CanonicalObserve.lean:148:0: 'MarbleCore.Marbly8Canonical.observe_pc' depends on axioms: [propext, Quot.sound]
+info: Marbly8CanonicalObserve.lean:149:0: 'MarbleCore.Marbly8Canonical.observe_halt' depends on axioms: [propext]
+info: Marbly8CanonicalObserve.lean:150:0: 'MarbleCore.Marbly8Canonical.observe_fault' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Marbly8CanonicalObserve.lean:151:0: 'MarbleCore.Marbly8Canonical.slice_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [287/333] Replayed RegisterFlagWordAccess
+info: RegisterFlagWordAccess.lean:130:0: 'MarbleCore.RegisterFlagWord.external_meter_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RegisterFlagWordAccess.lean:131:0: 'MarbleCore.RegisterFlagWord.external_meter' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RegisterFlagWordAccess.lean:132:0: 'MarbleCore.RegisterFlagWord.external_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [288/333] Replayed RegisterFlagWordAccessNative
+info: RegisterFlagWordAccessNative.lean:35:0: 'MarbleCore.RegisterFlagWord.access_native' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [289/333] Replayed SharedRAM8Check
+info: SharedRAM8Check.lean:206:0: 'MarbleCore.SharedRAM8Check.structure_sound' depends on axioms: [propext]
+info: SharedRAM8Check.lean:207:0: 'MarbleCore.SharedRAM8Check.accepted_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SharedRAM8Check.lean:208:0: 'MarbleCore.SharedRAM8Check.accepted_native' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SharedRAM8Check.lean:209:0: 'MarbleCore.SharedRAM8Check.accepted_from_rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [290/333] Replayed SharedRAM8Ready
+info: SharedRAM8Ready.lean:87:0: 'MarbleCore.SharedRAM8Ready.ready_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SharedRAM8Ready.lean:88:0: 'MarbleCore.SharedRAM8Ready.ready_native' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [291/333] Replayed RegisterALUWordBridge
+info: RegisterALUWordBridge.lean:67:0: 'MarbleCore.RegisterALUWord.load_low' depends on axioms: [propext, Quot.sound]
+info: RegisterALUWordBridge.lean:68:0: 'MarbleCore.RegisterALUWord.load_physical' depends on axioms: [propext, Quot.sound]
+info: RegisterALUWordBridge.lean:69:0: 'MarbleCore.RegisterALUWord.access_then_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [293/333] Replayed Bus
+info: Bus.lean:229:0: 'MarbleCore.Bus.alu_embeds' depends on axioms: [propext]
+info: Bus.lean:230:0: 'MarbleCore.Bus.ram_embeds' depends on axioms: [propext]
+info: Bus.lean:231:0: 'MarbleCore.Bus.flatten_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bus.lean:232:0: 'MarbleCore.Bus.enter_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bus.lean:233:0: 'MarbleCore.Bus.accepted_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bus.lean:234:0: 'MarbleCore.Bus.accepted_native' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bus.lean:235:0: 'MarbleCore.Bus.literal_native' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [294/333] Replayed BusCheck
+info: BusCheck.lean:90:0: 'MarbleCore.BusCheck.witnessCheck_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BusCheck.lean:91:0: 'MarbleCore.BusCheck.checkedCase_sound' depends on axioms: [propext, Quot.sound]
+info: BusCheck.lean:92:0: 'MarbleCore.BusCheck.witness_native' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [296/333] Replayed RegisterLogicDistinct
+info: RegisterLogicDistinct.lean:240:0: 'MarbleCore.RegisterLogicDistinct.preserves_register_wires' does not depend on any axioms
+info: RegisterLogicDistinct.lean:241:0: 'MarbleCore.RegisterLogicDistinct.flatten_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RegisterLogicDistinct.lean:242:0: 'MarbleCore.RegisterLogicDistinct.enter_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RegisterLogicDistinct.lean:243:0: 'MarbleCore.RegisterLogicDistinct.arithmetic_bit' does not depend on any axioms
+info: RegisterLogicDistinct.lean:244:0: 'MarbleCore.RegisterLogicDistinct.subtraction_bit' does not depend on any axioms
+info: RegisterLogicDistinct.lean:245:0: 'MarbleCore.RegisterLogicDistinct.audited' depends on axioms: [propext]
+info: RegisterLogicDistinct.lean:246:0: 'MarbleCore.RegisterLogicDistinct.honesty' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RegisterLogicDistinct.lean:247:0: 'MarbleCore.RegisterLogicDistinct.two_calls' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RegisterLogicDistinct.lean:248:0: 'MarbleCore.RegisterLogicDistinct.native_honesty' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [297/333] Replayed RegisterLogicFullWord
+info: RegisterLogicFullWord.lean:251:0: 'MarbleCore.RegisterLogicFullWord.logic_pointwise' depends on axioms: [propext, Quot.sound]
+info: RegisterLogicFullWord.lean:252:0: 'MarbleCore.RegisterLogicFullWord.word_meter' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RegisterLogicFullWord.lean:253:0: 'MarbleCore.RegisterLogicFullWord.word_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RegisterLogicFullWord.lean:254:0: 'MarbleCore.RegisterLogicFullWord.addition' depends on axioms: [propext, Quot.sound]
+info: RegisterLogicFullWord.lean:255:0: 'MarbleCore.RegisterLogicFullWord.subtraction' depends on axioms: [propext, Quot.sound]
+info: RegisterLogicFullWord.lean:256:0: 'MarbleCore.RegisterLogicFullWord.room_cost' depends on axioms: [propext, Quot.sound]
+ℹ [298/333] Replayed RegisterLogicFullWordAccess
+info: RegisterLogicFullWordAccess.lean:114:0: 'MarbleCore.RegisterLogicFullWord.external_meter_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RegisterLogicFullWordAccess.lean:115:0: 'MarbleCore.RegisterLogicFullWord.external_meter' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RegisterLogicFullWordAccess.lean:116:0: 'MarbleCore.RegisterLogicFullWord.external_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [299/333] Replayed RegisterLogicFullWordTyped
+info: RegisterLogicFullWordTyped.lean:234:0: 'MarbleCore.RegisterLogicFullWord.wordAux_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RegisterLogicFullWordTyped.lean:235:0: 'MarbleCore.RegisterLogicFullWord.word_flatten' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RegisterLogicFullWordTyped.lean:236:0: 'MarbleCore.RegisterLogicFullWord.word_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RegisterLogicFullWordTyped.lean:237:0: 'MarbleCore.RegisterLogicFullWord.public_enter' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RegisterLogicFullWordTyped.lean:238:0: 'MarbleCore.RegisterLogicFullWord.public_arith' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RegisterLogicFullWordTyped.lean:239:0: 'MarbleCore.RegisterLogicFullWord.public_access' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [300/333] Replayed RegisterLogicFullWordNative
+info: RegisterLogicFullWordNative.lean:130:0: 'MarbleCore.RegisterLogicFullWord.word_native' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RegisterLogicFullWordNative.lean:131:0: 'MarbleCore.RegisterLogicFullWord.access_exit' depends on axioms: [propext, Quot.sound]
+info: RegisterLogicFullWordNative.lean:132:0: 'MarbleCore.RegisterLogicFullWord.access_native' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [301/333] Replayed SharedAddress4
+info: SharedAddress4.lean:108:0: 'MarbleCore.SharedAddress.read_honest' depends on axioms: [propext, Quot.sound]
+info: SharedAddress4.lean:109:0: 'MarbleCore.SharedAddress.write_honest' depends on axioms: [propext, Quot.sound]
+ℹ [302/333] Replayed SharedAddressTradeoff
+info: SharedAddressTradeoff.lean:94:0: 'MarbleCore.SharedAddress.footprint' depends on axioms: [propext, Quot.sound]
+info: SharedAddressTradeoff.lean:95:0: 'MarbleCore.SharedAddress.audit_native' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SharedAddressTradeoff.lean:96:0: 'MarbleCore.SharedAddress.crossover_changed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SharedAddressTradeoff.lean:97:0: 'MarbleCore.SharedAddress.crossover_unchanged' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SharedAddressTradeoff.lean:98:0: 'MarbleCore.SharedAddress.footprint_break_even' depends on axioms: [propext, Quot.sound]
+ℹ [304/333] Replayed RegisterLogic
+info: RegisterLogic.lean:240:0: 'MarbleCore.RegisterLogic.preserves_register_wires' does not depend on any axioms
+info: RegisterLogic.lean:241:0: 'MarbleCore.RegisterLogic.flatten_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RegisterLogic.lean:242:0: 'MarbleCore.RegisterLogic.enter_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RegisterLogic.lean:243:0: 'MarbleCore.RegisterLogic.arithmetic_bit' does not depend on any axioms
+info: RegisterLogic.lean:244:0: 'MarbleCore.RegisterLogic.subtraction_bit' does not depend on any axioms
+info: RegisterLogic.lean:245:0: 'MarbleCore.RegisterLogic.audited' depends on axioms: [propext]
+info: RegisterLogic.lean:246:0: 'MarbleCore.RegisterLogic.honesty' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RegisterLogic.lean:247:0: 'MarbleCore.RegisterLogic.two_calls' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RegisterLogic.lean:248:0: 'MarbleCore.RegisterLogic.native_honesty' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [305/333] Replayed RegisterLogicWord
+info: RegisterLogicWord.lean:221:0: 'MarbleCore.RegisterLogicWord.word_meter' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RegisterLogicWord.lean:222:0: 'MarbleCore.RegisterLogicWord.word_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RegisterLogicWord.lean:223:0: 'MarbleCore.RegisterLogicWord.addition' depends on axioms: [propext, Quot.sound]
+info: RegisterLogicWord.lean:224:0: 'MarbleCore.RegisterLogicWord.subtraction' depends on axioms: [propext, Quot.sound]
+info: RegisterLogicWord.lean:225:0: 'MarbleCore.RegisterLogicWord.room_cost' depends on axioms: [propext, Quot.sound]
+ℹ [306/333] Replayed RegisterLogicWordAccess
+info: RegisterLogicWordAccess.lean:120:0: 'MarbleCore.RegisterLogicWord.external_meter_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RegisterLogicWordAccess.lean:121:0: 'MarbleCore.RegisterLogicWord.external_meter' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RegisterLogicWordAccess.lean:122:0: 'MarbleCore.RegisterLogicWord.external_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [307/333] Replayed RegisterLogicWordTyped
+info: RegisterLogicWordTyped.lean:233:0: 'MarbleCore.RegisterLogicWord.wordAux_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RegisterLogicWordTyped.lean:234:0: 'MarbleCore.RegisterLogicWord.word_flatten' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RegisterLogicWordTyped.lean:235:0: 'MarbleCore.RegisterLogicWord.word_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RegisterLogicWordTyped.lean:236:0: 'MarbleCore.RegisterLogicWord.public_enter' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RegisterLogicWordTyped.lean:237:0: 'MarbleCore.RegisterLogicWord.public_arith' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RegisterLogicWordTyped.lean:238:0: 'MarbleCore.RegisterLogicWord.public_access' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [308/333] Replayed RegisterLogicWordNative
+info: RegisterLogicWordNative.lean:130:0: 'MarbleCore.RegisterLogicWord.arithmetic_native' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RegisterLogicWordNative.lean:131:0: 'MarbleCore.RegisterLogicWord.access_exit' depends on axioms: [propext, Quot.sound]
+info: RegisterLogicWordNative.lean:132:0: 'MarbleCore.RegisterLogicWord.access_native' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [309/333] Replayed SerialAddressNative
+info: SerialAddressNative.lean:57:0: 'MarbleCore.SerialRAMGenerator.set_address_native' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [310/333] Replayed SerialAddressCost
+info: SerialAddressCost.lean:79:0: 'MarbleCore.SerialRAMGenerator.all_address_replicas' depends on axioms: [propext, Quot.sound]
+info: SerialAddressCost.lean:80:0: 'MarbleCore.SerialRAMGenerator.full_address_budget_bound' depends on axioms: [propext, Quot.sound]
+ℹ [312/333] Replayed SerialRAMProof
+info: SerialRAMProof.lean:124:0: 'MarbleCore.SerialRAM12.load_schedule' depends on axioms: [propext]
+info: SerialRAMProof.lean:125:0: 'MarbleCore.SerialRAM12.store_schedule' depends on axioms: [propext]
+info: SerialRAMProof.lean:126:0: 'MarbleCore.SerialRAM12.addr_schedule' depends on axioms: [propext]
+info: SerialRAMProof.lean:127:0: 'MarbleCore.SerialRAM12.load_honest' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SerialRAMProof.lean:128:0: 'MarbleCore.SerialRAM12.store_honest' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SerialRAMProof.lean:129:0: 'MarbleCore.SerialRAM12.address_honest' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [313/333] Replayed SerialRAMMetered
+info: SerialRAMMetered.lean:73:0: 'MarbleCore.SerialRAM12.command_honest' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SerialRAMMetered.lean:74:0: 'MarbleCore.SerialRAM12.command_native' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [316/333] Replayed TreeRAMCapacity
+info: TreeRAMCapacity.lean:96:0: 'PriorArt.TreeRAMCapacity.cut_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TreeRAMCapacity.lean:97:0: 'PriorArt.TreeRAMCapacity.three_outlets_insufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TreeRAMCapacity.lean:98:0: 'PriorArt.TreeRAMCapacity.retained_binary_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TreeRAMCapacity.lean:99:0: 'PriorArt.TreeRAMCapacity.four_mebibyte_retained_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [317/333] Replayed TreeRAMTransport
+info: TreeRAMTransport.lean:69:0: 'PriorArt.TreeRAMCapacity.cube_length' depends on axioms: [propext, Quot.sound]
+info: TreeRAMTransport.lean:70:0: 'PriorArt.TreeRAMCapacity.transport_cube_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TreeRAMTransport.lean:71:0: 'PriorArt.TreeRAMCapacity.single_departure_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TreeRAMTransport.lean:72:0: 'PriorArt.TreeRAMCapacity.binary_departures_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [318/333] Replayed TreeRAM12Interfaces
+info: TreeRAM12Interfaces.lean:71:0: 'PriorArt.TreeRAM12.low_metered' depends on axioms: [propext, Quot.sound]
+info: TreeRAM12Interfaces.lean:72:0: 'PriorArt.TreeRAM12.high_metered' depends on axioms: [propext, Quot.sound]
+info: TreeRAM12Interfaces.lean:73:0: 'PriorArt.TreeRAM12.address_metered' depends on axioms: [propext, Quot.sound]
+info: TreeRAM12Interfaces.lean:74:0: 'PriorArt.TreeRAM12.four_cut_transcripts_distinct' depends on axioms: [propext]
+info: TreeRAM12Interfaces.lean:75:0: 'PriorArt.TreeRAM12.word_return_uses_four_outcomes' depends on axioms: [propext]
+ℹ [321/333] Replayed FlatImportFixture
+info: FlatImportFixture.lean:31:0: 'PriorArt.FlatImportFixture.smallCPU_size' does not depend on any axioms
+info: FlatImportFixture.lean:32:0: 'PriorArt.FlatImportFixture.smallCPU_admissible' does not depend on any axioms
+info: FlatImportFixture.lean:33:0: 'PriorArt.FlatImportFixture.smallCPU_roundTrip' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [323/333] Replayed OneBarrelScopedAdapter
+info: OneBarrelScopedAdapter.lean:43:0: 'PriorArt.OneBarrelReceiptAdapter.blueprint_scoped_metered' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [326/333] Replayed Ani
+info: Ani.lean:71:0: 'PriorArt.Ani.Fig9.correct' does not depend on any axioms
+info: Ani.lean:72:0: 'PriorArt.Ani.Fig9.internal' does not depend on any axioms
+info: Ani.lean:152:0: 'PriorArt.Ani.Fig13.correct' does not depend on any axioms
+info: Ani.lean:153:0: 'PriorArt.Ani.Fig13.internal' does not depend on any axioms
+info: Ani.lean:154:0: 'PriorArt.Ani.Fig13.lineCounts' does not depend on any axioms
+info: Ani.lean:221:0: 'PriorArt.Ani.Fig14.correct' does not depend on any axioms
+info: Ani.lean:222:0: 'PriorArt.Ani.Fig14.subroute_flips' does not depend on any axioms
+info: Ani.lean:434:0: 'PriorArt.Ani.setterAux_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Ani.lean:435:0: 'PriorArt.Ani.binaryBasisCount_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Ani.lean:436:0: 'PriorArt.Ani.binaryBasisCount_both' depends on axioms: [propext, Quot.sound]
+info: Ani.lean:438:0: 'PriorArt.Ani.setChain_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Ani.lean:439:0: 'PriorArt.Ani.readChain_correct' depends on axioms: [propext, Quot.sound]
+info: Ani.lean:440:0: 'PriorArt.Ani.setBank_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Ani.lean:441:0: 'PriorArt.Ani.compiler_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Ani.lean:442:0: 'PriorArt.Ani.compiler_sequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Ani.lean:443:0: 'PriorArt.Ani.readerBits_exact' depends on axioms: [propext]
+ℹ [327/333] Replayed MergedPayload
+info: ../research/shared-toggle/lean/fig12-15/MergedPayload.lean:94:0: 'UMCFormal.MergedPayload.transition' does not depend on any axioms
+info: ../research/shared-toggle/lean/fig12-15/MergedPayload.lean:95:0: 'UMCFormal.MergedPayload.noEarlyExit' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [328/333] Replayed Normalize
+info: Normalize.lean:168:0: 'PriorArt.Normalize.AniStyle.edge_firstExit' depends on axioms: [propext, Quot.sound]
+info: Normalize.lean:169:0: 'PriorArt.Normalize.UMCStyle.mergedPayload_firstExit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Normalize.lean:170:0: 'PriorArt.Normalize.BickfordStyle.ring_firstExit' depends on axioms: [propext, Quot.sound]
+info: Normalize.lean:171:0: 'PriorArt.Normalize.PittStyle.read_firstExit' depends on axioms: [propext, Quot.sound]
+ℹ [329/333] Replayed CompareHalts
+info: CompareHalts.lean:78:0: 'PriorArt.CompareHalts.halted_source' depends on axioms: [propext]
+info: CompareHalts.lean:79:0: 'PriorArt.CompareHalts.both_halt' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [330/333] Replayed ExternalCertificates
+info: ExternalCertificates.lean:30:0: 'PriorArt.Certificate.External.umc_accepted' does not depend on any axioms
+info: ExternalCertificates.lean:31:0: 'PriorArt.Certificate.External.bickford_accepted' does not depend on any axioms
+info: ExternalCertificates.lean:32:0: 'PriorArt.Certificate.External.pitt_accepted' does not depend on any axioms
+info: ExternalCertificates.lean:33:0: 'PriorArt.Certificate.External.ani_accepted' does not depend on any axioms
+info: ExternalCertificates.lean:34:0: 'PriorArt.Certificate.External.cut_rejected' does not depend on any axioms
+info: ExternalCertificates.lean:35:0: 'PriorArt.Certificate.External.umc_matches' does not depend on any axioms
+info: ExternalCertificates.lean:36:0: 'PriorArt.Certificate.External.bickford_matches' does not depend on any axioms
+info: ExternalCertificates.lean:37:0: 'PriorArt.Certificate.External.pitt_matches' does not depend on any axioms
+info: ExternalCertificates.lean:38:0: 'PriorArt.Certificate.External.ani_matches' does not depend on any axioms
+info: ExternalCertificates.lean:39:0: 'PriorArt.Certificate.External.umc_certificate' depends on axioms: [propext, Quot.sound]
+ℹ [331/333] Replayed Integrity
+info: Integrity.lean:149:0: INTEGRITY PASS: 7417 public PriorArt/MarbleCore theorems audited
+info: Integrity.lean:150:0: DEPENDENCY PASS: PriorArt.CompareSources.two_carriers_same_prefix
+info: Integrity.lean:154:0: DEPENDENCY PASS: PriorArt.CompareHalts.both_halt
+info: Integrity.lean:157:0: DEPENDENCY PASS: PriorArt.BickfordObservable.observation_iff
+info: Integrity.lean:160:0: DEPENDENCY PASS: PriorArt.PittObservable.observation_iff
+info: Integrity.lean:162:0: DEPENDENCY PASS: PriorArt.UMCObservable.UniversalLine.arbitrary_program
+info: Integrity.lean:164:0: DEPENDENCY PASS: PriorArt.InteropExamples.Bickford.exported
+info: Integrity.lean:166:0: DEPENDENCY PASS: PriorArt.InteropExamples.pitt
+info: Integrity.lean:168:0: DEPENDENCY PASS: PriorArt.DirectedGizmos.positions_iff
+info: Integrity.lean:171:0: DEPENDENCY PASS: PriorArt.DirectedWiring.hidden_equivalent
+info: Integrity.lean:173:0: DEPENDENCY PASS: PriorArt.DirectedTensor.tensor_language
+info: Integrity.lean:175:0: DEPENDENCY PASS: PriorArt.LanguageTensor.public_language_iff
+info: Integrity.lean:178:0: DEPENDENCY PASS: PriorArt.DirectObservable.original_universality
+info: Integrity.lean:181:0: DEPENDENCY PASS: PriorArt.ResourceComparison.pair_context_iff
+info: Integrity.lean:183:0: DEPENDENCY PASS: PriorArt.ResourceComparison.Flat.translatedBoard_contract
+info: Integrity.lean:186:0: DEPENDENCY PASS: PriorArt.DirectedQuotient.class_execution_iff
+info: Integrity.lean:189:0: DEPENDENCY PASS: PriorArt.Progress.scan_classifies
+info: Integrity.lean:192:0: DEPENDENCY PASS: PriorArt.FiniteResidual.finite_residual_iff
+info: Integrity.lean:194:0: DEPENDENCY PASS: PriorArt.ExecutableHiding.finite_hidden_eq
+info: Integrity.lean:197:0: DEPENDENCY PASS: PriorArt.ChungCompatibility.quotient_projection
+info: Integrity.lean:202:0: DEPENDENCY PASS: PriorArt.ResourceBounds.bick_local_exact
+info: Integrity.lean:204:0: DEPENDENCY PASS: PriorArt.ResourceBounds.umc_local_exact
+info: Integrity.lean:206:0: DEPENDENCY PASS: PriorArt.ChungSeparation.total_separation
+info: Integrity.lean:209:0: DEPENDENCY PASS: PriorArt.ChungTerminatingSeparation.terminating_separation
+info: Integrity.lean:214:0: DEPENDENCY PASS: PriorArt.GoalTerminalization.bounded_reach_iff
+info: Integrity.lean:217:0: DEPENDENCY PASS: PriorArt.GoalTerminalization.class_bounded_reach_iff
+info: Integrity.lean:219:0: DEPENDENCY PASS: PriorArt.BoundaryInsulation.insulated_ordinary_iff
+info: Integrity.lean:223:0: DEPENDENCY PASS: PriorArt.BoundaryWrapper.wrapper_language
+info: Integrity.lean:226:0: DEPENDENCY PASS: PriorArt.BoundaryWrapper.Regression.separation_removed
+info: Integrity.lean:229:0: DEPENDENCY PASS: PriorArt.SelectiveOperational.actual_uniform_iff
+info: Integrity.lean:232:0: DEPENDENCY PASS: PriorArt.SelectiveOperational.actual_fixed_iff
+info: Integrity.lean:235:0: DEPENDENCY PASS: PriorArt.SelectiveHardness.sound_iff_cover
+info: Integrity.lean:238:0: DEPENDENCY PASS: PriorArt.OperationalQuotient.uniform_decorated_iff
+info: Integrity.lean:241:0: DEPENDENCY PASS: PriorArt.OperationalQuotient.fixed_decorated_iff
+info: Integrity.lean:244:0: DEPENDENCY PASS: PriorArt.SelectiveQuotientHardness.quotient_iff_cover
+info: Integrity.lean:247:0: DEPENDENCY PASS: PriorArt.WordEndpoint.quotient_endpoint_iff
+info: Integrity.lean:250:0: DEPENDENCY PASS: PriorArt.WordEndpoint.representative_iff
+info: Integrity.lean:253:0: DEPENDENCY PASS: PriorArt.LabelCutQuotient.quotient_iff_label_cut
+info: Integrity.lean:256:0: DEPENDENCY PASS: PriorArt.LabelCutNetwork.quotient_iff_cut
+info: Integrity.lean:259:0: DEPENDENCY PASS: PriorArt.LabelCutGap.quotient_gap_realized
+info: Integrity.lean:262:0: DEPENDENCY PASS: PriorArt.LabelCutQuotient.bounded_quotient_counterexample
+info: Integrity.lean:265:0: DEPENDENCY PASS: PriorArt.ReachableResidual.safe_confined_iff
+info: Integrity.lean:268:0: DEPENDENCY PASS: PriorArt.ExecutableLabelCut.safe_correct
+info: Integrity.lean:271:0: DEPENDENCY PASS: PriorArt.ExecutableLabelCut.quotient_correct
+info: Integrity.lean:275:0: DEPENDENCY PASS: PriorArt.OneBitGap.reset
+info: Integrity.lean:278:0: DEPENDENCY PASS: PriorArt.OneBitGap.one_bit_gap
+info: Integrity.lean:283:0: DEPENDENCY PASS: PriorArt.TwoLetterCover.quotient_iff_cover
+info: Integrity.lean:287:0: DEPENDENCY PASS: PriorArt.TwoLetterCover.zero_or_one
+info: Integrity.lean:290:0: DEPENDENCY PASS: PriorArt.InjectiveCalls.quotient_least
+info: Integrity.lean:294:0: DEPENDENCY PASS: PriorArt.ResetCut.reset_every_call
+info: Integrity.lean:298:0: DEPENDENCY PASS: PriorArt.ResetCut.quotient_iff_cut
+info: Integrity.lean:303:0: DEPENDENCY PASS: PriorArt.ResetCut.quotient_budget_iff
+info: Integrity.lean:307:0: DEPENDENCY PASS: PriorArt.ResetCompiler.compile_correct
+info: Integrity.lean:311:0: DEPENDENCY PASS: PriorArt.ResetCompiler.materialize_correct
+info: Integrity.lean:315:0: DEPENDENCY PASS: PriorArt.ResetCompiler.materialize_unique
+info: Integrity.lean:318:0: DEPENDENCY PASS: PriorArt.ResetCompiler.materialize_length
+info: Integrity.lean:321:0: DEPENDENCY PASS: PriorArt.Sharp.small_quotient_cut
+info: Integrity.lean:326:0: DEPENDENCY PASS: PriorArt.Sharp.sharp_quotient_bound
+info: Integrity.lean:331:0: DEPENDENCY PASS: PriorArt.Sharp.one_terminal_bound
+info: Integrity.lean:334:0: DEPENDENCY PASS: PriorArt.Sharp.twice_bound
+info: Integrity.lean:337:0: DEPENDENCY PASS: PriorArt.Sharp.Linear.exact_linear
+info: Integrity.lean:342:0: DEPENDENCY PASS: PriorArt.Sharp.Linear.exact_literal_classes
+info: Integrity.lean:346:0: DEPENDENCY PASS: PriorArt.Sharp.Linear.visits
+info: Integrity.lean:350:0: DEPENDENCY PASS: PriorArt.Sharp.Quadratic.exact_quadratic
+info: Integrity.lean:356:0: DEPENDENCY PASS: PriorArt.Sharp.Quadratic.diverges
+info: Integrity.lean:359:0: DEPENDENCY PASS: PriorArt.ShortCalls.Binary.quotient_iff_cover
+info: Integrity.lean:364:0: DEPENDENCY PASS: PriorArt.ShortCalls.Binary.bipartite
+info: Integrity.lean:367:0: DEPENDENCY PASS: PriorArt.BipartiteRealization.quotient_realizes
+info: Integrity.lean:371:0: DEPENDENCY PASS: PriorArt.ShortCalls.ThreeVisits.quotient_iff_not_wins
+info: Integrity.lean:377:0: DEPENDENCY PASS: PriorArt.ShortCalls.ThreeStates.quotient_iff_not_wins
+info: Integrity.lean:383:0: DEPENDENCY PASS: PriorArt.ShortCalls.Binary.matching_optimal
+info: Integrity.lean:386:0: DEPENDENCY PASS: PriorArt.ShortCalls.Uniform.quotient_iff_cross
+info: Integrity.lean:389:0: DEPENDENCY PASS: PriorArt.ResetExecutableBridge.compiler_checker_commutes
+info: Integrity.lean:397:0: DEPENDENCY PASS: PriorArt.TypedElaboration.flatten_sound
+info: Integrity.lean:400:0: DEPENDENCY PASS: PriorArt.OneBarrelReceiptAdapter.blueprint_metered
+info: Integrity.lean:408:0: DEPENDENCY PASS: PriorArt.FlatImport.importCircuit_exact
+info: Integrity.lean:410:0: DEPENDENCY PASS: PriorArt.OneBarrelReceiptAdapter.next_blueprint_metered
+info: Integrity.lean:418:0: DEPENDENCY PASS: PriorArt.FlatImportFixture.smallCPU_roundTrip
+info: Integrity.lean:423:0: DEPENDENCY PASS: PriorArt.FullImportCheck.replayCheck_sound
+info: Integrity.lean:427:0: DEPENDENCY PASS: PriorArt.FullImportCheck.replayCheck_native
+info: Integrity.lean:434:0: DEPENDENCY PASS: PriorArt.FullImportCheck.replayCheck_native_from_rest
+info: Integrity.lean:440:0: DEPENDENCY PASS: MarbleCore.RegisterCell.native_honesty
+info: Integrity.lean:445:0: DEPENDENCY PASS: MarbleCore.RegisterBank.bank_honesty
+info: Integrity.lean:450:0: DEPENDENCY PASS: PriorArt.RippleBit.full_adder
+info: Integrity.lean:455:0: DEPENDENCY PASS: PriorArt.TreeRAM12.read_native
+info: Integrity.lean:460:0: DEPENDENCY PASS: PriorArt.TreeRAMCapacity.four_mebibyte_retained_lower_bound
+info: Integrity.lean:464:0: DEPENDENCY PASS: MarbleCore.RegisterBank.bank_native_honesty
+info: Integrity.lean:469:0: DEPENDENCY PASS: PriorArt.RippleWord.word_first
+info: Integrity.lean:474:0: DEPENDENCY PASS: PriorArt.RippleTyped.typed_block_first
+info: Integrity.lean:479:0: DEPENDENCY PASS: PriorArt.RippleMeter.word_meter
+info: Integrity.lean:484:0: DEPENDENCY PASS: PriorArt.TreeRAMCapacity.transport_cube_bound
+info: Integrity.lean:488:0: DEPENDENCY PASS: PriorArt.RippleNative.native_word
+info: Integrity.lean:494:0: DEPENDENCY PASS: MarbleCore.RegisterALU.native_honesty
+info: Integrity.lean:499:0: DEPENDENCY PASS: MarbleCore.RegisterALU.preserves_register_wires
+info: Integrity.lean:504:0: DEPENDENCY PASS: MarbleCore.SerialRAM12.command_native
+info: Integrity.lean:509:0: DEPENDENCY PASS: MarbleCore.SerialRAM12.command_honest
+info: Integrity.lean:515:0: DEPENDENCY PASS: MarbleCore.RegisterALUWord.word_native
+info: Integrity.lean:520:0: DEPENDENCY PASS: MarbleCore.RegisterLogicWord.arithmetic_native
+info: Integrity.lean:525:0: DEPENDENCY PASS: MarbleCore.SerialRAMGenerator.word_native
+info: Integrity.lean:530:0: DEPENDENCY PASS: MarbleCore.SerialRAMGenerator.set_address_native
+info: Integrity.lean:534:0: DEPENDENCY PASS: MarbleCore.RegisterLogicFullWord.word_native
+info: Integrity.lean:539:0: DEPENDENCY PASS: MarbleCore.SharedAddress.audit_native
+info: Integrity.lean:543:0: DEPENDENCY PASS: MarbleCore.BusCheck.witness_native
+info: Integrity.lean:548:0: DEPENDENCY PASS: MarbleCore.Bus.alu_embeds
+info: Integrity.lean:553:0: DEPENDENCY PASS: MarbleCore.Bus.ram_embeds
+info: Integrity.lean:558:0: DEPENDENCY PASS: MarbleCore.RegisterFlagWord.word_native
+info: Integrity.lean:563:0: DEPENDENCY PASS: MarbleCore.RegisterFlagWord.right_native
+info: Integrity.lean:568:0: DEPENDENCY PASS: MarbleCore.CallMux.call_native
+info: Integrity.lean:573:0: DEPENDENCY PASS: MarbleCore.ReadMux.call_first
+info: Integrity.lean:576:0: DEPENDENCY PASS: MarbleCore.SharedRAM8Check.accepted_native
+info: Integrity.lean:580:0: DEPENDENCY PASS: MarbleCore.RegisterFlagWord.access_native
+info: Integrity.lean:584:0: DEPENDENCY PASS: MarbleCore.SharedRAM8Ready.ready_native
+info: Integrity.lean:588:0: DEPENDENCY PASS: MarbleCore.Marbly8Checked.instruction_honesty
+info: Integrity.lean:592:0: DEPENDENCY PASS: MarbleCore.Marbly8Checked.fibonacci_native_from_rest
+info: Integrity.lean:598:0: DEPENDENCY PASS: MarbleCore.Marbly8RAMProjection.checked_ram_native
+info: Integrity.lean:602:0: DEPENDENCY PASS: MarbleCore.Marbly8Halt.halt_checkpoint_uniform
+info: Integrity.lean:607:0: DEPENDENCY PASS: MarbleCore.Marbly8Halt.halt_native
+info: Integrity.lean:612:0: DEPENDENCY PASS: MarbleCore.Marbly8ISALegal.step_legal
+info: Integrity.lean:616:0: DEPENDENCY PASS: MarbleCore.Marbly8Canonical.canonical_halt
+info: Integrity.lean:620:0: DEPENDENCY PASS: MarbleCore.Marbly8Uniform.halt_honesty_progress
+info: Integrity.lean:623:0: DEPENDENCY PASS: MarbleCore.Marbly8Uniform.jump_honesty_progress
+info: Integrity.lean:627:0: DEPENDENCY PASS: MarbleCore.Marbly8Uniform.branch_honesty_progress
+info: Integrity.lean:631:0: DEPENDENCY PASS: MarbleCore.Dispatcher.dispatch_native
+info: Integrity.lean:635:0: DEPENDENCY PASS: MarbleCore.Marbly8Uniform.native_of_honesty_progress
+info: Integrity.lean:638:0: DEPENDENCY PASS: MarbleCore.CPUArith.arith_honesty_progress
+info: Integrity.lean:641:0: DEPENDENCY PASS: MarbleCore.CPUArith.exact_arithmetic_instruction
+info: Integrity.lean:645:0: DEPENDENCY PASS: MarbleCore.DecdHonestyProgress.decd_honesty_progress
+info: Integrity.lean:648:0: DEPENDENCY PASS: MarbleCore.Marbly8Uniform.six_opcode_honesty_progress
+info: Integrity.lean:653:0: DEPENDENCY PASS: MarbleCore.CPUMoveBody.body_segment
+info: Integrity.lean:657:0: DEPENDENCY PASS: MarbleCore.Marbly8Uniform.fourteen_opcode_honesty_progress
+info: Integrity.lean:661:0: DEPENDENCY PASS: MarbleCore.Marbly8Uniform.move_honesty
+info: Integrity.lean:665:0: DEPENDENCY PASS: MarbleCore.Marbly8Uniform.move_honesty_progress
+info: Integrity.lean:668:0: DEPENDENCY PASS: MarbleCore.LoadWordBody.load_word
+info: Integrity.lean:671:0: DEPENDENCY PASS: MarbleCore.StoreWordBody.store_word
+info: Integrity.lean:674:0: DEPENDENCY PASS: MarbleCore.RAMQuiet.segment_of_visits
+info: Integrity.lean:677:0: DEPENDENCY PASS: MarbleCore.Marbly8Uniform.canonical_native_from_rest
+info: Integrity.lean:681:0: DEPENDENCY PASS: MarbleCore.CanonicalRAMCommand.load_command
+info: Integrity.lean:687:0: DEPENDENCY PASS: MarbleCore.CanonicalRAMCommand.store_command
+info: Integrity.lean:693:0: DEPENDENCY PASS: MarbleCore.CanonicalRAMCommand.set_command
+info: Integrity.lean:698:0: DEPENDENCY PASS: MarbleCore.RAMControlPath.stages_segment
+info: Integrity.lean:703:0: DEPENDENCY PASS: MarbleCore.RAMControlPath.ram_honesty_progress
+info: Integrity.lean:709:0: DEPENDENCY PASS: MarbleCore.Marbly8Uniform.instruction_honesty_progress
+info: Integrity.lean:713:0: DEPENDENCY PASS: MarbleCore.Marbly8Uniform.instruction_initial_matches
+info: Integrity.lean:716:0: DEPENDENCY PASS: MarbleCore.Marbly8Uniform.instruction_legal_end
+info: Integrity.lean:719:0: DEPENDENCY PASS: MarbleCore.Marbly8Uniform.instruction_native
+Build completed successfully (333 jobs).
+VERIFIED: 440 locked files, 7417 theorem declarations, 144 dependency checks.

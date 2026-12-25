@@ -1,3 +1,17 @@
+import Marbly8Uniform
+import Marbly8StaticFactors
+import CanonicalRAMCommand
+import Marbly8CanonicalSTORE
+import Marbly8RepresentationReady
+import Marbly8CanonicalObserve
+import Marbly8CanonicalCommand
+import Marbly8Fourteen
+import Marbly8MoveUniform
+import Marbly8CanonicalRAMPost
+import CommandStatic
+import RAMQuiet
+import Marbly8ArithmeticControl
+import Marbly8UniformBase
 import Marbly8Halt
 import RegisterFlagWordAccessNative
 import SharedRAM8Ready
@@ -592,6 +606,119 @@ run_cmd (checkDependencies ``MarbleCore.Marbly8Halt.halt_checkpoint_uniform
 
 run_cmd (checkDependencies ``MarbleCore.Marbly8Halt.halt_native
   [``MarbleCore.Marbly8Halt.halt_uniform,
+   ``PriorArt.OneBarrelReceiptAdapter.replay_metered,
+   ``MarbleRelay.OneBarrel.pass])
+
+run_cmd (checkDependencies ``MarbleCore.Marbly8ISALegal.step_legal
+  [``MarbleCore.Marbly8ISALegal.step_preserves_data,
+   ``MarbleCore.Marbly8ISALegal.step_preserves_control])
+
+run_cmd (checkDependencies ``MarbleCore.Marbly8Canonical.canonical_halt
+  [``MarbleCore.Marbly8Canonical.halt_ready,
+   ``MarbleCore.Marbly8Halt.halt_checkpoint_uniform])
+
+run_cmd (checkDependencies ``MarbleCore.Marbly8Uniform.halt_honesty_progress
+  [``MarbleCore.Marbly8Halt.halt_checkpoint_uniform])
+
+run_cmd (checkDependencies ``MarbleCore.Marbly8Uniform.jump_honesty_progress
+  [``MarbleCore.Marbly8JMP.jump_uniform,
+   ``MarbleCore.Marbly8Canonical.jump_ready])
+
+run_cmd (checkDependencies ``MarbleCore.Marbly8Uniform.branch_honesty_progress
+  [``MarbleCore.Marbly8JNZ.branch_uniform,
+   ``MarbleCore.Marbly8Canonical.branch_scan_ready])
+
+run_cmd (checkDependencies ``MarbleCore.Dispatcher.dispatch_native
+  [``PriorArt.OneBarrelReceiptAdapter.replay_metered,
+   ``MarbleRelay.OneBarrel.pass])
+
+run_cmd (checkDependencies ``MarbleCore.Marbly8Uniform.native_of_honesty_progress
+  [``MarbleCore.Dispatcher.dispatch_native])
+
+run_cmd (checkDependencies ``MarbleCore.CPUArith.arith_honesty_progress
+  [``MarbleCore.CPUArith.exact_arithmetic_instruction])
+
+run_cmd (checkDependencies ``MarbleCore.CPUArith.exact_arithmetic_instruction
+  [``MarbleCore.CPUArith.canonical_arithmetic_instruction,
+   ``MarbleCore.CPUArith.canonical_successor_arith])
+
+run_cmd (checkDependencies ``MarbleCore.DecdHonestyProgress.decd_honesty_progress
+  [``MarbleCore.DecdCanonical.canonical_isa_decd])
+
+run_cmd (checkDependencies ``MarbleCore.Marbly8Uniform.six_opcode_honesty_progress
+  [``MarbleCore.CPUArith.arith_honesty_progress,
+   ``MarbleCore.DecdHonestyProgress.decd_honesty_progress,
+   ``MarbleCore.Marbly8Uniform.control_honesty_progress])
+
+run_cmd (checkDependencies ``MarbleCore.CPUMoveBody.body_segment
+  [``MarbleCore.CPUMoveBody.prefix_segment,
+   ``MarbleCore.CPUMoveBody.bit_segment])
+
+run_cmd (checkDependencies ``MarbleCore.Marbly8Uniform.fourteen_opcode_honesty_progress
+  [``MarbleCore.Marbly8Uniform.six_opcode_honesty_progress,
+   ``MarbleCore.Marbly8Uniform.move_honesty])
+
+run_cmd (checkDependencies ``MarbleCore.Marbly8Uniform.move_honesty
+  [``MarbleCore.CPUMoveBody.body_segment,
+   ``MarbleCore.Dispatcher.dispatch])
+
+run_cmd (checkDependencies ``MarbleCore.Marbly8Uniform.move_honesty_progress
+  [``MarbleCore.CPUMoveStaticCache.fastBody_sound])
+
+run_cmd (checkDependencies ``MarbleCore.LoadWordBody.load_word
+  [``MarbleCore.LoadBitBody.load_bit])
+
+run_cmd (checkDependencies ``MarbleCore.StoreWordBody.store_word
+  [``MarbleCore.StoreBitBody.store_bit])
+
+run_cmd (checkDependencies ``MarbleCore.RAMQuiet.segment_of_visits
+  [``MarbleCore.QuietSegment.meter_prefix_local])
+
+run_cmd (checkDependencies ``MarbleCore.Marbly8Uniform.canonical_native_from_rest
+  [``MarbleCore.Marbly8Uniform.canonical_valid_state,
+   ``PriorArt.FullImportCheck.shared_validState_prepare])
+
+run_cmd (checkDependencies ``MarbleCore.CanonicalRAMCommand.load_command
+  [``MarbleCore.LoadWordBody.load_word,
+   ``MarbleCore.CommandBody.wrap_body,
+   ``MarbleCore.Marbly8Canonical.canonical_load_post,
+   ``MarbleCore.RAMQuiet.segment_of_visits])
+
+run_cmd (checkDependencies ``MarbleCore.CanonicalRAMCommand.store_command
+  [``MarbleCore.StoreWordBody.store_word,
+   ``MarbleCore.CommandBody.wrap_spec_visits,
+   ``MarbleCore.Marbly8Canonical.canonical_store_except,
+   ``MarbleCore.RAMQuiet.segment_of_visits])
+
+run_cmd (checkDependencies ``MarbleCore.CanonicalRAMCommand.set_command
+  [``MarbleCore.AddressBody.set_address_cpu,
+   ``MarbleCore.Marbly8Canonical.canonical_address_except,
+   ``MarbleCore.RAMQuiet.segment_of_visits])
+
+run_cmd (checkDependencies ``MarbleCore.RAMControlPath.stages_segment
+  [``MarbleCore.CanonicalRAMCommand.set_command,
+   ``MarbleCore.RAMControlPath.stage_reader,
+   ``MarbleCore.QuietSegment.seg_append])
+
+run_cmd (checkDependencies ``MarbleCore.RAMControlPath.ram_honesty_progress
+  [``MarbleCore.RAMControlPath.stages_segment,
+   ``MarbleCore.CanonicalRAMCommand.load_command,
+   ``MarbleCore.CanonicalRAMCommand.store_command,
+   ``MarbleCore.Dispatcher.dispatch])
+
+run_cmd (checkDependencies ``MarbleCore.Marbly8Uniform.instruction_honesty_progress
+  [``MarbleCore.Marbly8Uniform.fourteen_opcode_honesty_progress,
+   ``MarbleCore.RAMControlPath.ram_honesty_progress])
+
+run_cmd (checkDependencies ``MarbleCore.Marbly8Uniform.instruction_initial_matches
+  [``MarbleCore.Marbly8Uniform.canonical_native_from_rest])
+
+run_cmd (checkDependencies ``MarbleCore.Marbly8Uniform.instruction_legal_end
+  [``MarbleCore.Marbly8ISALegal.step_legal])
+
+run_cmd (checkDependencies ``MarbleCore.Marbly8Uniform.instruction_native
+  [``MarbleCore.Marbly8Uniform.instruction_honesty_progress,
+   ``MarbleCore.Marbly8Uniform.native_of_honesty_progress,
    ``PriorArt.OneBarrelReceiptAdapter.replay_metered,
    ``MarbleRelay.OneBarrel.pass])
 
