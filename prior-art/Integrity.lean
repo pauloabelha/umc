@@ -1,3 +1,12 @@
+import Marbly8Halt
+import RegisterFlagWordAccessNative
+import SharedRAM8Ready
+import Marbly8RAMProjection
+import CPUCheckpointSegment
+import RegisterFlagWordNative
+import RegisterFlagWordSpec
+import ReadMux
+import SharedRAM8Check
 import BusCheck
 import RegisterLogicFullWordNative
 import SharedAddressTradeoff
@@ -531,5 +540,59 @@ run_cmd (checkDependencies ``MarbleCore.Bus.ram_embeds
   [``MarbleCore.SerialRAM12.layout,
    ``MarbleCore.Bus.circuit,
    ``MarbleCore.Bus.ramProject])
+
+run_cmd (checkDependencies ``MarbleCore.RegisterFlagWord.word_native
+  [``MarbleCore.RegisterFlagWord.word_meter,
+   ``PriorArt.OneBarrelReceiptAdapter.replay_metered,
+   ``MarbleRelay.OneBarrel.pass])
+
+run_cmd (checkDependencies ``MarbleCore.RegisterFlagWord.right_native
+  [``MarbleCore.RegisterFlagWord.right_meter,
+   ``PriorArt.OneBarrelReceiptAdapter.replay_metered,
+   ``MarbleRelay.OneBarrel.pass])
+
+run_cmd (checkDependencies ``MarbleCore.CallMux.call_native
+  [``MarbleCore.CallMux.call_receipt,
+   ``PriorArt.OneBarrelReceiptAdapter.replay_metered,
+   ``MarbleRelay.OneBarrel.pass])
+
+run_cmd (checkDependencies ``MarbleCore.ReadMux.call_first
+  [``MarbleCore.ReadMux.call_meter])
+
+run_cmd (checkDependencies ``MarbleCore.SharedRAM8Check.accepted_native
+  [``PriorArt.OneBarrelReceiptAdapter.replay_metered,
+   ``MarbleRelay.OneBarrel.pass])
+
+run_cmd (checkDependencies ``MarbleCore.RegisterFlagWord.access_native
+  [``PriorArt.OneBarrelReceiptAdapter.replay_metered,
+   ``MarbleRelay.OneBarrel.pass])
+
+run_cmd (checkDependencies ``MarbleCore.SharedRAM8Ready.ready_native
+  [``MarbleCore.SharedRAM8Ready.ready_sound,
+   ``PriorArt.OneBarrelReceiptAdapter.replay_metered])
+
+run_cmd (checkDependencies ``MarbleCore.Marbly8Checked.instruction_honesty
+  [``MarbleCore.Marbly8Checked.observedSpec_sound,
+   ``PriorArt.FullImportCheck.replayCheck_sound])
+
+run_cmd (checkDependencies ``MarbleCore.Marbly8Checked.fibonacci_native_from_rest
+  [``MarbleCore.Marbly8Checked.fibonacci_check_sound,
+   ``MarbleCore.Marbly8Checked.native_chain,
+   ``PriorArt.FullImportCheck.replayCheck_prepare,
+   ``MarbleRelay.OneBarrel.pass])
+
+run_cmd (checkDependencies ``MarbleCore.Marbly8RAMProjection.checked_ram_native
+  [``MarbleCore.Marbly8RAMProjection.checked_ram_region,
+   ``MarbleCore.Marbly8Checked.instruction_native])
+
+run_cmd (checkDependencies ``MarbleCore.Marbly8Halt.halt_checkpoint_uniform
+  [``MarbleCore.Marbly8Halt.halt_uniform,
+   ``MarbleCore.Marbly8Halt.reader_shape_sound,
+   ``MarbleCore.Marbly8Halt.prefix_quiet])
+
+run_cmd (checkDependencies ``MarbleCore.Marbly8Halt.halt_native
+  [``MarbleCore.Marbly8Halt.halt_uniform,
+   ``PriorArt.OneBarrelReceiptAdapter.replay_metered,
+   ``MarbleRelay.OneBarrel.pass])
 
 end PriorArtIntegrity

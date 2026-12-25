@@ -1,0 +1,11 @@
+{
+  tested: 20460,
+  visits: 14672088,
+  mixed: 350,
+  mixedCrossings: 286888,
+  mixedActual: 2008216,
+  mixedOwed: 0,
+  mixedRequired: 2008216
+}
+PASS deliberate merged XOR/AND completion rejection
+PASS broken reverse shift continuation rejected

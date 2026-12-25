@@ -6,7 +6,7 @@ end-to-end acceptance application; GPT-2 inference is the eventual
 north star. No Doom milestone, no parallel-core shortcut before the
 single-core contracts close.
 
-[Master execution gates](EXECUTION-GATES.md) · [Gate 0 evidence and proof map](GATE0-EVIDENCE.md) · [Gate 1 evidence (open)](GATE1-EVIDENCE.md) · [word arithmetic and memory](GATE1-WORDS.md).
+[Master execution gates](EXECUTION-GATES.md) · [Gate 0 evidence and proof map](GATE0-EVIDENCE.md) · [Gate 1 evidence (open)](GATE1-EVIDENCE.md) · [word arithmetic and memory](GATE1-WORDS.md) · [live checklist](CHECKLIST.md) · [Gate 1A CPU evidence](GATE1A-EVIDENCE.md).
 
 ## Three principal documents
 

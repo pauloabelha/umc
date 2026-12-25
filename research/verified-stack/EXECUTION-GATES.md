@@ -48,7 +48,7 @@ mechanical tests remain separate; no fabricated VTech assembly.
 
 ## Gate 1 — verified MarbleCore and CPU (open)
 
-Owner priority refinement, 24 December 2026, 20:51 Rio:
+Owner priority refinement, 24 December 2026, 20:51 and 21:13 Rio:
 complete Gate 1A before addressing Gate 1B. Keep the original Gate 1
 exit criteria and never substitute a fast host operation for a circuit.
 
@@ -62,16 +62,13 @@ exit criteria and never substitute a fast host operation for a circuit.
   16×8-bit words. PC, instruction selection, conditional branches,
   arithmetic and memory accesses must be actual shared-switch
   traversals, not host dispatch or a copied shadow store.
-* Prove the single-instruction Honesty Theorem at the actual instruction
-  boundary, including ready-state frame, first exit, exact cost and
-  native schedule refinement. Derive whole-program replay from it.
+* Prove uniform single-instruction Honesty **and Progress** for all 16 supported opcodes and every legal locally-ready starting state of the actual fixed CPU, with exact ROM, initialized caller markers and complete retained frame. Distinguish capacity/fault from genuine HALT, and prove the first architectural checkpoint. Per-receipt soundness is not sufficient. Compose the uniform theorem directly with the Gate 0 native adapter for all admitted schedules and exact contact/debt accounting; do not re-prove scheduling per opcode.
 * Compile/assemble and execute Fibonacci (then sorting if useful) in
   UMC-Fast. Randomized UMC-Zoom checks must replay literal VTech-Net
   events with matching retained state/debt. Report any physically
   unqualified lower assumption separately.
 
-Do not wait for a globally optimized TreeRAM or generalized parallel bus
-before completing that small vertical slice. An explicitly proved bounded
+Do not touch Gate 1B or Gates 2–6 until Gate 1A closes. The sole work objective is the remaining uniform instruction/body/caller-return proof and final clean audit. Do not wait for a globally optimized TreeRAM or generalized parallel bus before completing that small vertical slice. An explicitly proved bounded
 baseline is preferable to a speculative fast design.
 
 ### Gate 1B — Marbly-32 and TreeRAM scale-up (locked until 1A)

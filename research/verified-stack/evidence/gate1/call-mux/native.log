@@ -1,0 +1,11 @@
+PASS 1 callers target 0 all initial bits × 10 schedules × repeated calls; cut rejected
+PASS 1 callers target 1 all initial bits × 10 schedules × repeated calls; cut rejected
+PASS 2 callers target 0 all initial bits × 10 schedules × repeated calls; cut rejected
+PASS 2 callers target 1 all initial bits × 10 schedules × repeated calls; cut rejected
+PASS 4 callers target 0 all initial bits × 10 schedules × repeated calls; cut rejected
+PASS 4 callers target 1 all initial bits × 10 schedules × repeated calls; cut rejected
+PASS 8 callers target 0 all initial bits × 10 schedules × repeated calls; cut rejected
+PASS 8 callers target 1 all initial bits × 10 schedules × repeated calls; cut rejected
+PASS 32 callers target 0 all initial bits × 10 schedules × repeated calls; cut rejected
+PASS 32 callers target 1 all initial bits × 10 schedules × repeated calls; cut rejected
+{"calls":3760,"visits":409400,"contacts":2995444,"charged":2865800,"startDebt":294621,"endDebt":164977}

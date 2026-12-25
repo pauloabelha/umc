@@ -1,0 +1,3 @@
+PASS exact standalone Lean RAM wires restricted to its 488 cells, actual B callback substitution; all 23,424 destinations and ten entries
+{"totalSites":8256,"ramSites":7808,"physicalBCells":8,"callerMarkerSites":320,"tests":7680,"loadVisits":[752,752],"storeVisits":[852,892]}
+{"nativeSchedules":10,"nativeCalls":300,"nativeVisits":70210,"contacts":493292,"scope":"conditional one-barrel discrete events, not physical collision"}

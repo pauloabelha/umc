@@ -1,0 +1,62 @@
+Accepted instruction 1: 2144 leaf crossings, full canonical state
+Accepted instruction 2: 2154 leaf crossings, full canonical state
+Accepted instruction 3: 2804 leaf crossings, full canonical state
+Accepted instruction 4: 4650 leaf crossings, full canonical state
+Accepted instruction 5: 572 leaf crossings, full canonical state
+Accepted instruction 6: 3818 leaf crossings, full canonical state
+Accepted instruction 7: 1076 leaf crossings, full canonical state
+Accepted instruction 8: 292 leaf crossings, full canonical state
+Accepted instruction 9: 4640 leaf crossings, full canonical state
+Accepted instruction 10: 764 leaf crossings, full canonical state
+Accepted instruction 11: 3808 leaf crossings, full canonical state
+Accepted instruction 12: 554 leaf crossings, full canonical state
+Accepted instruction 13: 976 leaf crossings, full canonical state
+Accepted instruction 14: 4660 leaf crossings, full canonical state
+Accepted instruction 15: 662 leaf crossings, full canonical state
+Accepted instruction 16: 3828 leaf crossings, full canonical state
+Accepted instruction 17: 2120 leaf crossings, full canonical state
+Accepted instruction 18: 292 leaf crossings, full canonical state
+Accepted instruction 19: 4650 leaf crossings, full canonical state
+Accepted instruction 20: 764 leaf crossings, full canonical state
+Accepted instruction 21: 3818 leaf crossings, full canonical state
+Accepted instruction 22: 554 leaf crossings, full canonical state
+Accepted instruction 23: 520 leaf crossings, full canonical state
+Accepted instruction 24: 4660 leaf crossings, full canonical state
+Accepted instruction 25: 878 leaf crossings, full canonical state
+Accepted instruction 26: 3828 leaf crossings, full canonical state
+Accepted instruction 27: 1076 leaf crossings, full canonical state
+Accepted instruction 28: 292 leaf crossings, full canonical state
+Accepted instruction 29: 4670 leaf crossings, full canonical state
+Accepted instruction 30: 752 leaf crossings, full canonical state
+Accepted instruction 31: 3838 leaf crossings, full canonical state
+Accepted instruction 32: 554 leaf crossings, full canonical state
+Accepted instruction 33: 748 leaf crossings, full canonical state
+Accepted instruction 34: 4660 leaf crossings, full canonical state
+Accepted instruction 35: 764 leaf crossings, full canonical state
+Accepted instruction 36: 3828 leaf crossings, full canonical state
+Accepted instruction 37: 1598 leaf crossings, full canonical state
+Accepted instruction 38: 292 leaf crossings, full canonical state
+Accepted instruction 39: 4660 leaf crossings, full canonical state
+Accepted instruction 40: 1070 leaf crossings, full canonical state
+Accepted instruction 41: 3828 leaf crossings, full canonical state
+Accepted instruction 42: 554 leaf crossings, full canonical state
+Accepted instruction 43: 520 leaf crossings, full canonical state
+Accepted instruction 44: 4690 leaf crossings, full canonical state
+Accepted instruction 45: 842 leaf crossings, full canonical state
+Accepted instruction 46: 3858 leaf crossings, full canonical state
+Accepted instruction 47: 1076 leaf crossings, full canonical state
+Accepted instruction 48: 292 leaf crossings, full canonical state
+Accepted instruction 49: 4670 leaf crossings, full canonical state
+Accepted instruction 50: 1058 leaf crossings, full canonical state
+Accepted instruction 51: 3838 leaf crossings, full canonical state
+Accepted instruction 52: 554 leaf crossings, full canonical state
+Accepted instruction 53: 1856 leaf crossings, full canonical state
+Accepted instruction 54: 10168 leaf crossings, full canonical state
+Accepted instruction 55: 1160 leaf crossings, full canonical state
+Accepted instruction 56: 6136 leaf crossings, full canonical state
+Accepted instruction 57: 32 leaf crossings, full canonical state
+Full connected named Fibonacci chain accepted (57 instructions), input zero, result B=89, mem[13]=89, actual HALT
+
+real	1m40.714s
+user	1m39.808s
+sys	0m0.742s

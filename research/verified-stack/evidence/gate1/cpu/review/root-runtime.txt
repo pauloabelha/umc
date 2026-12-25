@@ -1,0 +1,11 @@
+literal entire ALU internal wire equality 8575 internal links, 161 boundary links remapped
+{ count: 8704, visits: 23276276, overflow: 3584, branchTaken: 512 }
+all single set bits branch nonzero, high arg bits ignored
+REJECTED malformed NaN opcode Invalid word
+REJECTED malformed fractional opcode Invalid word
+REJECTED malformed NaN argument Invalid word
+REJECTED malformed fractional argument Invalid word
+REJECTED malformed raw invalid opcode Invalid word
+REJECTED malformed negative register Invalid register initialization
+REJECTED malformed undefined opcode Invalid word
+PASS independent exhaustive argument/last-slot/whole-ready-image checks
