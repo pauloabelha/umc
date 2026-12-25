@@ -1,0 +1,15 @@
+; Marbly-8, Harvard ROM. The marble's actual location is the PC.
+; A = previous, B = current, C = temporary, D = countdown.
+LDIA 0
+LDIB 1
+LDID 10
+loop:
+MOVCB
+ADD
+MOVAC
+DECD
+JNZD loop
+STORE 13
+LDIB 0
+LOAD 13
+HALT
