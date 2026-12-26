@@ -1,0 +1,15 @@
+{
+  "scope": "Synthetic distinct-seat assignment and rectangular quasistatic moment model, not stock geometry.",
+  "general_sorted_vector_pairs_k1_to_5": 4877,
+  "proper_assignment_checks": 4710277,
+  "two_seat_interval_combinations": 71280,
+  "two_seat_endpoint_checks": 1995840,
+  "accepted_two_seat_screens": 49,
+  "disagreements": 0,
+  "negative_control": {
+    "largest_single": 160,
+    "full_min": 196,
+    "full_max": 220,
+    "threshold": 208
+  }
+}

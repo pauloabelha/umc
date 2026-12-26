@@ -245,3 +245,17 @@ exhausted 544,000 synthetic interval cases found no disagreement.
 Distinct admission, full discharge/return, progress, dynamic tipping
 and stock qualification remain open. The independent conditional library
 now has 168 named theorems in 19 standalone modules.
+
+### Occupancy-dependent torque at a candidate tipping trough
+
+[seat-torque](barrel-threshold/seat-torque/README.md) shows why a count
+or total mass alone is not enough: at a fixed pose, each role contributes
+mass times its horizontal moment arm. For two distinct, unrestricted
+seats, nine new Lean theorems establish the exact rectangular interval
+screen and a negative control with one stable and one tipping full
+arrangement at the same count. An independently tested general sorted
+assignment shortcut uses the pair exchange identity; full general
+rearrangement is not mechanized. The official M-18 build illustration
+does not certify stable seats or dimensions. The separate conditional
+index now contains 177 named theorems in 20 modules. Real measurement,
+impact, discharge, admission and rearm remain open.

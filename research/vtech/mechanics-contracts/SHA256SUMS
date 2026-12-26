@@ -1,5 +1,5 @@
 c87ddc17a206536f859e09e0dcc880a7a1552b5e7068f2bdf81daf386c413d27  ./PortContract.lean
-b954bbaa8016577fa9177e55bbec9a2e08331b6ccfdc0051242c940495504260  ./README.md
+469288747502bec47fef8ecbdfd9444da0c4d6937456efdcc2496e4e528cef03  ./README.md
 50e7b107096d712f6b0863dfaf133bf5224ca5769c8344ff9166bf6d3b49fcd1  ./RailEnvelope.lean
 89f031268a5cb1e1cc598933c9f82d63466027c297021776209def2efd48a948  ./ballistic-transfer/BallisticTransfer.lean
 450f62e7def04b7f5300c9a82668369276b0e604d0f6b549f4a6940627701c8a  ./ballistic-transfer/PROTOCOL.md
@@ -13,6 +13,13 @@ eaf608afe7653d4b3577c2c4a3ad224688527bdfeca176fb40ae6fd6a1ed54a0  ./barrel-thres
 c1c3aee0c83a63c34fe42fd4479d6b93a6aa0d4265202448832630a210c5b4e6  ./barrel-threshold/SHA256SUMS
 da6fd1034eb47181c39c37325fa44d08d5bae3dba06fcc161eefb3853eb5008e  ./barrel-threshold/ThresholdRendezvous.lean
 bb33fe70f285b7c7b91405de5894066671ec5546e4a9261b332471d9ebb3a47e  ./barrel-threshold/lean-audit.txt
+7f83b34c2ccbcfc051da381cb00a0f8ecc41774bdf2f16d93ddd8d2c7e032f3c  ./barrel-threshold/seat-torque/PROTOCOL.md
+17696f7694b68c1531b29de2414c81c10653140feb012f82c0a60a95ea3bc66f  ./barrel-threshold/seat-torque/README.md
+b5d7f2ab60c741e0aac8b7b1a671230a6abd6e46c4dfd1f3ec4b3ba517d911e0  ./barrel-threshold/seat-torque/SHA256SUMS
+eda956a0ece29bb1827d6389ef25f9e545a95ad60a1ff3bbc52286e625d9bfb1  ./barrel-threshold/seat-torque/SeatTorque.lean
+9ec96d8955fd0f0149ef343f1b81fbfbb7480860290bc31ead943907ed574850  ./barrel-threshold/seat-torque/lean-audit.txt
+dd74fb81dcdb4bccc95f8402c471212f08275d73d40e65f8f75361487ea20a86  ./barrel-threshold/seat-torque/summary.json
+d9a1727a65e89450e9d499941aec7447821531009ffb090ba9abf4d94c253d7a  ./barrel-threshold/seat-torque/verify.py
 d2aa594ecb27f3b6f2fbcab7bac751a3073351d0581d7b2c3ee6fd1cbf3df4f3  ./barrel-threshold/summary.json
 cb4223eb84cfde83e88df891d49a0dc6c5cc76e3dcc0d0d864eda68a8ded2ae0  ./barrel-threshold/verify.py
 394c44f08c78612251fcfa17d9b9077ca39b9e9e18de7a4970e74e76c1e42f15  ./contact-regions/CONTACT-PROTOCOL.md
@@ -120,8 +127,8 @@ c07f8b78d56f13929414a19797c9f2f815e5c873b7e3f9c5b3ca82eb8cf10005  ./lift-phase/s
 064468376b6c2cbe56ac33c89c42be589ad2e94d8c8e2e689e914a73ede44b34  ./outlet-flight/lean-audit.txt
 9b5997a3f23c743549fa8e18dfd5858e183e273d20c698e1505d94cd681e523f  ./outlet-flight/summary.json
 62e7bb7d61146396a8bb680f0449bd605ebb2b08011ce498ab2363bf1c0ed3e4  ./outlet-flight/verify.py
-409c94d76d8c4cb4202d50d456f8ec65c1b82cbcbf5c89be1bbcd73638c795cb  ./proof-index-audit.txt
-41097b3764b27810a36c96be82362204f4857a6aafc771ad4987312f0c999c7a  ./proof-index.json
+31fe393a4ca9afae92050eeae2a4790346d3b7a4a989ea27af70d8b7797617a6  ./proof-index-audit.txt
+c746479b540b7b60bfe757821366c84ac36591aefe718358261539be89c1c93e  ./proof-index.json
 84852d8b39a629ad67f29fead5421cf53c9124143cab9e9468108b70fa187801  ./rail-audit.txt
 55c3f336817d106ec61018ac00b51b220fb88d88878203ec8f1dd36c6628bfac  ./ramp-lip/LipEnvelope.lean
 18e462d41836f140ba61f281ba109808468930e89857075e5ca82c5d31402cc8  ./ramp-lip/PROTOCOL.md
@@ -213,4 +220,4 @@ af5c252326a9f3c845f5ba719e48a01c4000d5c1f59699e573e238cc2ca40098  ./timestep-sen
 9b8dc2f5ce015e1589a534cb6bbdb64a576dd59043045858d09c43a3be44089a  ./timestep-sensitivity/sensitivity.mjs
 f1e0974ad1df0eefb505734586602cee30c5de6f520473f77bf5d4010a272da7  ./timestep-sensitivity/summary.json
 01025b64cf753630d1b624bce8ae5745e7b1f71246187774ed7e650daed1137a  ./timestep-sensitivity/verify.py
-98bad029ae568c579786b5cbb59f9b61abf4d11dbec981b3fa9cf37e8918d489  ./verify_proofs.py
+966e4181dfca19b2451c3ba19bca2d555a47ca44a5ef7b8271ed0c9ba0e4db23  ./verify_proofs.py

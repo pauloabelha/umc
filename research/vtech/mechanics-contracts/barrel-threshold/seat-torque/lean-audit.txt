@@ -1,0 +1,9 @@
+'UMC.Mechanics.SeatTorque.swap_gain' depends on axioms: [propext, Quot.sound]
+'UMC.Mechanics.SeatTorque.opposite_pairing_le_same' depends on axioms: [propext, Quot.sound]
+'UMC.Mechanics.SeatTorque.proper_le_max' depends on axioms: [propext]
+'UMC.Mechanics.SeatTorque.min_le_full' depends on axioms: [propext, Quot.sound]
+'UMC.Mechanics.SeatTorque.max_realized' depends on axioms: [propext, Quot.sound]
+'UMC.Mechanics.SeatTorque.min_realized' depends on axioms: [propext, Quot.sound]
+'UMC.Mechanics.SeatTorque.moment_mono' depends on axioms: [propext, Quot.sound]
+'UMC.Mechanics.SeatTorque.robust_iff_screen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UMC.Mechanics.SeatTorque.order_counterexample' does not depend on any axioms

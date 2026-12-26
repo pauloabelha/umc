@@ -105,7 +105,7 @@ four GPU schema tests and exact named-program artifact replays pass.
 The runtime candidate and combined proof build consumed matching pinned
 source blobs. The integration snapshot had 155 standalone mechanical lemmas. The
 [current mechanical index](../research/vtech/mechanics-contracts/proof-index.json)
-now independently audits 168 named theorems across 19 modules; the
+now independently audits 177 named theorems across 20 modules; the
 [connected receiver seam](../research/vtech/mechanics-contracts/receiver-seam/README.md)
 records 20 nominal traversals and the earlier separation-corridor result.
 
@@ -116,3 +116,9 @@ The [threshold rendezvous screen](../research/vtech/mechanics-contracts/barrel-t
 checks when an additive quasistatic load threshold implements the same
 abstract barrier for k admitted participants. This is conditional; actual
 stock threshold, distinct admission, discharge, return, and liveness are open.
+
+The [distinct-seat torque screen](../research/vtech/mechanics-contracts/barrel-threshold/seat-torque/README.md)
+refines the threshold premise when positions affect moment. Same count may
+produce different release outcomes. Exact two-seat interval iff and swap
+identity are checked; general assignment argument tested; stock seats and
+actual dynamics are not qualified.

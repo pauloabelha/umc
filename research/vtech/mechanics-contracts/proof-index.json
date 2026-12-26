@@ -1,7 +1,7 @@
 {
   "lean": "Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
   "proof_scope": "Standalone named theorems, not integrated lake build or physical certification.",
-  "theorem_count": 168,
+  "theorem_count": 177,
   "axioms": [
     "Classical.choice",
     "Quot.sound",
@@ -1079,6 +1079,75 @@
         },
         {
           "name": "UMC.Mechanics.ThresholdRendezvous.duplicate_control_counterexample",
+          "axioms": []
+        }
+      ]
+    },
+    {
+      "source": "barrel-threshold/seat-torque/SeatTorque.lean",
+      "sha256": "eda956a0ece29bb1827d6389ef25f9e545a95ad60a1ff3bbc52286e625d9bfb1",
+      "audit": "barrel-threshold/seat-torque/lean-audit.txt",
+      "checked_scope": "Exact two-seat interval moment threshold iff; pair exchange identity and order-sensitive negative control.",
+      "not_established": "Distinct stable seats, dynamic threshold law, actual geometry, release and rearm not validated. General assignment extremum is proved in prose and tested, not mechanized.",
+      "declarations": [
+        {
+          "name": "UMC.Mechanics.SeatTorque.swap_gain",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "UMC.Mechanics.SeatTorque.opposite_pairing_le_same",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "UMC.Mechanics.SeatTorque.proper_le_max",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "UMC.Mechanics.SeatTorque.min_le_full",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "UMC.Mechanics.SeatTorque.max_realized",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "UMC.Mechanics.SeatTorque.min_realized",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "UMC.Mechanics.SeatTorque.moment_mono",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "UMC.Mechanics.SeatTorque.robust_iff_screen",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "UMC.Mechanics.SeatTorque.order_counterexample",
           "axioms": []
         }
       ]
