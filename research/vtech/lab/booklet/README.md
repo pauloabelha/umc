@@ -1,9 +1,9 @@
 # Canonical booklet laboratory
 
-The root viewer is the course's executable atlas. Each tab uses [chapters.json](chapters.json) to link the exact course pages; the [linked PDF](../../papers/umc-course/Universal-Marble-Computer-Interactive.pdf) links back to each tab. One UI covers 18 distinct
-models: seven direct component examples (rocker, rocker loop, shared
-switch, modulo-four counter, INC, DEC, DECJZ), plus the eleven programmed
-lessons from the 51-page booklet. A direct construction deliberately has
+The root viewer is the course's executable atlas. Each tab uses [chapters.json](chapters.json) to link the exact course pages; the [linked PDF](../../papers/umc-course/Universal-Marble-Computer-Interactive.pdf) links back to each tab. One UI covers 19 distinct
+models: eight direct component examples (rocker, rocker loop, shared
+switch, modulo-four counter, INC, DEC, DECJZ, paired INC/DEC), plus the eleven programmed
+lessons from the 54-page booklet. A direct construction deliberately has
 no fabricated source or assembly. A programmed lesson uses the pinned
 course's MarbleC→Marbly and Marbly→UMC-IR→VTech-Net compilers; Jump
 starts at Marbly as in the book.
@@ -63,3 +63,5 @@ Actual stock geometry and mechanical fit remain open. Run
 `CHROME_BIN=... node research/vtech/lab/booklet/test-3d-browser.mjs`
 against the built preview. The separately archived model test still
 checks every declared input without rendering.
+
+The new Shared INC / DEC tab uses the four-switch fixed wiring of pp. 11–13. The input selector chooses one public request at a time; the source replay also chains INC then DEC without resetting the retained store or helper state.

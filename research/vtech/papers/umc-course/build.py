@@ -194,7 +194,7 @@ start('00 / READING MAP','One small step at a time')
 p('The first part of the course asks what we can build with the simplest rocker. We do not introduce a stronger component until the need for it appears. A second part follows actual programs through all of the software and hardware layers.')
 tbl(['part','concept','what changes'],[
  ['I · 1','Bit','one retained pose'],['I · 2','Loop','repeated visits'],['I · 3','Modulo four','carry between two bits'],
- ['I · 4','INC','a single increment'],['I · 5','DEC','borrow and underflow'],['I · 6','Forgotten path','why repair fails'],
+ ['I · 4','INC','a single increment'],['I · 5','DEC','borrow and underflow'],['I · 5A–C','Shared INC / DEC','one memory, two operations'],['I · 6','Forgotten path','why repair fails'],
  ['I · 7','DECJZ','explicit repair and two exits'],['I · 8','Two meetings','shared memory and synchronization'],
  ['II','Programmed circuits','gates, IF, adder, JMP, INC, DECJZ'],['III','Universality and stack','extensible memory, proof, compilers']
  ],[76,154,CW-230],9.2,23)
@@ -324,13 +324,60 @@ p('If k trailing zeros become ones, they gain 2<super>k</super>−1. Clearing th
 block('ONE SMALL STEP','INC and DEC are distinct direct wiring patterns. At this point we can implement either one, not yet call both on the same retained memory. This distinction will matter for universality.')
 finish()
 
+start('FOUNDATION / 05A','One register, two operations','Can INC and DEC use the same two bits without moving a rail?')
+p('Both INC and DEC begin at rocker A and complement its pose. But they disagree about where the marble must go next. The problem is not arithmetic; it is what the path remembers.',11.4,16)
+tbl(['new pose of A','INC demands','DEC demands'],[['0','visit B (carry)','stop'],['1','stop','visit B (borrow)']],[CW*.32,CW*.34,CW*.34],10.5,28)
+p('Begin at A = 0. In both experiments the rocker flips to 1 and the marble leaves to the right. Yet INC must stop and DEC must continue to B.',11.4,16)
+diagram_chain([('INC or DEC','different requests'),('A becomes 1','same outlet'),('Which next?','carry or borrow?')])
+p('Joining the entrance tracks erases the distinction. A fixed wire cannot give two different destinations to the same outlet. No extra ordinary rail can recover the lost history.',11.4,16)
+h('What a stronger bit must provide')
+p('Imagine a component with two entrances into <b>one</b> retained bit: Branch and Blind. Both flip it. Later we will build this component using a barrel, rockers, sorters and a resident helper marble.',11.4,16)
+tbl(['entrance','new pose','outlet'],[['Branch','1 − old pose','new pose (0 or 1)'],['Blind','1 − old pose','fixed outlet 2']],[CW*.31,CW*.28,CW*.41],10,25)
+block('THE KEY DISTINCTION','The shared switch adds a fixed Blind outlet. But its two entrances still do not give two separate branching paths. We need one more composition.')
+finish()
+
+start('FOUNDATION / 05B','One bit, two callers','Keep two equal copies, and let the last switch identify the operation.')
+p('Take two shared-switch components, P and M. Both begin with the same pose b. Together they encode one logical bit, not two independent data bits. Connect P’s Blind outlet to M’s Branch entrance, and M’s Blind outlet to P’s Branch entrance. These two wires are permanent.')
+top=y-6
+for j,(op,first,second,col) in enumerate([('INC','M · Blind','P · Branch',orange),('DEC','P · Blind','M · Branch',cyan)]):
+ Y=top-28-j*62
+ box(M+58,Y,92,38,op,color=light)
+ box(M+CW*.42,Y,130,38,first,color=pale)
+ box(M+CW*.77,Y,130,38,second,color=pale)
+ arr(M+104,Y,M+CW*.42-65,Y,col);arr(M+CW*.42+65,Y,M+CW*.77-65,Y,col)
+ arr(M+CW*.77+65,Y,W-M-2,Y,col)
+ center('fixed exit' if j==0 else 'fixed exit',M+CW*.595,Y+12,8,'Text',col)
+y=top-126
+p('The two lines are alternative traversals of the <b>same P and M</b>, not four switches. INC visits M blindly, then branches at P. DEC visits P blindly, then branches at M. Each operation therefore changes both copies, but their final branch outlets belong to different components.')
+tbl(['request','initial (P,M)','after Blind','after Branch'],[['INC','(0,0)','(0,1)','(1,1)'],['DEC','(0,0)','(1,0)','(1,1)'],['INC','(1,1)','(1,0)','(0,0)'],['DEC','(1,1)','(0,1)','(0,0)']],[CW*.19,CW*.27,CW*.27,CW*.27],10,25)
+p('Equality need not hold halfway through the operation. It holds before entry and after exit. This is a boundary invariant: both components receive exactly one visit, so both complement the same original value. No state is copied or reset invisibly. At the exit we know the new bit from the outlet and the request from whether we left P or M.')
+block('WHY THIS WORKS','Unlike the merged approach to a bare rocker, the last switch is different for INC and DEC. The paths never forget which operation is executing. A single logical bit now has two independent branching entrances.')
+finish()
+
+start('FOUNDATION / 05C','Two bits of shared memory','The complete fixed wiring, and two operations on the very same register.')
+p('A.P and A.M encode the low bit A; B.P and B.M encode the high bit B. INC enters A.M Blind; DEC enters A.P Blind. Every outlet is wired as follows (0 and 1 denote new poses).',11.3,15.5)
+tbl(['component','Branch 0','Branch 1','Blind outlet'],[['A.P','B.M Blind','INC done','A.M Branch'],['A.M','DEC done','B.P Blind','A.P Branch'],['B.P','overflow','INC done','B.M Branch'],['B.M','DEC done','underflow','B.P Branch']],[CW*.20,CW*.26,CW*.27,CW*.27],9.6,24)
+p('Start at BA = 01. In each pair, read P then M. A dash marks unequal copies; only “done” rows are public exits. These visits were replayed independently in both UMC and VTech-Net.',10.9,15,5)
+rec=json.loads((D/'primitives/bidirectional-two-bit-traces.json').read_text())
+rows=[['Start','—','11','00','01']]
+for label,part in [('INC',rec['worked']['first']),('DEC',rec['worked']['second'])]:
+ for i,e in enumerate(part['rows']):
+  a,b,c,d=e['poses']
+  w=word(a+2*c) if a==b and c==d else '—'
+  rows.append([label if i==0 else (label+' done' if i==len(part['rows'])-1 else ''),e['part']+' '+e['inlet'],f'{a}{b}',f'{c}{d}',w])
+tbl(['request','actual visit','A.P/M','B.P/M','BA'],rows,[65,166,83,83,CW-397],9.6,17)
+p('INC exits at 10. We collect the control marble and launch it at DEC’s entrance. No wire, data bit or pending helper state is changed by this new request. DEC exits at 01.',10.9,15,6)
+p('The four shared switches expand to 28 modeled device sites before transport and lifts. Stock fit is open. This is a direct FUN circuit, not compiled Marbly. See the <link href="https://github.com/pauloabelha/umc/blob/main/research/vtech/papers/umc-course/primitives/bidirectional-two-bit.mjs">exact netlist</link>, executable <link href="https://github.com/pauloabelha/umc/blob/main/research/vtech/papers/umc-course/primitives/test-bidirectional-two-bit.mjs">replay</link>, and the FUN paper’s shared-memory corollary.',10.2,14,5)
+block('PREDICT','Starting at 11, where will an INC request leave, and what will the next DEC request do?')
+finish()
+
 start('FOUNDATION / 06','Where did the path go?','A single entrance forgets why the marble arrived.')
 p('A counter-machine instruction called DECJZ must distinguish two situations. A positive number is decremented and takes the nonzero continuation. Zero stays zero and takes the zero continuation. The choice refers to the old number, not the final one.')
 tbl(['old BA','required new BA','continuation'],[['00','00','ZERO'],['01','00','DECREMENTED'],['10','01','DECREMENTED'],['11','10','DECREMENTED']],[130,145,CW-275],10,25)
 p('Our direct DEC almost does this: underflow occurs exactly when the old word is zero. But it changes 00 into 11. We must repair both bits before leaving through ZERO.')
 diagram_chain([('00','original'),('11','after DEC'),('10','same inlet again')])
 p('A natural attempt is to bring the marble back to the same DEC inlet. It fails: the machine treats 11 like an ordinary input and changes it to 10. It has no way to know the marble is returning in repair mode. A different path into the single inlet cannot help; once those paths merge, the history is absent from the local state.')
-block('THE CENTRAL PROBLEM','We need two operations on one retained bit: a Branch visit that flips the bit and chooses an outlet, and a Blind visit that flips it and always uses one fixed outlet. We must preserve the operation’s continuation, not duplicate the memory or silently restore it.')
+block('THE CENTRAL PROBLEM','We need two operations on one retained bit: a Branch visit that flips the bit and chooses an outlet, and a Blind visit that flips it and always uses one fixed outlet. We must preserve the operation’s continuation, not silently restore memory or treat independent copies as one.')
 p('This is a specific obstruction for this simple wiring, not a proof that every conceivable single-entrance collection is incapable of DECJZ. It tells us precisely which interface our next construction must provide.',10.5,15)
 finish()
 
@@ -599,14 +646,12 @@ block('PREDICT','Should DECJZ from n=1 take the zero successor? Explain why the 
 finish()
 execpage('decjz','11','DECJZ','I0–I3 test n’s four bits. If each is zero, the marble reaches I4 and sets output flag z=1; it never enters the decrement path. If any is one, the executable program enters I6 and borrows through I9 as needed; z stays zero. In a program with separate continuations these two paths would enter the appropriate next instructions.')
 
-start('11 / SHARED COUNTER','Two callers, one logical memory','INC and DECJZ must operate on the same number.')
-p('The compact INC and DECJZ circuits in Part I are separate fixed wiring patterns. They demonstrate the local arithmetic and the repair. Simply connecting their inputs does not give a shared counter: their Branch outputs need different destinations. The compiler must preserve the caller’s identity as well as the datum.')
-p('Use two shared switches U and V, equal at every call boundary. Caller INC uses V.Blind then U.Branch; caller DEC uses U.Blind then V.Branch. Their Branch exits have separate continuations. Both switches flip once, restoring equality.')
-diagram_chain([('INC inlet','V.Blind'),('U.Branch','flip and branch'),('INC return','U = V')])
-diagram_chain([('DEC inlet','U.Blind'),('V.Branch','flip and branch'),('DEC return','U = V')])
-tbl(['old common bit','after first flip','after second flip'],[['0','one 0, one 1','both 1'],['1','one 1, one 0','both 0']],[CW*.32,CW*.34,CW*.34],10,25)
-p('This is not a hidden copy operation. Each retained switch is changed by a real visit, and equality is a proved boundary invariant, not an assumption about intermediate states. A third independent repair caller requires explicit entry duplication and restored markers, as in the formal direct compiler.')
-block('BEFORE CLAIMING UNIVERSALITY','Both instructions must operate on one extensible counter, with correct continuations, no hidden reset, and distinct capacity and HALT outcomes. Our research manuscripts establish the abstract direct and fixed-interpreter constructions under their contracts.')
+start('11 / SHARED COUNTER','From DEC to conditional DEC','An independent repair continuation is still needed.')
+p('Recall the two-bit bidirectional register in Part I. Its two permanent request entrances change the same logical number. INC and DEC leave through separate normal and wrap exits. We can now ask for ZERO or DECREMENTED rather than a wrapping subtraction.')
+p('If the old number was positive, DEC’s normal exit already gives the required result. If it was zero, DEC wraps to all ones. A modular INC of that all-ones value restores zero, but if we simply connect the underflow to the ordinary INC entrance, both its regular overflow and the repair have the same exit. The lost-continuation problem reappears at this larger scale.')
+diagram_chain([('DEC underflow','all ones'),('INC repair','returns to zero'),('Which exit?','overflow or ZERO')])
+p('The direct DECJZ example earlier gives the repair its own Blind path. When both INC and DECJZ must share a fully reusable register, the additional access must itself preserve the caller. The formal construction uses explicit caller-return components and paired switches, never an invisible reset. The fixed-interpreter proof uses a direct tape construction rather than relying on this illustrative counter alone.')
+block('BEFORE CLAIMING UNIVERSALITY','Both instructions must operate on the same extensible storage, with correct continuations, no hidden reset, and distinct capacity and HALT outcomes. A bounded shared INC/DEC circuit is not yet a universal machine.')
 finish()
 
 start('12 / UNIVERSALITY','A tiny instruction set, a big result')
@@ -663,6 +708,7 @@ for title,t in [
 ('Direct loop','Starting at 1, three flips give 0.'),
 ('Modulo four','00, 01, 10, 11, 00 at successive returns.'),
 ('Direct INC','10 becomes 11; only A is visited.'),
+('Shared INC/DEC','INC from 11 wraps to 00 and overflows. DEC from 00 wraps to 11 and underflows; no wiring changes.'),
 ('Programmed loop','After two laps x=0, laps=0; the guard now selects HALT.'),
 ('NOT','a remains 1, y=0.'),
 ('AND','For 1,1 the visited assembly entries are I0, I2, I3, I1 (HALT). Both inputs stay 1 and y=1.'),

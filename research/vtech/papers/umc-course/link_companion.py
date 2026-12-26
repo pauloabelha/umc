@@ -1,10 +1,10 @@
-"""Create a linked edition of the original 51-page booklet without rewriting it."""
+"""Create a linked edition of the 54-page booklet without rewriting it."""
 import hashlib,json
 from pathlib import Path
 import fitz
 D=Path(__file__).resolve().parent
 src=D/'Universal-Marble-Computer.pdf'
-assert hashlib.sha256(src.read_bytes()).hexdigest()=='fbddb3d7ae3601311b4cd3ccf037bdd6cd51ac8ee8d1e519a189eeb56fcbeb17'
+assert 'One register, two operations' in fitz.open(src)[10].get_text()
 chapters=json.loads((D/'../../lab/booklet/chapters.json').read_text())
 base='https://umc-rust.vercel.app/research/vtech/lab/booklet/index.html'
 pages={}
@@ -13,7 +13,7 @@ for lesson,items in chapters.items():
         assert n not in pages
         pages[n]=lesson
 with fitz.open(src) as doc:
-    assert len(doc)==51
+    assert len(doc)==54
     for n,lesson in pages.items():
         page=doc[n-1]
         label='Open the executable companion: '+lesson.replace('direct-','direct ')
@@ -23,8 +23,8 @@ with fitz.open(src) as doc:
         page.insert_link({'kind':fitz.LINK_URI,'from':rect,'uri':base+'?lesson='+lesson})
     doc.save(D/'Universal-Marble-Computer-Interactive.pdf',garbage=4,deflate=True)
 with fitz.open(src) as a,fitz.open(D/'Universal-Marble-Computer-Interactive.pdf') as b:
-    assert len(a)==len(b)==51
-    for n in range(1,52):
+    assert len(a)==len(b)==54
+    for n in range(1,55):
         orig=a[n-1].get_text().strip();new=b[n-1].get_text().strip()
         if n in pages:
             lesson=pages[n];label='Open the executable companion: '+lesson.replace('direct-','direct ')

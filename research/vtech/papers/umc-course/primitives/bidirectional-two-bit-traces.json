@@ -1,0 +1,566 @@
+{
+  "wiring": [
+    7,
+    -2,
+    2,
+    -5,
+    5,
+    0,
+    -3,
+    -2,
+    6,
+    -5,
+    -4,
+    4
+  ],
+  "entries": {
+    "inc": 3,
+    "dec": 1
+  },
+  "names": [
+    "A.P",
+    "A.M",
+    "B.P",
+    "B.M"
+  ],
+  "examples": [
+    {
+      "operation": "inc",
+      "before": 0,
+      "after": 1,
+      "exit": -2,
+      "rows": [
+        {
+          "part": "A.M",
+          "inlet": "Blind",
+          "old": 0,
+          "new": 1,
+          "out": 2,
+          "next": 0,
+          "poses": [
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "part": "A.P",
+          "inlet": "Branch",
+          "old": 0,
+          "new": 1,
+          "out": 1,
+          "next": -2,
+          "poses": [
+            1,
+            1,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "dec",
+      "before": 0,
+      "after": 3,
+      "exit": -4,
+      "rows": [
+        {
+          "part": "A.P",
+          "inlet": "Blind",
+          "old": 0,
+          "new": 1,
+          "out": 2,
+          "next": 2,
+          "poses": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "part": "A.M",
+          "inlet": "Branch",
+          "old": 0,
+          "new": 1,
+          "out": 1,
+          "next": 5,
+          "poses": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "part": "B.P",
+          "inlet": "Blind",
+          "old": 0,
+          "new": 1,
+          "out": 2,
+          "next": 6,
+          "poses": [
+            1,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "part": "B.M",
+          "inlet": "Branch",
+          "old": 0,
+          "new": 1,
+          "out": 1,
+          "next": -4,
+          "poses": [
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "inc",
+      "before": 1,
+      "after": 2,
+      "exit": -2,
+      "rows": [
+        {
+          "part": "A.M",
+          "inlet": "Blind",
+          "old": 1,
+          "new": 0,
+          "out": 2,
+          "next": 0,
+          "poses": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "part": "A.P",
+          "inlet": "Branch",
+          "old": 1,
+          "new": 0,
+          "out": 0,
+          "next": 7,
+          "poses": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "part": "B.M",
+          "inlet": "Blind",
+          "old": 0,
+          "new": 1,
+          "out": 2,
+          "next": 4,
+          "poses": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "part": "B.P",
+          "inlet": "Branch",
+          "old": 0,
+          "new": 1,
+          "out": 1,
+          "next": -2,
+          "poses": [
+            0,
+            0,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "dec",
+      "before": 1,
+      "after": 0,
+      "exit": -5,
+      "rows": [
+        {
+          "part": "A.P",
+          "inlet": "Blind",
+          "old": 1,
+          "new": 0,
+          "out": 2,
+          "next": 2,
+          "poses": [
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "part": "A.M",
+          "inlet": "Branch",
+          "old": 1,
+          "new": 0,
+          "out": 0,
+          "next": -5,
+          "poses": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "inc",
+      "before": 2,
+      "after": 3,
+      "exit": -2,
+      "rows": [
+        {
+          "part": "A.M",
+          "inlet": "Blind",
+          "old": 0,
+          "new": 1,
+          "out": 2,
+          "next": 0,
+          "poses": [
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "part": "A.P",
+          "inlet": "Branch",
+          "old": 0,
+          "new": 1,
+          "out": 1,
+          "next": -2,
+          "poses": [
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "dec",
+      "before": 2,
+      "after": 1,
+      "exit": -5,
+      "rows": [
+        {
+          "part": "A.P",
+          "inlet": "Blind",
+          "old": 0,
+          "new": 1,
+          "out": 2,
+          "next": 2,
+          "poses": [
+            1,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "part": "A.M",
+          "inlet": "Branch",
+          "old": 0,
+          "new": 1,
+          "out": 1,
+          "next": 5,
+          "poses": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "part": "B.P",
+          "inlet": "Blind",
+          "old": 1,
+          "new": 0,
+          "out": 2,
+          "next": 6,
+          "poses": [
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "part": "B.M",
+          "inlet": "Branch",
+          "old": 1,
+          "new": 0,
+          "out": 0,
+          "next": -5,
+          "poses": [
+            1,
+            1,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "inc",
+      "before": 3,
+      "after": 0,
+      "exit": -3,
+      "rows": [
+        {
+          "part": "A.M",
+          "inlet": "Blind",
+          "old": 1,
+          "new": 0,
+          "out": 2,
+          "next": 0,
+          "poses": [
+            1,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "part": "A.P",
+          "inlet": "Branch",
+          "old": 1,
+          "new": 0,
+          "out": 0,
+          "next": 7,
+          "poses": [
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "part": "B.M",
+          "inlet": "Blind",
+          "old": 1,
+          "new": 0,
+          "out": 2,
+          "next": 4,
+          "poses": [
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "part": "B.P",
+          "inlet": "Branch",
+          "old": 1,
+          "new": 0,
+          "out": 0,
+          "next": -3,
+          "poses": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "operation": "dec",
+      "before": 3,
+      "after": 2,
+      "exit": -5,
+      "rows": [
+        {
+          "part": "A.P",
+          "inlet": "Blind",
+          "old": 1,
+          "new": 0,
+          "out": 2,
+          "next": 2,
+          "poses": [
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "part": "A.M",
+          "inlet": "Branch",
+          "old": 1,
+          "new": 0,
+          "out": 0,
+          "next": -5,
+          "poses": [
+            0,
+            0,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  ],
+  "worked": {
+    "first": {
+      "operation": "inc",
+      "before": 1,
+      "after": 2,
+      "exit": -2,
+      "rows": [
+        {
+          "part": "A.M",
+          "inlet": "Blind",
+          "old": 1,
+          "new": 0,
+          "out": 2,
+          "next": 0,
+          "poses": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "part": "A.P",
+          "inlet": "Branch",
+          "old": 1,
+          "new": 0,
+          "out": 0,
+          "next": 7,
+          "poses": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "part": "B.M",
+          "inlet": "Blind",
+          "old": 0,
+          "new": 1,
+          "out": 2,
+          "next": 4,
+          "poses": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "part": "B.P",
+          "inlet": "Branch",
+          "old": 0,
+          "new": 1,
+          "out": 1,
+          "next": -2,
+          "poses": [
+            0,
+            0,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    "second": {
+      "operation": "dec",
+      "before": 2,
+      "after": 1,
+      "exit": -5,
+      "rows": [
+        {
+          "part": "A.P",
+          "inlet": "Blind",
+          "old": 0,
+          "new": 1,
+          "out": 2,
+          "next": 2,
+          "poses": [
+            1,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "part": "A.M",
+          "inlet": "Branch",
+          "old": 0,
+          "new": 1,
+          "out": 1,
+          "next": 5,
+          "poses": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "part": "B.P",
+          "inlet": "Blind",
+          "old": 1,
+          "new": 0,
+          "out": 2,
+          "next": 6,
+          "poses": [
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "part": "B.M",
+          "inlet": "Branch",
+          "old": 1,
+          "new": 0,
+          "out": 0,
+          "next": -5,
+          "poses": [
+            1,
+            1,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "contacts": 48,
+    "debt": 8,
+    "baseCost": 56
+  },
+  "runs": 918,
+  "calls": 3264,
+  "contacts": 22332,
+  "schedules": 102,
+  "scope": "Exact ideal and conditional VTech-Net execution; no stock geometry or physics"
+}

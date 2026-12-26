@@ -18,6 +18,7 @@ import {OneBarrelNet,compareCrossing,equalBits} from '../../papers/umc-course/en
 import {crossSL} from '../../papers/umc-course/engine/sl-network.mjs';
 import {elaborateRoom,nativeEventPath} from '../../papers/umc-course/engine/room-topology.mjs';
 import {circuits,initial,expected,fromNative} from '../../papers/umc-course/primitives/two-bit.mjs';
+import * as paired from '../../papers/umc-course/primitives/bidirectional-two-bit.mjs';
 
 export const programmed=[bit,loop,not,and,or,nand,iff,adder,jump,inc,decjz];
 const twoBit=Object.keys(circuits).map(id=>({id:'direct-'+id,title:circuits[id].title+' · direct',inputs:[[0],[1],[2],[3]],example:[id==='decjz'?0:3],direct:id}));
@@ -26,24 +27,27 @@ const oneBit=[
   {id:'direct-loop',title:'Loop · rocker',direct:'loop',inputs:[[0],[1]],example:[0]},
   {id:'direct-shared',title:'Shared switch · two meetings',direct:'shared',inputs:[[0],[1]],example:[0]}
 ];
-export const direct=[oneBit[0],oneBit[1],...twoBit,oneBit[2]];
+const bidirectional={id:'direct-bidirectional',title:'Shared INC / DEC · direct',direct:'bidirectional',inputs:[0,1,2,3].flatMap(value=>['inc','dec'].map(op=>[value,op])),example:[1,'inc']};
+export const direct=[oneBit[0],oneBit[1],...twoBit,bidirectional,oneBit[2]];
 export const lessons=[...direct,...programmed];
-function directConfig(kind,value){
+function directConfig(kind,value,operation){
+  if(kind==='bidirectional')return {...paired.initial(value,operation),names:paired.names};
   if(kind in circuits)return initial(kind,value);
   const wires={bit:[-2,-2,-4],loop:[0,0,-4],shared:[1,1,0]};
   return {wire:Int32Array.from(wires[kind]),initial:Uint8Array.of(1-value),entry:0,terminalCount:3};
 }
-function directExpected(kind,value,cursor){
+function directExpected(kind,value,cursor,operation){
+  if(kind==='bidirectional')return paired.expected(value,operation);
   if(kind in circuits)return expected(kind,value);
   return {value:1-value,exit:kind==='bit'?-2:kind==='loop'?0:1-cursor};
 }
-function directValue(kind,bits){return kind in circuits?fromNative(bits):1-bits[0];}
+function directValue(kind,bits){return kind==='bidirectional'?paired.decode(bits):kind in circuits?fromNative(bits):1-bits[0];}
 const repeating=kind=>['counter','loop','shared'].includes(kind);
 export const room=elaborateRoom();
 export function newRun(lesson,input,schedule={seed:7,priority:'control',idle:'hold'}){
   let m,u,n,cpu,ideal,reference,expectedResult;
   if(lesson.direct){
-    const cfg=directConfig(lesson.direct,input[0]);u={...cfg};n={...cfg};ideal={bits:cfg.initial.slice(),cursor:cfg.entry};expectedResult=directExpected(lesson.direct,input[0],cfg.entry);
+    const cfg=directConfig(lesson.direct,input[0],input[1]);u={...cfg};n={...cfg};ideal={bits:cfg.initial.slice(),cursor:cfg.entry};expectedResult=directExpected(lesson.direct,input[0],cfg.entry,input[1]);
   }else{
     const source=lesson.source?.(input);
     m=source?compileMarbleCToMarbly(source,lesson.arch):{schema:'marbly-bit-isa/v1',architecture:lesson.arch,assembly:lesson.assembly,initialData:input[0],variables:{x:{offset:0,width:1}}};
@@ -68,7 +72,7 @@ export function newRun(lesson,input,schedule={seed:7,priority:'control',idle:'ho
       done=observed.halt;
       if(done&&(observed.data!==expectedResult||checkpoints!==reference.steps.length))throw Error('Final result differs');
     }else if(!cpu&&(net.cursor<0||net.cursor===n.entry||lesson.direct==='shared')){
-      const exp=directExpected(lesson.direct,initialValue,previousEntry),value=directValue(lesson.direct,net.bits);
+      const exp=directExpected(lesson.direct,initialValue,previousEntry,input[1]),value=directValue(lesson.direct,net.bits);
       if(net.cursor!==exp.exit||value!==exp.value)throw Error('Direct circuit boundary differs');
       initialValue=value;previousEntry=net.cursor;laps++;observed={data:value,pc:null,halt:!repeating(lesson.direct)};
       done=!repeating(lesson.direct)||laps===12;
