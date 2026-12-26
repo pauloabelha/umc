@@ -14,7 +14,7 @@ single-core contracts close.
 |---|---|---|
 | **Universal Computation in a Marble Run: Two Meetings at a Barrel** | FUN submission candidate: restricted seven-site construction/minimality, conditional universality, related work | [FUN](../../prior-art/marble-rush-fun-edition/README.md) |
 | **Marble Rush FUN Student — expanded reading edition** | Gentle rigorous derivation of the same mathematical construction, 64 pages | [Student](../../prior-art/marble-rush-student-expanded-edition/README.md) |
-| **Universal Marble Computer: Progression Edition** | 51-page student course, from one rocker through INC, DEC, DECJZ and the stack | [Course](../vtech/papers/umc-course/README.md) · [PDF](../vtech/papers/umc-course/Universal-Marble-Computer.pdf) |
+| **Universal Marble Computer: Fixed-Wiring Edition** | 54-page student course, from one rocker through INC, DEC, DECJZ and the stack | [Course](../vtech/papers/umc-course/README.md) · [PDF](../vtech/papers/umc-course/Universal-Marble-Computer-Fixed-Wiring.pdf) |
 | **The Universal Marble Computer: from a bit to a program** | Historical engineering booklet, compiler and debugger | [Booklet PDF](UMC-Booklet.pdf) · [source](UMC-Booklet.md) |
 
 The FUN/student versions develop the existing mathematical results, not

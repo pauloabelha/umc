@@ -1,0 +1,9 @@
+{
+  "sequences": 16384,
+  "requests": 196608,
+  "idealCrossings": 937192,
+  "nativeRuns": 816,
+  "nativeCrossings": 3672,
+  "contacts": 25188,
+  "debt": 516
+}

@@ -48,7 +48,8 @@ stock-kit guarantee.
 ## Course and adjacent-layer vertical slices
 
 - `research/vtech/papers/umc-course/README.md`: Universal Marble Computer,
-  Progression Edition (51 pages, 26 December), the canonical student-book candidate.
+  Fixed-Wiring Edition (54 pages, 26 December), the main student booklet.
+  [PDF](../research/vtech/papers/umc-course/Universal-Marble-Computer-Fixed-Wiring.pdf) and separate six-switch page-54 fixture.
   The 43-page edition is retained under `editions/2026-12-25/`.
   The new `primitives/` directory contains independent two-switch counter, INC,
   DEC and DECJZ traces and tests; no stock physical qualification is implied.

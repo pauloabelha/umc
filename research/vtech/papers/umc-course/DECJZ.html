@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f3eb">
+<title>Who flips A? · Universal Marble Computer</title>
+<style>
+:root{color-scheme:light;--ink:#253731;--pine:#3b6959;--muted:#526b61;--line:#d2dad1;--cream:#f5f3eb;--paper:#fffef9;--orange:#ce5b15;--blue:#236eab;--mono:ui-monospace,'SFMono-Regular',Consolas,monospace;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.45 var(--sans);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;border:1px solid #b8c8be;border-radius:8px;cursor:pointer;background:var(--paper);min-height:44px;padding:8px 13px;touch-action:manipulation;font-weight:600}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,summary:focus-visible{outline:3px solid #2376a9;outline-offset:3px}
+@media(hover:hover){button:not([disabled]):hover{box-shadow:inset 0 0 0 2px var(--pine)}}
+main{max-width:1110px;margin:auto;padding:clamp(18px,4vw,42px) 32px 36px}
+.eyebrow{display:flex;justify-content:space-between;align-items:center;color:var(--pine);text-transform:uppercase;font-size:11px;font-weight:750;letter-spacing:.14em;border-bottom:1px solid #b8c8be;padding-bottom:12px}
+h1,h2,h3,p{margin:0}
+h1{font:normal clamp(32px,3.8vw,48px)/1.12 Georgia,serif;letter-spacing:-.03em;white-space:nowrap}
+.intro{display:flex;align-items:center;gap:36px;margin:22px 0}
+.intro p{font-size:16px;max-width:530px;line-height:1.42;color:var(--muted)}
+.layout{display:grid;grid-template-columns:minmax(420px,1.13fr) minmax(347px,1fr);grid-template-areas:'plate setup' 'plate story' 'plate compare';gap:18px 36px;align-items:start}
+.plate{grid-area:plate;border-radius:16px;border:1px solid #c8d3c8;overflow:hidden;background:var(--paper);box-shadow:0 4px 16px #26382e07;align-self:center}
+.setup{grid-area:setup;display:flex;align-items:center;gap:10px;justify-content:space-between}
+.words{display:flex;gap:5px;flex-shrink:0}
+.words button{font:600 16px var(--mono);min-width:44px;padding:6px 10px}
+button[aria-pressed=true],.primary{background:var(--pine);color:white;border-color:var(--pine)}
+.secondary{color:var(--pine);background:none;border:1px solid transparent;font-size:14px;padding:6px;display:flex;gap:5px;align-items:center;justify-content:center}
+.setup label,.setup>span{font-size:14px;font-weight:600}
+.live{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #dce2da;padding:12px 18px;background:#f7faf5;min-height:58px;gap:8px}
+.code{font:600 20px var(--mono);white-space:nowrap}
+.current{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:600}
+#trail{font:500 15px var(--mono);color:var(--pine);white-space:nowrap}
+svg{display:block;max-width:100%}
+svg text{font-family:var(--sans);fill:var(--ink)}
+svg .ink{fill:var(--ink)}
+svg .note{font-size:12px;fill:#516b61;font-weight:500}
+svg .bits{font-family:var(--mono);font-weight:700;font-size:14px}
+#diagram{width:100%;max-width:546px;margin:0 auto}
+.legend{display:flex;gap:clamp(12px,2vw,25px);justify-content:center;padding:11px 5px 14px;border-top:1px solid #dce2da;font-size:13px;color:var(--muted)}
+.legend span{display:flex;align-items:center;gap:7px}
+.ball,.sort{display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--orange);box-shadow:inset 0 -2px 3px #0001}
+.ball.blue{background:var(--blue)}
+.sort{width:12px;height:12px;transform:rotate(45deg);border-radius:2px;background:#dce8de;border:1.5px solid var(--pine);box-shadow:none}
+.story{grid-area:story;min-width:0}
+.progress{display:flex;gap:15px;align-items:center;font-size:12px;font-weight:700;letter-spacing:.05em;color:var(--pine);text-transform:uppercase}
+progress{width:auto;flex:1;min-width:0;height:5px;border:none;border-radius:10px;background:#dbe3da;appearance:none;-webkit-appearance:none}
+progress::-webkit-progress-bar{background:#dbe3da;border-radius:10px}
+progress::-webkit-progress-value{background:#4c7e69;border-radius:10px}
+progress::-moz-progress-bar{background:#4c7e69;border-radius:10px}
+.copy{padding:13px 0 12px;min-height:155px}
+h2{font:normal clamp(22px,2.4vw,30px)/1.18 Georgia,serif;letter-spacing:-.02em}
+.copy p{margin-top:9px;color:#354f44;line-height:1.45}
+.controls{display:grid;grid-template-columns:.86fr .86fr 1.25fr;gap:8px}
+.controls button{letter-spacing:-.01em;padding:9px 5px;min-height:46px}
+.primary{background:#285c49}
+.compare{grid-area:compare;border-top:1px solid #bccbc0;padding-top:17px}
+h3{font:normal 23px/1.25 Georgia,serif;letter-spacing:-.02em}
+.compare p{margin:7px 0 12px;color:var(--muted);font-size:15px;line-height:1.45}
+.duo{display:flex;gap:8px}
+.duo button{flex:1;font-size:14px;display:flex;align-items:center;justify-content:center;gap:9px;padding:8px}
+.duo button[aria-pressed=true]{background:#e4eee7;border-color:var(--pine);color:var(--ink)}
+details{margin-top:22px;padding:16px 0 0;border-top:1px solid #bccbc0}
+summary{color:#325f50;font-weight:600;cursor:pointer}
+.explain{margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:14px 34px;font-size:15px}
+.explain p{color:#43594f}
+.explain strong{display:block;color:var(--ink);margin-bottom:4px}
+footer{color:var(--muted);font-size:13px;padding:14px 0}
+@media(max-width:890px){
+main{max-width:610px;padding:18px 20px 28px}
+.layout{grid-template-columns:minmax(0,1fr);grid-template-areas:'setup' 'plate' 'story' 'compare';gap:15px}
+.intro{display:block;margin:13px 0 14px}
+.intro p{margin-top:6px;font-size:15px}
+.copy{min-height:126px;padding:10px 0}
+.live{min-height:46px;padding:8px 14px}
+#diagram{max-width:460px}
+.compare{padding-top:14px}
+.explain{grid-template-columns:1fr}
+}
+@media(max-width:500px){
+main{padding:12px 12px 20px}
+.eyebrow{font-size:10px;padding-bottom:8px;letter-spacing:.09em}
+.intro{margin:10px 0 8px}
+.intro p{font-size:14px;margin-top:4px;line-height:1.35}
+h1{font-size:30px}
+.layout{gap:11px}
+.setup{gap:6px}
+.setup>span{font-size:13px}
+.words{gap:4px}
+.words button{min-height:42px;min-width:42px;padding:6px}
+.secondary{padding:4px;gap:4px}
+.plate{border-radius:12px}
+.live{min-height:40px;padding:6px 12px}
+.code{font-size:18px}
+#trail{font-size:13px}
+.legend{font-size:12px;gap:15px;padding:7px 4px}
+.legend span{gap:5px}
+.ball,.sort{width:11px;height:11px}
+.copy{min-height:120px;padding:8px 0 10px}
+.copy p{font-size:15px;line-height:1.39;margin-top:5px}
+h2{font-size:23px}
+h3{font-size:22px}
+.compare p{font-size:14px}
+.progress{font-size:11px}
+.controls button{font-size:15px}
+}
+@media(max-width:365px){
+.words button{min-width:37px}
+.words{gap:3px}
+.setup>span,.secondary{font-size:12px}
+.legend{gap:12px}
+.duo button{font-size:13px;gap:6px}
+.copy{min-height:135px}
+}
+</style>
+</head>
+<body>
+<main>
+<header class="eyebrow"><span>Universal Marble Computer</span><span>DECJZ</span></header>
+<div class="intro">
+<h1>Who flips A?</h1>
+<p>One request takes a ticket if any remain. An empty machine must stay empty and take the ZERO exit. Read the count as BA. A is worth one and B is worth two.</p>
+</div>
+<div class="layout">
+<div class="setup">
+<span id="startLabel">Start BA</span>
+<div class="words" role="group" aria-labelledby="startLabel">
+<button type="button">00</button><button type="button">01</button><button type="button">10</button><button type="button">11</button>
+</div>
+<button id="replay" class="secondary" aria-label="Replay this call from its starting state"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3v5h5M3.6 7C6-1 18 2 17 11S5 19 3 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Replay</button>
+</div>
+<section class="plate" aria-label="Two-bit board">
+<div class="live"><div class="current">BA now <span class="code" id="word"></span></div><div id="trail" aria-label="Word after each flip"></div></div>
+<svg id="diagram" role="img" viewBox="0 0 408 360" aria-labelledby="svgtitle svgdesc"></svg>
+<div class="legend"><span><i class="ball"></i>Control</span><span><i class="ball blue"></i>Helpers A, B</span><span><i class="sort"></i>Sorter</span></div>
+</section>
+<section class="story" aria-label="Step through the call">
+<div class="progress"><span id="step"></span><progress aria-label="Call progress" max="12" value="0"></progress></div>
+<div aria-live="polite" aria-atomic="true" class="copy"><h2 id="title"></h2><p id="story"></p></div>
+<div class="controls">
+<button id="back">Back</button><button id="play">Play</button><button id="next" class="primary">Step →</button>
+</div>
+</section>
+<section class="compare">
+<h3>Compare two visits to the left arm</h3>
+<p>Both visits flip A and leave 10. Choose a visit, then step once. Can you tell where the marble will go from the two bits alone?</p>
+<div class="duo">
+<button id="fresh"><i class="ball"></i>Fresh 11</button><button id="repair"><i class="ball blue"></i>Repair after 00</button>
+</div>
+</section>
+</div>
+<details>
+<summary>How do the two releases work?</summary>
+<div class="explain">
+<p><strong>A local helper at each barrel</strong>Each barrel waits for two marbles. A sorter separates the pair by material after every release. Orange goes to lever C and blue goes to lever H. The drawing groups these parts inside each barrel box.</p>
+<p><strong>First release</strong>Both levers start at 1. Each flips to 0. C sends control back to the barrel. H sends the helper to the data rocker. Either arm sorter returns a blue marble to its own barrel, so the pair can meet again only after the write.</p>
+<p><strong>Second release</strong>Both levers flip back to 1. H sends the helper home. C sends control out along the fixed repair route. At A this leads to B’s barrel. At B it leads to ZERO. A visit through a barrel is called Blind because its public exit is independent of the data pose.</p>
+<p><strong>A different entrance</strong>In a Branch visit, orange reaches the data rocker directly. After the flip, the left sorter sends orange to DECREMENTED. The right sorter sends orange on to B or, at B, into A’s barrel. The two entrances share one data rocker per bit.</p>
+</div>
+</details>
+<footer>This diagram follows the two-bit circuit on page 18. Each step groups contacts. After the second release the helper goes home first. Page 16 shows another valid order in which control leaves first. Tracks cross without joining unless a dot marks a junction. Actual toy parts would need separate testing.</footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const clone=obj=>JSON.parse(JSON.stringify(obj));
+const startButtons=Array.from(document.querySelectorAll('.words button'));
+const bits=['A','B'];
+function board(ba){
+  const unit=(bit,name)=>({d:Number(bit),c:1,h:1,helper:name+'home'});
+  return {A:unit(ba[1],'A'),B:unit(ba[0],'B'),orange:'Ain'};
+}
+const word=s=>String(s.B.d)+String(s.A.d);
+const paths={
+  Ain:'M100 12V55', Aleft:'M62 79V112',Aright:'M138 79V112',
+  Bin:'M138 112 V148 Q138 158 128 158 H110 Q100 158 100 168 V209',
+  Bleft:'M62 233V266',Bright:'M138 233V266',
+  Adec:'M62 112H36Q26 112 26 122V266',
+  Bdec:'M62 266H26',
+  dec:'M26 266V307Q26 318 37 318H86V338',
+  under:'M138 266V300Q138 312 150 312H191Q203 312 203 300V88Q203 76 215 76H259',
+  next:'M340 84H363Q375 84 375 96V219Q375 230 364 230H340',
+  zero:'M340 257H363Q375 257 375 269V303Q375 316 362 316H302V338'
+};
+for(const [i,n] of bits.entries()){
+  const y=154*i;
+  paths[n+'out']='M315 '+(y+71)+'V'+(y+41)+'Q315 '+(y+30)+' 304 '+(y+30)+'H100V'+(y+55);
+  paths[n+'L']='M62 '+(y+112)+'V'+(y+124)+'Q62 '+(y+136)+' 74 '+(y+136)+'H160';
+  paths[n+'R']='M138 '+(y+112)+'H150Q160 '+(y+112)+' 160 '+(y+122)+'V'+(y+136);
+  paths[n+'home']='M160 '+(y+136)+'H218Q230 '+(y+136)+' 230 '+(y+124)+'V'+(y+113)+'Q230 '+(y+101)+' 242 '+(y+101)+'H258';
+}
+const branchWires={A:['dec','Bin'],B:['dec','Abarrel']};
+const blindWires={A:'Bbarrel',B:'zero'};
+function trace(initial){
+  const s=clone(initial), old=word(s), frames=[],changes=[old];
+  const emit=(kind,title,text,orange=[],blue=[],local='')=>{
+    if(word(s)!==changes.at(-1))changes.push(word(s));
+    frames.push({kind,title,text,orange,blue,local,state:clone(s),changes:[...changes]});
+  };
+  const check=condition=>{if(!condition)throw Error('Invalid local move')};
+  function flip(n,who){
+    const u=s[n];
+    check((who==='control'?s.orange:u.helper)===n+'in');
+    const from=u.d;
+    u.d=1-u.d;
+    const arm=n+(u.d?'right':'left');
+    if(who==='control')s.orange=arm;
+    else u.helper=arm;
+    return {from,arm};
+  }
+  // Each barrel waits for both marbles. Each release goes through a material sorter.
+  function release(n){
+    const u=s[n];
+    check(s.orange===n+'barrel'&&u.helper===n+'home');
+    s.orange=n+'X';u.helper=n+'X';
+  }
+  function phase(n,who){
+    const u=s[n];
+    if(who==='control'){
+      check(s.orange===n+'X');
+      s.orange=n+'C';u.c=1-u.c;
+      s.orange=u.c?blindWires[n]:n+'barrel';
+    }else{
+      check(u.helper===n+'X');
+      u.helper=n+'H';u.h=1-u.h;
+      u.helper=n+(u.h?'home':'in');
+    }
+  }
+  emit('start','Start at A', 'Orange reaches A first. A is '+s.A.d+'. Which arm will drop when A flips?',['Ain']);
+  while(s.orange==='Ain'||s.orange==='Bin'){
+    const n=s.orange[0],u=s[n];
+    const {from,arm}=flip(n,'control');
+    const text=u.d?
+      (n==='A'?'A was 0, so it turns to 1. The right sorter will pass the borrow to B.':'B was also 0. The borrow has run past the last bit. We started at zero and both rockers now show 1.'):
+      (n==='A'?'Orange reaches the left sorter. A was 1, so the subtraction is complete. Which track will orange take?':'B supplied the borrow. The orange marble reaches B’s left sorter. Which exit will it use?');
+    emit('branch'+n,n+' flips from '+from+' to '+u.d,text,[arm],[],n);
+    check(s.orange===arm);
+    s.orange=branchWires[n][u.d];
+    if(s.orange==='dec'){
+      emit('done','DECREMENTED', 'The left sorter sends orange to DECREMENTED. One ticket comes out. '+(word(s)==='00'?'We started at one and finished at zero. Run the next call from this same board.':'The old word was positive. The board now holds '+word(s)+'. Each helper stayed home.'),[n+'dec','dec']);
+    }else if(s.orange==='Bin'){
+      emit('borrow','Borrow from B','The right sorter sends orange to B. Both blue helpers stay in their barrels. Which way will B tip?',['Bin']);
+    }else{
+      emit('under','Underflow brings control to A','B’s right sorter leads to A’s barrel. Orange meets A’s blue helper. How can A flip again while control stays here?',['under'],[],'A');
+    }
+  }
+  while(s.orange==='Abarrel'||s.orange==='Bbarrel'){
+    const n=s.orange[0],u=s[n];
+    release(n);phase(n,'control');phase(n,'helper');
+    emit('first'+n,'First release at '+n,'Lever C sends orange back to wait. Lever H sends blue to '+n+'. Both levers now read 0. The barrel cannot release a lone marble.',[],[n+'out'],n);
+    const {from,arm}=flip(n,'helper');
+    emit('write'+n,'The helper flips '+n,'The rocker tips left, from '+from+' to '+u.d+'. '+(n==='A'?'This is the same arm a fresh 11 would use. This time the sorter receives blue.':'Both bits are now zero. Orange still waits in B’s barrel. What must happen before it can leave?'),[],[arm],n);
+    check(u.helper===n+'left'||u.helper===n+'right');
+    const back=u.helper===n+'left'?'L':'R';
+    u.helper=n+'home';
+    emit('return'+n,n+'’s helper comes back','The sorter returns blue to the barrel. The helper went through '+n+', so the second meeting guarantees that '+n+' has flipped.',[],[n+back,n+'home'],n);
+    release(n);phase(n,'helper');phase(n,'control');
+    if(s.orange==='Bbarrel'){
+      emit('secondA','Second release at A','H sends A’s helper home. C sends orange to B’s barrel. Both levers at A return to 1. B’s own helper is waiting there.',['next'],[],'A');
+    }else{
+      check(s.orange==='zero');
+      emit('done','Second release at B · ZERO','H sends B’s helper home and C sends orange to ZERO. We started at 00 and restored both bits. No ticket comes out.',['zero'],[],'B');
+    }
+  }
+  check(s.orange==='zero'||s.orange==='dec');
+  return frames;
+}
+const orange='#d46119',blue='#216ea7',base='#9baea3',paper='#fffef9',pine='#3b6959';
+const mark=(x,y,angle,col)=>'<path d="M-4 -3.4L3 0L-4 3.4Z" fill="'+col+'" transform="translate('+x+' '+y+') rotate('+angle+')"/>';
+function ball(x,y,c,letter){
+  return '<g transform="translate('+x+' '+y+')"><circle cx="0" cy="1.2" r="11" fill="#253731" opacity=".1"/><circle r="10.2" stroke="white" stroke-width="1.5" fill="url(#'+(c===blue?'h':'c')+')"/><text y="3.6" font-size="10.6" font-weight="800" style="fill:white">'+letter+'</text></g>';
+}
+function diagram(f){
+  const s=f.state;
+  const position={Ain:[100,48],Bin:[100,202],Aleft:[62,112],Aright:[138,112],Bleft:[62,266],Bright:[138,266],Abarrel:[278,87],Bbarrel:[278,241],Ahome:[315,87],Bhome:[315,241],zero:[353,339],dec:[150,339]};
+  const describe={Ain:'at A',Bin:'at B',Aleft:'at A’s left sorter',Aright:'at A’s right sorter',Bleft:'at B’s left sorter',Bright:'at B’s right sorter',Abarrel:'at A’s barrel',Bbarrel:'at B’s barrel',Ahome:'at A’s barrel',Bhome:'at B’s barrel',zero:'at ZERO',dec:'at DECREMENTED'};
+  let out='<title id="svgtitle">DECJZ on two rockers</title><desc id="svgdesc">BA is '+word(s)+'. Control is '+describe[s.orange]+'. Helper A is '+describe[s.A.helper]+'. Helper B is '+describe[s.B.helper]+'.</desc><defs>';
+  out+='<radialGradient id="h" cx=".34" cy=".25" r=".76"><stop stop-color="#4a92cc"/><stop offset=".83" stop-color="#216ea7"/><stop offset="1" stop-color="#145280"/></radialGradient>';
+  out+='<radialGradient id="c" cx=".34" cy=".25" r=".78"><stop stop-color="#ff9d47"/><stop offset=".83" stop-color="#d46119"/><stop offset="1" stop-color="#ab4811"/></radialGradient></defs><g text-anchor="middle">';
+  const line=(id,width,col)=>'<path d="'+paths[id]+'" fill="none" stroke="'+col+'" stroke-width="'+width+'" stroke-linejoin="round" stroke-linecap="round"/>';
+  const wires=['Ain','Aleft','Aright','Bleft','Bright','Adec','Bdec','dec','Bin','under','next','zero','Aout','Bout','AL','AR','Ahome','BL','BR','Bhome'];
+  const arrows={Ain:[100,22,90],Bin:[100,178,90],Adec:[26,194,90],Bdec:[39,266,180],dec:[49,318,0],under:[203,191,-90],next:[375,164,90],zero:[331,316,180],Aout:[241,30,180],Bout:[241,184,180],Ahome:[183,136,0],Bhome:[183,290,0]};
+  const ink=id=>f.orange.includes(id)?orange:f.blue.includes(id)?blue:base;
+  for(const id of wires){
+    if(!['dec','Ain'].includes(id))out+=line(id,7.5,paper);
+    out+=line(id,ink(id)===base?2:3.4,ink(id));
+    if(arrows[id])out+=mark(...arrows[id],ink(id));
+  }
+  if(f.kind==='start')out+=line('Ain',3.4,orange);
+  if(f.kind==='borrow')out+=line('Bin',3.4,orange);
+  out+='<text x="74" y="17" class="note">Start</text><text x="141" y="177" class="note">Borrow</text><text x="241" y="314" class="note">Underflow</text><text x="373" y="155" class="note" transform="translate(15 0) rotate(90 373 155)">Repair B</text>';
+  for(const [x,y] of [[26,266],[160,136],[160,290],[100,30],[100,184]])out+='<circle cx="'+x+'" cy="'+y+'" r="3.1" fill="#688474"/>';
+  for(const [i,n] of bits.entries()){
+    const u=s[n],ty=i*154;
+    const active=f.local===n||s.orange===n+'in';
+    const inBarrel=s.orange===n+'barrel'||(f.local===n&&f.kind.startsWith('second'));
+    out+='<g transform="translate(0 '+ty+')">';
+    out+='<text x="57" y="47" class="bits">'+n+' = '+u.d+'</text>';
+    out+='<path d="M88 87L100 68L112 87Z" stroke="#70897c" stroke-width="1" fill="#c8d9cc" stroke-linejoin="round"/>';
+    out+='<line x1="62" x2="138" y1="'+(u.d?58:78)+'" y2="'+(u.d?78:58)+'" stroke="'+(active?'#2a5949':'#627b6d')+'" stroke-width="8" stroke-linecap="round"/><circle cx="100" cy="68" r="3.1" fill="white"/>';
+    for(const x of [62,138]){
+      out+='<rect x="'+(x-7)+'" y="105" width="14" height="14" rx="2" transform="rotate(45 '+x+' 112)" fill="#e2ece4" stroke="#5d7e6c" stroke-width="1.6"/>';
+      out+='<text x="'+(x===62?83:117)+'" y="116" class="bits" style="fill:#496857;font-size:12px">'+(x===62?'0':'1')+'</text>';
+    }
+    out+='<rect x="248" y="47" width="99" height="88" rx="13" fill="'+(inBarrel?'#ecf4ec':'#f5f6f0')+'" stroke="'+(inBarrel?pine:'#bdccc0')+'" stroke-width="'+(inBarrel?1.6:1.15)+'"/>';
+    out+='<text x="297.5" y="64" font-size="12.5" font-weight="650">Barrel '+n+'</text>';
+    out+='<path d="M258 84 L262 101 Q263 105 268 105 H327 Q332 105 333 101 L337 84" fill="none" stroke="#849a8d" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>';
+    for(const x of [278,315])out+='<circle cx="'+x+'" cy="87" r="10" fill="#e6ece5" stroke="#bbcabe" stroke-width="1" stroke-dasharray="3 3"/>';
+    out+='<text x="278" y="123" class="bits" style="font-size:12px">C='+u.c+'</text><text x="315" y="123" class="bits" style="font-size:12px">H='+u.h+'</text></g>';
+  }
+  for(const [id,label,x,w] of [['dec','DECREMENTED',12,156],['zero','ZERO',246,126]]){
+    const hit=s.orange===id;
+    out+='<rect x="'+x+'" y="326" width="'+w+'" height="26" rx="7" fill="'+(hit?pine:'#edf2ec')+'" stroke="'+(hit?pine:'#c0d0c4')+'"/><text x="'+(x+w/2-(hit?10:0))+'" y="343.5" font-size="12.5" font-weight="700" style="fill:'+(hit?'white':'#3c5c4d')+'">'+label+'</text>';
+  }
+  out+=ball(...position[s.orange],orange,'');
+  for(const n of bits)out+=ball(...position[s[n].helper],blue,n);
+  $('diagram').innerHTML=out+'</g>';
+}
+let initial=board('00'),frames=trace(initial),index=0,timer=null;
+function draw(){
+  const f=frames[index],atEnd=index===frames.length-1,old=word(initial);
+  $('word').textContent=word(f.state);
+  $('trail').textContent=f.changes.length>1?f.changes.join(' → '):'';
+  $('step').textContent='Step '+index+' of '+(frames.length-1);
+  const p=document.querySelector('progress');p.max=frames.length-1;p.value=index;
+  $('title').textContent=f.title;$('story').textContent=f.text;
+  $('back').disabled=!index;$('play').disabled=atEnd;$('play').textContent=timer?'Pause':'Play';
+  $('next').textContent=atEnd?'Call again':'Step →';
+  startButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===old)));
+  $('fresh').setAttribute('aria-pressed',String(old==='11'&&f.kind==='branchA'));
+  $('repair').setAttribute('aria-pressed',String(old==='00'&&f.kind==='writeA'));
+  diagram(f);
+}
+function stop(){clearInterval(timer);timer=null}
+function start(b,at='start'){
+  stop();initial=clone(b);frames=trace(initial);index=frames.findIndex(f=>f.kind===at);draw();
+}
+function step(manual=true){
+  if(manual)stop();
+  if(index===frames.length-1){
+    if(manual){const s=clone(frames[index].state);s.orange='Ain';start(s)}
+    return;
+  }
+  index++;
+  if(index===frames.length-1)stop();
+  draw();
+}
+function back(){stop();index=Math.max(0,index-1);draw()}
+$('next').onclick=()=>step();$('back').onclick=back;
+$('play').onclick=()=>{if(timer)stop();else timer=setInterval(()=>step(false),3600);draw()};
+$('replay').onclick=()=>start(initial);
+startButtons.forEach(b=>b.onclick=()=>start(board(b.textContent)));
+$('fresh').onclick=()=>start(board('11'),'branchA');
+$('repair').onclick=()=>start(board('00'),'writeA');
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.altKey||e.metaKey)return;
+  if(e.key==='ArrowLeft'){e.preventDefault();back()}
+  if(e.key==='ArrowRight'&&index<frames.length-1){e.preventDefault();step()}
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&timer){stop();draw()}});
+draw();
+</script>
+</body>
+</html>

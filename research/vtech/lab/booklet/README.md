@@ -1,9 +1,6 @@
 # Canonical booklet laboratory
 
-The root viewer is the course's executable atlas. Each tab uses [chapters.json](chapters.json) to link the exact course pages; the [linked PDF](../../papers/umc-course/Universal-Marble-Computer-Interactive.pdf) links back to each tab. One UI covers 19 distinct
-models: eight direct component examples (rocker, rocker loop, shared
-switch, modulo-four counter, INC, DEC, DECJZ, paired INC/DEC), plus the eleven programmed
-lessons from the 54-page booklet. A direct construction deliberately has
+The root viewer is the course's executable atlas. The current [Fixed-Wiring PDF](../../papers/umc-course/Universal-Marble-Computer-Fixed-Wiring.pdf) links to its corresponding tabs; [chapters.json](chapters.json) points to the new page numbers. The previous paired INC/DEC tab retains a pinned link to the preceding edition, since it is not the new six-switch circuit. One UI covers 20 models: nine direct examples, including the new six-switch shared counter, plus eleven programmed lessons. The [Who flips A? story](../../papers/umc-course/DECJZ.html) is a separate, explanatory two-rocker animation, not the six-switch executor. A direct construction deliberately has
 no fabricated source or assembly. A programmed lesson uses the pinned
 course's MarbleC→Marbly and Marbly→UMC-IR→VTech-Net compilers; Jump
 starts at Marbly as in the book.
@@ -64,4 +61,6 @@ Actual stock geometry and mechanical fit remain open. Run
 against the built preview. The separately archived model test still
 checks every declared input without rendering.
 
-The new Shared INC / DEC tab uses the four-switch fixed wiring of pp. 11–13. The input selector chooses one public request at a time; the source replay also chains INC then DEC without resetting the retained store or helper state.
+The earlier Shared INC / DEC tab uses the four-switch fixed wiring of pp. 11–13 of the previous edition. The new six-switch Shared INC / DECJZ tab uses pp. 44–46 and 54 of the Fixed-Wiring edition. The input selector chooses one public request at a time; the source replay also chains INC then DEC without resetting the retained store or helper state.
+
+Run `test-fixed-wiring-browser.mjs` to verify eight six-switch requests and four story inputs at mobile and desktop widths, with current and pinned historical chapter links.

@@ -2,7 +2,7 @@
 
 **A verified mathematical marble computer, with a separate mechanical qualification programme.**
 
-**Start here:** [Canonical booklet laboratory](https://umc-rust.vercel.app/) · [Student course and source](research/vtech/papers/umc-course/README.md) · [Viewer implementation and scope](research/vtech/lab/booklet/README.md) · [Marbly-8 computer observatory](https://umc-rust.vercel.app/research/vtech/lab/crystal.html). The viewer runs the current booklet’s direct and compiled circuits; it distinguishes semantic VTech-Net contacts from physics. Older manually preset routing demonstrations are historical experiments, not implementations of the current gates.
+**Start here:** [Canonical booklet laboratory](https://umc-rust.vercel.app/) · [Main booklet: Fixed-Wiring edition (PDF)](research/vtech/papers/umc-course/Universal-Marble-Computer-Fixed-Wiring.pdf) · [Course and sources](research/vtech/papers/umc-course/README.md) · [Viewer implementation and scope](research/vtech/lab/booklet/README.md) · [Marbly-8 computer observatory](https://umc-rust.vercel.app/research/vtech/lab/crystal.html). The viewer runs the current booklet’s direct and compiled circuits, including the six-switch register; it distinguishes semantic VTech-Net contacts from physics. Older manually preset routing demonstrations are historical experiments, not implementations of the current gates.
 
 ### Historical prototype: the marble return loop
 
