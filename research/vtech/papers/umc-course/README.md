@@ -1,3 +1,19 @@
+# Current edition: Small steps toward universality (26 December 2026)
+
+The current 51-page book follows bit → loop → modulo four → INC → DEC →
+forgotten path → DECJZ → shared switch and two meetings at a barrel, before
+the programmed gates and compiler stack. The separate direct two-switch
+tests cover 1,632 modeled runs across 102 schedule policies/seeds,
+9,384 ideal visits and 20,701 native contacts. See EDITION.md and primitives/.
+The original 43-page edition is preserved in editions/2026-12-25/.
+
+The model remains conditional; neither stock two-marble nor k-marble
+threshold behavior nor whole-assembly fit is proved. No proof sources,
+compiler engines, or earlier research manuscripts were modified by
+this pedagogical edition.
+
+## Earlier edition description (preserved for provenance)
+
 # Universal Marble Computer — sequential student course
 43 pages. The reader progresses in the order Paulo requested: motivation and prior art, bit, loop, NOT, AND, OR, NAND, IF, two-bit adder, jump, INC, DECJZ, universality.
 

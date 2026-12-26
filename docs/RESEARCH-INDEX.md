@@ -34,7 +34,10 @@ stock-kit guarantee.
 ## Course and adjacent-layer vertical slices
 
 - `research/vtech/papers/umc-course/README.md`: Universal Marble Computer,
-  Component Edition, the canonical student-book candidate.
+  Progression Edition (51 pages, 26 December), the canonical student-book candidate.
+  The 43-page edition is retained under `editions/2026-12-25/`.
+  The new `primitives/` directory contains independent two-switch counter, INC,
+  DEC and DECJZ traces and tests; no stock physical qualification is implied.
 - `research/vtech/lab/vertical-slices/`: three adjacent compiler adapters,
   four independent execution engines, source examples, and regression tests.
 - `research/vtech/papers/umc-course/receipt-extension/`: independent native

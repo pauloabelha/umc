@@ -177,7 +177,7 @@ y=H-335;rocker()
 p('From a bit to a universal machine',24,31,10)
 p('An illustrated course in computation through moving marbles, retained state, programs, and verified refinement.',14,21,12)
 p('For a reader who knows elementary logic, algebra and binary numbers, and wants to rebuild the theory patiently. The computer we study is an executable mathematical model inspired by marble-run toys; actual stock-part fit and physical reliability remain open.',11.5,17,10)
-txt('DECEMBER 2026   /   PAULO ABELHA · UMC PROJECT',M,51,9,'Bold',green);C.showPage()
+txt('26 DECEMBER 2026   /   PAULO ABELHA · UMC PROJECT',M,51,9,'Bold',green);C.showPage()
 
 start('00 / MOTIVATION','Why a marble?')
 p('A computer is usually encountered through a screen. The operations that move data and change memory are invisible. A marble run offers a different starting point: the location of a moving ball can identify the instruction in progress, while the orientation of a mechanical part can store a bit. We can ask how far those two ideas take us.')
@@ -190,12 +190,17 @@ p('<b>Ani, Demaine, Hendrickson and Lynch (2023).</b> <link href="https://erikde
 block('OUR QUESTION','Can we recover shared memory and reusable control from the simple single-entrance rocker, gravity, a barrel and distinguishable marbles? The formal answer is conditional on specified mechanical contracts. It is not a claim that a commercial set has already been demonstrated universal.')
 finish()
 
-start('00 / READING MAP','The course has one thread')
-p('We start with a bit and a loop, then combine them into gates and arithmetic. Jumps, increment and conditional decrement prepare us to prove universality with extensible memory.')
-tbl(['chapter','concept','why it is needed'],[['1','Bit','retained information'],['2','Loop','repeat an operation'],['3','NOT','complement a Boolean'],['4','AND','both conditions'],['5','OR','either condition'],['6','NAND','Boolean completeness'],['7','IF','control selects a path'],['8','Two-bit adder','compose arithmetic'],['9','Jump','choose a continuation'],['10','INC','carry into more bits'],['11','DECJZ','subtract or jump on zero'],['12','Universality','memory and induction']],[62,145,CW-207],10,21)
-h('One language at each level')
-p('MarbleC expresses the intention. Marbly is a tiny actual assembly language with four instructions. UMC is a graph of local state-changing switches. VTech-Net replaces each shared switch by an composite shared switch made of mechanical device models. VTech geometry would place real components and connect their ports. Each layer has a separate executor. We use a fixed program for each example and compare their results; we never let the high-level answer control the lower layers.')
-block('HOW TO READ','For each experiment, predict the outcome before looking at the recorded execution. Follow the actual Marbly program, UMC visits and VTech contacts. The VTech-Net model is not a qualified plastic assembly.')
+start('00 / READING MAP','One small step at a time')
+p('The first part of the course asks what we can build with the simplest rocker. We do not introduce a stronger component until the need for it appears. A second part follows actual programs through all of the software and hardware layers.')
+tbl(['part','concept','what changes'],[
+ ['I · 1','Bit','one retained pose'],['I · 2','Loop','repeated visits'],['I · 3','Modulo four','carry between two bits'],
+ ['I · 4','INC','a single increment'],['I · 5','DEC','borrow and underflow'],['I · 6','Forgotten path','why repair fails'],
+ ['I · 7','DECJZ','explicit repair and two exits'],['I · 8','Two meetings','shared memory and synchronization'],
+ ['II','Programmed circuits','gates, IF, adder, JMP, INC, DECJZ'],['III','Universality and stack','extensible memory, proof, compilers']
+ ],[76,154,CW-230],9.2,23)
+h('Two kinds of circuit')
+p('A direct circuit is a special-purpose component; a compiled program runs on a reusable processor. Both execute the same local UMC switch rules. The former is smaller and lets us see the idea before the compiler adds control machinery. We will explicitly identify which construction is used.')
+block('HOW TO READ','Predict each outcome before reading the experiment. The ideal graph and the native device model are rigorously distinct from a stock plastic assembly. Never infer physical qualification from a successful simulated execution.')
 finish()
 
 start('00 / PARTS','The three roles of a part')
@@ -231,21 +236,140 @@ p('A bit is a variable that can have two values, traditionally 0 and 1. It does 
 rocker()
 p('Define physical pose b=0 when the left end is down and b=1 when the right end is down. A visit is assumed to flip the rocker and leave through the newly lowered end. Its transition changes two observable things: the retained pose and the outlet. We do not infer the new pose merely from the observed exit.')
 tbl(['old pose','new pose','physical outlet'],[['0 · left','1 · right','right'],['1 · right','0 · left','left']], [CW/3]*3,10.4,25)
-p('The circuit’s stored program bit is decoded as x=1−b at the corresponding data switch. Thus one visit complements x as well. That convention is useful for the arithmetic, and will be used throughout. Do not confuse a physical pose with its decoded stored value.')
+p('In the first part of this book, b itself is the bit: left pose 0, right pose 1. The outlet identifies the new pose. Later, when we look at the verified compiler, we will explain its different internal coordinate explicitly.')
 block('PREDICT','Start with the left end down. Where does the second successive marble leave, and what pose remains?')
 finish()
 
-start('01 / BIT · THE IDEAL SWITCH','Two entrances, one stored bit')
-p('A one-entrance rocker is a good starting point, but programmers need to inspect a bit without necessarily changing it. Our reusable switch provides two named entrances: <b>Branch</b> and <b>Blind</b>. Both flip the same retained bit. Branch leaves by the new physical pose; Blind leaves by a fixed third outlet.')
+# The direct circuit ladder deliberately precedes the shared switch and the
+# compiler: a reader first discovers why one entrance is insufficient.
+PTRACE=json.loads((D/'primitives/two-bit-traces.json').read_text())
+def word(n):return format(n,'02b')
+def exitname(cursor,kind):
+ return 'return' if cursor==0 else ('normal' if cursor==-2 else 'zero' if kind=='decjz' else 'overflow' if kind=='inc' else 'underflow')
+def trace_table(kind):
+ rows=[]
+ for x in PTRACE[kind]:
+  z=x['boundaries'][-1]
+  visits=' → '.join(('A' if e['site']==0 else 'B')+(' (blind)' if e['entrance']=='L' else '') for e in x['events'])
+  rows.append([word(x['initial']),visits,word(z['value']),exitname(z['cursor'],kind)])
+ tbl(['before (BA)','actual visits','after (BA)','exit'],rows,[101,175,101,CW-377],9.5,25)
+
+start('FOUNDATION / 02','The smallest loop','A single bit can alternate indefinitely in the ideal model.')
+p('Connect both branches of a rocker back to its inlet. Begin with the left end down, which we call pose 0. Each passage flips the rocker. The same control marble returns to its starting point, and the next passage finds the opposite pose. The retained state is 0, 1, 0, 1, and so on.')
+top=y-6;cx=M+CW/2
+box(cx,top-41,170,49,'A · rocker','pose 0 or 1')
+arr(cx,top+8,cx,top-16,orange)
+path([(cx-85,top-42),(M+48,top-42),(M+48,top-108),(cx,top-108)],green)
+path([(cx+85,top-42),(W-M-48,top-42),(W-M-48,top-108),(cx,top-108)],green)
+arr(cx,top-108,cx,top-113,green)
+center('new pose 0',M+96,top-30,9,'Text');center('new pose 1',W-M-96,top-30,9,'Text')
+box(cx,top-131,190,35,'Return + powered lift',color=light)
+path([(cx-95,top-131),(M+21,top-131),(M+21,top+8),(cx,top+8)],orange)
+y=top-167
+tbl(['completed laps','0','1','2','3','4'],[['pose of A','0','1','0','1','0']],[142]+[(CW-142)/5]*5,10.5,26)
+p('This is a finite-state machine. It has only two possible retained states; repeated motion does not make it universal. In a real run, returning to the original height needs an explicit energy source. The line marked return is a logical connection, not an unbuilt rail.')
+block('PREDICT','If the rocker starts at 1, what will be its state after three completed laps?')
+finish()
+
+start('FOUNDATION / 03','Two rockers, four states','A carry is what happens when the low bit returns to zero.')
+p('Put a second rocker B beside A. A is the least significant bit. Read the two poses as BA, so that 00 means zero, 01 means one, 10 means two, and 11 means three. Every lap visits A. When A becomes 1, the marble returns immediately. When A becomes 0, send the marble through B before returning.')
+top=y-10
+box(M+113,top-43,155,45,'A · low bit','flips each lap')
+box(M+CW-113,top-43,155,45,'B · high bit','flips on carry')
+arr(M+190.5,top-43,M+CW-190.5,top-43,orange);center('new A = 0',M+CW/2,top-30,9,'Bold',orange)
+path([(M+113,top-66),(M+113,top-111),(M+CW/2,top-111)],green)
+path([(M+CW-113,top-66),(M+CW-113,top-111),(M+CW/2,top-111)],green)
+center('new A = 1',M+112,top-87,9,'Text');center('either B outlet',M+CW-112,top-87,9,'Text')
+arr(M+CW/2,top-111,M+CW/2,top-118,green)
+box(M+CW/2,top-137,188,38,'Return + powered lift',color=light)
+path([(M+CW/2-94,top-137),(M+21,top-137),(M+21,top+5),(M+113,top+5),(M+113,top-20)],orange)
+y=top-171
+r=PTRACE['counter'][0]
+seq=[r['initial']]+[b['value'] for b in r['boundaries']]
+tbl(['laps','0','1','2','3','4'],[['BA']+[word(n) for n in seq]],[120]+[(CW-120)/5]*5,11,27)
+p('The table comes from the actual two-switch UMC wiring, not from assigning a numerical counter after each lap. A full lap is observed when the control marble returns to A. No bit is reset between laps. The native model independently follows the same route.')
+block('WHAT WE HAVE','A modulo-four counter has four states. We have discovered how one bit can trigger an operation on another, but we have not yet constructed a universal machine.')
+finish()
+
+def two_bit_flow(mode):
+ global y
+ top=y-5;ax=M+112;bx=M+CW-112;nx=M+CW/2
+ box(ax,top-35,155,43,'A · low bit','Branch')
+ box(bx,top-35,155,43,'B · high bit','Branch')
+ trigger='0' if mode=='inc' else '1'
+ done='1' if mode=='inc' else '0'
+ arr(ax+77.5,top-35,bx-77.5,top-35,orange);center('new A = '+trigger,nx,top-22,9,'Bold',orange)
+ path([(ax,top-57),(ax,top-95),(nx-65,top-95)],green);center('A = '+done,ax-29,top-81,9,'Text')
+ path([(bx,top-57),(bx,top-95),(nx+65,top-95)],green);center('B = '+done,bx-29,top-81,9,'Text')
+ box(nx,top-95,130,29,'normal',color=pale)
+ path([(bx+77.5,top-35),(W-M-12,top-35),(W-M-12,top-132),(nx+75,top-132)],orange)
+ center('B = '+trigger,W-M-40,top-71,8.5,'Text',orange)
+ box(nx,top-132,150,29,'overflow' if mode=='inc' else 'underflow',color=light)
+ y=top-156
+
+start('FOUNDATION / 04','Separate the increment (INC)','Remove the loop. One marble now performs exactly one increment.')
+p('The modulo-four circuit already contains the essential operation. Instead of returning the marble automatically, give it a public entrance and two observable exits. A normal exit means the increment finished. Overflow means the carry left the available word.')
+two_bit_flow('inc')
+trace_table('inc')
+p('The marble visits A. If its new pose is 1, it leaves normally. If A becomes 0, the carry sends it through B. A new B pose of 0 signals overflow. The other bit is not touched when there is no carry. This is the smallest direct model, using two stateful switches.')
+p('The same rule works for any fixed width. If k trailing ones are cleared, they lose 2<super>k</super>−1. Setting the next zero adds 2<super>k</super>. The net increase is one. If no zero exists, the word wraps, and overflow is a separate outcome.')
+block('PREDICT','Begin with 10. Which rocker does the marble visit, and where does it leave?')
+finish()
+
+start('FOUNDATION / 05','Now reverse the carry (DEC)','A decrement is a mirror image of the increment.')
+p('Use the same idea, but change the wiring. If A ends in 0, it was previously 1: subtraction is complete. If it ends in 1, it was previously 0: borrow from B. At B, a new 0 completes the decrement; a new 1 means we borrowed beyond the word.')
+two_bit_flow('dec')
+trace_table('dec')
+p('If k trailing zeros become ones, they gain 2<super>k</super>−1. Clearing the first old one loses 2<super>k</super>. The net loss is one. Only the all-zero word has no old one to clear: it wraps to all ones and takes the underflow exit.')
+block('ONE SMALL STEP','INC and DEC are distinct direct wiring patterns. At this point we can implement either one, not yet call both on the same retained memory. This distinction will matter for universality.')
+finish()
+
+start('FOUNDATION / 06','Where did the path go?','A single entrance forgets why the marble arrived.')
+p('A counter-machine instruction called DECJZ must distinguish two situations. A positive number is decremented and takes the nonzero continuation. Zero stays zero and takes the zero continuation. The choice refers to the old number, not the final one.')
+tbl(['old BA','required new BA','continuation'],[['00','00','ZERO'],['01','00','DECREMENTED'],['10','01','DECREMENTED'],['11','10','DECREMENTED']],[130,145,CW-275],10,25)
+p('Our direct DEC almost does this: underflow occurs exactly when the old word is zero. But it changes 00 into 11. We must repair both bits before leaving through ZERO.')
+diagram_chain([('00','original'),('11','after DEC'),('10','same inlet again')])
+p('A natural attempt is to bring the marble back to the same DEC inlet. It fails: the machine treats 11 like an ordinary input and changes it to 10. It has no way to know the marble is returning in repair mode. A different path into the single inlet cannot help; once those paths merge, the history is absent from the local state.')
+block('THE CENTRAL PROBLEM','We need two operations on one retained bit: a Branch visit that flips the bit and chooses an outlet, and a Blind visit that flips it and always uses one fixed outlet. We must preserve the operation’s continuation, not duplicate the memory or silently restore it.')
+p('This is a specific obstruction for this simple wiring, not a proof that every conceivable single-entrance collection is incapable of DECJZ. It tells us precisely which interface our next construction must provide.',10.5,15)
+finish()
+
+start('FOUNDATION / 07','The repair path (DECJZ)','Assume the shared switch with Branch and Blind entrances. We will construct it next.')
+p('Keep the two bits and the DEC path. Attach the underflow exit to A’s Blind entrance. Its fixed outlet leads to B’s Blind entrance; B’s fixed outlet leads to ZERO. This way the return path can flip both bits without letting their poses decide the next destination.')
+top=y-8;ax=M+114;bx=M+CW-114;mid=M+CW/2
+for cx,title in [(ax,'A · one retained bit'),(bx,'B · one retained bit')]:
+ C.setFillColor(light);C.setStrokeColor(line);C.roundRect(cx-87,top-153,174,149,9,stroke=1,fill=1)
+ center(title,cx,top-20,10,'Bold',green)
+ box(cx,top-48,151,32,'Branch',color=white)
+ box(cx,top-119,151,32,'Blind',color=white)
+arr(ax+75.5,top-48,bx-75.5,top-48,orange);center('A becomes 1',mid,top-35,9,'Bold',orange)
+path([(bx,top-64),(bx,top-81),(mid,top-81),(mid,top-119),(ax+75.5,top-119)],orange)
+center('B becomes 1',mid+45,top-72,8.5,'Text',orange)
+# Blind A outlet must enter Blind B; route around the topological call line.
+path([(ax,top-135),(ax,top-160),(bx,top-160),(bx,top-135)],cyan)
+center('fixed repair connection',mid,top-172,9,'Bold',cyan)
+path([(ax-75.5,top-48),(M+10,top-48),(M+10,top-184)],green)
+path([(bx+75.5,top-48),(W-M-10,top-48),(W-M-10,top-184)],green)
+center('NORMAL',M+30,top-196,8.7,'Bold',green);center('NORMAL',W-M-30,top-196,8.7,'Bold',green)
+arr(bx+75.5,top-119,W-M-15,top-119,cyan)
+center('ZERO',W-M-34,top-107,8.5,'Bold',cyan)
+y=top-214
+trace_table('decjz')
+p('The two NORMAL paths merge at the same public outlet. For input 00 the actual path visits A.Branch, B.Branch, A.Blind and B.Blind. The successive words are 01, 11, 10, 00. For positive inputs neither Blind repair entrance is used. The repair is an explicit traversal through the same memory, not a hidden assignment.')
+block('THE CONTRACT','DECJZ now has the right outcomes in the ideal two-entrance model. The next question is how to make the two entrances act on the same physical data rocker.')
+finish()
+
+start('FOUNDATION / 08 · SHARED SWITCH','Two entrances, one stored bit')
+p('The preceding repair circuit explains why a one-entrance rocker is not enough for the direct construction. Our reusable switch provides two named entrances: <b>Branch</b> and <b>Blind</b>. Both flip the same retained bit. Branch leaves by the new physical pose; Blind leaves by a fixed third outlet.')
 tbl(['entrance','old x','new x','outlet'],[['Branch (S)','0','1','0'],['Branch (S)','1','0','1'],['Blind (L)','0','1','2'],['Blind (L)','1','0','2']], [CW*.37,CW*.19,CW*.19,CW*.25],10.4,25)
-p('Here x is the internal coordinate stored by the ideal model, equal to 1−b; S and L are the names in the code. In a Branch visit, the outlet number is the <i>old</i> x, which equals the new physical pose. This lets us read the previous decoded value. The Blind entrance flips x without separating the routes.')
+p('In the earlier pages we used the physical pose b. Here x is the internal coordinate stored by the verified model, equal to 1−b; S and L are the names in the code. In a Branch visit, the outlet number is the <i>old</i> x, which equals the new physical pose. This lets us read the previous decoded value. The Blind entrance flips x without separating the routes.')
 diagram_chain([('Branch','reports old x'),('Blind','restores x'),('Continue','remember result')])
-p('A non-destructive read is obtained by Branch followed by Blind, while preserving the outcome of Branch in the path used to return. Both possible continuations must remain distinguishable. A real compiler therefore also builds entry and return markers. It does not perform an invisible restoration.')
+p('A non-destructive read is obtained by Branch followed by Blind, while preserving the outcome of Branch in the path used to return. Both possible continuations must remain distinguishable; this requires explicit routing or return markers, not simply joining both outputs into one inlet. A real compiler therefore also builds entry and return markers. It does not perform an invisible restoration.')
 block('MARBLY','TEST i, z, o inspects the old program bit i and leaves it unchanged; TGL i, z, o complements bit i and chooses z or o according to the old value. JMP d goes to instruction d; HALT exits. Labels I0, I1 and so on denote actual instruction entries.')
 finish()
 
 
-start('01 / BIT · COMPONENTS','Open one shared switch','At one level it is a switch; at the next it is seven device components.')
+start('FOUNDATION / 08 · COMPONENTS','Open one shared switch','At one level it is a switch; at the next it is seven device components.')
 p('An ideal UMC switch stores one bit, with Branch and Blind entrances and three exits. Its VTech-Net implementation exposes the same public ports. It also contains two phase bits and a resident helper marble. These details are private to the component.',11,15.5)
 top=y-4;root=M+CW/2
 box(root,top-22,210,40,'Bit-flip example','136 shared-switch instances')
@@ -265,7 +389,7 @@ block('ONE BIT, MANY VISITS','The parent’s bit summarizes D. At a public bound
 finish()
 
 # Shared-switch page from actual traces
-start('01 / BIT · VTECH','A shared switch is a component')
+start('FOUNDATION / 08 · VTECH-NET','A shared switch is a component')
 p('The physical challenge is the Blind entrance. How do we flip a rocker but let the moving control marble leave through one fixed exit? We use a second, locally resident marble. A material sorter X separates control from helper. A barrel B waits for both and releases both; two phase levers C and H distinguish the two releases; D is the data rocker. A0 and A1 sort the two data outlets.')
 # Two rounds of the Blind protocol. Each path is a subsequence of the
 # actual component wiring; drawing paths separately avoids false crossings.
@@ -287,7 +411,7 @@ tbl(['part','local role'],[['B','wait for two; discharge both'],['X','sort by ma
 block('WHY TWO MARBLES?','The barrel makes the second release dependent on the helper having visited D. It is a causal lock, not a guess about which marble moves faster. We will see the actual contacts after the wiring table.')
 finish()
 
-start('01 / BIT · COMPONENTS','Connect the children','The tree tells us what exists; the port graph tells us where a marble goes.')
+start('FOUNDATION / 08 · COMPONENTS','Connect the children','The tree tells us what exists; the port graph tells us where a marble goes.')
 p('Here is the complete logical connection table for a shared switch. A marble is never moved from one child to an unrelated child by a hidden operation. Each selected output has a declared destination. The names A0 and A1 identify the two arm sorters. Merges and transport refine these ideal connections.')
 rows=[]
 for e in CI['logicalWires']:
@@ -300,7 +424,7 @@ p('Trace a Blind visit: enter B; after the first release the sorter sends the he
 block('KEEP THE TWO GRAPHS SEPARATE','The component tree can be expanded once. The traversal can visit the same expanded child many times. The two graphs are not interchangeable; it is the wiring that makes feedback possible.')
 finish()
 
-start('01 / BIT · VTECH','Watch both marbles')
+start('FOUNDATION / 08 · VTECH-NET','Watch both marbles')
 p('Begin with data pose 0. Both phase levers rest at 1, and the two marbles are together at B. The first discharge separates them. After twelve contacts both phase levers are restored and the data is complemented. The orange control marble may reach its public exit before the helper arrives home.')
 # actual sample first room trace from native contact log, canonical coordinate -> b
 s=R['bit']['sample'];rows=[]
@@ -346,28 +470,44 @@ def roomshots(numbers,captions):
    C.setFillColor(color);C.circle(xx,yy,5.5,fill=1,stroke=0);center(tag,xx,yy-2,6.4,'Bold',white)
  y=top-137*((len(numbers)+1)//2)-4
 
-start('01 / BIT · VTECH','First meeting: the helper writes','Orange c is control; blue h is the resident helper. Numbers are lever poses.')
+start('FOUNDATION / 08 · VTECH-NET','First meeting: the helper writes','Orange c is control; blue h is the resident helper. Numbers are lever poses.')
 roomshots([0,1,2,3,4,5],['both at B','joint discharge','control at C','control waits','helper at H','helper at D'])
 p('Notice the dependency: control is already waiting at B at contact 3, but the barrel cannot discharge while helper is away. No choice of marble speed can bypass that condition. At contact 5 helper reaches the data lever; the write is the next contact.',11.4,16.5)
 finish()
-start('01 / BIT · VTECH','Second meeting: ready again')
+start('FOUNDATION / 08 · VTECH-NET','Second meeting: ready again')
 roomshots([6,7,8,9,10,12],['D flips to 1','helper returns','second discharge','control at C','exit 2','helper home'])
 p('The stored data pose changes at contact 6. The second discharge at contact 8 is enabled by both arrivals. Control exits at 10; helper finishes its final return at 12 (contact 11 is the sorter, omitted from this final illustration). H returns to pose 1 and D remains 1. The panels are drawn from the isolated executable Lean model. A helper-first execution instead exits at contact 12, with identical data and both phase levers restored.',11.2,16)
 finish()
 
+start('FOUNDATION / 08 · THE ABSTRACTION','A rendezvous preserves the continuation','It synchronizes work and continuation.')
+p('The puzzle in the failed repair was not the arithmetic. It was the lost identity of the operation. Our protocol separates the two roles: control carries the continuation, while a resident helper changes the shared datum. During the first meeting they are released together; during the second, they reunite only after the write. The phase levers distinguish the two meetings.')
+diagram_chain([('Call','control + helper'),('Work','helper flips D'),('Return','second meeting')])
+p('The barrel does not reconstruct a path that has disappeared. A two-participant rendezvous prevents the control continuation from resuming before the helper has finished its required visit. This resembles a call-and-return protocol with a join. The stored data bit is different from the temporary protocol state, which includes the marbles’ roles, positions and phase lever poses.')
+h('Does the toy already have the barrel?')
+p('VTech documents a green fill-and-tip barrel (M-18) in the <link href="https://www.vtechtoys.com/marblerush/tip-and-swirl-set-challenges">Tip & Swirl gravity challenge</link>. Its purpose is to accumulate marbles until their combined mass tips it, releasing its contents. The manufacturer explicitly suggests counting the marbles needed to make it tip; it does not establish our two-participant contract.')
+p('If a stock barrel reliably requires k ≥ 2 participants, we may investigate a padded rendezvous: one control, one writer and k−2 other participants. Those additional marbles must be admitted exactly once per meeting, released and returned without causing any extra writes. The threshold must not fire before both required roles arrive. This is an abstract adaptation, not a proven stock mechanism.')
+block('THE PROOF BOUNDARY','The existing Lean proof establishes conditional VTech-Net refinement under specified two-marble local rules. A physical k-marble replacement must first prove the same public port behavior and reusability. No new universality proof is needed once such a refinement is established.')
+finish()
+
+start('PART II / PROGRAMMED CIRCUITS','From direct wiring to programs')
+p('We have just developed small direct circuits and the abstract interface that lets them share a data bit. In the rest of the course, we use a reusable processor built from that interface. Here the notation x denotes the internal decoded bit, not the pose b of Part I. A program specifies the operation; the compiler constructs the wire table and initializes the retained state.')
+diagram_chain([('MarbleC','intention'),('Marbly','instructions'),('UMC','switch graph')])
+diagram_chain([('UMC','ideal visits'),('VTech-Net','device contacts'),('VTech-Geom','stock fit open')])
+p('The processor uses independently implemented execution engines: actual assembly steps, ideal switch crossings and native device events. It does not compute the answer in software and animate a guessed path. Conversely, a direct two-switch circuit need not contain the entire processor. We do not present a specialized direct circuit as the output of the general compiler.')
+h('First direct results')
+p('The separate test harness runs the four direct circuits in all four initial states, with two fixed scheduler policies and one hundred seeded randomized policies. It checks exact native vs. ideal crossings, retained bits and the live contact accounting. For modulo four, each test observes twelve completed laps without resetting memory.')
+tbl(['direct cases','ideal visits','native contacts'],[['1,632','9,384','20,701']],[CW/3]*3,10.5,26)
+p('The numbers establish regression evidence over the modeled executions, not testing of stock hardware. The formal local refinement is separate. Full input traces and the generator are included with the companion source.',10.8,15)
+finish()
+
 execpage('bit','01','Bit','TGL 0 flips x irrespective of its old value because both successor labels are I1. The other allocated bit, frame, is initialized to 1 and is preserved. HALT is a real terminal exit. The two source statements become exactly the two printed Marbly instructions.')
 
-# LOOP
-start('02 / LOOP','What is a loop?','One completed operation can feed its own input.')
-p('A loop is a connection from a later point of a computation back to an earlier one. In a marble run a loop has two meanings. Logically it is a directed cycle. Physically, a gravity-fed marble cannot endlessly climb back to its starting height by itself. A motorized lift supplies energy; one may combine real lift parts but cannot invent an arbitrary shaft.')
-top=y-5
-box(M+112,top-40,170,48,'Visit the rocker','flip the bit')
-box(M+CW-112,top-40,170,48,'Powered return','restore height')
-arr(M+197,top-40,M+CW-197,top-40)
-path([(M+CW-112,top-64),(M+CW-112,top-108),(M+112,top-108),(M+112,top-64)])
-center('same control marble returns',M+CW/2,top-123,10,'Bold',green);y=top-141
-pic('lesson-toggle-loop.png',170,'Earlier one-bit loop prototype. The powered return is explicit; these are model shapes, not a qualification of the compiled CPU floorplan.')
-p('A program usually needs a finite loop. Attach a counter called laps. Continue while it is nonzero; each lap flips x and decreases laps. After k laps, x has changed k times. The remaining laps measure progress and prevent infinite repetition in this example.')
+# PROGRAMMED LOOP: finite guard builds on the direct loop, not vice versa.
+start('02 / LOOP · PROGRAMMED','Make the loop stop','A counter supplies a finite bound on repeated visits.')
+p('The direct one-bit loop in Part I has no stopping condition. Now we are ready to add a finite loop counter: while laps is positive, flip x and decrement laps. When laps is zero, stop. The counter is retained state, not a number supplied by the simulator.')
+diagram_chain([('Test laps','read'),('Flip x','one visit'),('DEC laps','return to test')])
+pic('lesson-toggle-loop.png',185,'Earlier one-bit loop prototype. The powered return is explicit; these are model shapes, not a qualification of the compiled processor floorplan.')
+p('In the forthcoming compiled example, every iteration performs the guard and the decrement through UMC switches. The bounded loop terminates because the old nonnegative counter decreases by one on every completed iteration.')
 block('PREDICT','If x starts at 0 and laps starts at 2, what are the final values? Why must the program stop?')
 finish()
 execpage('loop','02','Loop','MarbleC reserves four bits for laps and one for x. I0–I3 test each lap-counter bit until a 1 is found; I5 flips x; I6–I9 propagate the borrow of subtraction. Both the repeated and the terminating paths are in the same ROM. This is a finite loop, not a host loop that supplies answers.')
@@ -459,13 +599,14 @@ block('PREDICT','Should DECJZ from n=1 take the zero successor? Explain why the 
 finish()
 execpage('decjz','11','DECJZ','I0–I3 test n’s four bits. If each is zero, the marble reaches I4 and sets output flag z=1; it never enters the decrement path. If any is one, the executable program enters I6 and borrows through I9 as needed; z stays zero. In a program with separate continuations these two paths would enter the appropriate next instructions.')
 
-start('11 / DECJZ · A SMALLER COUNTER','The alternative: borrow, then repair')
-p('The compiled example tests the complete counter before subtracting. There is also a direct mechanical counter construction useful for reasoning about universality. It lets a decrement start immediately, then detects underflow when it borrows past the highest place. Underflow flips every zero to a one. Before the zero exit, an explicit repair path flips each back.')
-tbl(['visit','decoded 3-bit word','meaning'],[['initial','000','zero'],['D0','001','borrow'],['D1','011','borrow'],['D2','111','underflow'],['R0','110','repair low bit'],['R1','100','repair middle'],['R2','000','zero exit']], [110,166,CW-276],10.2,21)
-p('The same memory needs private increment, decrement and repair entrances. Each must preserve the caller identity at completion. A pair of equal shared switches can give two distinct callers: first Blind-flip the other copy, then Branch-flip the caller’s own copy.')
-diagram_chain([('Caller A','V.Blind'),('U.Branch','reports bit'),('A exit','both restored equal')])
-p('Caller B uses U.Blind then V.Branch. Because each operation flips both copies exactly once, the equality invariant holds after each call. More callers need explicit entry duplication and restored markers, as in the formal direct compiler. This is a proof technique, not an assertion that the physical rocker has three native entrances.')
-block('TWO IMPLEMENTATIONS','The earlier Marbly DECJZ uses a test-first program. This smaller counter uses borrow-and-repair. We keep them distinct; both must implement exactly the same zero/nonzero contract when installed in a larger machine.')
+start('11 / SHARED COUNTER','Two callers, one logical memory','INC and DECJZ must operate on the same number.')
+p('The compact INC and DECJZ circuits in Part I are separate fixed wiring patterns. They demonstrate the local arithmetic and the repair. Simply connecting their inputs does not give a shared counter: their Branch outputs need different destinations. The compiler must preserve the caller’s identity as well as the datum.')
+p('Use two shared switches U and V, equal at every call boundary. Caller INC uses V.Blind then U.Branch; caller DEC uses U.Blind then V.Branch. Their Branch exits have separate continuations. Both switches flip once, restoring equality.')
+diagram_chain([('INC inlet','V.Blind'),('U.Branch','flip and branch'),('INC return','U = V')])
+diagram_chain([('DEC inlet','U.Blind'),('V.Branch','flip and branch'),('DEC return','U = V')])
+tbl(['old common bit','after first flip','after second flip'],[['0','one 0, one 1','both 1'],['1','one 1, one 0','both 0']],[CW*.32,CW*.34,CW*.34],10,25)
+p('This is not a hidden copy operation. Each retained switch is changed by a real visit, and equality is a proved boundary invariant, not an assumption about intermediate states. A third independent repair caller requires explicit entry duplication and restored markers, as in the formal direct compiler.')
+block('BEFORE CLAIMING UNIVERSALITY','Both instructions must operate on one extensible counter, with correct continuations, no hidden reset, and distinct capacity and HALT outcomes. Our research manuscripts establish the abstract direct and fixed-interpreter constructions under their contracts.')
 finish()
 
 start('12 / UNIVERSALITY','A tiny instruction set, a big result')
@@ -519,7 +660,10 @@ finish()
 start('14 / ANSWERS','Check your predictions')
 for title,t in [
 ('Bit','The first marble exits right and leaves right down; the second exits left and restores left down.'),
-('Loop','After two laps x=0, laps=0; the guard now selects HALT.'),
+('Direct loop','Starting at 1, three flips give 0.'),
+('Modulo four','00, 01, 10, 11, 00 at successive returns.'),
+('Direct INC','10 becomes 11; only A is visited.'),
+('Programmed loop','After two laps x=0, laps=0; the guard now selects HALT.'),
 ('NOT','a remains 1, y=0.'),
 ('AND','For 1,1 the visited assembly entries are I0, I2, I3, I1 (HALT). Both inputs stay 1 and y=1.'),
 ('OR','With a=0 the second test is required. b=1 gives y=1.'),
@@ -535,8 +679,9 @@ start('14 / READING','Sources and next steps')
 p('<b>Direct predecessors.</b> N. Bickford, <link href="https://nbickford.wordpress.com/2014/03/25/images-from-marble-runs-and-turing-machines/">Marble Runs and Turing Machines</link> (2014); L. Pitt, <link href="https://arxiv.org/abs/2110.09343">Turing Tumble is Turing-Complete</link> (Theoretical Computer Science, 2023); H. Ani et al., <link href="https://erikdemaine.org/papers/GadgetsIO_TCS/">Trains, Games, and Complexity</link> (TCS, 2023).')
 p('<b>Classical computation.</b> Minsky, <link href="https://cba.mit.edu/events/03.11.ASE/docs/Minsky.pdf">Computation: Finite and Infinite Machines</link>, 1967. For the fixed interpreter, see Cocke and Minsky, <link href="https://research.ibm.com/publications/universality-of-tag-systems-with-p-2">Universality of tag systems with P=2</link>, JACM 11(1), 1964.')
 p('<b>Our research.</b> <link href="https://github.com/pauloabelha/umc/blob/c751a9b34fa535dce3db650bf7333e9c00191484/prior-art/marble-rush-fun-edition/FUN.tex">Universal Computation in a Marble Run: Two Meetings at a Barrel</link>; <link href="https://github.com/pauloabelha/umc/blob/2f4d19b9d8f7de0ae236949ccd9462225a02a00f/research/shared-toggle/universality/UMC-Universality.tex">One Marble, Two Proofs</link>. The source manuscripts are version-pinned so the proof can be compared against the course.')
+p('<b>Physical starting point.</b> VTech, <link href="https://www.vtechtoys.com/marblerush/tip-and-swirl-set-challenges">Marble Rush Tip & Swirl Gravity Challenge</link>, describes accumulation and tipping, but does not qualify the threshold or full reset for our protocol.',10.6,15)
 h('Reproduce the course')
-p('The companion source contains the chapter program generators, an independent interpreter, a component index reconstructed from the actual device template, and a JSON record of the full flat wire and initial state arrays, every visited switch in the representative examples, instruction boundaries, and first native contacts. The generator runs each input through separately implemented executors and compares the complete retained state at each boundary. No source-level answer is passed into the UMC or VTech-Net executors.')
+p('The companion source includes the four small direct circuits and their recorded native traces, the chapter program generators, an independent interpreter, a component index reconstructed from the actual device template, and a JSON record of the full flat wire and initial state arrays, every visited switch in the representative examples, instruction boundaries, and first native contacts. The generator runs each input through separately implemented executors and compares the complete retained state at each boundary. No source-level answer is passed into the UMC or VTech-Net executors.')
 p('The book is intentionally not an engineering status report. Exact build provenance and regression receipts belong with the source bundle; the text explains what each experiment means.')
 finish()
 C.save();print('Wrote',page,'pages')
