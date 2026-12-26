@@ -1,0 +1,1152 @@
+UMC ideal routing | pauloabelha/umc @ 321bb4a1b595c6152452d34c6d5195d9fde00478
+Input: local checkout
+Work directory: fresh temporary root. LEAN_PATH=.  Native.lean excluded.
+$ lean --version
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+SHA-256 check passed for 38 historical and 2 refactored Lean files (LF).
+Independent row workers: 2. Other modules run sequentially.
+Extension SHA-256 f97b8472d4b4dc4e80f74e3316bf186c62d12103c2e469bf37090e78c43e9832  Balance.lean
+Extension SHA-256 86587980da54afea123713fc43698b3f93d61f711c097d859d610b7702c94256  Bands.lean
+Extension SHA-256 62a2cd0555583f58e5bc6aa08790f100ee48bfa13adb7320d9e8dbca82e41118  BatchRelay.lean
+Extension SHA-256 adbdbaccc92508089131f1dd7880cfcdb40aef1dba84322af3c9edf6919633b8  BatchSize.lean
+Extension SHA-256 70f5a47ccc9cfb6cb5f4692dd1a8d68f6e9e68bb7ec6e18d6108155c543b2d74  Binary.lean
+Extension SHA-256 0b63a1fac9c27ba91573ac1c6687d9cd3ddc6f9051c7fdd192be4d3b98352429  BinaryMachine.lean
+Extension SHA-256 9b378e1f9c48ebaacf095a07a8db286d0106fd641abdab0b228b578dacb7aa4e  BinaryTape.lean
+Extension SHA-256 ab5656e029a1860680e4d1501b5ad6b111ddc1b00d6bbf8abea284b6e08f6e3b  Book.lean
+Extension SHA-256 f5725ad8fc304ce021773a74a34f3ed4d5a487fbd7ada35f6ba2326624dc7e56  CockeMachine.lean
+Extension SHA-256 aaab267b7843a72b8720b6d08913e248a51dd0bbd9d4c929f5f26c0f4ae9390c  Codes.lean
+Extension SHA-256 d868550da018e12b6a29f2c210a53d9a990b4facf5bf9aecac85ced1848dce9d  Copy.lean
+Extension SHA-256 a458181b23993db999607a83752143055e877bf86d8c15790c55e19c0e9bee03  Decode.lean
+Extension SHA-256 fd949e500cb7f97e857e79839d7dea7ad5d9b83064774924544580e1ac2705ba  Deps.lean
+Extension SHA-256 34289ddd03f36d34edea25adb7d7df81ac8cbbcf779a2f5b75238b1801c99c6c  Design.lean
+Extension SHA-256 51709c88a80e445c4038da2d383df00781ec2ee67b66e23503a4d96815703d97  Direct.lean
+Extension SHA-256 1c4f5c68ebd6d45fa4b2dcb1bc22b393568c9ca8333deaeace29ab5ec4897e7e  Dispatch.lean
+Extension SHA-256 0335e72c790e688ffd31180dd7f28b045e9fbd3cae5059455256351a057fb2dd  Distribution.lean
+Extension SHA-256 7f04f440955e6b132eec5fd9be102d7b43570cba31752a5a60ca4123a17ce798  Drain.lean
+Extension SHA-256 715e8497eb4d7952678da72544e6b8af9348d7875d850a1942c8bad6e87e5d6f  Exact.lean
+Extension SHA-256 21c52a78e9723539c712b74772735665c179759457962c448ad1b76c90ac4359  ExactMinsky.lean
+Extension SHA-256 49ac33d78dc1181f2fc391acedca6047b54bae40e03742628f680da3f708c865  Examples.lean
+Extension SHA-256 789d52c1ff89d8527ea8e785bb4d06a2a6eef43445bb6f7497d1989c87d0efee  Fault.lean
+Extension SHA-256 5333e5cd7155e41a0970ddb60b47769bd87795ba1f115e80ee66824baf7b5de9  Finish.lean
+Extension SHA-256 c22c8abc154188fafae8e756b0813f598cd421821de1493105b7027ca185615b  Flag.lean
+Extension SHA-256 f0316ff5bd5eef4f43805de1631b5ba9330e647d53788b92cd8e8c2522917faa  Footprint.lean
+Extension SHA-256 d2774f3cf175bb2931bde40cf0f5a761b714da3df0cc73692a67687849603e73  Full.lean
+Extension SHA-256 00dfdf595b6a61163f05c9e50820c172d17bee34322e994318763940a4e79c77  Interpret.lean
+Extension SHA-256 e1028e6a08b1f96629a246e4c34e105196f7d16807553c6929ecb4c6fddda143  Lanes.lean
+Extension SHA-256 d49fa351116ab65d911a6c884b9fda44015f07e9413d740fad55761454303c4c  Line.lean
+Extension SHA-256 d04040289590dcf986ce6e203c321a25e87557703ed8cc1349668bdde5f4a2a7  Load.lean
+Extension SHA-256 396e669eb71785ee998425ec90589196b40b843fa4cd97652784f6500a9464c1  OneArm.lean
+Extension SHA-256 dce54f4dbb6ae8c63f8d4dda1ac5a5a1cb79bdc9b818eff755752b355e5b2eab  OneArmNetwork.lean
+Extension SHA-256 0f10f4ab078e3b052fe4a00a1db0a73f0e43362b54c7c11847007e379d814dbd  OneBarrel.lean
+Extension SHA-256 a58171b0b0b991a613d3b4b2d17d6812a2d321593d9e71a9b0dcf0fbb1e38b0f  OneBarrelBatch.lean
+Extension SHA-256 6926e0a77447f5fd5b6d5b02845725b708332488e79f9807c300fb7e7c9650bc  OneBarrelCapacity.lean
+Extension SHA-256 3f0eaddc67eb6c0b1503271610c82c8548cc3c0ba84e1e4e74b11cafd04c704d  OneBarrelDirect.lean
+Extension SHA-256 7d37a34998c47b4e981fadc12fef3ea9e19569adb4909f49f58366f2495865bc  OneBarrelFixed.lean
+Extension SHA-256 9b044a4f4246a1d6ee4ff23e5b954562af64b1e480bf5d98c93d148d0b75120d  OneBarrelNetwork.lean
+Extension SHA-256 41e9c6537c8ccb90bc1c651712b0bf56dde2dea6a0e015cdca49d165736b9266  OneBarrelSimulation.lean
+Extension SHA-256 c45fd4e79f407054de086e60abb39ac97dc16e4faac8242e410ad4a327e4668f  OrdinaryTape.lean
+Extension SHA-256 45f6abb1b4c417ae8d33fee2fa6bd5ef0ace75c58014db42ac77a56c9b13887d  Origin.lean
+Extension SHA-256 8c4fefe7fd20b1910dfaabebac7f4be590343c1a6174ee379afd5b73a980433b  Passage.lean
+Extension SHA-256 09e4306cf521dee4bc757aa1e17d44843baf330c1a9b698c76eed5607ff31b0f  PassageCore.lean
+Extension SHA-256 8e6eaa28a3341e0e5ab9067f3ffd290bbadd9577eb66550cf0d8a0ff3eec56e1  Paths.lean
+Extension SHA-256 5f9d15b6f25e35b98521063b4bc01d89cdb2440c49dbb3c6dccfa5f26bd13d02  Read.lean
+Extension SHA-256 d76255061cf275d7fdf418ec6f3fd4adab2ac315b6b1977892fe3caaa2ba4cc3  Reflection.lean
+Extension SHA-256 03b51f6a994795620e71170f095d1747d424f65f74f933e1eaf7002915fcd6eb  Relay.lean
+Extension SHA-256 572e4b85a23b1fac03b3f7435fb263b71434628e3525d85b10a14078135620f9  RelayNetwork.lean
+Extension SHA-256 aeb0879a4a07ef18fb5b93c0b5206aaaa4d2d3837461afd68898bcb7b0301538  Select.lean
+Extension SHA-256 5c1f750a94d2d8d0f3efb8111e8e0f3dfaef338cd2e2910aa5e1aa1ba707341d  Selector.lean
+Extension SHA-256 421f9c0694a3a90ac77d506eb201d5a73a001c3d34a6fb68621356360cb1827e  SelectorFlow.lean
+Extension SHA-256 4b73faa3de1d12b2347ed59566cd6947e6b48a3485071305f509f6df06fe68ec  Sound.lean
+Extension SHA-256 a5b95b0c5feb597faa9c5ee32646e43817ea2d2f57b69711855808896942648e  Tag.lean
+Extension SHA-256 15c5d9dde9b05850af620a78f106a1d6b5a1e8753f9efeff66ee5a756dcc9424  Terminal.lean
+Extension SHA-256 84a715fcc204fc7224d48919b00b01ed93b62a9f842aaeffff8b233ad67cc0fc  Transfer.lean
+Extension SHA-256 b2fa10d04ddacfed8de4e3a48c21a3910dc0ab69961ca4fec19e75c171239e0c  Unbounded.lean
+Extension SHA-256 9bfc7794d757921270050fa61543258c95fbb7c8c2bdbd8e39a2106ed1e92254  UniversalRead.lean
+Extension SHA-256 ac8a13021027d5af0a80e25e0cfb53ce3aac6005dc241293d88d76753ab40767  Universality.lean
+Extension SHA-256 435e70fec5e0cb9d5e94bdf0221deafe7d466c86df1b9c256e580b8d85b2d9cd  Window.lean
+Extension SHA-256 81397ffa09c9816d76f023eafea4dd1dffebb165decfeebcf5605769be3d86ef  Writers.lean
+$ lean -j1 -DwarningAsError=true -o Core.olean Core.lean
+$ lean -j1 -DwarningAsError=true -o Graph.olean Graph.lean
+$ lean -j1 -DwarningAsError=true -o Fixture.olean Fixture.lean
+$ lean -j1 -DwarningAsError=true -o Arcs/A00.olean Arcs/A00.lean
+'arc0' does not depend on any axioms
+$ lean -j1 -DwarningAsError=true -o Arcs/A01.olean Arcs/A01.lean
+'arc1' does not depend on any axioms
+$ lean -j1 -DwarningAsError=true -o Arcs/A02.olean Arcs/A02.lean
+'arc2' does not depend on any axioms
+$ lean -j1 -DwarningAsError=true -o Arcs/A03.olean Arcs/A03.lean
+'arc3' does not depend on any axioms
+$ lean -j1 -DwarningAsError=true -o Arcs/A04.olean Arcs/A04.lean
+'arc4' does not depend on any axioms
+$ lean -j1 -DwarningAsError=true -o Arcs/A05.olean Arcs/A05.lean
+'arc5' does not depend on any axioms
+$ lean -j1 -DwarningAsError=true -o Arcs/A06.olean Arcs/A06.lean
+'arc6' does not depend on any axioms
+$ lean -j1 -DwarningAsError=true -o Arcs/A07.olean Arcs/A07.lean
+'arc7' does not depend on any axioms
+$ lean -j1 -DwarningAsError=true -o Arcs/A08.olean Arcs/A08.lean
+'arc8' does not depend on any axioms
+$ lean -j1 -DwarningAsError=true -o Arcs/A09.olean Arcs/A09.lean
+'arc9' does not depend on any axioms
+$ lean -j1 -DwarningAsError=true -o Arcs/A10.olean Arcs/A10.lean
+'arc10' does not depend on any axioms
+$ lean -j1 -DwarningAsError=true -o Arcs/A11.olean Arcs/A11.lean
+'arc11' does not depend on any axioms
+$ lean -j1 -DwarningAsError=true -o Arcs/A12.olean Arcs/A12.lean
+'arc12' does not depend on any axioms
+$ lean -j1 -DwarningAsError=true -o Arcs/A13.olean Arcs/A13.lean
+'arc13' does not depend on any axioms
+$ lean -j1 -DwarningAsError=true -o Arcs/A14.olean Arcs/A14.lean
+'arc14' does not depend on any axioms
+$ lean -j1 -DwarningAsError=true -o Arcs/A15.olean Arcs/A15.lean
+'arc15' does not depend on any axioms
+$ lean -j1 -DwarningAsError=true -o Arcs/A16.olean Arcs/A16.lean
+'arc16' does not depend on any axioms
+$ lean -j1 -DwarningAsError=true -o Arcs/A17.olean Arcs/A17.lean
+'arc17' does not depend on any axioms
+$ lean -j1 -DwarningAsError=true -o Arcs/A18.olean Arcs/A18.lean
+'arc18' does not depend on any axioms
+$ lean -j1 -DwarningAsError=true -o Arcs/A19.olean Arcs/A19.lean
+'arc19' does not depend on any axioms
+$ lean -j1 -DwarningAsError=true -o Arcs/A20.olean Arcs/A20.lean
+'arc20' does not depend on any axioms
+$ lean -j1 -DwarningAsError=true -o Arcs/A21.olean Arcs/A21.lean
+'arc21' does not depend on any axioms
+$ lean -j1 -DwarningAsError=true -o Arcs/A22.olean Arcs/A22.lean
+'arc22' does not depend on any axioms
+$ lean -j1 -DwarningAsError=true -o Arcs/A23.olean Arcs/A23.lean
+'arc23' does not depend on any axioms
+$ lean -j1 -DwarningAsError=true -o Arcs/A24.olean Arcs/A24.lean
+'arc24' does not depend on any axioms
+$ lean -j1 -DwarningAsError=true -o Arcs/A25.olean Arcs/A25.lean
+'arc25' does not depend on any axioms
+$ lean -j1 -DwarningAsError=true -o Arcs/A26.olean Arcs/A26.lean
+'arc26' does not depend on any axioms
+$ lean -j1 -DwarningAsError=true -o Arcs/A27.olean Arcs/A27.lean
+'arc27' does not depend on any axioms
+$ lean -j1 -DwarningAsError=true -o Check.olean Check.lean
+'allArcs' depends on axioms: [propext, Quot.sound]
+'cellContract' depends on axioms: [propext, Quot.sound]
+$ lean -j1 -DwarningAsError=true -o Neighbor.olean Neighbor.lean
+'FixedNeighbor.embedded_step' depends on axioms: [propext]
+'FixedNeighbor.first_exit_substitution' depends on axioms: [propext, Quot.sound]
+$ lean -j1 -DwarningAsError=true -o MinskyNeighbor.olean MinskyNeighbor.lean
+'FixedNeighbor.minsky_inlet_inside' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.minsky_cell_frame' depends on axioms: [propext, Quot.sound]
+$ lean -j1 -DwarningAsError=true -o Signed.olean Signed.lean
+'FixedNeighbor.signed_transaction' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.signed_left_in_bounds' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.signed_right_in_bounds' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.signed_left_at_bound' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.signed_right_at_bound' depends on axioms: [propext, Quot.sound]
+$ lean -j1 -DwarningAsError=true -o Replay.olean Replay.lean
+'FixedNeighbor.SignedReplay.signed_source_step' depends on axioms: [propext, Quot.sound]
+$ lean -j1 -DwarningAsError=true -o PrimitiveTrace.olean PrimitiveTrace.lean
+$ lean -j1 -DwarningAsError=true -o Prefix.olean Prefix.lean
+'FixedNeighbor.SignedReplay.replay_prefix' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.SignedReplay.replay_to_terminal' depends on axioms: [propext, Quot.sound]
+$ lean -j1 -DwarningAsError=true -o Capacity.olean Capacity.lean
+'FixedNeighbor.SignedReplay.some_capacity' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.SignedReplay.finite_prefix_with_inscription' depends on axioms: [propext, Quot.sound]
+$ lean -j1 -DwarningAsError=true -o Witness.olean Witness.lean
+'FixedNeighbor.SignedReplay.demo_symbols' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.SignedReplay.demo_flat_run' depends on axioms: [propext, Quot.sound]
+$ lean -j1 -DwarningAsError=true -o Balance.olean Balance.lean
+'SingleSpout.prefix_bound' depends on axioms: [propext, Quot.sound]
+'SingleSpout.excess' depends on axioms: [propext, Quot.sound]
+'SingleSpout.no_shared' depends on axioms: [propext, Quot.sound]
+$ lean -j1 -DwarningAsError=true -o BatchSize.olean BatchSize.lean
+'MarbleRelay.threshold_exact' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.pairs' depends on axioms: [propext]
+'MarbleRelay.halve' depends on axioms: [propext]
+'MarbleRelay.odd_delivery' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.batch' depends on axioms: [propext, Quot.sound]
+$ lean -j1 -DwarningAsError=true -o Tag.olean Tag.lean
+$ lean -j1 -DwarningAsError=true -o BinaryMachine.olean BinaryMachine.lean
+$ lean -j1 -DwarningAsError=true -o Flag.olean Flag.lean
+'Direct.flag_read' does not depend on any axioms
+'Direct.set_ok' does not depend on any axioms
+'Direct.ask_ok' does not depend on any axioms
+'Direct.set_trace' does not depend on any axioms
+'Direct.ask_trace' does not depend on any axioms
+$ lean -j1 -DwarningAsError=true -o Relay.olean Relay.lean
+'MarbleRelay.alternates' does not depend on any axioms
+'MarbleRelay.check' does not depend on any axioms
+'MarbleRelay.sound' does not depend on any axioms
+'MarbleRelay.relay' does not depend on any axioms
+$ lean -j1 -DwarningAsError=true -o Transfer.olean Transfer.lean
+'FixedNeighbor.SignedReplay.readSymbol_initial' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.SignedReplay.halt_write' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.SignedReplay.readTape_after_prefix' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.SignedReplay.halt_transfer' depends on axioms: [propext, Quot.sound]
+$ lean -j1 -DwarningAsError=true -o Fault.olean Fault.lean
+'_private.Fault.0.UMCFault.enter_check' does not depend on any axioms
+'_private.Fault.0.UMCFault.loop_check' does not depend on any axioms
+'UMCFault.recurrent' depends on axioms: [propext, Quot.sound]
+'UMCFault.never_exits' depends on axioms: [propext, Quot.sound]
+'UMCFault.cleanup' depends on axioms: [propext, Quot.sound]
+'UMCFault.fifth' depends on axioms: [propext, Quot.sound]
+'UMCFault.seventh_intact' depends on axioms: [propext, Quot.sound]
+$ lean -j1 -DwarningAsError=true -o OneArm.olean OneArm.lean
+'OneArm.Height.exact_walk' depends on axioms: [Quot.sound]
+'OneArm.Height.correct' depends on axioms: [Quot.sound]
+'OneArm.Reset.exact_walk' depends on axioms: [Quot.sound]
+'OneArm.Reset.correct' depends on axioms: [Quot.sound]
+$ lean -j1 -DwarningAsError=true -o PassageCore.olean PassageCore.lean
+'FixedNeighbor.SignedReplay.Passage.project' depends on axioms: [propext]
+$ lean -j1 -DwarningAsError=true -o Selector.olean Selector.lean
+'MarbleRelay.Selector.cycle' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.Selector.count' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.Selector.period' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.Selector.select_one' depends on axioms: [propext, Quot.sound]
+$ lean -j1 -DwarningAsError=true -o Drain.olean Drain.lean
+'Cocke.drain' depends on axioms: [propext]
+'Cocke.drain_head' depends on axioms: [propext]
+'Cocke.drain_shift' depends on axioms: [propext]
+$ lean -j1 -DwarningAsError=true -o Binary.olean Binary.lean
+$ lean -j1 -DwarningAsError=true -o OrdinaryTape.olean OrdinaryTape.lean
+$ lean -j1 -DwarningAsError=true -o Dispatch.olean Dispatch.lean
+'Direct.call_exact' depends on axioms: [propext, Quot.sound]
+'Direct.call_bound' depends on axioms: [propext, Quot.sound]
+'Direct.call' depends on axioms: [propext, Quot.sound]
+$ lean -j1 -DwarningAsError=true -o Distribution.olean Distribution.lean
+'MarbleRelay.distribute_many' depends on axioms: [propext]
+$ lean -j1 -DwarningAsError=true -o Load.olean Load.lean
+'MarbleRelay.Batch.release' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.Batch.three_loads' does not depend on any axioms
+'MarbleRelay.Batch.additive_exact' depends on axioms: [propext, Quot.sound]
+$ lean -j1 -DwarningAsError=true -o OneBarrel.olean OneBarrel.lean
+'MarbleRelay.OneBarrel.direction' does not depend on any axioms
+'MarbleRelay.OneBarrel.recover' does not depend on any axioms
+'MarbleRelay.OneBarrel.sound' does not depend on any axioms
+'MarbleRelay.OneBarrel.check' does not depend on any axioms
+'MarbleRelay.OneBarrel.meetings' does not depend on any axioms
+'MarbleRelay.OneBarrel.relay' does not depend on any axioms
+'MarbleRelay.OneBarrel.reuse_cost' does not depend on any axioms
+$ lean -j1 -DwarningAsError=true -o Reflection.olean Reflection.lean
+'FixedNeighbor.SignedReplay.reflect_halt' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.SignedReplay.board_halt_iff' depends on axioms: [propext, Quot.sound]
+$ lean -j1 -DwarningAsError=true -o SelectorFlow.olean SelectorFlow.lean
+'MarbleRelay.Selector.Flow.Drains.eq_of_terminal' does not depend on any axioms
+'MarbleRelay.Selector.Flow.Drains.suffix' does not depend on any axioms
+'MarbleRelay.Selector.Flow.Drains.completion' does not depend on any axioms
+'MarbleRelay.Selector.Flow.all_schedules' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.Selector.Flow.exact_orders' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.Selector.Flow.linear_work' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.Selector.Flow.all_orders' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.Selector.Flow.selection_last' depends on axioms: [propext, Quot.sound]
+$ lean -j1 -DwarningAsError=true -o Decode.olean Decode.lean
+'Cocke.macro_halt' depends on axioms: [propext, Quot.sound]
+'Cocke.decode_payload' depends on axioms: [propext]
+'Cocke.decode_iff' depends on axioms: [propext, Quot.sound]
+'Cocke.payload_stable' depends on axioms: [propext, Quot.sound]
+$ lean -j1 -DwarningAsError=true -o BinaryTape.olean BinaryTape.lean
+'Cocke.Ordinary.matches_encode' depends on axioms: [propext, Quot.sound]
+'Cocke.Ordinary.Matches.step' depends on axioms: [propext, Quot.sound]
+'Cocke.Ordinary.trace_iff' depends on axioms: [propext, Quot.sound]
+'Cocke.Ordinary.halt_iff' depends on axioms: [propext, Quot.sound]
+'Cocke.Ordinary.encode_unique' depends on axioms: [propext, Quot.sound]
+$ lean -j1 -DwarningAsError=true -o Design.olean Design.lean
+'Direct.instruction_exact' depends on axioms: [propext, Quot.sound]
+'Direct.cost' depends on axioms: [propext, Quot.sound]
+'Direct.transaction' depends on axioms: [propext, Quot.sound]
+$ lean -j1 -DwarningAsError=true -o OneBarrelSimulation.olean OneBarrelSimulation.lean
+'MarbleRelay.OneBarrel.agreement' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.OneBarrel.lift' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.OneBarrel.idle_step' does not depend on any axioms
+'MarbleRelay.OneBarrel.home_after_two' does not depend on any axioms
+'MarbleRelay.OneBarrel.pair_works' does not depend on any axioms
+'MarbleRelay.OneBarrel.project' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.OneBarrel.observe' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.OneBarrel.live' depends on axioms: [propext, Quot.sound]
+$ lean -j1 -DwarningAsError=true -o Exact.olean Exact.lean
+'FixedNeighbor.SignedReplay.exact_tape' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.SignedReplay.stable_tape' depends on axioms: [propext, Quot.sound]
+$ lean -j1 -DwarningAsError=true -o Unbounded.olean Unbounded.lean
+'FixedNeighbor.SignedReplay.unbounded_transaction' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.SignedReplay.unbounded_prefix' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.SignedReplay.unbounded_halt' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.SignedReplay.unbounded_reflect' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.SignedReplay.unbounded_tape' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.SignedReplay.source_nonhalting_iff_arbitrarily_long_traces' depends on axioms: [propext, Quot.sound]
+$ lean -j1 -DwarningAsError=true -o CockeMachine.olean CockeMachine.lean
+'Cocke.macro_step' depends on axioms: [propext, Quot.sound]
+'Cocke.macro_trace' depends on axioms: [propext, Quot.sound]
+$ lean -j1 -DwarningAsError=true -o Direct.olean Direct.lean
+'Direct.terminal_exact' depends on axioms: [propext, Quot.sound]
+'Direct.stop' depends on axioms: [propext, Quot.sound]
+'Direct.reflect' depends on axioms: [propext, Quot.sound]
+'Direct.universal' depends on axioms: [propext, Quot.sound]
+'Direct.divergence' depends on axioms: [propext, Quot.sound]
+$ lean -j1 -DwarningAsError=true -o Passage.olean Passage.lean
+'FixedNeighbor.SignedReplay.Passage.board_iff' depends on axioms: [propext, Quot.sound]
+$ lean -j1 -DwarningAsError=true -o Paths.olean Paths.lean
+$ lean -j1 -DwarningAsError=true -o Terminal.olean Terminal.lean
+'FixedNeighbor.SignedReplay.TerminalSweep.sweep' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.SignedReplay.TerminalSweep.preserved' depends on axioms: [propext]
+'FixedNeighbor.SignedReplay.TerminalSweep.terminal_run' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.SignedReplay.TerminalSweep.terminal_marble' depends on axioms: [propext, Quot.sound]
+$ lean -j1 -DwarningAsError=true -o Universality.olean Universality.lean
+'FixedNeighbor.SignedReplay.BoardResult.extend' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.SignedReplay.boards_agree' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.SignedReplay.main_theorem' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.SignedReplay.reuse_encoding' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.SignedReplay.same_interpreter' depends on axioms: [propext, Quot.sound]
+$ lean -j1 -DwarningAsError=true -o Footprint.olean Footprint.lean
+'Direct.wire_live' depends on axioms: [propext, Quot.sound]
+'Direct.live_steps' depends on axioms: [propext, Quot.sound]
+'Direct.siteAt_valid' depends on axioms: [propext, Quot.sound]
+'Direct.siteAt_inj' depends on axioms: [propext, Quot.sound]
+'Direct.footprint' depends on axioms: [propext, Quot.sound]
+$ lean -j1 -DwarningAsError=true -o OneBarrelDirect.olean OneBarrelDirect.lean
+'MarbleRelay.OneBarrel.pair_terminal_exact' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.OneBarrel.pair_progress' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.OneBarrel.direct' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.OneBarrel.direct_divergence' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.OneBarrel.pair_direct' depends on axioms: [propext, Quot.sound]
+$ lean -j1 -DwarningAsError=true -o Writers.olean Writers.lean
+'Direct.Writers.two_writers' depends on axioms: [propext, Quot.sound]
+'Direct.Writers.readout' does not depend on any axioms
+$ lean -j1 -DwarningAsError=true -o Book.olean Book.lean
+'Seven.code_injective' depends on axioms: [propext, Quot.sound]
+'Seven.locate' depends on axioms: [propext, Quot.sound]
+$ lean -j1 -DwarningAsError=true -o Copy.olean Copy.lean
+'Seven.sweep' depends on axioms: [propext]
+'Seven.copy' depends on axioms: [propext]
+$ lean -j1 -DwarningAsError=true -o Select.olean Select.lean
+'Seven.select' depends on axioms: [propext, Quot.sound]
+$ lean -j1 -DwarningAsError=true -o Sound.olean Sound.lean
+'Seven.tape_inside' depends on axioms: [propext]
+'Seven.tape_outside' depends on axioms: [propext, Quot.sound]
+'Seven.wordImage_finite' depends on axioms: [propext, Quot.sound]
+'Seven.cfg_halt' depends on axioms: [propext]
+'Seven.Path.sound' depends on axioms: [propext, Quot.sound]
+$ lean -j1 -DwarningAsError=true -o Origin.olean Origin.lean
+'Seven.shift_cancel' depends on axioms: [propext, Quot.sound]
+'Seven.shift_result' depends on axioms: [propext, Quot.sound]
+'Seven.unshift_result' depends on axioms: [propext, Quot.sound]
+$ lean -j1 -DwarningAsError=true -o Codes.olean Codes.lean
+'Seven.code_state' depends on axioms: [propext, Quot.sound]
+$ lean -j1 -DwarningAsError=true -o Read.olean Read.lean
+'Seven.recover_ok' depends on axioms: [propext, Quot.sound]
+$ lean -j1 -DwarningAsError=true -o Interpret.olean Interpret.lean
+'_private.Interpret.0.Seven.pass_second' depends on axioms: [propext]
+'Seven.pair_path' depends on axioms: [propext, Quot.sound]
+'Seven.interpret' depends on axioms: [propext, Quot.sound]
+$ lean -j1 -DwarningAsError=true -o Window.olean Window.lean
+'Seven.sample_tape' depends on axioms: [propext, Quot.sound]
+'Seven.board_contains' depends on axioms: [propext, Quot.sound]
+'Seven.sample_board' depends on axioms: [propext, Quot.sound]
+$ lean -j1 -DwarningAsError=true -o UniversalRead.olean UniversalRead.lean
+'Seven.readUniversal_ok' depends on axioms: [propext, Quot.sound]
+$ lean -j1 -DwarningAsError=true -o Finish.olean Finish.lean
+'Seven.finish' depends on axioms: [propext, Quot.sound]
+'Seven.run_to_answer' depends on axioms: [propext, Quot.sound]
+$ lean -j1 -DwarningAsError=true -o ExactMinsky.olean ExactMinsky.lean
+'Seven.same_inlet' depends on axioms: [propext, Quot.sound]
+'Seven.reflect_program' depends on axioms: [propext, Quot.sound]
+'Seven.writes_answer' depends on axioms: [propext, Quot.sound]
+'Seven.reads_answer' depends on axioms: [propext, Quot.sound]
+'Seven.output_at' depends on axioms: [propext, Quot.sound]
+'Seven.table_domain' depends on axioms: [propext, Quot.sound]
+$ lean -j1 -DwarningAsError=true -o Examples.olean Examples.lean
+'Seven.Examples.two_programs' depends on axioms: [propext, Quot.sound]
+'Seven.Examples.no_halt' depends on axioms: [propext, Quot.sound]
+(13351, 60, some 0)
+(13605, 60, some 1)
+(12440, 60, none)
+$ lean -j1 -DwarningAsError=true -o Line.olean Line.lean
+'Seven.fixed_start' depends on axioms: [propext, Quot.sound]
+'Seven.simulate' depends on axioms: [propext, Quot.sound]
+'Seven.reflect' depends on axioms: [propext, Quot.sound]
+'Seven.halting' depends on axioms: [propext, Quot.sound]
+'Seven.divergence' depends on axioms: [propext, Quot.sound]
+'Seven.window' depends on axioms: [propext, Quot.sound]
+$ lean -j1 -DwarningAsError=true -o Full.olean Full.lean
+'Seven.canonical' depends on axioms: [propext, Quot.sound]
+'Seven.universal' depends on axioms: [propext, Quot.sound]
+'Seven.finite_universal' depends on axioms: [propext, Quot.sound]
+$ lean -j1 -DwarningAsError=true -o Lanes.olean Lanes.lean
+'Lanes.separation' depends on axioms: [propext]
+'Lanes.parallel_sorts' does not depend on any axioms
+'Lanes.three' depends on axioms: [propext]
+'Lanes.factor' depends on axioms: [propext, Quot.sound]
+'Lanes.boundary' depends on axioms: [propext, Quot.sound]
+'Lanes.unbounded' depends on axioms: [propext, Quot.sound]
+'Lanes.observe' depends on axioms: [propext, Quot.sound]
+'Lanes.board_iff' depends on axioms: [propext, Quot.sound]
+'Lanes.extend' depends on axioms: [propext, Quot.sound]
+'Lanes.universal' depends on axioms: [propext, Quot.sound]
+'Lanes.finite_universal' depends on axioms: [propext, Quot.sound]
+'Lanes.direct' depends on axioms: [propext, Quot.sound]
+$ lean -j1 -DwarningAsError=true -o OneArmNetwork.olean OneArmNetwork.lean
+'OneArm.recover' depends on axioms: [propext, Quot.sound]
+'OneArm.passage' depends on axioms: [propext, Quot.sound]
+'OneArm.simulate' depends on axioms: [propext, Quot.sound]
+'OneArm.reflect' depends on axioms: [propext, Quot.sound]
+'OneArm.observe' depends on axioms: [propext, Quot.sound]
+'OneArm.unbounded' depends on axioms: [propext, Quot.sound]
+'OneArm.board_iff' depends on axioms: [propext, Quot.sound]
+'OneArm.extend' depends on axioms: [propext, Quot.sound]
+'OneArm.universal' depends on axioms: [propext, Quot.sound]
+'OneArm.finite_universal' depends on axioms: [propext, Quot.sound]
+'OneArm.direct' depends on axioms: [propext, Quot.sound]
+'OneArm.Height.universal' depends on axioms: [propext, Quot.sound]
+'OneArm.Reset.universal' depends on axioms: [propext, Quot.sound]
+$ lean -j1 -DwarningAsError=true -o OneBarrelFixed.olean OneBarrelFixed.lean
+'MarbleRelay.OneBarrel.board_iff' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.OneBarrel.extend' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.OneBarrel.transfer' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.OneBarrel.universal' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.OneBarrel.finite_universal' depends on axioms: [propext, Quot.sound]
+$ lean -j1 -DwarningAsError=true -o RelayNetwork.olean RelayNetwork.lean
+'MarbleRelay.passage' does not depend on any axioms
+'MarbleRelay.project' depends on axioms: [propext]
+'MarbleRelay.observe' depends on axioms: [propext]
+'MarbleRelay.live' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.board_iff' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.extend' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.universal' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.finite_universal' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.direct' depends on axioms: [propext, Quot.sound]
+$ lean -j1 -DwarningAsError=true -o Bands.olean Bands.lean
+'Lanes.Bands.gap' depends on axioms: [propext]
+'Lanes.Bands.project' depends on axioms: [propext]
+'Lanes.Bands.port_iff' depends on axioms: [propext]
+'Lanes.Bands.universal' depends on axioms: [propext, Quot.sound]
+$ lean -j1 -DwarningAsError=true -o OneBarrelNetwork.olean OneBarrelNetwork.lean
+$ lean -j1 -DwarningAsError=true -o BatchRelay.olean BatchRelay.lean
+'MarbleRelay.Batch.routed' depends on axioms: [propext]
+'MarbleRelay.Batch.restored' depends on axioms: [propext]
+'MarbleRelay.Batch.same' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.Batch.network' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.Batch.design' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.Batch.universal' depends on axioms: [propext, Quot.sound]
+$ lean -j1 -DwarningAsError=true -o OneBarrelBatch.olean OneBarrelBatch.lean
+'MarbleRelay.OneBarrel.Group.direct' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.OneBarrel.Group.remaining' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.OneBarrel.Group.possible' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.OneBarrel.Group.finish' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.OneBarrel.Group.schedules' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.OneBarrel.Group.send_eq' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.OneBarrel.Group.event_eq' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.OneBarrel.Group.walk_eq' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.OneBarrel.Group.works' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.OneBarrel.Group.universal' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.OneBarrel.Group.additive' depends on axioms: [propext, Quot.sound]
+$ lean -j1 -DwarningAsError=true -o OneBarrelCapacity.olean OneBarrelCapacity.lean
+'MarbleRelay.OneBarrel.capacity' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.OneBarrel.terminal' depends on axioms: [propext, Quot.sound]
+$ lean -j1 -DwarningAsError=true -o Deps.olean Deps.lean
+Seven.universal | statement closure 2262 | selected names: wires, inlets, initial, FixedNeighbor.SignedReplay.lineWire, FixedNeighbor.step
+Seven.universal | full closure 3273 | required names: wires, inlets, initial, oracle, checkArc, allArcs, cellContract, FixedNeighbor.minsky_cell_frame, FixedNeighbor.SignedReplay.lineWire
+Seven.universal | project module roots: Arcs, Binary, BinaryMachine, BinaryTape, Book, Capacity, Check, CockeMachine, Codes, Copy, Core, Decode, Drain, Exact, ExactMinsky, Finish, Fixture, Full, Graph, Interpret, Line, MinskyNeighbor, Neighbor, OrdinaryTape, Origin, Paths, Prefix, PrimitiveTrace, Read, Reflection, Replay, Select, Signed, Sound, Tag, Transfer, Unbounded, UniversalRead, Universality, Window
+Direct.set_ok | statement closure 220 | selected names: Direct.flagGraph, execute
+Direct.set_ok | full closure 272 | required names: Direct.flagGraph, execute
+Direct.set_ok | project module roots: Core, Flag, Neighbor
+Direct.set_ok | PASS: no Graph, Fixture, Arcs, MinskyNeighbor or named fixed dependencies
+Direct.universal | statement closure 1524 | selected names: Direct.flagGraph, Direct.circuit, Direct.board, FixedNeighbor.step
+Direct.universal | full closure 1674 | required names: Direct.board, Direct.circuit, Direct.flagGraph, Direct.set_ok, Direct.ask_ok, FixedNeighbor.step
+Direct.universal | project module roots: BinaryMachine, Core, Design, Direct, Dispatch, Flag, Neighbor, OrdinaryTape, PrimitiveTrace
+Direct.universal | PASS: no Graph, Fixture, Arcs, MinskyNeighbor or named fixed dependencies
+Direct.terminal_exact | statement closure 1521 | selected names: Direct.flagGraph, Direct.circuit, Direct.board, FixedNeighbor.step
+Direct.terminal_exact | full closure 1665 | required names: Direct.reflect, Direct.stop, Direct.flagGraph
+Direct.terminal_exact | project module roots: BinaryMachine, Core, Design, Direct, Dispatch, Flag, Neighbor, OrdinaryTape, PrimitiveTrace
+Direct.terminal_exact | PASS: no Graph, Fixture, Arcs, MinskyNeighbor or named fixed dependencies
+MarbleRelay.OneBarrel.universal | statement closure 2334 | selected names: wires, inlets, initial, FixedNeighbor.SignedReplay.lineWire
+MarbleRelay.OneBarrel.universal | checked component definitions in statement: MarbleRelay.OneBarrel.follow, MarbleRelay.OneBarrel.tick, MarbleRelay.OneBarrel.run, MarbleRelay.OneBarrel.pass, MarbleRelay.OneBarrel.collect, MarbleRelay.OneBarrel.moveC, MarbleRelay.OneBarrel.moveH, MarbleRelay.OneBarrel.route, MarbleRelay.lever, MarbleRelay.flip
+MarbleRelay.OneBarrel.universal | full closure 3441 | required names: Seven.universal, MarbleRelay.OneBarrel.meetings, MarbleRelay.OneBarrel.check, MarbleRelay.OneBarrel.sound, wires, inlets, initial, oracle, checkArc, allArcs, cellContract, FixedNeighbor.minsky_cell_frame, FixedNeighbor.SignedReplay.lineWire
+MarbleRelay.OneBarrel.universal | project module roots: Arcs, Binary, BinaryMachine, BinaryTape, Book, Capacity, Check, CockeMachine, Codes, Copy, Core, Decode, Drain, Exact, ExactMinsky, Finish, Fixture, Full, Graph, Interpret, Line, MinskyNeighbor, Neighbor, OneBarrel, OneBarrelFixed, OneBarrelSimulation, OrdinaryTape, Origin, PassageCore, Paths, Prefix, PrimitiveTrace, Read, Reflection, Relay, Replay, Select, Signed, Sound, Tag, Transfer, Unbounded, UniversalRead, Universality, Window
+MarbleRelay.OneBarrel.pair_direct | statement closure 1598 | selected names: Direct.flagGraph, Direct.circuit, Direct.board
+MarbleRelay.OneBarrel.pair_direct | checked component definitions in statement: MarbleRelay.OneBarrel.follow, MarbleRelay.OneBarrel.tick, MarbleRelay.OneBarrel.run, MarbleRelay.OneBarrel.pass, MarbleRelay.OneBarrel.collect, MarbleRelay.OneBarrel.moveC, MarbleRelay.OneBarrel.moveH, MarbleRelay.OneBarrel.route, MarbleRelay.lever, MarbleRelay.flip
+MarbleRelay.OneBarrel.pair_direct | full closure 1871 | required names: Direct.universal, MarbleRelay.OneBarrel.meetings, MarbleRelay.OneBarrel.check, MarbleRelay.OneBarrel.sound, Direct.set_ok, Direct.ask_ok
+MarbleRelay.OneBarrel.pair_direct | project module roots: BinaryMachine, Core, Design, Direct, Dispatch, Flag, Neighbor, OneBarrel, OneBarrelDirect, OneBarrelSimulation, OrdinaryTape, PassageCore, PrimitiveTrace, Relay
+MarbleRelay.OneBarrel.pair_direct | PASS: no Graph, Fixture, Arcs, MinskyNeighbor or named fixed dependencies
+MarbleRelay.OneBarrel.pair_terminal_exact | statement closure 1596 | selected names: Direct.flagGraph, Direct.circuit, Direct.board
+MarbleRelay.OneBarrel.pair_terminal_exact | checked component definitions in statement: MarbleRelay.OneBarrel.follow, MarbleRelay.OneBarrel.tick, MarbleRelay.OneBarrel.run, MarbleRelay.OneBarrel.pass, MarbleRelay.OneBarrel.collect, MarbleRelay.OneBarrel.moveC, MarbleRelay.OneBarrel.moveH, MarbleRelay.OneBarrel.route, MarbleRelay.lever, MarbleRelay.flip
+MarbleRelay.OneBarrel.pair_terminal_exact | full closure 1866 | required names: Direct.terminal_exact, MarbleRelay.OneBarrel.meetings, MarbleRelay.OneBarrel.check, MarbleRelay.OneBarrel.sound
+MarbleRelay.OneBarrel.pair_terminal_exact | project module roots: BinaryMachine, Core, Design, Direct, Dispatch, Flag, Neighbor, OneBarrel, OneBarrelDirect, OneBarrelSimulation, OrdinaryTape, PassageCore, PrimitiveTrace, Relay
+MarbleRelay.OneBarrel.pair_terminal_exact | PASS: no Graph, Fixture, Arcs, MinskyNeighbor or named fixed dependencies
+MarbleRelay.OneBarrel.Group.universal | statement closure 2467 | selected names: wires, inlets, initial, FixedNeighbor.SignedReplay.lineWire
+MarbleRelay.OneBarrel.Group.universal | checked component definitions in statement: MarbleRelay.OneBarrel.Group.walk, MarbleRelay.OneBarrel.Group.event, MarbleRelay.Batch.fill, MarbleRelay.Selector.make, MarbleRelay.Selector.Flow.fire, MarbleRelay.OneBarrel.run, MarbleRelay.OneBarrel.pass, MarbleRelay.OneBarrel.collect, MarbleRelay.OneBarrel.moveC, MarbleRelay.OneBarrel.moveH, MarbleRelay.OneBarrel.route, MarbleRelay.lever, MarbleRelay.flip
+MarbleRelay.OneBarrel.Group.universal | full closure 3695 | required names: Seven.universal, MarbleRelay.OneBarrel.meetings, MarbleRelay.OneBarrel.check, MarbleRelay.OneBarrel.sound, MarbleRelay.Batch.release, MarbleRelay.Selector.Flow.all_orders, MarbleRelay.Selector.Flow.selection_last, MarbleRelay.Selector.cycle, wires, inlets, initial, oracle, checkArc, allArcs, cellContract, FixedNeighbor.minsky_cell_frame, FixedNeighbor.SignedReplay.lineWire
+MarbleRelay.OneBarrel.Group.universal | project module roots: Arcs, Binary, BinaryMachine, BinaryTape, Book, Capacity, Check, CockeMachine, Codes, Copy, Core, Decode, Drain, Exact, ExactMinsky, Finish, Fixture, Full, Graph, Interpret, Line, Load, MinskyNeighbor, Neighbor, OneBarrel, OneBarrelBatch, OneBarrelFixed, OneBarrelSimulation, OrdinaryTape, Origin, PassageCore, Paths, Prefix, PrimitiveTrace, Read, Reflection, Relay, Replay, Select, Selector, SelectorFlow, Signed, Sound, Tag, Transfer, Unbounded, UniversalRead, Universality, Window
+MarbleRelay.OneBarrel.Group.direct | statement closure 1704 | selected names: Direct.flagGraph, Direct.circuit, Direct.board
+MarbleRelay.OneBarrel.Group.direct | checked component definitions in statement: MarbleRelay.OneBarrel.Group.walk, MarbleRelay.OneBarrel.Group.event, MarbleRelay.Batch.fill, MarbleRelay.Selector.make, MarbleRelay.Selector.Flow.fire, MarbleRelay.OneBarrel.run, MarbleRelay.OneBarrel.pass, MarbleRelay.OneBarrel.collect, MarbleRelay.OneBarrel.moveC, MarbleRelay.OneBarrel.moveH, MarbleRelay.OneBarrel.route, MarbleRelay.lever, MarbleRelay.flip
+MarbleRelay.OneBarrel.Group.direct | full closure 2175 | required names: Direct.universal, Direct.set_ok, Direct.ask_ok, MarbleRelay.OneBarrel.meetings, MarbleRelay.OneBarrel.check, MarbleRelay.OneBarrel.sound, MarbleRelay.Batch.release, MarbleRelay.Selector.Flow.all_orders, MarbleRelay.Selector.Flow.selection_last, MarbleRelay.Selector.cycle
+MarbleRelay.OneBarrel.Group.direct | project module roots: BinaryMachine, Core, Design, Direct, Dispatch, Flag, Load, Neighbor, OneBarrel, OneBarrelBatch, OneBarrelDirect, OneBarrelSimulation, OrdinaryTape, PassageCore, PrimitiveTrace, Relay, Selector, SelectorFlow
+MarbleRelay.OneBarrel.Group.direct | PASS: no Graph, Fixture, Arcs, MinskyNeighbor or named fixed dependencies
+Generated AuditMain.lean:
+import Balance
+import BatchSize
+import Tag
+import BinaryMachine
+import Flag
+import Relay
+import Transfer
+import Fault
+import OneArm
+import PassageCore
+import Selector
+import Drain
+import Binary
+import OrdinaryTape
+import Dispatch
+import Distribution
+import Load
+import OneBarrel
+import Reflection
+import SelectorFlow
+import Decode
+import BinaryTape
+import Design
+import OneBarrelSimulation
+import Exact
+import Unbounded
+import CockeMachine
+import Direct
+import Passage
+import Paths
+import Terminal
+import Universality
+import Footprint
+import OneBarrelDirect
+import Writers
+import Book
+import Copy
+import Select
+import Sound
+import Origin
+import Codes
+import Read
+import Interpret
+import Window
+import UniversalRead
+import Finish
+import ExactMinsky
+import Examples
+import Line
+import Full
+import Lanes
+import OneArmNetwork
+import OneBarrelFixed
+import RelayNetwork
+import Bands
+import OneBarrelNetwork
+import BatchRelay
+import OneBarrelBatch
+import OneBarrelCapacity
+import Deps
+#print axioms Cocke.Ordinary.Matches.step
+#print axioms Cocke.Ordinary.Matches.unique
+#print axioms Cocke.Ordinary.encode_unique
+#print axioms Cocke.Ordinary.halt_iff
+#print axioms Cocke.Ordinary.matches_encode
+#print axioms Cocke.Ordinary.trace_iff
+#print axioms Cocke.decode_iff
+#print axioms Cocke.decode_payload
+#print axioms Cocke.drain
+#print axioms Cocke.drain_head
+#print axioms Cocke.drain_shift
+#print axioms Cocke.macro_halt
+#print axioms Cocke.macro_step
+#print axioms Cocke.macro_trace
+#print axioms Cocke.payload_stable
+#print axioms Direct.Writers.readout
+#print axioms Direct.Writers.two_writers
+#print axioms Direct.ask_ok
+#print axioms Direct.ask_trace
+#print axioms Direct.call
+#print axioms Direct.call_bound
+#print axioms Direct.call_exact
+#print axioms Direct.cost
+#print axioms Direct.divergence
+#print axioms Direct.flag_read
+#print axioms Direct.footprint
+#print axioms Direct.instruction_exact
+#print axioms Direct.live_steps
+#print axioms Direct.reflect
+#print axioms Direct.set_ok
+#print axioms Direct.set_trace
+#print axioms Direct.siteAt_inj
+#print axioms Direct.siteAt_valid
+#print axioms Direct.stop
+#print axioms Direct.terminal_exact
+#print axioms Direct.transaction
+#print axioms Direct.universal
+#print axioms Direct.wire_live
+#print axioms FixedNeighbor.SignedReplay.BoardResult.extend
+#print axioms FixedNeighbor.SignedReplay.Passage.board_iff
+#print axioms FixedNeighbor.SignedReplay.Passage.project
+#print axioms FixedNeighbor.SignedReplay.TerminalSweep.preserved
+#print axioms FixedNeighbor.SignedReplay.TerminalSweep.sweep
+#print axioms FixedNeighbor.SignedReplay.TerminalSweep.terminal_marble
+#print axioms FixedNeighbor.SignedReplay.TerminalSweep.terminal_run
+#print axioms FixedNeighbor.SignedReplay.board_halt_iff
+#print axioms FixedNeighbor.SignedReplay.boards_agree
+#print axioms FixedNeighbor.SignedReplay.exact_tape
+#print axioms FixedNeighbor.SignedReplay.finite_prefix_with_inscription
+#print axioms FixedNeighbor.SignedReplay.halt_transfer
+#print axioms FixedNeighbor.SignedReplay.halt_write
+#print axioms FixedNeighbor.SignedReplay.main_theorem
+#print axioms FixedNeighbor.SignedReplay.readSymbol_initial
+#print axioms FixedNeighbor.SignedReplay.readTape_after_prefix
+#print axioms FixedNeighbor.SignedReplay.reflect_halt
+#print axioms FixedNeighbor.SignedReplay.replay_prefix
+#print axioms FixedNeighbor.SignedReplay.replay_to_terminal
+#print axioms FixedNeighbor.SignedReplay.reuse_encoding
+#print axioms FixedNeighbor.SignedReplay.same_interpreter
+#print axioms FixedNeighbor.SignedReplay.signed_source_step
+#print axioms FixedNeighbor.SignedReplay.source_nonhalting_iff_arbitrarily_long_traces
+#print axioms FixedNeighbor.SignedReplay.stable_tape
+#print axioms FixedNeighbor.SignedReplay.unbounded_halt
+#print axioms FixedNeighbor.SignedReplay.unbounded_prefix
+#print axioms FixedNeighbor.SignedReplay.unbounded_reflect
+#print axioms FixedNeighbor.SignedReplay.unbounded_tape
+#print axioms FixedNeighbor.SignedReplay.unbounded_transaction
+#print axioms FixedNeighbor.first_exit_substitution
+#print axioms FixedNeighbor.minsky_cell_frame
+#print axioms FixedNeighbor.signed_transaction
+#print axioms Lanes.Bands.gap
+#print axioms Lanes.Bands.port_iff
+#print axioms Lanes.Bands.project
+#print axioms Lanes.Bands.universal
+#print axioms Lanes.board_iff
+#print axioms Lanes.boundary
+#print axioms Lanes.direct
+#print axioms Lanes.extend
+#print axioms Lanes.factor
+#print axioms Lanes.finite_universal
+#print axioms Lanes.observe
+#print axioms Lanes.parallel_sorts
+#print axioms Lanes.separation
+#print axioms Lanes.three
+#print axioms Lanes.unbounded
+#print axioms Lanes.universal
+#print axioms MarbleRelay.Batch.additive_exact
+#print axioms MarbleRelay.Batch.design
+#print axioms MarbleRelay.Batch.network
+#print axioms MarbleRelay.Batch.release
+#print axioms MarbleRelay.Batch.restored
+#print axioms MarbleRelay.Batch.routed
+#print axioms MarbleRelay.Batch.same
+#print axioms MarbleRelay.Batch.three_loads
+#print axioms MarbleRelay.Batch.universal
+#print axioms MarbleRelay.OneBarrel.Group.additive
+#print axioms MarbleRelay.OneBarrel.Group.direct
+#print axioms MarbleRelay.OneBarrel.Group.event_eq
+#print axioms MarbleRelay.OneBarrel.Group.finish
+#print axioms MarbleRelay.OneBarrel.Group.possible
+#print axioms MarbleRelay.OneBarrel.Group.remaining
+#print axioms MarbleRelay.OneBarrel.Group.schedules
+#print axioms MarbleRelay.OneBarrel.Group.send_eq
+#print axioms MarbleRelay.OneBarrel.Group.universal
+#print axioms MarbleRelay.OneBarrel.Group.walk_eq
+#print axioms MarbleRelay.OneBarrel.Group.works
+#print axioms MarbleRelay.OneBarrel.agreement
+#print axioms MarbleRelay.OneBarrel.board_iff
+#print axioms MarbleRelay.OneBarrel.capacity
+#print axioms MarbleRelay.OneBarrel.check
+#print axioms MarbleRelay.OneBarrel.direct
+#print axioms MarbleRelay.OneBarrel.direct_divergence
+#print axioms MarbleRelay.OneBarrel.direction
+#print axioms MarbleRelay.OneBarrel.extend
+#print axioms MarbleRelay.OneBarrel.finite_universal
+#print axioms MarbleRelay.OneBarrel.home_after_two
+#print axioms MarbleRelay.OneBarrel.idle_step
+#print axioms MarbleRelay.OneBarrel.lift
+#print axioms MarbleRelay.OneBarrel.live
+#print axioms MarbleRelay.OneBarrel.meetings
+#print axioms MarbleRelay.OneBarrel.observe
+#print axioms MarbleRelay.OneBarrel.pair_direct
+#print axioms MarbleRelay.OneBarrel.pair_progress
+#print axioms MarbleRelay.OneBarrel.pair_terminal_exact
+#print axioms MarbleRelay.OneBarrel.pair_works
+#print axioms MarbleRelay.OneBarrel.project
+#print axioms MarbleRelay.OneBarrel.recover
+#print axioms MarbleRelay.OneBarrel.relay
+#print axioms MarbleRelay.OneBarrel.reuse_cost
+#print axioms MarbleRelay.OneBarrel.sound
+#print axioms MarbleRelay.OneBarrel.terminal
+#print axioms MarbleRelay.OneBarrel.transfer
+#print axioms MarbleRelay.OneBarrel.universal
+#print axioms MarbleRelay.Selector.Flow.Drains.completion
+#print axioms MarbleRelay.Selector.Flow.Drains.eq_of_terminal
+#print axioms MarbleRelay.Selector.Flow.Drains.suffix
+#print axioms MarbleRelay.Selector.Flow.all_orders
+#print axioms MarbleRelay.Selector.Flow.all_schedules
+#print axioms MarbleRelay.Selector.Flow.exact_orders
+#print axioms MarbleRelay.Selector.Flow.linear_work
+#print axioms MarbleRelay.Selector.Flow.selection_last
+#print axioms MarbleRelay.Selector.count
+#print axioms MarbleRelay.Selector.cycle
+#print axioms MarbleRelay.Selector.period
+#print axioms MarbleRelay.Selector.select_one
+#print axioms MarbleRelay.alternates
+#print axioms MarbleRelay.batch
+#print axioms MarbleRelay.board_iff
+#print axioms MarbleRelay.check
+#print axioms MarbleRelay.direct
+#print axioms MarbleRelay.distribute_many
+#print axioms MarbleRelay.extend
+#print axioms MarbleRelay.finite_universal
+#print axioms MarbleRelay.halve
+#print axioms MarbleRelay.live
+#print axioms MarbleRelay.observe
+#print axioms MarbleRelay.odd_delivery
+#print axioms MarbleRelay.pairs
+#print axioms MarbleRelay.passage
+#print axioms MarbleRelay.project
+#print axioms MarbleRelay.relay
+#print axioms MarbleRelay.sound
+#print axioms MarbleRelay.threshold_exact
+#print axioms MarbleRelay.universal
+#print axioms OneArm.Height.correct
+#print axioms OneArm.Height.exact_walk
+#print axioms OneArm.Height.universal
+#print axioms OneArm.Reset.correct
+#print axioms OneArm.Reset.exact_walk
+#print axioms OneArm.Reset.universal
+#print axioms OneArm.board_iff
+#print axioms OneArm.direct
+#print axioms OneArm.extend
+#print axioms OneArm.finite_universal
+#print axioms OneArm.observe
+#print axioms OneArm.passage
+#print axioms OneArm.recover
+#print axioms OneArm.reflect
+#print axioms OneArm.simulate
+#print axioms OneArm.unbounded
+#print axioms OneArm.universal
+#print axioms Seven.Examples.no_halt
+#print axioms Seven.Examples.two_programs
+#print axioms Seven.Path.sound
+#print axioms Seven.board_contains
+#print axioms Seven.canonical
+#print axioms Seven.cfg_halt
+#print axioms Seven.code_injective
+#print axioms Seven.code_state
+#print axioms Seven.copy
+#print axioms Seven.divergence
+#print axioms Seven.finish
+#print axioms Seven.finite_universal
+#print axioms Seven.fixed_start
+#print axioms Seven.halting
+#print axioms Seven.interpret
+#print axioms Seven.locate
+#print axioms Seven.output_at
+#print axioms Seven.pair_path
+#print axioms Seven.readUniversal_ok
+#print axioms Seven.reads_answer
+#print axioms Seven.recover_ok
+#print axioms Seven.reflect
+#print axioms Seven.reflect_program
+#print axioms Seven.run_to_answer
+#print axioms Seven.same_inlet
+#print axioms Seven.sample_board
+#print axioms Seven.sample_tape
+#print axioms Seven.select
+#print axioms Seven.shift_cancel
+#print axioms Seven.shift_result
+#print axioms Seven.simulate
+#print axioms Seven.sweep
+#print axioms Seven.table_domain
+#print axioms Seven.tape_inside
+#print axioms Seven.tape_outside
+#print axioms Seven.universal
+#print axioms Seven.unshift_result
+#print axioms Seven.window
+#print axioms Seven.wordImage_finite
+#print axioms Seven.writes_answer
+#print axioms SingleSpout.excess
+#print axioms SingleSpout.no_shared
+#print axioms SingleSpout.prefix_bound
+#print axioms UMCFault.cleanup
+#print axioms UMCFault.fifth
+#print axioms UMCFault.never_exits
+#print axioms UMCFault.recurrent
+#print axioms UMCFault.seventh_intact
+#print axioms allArcs
+#print axioms arc0
+#print axioms arc1
+#print axioms arc10
+#print axioms arc11
+#print axioms arc12
+#print axioms arc13
+#print axioms arc14
+#print axioms arc15
+#print axioms arc16
+#print axioms arc17
+#print axioms arc18
+#print axioms arc19
+#print axioms arc2
+#print axioms arc20
+#print axioms arc21
+#print axioms arc22
+#print axioms arc23
+#print axioms arc24
+#print axioms arc25
+#print axioms arc26
+#print axioms arc27
+#print axioms arc3
+#print axioms arc4
+#print axioms arc5
+#print axioms arc6
+#print axioms arc7
+#print axioms arc8
+#print axioms arc9
+#print axioms cellContract
+$ lean -j1 -DwarningAsError=true -o AuditMain.olean AuditMain.lean
+'Cocke.Ordinary.Matches.step' depends on axioms: [propext, Quot.sound]
+'Cocke.Ordinary.Matches.unique' depends on axioms: [propext, Quot.sound]
+'Cocke.Ordinary.encode_unique' depends on axioms: [propext, Quot.sound]
+'Cocke.Ordinary.halt_iff' depends on axioms: [propext, Quot.sound]
+'Cocke.Ordinary.matches_encode' depends on axioms: [propext, Quot.sound]
+'Cocke.Ordinary.trace_iff' depends on axioms: [propext, Quot.sound]
+'Cocke.decode_iff' depends on axioms: [propext, Quot.sound]
+'Cocke.decode_payload' depends on axioms: [propext]
+'Cocke.drain' depends on axioms: [propext]
+'Cocke.drain_head' depends on axioms: [propext]
+'Cocke.drain_shift' depends on axioms: [propext]
+'Cocke.macro_halt' depends on axioms: [propext, Quot.sound]
+'Cocke.macro_step' depends on axioms: [propext, Quot.sound]
+'Cocke.macro_trace' depends on axioms: [propext, Quot.sound]
+'Cocke.payload_stable' depends on axioms: [propext, Quot.sound]
+'Direct.Writers.readout' does not depend on any axioms
+'Direct.Writers.two_writers' depends on axioms: [propext, Quot.sound]
+'Direct.ask_ok' does not depend on any axioms
+'Direct.ask_trace' does not depend on any axioms
+'Direct.call' depends on axioms: [propext, Quot.sound]
+'Direct.call_bound' depends on axioms: [propext, Quot.sound]
+'Direct.call_exact' depends on axioms: [propext, Quot.sound]
+'Direct.cost' depends on axioms: [propext, Quot.sound]
+'Direct.divergence' depends on axioms: [propext, Quot.sound]
+'Direct.flag_read' does not depend on any axioms
+'Direct.footprint' depends on axioms: [propext, Quot.sound]
+'Direct.instruction_exact' depends on axioms: [propext, Quot.sound]
+'Direct.live_steps' depends on axioms: [propext, Quot.sound]
+'Direct.reflect' depends on axioms: [propext, Quot.sound]
+'Direct.set_ok' does not depend on any axioms
+'Direct.set_trace' does not depend on any axioms
+'Direct.siteAt_inj' depends on axioms: [propext, Quot.sound]
+'Direct.siteAt_valid' depends on axioms: [propext, Quot.sound]
+'Direct.stop' depends on axioms: [propext, Quot.sound]
+'Direct.terminal_exact' depends on axioms: [propext, Quot.sound]
+'Direct.transaction' depends on axioms: [propext, Quot.sound]
+'Direct.universal' depends on axioms: [propext, Quot.sound]
+'Direct.wire_live' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.SignedReplay.BoardResult.extend' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.SignedReplay.Passage.board_iff' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.SignedReplay.Passage.project' depends on axioms: [propext]
+'FixedNeighbor.SignedReplay.TerminalSweep.preserved' depends on axioms: [propext]
+'FixedNeighbor.SignedReplay.TerminalSweep.sweep' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.SignedReplay.TerminalSweep.terminal_marble' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.SignedReplay.TerminalSweep.terminal_run' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.SignedReplay.board_halt_iff' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.SignedReplay.boards_agree' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.SignedReplay.exact_tape' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.SignedReplay.finite_prefix_with_inscription' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.SignedReplay.halt_transfer' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.SignedReplay.halt_write' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.SignedReplay.main_theorem' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.SignedReplay.readSymbol_initial' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.SignedReplay.readTape_after_prefix' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.SignedReplay.reflect_halt' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.SignedReplay.replay_prefix' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.SignedReplay.replay_to_terminal' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.SignedReplay.reuse_encoding' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.SignedReplay.same_interpreter' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.SignedReplay.signed_source_step' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.SignedReplay.source_nonhalting_iff_arbitrarily_long_traces' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.SignedReplay.stable_tape' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.SignedReplay.unbounded_halt' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.SignedReplay.unbounded_prefix' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.SignedReplay.unbounded_reflect' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.SignedReplay.unbounded_tape' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.SignedReplay.unbounded_transaction' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.first_exit_substitution' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.minsky_cell_frame' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.signed_transaction' depends on axioms: [propext, Quot.sound]
+'Lanes.Bands.gap' depends on axioms: [propext]
+'Lanes.Bands.port_iff' depends on axioms: [propext]
+'Lanes.Bands.project' depends on axioms: [propext]
+'Lanes.Bands.universal' depends on axioms: [propext, Quot.sound]
+'Lanes.board_iff' depends on axioms: [propext, Quot.sound]
+'Lanes.boundary' depends on axioms: [propext, Quot.sound]
+'Lanes.direct' depends on axioms: [propext, Quot.sound]
+'Lanes.extend' depends on axioms: [propext, Quot.sound]
+'Lanes.factor' depends on axioms: [propext, Quot.sound]
+'Lanes.finite_universal' depends on axioms: [propext, Quot.sound]
+'Lanes.observe' depends on axioms: [propext, Quot.sound]
+'Lanes.parallel_sorts' does not depend on any axioms
+'Lanes.separation' depends on axioms: [propext]
+'Lanes.three' depends on axioms: [propext]
+'Lanes.unbounded' depends on axioms: [propext, Quot.sound]
+'Lanes.universal' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.Batch.additive_exact' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.Batch.design' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.Batch.network' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.Batch.release' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.Batch.restored' depends on axioms: [propext]
+'MarbleRelay.Batch.routed' depends on axioms: [propext]
+'MarbleRelay.Batch.same' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.Batch.three_loads' does not depend on any axioms
+'MarbleRelay.Batch.universal' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.OneBarrel.Group.additive' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.OneBarrel.Group.direct' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.OneBarrel.Group.event_eq' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.OneBarrel.Group.finish' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.OneBarrel.Group.possible' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.OneBarrel.Group.remaining' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.OneBarrel.Group.schedules' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.OneBarrel.Group.send_eq' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.OneBarrel.Group.universal' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.OneBarrel.Group.walk_eq' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.OneBarrel.Group.works' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.OneBarrel.agreement' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.OneBarrel.board_iff' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.OneBarrel.capacity' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.OneBarrel.check' does not depend on any axioms
+'MarbleRelay.OneBarrel.direct' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.OneBarrel.direct_divergence' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.OneBarrel.direction' does not depend on any axioms
+'MarbleRelay.OneBarrel.extend' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.OneBarrel.finite_universal' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.OneBarrel.home_after_two' does not depend on any axioms
+'MarbleRelay.OneBarrel.idle_step' does not depend on any axioms
+'MarbleRelay.OneBarrel.lift' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.OneBarrel.live' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.OneBarrel.meetings' does not depend on any axioms
+'MarbleRelay.OneBarrel.observe' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.OneBarrel.pair_direct' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.OneBarrel.pair_progress' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.OneBarrel.pair_terminal_exact' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.OneBarrel.pair_works' does not depend on any axioms
+'MarbleRelay.OneBarrel.project' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.OneBarrel.recover' does not depend on any axioms
+'MarbleRelay.OneBarrel.relay' does not depend on any axioms
+'MarbleRelay.OneBarrel.reuse_cost' does not depend on any axioms
+'MarbleRelay.OneBarrel.sound' does not depend on any axioms
+'MarbleRelay.OneBarrel.terminal' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.OneBarrel.transfer' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.OneBarrel.universal' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.Selector.Flow.Drains.completion' does not depend on any axioms
+'MarbleRelay.Selector.Flow.Drains.eq_of_terminal' does not depend on any axioms
+'MarbleRelay.Selector.Flow.Drains.suffix' does not depend on any axioms
+'MarbleRelay.Selector.Flow.all_orders' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.Selector.Flow.all_schedules' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.Selector.Flow.exact_orders' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.Selector.Flow.linear_work' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.Selector.Flow.selection_last' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.Selector.count' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.Selector.cycle' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.Selector.period' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.Selector.select_one' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.alternates' does not depend on any axioms
+'MarbleRelay.batch' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.board_iff' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.check' does not depend on any axioms
+'MarbleRelay.direct' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.distribute_many' depends on axioms: [propext]
+'MarbleRelay.extend' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.finite_universal' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.halve' depends on axioms: [propext]
+'MarbleRelay.live' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.observe' depends on axioms: [propext]
+'MarbleRelay.odd_delivery' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.pairs' depends on axioms: [propext]
+'MarbleRelay.passage' does not depend on any axioms
+'MarbleRelay.project' depends on axioms: [propext]
+'MarbleRelay.relay' does not depend on any axioms
+'MarbleRelay.sound' does not depend on any axioms
+'MarbleRelay.threshold_exact' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.universal' depends on axioms: [propext, Quot.sound]
+'OneArm.Height.correct' depends on axioms: [Quot.sound]
+'OneArm.Height.exact_walk' depends on axioms: [Quot.sound]
+'OneArm.Height.universal' depends on axioms: [propext, Quot.sound]
+'OneArm.Reset.correct' depends on axioms: [Quot.sound]
+'OneArm.Reset.exact_walk' depends on axioms: [Quot.sound]
+'OneArm.Reset.universal' depends on axioms: [propext, Quot.sound]
+'OneArm.board_iff' depends on axioms: [propext, Quot.sound]
+'OneArm.direct' depends on axioms: [propext, Quot.sound]
+'OneArm.extend' depends on axioms: [propext, Quot.sound]
+'OneArm.finite_universal' depends on axioms: [propext, Quot.sound]
+'OneArm.observe' depends on axioms: [propext, Quot.sound]
+'OneArm.passage' depends on axioms: [propext, Quot.sound]
+'OneArm.recover' depends on axioms: [propext, Quot.sound]
+'OneArm.reflect' depends on axioms: [propext, Quot.sound]
+'OneArm.simulate' depends on axioms: [propext, Quot.sound]
+'OneArm.unbounded' depends on axioms: [propext, Quot.sound]
+'OneArm.universal' depends on axioms: [propext, Quot.sound]
+'Seven.Examples.no_halt' depends on axioms: [propext, Quot.sound]
+'Seven.Examples.two_programs' depends on axioms: [propext, Quot.sound]
+'Seven.Path.sound' depends on axioms: [propext, Quot.sound]
+'Seven.board_contains' depends on axioms: [propext, Quot.sound]
+'Seven.canonical' depends on axioms: [propext, Quot.sound]
+'Seven.cfg_halt' depends on axioms: [propext]
+'Seven.code_injective' depends on axioms: [propext, Quot.sound]
+'Seven.code_state' depends on axioms: [propext, Quot.sound]
+'Seven.copy' depends on axioms: [propext]
+'Seven.divergence' depends on axioms: [propext, Quot.sound]
+'Seven.finish' depends on axioms: [propext, Quot.sound]
+'Seven.finite_universal' depends on axioms: [propext, Quot.sound]
+'Seven.fixed_start' depends on axioms: [propext, Quot.sound]
+'Seven.halting' depends on axioms: [propext, Quot.sound]
+'Seven.interpret' depends on axioms: [propext, Quot.sound]
+'Seven.locate' depends on axioms: [propext, Quot.sound]
+'Seven.output_at' depends on axioms: [propext, Quot.sound]
+'Seven.pair_path' depends on axioms: [propext, Quot.sound]
+'Seven.readUniversal_ok' depends on axioms: [propext, Quot.sound]
+'Seven.reads_answer' depends on axioms: [propext, Quot.sound]
+'Seven.recover_ok' depends on axioms: [propext, Quot.sound]
+'Seven.reflect' depends on axioms: [propext, Quot.sound]
+'Seven.reflect_program' depends on axioms: [propext, Quot.sound]
+'Seven.run_to_answer' depends on axioms: [propext, Quot.sound]
+'Seven.same_inlet' depends on axioms: [propext, Quot.sound]
+'Seven.sample_board' depends on axioms: [propext, Quot.sound]
+'Seven.sample_tape' depends on axioms: [propext, Quot.sound]
+'Seven.select' depends on axioms: [propext, Quot.sound]
+'Seven.shift_cancel' depends on axioms: [propext, Quot.sound]
+'Seven.shift_result' depends on axioms: [propext, Quot.sound]
+'Seven.simulate' depends on axioms: [propext, Quot.sound]
+'Seven.sweep' depends on axioms: [propext]
+'Seven.table_domain' depends on axioms: [propext, Quot.sound]
+'Seven.tape_inside' depends on axioms: [propext]
+'Seven.tape_outside' depends on axioms: [propext, Quot.sound]
+'Seven.universal' depends on axioms: [propext, Quot.sound]
+'Seven.unshift_result' depends on axioms: [propext, Quot.sound]
+'Seven.window' depends on axioms: [propext, Quot.sound]
+'Seven.wordImage_finite' depends on axioms: [propext, Quot.sound]
+'Seven.writes_answer' depends on axioms: [propext, Quot.sound]
+'SingleSpout.excess' depends on axioms: [propext, Quot.sound]
+'SingleSpout.no_shared' depends on axioms: [propext, Quot.sound]
+'SingleSpout.prefix_bound' depends on axioms: [propext, Quot.sound]
+'UMCFault.cleanup' depends on axioms: [propext, Quot.sound]
+'UMCFault.fifth' depends on axioms: [propext, Quot.sound]
+'UMCFault.never_exits' depends on axioms: [propext, Quot.sound]
+'UMCFault.recurrent' depends on axioms: [propext, Quot.sound]
+'UMCFault.seventh_intact' depends on axioms: [propext, Quot.sound]
+'allArcs' depends on axioms: [propext, Quot.sound]
+'arc0' does not depend on any axioms
+'arc1' does not depend on any axioms
+'arc10' does not depend on any axioms
+'arc11' does not depend on any axioms
+'arc12' does not depend on any axioms
+'arc13' does not depend on any axioms
+'arc14' does not depend on any axioms
+'arc15' does not depend on any axioms
+'arc16' does not depend on any axioms
+'arc17' does not depend on any axioms
+'arc18' does not depend on any axioms
+'arc19' does not depend on any axioms
+'arc2' does not depend on any axioms
+'arc20' does not depend on any axioms
+'arc21' does not depend on any axioms
+'arc22' does not depend on any axioms
+'arc23' does not depend on any axioms
+'arc24' does not depend on any axioms
+'arc25' does not depend on any axioms
+'arc26' does not depend on any axioms
+'arc27' does not depend on any axioms
+'arc3' does not depend on any axioms
+'arc4' does not depend on any axioms
+'arc5' does not depend on any axioms
+'arc6' does not depend on any axioms
+'arc7' does not depend on any axioms
+'arc8' does not depend on any axioms
+'arc9' does not depend on any axioms
+'cellContract' depends on axioms: [propext, Quot.sound]
+Checked dependency reports for 271 declarations, including all 259 required declarations.
+All 28 arc proofs, five marker cases and fifteen local relay lemmas are axiom-free. Only propext and Quot.sound are allowed elsewhere.
+
+Independent Python replay of the fixed graph
+$ python3 audit.py <verified-source-directory>
+UMC cell replay at 321bb4a1b595c6152452d34c6d5195d9fde00478
+Core.lean, Graph.lean and Fixture.lean match pinned SHA-256 digests.
+1,666 sites. 14 high-bit copies, 28 low-bit copies, 1,624 auxiliaries initially set to 1.
+Decode at zero-based sites (0, 322): 00=0, 01=y, 10=1, 11=A.
+q1 through q7 inlet ports: [137, 45, 5, 49, 25, 53, 13]
+
+State  Symbol  Input   Visits   Exit  Command  Unique wires
+q1       0     137      832   3332   0L1           723
+q1       y     137     1196   3332   0L1          1032
+q1       1     137      832   3333   1L2           723
+q1       A     137     1252   3332   1L1          1084
+q2       0      45     1252   3337   yR2          1064
+q2       y      45     1252   3332   0L1          1064
+q2       1      45     1280   3337   AR2          1108
+q2       A      45     1070   3339   yR6           946
+q3       0       5      916   3341   HALT          859
+q3       y       5      916   3334   yL3           859
+q3       1       5     1280   3334   AL3          1112
+q3       A       5     1280   3335   1L4          1112
+q4       0      49     1280   3338   yR5          1112
+q4       y      49      916   3335   yL4           859
+q4       1      49      916   3336   1L7           859
+q4       A      49     1280   3335   1L4          1112
+q5       0      25     1280   3334   yL3          1112
+q5       y      25      916   3338   yR5           859
+q5       1      25     1280   3338   AR5          1112
+q5       A      25     1280   3338   1R5          1056
+q6       0      53     1434   3334   AL3          1155
+q6       y      53      916   3339   yR6           859
+q6       1      53     1280   3339   AR6          1056
+q6       A      53     1280   3339   1R6          1056
+q7       0      13     1280   3339   yR6          1056
+q7       y      13     1280   3340   0R7          1056
+q7       1      13      916   3340   1R7           859
+q7       A      13     1434   3337   0R2          1071
+
+28/28 exact first exits and complete ready banks.
+4,998/4,998 indexed wires traversed at least once. 3,342 distinct destination ports.
+Total visits: 32,326. Range: 832 to 1,434.
+Visits x cases: 832 x 2, 916 x 7, 1070 x 1, 1196 x 1, 1252 x 3, 1280 x 12, 1434 x 2
+
+q2 on y. L denotes the blind line, S0 and S1 the two switch outputs.
+Visit  Port  Site  Old->New  Edge  Target
+    1    45    22    1->0      L      46
+    2    46    23    1->0     S1      21
+    3    21    10    1->0      L      22
+    4    22    11    1->0     S1       9
+    5     9     4    1->0      L      10
+    6    10     5    1->0     S1       1
+    7     1     0    0->1      L       2
+    8     2     1    0->1     S0       7
+       ... 1,241 intermediate visits ...
+ 1250  3230  1615    0->1     S0    3319
+ 1251  3319  1659    0->1      L    3316
+ 1252  3316  1658    0->1     S0    3332
+Exit 3332 means move left into q1. The bank now encodes 0.
+
+Negative control: a single missed cleanup visit.
+Tape order -2,-1,0,+1. All other cells are blank. Heads use signed addresses.
+A visit is one completed primitive flip and route. Each row starts at zero.
+Row 1 alone routes 3319 to 3332 once, bypassing the flip at port 3316.
+Before and after show (head, control, data). The faulty run agrees through row 6.
+The final column shows auxiliary 1658 at address 0 after each completed row.
+Row  Before       Intact after  Faulty after  Visits I/F    Bit I/F
+  1   0 q2 01yy   -1 q1 010y    -1 q1 010y    1252/1251     1/0
+  2  -1 q1 010y   -2 q2 010y    -2 q2 010y     832/832      1/0
+  3  -2 q2 010y   -1 q2 y10y    -1 q2 y10y    1252/1252     1/0
+  4  -1 q2 y10y    0 q2 yA0y     0 q2 yA0y    1280/1280     1/0
+  5   0 q2 yA0y    1 q2 yAyy     1 q2 yAyy    1252/1252     1/0
+  6   1 q2 yAyy    0 q1 yAy0     0 q1 yAy0    1252/1252     1/0
+  7   0 q1 yAy0   -1 q1 yA00    no exit       1196/cycle    1/-
+The faulty run reaches port 3317 with identical full banks at elapsed
+visits 1,170 and 1,222 of row 7, without first leaving the cell.
+The route is deterministic, so the 52-visit cycle repeats forever.
+
+Scope: finite cell data and primitive routing. No Lean build or physics simulation.
+
+Independent Python replay of the direct marker
+$ python3 flag_audit.py <verified-source-directory>
+Call   Old  New  Exit  Visits  Inlet ports in order
+SET      0    1  3332      18  1 7 4 5 6 11 8 9 10 3 15 12 13 14 19 16 17 18
+ASK 0    0    0  3333      10  0 9 10 1 7 4 5 6 11 8
+ASK 1    0    0  3334      10  2 17 18 3 15 12 13 14 19 16
+ASK 0    1    0  3335       6  0 13 14 3 15 12
+ASK 1    1    0  3336       6  2 5 6 1 7 4
+PASS | Five calls. Sites 0 through 9 visited. All eight auxiliary bits restored.
+
+PASS | Lean rebuild, axiom reports and graph replay.
+Scope: formal machines and ideal switch networks. Physical realization remains untested.

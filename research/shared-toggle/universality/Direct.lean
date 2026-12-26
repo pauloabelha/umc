@@ -1,5 +1,4 @@
 import Design
-import Reflection
 
 /-!
 # Direct compilation, with the tape in place
@@ -79,6 +78,20 @@ theorem reflect {c : Config n} {k : Nat} {z : Option (Int × Nat)} {s : Store (C
       obtain ⟨j, f, p, halt, hz, hs⟩ := ih m (by omega) tail
       exact ⟨j+1, f, .more act p, halt, hz, hs⟩
 
+/-- Exact raw terminal relation: no rejected decode or invalid sink can
+    conceal a halt. The complete final store, including every marker, is fixed. -/
+theorem terminal_exact (c : Config n) (z : Option (Int × Nat))
+    (s : Store (Cell (2*n))) :
+    (∃ k, Steps (board M) k (inlet c) (memory c.tape) (.terminal z) s) ↔
+    ∃ j f, Run M j c f ∧ M f.state (f.tape f.head) = none ∧
+      z = some (f.head, f.state.val) ∧ s = memory f.tape := by
+  constructor
+  · rintro ⟨_, path⟩
+    exact reflect M path
+  · rintro ⟨_, f, path, halt, rfl, rfl⟩
+    obtain ⟨k, _, _, walk⟩ := stop M path halt
+    exact ⟨k, walk⟩
+
 /-- Input and output are observed independently of the source semantics. -/
 def observed (c f : Config n) : Prop :=
   ∃ k s, Steps (board M) k (inlet c) (memory c.tape) (sink f) s ∧ inspect s = f.tape
@@ -141,6 +154,7 @@ theorem divergence (c : Config n) :
     obtain ⟨_,eq,_⟩ := long.factor_terminal path
     omega
 
+#print axioms terminal_exact
 #print axioms stop
 #print axioms reflect
 #print axioms universal

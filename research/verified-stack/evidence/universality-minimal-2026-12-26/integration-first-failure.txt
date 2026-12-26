@@ -1,0 +1,7 @@
+First integrated incremental build failed due to process exit 137 in the previously resource-heavy ResourceComparison target.
+No proof source change made in response. All other scheduled targets completed except final Integrity dependency.
+✖ [220/357] Building ResourceComparison (67s)
+error: Lean exited with code 137
+Some required targets logged failures:
+- ResourceComparison
+error: build failed

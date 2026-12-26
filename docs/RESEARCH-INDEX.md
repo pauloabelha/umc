@@ -31,6 +31,13 @@ stock-kit guarantee.
 - [Marbly-8 runtime](https://github.com/pauloabelha/umc/blob/4fac0cf3b1f9212f0f02c173bac342e6f7508ca2/research/vtech/lab/marbly8.mjs)
 - [Marbly-8 tests](https://github.com/pauloabelha/umc/blob/4fac0cf3b1f9212f0f02c173bac342e6f7508ca2/research/vtech/lab/test-marbly8.mjs)
 
+## Minimal universality audit
+
+- [Audit the main theorem](../research/shared-toggle/universality/MINIMAL-AUDIT.md):
+  separate ordinary machine semantics, primitive trace algebra, direct compiler,
+  discrete-barrel network and fixed interpreter. The direct proof has no
+  Minsky-table imports; the fixed-interpreter proof remains separate.
+
 ## Course and adjacent-layer vertical slices
 
 - `research/vtech/papers/umc-course/README.md`: Universal Marble Computer,

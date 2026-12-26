@@ -1,5 +1,5 @@
 import Flag
-import Prefix
+import PrimitiveTrace
 
 /-!
 # Returning to the calling instruction

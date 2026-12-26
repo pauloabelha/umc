@@ -162,8 +162,10 @@ project. The namespace for the room is `MarbleRelay.OneBarrel`.
 | [Load.lean](../universality/Load.lean) | `release` checks the prefixes of every stream. `three_loads` and `additive_exact` give separate sufficient conditions for the barrel. |
 | [Selector.lean](../universality/Selector.lean) and [SelectorFlow.lean](../universality/SelectorFlow.lean) | `select_one` constructs the chain. `exact_orders`, `linear_work` and `selection_last` prove its cost and restoration. |
 | [OneBarrelBatch.lean](../universality/OneBarrelBatch.lean) | `Group.finish` checks the selector. `event_eq` checks the load stream and selector output. `Group.universal` and `Group.direct` transfer both compilers to the batch construction. |
-| [OneBarrelNetwork.lean](../universality/OneBarrelNetwork.lean) | `project` recovers the position and all data bits after every call. `agreement` compares devices across group sizes and schedules. `direct_divergence` covers infinite runs. |
-| [OneBarrelCapacity.lean](../universality/OneBarrelCapacity.lean) | `capacity` fits each finite prefix in a strip chosen before the schedule. `terminal` distinguishes halt, left overflow and right overflow. `pair_direct` checks the direct compiler separately. |
+| [OneBarrelSimulation.lean](../universality/OneBarrelSimulation.lean) | `project` recovers the position and all data bits after every call. `agreement` compares devices across group sizes and schedules. |
+| [OneBarrelDirect.lean](../universality/OneBarrelDirect.lean) | `pair_terminal_exact` gives the exact raw terminal state and `pair_progress` covers infinite runs; independent of the fixed interpreter. |
+| [OneBarrelFixed.lean](../universality/OneBarrelFixed.lean) | `universal` specializes the fixed interpreter and `finite_universal` transfers finite boards. |
+| [OneBarrelCapacity.lean](../universality/OneBarrelCapacity.lean) | `capacity` fits each finite prefix in a strip chosen before the schedule. `terminal` distinguishes halt, left overflow and right overflow. |
 | [Deps.lean](../universality/Deps.lean) | Checks the compiled dependencies of the runner and the proofs, including independence of the direct construction from the seven-state graph for both a pair and an arbitrary batch. |
 
 For a batch, the network records the pending selector segment as one

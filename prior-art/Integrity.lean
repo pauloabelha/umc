@@ -2,6 +2,8 @@ import Marbly8Observation
 import Marbly8DomainWitness
 import ProofDomainChecks
 import UniversalityWitness
+import OneBarrelDirect
+import OneBarrelFixed
 import Native
 import Marbly8Uniform
 import Marbly8StaticFactors
@@ -163,6 +165,11 @@ private def checkDependencies (root : Name) (required : List Name) : CommandElab
       throwError "Missing native dependency {name} in {root}"
   checkAxioms root
   logInfo s!"DEPENDENCY PASS: {root}"
+
+run_cmd (checkDependencies ``MarbleRelay.OneBarrel.pair_terminal_exact
+  [``Direct.terminal_exact, ``Direct.reflect, ``MarbleRelay.OneBarrel.meetings])
+run_cmd (checkDependencies ``MarbleRelay.OneBarrel.pair_progress
+  [``Direct.divergence, ``MarbleRelay.OneBarrel.meetings])
 
 run_cmd auditNamespace
 run_cmd (checkDependencies ``PriorArt.CompareSources.two_carriers_same_prefix

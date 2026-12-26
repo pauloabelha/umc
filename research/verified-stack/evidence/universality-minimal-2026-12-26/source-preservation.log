@@ -1,0 +1,2 @@
+PASS: 72 critical declaration signatures and bodies unchanged (whitespace/comments ignored).
+Baseline: 13 source blobs from e63633e matched exact 9b935ae tree; historical declarations compared against matching local objects.

@@ -1,5 +1,5 @@
 import Dispatch
-import BinaryTape
+import OrdinaryTape
 
 /-!
 # A direct compiler

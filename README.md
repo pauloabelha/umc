@@ -18,6 +18,8 @@ that can keep going starts there.
 
 [Research index and proof registry](docs/RESEARCH-INDEX.md) · [Mechanical bridge plan](docs/MECHANICAL-BRIDGE-PLAN.md) · [Student course](research/vtech/papers/umc-course/README.md) · [Proof statement review and non-vacuity witnesses](research/verified-stack/evidence/main-integration-2026-12-26/REVIEW.md).
 
+[Minimal FUN universality audit](research/shared-toggle/universality/MINIMAL-AUDIT.md): independent direct compiler, exact terminal-state equivalence, and reproducible isolated Lean check.
+
 ## One marble, two proofs
 
 **The ideal UMC is Turing universal.** In the first construction, the wiring

@@ -5,6 +5,8 @@ A Lean 4.24.0 companion to *One Marble, Two Proofs — Turing universality for a
 [Read the illustrated paper](UMC-Universality.pdf) · [TeX source](UMC-Universality.tex) ·
 [Verification log](verification.log) · [Stock-parts analysis](../STOCK.md)
 
+[Minimal theorem audit and independent direct build](MINIMAL-AUDIT.md).
+
 ## Reproduce the checks
 
 Use Python 3.9 or later and Lean 4.24.0 on PATH. From this directory run
@@ -13,13 +15,17 @@ Use Python 3.9 or later and Lean 4.24.0 on PATH. From this directory run
 python3 verify.py --jobs 3 --examples
 ```
 
-The script builds 54 local Lean modules, including the paper proofs,
-the switch constructions and the dependency audit, plus 39 sibling files pinned to
+The full script builds the local Lean modules, including the paper proofs,
+switch constructions and dependency audit, plus 38 historical sibling files pinned to
 [revision 321bb4a](https://github.com/pauloabelha/umc/tree/321bb4a1b595c6152452d34c6d5195d9fde00478/research/shared-toggle).
-The included log comes from this command. No mathlib, prebuilt project
+The refactored generic trace and replay modules are checked against separate
+reviewed hashes from the current checkout. The old verification log is historical.
+For just the direct theorem, run `python3 verify_minimal.py`. The new direct
+route has no fixed-interpreter imports. No mathlib, prebuilt project
 objects or external Python packages are needed. For incremental proof
 development run `lake build` here. The standalone verifier also accepts
-`--repo /path/to/umc` or `--fetch` to read the pinned files from GitHub.
+`--repo /path/to/umc` or `--fetch` to read the unchanged pinned files from
+GitHub; the two refactored sibling sources are supplied by the current checkout.
 
 The verifier checks the SHA-256 digests of the pinned sources after normalizing line endings. It stages everything in an empty temporary directory, compiles with warnings as errors, and imports the results again in a generated audit module. The default is one worker. Omit `--examples` to skip just the five longer Python replays. The Lean examples, axiom audit, marker replay and fault check still run. The temporary build is removed after verification.
 
@@ -30,11 +36,11 @@ The verifier checks the SHA-256 digests of the pinned sources after normalizing 
 | Is the graph fixed before we choose a machine? | `Full.lean` · `Seven.universal` |
 | Does any successful finite interval give the whole result? | `Full.lean` · `Seven.finite_universal`, `Line.lean` · `Seven.window` |
 | Can a nonhalting source falsely reach the sink? | `Line.lean` · `Seven.reflect`, `ExactMinsky.lean` · `Seven.reflect_program` |
-| Can we dispense with the universal table? | `Direct.lean` · `Direct.universal`, `Direct.reflect`, `Direct.divergence` |
+| Can we dispense with the universal table? | `Direct.lean` · `Direct.terminal_exact`, `Direct.divergence`; `OneBarrelDirect.lean` · `pair_terminal_exact`, `pair_progress` |
 | Are the switch count and timing real bounds? | `Footprint.lean` · `Direct.footprint`, `Design.lean` · `Direct.instruction_exact` |
 | Can we compare the same small programs? | `Examples.lean` and `Writers.lean`, manuscript §15 |
 
-The source machine has states in `Fin n`. A table entry is either a halt or a write, a move by one, and a next state. Its head is an integer and its tape maps integers to Booleans. A halt leaves the scanned symbol unchanged. `BinaryTape.lean` gives the ordinary semantics, so the claims refer to an actual two-way tape.
+The source machine has states in `Fin n`. A table entry is either a halt or a write, a move by one, and a next state. Its head is an integer and its tape maps integers to Booleans. A halt leaves the scanned symbol unchanged. `OrdinaryTape.lean` gives the ordinary semantics; `BinaryTape.lean` proves its representation by two natural numbers.
 
 ### 1. A single stored-program line
 
@@ -136,9 +142,11 @@ concern reliable discrete deliveries. The VTech hardware claim is open.
 * [Load.lean](Load.lean) isolates the trigger law used in both barrel
   constructions. Its `three_loads` criterion assumes a monotone trigger
   depending only on counts.
-* [OneBarrelNetwork.lean](OneBarrelNetwork.lean) projects every call to
+* [OneBarrelSimulation.lean](OneBarrelSimulation.lean) projects every call to
   one ideal step. `agreement` compares whole visible traces even across
-  devices. `direct_divergence` establishes progress for nonhalting programs.
+  devices. [OneBarrelDirect.lean](OneBarrelDirect.lean) proves direct raw terminal
+  equivalence and progress; [OneBarrelFixed.lean](OneBarrelFixed.lean) separately
+  specializes the fixed interpreter. The old network module reexports both.
 * [Selector.lean](Selector.lean) and [SelectorFlow.lean](SelectorFlow.lean)
   send exactly one of any positive number of helpers to the phase
   lever. Every order takes exactly the same number of contacts.

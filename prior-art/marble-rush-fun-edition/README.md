@@ -62,3 +62,10 @@ Rephrased two math-adjacent sentences, improved section headings and
 reference URLs, and verified anonymous PDF metadata and 19-page rendering.
 No mathematical content changed. See FINAL-POLISH.md and
 BUILD-RECEIPT-FINAL-POLISH.txt for evidence and provisional venue rules.
+
+## Minimal audit (26 December 2026)
+
+The [minimal universality audit](../../research/shared-toggle/universality/MINIMAL-AUDIT.md)
+separates the direct compiler from the fixed interpreter, and checks exact
+raw native terminal states independently of decoding. The mathematical
+model and the paper's conditional physical scope remain unchanged.

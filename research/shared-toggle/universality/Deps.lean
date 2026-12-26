@@ -86,6 +86,8 @@ run_cmd audit ``Direct.set_ok true [``Direct.flagGraph, ``execute]
 run_cmd audit ``Direct.universal true [``Direct.board, ``Direct.circuit, ``Direct.flagGraph,
   ``Direct.set_ok, ``Direct.ask_ok, ``FixedNeighbor.step]
 
+run_cmd audit ``Direct.terminal_exact true [``Direct.reflect, ``Direct.stop, ``Direct.flagGraph]
+
 open MarbleRelay MarbleRelay.OneBarrel
 
 private def room : List Name :=
@@ -99,6 +101,11 @@ run_cmd
 run_cmd
   audit ``OneBarrel.pair_direct true
     [``Direct.universal, ``OneBarrel.meetings, ``OneBarrel.check, ``OneBarrel.sound, ``Direct.set_ok, ``Direct.ask_ok]
+    pairParts
+
+run_cmd
+  audit ``OneBarrel.pair_terminal_exact true
+    [``Direct.terminal_exact, ``OneBarrel.meetings, ``OneBarrel.check, ``OneBarrel.sound]
     pairParts
 
 private def batchLemmas := [``OneBarrel.meetings, ``OneBarrel.check, ``OneBarrel.sound, ``Batch.release,

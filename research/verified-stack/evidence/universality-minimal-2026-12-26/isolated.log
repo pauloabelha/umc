@@ -1,0 +1,87 @@
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Core: 33 lines, SHA256 6a8c06b36f95c49c5a7e6d08bedb7873c229f29e6ecddff287ce24ad1706517d
+BinaryMachine: 18 lines, SHA256 0b63a1fac9c27ba91573ac1c6687d9cd3ddc6f9051c7fdd192be4d3b98352429
+Relay: 189 lines, SHA256 03b51f6a994795620e71170f095d1747d424f65f74f933e1eaf7002915fcd6eb
+'MarbleRelay.alternates' does not depend on any axioms
+'MarbleRelay.check' does not depend on any axioms
+'MarbleRelay.sound' does not depend on any axioms
+'MarbleRelay.relay' does not depend on any axioms
+Neighbor: 129 lines, SHA256 f316c56384c57ccab80ab482e69742c9cc6d6813e2e56f176059ab707edba0b4
+'FixedNeighbor.embedded_step' depends on axioms: [propext]
+'FixedNeighbor.first_exit_substitution' depends on axioms: [propext, Quot.sound]
+OrdinaryTape: 28 lines, SHA256 c45fd4e79f407054de086e60abb39ac97dc16e4faac8242e410ad4a327e4668f
+OneBarrel: 357 lines, SHA256 0f10f4ab078e3b052fe4a00a1db0a73f0e43362b54c7c11847007e379d814dbd
+'MarbleRelay.OneBarrel.direction' does not depend on any axioms
+'MarbleRelay.OneBarrel.recover' does not depend on any axioms
+'MarbleRelay.OneBarrel.sound' does not depend on any axioms
+'MarbleRelay.OneBarrel.check' does not depend on any axioms
+'MarbleRelay.OneBarrel.meetings' does not depend on any axioms
+'MarbleRelay.OneBarrel.relay' does not depend on any axioms
+'MarbleRelay.OneBarrel.reuse_cost' does not depend on any axioms
+PrimitiveTrace: 49 lines, SHA256 e14558c68af6ca0ea6a45a5321f070492b4747589d6245f45294e77613471267
+Flag: 94 lines, SHA256 c22c8abc154188fafae8e756b0813f598cd421821de1493105b7027ca185615b
+'Direct.flag_read' does not depend on any axioms
+'Direct.set_ok' does not depend on any axioms
+'Direct.ask_ok' does not depend on any axioms
+'Direct.set_trace' does not depend on any axioms
+'Direct.ask_trace' does not depend on any axioms
+PassageCore: 69 lines, SHA256 09e4306cf521dee4bc757aa1e17d44843baf330c1a9b698c76eed5607ff31b0f
+'FixedNeighbor.SignedReplay.Passage.project' depends on axioms: [propext]
+Dispatch: 228 lines, SHA256 1c4f5c68ebd6d45fa4b2dcb1bc22b393568c9ca8333deaeace29ab5ec4897e7e
+'Direct.call_exact' depends on axioms: [propext, Quot.sound]
+'Direct.call_bound' depends on axioms: [propext, Quot.sound]
+'Direct.call' depends on axioms: [propext, Quot.sound]
+OneBarrelSimulation: 142 lines, SHA256 41e9c6537c8ccb90bc1c651712b0bf56dde2dea6a0e015cdca49d165736b9266
+'MarbleRelay.OneBarrel.agreement' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.OneBarrel.lift' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.OneBarrel.idle_step' does not depend on any axioms
+'MarbleRelay.OneBarrel.home_after_two' does not depend on any axioms
+'MarbleRelay.OneBarrel.pair_works' does not depend on any axioms
+'MarbleRelay.OneBarrel.project' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.OneBarrel.observe' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.OneBarrel.live' depends on axioms: [propext, Quot.sound]
+Design: 127 lines, SHA256 34289ddd03f36d34edea25adb7d7df81ac8cbbcf779a2f5b75238b1801c99c6c
+'Direct.instruction_exact' depends on axioms: [propext, Quot.sound]
+'Direct.cost' depends on axioms: [propext, Quot.sound]
+'Direct.transaction' depends on axioms: [propext, Quot.sound]
+Direct: 162 lines, SHA256 51709c88a80e445c4038da2d383df00781ec2ee67b66e23503a4d96815703d97
+'Direct.terminal_exact' depends on axioms: [propext, Quot.sound]
+'Direct.stop' depends on axioms: [propext, Quot.sound]
+'Direct.reflect' depends on axioms: [propext, Quot.sound]
+'Direct.universal' depends on axioms: [propext, Quot.sound]
+'Direct.divergence' depends on axioms: [propext, Quot.sound]
+OneBarrelDirect: 70 lines, SHA256 3f0eaddc67eb6c0b1503271610c82c8548cc3c0ba84e1e4e74b11cafd04c704d
+'MarbleRelay.OneBarrel.pair_terminal_exact' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.OneBarrel.pair_progress' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.OneBarrel.direct' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.OneBarrel.direct_divergence' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.OneBarrel.pair_direct' depends on axioms: [propext, Quot.sound]
+Footprint: 167 lines, SHA256 f0316ff5bd5eef4f43805de1631b5ba9330e647d53788b92cd8e8c2522917faa
+'Direct.wire_live' depends on axioms: [propext, Quot.sound]
+'Direct.live_steps' depends on axioms: [propext, Quot.sound]
+'Direct.siteAt_valid' depends on axioms: [propext, Quot.sound]
+'Direct.siteAt_inj' depends on axioms: [propext, Quot.sound]
+'Direct.footprint' depends on axioms: [propext, Quot.sound]
+UniversalityWitness: 72 lines, SHA256 e867a2b6c8a51a07a3e5fa5d636f092da9b2959b5cc7dc72b110fbbd0dee12ca
+'UMC.UniversalityWitness.bounded_blank' depends on axioms: [propext]
+'UMC.UniversalityWitness.bounded_written' depends on axioms: [propext, Quot.sound]
+'UMC.UniversalityWitness.source_writes' depends on axioms: [propext]
+'UMC.UniversalityWitness.native_writes' depends on axioms: [propext, Quot.sound]
+'UMC.UniversalityWitness.native_never_stuck' depends on axioms: [propext, Quot.sound]
+'UMC.UniversalityWitness.concrete_write_run' depends on axioms: [propext, Quot.sound]
+'Direct.universal' depends on axioms: [propext, Quot.sound]
+'Direct.terminal_exact' depends on axioms: [propext, Quot.sound]
+'Direct.divergence' depends on axioms: [propext, Quot.sound]
+'Direct.footprint' depends on axioms: [propext, Quot.sound]
+'Direct.instruction_exact' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.OneBarrel.meetings' does not depend on any axioms
+'MarbleRelay.OneBarrel.reuse_cost' does not depend on any axioms
+'MarbleRelay.OneBarrel.pair_works' does not depend on any axioms
+'MarbleRelay.OneBarrel.pair_direct' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.OneBarrel.pair_terminal_exact' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.OneBarrel.pair_progress' depends on axioms: [propext, Quot.sound]
+'UMC.UniversalityWitness.native_writes' depends on axioms: [propext, Quot.sound]
+'UMC.UniversalityWitness.native_never_stuck' depends on axioms: [propext, Quot.sound]
+'UMC.UniversalityWitness.concrete_write_run' depends on axioms: [propext, Quot.sound]
+PASS: 16 isolated modules; 14 claims; only propext/Quot.sound.
+Scope: ideal shared switches and the discrete barrel model, not physical qualification.

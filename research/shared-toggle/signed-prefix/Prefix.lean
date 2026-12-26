@@ -1,28 +1,13 @@
 import Replay
+import PrimitiveTrace
 
 namespace FixedNeighbor.SignedReplay
-
-/-- Actual consecutive primitive steps, not observation ticks. -/
-inductive Steps [DecidableEq Cell] (wire : Wire Cell Terminal) :
-    Nat → Pos Cell Terminal → Store Cell → Pos Cell Terminal → Store Cell → Prop
-  | nil (p s) : Steps wire 0 p s p s
-  | more {n p s p₁ s₁ p₂ s₂} :
-      step wire p s = some (p₁,s₁) → Steps wire n p₁ s₁ p₂ s₂ →
-      Steps wire (n+1) p s p₂ s₂
 
 theorem Within.steps [DecidableEq Cell] {wire : Wire Cell Terminal}
     {a k p s q t} (h : Within wire a k p s q t) : Steps wire k p s q t := by
   induction h with
   | nil => exact Steps.nil _ _
   | more _ move _ rest => exact Steps.more move rest
-
-theorem Steps.append [DecidableEq Cell] {wire : Wire Cell Terminal}
-    {k l p s q t r u} (x : Steps wire k p s q t) (y : Steps wire l q t r u) :
-    Steps wire (k+l) p s r u := by
-  induction x with
-  | nil => simpa using y
-  | more move _ rest =>
-    simpa [Nat.succ_add] using Steps.more move (rest y)
 
 /-- Only true moves are in a prefix. An overflow or a halt is an optional next
     transaction, treated by the separate terminal theorem below. -/

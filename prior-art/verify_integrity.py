@@ -16,6 +16,8 @@ import subprocess
 ROOT = Path(__file__).resolve().parent
 ALLOWED = {"propext", "Quot.sound", "Classical.choice"}
 EXPECTED = {
+    "MarbleRelay.OneBarrel.pair_terminal_exact",
+    "MarbleRelay.OneBarrel.pair_progress",
     "nativeAllArcs",
     "MarbleCore.Marbly8DomainWitness.every_opcode_argument_pc",
     "MarbleCore.Marbly8Observation.checked_roundtrip",

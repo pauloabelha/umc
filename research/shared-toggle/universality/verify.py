@@ -67,15 +67,24 @@ HASHES = {
     "signed-prefix/Capacity.lean": "eed10c067eefe663c4573cab8b747aae4f51ed32af1a414e4b17637cac65c925",
     "signed-prefix/Witness.lean": "1812c3fe5093add79d4a4f243c54de888319642c859d7e39f26c701857a39938",
 }
+# Reviewed split of the historical Prefix.lean into a generic path module
+# and the Minsky-specific replay module. These two sources are supplied by
+# the current checkout in both local and --fetch modes; other sources
+# remain byte-pinned to the historical commit above.
+REFACTORED = {
+    "signed-prefix/PrimitiveTrace.lean": "e14558c68af6ca0ea6a45a5321f070492b4747589d6245f45294e77613471267",
+    "signed-prefix/Prefix.lean": "bcfea9526f3672a9869e3f3cafc1e5ea744cff26390bba2f2ceffb0023fb4e37",
+}
+
 # Each of these modules must be present even when it is not imported by another.
 EXTENSIONS = {
     "Transfer", "Reflection", "Exact", "Unbounded", "Universality", "Fault",
-    "Terminal", "Passage", "Tag", "Binary", "BinaryTape", "Book", "CockeMachine",
+    "Terminal", "PassageCore", "Passage", "Tag", "BinaryMachine", "OrdinaryTape", "Binary", "BinaryTape", "Book", "CockeMachine",
     "Codes", "Copy", "Decode", "Drain", "ExactMinsky", "Examples", "Finish", "Full",
     "Interpret", "Line", "Origin", "Paths", "Read", "Select", "Sound",
     "UniversalRead", "Bands", "Lanes", "Window", "Deps", "Direct", "Design", "Dispatch", "Flag",
     "Footprint", "Writers", "OneArm", "OneArmNetwork",
-    "Balance", "Load", "OneBarrel", "OneBarrelBatch", "OneBarrelCapacity", "OneBarrelNetwork", "Selector", "SelectorFlow",
+    "Balance", "Load", "OneBarrel", "OneBarrelBatch", "OneBarrelCapacity", "OneBarrelSimulation", "OneBarrelDirect", "OneBarrelFixed", "OneBarrelNetwork", "Selector", "SelectorFlow",
     "BatchSize", "Relay", "RelayNetwork", "Distribution", "BatchRelay",
 }
 MAIN = "FixedNeighbor.SignedReplay.main_theorem"
@@ -83,7 +92,8 @@ CRITICAL = {
     "Direct.Writers.two_writers", "Direct.Writers.readout", "Direct.footprint", "Direct.siteAt_inj",
     "Direct.wire_live", "Direct.live_steps", "Direct.siteAt_valid",
     MAIN,
-    "Direct.universal", "Direct.divergence", "Direct.instruction_exact",
+    "Direct.universal", "Direct.divergence", "Direct.terminal_exact", "Direct.instruction_exact",
+    "MarbleRelay.OneBarrel.pair_terminal_exact", "MarbleRelay.OneBarrel.pair_progress",
     "Direct.call_exact", "Direct.set_trace", "Direct.ask_trace", "Direct.set_ok",
     "Direct.ask_ok", "Direct.transaction", "Direct.cost", "Direct.reflect", "Direct.stop",
     "allArcs", "cellContract", "FixedNeighbor.first_exit_substitution",
@@ -287,10 +297,19 @@ def build(work, repo, jobs, examples):
           f"Use Lean {VERSION} on PATH.")
     modules = []
     for path in HASHES:
+        if path == "signed-prefix/Prefix.lean":
+            checkout = repo if repo is not None else HERE.parents[2]
+            for current, digest in REFACTORED.items():
+                data = (checkout / ROOT / current).read_bytes().replace(b"\r\n", b"\n")
+                check(sha256(data).hexdigest() == digest, f"Refactored source SHA mismatch: {current}")
+                name = current.split("/", 1)[1]
+                stage(work, name, data)
+                modules.append(name)
+            continue
         name = path.split("/", 1)[1]
         stage(work, name, upstream(path, repo))
         modules.append(name)
-    print(f"SHA-256 check passed for all {len(modules)} pinned upstream Lean files (LF).")
+    print(f"SHA-256 check passed for {len(HASHES)-1} historical and {len(REFACTORED)} refactored Lean files (LF).")
     before = modules.index("Arcs/A00.lean")
     after = modules.index("Check.lean")
     arcs = modules[before:after]

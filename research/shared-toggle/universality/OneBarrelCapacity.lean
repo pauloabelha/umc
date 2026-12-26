@@ -53,16 +53,6 @@ theorem terminal {lo hi : Int} {stop : Stop} (ok : Works v)
   intro d'
   rw [pass,last]
 
-/-- Specialize the other compiler so its entire dependency tree can be
-    checked separately from the seven-state graph. -/
-theorem pair_direct (M : Cocke.Machine n) (d : Nat → Delay (Direct.Cell (2*n)) Order)
-    (c f : Cocke.Ordinary.Config n) :
-    (∃ j, Cocke.Ordinary.Run M j c f ∧ M f.state (f.tape f.head) = none) ↔
-      ∃ k z, run pair (Direct.board M) d k (ready (Direct.inlet c) (Direct.memory c.tape)) =
-        some z ∧ z.pos = Direct.sink f ∧ Direct.inspect z.bits = f.tape :=
-  direct M pair_works d c f
-
-#print axioms pair_direct
 #print axioms capacity
 #print axioms terminal
 end MarbleRelay.OneBarrel

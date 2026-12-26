@@ -11,33 +11,6 @@ occur, since a trace cannot end early at a sink and then keep moving.
 
 namespace FixedNeighbor.SignedReplay
 
-/-- Any primitive path out of a terminal has length zero and preserves its store. -/
-theorem Steps.terminal_only [DecidableEq Cell] {wire : Wire Cell Terminal}
-    {n : Nat} {a b : Terminal} {s t : Store Cell}
-    (path : Steps wire n (.terminal a) s (.terminal b) t) :
-    n = 0 ∧ a = b ∧ s = t := by
-  cases path with
-  | nil => exact ⟨rfl, rfl, rfl⟩
-  | more move _ => simp [step] at move
-
-/-- Cancel a certified path from a path to a sink with the same initial state.
-    A separate length comparison is unnecessary because sinks have no successor. -/
-theorem Steps.factor_terminal [DecidableEq Cell] {wire : Wire Cell Terminal}
-    {k n : Nat} {p q : Pos Cell Terminal} {s u t : Store Cell} {z : Terminal}
-    (part : Steps wire k p s q u)
-    (whole : Steps wire n p s (.terminal z) t) :
-    ∃ m, n = k + m ∧ Steps wire m q u (.terminal z) t := by
-  induction part generalizing n with
-  | nil => exact ⟨n, (Nat.zero_add n).symm, whole⟩
-  | more first _ ih =>
-    cases whole with
-    | nil => simp [step] at first
-    | more other rest =>
-      rw [first] at other
-      obtain ⟨rfl, rfl⟩ := Prod.mk.inj (Option.some.inj other)
-      obtain ⟨m, clocks, path⟩ := ih rest
-      exact ⟨m, by omega, path⟩
-
 /-- A move preceding an eventual halt cannot take either outward boundary wire. -/
 private theorem successor_inside_of_halt {lo hi : Int} {c : Config}
     (fit : Fits lo hi c) (d : Direction) (q : Control)

@@ -587,7 +587,7 @@ The files below are in `universality/` except for `one-barrel/Counter.lean`.
 | Conservation | [`Balance.lean`](../universality/Balance.lean) · `excess` |
 | Counter and obstruction | [`Counter.lean`](Counter.lean) · `no_counter · digit · ripple · count` |
 | First exit and reuse | [`OneBarrel.lean`](../universality/OneBarrel.lean) · `meetings · reuse_cost` |
-| Projection | [`OneBarrelNetwork.lean`](../universality/OneBarrelNetwork.lean) · `project` |
+| Projection | [`OneBarrelSimulation.lean`](../universality/OneBarrelSimulation.lean) · `project` |
 | Finite strips | [`OneBarrelCapacity.lean`](../universality/OneBarrelCapacity.lean) · `capacity · terminal` |
 | Return flag | [`Flag.lean`](../universality/Flag.lean) · `ask_ok` |
 | Caller and lane | [`Dispatch.lean`](../universality/Dispatch.lean) · `call_exact` |

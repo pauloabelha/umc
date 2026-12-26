@@ -1,5 +1,4 @@
 import Neighbor
-import Check
 
 /-!
 # A one-shot return marker in ten primitive switches

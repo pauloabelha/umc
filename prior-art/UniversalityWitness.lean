@@ -1,4 +1,4 @@
-import OneBarrelNetwork
+import OneBarrelDirect
 
 /-! Concrete non-vacuity of the direct universality refinement: one
 program really writes, advances, and halts; another cannot halt. We use

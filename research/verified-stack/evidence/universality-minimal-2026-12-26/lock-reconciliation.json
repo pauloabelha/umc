@@ -1,0 +1,79 @@
+{
+  "base_commit": "9b935ae518567356553f3c0330639624b4974ab5",
+  "unchanged": 440,
+  "changed": {
+    "../research/shared-toggle/signed-prefix/Prefix.lean": {
+      "before": "82c0b1a070ed7c669b618eefbe95b4f91a8992e213098583d6b09a9ad05828a7",
+      "after": "bcfea9526f3672a9869e3f3cafc1e5ea744cff26390bba2f2ceffb0023fb4e37"
+    },
+    "../research/shared-toggle/universality/Binary.lean": {
+      "before": "7c83315f648a9328a0768dd22255538254a9dbf78d4d92e112ada1de9dc68ffd",
+      "after": "70f5a47ccc9cfb6cb5f4692dd1a8d68f6e9e68bb7ec6e18d6108155c543b2d74"
+    },
+    "../research/shared-toggle/universality/BinaryTape.lean": {
+      "before": "606a523ee0ab7ccbb97702c7e5962d3deba5cd1f587136752b542111b3d5f798",
+      "after": "9b378e1f9c48ebaacf095a07a8db286d0106fd641abdab0b228b578dacb7aa4e"
+    },
+    "../research/shared-toggle/universality/Deps.lean": {
+      "before": "4032149124fd0e4bf3073c7f070bb032d2528a39720c008c1ad390389a254668",
+      "after": "fd949e500cb7f97e857e79839d7dea7ad5d9b83064774924544580e1ac2705ba"
+    },
+    "../research/shared-toggle/universality/Design.lean": {
+      "before": "5738dc56a43fc0ae663e9be14b13c9c8f3241568833209ca2cea59f80ff14374",
+      "after": "34289ddd03f36d34edea25adb7d7df81ac8cbbcf779a2f5b75238b1801c99c6c"
+    },
+    "../research/shared-toggle/universality/Direct.lean": {
+      "before": "f0571f725bff6533f921b3f668d961dc93c743025a78a8d61a44eafcc58752fd",
+      "after": "51709c88a80e445c4038da2d383df00781ec2ee67b66e23503a4d96815703d97"
+    },
+    "../research/shared-toggle/universality/Dispatch.lean": {
+      "before": "e267bcabe0e14944b0e3158a563d309a35e25d9f1423d904ba99fbb1e8affb9b",
+      "after": "1c4f5c68ebd6d45fa4b2dcb1bc22b393568c9ca8333deaeace29ab5ec4897e7e"
+    },
+    "../research/shared-toggle/universality/Flag.lean": {
+      "before": "6b9d614ff8865c011087fb82c3e01cbd9f95c93bb4eb5c17bd963e6869a01973",
+      "after": "c22c8abc154188fafae8e756b0813f598cd421821de1493105b7027ca185615b"
+    },
+    "../research/shared-toggle/universality/OneBarrelCapacity.lean": {
+      "before": "d768098dceabf731e1e7abc75a49a093f2152a63f643907e2551edbd17b6296e",
+      "after": "6926e0a77447f5fd5b6d5b02845725b708332488e79f9807c300fb7e7c9650bc"
+    },
+    "../research/shared-toggle/universality/OneBarrelNetwork.lean": {
+      "before": "f6e714778f24c96a8b46f4a1b3a84c7c6c7e2ad3204f505279c5eee7ecd2cea5",
+      "after": "9b044a4f4246a1d6ee4ff23e5b954562af64b1e480bf5d98c93d148d0b75120d"
+    },
+    "../research/shared-toggle/universality/Passage.lean": {
+      "before": "6d72b2eebf6b9a539bed8679ffe8b41be4bea1532283b16b65c392b057a66d91",
+      "after": "8c4fefe7fd20b1910dfaabebac7f4be590343c1a6174ee379afd5b73a980433b"
+    },
+    "../research/shared-toggle/universality/Reflection.lean": {
+      "before": "49bf03785a4693b9898ee949001cba22c22f08a86fedc8f2f0f4a50a1102c93b",
+      "after": "d76255061cf275d7fdf418ec6f3fd4adab2ac315b6b1977892fe3caaa2ba4cc3"
+    },
+    "Integrity.lean": {
+      "before": "5736a7f2374bfd963156f404afded5314bf5f16362a19ef9b97db4798ef7a9dd",
+      "after": "7e030f01285ddb7c4e1673b5dfe5db3ef64b265ee44fc0b2ee5f6d68d889ddc0"
+    },
+    "UniversalityWitness.lean": {
+      "before": "78aa8144034d6b6e92e56d7646b8d43d30cf58618c29b8538330451d877f37f4",
+      "after": "e867a2b6c8a51a07a3e5fa5d636f092da9b2959b5cc7dc72b110fbbd0dee12ca"
+    },
+    "lakefile.toml": {
+      "before": "eca74eb0292b7b48743f0d0b91c59814798d5436f14e774a072b3a5fbc462aea",
+      "after": "097efbccae4b0a499373cebfb60e3fc8b5f3ec1591f436a1b06e9c275f5ebd89"
+    },
+    "verify_integrity.py": {
+      "before": "8d0c178ed3655cbdc9bca4f3f068537482c0f969436850772b69fbd1981b77a7",
+      "after": "0d150c9a732d68bba011f61190ba6909cd7d7615f388ba79218cc9e340529a39"
+    }
+  },
+  "added": {
+    "../research/shared-toggle/signed-prefix/PrimitiveTrace.lean": "e14558c68af6ca0ea6a45a5321f070492b4747589d6245f45294e77613471267",
+    "../research/shared-toggle/universality/BinaryMachine.lean": "0b63a1fac9c27ba91573ac1c6687d9cd3ddc6f9051c7fdd192be4d3b98352429",
+    "../research/shared-toggle/universality/OneBarrelDirect.lean": "3f0eaddc67eb6c0b1503271610c82c8548cc3c0ba84e1e4e74b11cafd04c704d",
+    "../research/shared-toggle/universality/OneBarrelFixed.lean": "7d37a34998c47b4e981fadc12fef3ea9e19569adb4909f49f58366f2495865bc",
+    "../research/shared-toggle/universality/OneBarrelSimulation.lean": "41e9c6537c8ccb90bc1c651712b0bf56dde2dea6a0e015cdca49d165736b9266",
+    "../research/shared-toggle/universality/OrdinaryTape.lean": "c45fd4e79f407054de086e60abb39ac97dc16e4faac8242e410ad4a327e4668f",
+    "../research/shared-toggle/universality/PassageCore.lean": "09e4306cf521dee4bc757aa1e17d44843baf330c1a9b698c76eed5607ff31b0f"
+  }
+}
