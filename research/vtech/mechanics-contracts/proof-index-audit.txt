@@ -16,4 +16,5 @@ outlet-flight/OutletFlight.lean: 8 named theorems, audit agrees
 receiver-seam/ReceiverSeam.lean: 9 named theorems, audit agrees
 receiver-seam/RailNoReturn.lean: 5 named theorems, audit agrees
 receiver-seam/impulse-budget/MomentumBudget.lean: 5 named theorems, audit agrees
-TOTAL 155 named theorems in 18 modules; axioms ['Classical.choice', 'Quot.sound', 'propext']
+barrel-threshold/ThresholdRendezvous.lean: 13 named theorems, audit agrees
+TOTAL 168 named theorems in 19 modules; axioms ['Classical.choice', 'Quot.sound', 'propext']

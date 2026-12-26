@@ -103,9 +103,16 @@ of ResourceComparison: 345 jobs, 8,019 PriorArt/MarbleCore theorem declarations,
 The 143 existing runtime tests, 14 compiler/slice tests, production build,
 four GPU schema tests and exact named-program artifact replays pass.
 The runtime candidate and combined proof build consumed matching pinned
-source blobs. The 155 standalone mechanical lemmas remain separately audited; the
+source blobs. The integration snapshot had 155 standalone mechanical lemmas. The
+[current mechanical index](../research/vtech/mechanics-contracts/proof-index.json)
+now independently audits 168 named theorems across 19 modules; the
 [connected receiver seam](../research/vtech/mechanics-contracts/receiver-seam/README.md)
 records 20 nominal traversals and the earlier separation-corridor result.
 
 No new Gate 1B or later milestone is implied. Physical stock qualification,
 tolerances, actual handoffs and field reliability remain open.
+
+The [threshold rendezvous screen](../research/vtech/mechanics-contracts/barrel-threshold/README.md)
+checks when an additive quasistatic load threshold implements the same
+abstract barrier for k admitted participants. This is conditional; actual
+stock threshold, distinct admission, discharge, return, and liveness are open.

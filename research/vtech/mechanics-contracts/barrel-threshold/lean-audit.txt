@@ -1,0 +1,13 @@
+'UMC.Mechanics.ThresholdRendezvous.full_lower' depends on axioms: [propext]
+'UMC.Mechanics.ThresholdRendezvous.proper_upper' depends on axioms: [propext, Quot.sound]
+'UMC.Mechanics.ThresholdRendezvous.tipping_iff_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UMC.Mechanics.ThresholdRendezvous.mass_monotone' depends on axioms: [propext, Quot.sound]
+'UMC.Mechanics.ThresholdRendezvous.screen_necessary' depends on axioms: [propext, Quot.sound]
+'UMC.Mechanics.ThresholdRendezvous.screen_iff_robust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UMC.Mechanics.ThresholdRendezvous.release_requires_both' does not depend on any axioms
+'UMC.Mechanics.ThresholdRendezvous.projection_step' does not depend on any axioms
+'UMC.Mechanics.ThresholdRendezvous.projection_run' does not depend on any axioms
+'UMC.Mechanics.ThresholdRendezvous.capacity_preserved' depends on axioms: [propext, Quot.sound]
+'UMC.Mechanics.ThresholdRendezvous.arrival_decreases_debt' depends on axioms: [propext, Quot.sound]
+'UMC.Mechanics.ThresholdRendezvous.zero_debt_iff_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UMC.Mechanics.ThresholdRendezvous.duplicate_control_counterexample' does not depend on any axioms

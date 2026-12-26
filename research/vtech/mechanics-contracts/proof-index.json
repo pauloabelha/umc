@@ -1,7 +1,7 @@
 {
   "lean": "Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
   "proof_scope": "Standalone named theorems, not integrated lake build or physical certification.",
-  "theorem_count": 155,
+  "theorem_count": 168,
   "axioms": [
     "Classical.choice",
     "Quot.sound",
@@ -989,6 +989,96 @@
         },
         {
           "name": "UMC.Mechanics.MomentumBudget.missing_residual_counterexample",
+          "axioms": []
+        }
+      ]
+    },
+    {
+      "source": "barrel-threshold/ThresholdRendezvous.lean",
+      "sha256": "da6fd1034eb47181c39c37325fa44d08d5bae3dba06fcc161eefb3853eb5008e",
+      "audit": "barrel-threshold/lean-audit.txt",
+      "checked_scope": "Exact necessary and sufficient interval threshold screen, role-preserving weak finite trace refinement, and accepted-arrival debt.",
+      "not_established": "No actual stock threshold, unique physical admission, dynamic tipping law, complete discharge/return, liveness or validated repeated two-meeting circuit.",
+      "declarations": [
+        {
+          "name": "UMC.Mechanics.ThresholdRendezvous.full_lower",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "UMC.Mechanics.ThresholdRendezvous.proper_upper",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "UMC.Mechanics.ThresholdRendezvous.tipping_iff_full",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "UMC.Mechanics.ThresholdRendezvous.mass_monotone",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "UMC.Mechanics.ThresholdRendezvous.screen_necessary",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "UMC.Mechanics.ThresholdRendezvous.screen_iff_robust",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "UMC.Mechanics.ThresholdRendezvous.release_requires_both",
+          "axioms": []
+        },
+        {
+          "name": "UMC.Mechanics.ThresholdRendezvous.projection_step",
+          "axioms": []
+        },
+        {
+          "name": "UMC.Mechanics.ThresholdRendezvous.projection_run",
+          "axioms": []
+        },
+        {
+          "name": "UMC.Mechanics.ThresholdRendezvous.capacity_preserved",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "UMC.Mechanics.ThresholdRendezvous.arrival_decreases_debt",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "UMC.Mechanics.ThresholdRendezvous.zero_debt_iff_full",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "UMC.Mechanics.ThresholdRendezvous.duplicate_control_counterexample",
           "axioms": []
         }
       ]

@@ -1,0 +1,15 @@
+{
+  "scope": "Quasistatic integer mass intervals; exact endpoint comparison; no stock measurements",
+  "parameter_combinations": 544000,
+  "accepted_combinations": 1937,
+  "rejected_combinations": 542063,
+  "presence_state_checks": 5440000,
+  "endpoint_checks": 21760000,
+  "arrival_permutations": 152,
+  "disagreements": 0,
+  "negative_controls": [
+    "duplicate control",
+    "premature proper load",
+    "excessive threshold"
+  ]
+}

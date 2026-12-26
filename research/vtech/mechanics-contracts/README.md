@@ -231,3 +231,17 @@ theorems, 155 names across 18 standalone modules.
 The receiver seam also has five conditional ideal rolling/no-return lemmas. All 15,649 sampled post-guard states were floor-only and remained inside their initial outward translation/rolling speed hull, with small per-step numerical deviations. This does not close the seam between earlier rocker clearance and later entire-fixture clearance.
 
 Five conditional momentum-budget lemmas now specify the missing seam inequality. The 2,441 nominal seam update pairs expose 582 incompletely accounted per-step impulses even though their recorded cumulative budget is small. The validated residual bound remains open.
+
+## Generalizing the barrel threshold without assuming a stock count
+
+[barrel-threshold](barrel-threshold/README.md) addresses the two-meeting
+protocol when a candidate barrel requires k participants. A padded
+rendezvous admits a control, one writer and k−2 distinct padding roles.
+Thirteen new Lean theorems: the full-load and three maximal proper-load
+inequalities are necessary and sufficient for a robust quasistatic
+additive threshold over rectangular intervals; finite traces refine the
+binary rendezvous when padding arrivals are hidden. An independently
+exhausted 544,000 synthetic interval cases found no disagreement.
+Distinct admission, full discharge/return, progress, dynamic tipping
+and stock qualification remain open. The independent conditional library
+now has 168 named theorems in 19 standalone modules.
