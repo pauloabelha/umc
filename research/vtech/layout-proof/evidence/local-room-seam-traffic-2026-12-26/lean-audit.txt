@@ -1,0 +1,3 @@
+'UMC.SeamTraffic.conservation' depends on axioms: [propext, Quot.sound]
+'UMC.SeamTraffic.call_account' depends on axioms: [propext, Quot.sound]
+'UMC.SeamTraffic.settled_equal' depends on axioms: [propext, Quot.sound]

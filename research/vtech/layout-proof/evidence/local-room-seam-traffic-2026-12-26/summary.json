@@ -1,0 +1,343 @@
+{
+  "scope": "finite conditional room transition model, not physical time or stock fit",
+  "hashes": {
+    "one-barrel-net.mjs": "db73bc99bfc27d9aea0cea8da8be9a886df0a259892a55d22570a308f182a5d3",
+    "room-topology.mjs": "dddc0427a3075891019e4657d8a8b3c52d62ac5dbc18d5ad2d22ce36a288e673"
+  },
+  "seams": {
+    "beforeSeam": 8,
+    "afterSeam": 12
+  },
+  "schedules": 560,
+  "events": 1732,
+  "flowChecks": 1732,
+  "branchCalls": 20,
+  "blindCalls": 540,
+  "visualUnderCountOnAllBlindPaths": 540,
+  "rows": [
+    {
+      "line": 0,
+      "bit": 0,
+      "stage": 0,
+      "terminalPaths": [
+        {
+          "endStage": 0,
+          "ticks": 2,
+          "arrivals": 0,
+          "departures": 0,
+          "visualDepartures": 0,
+          "n": 1
+        }
+      ]
+    },
+    {
+      "line": 0,
+      "bit": 0,
+      "stage": 1,
+      "terminalPaths": [
+        {
+          "endStage": 1,
+          "ticks": 2,
+          "arrivals": 0,
+          "departures": 0,
+          "visualDepartures": 0,
+          "n": 1
+        },
+        {
+          "endStage": 0,
+          "ticks": 3,
+          "arrivals": 1,
+          "departures": 0,
+          "visualDepartures": 0,
+          "n": 2
+        }
+      ]
+    },
+    {
+      "line": 0,
+      "bit": 0,
+      "stage": 2,
+      "terminalPaths": [
+        {
+          "endStage": 2,
+          "ticks": 2,
+          "arrivals": 0,
+          "departures": 0,
+          "visualDepartures": 0,
+          "n": 1
+        },
+        {
+          "endStage": 1,
+          "ticks": 3,
+          "arrivals": 0,
+          "departures": 0,
+          "visualDepartures": 0,
+          "n": 2
+        },
+        {
+          "endStage": 0,
+          "ticks": 4,
+          "arrivals": 1,
+          "departures": 0,
+          "visualDepartures": 0,
+          "n": 3
+        }
+      ]
+    },
+    {
+      "line": 0,
+      "bit": 1,
+      "stage": 0,
+      "terminalPaths": [
+        {
+          "endStage": 0,
+          "ticks": 2,
+          "arrivals": 0,
+          "departures": 0,
+          "visualDepartures": 0,
+          "n": 1
+        }
+      ]
+    },
+    {
+      "line": 0,
+      "bit": 1,
+      "stage": 1,
+      "terminalPaths": [
+        {
+          "endStage": 1,
+          "ticks": 2,
+          "arrivals": 0,
+          "departures": 0,
+          "visualDepartures": 0,
+          "n": 1
+        },
+        {
+          "endStage": 0,
+          "ticks": 3,
+          "arrivals": 1,
+          "departures": 0,
+          "visualDepartures": 0,
+          "n": 2
+        }
+      ]
+    },
+    {
+      "line": 0,
+      "bit": 1,
+      "stage": 2,
+      "terminalPaths": [
+        {
+          "endStage": 2,
+          "ticks": 2,
+          "arrivals": 0,
+          "departures": 0,
+          "visualDepartures": 0,
+          "n": 1
+        },
+        {
+          "endStage": 1,
+          "ticks": 3,
+          "arrivals": 0,
+          "departures": 0,
+          "visualDepartures": 0,
+          "n": 2
+        },
+        {
+          "endStage": 0,
+          "ticks": 4,
+          "arrivals": 1,
+          "departures": 0,
+          "visualDepartures": 0,
+          "n": 3
+        }
+      ]
+    },
+    {
+      "line": 1,
+      "bit": 0,
+      "stage": 0,
+      "terminalPaths": [
+        {
+          "endStage": 2,
+          "ticks": 10,
+          "arrivals": 3,
+          "departures": 4,
+          "visualDepartures": 2,
+          "n": 15
+        },
+        {
+          "endStage": 1,
+          "ticks": 11,
+          "arrivals": 3,
+          "departures": 4,
+          "visualDepartures": 2,
+          "n": 30
+        },
+        {
+          "endStage": 0,
+          "ticks": 12,
+          "arrivals": 4,
+          "departures": 4,
+          "visualDepartures": 2,
+          "n": 45
+        }
+      ]
+    },
+    {
+      "line": 1,
+      "bit": 0,
+      "stage": 1,
+      "terminalPaths": [
+        {
+          "endStage": 2,
+          "ticks": 11,
+          "arrivals": 4,
+          "departures": 4,
+          "visualDepartures": 2,
+          "n": 15
+        },
+        {
+          "endStage": 1,
+          "ticks": 12,
+          "arrivals": 4,
+          "departures": 4,
+          "visualDepartures": 2,
+          "n": 30
+        },
+        {
+          "endStage": 0,
+          "ticks": 13,
+          "arrivals": 5,
+          "departures": 4,
+          "visualDepartures": 2,
+          "n": 45
+        }
+      ]
+    },
+    {
+      "line": 1,
+      "bit": 0,
+      "stage": 2,
+      "terminalPaths": [
+        {
+          "endStage": 2,
+          "ticks": 12,
+          "arrivals": 4,
+          "departures": 4,
+          "visualDepartures": 2,
+          "n": 15
+        },
+        {
+          "endStage": 1,
+          "ticks": 13,
+          "arrivals": 4,
+          "departures": 4,
+          "visualDepartures": 2,
+          "n": 30
+        },
+        {
+          "endStage": 0,
+          "ticks": 14,
+          "arrivals": 5,
+          "departures": 4,
+          "visualDepartures": 2,
+          "n": 45
+        }
+      ]
+    },
+    {
+      "line": 1,
+      "bit": 1,
+      "stage": 0,
+      "terminalPaths": [
+        {
+          "endStage": 2,
+          "ticks": 10,
+          "arrivals": 3,
+          "departures": 4,
+          "visualDepartures": 2,
+          "n": 15
+        },
+        {
+          "endStage": 1,
+          "ticks": 11,
+          "arrivals": 3,
+          "departures": 4,
+          "visualDepartures": 2,
+          "n": 30
+        },
+        {
+          "endStage": 0,
+          "ticks": 12,
+          "arrivals": 4,
+          "departures": 4,
+          "visualDepartures": 2,
+          "n": 45
+        }
+      ]
+    },
+    {
+      "line": 1,
+      "bit": 1,
+      "stage": 1,
+      "terminalPaths": [
+        {
+          "endStage": 2,
+          "ticks": 11,
+          "arrivals": 4,
+          "departures": 4,
+          "visualDepartures": 2,
+          "n": 15
+        },
+        {
+          "endStage": 1,
+          "ticks": 12,
+          "arrivals": 4,
+          "departures": 4,
+          "visualDepartures": 2,
+          "n": 30
+        },
+        {
+          "endStage": 0,
+          "ticks": 13,
+          "arrivals": 5,
+          "departures": 4,
+          "visualDepartures": 2,
+          "n": 45
+        }
+      ]
+    },
+    {
+      "line": 1,
+      "bit": 1,
+      "stage": 2,
+      "terminalPaths": [
+        {
+          "endStage": 2,
+          "ticks": 12,
+          "arrivals": 4,
+          "departures": 4,
+          "visualDepartures": 2,
+          "n": 15
+        },
+        {
+          "endStage": 1,
+          "ticks": 13,
+          "arrivals": 4,
+          "departures": 4,
+          "visualDepartures": 2,
+          "n": 30
+        },
+        {
+          "endStage": 0,
+          "ticks": 14,
+          "arrivals": 5,
+          "departures": 4,
+          "visualDepartures": 2,
+          "n": 45
+        }
+      ]
+    }
+  ]
+}

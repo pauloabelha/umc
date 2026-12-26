@@ -72,3 +72,12 @@ suffices, and a strict integer downhill return chain forces eight
 abstract levels of gain. Eleven named Lean theorems and independent
 20-cut replay; physical placements, stock lifts, capacity and fits
 remain open.
+
+### Local seam traffic: count tokens rather than visual highlights
+
+[Role-preserving seam audit](evidence/local-room-seam-traffic-2026-12-26/README.md):
+560 distinct terminal paths, 1,732 prefix flow checks, and three
+conservation lemmas. At settled boundaries both cuts carry four marbles
+per Blind call; the before-barrel seam defers a helper return at some
+first exits. Highlighting the paired release once cannot count the
+two transported marbles. Conditional model only.

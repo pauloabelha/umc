@@ -145,3 +145,5 @@ finite-chain feasibility check. Existing sampled event histories retain
 unresolved order and readiness; no new physics or hardware is claimed.
 
 The [local room single-seam result](../research/vtech/layout-proof/evidence/local-room-single-seam-2026-12-26/README.md) proves exactly two possible single powered links in the 20-edge local height-only relaxation, each with a sharp eight-level gain. No stock routing or dynamics follows; prioritize pre-barrel if actual parts support it.
+
+The [local seam traffic audit](../research/vtech/layout-proof/evidence/local-room-seam-traffic-2026-12-26/README.md) checks 560 terminal paths and proves token-flow conservation. Paired release must count two marbles even though one edge is highlighted. The before- and after-barrel seams have identical settled token workload; physical capacity and stock fit are open.
