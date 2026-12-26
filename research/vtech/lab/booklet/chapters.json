@@ -1,0 +1,20 @@
+{
+  "direct-bit":[6],
+  "direct-loop":[7],
+  "direct-counter":[8],
+  "direct-inc":[9],
+  "direct-dec":[10],
+  "direct-decjz":[12],
+  "direct-shared":[13,14,15,16,17,18,19,20],
+  "bit":[21,22],
+  "loop":[23,24],
+  "not":[25,26],
+  "and":[27,28],
+  "or":[29,30],
+  "nand":[31,32],
+  "if":[33,34],
+  "adder":[35,36],
+  "jump":[38,39],
+  "inc":[40,41],
+  "decjz":[42,43]
+}

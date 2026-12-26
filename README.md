@@ -1,6 +1,10 @@
 # Universal Marble Computer
 
-**A browser-based physics lab for building a computer out of marble-run parts.**
+**A verified mathematical marble computer, with a separate mechanical qualification programme.**
+
+**Start here:** [Canonical booklet laboratory](https://umc-rust.vercel.app/) · [Student course and source](research/vtech/papers/umc-course/README.md) · [Viewer implementation and scope](research/vtech/lab/booklet/README.md) · [Marbly-8 computer observatory](https://umc-rust.vercel.app/research/vtech/lab/crystal.html). The viewer runs the current booklet’s direct and compiled circuits; it distinguishes semantic VTech-Net contacts from physics. Older manually preset routing demonstrations are historical experiments, not implementations of the current gates.
+
+### Historical prototype: the marble return loop
 
 Start with one marble and one loop. A powered Ferris wheel lifts the marble,
 a ramp brings it down, and the same marble rolls back to the wheel. A machine

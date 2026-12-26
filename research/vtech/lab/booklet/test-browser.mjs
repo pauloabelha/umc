@@ -1,0 +1,22 @@
+import {chromium} from 'playwright';
+import assert from 'node:assert/strict';
+const b=await chromium.launch({executablePath:process.env.CHROME_BIN,headless:true,args:['--no-sandbox']});
+try{
+ for(const width of [390,1440]){
+  const page=await b.newPage({viewport:{width,height:900}}),errors=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  await page.goto((process.env.UMC_URL??'http://127.0.0.1:5197')+'/research/vtech/lab/booklet/index.html');
+  await page.waitForFunction(()=>window.__booklet);
+  assert.equal(await page.locator('#tabs button,#direct-tabs button').count(),18);
+  for(const [id,input] of [['not',0],['not',1],['direct-shared',0],['direct-decjz',0],['direct-counter',3],['adder',11]]){
+   await page.locator('[data-id="'+id+'"]').click();await page.locator('#input').selectOption(String(input));
+   const x=await page.evaluate(()=>{let n=0;while((!window.__booklet.run.done||window.__booklet.queued)&&n++<20000)document.getElementById('cross').click();return {n,status:document.querySelector('#status').textContent,displayed:window.__booklet.displayedContacts,actual:window.__booklet.run.net.contacts,value:document.querySelector('#value').textContent,vars:document.querySelector('#variables').textContent}});
+   assert(x.status.startsWith('PASS'),JSON.stringify(x));assert.equal(x.displayed,x.actual);
+   if(id==='not')assert.equal(x.value,String(1-input));
+   console.log(width,id,input,x.status,x.displayed,x.value,x.vars);
+  }
+  assert.equal(errors.length,0,errors.join(';'));
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'horizontal overflow');
+  await page.close();
+ }
+}finally{await b.close()}

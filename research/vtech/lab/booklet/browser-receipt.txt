@@ -1,0 +1,12 @@
+390 not 0 PASS · independent UMC and VTech-Net agree 1580 1 a = 0 · b = 0 · y = 1
+390 not 1 PASS · independent UMC and VTech-Net agree 780 0 a = 1 · b = 0 · y = 0
+390 direct-shared 0 PASS · independent UMC and VTech-Net agree · 12 boundaries observed 82 0 Retained physical-pose word: 0
+390 direct-decjz 0 PASS · independent UMC and VTech-Net agree 24 0 Retained physical-pose word: 0
+390 direct-counter 3 PASS · independent UMC and VTech-Net agree · 12 boundaries observed 36 3 Retained physical-pose word: 11
+390 adder 11 PASS · independent UMC and VTech-Net agree 20764 5 a = 5 · b = 0
+1440 not 0 PASS · independent UMC and VTech-Net agree 1580 1 a = 0 · b = 0 · y = 1
+1440 not 1 PASS · independent UMC and VTech-Net agree 780 0 a = 1 · b = 0 · y = 0
+1440 direct-shared 0 PASS · independent UMC and VTech-Net agree · 12 boundaries observed 82 0 Retained physical-pose word: 0
+1440 direct-decjz 0 PASS · independent UMC and VTech-Net agree 24 0 Retained physical-pose word: 0
+1440 direct-counter 3 PASS · independent UMC and VTech-Net agree · 12 boundaries observed 36 3 Retained physical-pose word: 11
+1440 adder 11 PASS · independent UMC and VTech-Net agree 20764 5 a = 5 · b = 0
