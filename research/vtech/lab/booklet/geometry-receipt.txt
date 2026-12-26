@@ -1,0 +1,2 @@
+{"nativeLeaves":7,"merges":5,"modeled":12,"ports":45,"logicalRoutes":20,"solidTracks":0,"stockQualified":false}
+All seven small direct circuits: complete native lattice links and component IDs.

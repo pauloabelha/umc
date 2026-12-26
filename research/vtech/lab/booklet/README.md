@@ -35,3 +35,31 @@ python -m http.server 5197 --directory dist
 # in another terminal:
 CHROME_BIN=/path/to/chromium node research/vtech/lab/booklet/test-browser.mjs
 ```
+
+## 3-D, top view and native leaf microscope
+
+The whole-circuit view is an orbitable 3-D logical schematic of the exact
+outlet relations, with a top projection of the same anchors. Select a
+room, zoom, orbit, or follow the actual control token. For the small
+direct circuits, expand the full circuit into native device sites and
+merger nodes; all 20 local links per room plus every inter-room outlet
+relation are present. Larger compiled cases use room-level LOD and
+expand the selected room. These are logical sketches, NOT placed tracks.
+
+The native microscope uses the existing source component models from
+`crystal-room-3d.mjs`: only their logical visual placement is compacted,
+and every associated mouth is translated with its part. The exact
+20 native connections end at these named mouths. Unqualified transport
+is drawn as dashed logical links, never solid fictitious lifts or rails.
+Top/orbit and voxel/part modes share the same modeled-owner manifest;
+unbuilt routes never enter voxel accounting. Boundary ports are points,
+not fake components. The pose shown for a retained data/phase lever is
+the complement of the stored next-arm coordinate. The local contact
+and global cursor are observed from the same execution, including idle
+helper contacts; the camera never controls simulation.
+
+Actual stock geometry and mechanical fit remain open. Run
+`node research/vtech/lab/booklet/test-room-geometry.mjs` and
+`CHROME_BIN=... node research/vtech/lab/booklet/test-3d-browser.mjs`
+against the built preview. The separately archived model test still
+checks every declared input without rendering.

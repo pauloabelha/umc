@@ -3,3 +3,9 @@
 #chapter{display:inline-block;margin:0 0 12px;font-size:12px}footer{margin:24px 0;font-size:12px;color:#657069}
 
 .header-links{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;font-size:12px}header strong{flex-shrink:0}@media(max-width:450px){header{align-items:flex-start;gap:12px}header strong{max-width:48%;flex-shrink:1}}
+
+.viewbar{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0}.viewbar button{font-size:12px;padding:8px 10px}#room3d{width:100%;height:clamp(290px,42vw,470px);touch-action:none}canvas[hidden]{display:none!important}#room-info{font-size:11px;line-height:1.45}#net{touch-action:none}
+
+#visuals{display:flex;flex-direction:column;gap:18px}#visuals[data-direct=true] #room-section{order:-1}#room-section .eyebrow{margin-top:0}
+
+#net{width:100%;height:clamp(260px,38vw,500px)}
