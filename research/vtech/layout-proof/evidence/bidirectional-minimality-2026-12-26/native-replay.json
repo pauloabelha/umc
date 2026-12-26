@@ -1,0 +1,179 @@
+{
+  "wire": [
+    3,
+    -2,
+    -2,
+    0,
+    0,
+    -2
+  ],
+  "entry": {
+    "inc": 0,
+    "dec": 2
+  },
+  "runs": 3264,
+  "requests": 10608,
+  "calls": 21216,
+  "contacts": 93860,
+  "debt": 1612,
+  "negativeControl": {
+    "input": 1,
+    "observed": 0,
+    "expected": 2
+  },
+  "table": [
+    {
+      "value": 0,
+      "op": "inc",
+      "after": 1,
+      "crossed": [
+        [
+          0,
+          "S",
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "value": 0,
+      "op": "dec",
+      "after": 3,
+      "crossed": [
+        [
+          1,
+          "S",
+          1,
+          2
+        ],
+        [
+          0,
+          "S",
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "value": 1,
+      "op": "inc",
+      "after": 2,
+      "crossed": [
+        [
+          0,
+          "S",
+          0,
+          0
+        ],
+        [
+          1,
+          "L",
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "value": 1,
+      "op": "dec",
+      "after": 0,
+      "crossed": [
+        [
+          1,
+          "S",
+          1,
+          3
+        ],
+        [
+          0,
+          "S",
+          0,
+          2
+        ],
+        [
+          1,
+          "L",
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "value": 2,
+      "op": "inc",
+      "after": 3,
+      "crossed": [
+        [
+          0,
+          "S",
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "value": 2,
+      "op": "dec",
+      "after": 1,
+      "crossed": [
+        [
+          1,
+          "S",
+          0,
+          0
+        ],
+        [
+          0,
+          "S",
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "value": 3,
+      "op": "inc",
+      "after": 0,
+      "crossed": [
+        [
+          0,
+          "S",
+          0,
+          2
+        ],
+        [
+          1,
+          "L",
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "value": 3,
+      "op": "dec",
+      "after": 2,
+      "crossed": [
+        [
+          1,
+          "S",
+          0,
+          1
+        ],
+        [
+          0,
+          "S",
+          0,
+          0
+        ],
+        [
+          1,
+          "L",
+          2,
+          2
+        ]
+      ]
+    }
+  ],
+  "qualification": "ideal and conditional VTech-Net only; no wrap reporting; no stock physical claim"
+}

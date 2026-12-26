@@ -1,0 +1,3 @@
+N=1 netlists=125 eligible=6 viable_inc_cycle_seeds=0 candidate_dec_entries=0 witnesses=0
+N=2 netlists=117649 eligible=20460 viable_inc_cycle_seeds=56 candidate_dec_entries=168 witnesses=0
+N=3 netlists=387420489 eligible=95750430 viable_inc_cycle_seeds=868512 candidate_dec_entries=4342560 witnesses=0

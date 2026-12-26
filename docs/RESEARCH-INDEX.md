@@ -149,3 +149,14 @@ The [local room single-seam result](../research/vtech/layout-proof/evidence/loca
 The [local seam traffic audit](../research/vtech/layout-proof/evidence/local-room-seam-traffic-2026-12-26/README.md) checks 560 terminal paths and proves token-flow conservation. Paired release must count two marbles even though one edge is highlighted. The before- and after-barrel seams have identical settled token workload; physical capacity and stock fit are open.
 
 The [M-61 pre-barrel candidate](../research/vtech/layout-proof/evidence/m61-pre-barrel-candidate-2026-12-26/README.md) binds the manufacturer's documented two-sided bucket lift to the final merge and powered link 8. Exhaustive logical feed-word projection shows mixed roles on the left feed in 495 of 560 paths, invalidating a dedicated-material-per-feed assumption. Candidate only: stock fit, measured arrival/readiness, M-18 connection and physical validation remain open.
+
+The [bidirectional minimality screen](../research/vtech/layout-proof/evidence/bidirectional-minimality-2026-12-26/README.md)
+constructs a two-switch modulo-four INC/DEC component with one shared exit,
+using the identity x−1 = x+2+1 (mod 4). Two local Lean theorems and 3264
+independent model runs check the literal fixed graph, including a broken carry.
+A separate exhaustive finite search over up to three ideal switches (including
+arbitrary reachable boundary encodings and feedback) finds no implementation
+with distinguishable positive and negative wrap outputs. The known four-switch
+paired register supplies that stronger interface. This lower-bound search is
+not yet a kernel proof; no stock assembly, capacity-safe DECJZ, or new physical
+qualification is implied.
