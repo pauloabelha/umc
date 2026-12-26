@@ -1,0 +1,336 @@
+{
+  "schema": "umc-reliability/v2",
+  "idlePolicyControl": [
+    {
+      "idle": "hold",
+      "activeContacts": 82,
+      "idleContacts": 0,
+      "debt": 2
+    },
+    {
+      "idle": "drain",
+      "activeContacts": 72,
+      "idleContacts": 10,
+      "debt": 2
+    },
+    {
+      "idle": "random",
+      "activeContacts": 74,
+      "idleContacts": 8,
+      "debt": 2
+    }
+  ],
+  "model": "conditional VTech-Net / UMC-IR; no geometry or physical reliability claim",
+  "node": "v24.24.0",
+  "seed": 6444582,
+  "sourceSHA256": {
+    "primitives/two-bit.mjs": "4abb0d53682f667633ba220bcaabaed847dc702713bbc83cf035a00fbdb9b2ce",
+    "engine/one-barrel-net.mjs": "db73bc99bfc27d9aea0cea8da8be9a886df0a259892a55d22570a308f182a5d3",
+    "engine/sl-network.mjs": "07de783d9317ebcbba39215786f4fd4152b00d3cd80f98e4826562a60a33b881",
+    "engine/room-topology.mjs": "dddc0427a3075891019e4657d8a8b3c52d62ac5dbc18d5ad2d22ce36a288e673"
+  },
+  "runnerSHA256": "6e81979891bb73cffb682009710b9356798c9961a366f03da280b2edde14d8cb",
+  "exhaustiveRoom": {
+    "startStates": 12,
+    "nodes": 192,
+    "edges": 324,
+    "terminalStates": 30
+  },
+  "mutations": [
+    {
+      "circuit": "inc",
+      "input": 1,
+      "detected": true
+    },
+    {
+      "circuit": "dec",
+      "input": 2,
+      "detected": true
+    },
+    {
+      "circuit": "decjz",
+      "input": 0,
+      "detected": true
+    }
+  ],
+  "rows": [
+    {
+      "circuit": "shared-switch",
+      "passed": 10000,
+      "trials": 10000,
+      "deterministicCorners": 48,
+      "coverage": {
+        "0:random:branch-only": 432,
+        "0:drain:blind-only": 439,
+        "0:hold:branch-only": 406,
+        "1:drain:blind-only": 421,
+        "1:random:alternate-branch": 393,
+        "1:drain:branch-only": 423,
+        "0:drain:branch-only": 439,
+        "0:random:alternate-branch": 449,
+        "0:drain:alternate-branch": 373,
+        "1:hold:alternate-branch": 455,
+        "0:hold:alternate-branch": 386,
+        "0:hold:alternate-blind": 394,
+        "0:drain:alternate-blind": 422,
+        "1:random:alternate-blind": 410,
+        "1:random:blind-only": 434,
+        "0:random:alternate-blind": 388,
+        "1:hold:alternate-blind": 425,
+        "0:random:blind-only": 448,
+        "1:drain:alternate-blind": 410,
+        "1:random:branch-only": 376,
+        "1:hold:blind-only": 410,
+        "1:drain:alternate-branch": 419,
+        "0:hold:blind-only": 405,
+        "1:hold:branch-only": 443
+      },
+      "calls": 120000,
+      "contacts": 838216,
+      "debt": 4064,
+      "failures": [],
+      "idleEvidence": {
+        "0:random:branch-only": {
+          "trials": 432,
+          "activeContacts": 10368,
+          "idleContacts": 0,
+          "positiveIdleTrials": 0
+        },
+        "0:drain:blind-only": {
+          "trials": 439,
+          "activeContacts": 59248,
+          "idleContacts": 3629,
+          "positiveIdleTrials": 439
+        },
+        "0:hold:branch-only": {
+          "trials": 406,
+          "activeContacts": 9744,
+          "idleContacts": 0,
+          "positiveIdleTrials": 0
+        },
+        "1:drain:blind-only": {
+          "trials": 421,
+          "activeContacts": 56642,
+          "idleContacts": 3647,
+          "positiveIdleTrials": 421
+        },
+        "1:random:alternate-branch": {
+          "trials": 393,
+          "activeContacts": 31750,
+          "idleContacts": 967,
+          "positiveIdleTrials": 361
+        },
+        "1:drain:branch-only": {
+          "trials": 423,
+          "activeContacts": 10152,
+          "idleContacts": 0,
+          "positiveIdleTrials": 0
+        },
+        "0:drain:branch-only": {
+          "trials": 439,
+          "activeContacts": 10536,
+          "idleContacts": 0,
+          "positiveIdleTrials": 0
+        },
+        "0:random:alternate-branch": {
+          "trials": 449,
+          "activeContacts": 36345,
+          "idleContacts": 1044,
+          "positiveIdleTrials": 393
+        },
+        "0:drain:alternate-branch": {
+          "trials": 373,
+          "activeContacts": 29671,
+          "idleContacts": 1377,
+          "positiveIdleTrials": 359
+        },
+        "1:hold:alternate-branch": {
+          "trials": 455,
+          "activeContacts": 37882,
+          "idleContacts": 0,
+          "positiveIdleTrials": 0
+        },
+        "0:hold:alternate-branch": {
+          "trials": 386,
+          "activeContacts": 32141,
+          "idleContacts": 0,
+          "positiveIdleTrials": 0
+        },
+        "0:hold:alternate-blind": {
+          "trials": 394,
+          "activeContacts": 32986,
+          "idleContacts": 0,
+          "positiveIdleTrials": 0
+        },
+        "0:drain:alternate-blind": {
+          "trials": 422,
+          "activeContacts": 33610,
+          "idleContacts": 1838,
+          "positiveIdleTrials": 410
+        },
+        "1:random:alternate-blind": {
+          "trials": 410,
+          "activeContacts": 33220,
+          "idleContacts": 1181,
+          "positiveIdleTrials": 382
+        },
+        "1:random:blind-only": {
+          "trials": 434,
+          "activeContacts": 60131,
+          "idleContacts": 2041,
+          "positiveIdleTrials": 431
+        },
+        "0:random:alternate-blind": {
+          "trials": 388,
+          "activeContacts": 31457,
+          "idleContacts": 1111,
+          "positiveIdleTrials": 364
+        },
+        "1:hold:alternate-blind": {
+          "trials": 425,
+          "activeContacts": 35590,
+          "idleContacts": 0,
+          "positiveIdleTrials": 0
+        },
+        "0:random:blind-only": {
+          "trials": 448,
+          "activeContacts": 62075,
+          "idleContacts": 2116,
+          "positiveIdleTrials": 442
+        },
+        "1:drain:alternate-blind": {
+          "trials": 410,
+          "activeContacts": 32577,
+          "idleContacts": 1863,
+          "positiveIdleTrials": 405
+        },
+        "1:random:branch-only": {
+          "trials": 376,
+          "activeContacts": 9024,
+          "idleContacts": 0,
+          "positiveIdleTrials": 0
+        },
+        "1:hold:blind-only": {
+          "trials": 410,
+          "activeContacts": 58695,
+          "idleContacts": 0,
+          "positiveIdleTrials": 0
+        },
+        "1:drain:alternate-branch": {
+          "trials": 419,
+          "activeContacts": 33271,
+          "idleContacts": 1629,
+          "positiveIdleTrials": 405
+        },
+        "0:hold:blind-only": {
+          "trials": 405,
+          "activeContacts": 58026,
+          "idleContacts": 0,
+          "positiveIdleTrials": 0
+        },
+        "1:hold:branch-only": {
+          "trials": 443,
+          "activeContacts": 10632,
+          "idleContacts": 0,
+          "positiveIdleTrials": 0
+        }
+      }
+    },
+    {
+      "circuit": "counter",
+      "passed": 10000,
+      "trials": 10000,
+      "deterministicCorners": 24,
+      "coverage": {
+        "0:random": 861,
+        "2:hold": 855,
+        "2:drain": 824,
+        "3:hold": 815,
+        "3:drain": 893,
+        "1:drain": 838,
+        "2:random": 850,
+        "0:drain": 796,
+        "1:hold": 775,
+        "0:hold": 827,
+        "3:random": 879,
+        "1:random": 787
+      },
+      "calls": 180000,
+      "contacts": 360000,
+      "debt": 0,
+      "failures": []
+    },
+    {
+      "circuit": "inc",
+      "passed": 10000,
+      "trials": 10000,
+      "deterministicCorners": 24,
+      "coverage": {
+        "0:random": 861,
+        "2:hold": 855,
+        "2:drain": 824,
+        "3:hold": 815,
+        "3:drain": 893,
+        "1:drain": 838,
+        "2:random": 850,
+        "0:drain": 796,
+        "1:hold": 775,
+        "0:hold": 827,
+        "3:random": 879,
+        "1:random": 787
+      },
+      "calls": 14987,
+      "contacts": 29974,
+      "debt": 0,
+      "failures": []
+    },
+    {
+      "circuit": "dec",
+      "passed": 10000,
+      "trials": 10000,
+      "deterministicCorners": 24,
+      "coverage": {
+        "0:random": 861,
+        "2:hold": 855,
+        "2:drain": 824,
+        "3:hold": 815,
+        "3:drain": 893,
+        "1:drain": 838,
+        "2:random": 850,
+        "0:drain": 796,
+        "1:hold": 775,
+        "0:hold": 827,
+        "3:random": 879,
+        "1:random": 787
+      },
+      "calls": 15013,
+      "contacts": 30026,
+      "debt": 0,
+      "failures": []
+    },
+    {
+      "circuit": "decjz",
+      "passed": 10000,
+      "trials": 10000,
+      "deterministicCorners": 24,
+      "coverage": {
+        "0:random": 861,
+        "2:hold": 855,
+        "2:drain": 824,
+        "3:hold": 815,
+        "3:drain": 893,
+        "1:drain": 838,
+        "2:random": 850,
+        "0:drain": 796,
+        "1:hold": 775,
+        "0:hold": 827,
+        "3:random": 879,
+        "1:random": 787
+      },
+      "calls": 19981,
+      "contacts": 86943,
+      "debt": 2699,
+      "failures": []
+    }
+  ]
+}

@@ -39,6 +39,26 @@ non-settling and timeouts. Simulator crashes and invalid experiments
 remain separate unresolved outcomes and cannot count as successes.
 Preserve consecutive repeated calls with no artificial state repair.
 
+## Qualify the observer before qualifying the part
+
+For the first rocker-and-inlet coupon, identify the part and fixture, use
+a fixed camera and scale reference, and annotate the inlet crossing,
+contact/state change, first exit and sustained readiness. Photographing
+the correct outlet alone cannot establish readiness. Calibrate event
+detection independently against manually annotated clips spanning
+bounce, occlusion and near-boundary arrivals. Freeze the settling
+criterion and timestamp uncertainty before validation. Frame spacing is
+not itself calibrated timestamp accuracy.
+
+Let arrival and readiness lie in measured intervals
+`[a_min,a_max]` and `[r_min,r_max]`. For a strict positive guard, the
+slack interval is `[a_min-r_max,a_max-r_min]`. Its lower endpoint must
+be positive to certify timing; when its upper endpoint is negative,
+arrival is too early. Otherwise the guard is unresolved. Report
+unobservable/marginal trials as indeterminate, not successes; keep them
+in the attempted denominator. Calibration data are not scored validation
+trials, and simulation settling times are not hardware specifications.
+
 ## Three complementary search regimes
 
 - **Exhaustive or systematic:** enumerate finite states, both entrances and

@@ -5,7 +5,7 @@ import {createHash} from 'node:crypto';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {initial,expected,fromNative,circuits,ENTER_A,UNUSED} from '../research/vtech/papers/umc-course/primitives/two-bit.mjs';
-import {OneBarrelNet,compareCrossing,equalBits,roomStart,roomTick,roomCollect,roomTravel,randomOrder} from '../research/vtech/papers/umc-course/engine/one-barrel-net.mjs';
+import {OneBarrelNet,compareCrossing,equalBits,roomStart,roomTick,roomCollect,randomOrder} from '../research/vtech/papers/umc-course/engine/one-barrel-net.mjs';
 import {crossSL} from '../research/vtech/papers/umc-course/engine/sl-network.mjs';
 import {elaborateRoom,nativeEventPath} from '../research/vtech/papers/umc-course/engine/room-topology.mjs';
 
@@ -45,21 +45,43 @@ function exhaustiveRoom() {
  return {startStates:12,nodes,edges,terminalStates:terminals};
 }
 
-function sharedTrial(seed, input, fixed, trace) {
- const rng=randomOrder(seed);let bit=input,stage=0,contacts=0,cost=0;
+// Closed, immutable one-room wiring. Branch outlets are 0/1; Blind is 2.
+// The next entrance is selected by the actual network exit, never an oracle.
+const sharedProfiles=Object.freeze({
+ 'alternate-branch':{wire:[1,1,0],entry:0},
+ 'alternate-blind':{wire:[1,1,0],entry:1},
+ 'branch-only':{wire:[0,0,0],entry:0},
+ 'blind-only':{wire:[1,1,1],entry:1},
+});
+const profileNames=Object.keys(sharedProfiles);
+
+function sharedTrial(input, schedule, trace) {
+ const profile=sharedProfiles[schedule.profile];
+ assert(profile,'Unknown shared-switch profile');
+ const wire=Object.freeze([...profile.wire]), q=Uint8Array.of(input);
+ const native=new OneBarrelNet(wire,q,profile.entry,schedule);
+ let cursor=profile.entry,active=0,idle=0,cost=0;
  const coverage={branch:0,blind:0};
- // Reuse the same retained room, including unfinished helper return.
- // Alternating operations include both entrance modes by construction.
  for(let i=0;i<12;i++){
-  const line=i%2, choose=()=>fixed==='control'?false:fixed==='helper'?true:rng()<.5;
-  coverage[line?'blind':'branch']++;
-  const p=roomTravel(line,bit,stage,choose,e=>{observe(e);trace?.push(e)});
-  assert.equal(p.channel,line?2:bit);assert.equal(p.bit,1-bit);
-  contacts+=p.n;cost+=line?12:2;bit=p.bit;stage=p.stage;
-  assert.equal(contacts+stage,cost);
+  const line=cursor&1,old=q[0];
+  coverage[line?'blind':'branch']++;cost+=line?12:2;
+  const ideal=crossSL(wire,q,cursor);
+  const actual=native.step(e=>{
+   observe(e);trace?.push(e);
+   if(e.idle)idle++;else active++;
+  });
+  compareCrossing(ideal,actual);
+  assert.equal(actual.out,line?2:old);
+  assert.equal(actual.bit,1-old);
+  cursor=ideal.next;
+  assert.equal(native.cursor,cursor);assert(equalBits(q,native.bits));
+  native.balance();assert.equal(active+idle+native.debt,cost);
  }
- assert.equal(bit,input);
- return {calls:12,contacts,debt:stage,coverage};
+ assert.equal(native.calls,12);assert.equal(native.bits[0],input);
+ assert.equal(native.activeContacts,active);assert.equal(native.idleContacts,idle);
+ assert.equal(native.contacts,active+idle);
+ if(schedule.idle==='hold')assert.equal(idle,0);
+ return {calls:12,contacts:active+idle,debt:native.debt,active,idle,coverage};
 }
 
 function circuitTrial(name, value, schedule, changeWire, trace) {
@@ -90,25 +112,34 @@ const names=['shared-switch',...Object.keys(circuits)], rows=[];
 for(const name of names){
  const random=randomOrder(seed), failures=[], coverage={}, stats={calls:0,contacts:0,debt:0};
  let passed=0; const domain=name==='shared-switch'?2:4;
- const run=(input,s,trace)=>name==='shared-switch'?sharedTrial(s.seed,input,s.priority,trace):circuitTrial(name,input,s,undefined,trace);
+ const shared=name==='shared-switch';
+ const run=(input,s,trace)=>shared?sharedTrial(input,s,trace):circuitTrial(name,input,s,undefined,trace);
+ const idleEvidence={};
+ const profiles=shared?profileNames:[undefined];
  // Deterministic corner cases are separate from randomly generated trials.
  let corner=0;
- for(let v=0;v<domain;v++)for(const priority of ['control','helper'])for(const idle of ['hold','drain','random']){
-  run(v,{seed,priority,idle});corner++;
+ for(let v=0;v<domain;v++)for(const priority of ['control','helper'])for(const idle of ['hold','drain','random'])for(const profile of profiles){
+  run(v,{seed,priority,idle,...(shared?{profile}:{})});corner++;
  }
  for(let i=0;i<N;i++){
   const input=Math.floor(random()*domain), s={seed:1+Math.floor(random()*0xfffffffe),priority:'random',idle:idleModes[Math.floor(random()*3)]};
-  const key=input+':'+s.idle;coverage[key]=(coverage[key]??0)+1;
+  if(shared)s.profile=profileNames[Math.floor(random()*profileNames.length)];
+  const key=[input,s.idle,...(shared?[s.profile]:[])].join(':');coverage[key]=(coverage[key]??0)+1;
   try{
    const result=run(input,s);
    for(const k of Object.keys(stats))stats[k]+=result[k];passed++;
+   if(shared){
+    const e=idleEvidence[key]??={trials:0,activeContacts:0,idleContacts:0,positiveIdleTrials:0};
+    e.trials++;e.activeContacts+=result.active;e.idleContacts+=result.idle;
+    if(result.idle>0)e.positiveIdleTrials++;
+   }
   }catch(error){
    const trace=[];
    try{run(input,s,trace)}catch{}
    failures.push({trial:i,input,schedule:s,error:String(error),trace});
   }
  }
- const row={circuit:name,passed,trials:N,deterministicCorners:corner,coverage,...stats,failures};
+ const row={circuit:name,passed,trials:N,deterministicCorners:corner,coverage,...stats,failures,...(shared?{idleEvidence}:{})};
  rows.push(row);console.log(name,passed+'/'+N,'corners',corner,'calls',stats.calls,'executed contacts',stats.contacts,'pending contacts',stats.debt);
 }
 const mutations=[];
@@ -120,7 +151,16 @@ for(const [name,input,modify] of [
  assert.throws(()=>circuitTrial(name,input,{seed,priority:'control',idle:'hold'},modify),/Crossing disagreement: next/);
  mutations.push({circuit:name,input,detected:true});
 }
-const report={schema:'umc-reliability/v1',model:'conditional VTech-Net / UMC-IR; no geometry or physical reliability claim',node:process.version,seed,sourceSHA256:hashes,runnerSHA256:sha256(fileURLToPath(import.meta.url)),exhaustiveRoom:exhaustiveRoom(),mutations,rows};
+// Discriminator for the original harness defect: a known retained-helper
+// workload must actually execute between-call return contacts in non-hold modes.
+const idlePolicyControl=idleModes.map(idle=>{
+ const schedule={seed:7,priority:'control',idle,profile:'alternate-branch'};
+ const r=sharedTrial(0,schedule);
+ assert.equal(r.idle,{hold:0,drain:10,random:8}[idle]);
+ assert.equal(r.active+r.idle+r.debt,84);
+ return {idle,activeContacts:r.active,idleContacts:r.idle,debt:r.debt};
+});
+const report={schema:'umc-reliability/v2',idlePolicyControl,model:'conditional VTech-Net / UMC-IR; no geometry or physical reliability claim',node:process.version,seed,sourceSHA256:hashes,runnerSHA256:sha256(fileURLToPath(import.meta.url)),exhaustiveRoom:exhaustiveRoom(),mutations,rows};
 if(destination)writeFileSync(destination,JSON.stringify(report,null,2)+'\n');
 console.log(JSON.stringify({exhaustiveRoom:report.exhaustiveRoom,mutations}));
 if(rows.some(r=>r.passed!==r.trials))process.exitCode=1;
