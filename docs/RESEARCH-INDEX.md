@@ -38,6 +38,13 @@ stock-kit guarantee.
   discrete-barrel network and fixed interpreter. The direct proof has no
   Minsky-table imports; the fixed-interpreter proof remains separate.
 
+## Independent external computability foundation
+
+- [Carneiro/Mathlib bridge](../carneiro/README.md): Lean 4.24.0's independently
+  defined partial-recursive functions connect to the direct and fixed
+  UMC barrel proofs through the checked binary TM0 and finite-support
+  translations. This optional adapter is outside the core FUN dependency graph.
+
 ## Course and adjacent-layer vertical slices
 
 - `research/vtech/papers/umc-course/README.md`: Universal Marble Computer,

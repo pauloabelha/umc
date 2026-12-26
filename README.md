@@ -20,6 +20,8 @@ that can keep going starts there.
 
 [Minimal FUN universality audit](research/shared-toggle/universality/MINIMAL-AUDIT.md): independent direct compiler, exact terminal-state equivalence, and reproducible isolated Lean check.
 
+[Carneiro / Mathlib independent universality bridge](carneiro/README.md): standard partial-recursive functions to the direct and fixed UMC barrel models; optional package, independent from the FUN proof.
+
 ## One marble, two proofs
 
 **The ideal UMC is Turing universal.** In the first construction, the wiring

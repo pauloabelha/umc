@@ -1,0 +1,304 @@
+Mathlib pinned revision: f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+Current branch: HEAD
+Using cache (Azure) from origin: leanprover-community/mathlib4
+No files to download
+Decompressing 803 file(s)
+Unpacked in 16 ms
+Completed successfully!
+ℹ [2/78] Replayed Relay
+info: ../research/shared-toggle/universality/Relay.lean:185:0: 'MarbleRelay.alternates' does not depend on any axioms
+info: ../research/shared-toggle/universality/Relay.lean:186:0: 'MarbleRelay.check' does not depend on any axioms
+info: ../research/shared-toggle/universality/Relay.lean:187:0: 'MarbleRelay.sound' does not depend on any axioms
+info: ../research/shared-toggle/universality/Relay.lean:188:0: 'MarbleRelay.relay' does not depend on any axioms
+ℹ [3/78] Replayed OneBarrel
+info: ../research/shared-toggle/universality/OneBarrel.lean:350:0: 'MarbleRelay.OneBarrel.direction' does not depend on any axioms
+info: ../research/shared-toggle/universality/OneBarrel.lean:351:0: 'MarbleRelay.OneBarrel.recover' does not depend on any axioms
+info: ../research/shared-toggle/universality/OneBarrel.lean:352:0: 'MarbleRelay.OneBarrel.sound' does not depend on any axioms
+info: ../research/shared-toggle/universality/OneBarrel.lean:353:0: 'MarbleRelay.OneBarrel.check' does not depend on any axioms
+info: ../research/shared-toggle/universality/OneBarrel.lean:354:0: 'MarbleRelay.OneBarrel.meetings' does not depend on any axioms
+info: ../research/shared-toggle/universality/OneBarrel.lean:355:0: 'MarbleRelay.OneBarrel.relay' does not depend on any axioms
+info: ../research/shared-toggle/universality/OneBarrel.lean:356:0: 'MarbleRelay.OneBarrel.reuse_cost' does not depend on any axioms
+ℹ [5/78] Replayed Neighbor
+info: ../research/shared-toggle/fixed-neighbor/Neighbor.lean:127:0: 'FixedNeighbor.embedded_step' depends on axioms: [propext]
+info: ../research/shared-toggle/fixed-neighbor/Neighbor.lean:128:0: 'FixedNeighbor.first_exit_substitution' depends on axioms: [propext, Quot.sound]
+ℹ [7/78] Replayed PassageCore
+info: ../research/shared-toggle/universality/PassageCore.lean:68:0: 'FixedNeighbor.SignedReplay.Passage.project' depends on axioms: [propext]
+ℹ [8/78] Replayed OneBarrelSimulation
+info: ../research/shared-toggle/universality/OneBarrelSimulation.lean:134:0: 'MarbleRelay.OneBarrel.agreement' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/OneBarrelSimulation.lean:135:0: 'MarbleRelay.OneBarrel.lift' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/OneBarrelSimulation.lean:136:0: 'MarbleRelay.OneBarrel.idle_step' does not depend on any axioms
+info: ../research/shared-toggle/universality/OneBarrelSimulation.lean:137:0: 'MarbleRelay.OneBarrel.home_after_two' does not depend on any axioms
+info: ../research/shared-toggle/universality/OneBarrelSimulation.lean:138:0: 'MarbleRelay.OneBarrel.pair_works' does not depend on any axioms
+info: ../research/shared-toggle/universality/OneBarrelSimulation.lean:139:0: 'MarbleRelay.OneBarrel.project' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/OneBarrelSimulation.lean:140:0: 'MarbleRelay.OneBarrel.observe' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/OneBarrelSimulation.lean:141:0: 'MarbleRelay.OneBarrel.live' depends on axioms: [propext, Quot.sound]
+ℹ [9/78] Replayed Flag
+info: ../research/shared-toggle/universality/Flag.lean:89:0: 'Direct.flag_read' does not depend on any axioms
+info: ../research/shared-toggle/universality/Flag.lean:90:0: 'Direct.set_ok' does not depend on any axioms
+info: ../research/shared-toggle/universality/Flag.lean:91:0: 'Direct.ask_ok' does not depend on any axioms
+info: ../research/shared-toggle/universality/Flag.lean:92:0: 'Direct.set_trace' does not depend on any axioms
+info: ../research/shared-toggle/universality/Flag.lean:93:0: 'Direct.ask_trace' does not depend on any axioms
+ℹ [10/78] Replayed Dispatch
+info: ../research/shared-toggle/universality/Dispatch.lean:225:0: 'Direct.call_exact' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Dispatch.lean:226:0: 'Direct.call_bound' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Dispatch.lean:227:0: 'Direct.call' depends on axioms: [propext, Quot.sound]
+ℹ [13/78] Replayed Design
+info: ../research/shared-toggle/universality/Design.lean:124:0: 'Direct.instruction_exact' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Design.lean:125:0: 'Direct.cost' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Design.lean:126:0: 'Direct.transaction' depends on axioms: [propext, Quot.sound]
+ℹ [14/78] Replayed Direct
+info: ../research/shared-toggle/universality/Direct.lean:157:0: 'Direct.terminal_exact' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Direct.lean:158:0: 'Direct.stop' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Direct.lean:159:0: 'Direct.reflect' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Direct.lean:160:0: 'Direct.universal' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Direct.lean:161:0: 'Direct.divergence' depends on axioms: [propext, Quot.sound]
+ℹ [15/78] Replayed OneBarrelDirect
+info: ../research/shared-toggle/universality/OneBarrelDirect.lean:65:0: 'MarbleRelay.OneBarrel.pair_terminal_exact' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/OneBarrelDirect.lean:66:0: 'MarbleRelay.OneBarrel.pair_progress' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/OneBarrelDirect.lean:67:0: 'MarbleRelay.OneBarrel.direct' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/OneBarrelDirect.lean:68:0: 'MarbleRelay.OneBarrel.direct_divergence' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/OneBarrelDirect.lean:69:0: 'MarbleRelay.OneBarrel.pair_direct' depends on axioms: [propext, Quot.sound]
+ℹ [18/78] Replayed Arcs.A00
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A00.lean:5:0: 'arc0' does not depend on any axioms
+ℹ [19/78] Replayed Arcs.A01
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A01.lean:5:0: 'arc1' does not depend on any axioms
+ℹ [20/78] Replayed Arcs.A02
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A02.lean:5:0: 'arc2' does not depend on any axioms
+ℹ [21/78] Replayed Arcs.A03
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A03.lean:5:0: 'arc3' does not depend on any axioms
+ℹ [22/78] Replayed Arcs.A04
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A04.lean:5:0: 'arc4' does not depend on any axioms
+ℹ [23/78] Replayed Arcs.A05
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A05.lean:5:0: 'arc5' does not depend on any axioms
+ℹ [24/78] Replayed Arcs.A06
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A06.lean:5:0: 'arc6' does not depend on any axioms
+ℹ [25/78] Replayed Arcs.A07
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A07.lean:5:0: 'arc7' does not depend on any axioms
+ℹ [26/78] Replayed Arcs.A08
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A08.lean:5:0: 'arc8' does not depend on any axioms
+ℹ [27/78] Replayed Arcs.A09
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A09.lean:5:0: 'arc9' does not depend on any axioms
+ℹ [28/78] Replayed Arcs.A10
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A10.lean:5:0: 'arc10' does not depend on any axioms
+ℹ [29/78] Replayed Arcs.A11
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A11.lean:5:0: 'arc11' does not depend on any axioms
+ℹ [30/78] Replayed Arcs.A12
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A12.lean:5:0: 'arc12' does not depend on any axioms
+ℹ [31/78] Replayed Arcs.A13
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A13.lean:5:0: 'arc13' does not depend on any axioms
+ℹ [32/78] Replayed Arcs.A14
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A14.lean:5:0: 'arc14' does not depend on any axioms
+ℹ [33/78] Replayed Arcs.A15
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A15.lean:5:0: 'arc15' does not depend on any axioms
+ℹ [34/78] Replayed Arcs.A16
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A16.lean:5:0: 'arc16' does not depend on any axioms
+ℹ [35/78] Replayed Arcs.A17
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A17.lean:5:0: 'arc17' does not depend on any axioms
+ℹ [36/78] Replayed Arcs.A18
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A18.lean:5:0: 'arc18' does not depend on any axioms
+ℹ [37/78] Replayed Arcs.A19
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A19.lean:5:0: 'arc19' does not depend on any axioms
+ℹ [38/78] Replayed Arcs.A20
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A20.lean:5:0: 'arc20' does not depend on any axioms
+ℹ [39/78] Replayed Arcs.A21
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A21.lean:5:0: 'arc21' does not depend on any axioms
+ℹ [40/78] Replayed Arcs.A22
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A22.lean:5:0: 'arc22' does not depend on any axioms
+ℹ [41/78] Replayed Arcs.A23
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A23.lean:5:0: 'arc23' does not depend on any axioms
+ℹ [42/78] Replayed Arcs.A24
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A24.lean:5:0: 'arc24' does not depend on any axioms
+ℹ [43/78] Replayed Arcs.A25
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A25.lean:5:0: 'arc25' does not depend on any axioms
+ℹ [44/78] Replayed Arcs.A26
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A26.lean:5:0: 'arc26' does not depend on any axioms
+ℹ [45/78] Replayed Arcs.A27
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A27.lean:5:0: 'arc27' does not depend on any axioms
+ℹ [46/78] Replayed Check
+info: ../research/shared-toggle/minsky-cell-lean/Check.lean:60:0: 'allArcs' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/minsky-cell-lean/Check.lean:88:0: 'cellContract' depends on axioms: [propext, Quot.sound]
+ℹ [47/78] Replayed MinskyNeighbor
+info: ../research/shared-toggle/fixed-neighbor/MinskyNeighbor.lean:35:0: 'FixedNeighbor.minsky_inlet_inside' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/fixed-neighbor/MinskyNeighbor.lean:36:0: 'FixedNeighbor.minsky_cell_frame' depends on axioms: [propext, Quot.sound]
+ℹ [48/78] Replayed Signed
+info: ../research/shared-toggle/fixed-neighbor/Signed.lean:79:0: 'FixedNeighbor.signed_transaction' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/fixed-neighbor/Signed.lean:80:0: 'FixedNeighbor.signed_left_in_bounds' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/fixed-neighbor/Signed.lean:81:0: 'FixedNeighbor.signed_right_in_bounds' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/fixed-neighbor/Signed.lean:82:0: 'FixedNeighbor.signed_left_at_bound' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/fixed-neighbor/Signed.lean:83:0: 'FixedNeighbor.signed_right_at_bound' depends on axioms: [propext, Quot.sound]
+ℹ [49/78] Replayed Replay
+info: ../research/shared-toggle/signed-prefix/Replay.lean:133:0: 'FixedNeighbor.SignedReplay.signed_source_step' depends on axioms: [propext, Quot.sound]
+ℹ [50/78] Replayed Prefix
+info: ../research/shared-toggle/signed-prefix/Prefix.lean:77:0: 'FixedNeighbor.SignedReplay.replay_prefix' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/signed-prefix/Prefix.lean:78:0: 'FixedNeighbor.SignedReplay.replay_to_terminal' depends on axioms: [propext, Quot.sound]
+ℹ [51/78] Replayed Capacity
+info: ../research/shared-toggle/signed-prefix/Capacity.lean:73:0: 'FixedNeighbor.SignedReplay.some_capacity' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/signed-prefix/Capacity.lean:74:0: 'FixedNeighbor.SignedReplay.finite_prefix_with_inscription' depends on axioms: [propext, Quot.sound]
+ℹ [52/78] Replayed Transfer
+info: ../research/shared-toggle/universality/Transfer.lean:118:0: 'FixedNeighbor.SignedReplay.readSymbol_initial' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Transfer.lean:119:0: 'FixedNeighbor.SignedReplay.halt_write' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Transfer.lean:120:0: 'FixedNeighbor.SignedReplay.readTape_after_prefix' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Transfer.lean:121:0: 'FixedNeighbor.SignedReplay.halt_transfer' depends on axioms: [propext, Quot.sound]
+ℹ [53/78] Replayed Reflection
+info: ../research/shared-toggle/universality/Reflection.lean:73:0: 'FixedNeighbor.SignedReplay.reflect_halt' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Reflection.lean:74:0: 'FixedNeighbor.SignedReplay.board_halt_iff' depends on axioms: [propext, Quot.sound]
+ℹ [54/78] Replayed Unbounded
+info: ../research/shared-toggle/universality/Unbounded.lean:212:0: 'FixedNeighbor.SignedReplay.unbounded_transaction' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Unbounded.lean:213:0: 'FixedNeighbor.SignedReplay.unbounded_prefix' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Unbounded.lean:214:0: 'FixedNeighbor.SignedReplay.unbounded_halt' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Unbounded.lean:215:0: 'FixedNeighbor.SignedReplay.unbounded_reflect' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Unbounded.lean:216:0: 'FixedNeighbor.SignedReplay.unbounded_tape' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Unbounded.lean:217:0: 'FixedNeighbor.SignedReplay.source_nonhalting_iff_arbitrarily_long_traces' depends on axioms: [propext, Quot.sound]
+ℹ [57/78] Replayed Book
+info: ../research/shared-toggle/universality/Book.lean:145:0: 'Seven.code_injective' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Book.lean:146:0: 'Seven.locate' depends on axioms: [propext, Quot.sound]
+ℹ [58/78] Replayed Select
+info: ../research/shared-toggle/universality/Select.lean:133:0: 'Seven.select' depends on axioms: [propext, Quot.sound]
+ℹ [59/78] Replayed Copy
+info: ../research/shared-toggle/universality/Copy.lean:211:0: 'Seven.sweep' depends on axioms: [propext]
+info: ../research/shared-toggle/universality/Copy.lean:212:0: 'Seven.copy' depends on axioms: [propext]
+ℹ [60/78] Replayed Sound
+info: ../research/shared-toggle/universality/Sound.lean:232:0: 'Seven.tape_inside' depends on axioms: [propext]
+info: ../research/shared-toggle/universality/Sound.lean:233:0: 'Seven.tape_outside' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Sound.lean:234:0: 'Seven.wordImage_finite' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Sound.lean:235:0: 'Seven.cfg_halt' depends on axioms: [propext]
+info: ../research/shared-toggle/universality/Sound.lean:236:0: 'Seven.Path.sound' depends on axioms: [propext, Quot.sound]
+ℹ [61/78] Replayed Interpret
+info: ../research/shared-toggle/universality/Interpret.lean:102:0: '_private.Interpret.0.Seven.pass_second' depends on axioms: [propext]
+info: ../research/shared-toggle/universality/Interpret.lean:103:0: 'Seven.pair_path' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Interpret.lean:104:0: 'Seven.interpret' depends on axioms: [propext, Quot.sound]
+ℹ [63/78] Replayed Drain
+info: ../research/shared-toggle/universality/Drain.lean:96:0: 'Cocke.drain' depends on axioms: [propext]
+info: ../research/shared-toggle/universality/Drain.lean:97:0: 'Cocke.drain_head' depends on axioms: [propext]
+info: ../research/shared-toggle/universality/Drain.lean:98:0: 'Cocke.drain_shift' depends on axioms: [propext]
+ℹ [64/78] Replayed Decode
+info: ../research/shared-toggle/universality/Decode.lean:109:0: 'Cocke.macro_halt' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Decode.lean:110:0: 'Cocke.decode_payload' depends on axioms: [propext]
+info: ../research/shared-toggle/universality/Decode.lean:111:0: 'Cocke.decode_iff' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Decode.lean:112:0: 'Cocke.payload_stable' depends on axioms: [propext, Quot.sound]
+ℹ [65/78] Replayed Read
+info: ../research/shared-toggle/universality/Read.lean:175:0: 'Seven.recover_ok' depends on axioms: [propext, Quot.sound]
+ℹ [66/78] Replayed CockeMachine
+info: ../research/shared-toggle/universality/CockeMachine.lean:199:0: 'Cocke.macro_step' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/CockeMachine.lean:200:0: 'Cocke.macro_trace' depends on axioms: [propext, Quot.sound]
+ℹ [67/78] Replayed Finish
+info: ../research/shared-toggle/universality/Finish.lean:93:0: 'Seven.finish' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Finish.lean:94:0: 'Seven.run_to_answer' depends on axioms: [propext, Quot.sound]
+ℹ [68/78] Replayed Exact
+info: ../research/shared-toggle/universality/Exact.lean:88:0: 'FixedNeighbor.SignedReplay.exact_tape' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Exact.lean:89:0: 'FixedNeighbor.SignedReplay.stable_tape' depends on axioms: [propext, Quot.sound]
+ℹ [69/78] Replayed Universality
+info: ../research/shared-toggle/universality/Universality.lean:120:0: 'FixedNeighbor.SignedReplay.BoardResult.extend' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Universality.lean:121:0: 'FixedNeighbor.SignedReplay.boards_agree' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Universality.lean:122:0: 'FixedNeighbor.SignedReplay.main_theorem' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Universality.lean:123:0: 'FixedNeighbor.SignedReplay.reuse_encoding' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Universality.lean:124:0: 'FixedNeighbor.SignedReplay.same_interpreter' depends on axioms: [propext, Quot.sound]
+ℹ [70/78] Replayed Origin
+info: ../research/shared-toggle/universality/Origin.lean:110:0: 'Seven.shift_cancel' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Origin.lean:111:0: 'Seven.shift_result' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Origin.lean:112:0: 'Seven.unshift_result' depends on axioms: [propext, Quot.sound]
+ℹ [71/78] Replayed Window
+info: ../research/shared-toggle/universality/Window.lean:62:0: 'Seven.sample_tape' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Window.lean:63:0: 'Seven.board_contains' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Window.lean:64:0: 'Seven.sample_board' depends on axioms: [propext, Quot.sound]
+ℹ [72/78] Replayed ExactMinsky
+info: ../research/shared-toggle/universality/ExactMinsky.lean:128:0: 'Seven.same_inlet' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/ExactMinsky.lean:129:0: 'Seven.reflect_program' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/ExactMinsky.lean:130:0: 'Seven.writes_answer' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/ExactMinsky.lean:131:0: 'Seven.reads_answer' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/ExactMinsky.lean:132:0: 'Seven.output_at' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/ExactMinsky.lean:133:0: 'Seven.table_domain' depends on axioms: [propext, Quot.sound]
+ℹ [73/78] Replayed BinaryTape
+info: ../research/shared-toggle/universality/BinaryTape.lean:245:0: 'Cocke.Ordinary.matches_encode' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/BinaryTape.lean:246:0: 'Cocke.Ordinary.Matches.step' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/BinaryTape.lean:247:0: 'Cocke.Ordinary.trace_iff' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/BinaryTape.lean:248:0: 'Cocke.Ordinary.halt_iff' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/BinaryTape.lean:249:0: 'Cocke.Ordinary.encode_unique' depends on axioms: [propext, Quot.sound]
+ℹ [74/78] Replayed Line
+info: ../research/shared-toggle/universality/Line.lean:88:0: 'Seven.fixed_start' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Line.lean:89:0: 'Seven.simulate' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Line.lean:90:0: 'Seven.reflect' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Line.lean:91:0: 'Seven.halting' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Line.lean:92:0: 'Seven.divergence' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Line.lean:93:0: 'Seven.window' depends on axioms: [propext, Quot.sound]
+ℹ [75/78] Replayed Codes
+info: ../research/shared-toggle/universality/Codes.lean:62:0: 'Seven.code_state' depends on axioms: [propext, Quot.sound]
+ℹ [76/78] Replayed UniversalRead
+info: ../research/shared-toggle/universality/UniversalRead.lean:66:0: 'Seven.readUniversal_ok' depends on axioms: [propext, Quot.sound]
+ℹ [77/78] Replayed Full
+info: ../research/shared-toggle/universality/Full.lean:151:0: 'Seven.canonical' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Full.lean:152:0: 'Seven.universal' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Full.lean:153:0: 'Seven.finite_universal' depends on axioms: [propext, Quot.sound]
+ℹ [78/78] Replayed OneBarrelFixed
+info: ../research/shared-toggle/universality/OneBarrelFixed.lean:67:0: 'MarbleRelay.OneBarrel.board_iff' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/OneBarrelFixed.lean:68:0: 'MarbleRelay.OneBarrel.extend' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/OneBarrelFixed.lean:69:0: 'MarbleRelay.OneBarrel.transfer' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/OneBarrelFixed.lean:70:0: 'MarbleRelay.OneBarrel.universal' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/OneBarrelFixed.lean:71:0: 'MarbleRelay.OneBarrel.finite_universal' depends on axioms: [propext, Quot.sound]
+Build completed successfully (78 jobs).
+Checking Carneiro/BinaryTM0.lean
+e67b1a4048f2a3fe6746e1b787860dcdb5f2f2f7c3207e0f56ba53fd717ce7b1  Carneiro/BinaryTM0.lean
+'Carneiro.respects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carneiro.source_to_ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carneiro.ordinary_to_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Carneiro/Barrel.lean
+2e141929c76cacf9bd86e2b1e45bf8e3b97cc730f3b7723d40d22827a21446d8  Carneiro/Barrel.lean
+'Carneiro.run_iff_reaches' depends on axioms: [propext]
+'Carneiro.eval_iff_run' depends on axioms: [propext, Quot.sound]
+'Carneiro.barrel_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carneiro.barrel_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carneiro.barrel_halts_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carneiro.barrel_progress_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Carneiro/FiniteSupport.lean
+b3cd10564dd1c5f4ed3988f801f6d59433f5b751ea21169880806d667c1390f3  Carneiro/FiniteSupport.lean
+'Carneiro.finite_step' depends on axioms: [propext, Quot.sound]
+'Carneiro.finite_respects' depends on axioms: [propext, Quot.sound]
+'Carneiro.finiteNumbering' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carneiro.supported_barrel_halts_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Carneiro/TM2.lean
+c449fcb9aa8f302fceb971fbf967a68584f7b54743be2b79010d8d9b8c7951b8  Carneiro/TM2.lean
+'Carneiro.TM2Bridge.progress_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carneiro.respects_comp' does not depend on any axioms
+'Carneiro.tm2_bridge_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carneiro.TM2Bridge.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carneiro.TM2Bridge.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carneiro.TM2Bridge.halts_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Carneiro/Partrec.lean
+4acff4aeefa2add5895c404e6598d3ba455e06887d2484aa441d8ae85dff1d0e  Carneiro/Partrec.lean
+'Carneiro.PartrecBridge.progress_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carneiro.partrec_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carneiro.code_bridge_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carneiro.code_init' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carneiro.code_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carneiro.code_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carneiro.code_halts_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carneiro.partrec_bridge_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carneiro.PartrecBridge.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carneiro.PartrecBridge.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carneiro.PartrecBridge.halts_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Carneiro/Fixed.lean
+1f6681a8c746f02f459eae680de73cfa267f82bdbdf7ba4d40e1f184f471b394  Carneiro/Fixed.lean
+'Carneiro.place_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carneiro.ordinary_stops_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carneiro.fixed_halts_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carneiro.fixed_progress_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carneiro.fixed_decode_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carneiro.partrec_fixed_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Carneiro/Witnesses.lean
+d1d4a2609fe1422a965d816416d57294b25023e12b619f18f765629e741ca64f  Carneiro/Witnesses.lean
+'Carneiro.Witnesses.writer_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carneiro.Witnesses.succ_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carneiro.Witnesses.writer_result' depends on axioms: [propext, Quot.sound]
+'Carneiro.Witnesses.writer_native' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carneiro.Witnesses.writer_no_wrong_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carneiro.Witnesses.loop_never_halts' depends on axioms: [propext, Quot.sound]
+'Carneiro.Witnesses.loop_native' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carneiro.Witnesses.succ_partrec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carneiro.Witnesses.succ_native' depends on axioms: [propext, Classical.choice, Quot.sound]
+CARNEIRO AUDIT PASS: 186 checked definitions/theorems, 101 theorems; standard axioms only
+DEPENDENCY PASS: Carneiro.partrec_universal (19 required constants)
+DEPENDENCY PASS: Carneiro.PartrecBridge.sound (4 required constants)
+DEPENDENCY PASS: Carneiro.PartrecBridge.complete (4 required constants)
+DEPENDENCY PASS: Carneiro.Witnesses.succ_native (4 required constants)
+DEPENDENCY PASS: Carneiro.partrec_fixed_universal (9 required constants)
+DEPENDENCY PASS: Carneiro.fixed_decode_iff (5 required constants)
