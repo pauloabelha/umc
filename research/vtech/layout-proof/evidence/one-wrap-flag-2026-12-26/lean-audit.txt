@@ -1,0 +1,3 @@
+'OneFlag.exact' depends on axioms: [propext, Quot.sound]
+'OneFlag.underflow_not_guarded' depends on axioms: [propext]
+'OneFlag.becoming_zero_is_normal' depends on axioms: [propext]

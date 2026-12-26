@@ -160,3 +160,13 @@ with distinguishable positive and negative wrap outputs. The known four-switch
 paired register supplies that stronger interface. This lower-bound search is
 not yet a kernel proof; no stock assembly, capacity-safe DECJZ, or new physical
 qualification is implied.
+
+The [one-wrap-flag experiment](../research/vtech/layout-proof/evidence/one-wrap-flag-2026-12-26/README.md)
+fills the middle rung: three ideal switches implement modular INC/DEC
+with an old-zero underflow report. The literal construction has three
+kernel-checked Lean theorems and 12,240 native/ideal replays. Exhaustive
+fixed-wire search excludes one- and two-switch witnesses for that interface.
+It separately excludes true guarded DECJZ on up to three switches; the
+four-switch two-report modular upper bound is not a guarded DECJZ upper
+bound. All lower bounds are computational, not yet Lean-certified;
+the physical qualifications are unchanged.
