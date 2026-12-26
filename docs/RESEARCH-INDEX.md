@@ -152,3 +152,11 @@ cover source-domain admission, actual native write and divergence,
 failed wire/terminal examples, and independent CPU boundary decoding.
 The 187 standalone mechanical theorems remain conditional, including the
 explicit failed receiver envelopes; no gate or stock claim has changed.
+
+## Reproducible reliability campaigns
+
+- [UMC Reliability Lab](../reliability/README.md): systematic single-room
+  state exploration and seeded differential circuit tests. Initial campaign:
+  50,000 conditional VTech-Net trials, separate from physical qualification.
+  [Protocol](../reliability/PROTOCOL.md) specifies future mechanics and hardware
+  evidence, including exact failure confidence bounds and non-vacuous success.
