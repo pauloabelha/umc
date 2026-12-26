@@ -1,5 +1,5 @@
 c87ddc17a206536f859e09e0dcc880a7a1552b5e7068f2bdf81daf386c413d27  ./PortContract.lean
-469288747502bec47fef8ecbdfd9444da0c4d6937456efdcc2496e4e528cef03  ./README.md
+a52c40d9c68a0cb775618c8fa5bf5ff2be8872b21d45ba2118146b93b64a0be8  ./README.md
 50e7b107096d712f6b0863dfaf133bf5224ca5769c8344ff9166bf6d3b49fcd1  ./RailEnvelope.lean
 89f031268a5cb1e1cc598933c9f82d63466027c297021776209def2efd48a948  ./ballistic-transfer/BallisticTransfer.lean
 450f62e7def04b7f5300c9a82668369276b0e604d0f6b549f4a6940627701c8a  ./ballistic-transfer/PROTOCOL.md
@@ -127,8 +127,8 @@ c07f8b78d56f13929414a19797c9f2f815e5c873b7e3f9c5b3ca82eb8cf10005  ./lift-phase/s
 064468376b6c2cbe56ac33c89c42be589ad2e94d8c8e2e689e914a73ede44b34  ./outlet-flight/lean-audit.txt
 9b5997a3f23c743549fa8e18dfd5858e183e273d20c698e1505d94cd681e523f  ./outlet-flight/summary.json
 62e7bb7d61146396a8bb680f0449bd605ebb2b08011ce498ab2363bf1c0ed3e4  ./outlet-flight/verify.py
-31fe393a4ca9afae92050eeae2a4790346d3b7a4a989ea27af70d8b7797617a6  ./proof-index-audit.txt
-c746479b540b7b60bfe757821366c84ac36591aefe718358261539be89c1c93e  ./proof-index.json
+6030221b33e279c95e836d1bdff94c000a8fe95197a0ce90b8f9ef44433fc200  ./proof-index-audit.txt
+0ce0d358dd1a782a78a3c618833078b74e2234cfea6c9abd3c0fd6e11c60801b  ./proof-index.json
 84852d8b39a629ad67f29fead5421cf53c9124143cab9e9468108b70fa187801  ./rail-audit.txt
 55c3f336817d106ec61018ac00b51b220fb88d88878203ec8f1dd36c6628bfac  ./ramp-lip/LipEnvelope.lean
 18e462d41836f140ba61f281ba109808468930e89857075e5ca82c5d31402cc8  ./ramp-lip/PROTOCOL.md
@@ -163,6 +163,12 @@ bdfad3df2928c58a081bade3c2c94c9172663853b94ae9c5ae27dd65588b22f7  ./receiver-sea
 bb3be21374643b558440f136d858b69a90f03ba99d202710497c1c33f7523808  ./receiver-seam/lean-audit.txt
 40b10f8a8d5b7f02886f3903f32b3e79c88ef7455916a58813f7e56d38eee209  ./receiver-seam/rail-no-return-audit.txt
 e02f267b16b25bd566c131e3ec5eab4981f3049cab242422e8d1610e86bd4540  ./receiver-seam/rail-summary.json
+5c9a34835bb5dbac6e26a59e3061f8fd3e02d80b2acd5067d70b88774821851c  ./receiver-seam/rolling-budget/README.md
+a668860d89a9ec12d26cd0bec6836622e32edca280d221189e9b741e46e969f3  ./receiver-seam/rolling-budget/RollingBudget.lean
+dd1b3272ebf62846c586212b9aab94bbc9bbd61f82531e44fec4520b3692dc2b  ./receiver-seam/rolling-budget/SHA256SUMS
+bad817e7b5d75c22c033fb61bc4360d5c245d0c0933e5139a84d142adf800593  ./receiver-seam/rolling-budget/lean-audit.txt
+0188529a471ebe99fcd0c899c3deb354848ffce255a2e99094ed75c5697eb7c9  ./receiver-seam/rolling-budget/summary.json
+5647583acc33f08ff73ce51f7af693008de41e75daba013bd972347f65cf38de  ./receiver-seam/rolling-budget/verify.py
 e73c240c85cc5ea7555e8474c340d6ba1efd0f0aa37573dcd6265d9cddc3df96  ./receiver-seam/run.log
 982e40ffec46e405aa7ac46d0ddac7d05b440b180d8b795b3c8a6fb863b7c5b1  ./receiver-seam/seam-receipt.json.gz
 c8923d465fad9ebe32ff2550036584b2d647906139d8889133f69d7fe936baa3  ./receiver-seam/seam.mjs
@@ -220,4 +226,4 @@ af5c252326a9f3c845f5ba719e48a01c4000d5c1f59699e573e238cc2ca40098  ./timestep-sen
 9b8dc2f5ce015e1589a534cb6bbdb64a576dd59043045858d09c43a3be44089a  ./timestep-sensitivity/sensitivity.mjs
 f1e0974ad1df0eefb505734586602cee30c5de6f520473f77bf5d4010a272da7  ./timestep-sensitivity/summary.json
 01025b64cf753630d1b624bce8ae5745e7b1f71246187774ed7e650daed1137a  ./timestep-sensitivity/verify.py
-966e4181dfca19b2451c3ba19bca2d555a47ca44a5ef7b8271ed0c9ba0e4db23  ./verify_proofs.py
+d372ce771729c4053180de67a4622b07cab257c8523d73605ab461b72e7daefd  ./verify_proofs.py

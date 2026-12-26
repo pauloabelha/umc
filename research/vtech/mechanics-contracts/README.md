@@ -257,5 +257,7 @@ arrangement at the same count. An independently tested general sorted
 assignment shortcut uses the pair exchange identity; full general
 rearrangement is not mechanized. The official M-18 build illustration
 does not certify stable seats or dimensions. The separate conditional
-index now contains 177 named theorems in 20 modules. Real measurement,
+index now contains 187 named theorems in 21 modules. Real measurement,
 impact, discharge, admission and rearm remain open.
+
+[Rolling-momentum ledger](receiver-seam/rolling-budget/README.md): exact bottom impulse cancellation and off-axis residual bound; held-out nominal envelope failures retained, physical contract open.

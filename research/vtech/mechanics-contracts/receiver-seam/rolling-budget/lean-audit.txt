@@ -1,0 +1,10 @@
+'UMC.Mechanics.RollingBudget.ledger_delta' depends on axioms: [propext, Quot.sound]
+'UMC.Mechanics.RollingBudget.bottom_invariant' depends on axioms: [propext, Quot.sound]
+'UMC.Mechanics.RollingBudget.contact_cost' depends on axioms: [propext, Quot.sound]
+'UMC.Mechanics.RollingBudget.rectangle_cost' depends on axioms: [propext, Quot.sound]
+'UMC.Mechanics.RollingBudget.run_lower' depends on axioms: [propext, Quot.sound]
+'UMC.Mechanics.RollingBudget.speed_slip_identity' depends on axioms: [propext, Quot.sound]
+'UMC.Mechanics.RollingBudget.positive_translation' depends on axioms: [propext, Quot.sound]
+'UMC.Mechanics.RollingBudget.positive_prefix' depends on axioms: [propext, Quot.sound]
+'UMC.Mechanics.RollingBudget.spin_counterexample' does not depend on any axioms
+'UMC.Mechanics.RollingBudget.cheek_counterexample' does not depend on any axioms

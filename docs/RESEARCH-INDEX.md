@@ -105,7 +105,7 @@ four GPU schema tests and exact named-program artifact replays pass.
 The runtime candidate and combined proof build consumed matching pinned
 source blobs. The integration snapshot had 155 standalone mechanical lemmas. The
 [current mechanical index](../research/vtech/mechanics-contracts/proof-index.json)
-now independently audits 177 named theorems across 20 modules; the
+now independently audits 187 named theorems across 21 modules; the
 [connected receiver seam](../research/vtech/mechanics-contracts/receiver-seam/README.md)
 records 20 nominal traversals and the earlier separation-corridor result.
 
@@ -122,3 +122,8 @@ refines the threshold premise when positions affect moment. Same count may
 produce different release outcomes. Exact two-seat interval iff and swap
 identity are checked; general assignment argument tested; stock seats and
 actual dynamics are not qualified.
+
+The [receiver rolling-momentum ledger](../research/vtech/mechanics-contracts/receiver-seam/rolling-budget/README.md)
+proves conditional point-impulse cancellation and bounds off-axis effects.
+Whole-run holdout failures are retained; neither stock qualification nor
+a prospective uniform error law follows.

@@ -18,4 +18,5 @@ receiver-seam/RailNoReturn.lean: 5 named theorems, audit agrees
 receiver-seam/impulse-budget/MomentumBudget.lean: 5 named theorems, audit agrees
 barrel-threshold/ThresholdRendezvous.lean: 13 named theorems, audit agrees
 barrel-threshold/seat-torque/SeatTorque.lean: 9 named theorems, audit agrees
-TOTAL 177 named theorems in 20 modules; axioms ['Classical.choice', 'Quot.sound', 'propext']
+receiver-seam/rolling-budget/RollingBudget.lean: 10 named theorems, audit agrees
+TOTAL 187 named theorems in 21 modules; axioms ['Classical.choice', 'Quot.sound', 'propext']
