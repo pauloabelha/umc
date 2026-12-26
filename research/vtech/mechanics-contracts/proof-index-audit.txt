@@ -19,4 +19,5 @@ receiver-seam/impulse-budget/MomentumBudget.lean: 5 named theorems, audit agrees
 barrel-threshold/ThresholdRendezvous.lean: 13 named theorems, audit agrees
 barrel-threshold/seat-torque/SeatTorque.lean: 9 named theorems, audit agrees
 receiver-seam/rolling-budget/RollingBudget.lean: 10 named theorems, audit agrees
-TOTAL 187 named theorems in 21 modules; axioms ['Classical.choice', 'Quot.sound', 'propext']
+event-time/EventTime.lean: 7 named theorems, audit agrees
+TOTAL 194 named theorems in 22 modules; axioms ['Classical.choice', 'Quot.sound', 'propext']

@@ -1,0 +1,27 @@
+{
+  "pair_cases": 675,
+  "chain_cases": 91125,
+  "rocker_source_sha256": "853f630c73bb69d908d312a66b905a9ab99ac0ac0e57f39b3a71adc72f1c84ed",
+  "readiness_source_sha256": "80dbef6bc6ff4699a77a606a40c949a4dfe6b9255edfa8f2d06116972c38cabc",
+  "rocker_exit_prefixes": 72,
+  "rocker_ready_observed": 0,
+  "order_classifications": {
+    "board_only": 5,
+    "both_possible": 6,
+    "departure_only": 61,
+    "robust_board_first": 2,
+    "robust_departure_first": 59
+  },
+  "hypothetical_arrival_guard_1_tick": {
+    "17:impossible": 92,
+    "17:possible_only": 8,
+    "18:impossible": 75,
+    "18:possible_only": 17,
+    "18:robust": 8,
+    "23:possible_only": 2,
+    "23:robust": 98,
+    "24:robust": 100
+  },
+  "actual_next_arrivals": 0,
+  "physical_trials": 0
+}

@@ -261,3 +261,10 @@ index now contains 187 named theorems in 21 modules. Real measurement,
 impact, discharge, admission and rearm remain open.
 
 [Rolling-momentum ledger](receiver-seam/rolling-budget/README.md): exact bottom impulse cancellation and off-axis residual bound; held-out nominal envelope failures retained, physical contract open.
+
+[Interval timestamps](event-time/README.md): seven conditional Lean
+theorems distinguish certified, possible and impossible event ordering.
+Earliest feasible timestamps give a complete linear-time check for a
+prescribed chain; pairwise feasibility can fail globally. Frozen
+diagnostic replay preserves ambiguity in six same-tick encounter
+histories and never invents readiness, the next arrival or stock trials.

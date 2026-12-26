@@ -1,0 +1,7 @@
+'UMC.Mechanics.EventTime.lo_mem' does not depend on any axioms
+'UMC.Mechanics.EventTime.hi_mem' does not depend on any axioms
+'UMC.Mechanics.EventTime.robust_iff' depends on axioms: [propext, Quot.sound]
+'UMC.Mechanics.EventTime.possible_iff' depends on axioms: [propext, Quot.sound]
+'UMC.Mechanics.EventTime.feasible_weaken' depends on axioms: [propext, Quot.sound]
+'UMC.Mechanics.EventTime.check_iff' depends on axioms: [propext, Quot.sound]
+'UMC.Mechanics.EventTime.local_not_global' does not depend on any axioms

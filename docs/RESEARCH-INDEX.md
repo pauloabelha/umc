@@ -105,7 +105,7 @@ four GPU schema tests and exact named-program artifact replays pass.
 The runtime candidate and combined proof build consumed matching pinned
 source blobs. The integration snapshot had 155 standalone mechanical lemmas. The
 [current mechanical index](../research/vtech/mechanics-contracts/proof-index.json)
-now independently audits 187 named theorems across 21 modules; the
+now independently audits 194 named theorems across 22 modules; the
 [connected receiver seam](../research/vtech/mechanics-contracts/receiver-seam/README.md)
 records 20 nominal traversals and the earlier separation-corridor result.
 
@@ -136,5 +136,10 @@ Gate 1A snapshot remain present. The [statement review](../research/verified-sta
 separates kernel checking from semantic non-vacuity. New named witnesses
 cover source-domain admission, actual native write and divergence,
 failed wire/terminal examples, and independent CPU boundary decoding.
-The 187 standalone mechanical theorems remain conditional, including the
+The 194 standalone mechanical theorems remain conditional, including the
 explicit failed receiver envelopes; no gate or stock claim has changed.
+
+The [event-time monitor](../research/vtech/mechanics-contracts/event-time/README.md)
+adds exact robust/possible interval-order tests and a complete linear-time
+finite-chain feasibility check. Existing sampled event histories retain
+unresolved order and readiness; no new physics or hardware is claimed.
