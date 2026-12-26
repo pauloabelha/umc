@@ -143,3 +143,5 @@ The [event-time monitor](../research/vtech/mechanics-contracts/event-time/README
 adds exact robust/possible interval-order tests and a complete linear-time
 finite-chain feasibility check. Existing sampled event histories retain
 unresolved order and readiness; no new physics or hardware is claimed.
+
+The [local room single-seam result](../research/vtech/layout-proof/evidence/local-room-single-seam-2026-12-26/README.md) proves exactly two possible single powered links in the 20-edge local height-only relaxation, each with a sharp eight-level gain. No stock routing or dynamics follows; prioritize pre-barrel if actual parts support it.

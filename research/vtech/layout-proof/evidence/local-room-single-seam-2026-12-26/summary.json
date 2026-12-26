@@ -1,0 +1,238 @@
+{
+  "scope": "strict integer node heights only; not physical routing or stock fit",
+  "sourceSHA256": "dddc0427a3075891019e4657d8a8b3c52d62ac5dbc18d5ad2d22ce36a288e673",
+  "links": [
+    {
+      "id": 0,
+      "from": "L.out",
+      "to": "merge0.left",
+      "a": "L",
+      "b": "merge0"
+    },
+    {
+      "id": 1,
+      "from": "C.return",
+      "to": "merge0.right",
+      "a": "C",
+      "b": "merge0"
+    },
+    {
+      "id": 2,
+      "from": "H.return",
+      "to": "merge1.left",
+      "a": "H",
+      "b": "merge1"
+    },
+    {
+      "id": 3,
+      "from": "S0.helper",
+      "to": "merge1.right",
+      "a": "S0",
+      "b": "merge1"
+    },
+    {
+      "id": 4,
+      "from": "merge0.out",
+      "to": "merge2.left",
+      "a": "merge0",
+      "b": "merge2"
+    },
+    {
+      "id": 5,
+      "from": "merge1.out",
+      "to": "merge2.right",
+      "a": "merge1",
+      "b": "merge2"
+    },
+    {
+      "id": 6,
+      "from": "merge2.out",
+      "to": "merge3.left",
+      "a": "merge2",
+      "b": "merge3"
+    },
+    {
+      "id": 7,
+      "from": "S1.helper",
+      "to": "merge3.right",
+      "a": "S1",
+      "b": "merge3"
+    },
+    {
+      "id": 8,
+      "from": "merge3.out",
+      "to": "B.in",
+      "a": "merge3",
+      "b": "B"
+    },
+    {
+      "id": 9,
+      "from": "S.out",
+      "to": "merge4.left",
+      "a": "S",
+      "b": "merge4"
+    },
+    {
+      "id": 10,
+      "from": "H.data",
+      "to": "merge4.right",
+      "a": "H",
+      "b": "merge4"
+    },
+    {
+      "id": 11,
+      "from": "merge4.out",
+      "to": "D.in",
+      "a": "merge4",
+      "b": "D"
+    },
+    {
+      "id": 12,
+      "from": "B.out",
+      "to": "X.in",
+      "a": "B",
+      "b": "X"
+    },
+    {
+      "id": 13,
+      "from": "X.control",
+      "to": "C.in",
+      "a": "X",
+      "b": "C"
+    },
+    {
+      "id": 14,
+      "from": "X.helper",
+      "to": "H.in",
+      "a": "X",
+      "b": "H"
+    },
+    {
+      "id": 15,
+      "from": "C.exit",
+      "to": "Lexit.in",
+      "a": "C",
+      "b": "Lexit"
+    },
+    {
+      "id": 16,
+      "from": "D.left",
+      "to": "S0.in",
+      "a": "D",
+      "b": "S0"
+    },
+    {
+      "id": 17,
+      "from": "D.right",
+      "to": "S1.in",
+      "a": "D",
+      "b": "S1"
+    },
+    {
+      "id": 18,
+      "from": "S0.control",
+      "to": "0.in",
+      "a": "S0",
+      "b": "0"
+    },
+    {
+      "id": 19,
+      "from": "S1.control",
+      "to": "1.in",
+      "a": "S1",
+      "b": "1"
+    }
+  ],
+  "nodes": [
+    "B",
+    "X",
+    "C",
+    "H",
+    "D",
+    "S0",
+    "S1",
+    "L",
+    "S",
+    "0",
+    "1",
+    "Lexit",
+    "merge0",
+    "merge1",
+    "merge2",
+    "merge3",
+    "merge4"
+  ],
+  "accepted": [
+    {
+      "id": 8,
+      "from": "merge3.out",
+      "to": "B.in",
+      "heights": {
+        "0": 0,
+        "1": 0,
+        "B": 8,
+        "X": 7,
+        "C": 3,
+        "H": 6,
+        "D": 4,
+        "S0": 3,
+        "S1": 1,
+        "L": 3,
+        "S": 6,
+        "Lexit": 0,
+        "merge0": 2,
+        "merge1": 2,
+        "merge2": 1,
+        "merge3": 0,
+        "merge4": 5
+      },
+      "minimumPoweredGain": 8
+    },
+    {
+      "id": 12,
+      "from": "B.out",
+      "to": "X.in",
+      "heights": {
+        "0": 0,
+        "1": 0,
+        "B": 0,
+        "X": 8,
+        "C": 4,
+        "H": 7,
+        "D": 5,
+        "S0": 4,
+        "S1": 2,
+        "L": 4,
+        "S": 7,
+        "Lexit": 0,
+        "merge0": 3,
+        "merge1": 3,
+        "merge2": 2,
+        "merge3": 1,
+        "merge4": 6
+      },
+      "minimumPoweredGain": 8
+    }
+  ],
+  "rejected": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "zeroPoweredFeasible": false
+}

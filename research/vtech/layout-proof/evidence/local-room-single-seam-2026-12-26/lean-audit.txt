@@ -1,0 +1,11 @@
+'UMC.RoomSingleSeam.control_cycle' depends on axioms: [propext, Quot.sound]
+'UMC.RoomSingleSeam.helper_cycle' depends on axioms: [propext, Quot.sound]
+'UMC.RoomSingleSeam.no_all_passive' depends on axioms: [propext, Quot.sound]
+'UMC.RoomSingleSeam.seam_necessary' depends on axioms: [propext, Quot.sound]
+'UMC.RoomSingleSeam.before_works' depends on axioms: [propext]
+'UMC.RoomSingleSeam.after_works' depends on axioms: [propext]
+'UMC.RoomSingleSeam.seam_iff' depends on axioms: [propext, Quot.sound]
+'UMC.RoomSingleSeam.before_gain' depends on axioms: [propext, Quot.sound]
+'UMC.RoomSingleSeam.after_gain' depends on axioms: [propext, Quot.sound]
+'UMC.RoomSingleSeam.before_sharp' does not depend on any axioms
+'UMC.RoomSingleSeam.after_sharp' does not depend on any axioms

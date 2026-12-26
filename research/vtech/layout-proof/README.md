@@ -64,3 +64,11 @@ The checked standard axiom footprint is in reused-lean-receipt.txt.
 ## Height-potential transformations and compact gain
 
 [Two- and three-bit adder height morphisms](evidence/height-morphisms-2026-12-25/README.md): zero-slack depth transformations, optimal installed gain and anchor span, source-bound replay and a compositional max-plus law. Model only; no fitted stock claim.
+
+### Local shared-switch room: one powered seam, not twenty (height-only)
+[Exact local graph reduction](evidence/local-room-single-seam-2026-12-26/README.md):
+two cycles intersect at just links 8 and 12. Either single powered seam
+suffices, and a strict integer downhill return chain forces eight
+abstract levels of gain. Eleven named Lean theorems and independent
+20-cut replay; physical placements, stock lifts, capacity and fits
+remain open.
