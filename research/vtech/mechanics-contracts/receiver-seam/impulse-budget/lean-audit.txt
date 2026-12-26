@@ -1,0 +1,5 @@
+'UMC.Mechanics.MomentumBudget.with_residual' depends on axioms: [propext, Quot.sound]
+'UMC.Mechanics.MomentumBudget.run_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UMC.Mechanics.MomentumBudget.positive_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UMC.Mechanics.MomentumBudget.positive_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UMC.Mechanics.MomentumBudget.missing_residual_counterexample' does not depend on any axioms

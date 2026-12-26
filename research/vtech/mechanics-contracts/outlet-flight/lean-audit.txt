@@ -1,0 +1,8 @@
+'UMC.Mechanics.OutletFlight.floor_margin_arithmetic' does not depend on any axioms
+'UMC.Mechanics.OutletFlight.wall_bounds_arithmetic' does not depend on any axioms
+'UMC.Mechanics.OutletFlight.first_exit_not_fixture_clear' does not depend on any axioms
+'UMC.Mechanics.OutletFlight.left_free_segment' depends on axioms: [propext, Quot.sound]
+'UMC.Mechanics.OutletFlight.right_free_segment' depends on axioms: [propext, Quot.sound]
+'UMC.Mechanics.OutletFlight.left_ballistic' depends on axioms: [propext, Quot.sound]
+'UMC.Mechanics.OutletFlight.right_ballistic' depends on axioms: [propext, Quot.sound]
+'UMC.Mechanics.OutletFlight.separation_not_receiver_admission' does not depend on any axioms

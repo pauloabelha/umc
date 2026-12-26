@@ -1,0 +1,31 @@
+{
+  "scope": "ideal isolated Coulomb edge; release is not rocker impact or logical exit",
+  "normal_lower_if_cos_0.9_mm_s2": "981/140",
+  "contradiction_u_if_cos_0.8_mm_s2": "486140627/55500",
+  "v_squared_over_r_if_separated_cos_0.8_mm_s2": "7848",
+  "lowest_sphere_bottom_mm": "68809503/1303850",
+  "post_lip_time_s": [
+    "19511/1570000",
+    "1443/50600"
+  ],
+  "separation_center_y_mm": [
+    "41536811/651925",
+    "52955551/814900"
+  ],
+  "separation_center_z_mm": [
+    "3645298191/52154000",
+    "29260367/407450"
+  ],
+  "downward_velocity_magnitude_mm_s": [
+    "6351/50",
+    "942/5"
+  ],
+  "forward_velocity_mm_s": [
+    "1168/5",
+    "1413/5"
+  ],
+  "spin_rad_s": [
+    "2530/111",
+    "3140/109"
+  ]
+}

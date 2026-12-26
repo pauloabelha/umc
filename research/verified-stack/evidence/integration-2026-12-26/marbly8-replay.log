@@ -1,0 +1,15 @@
+PASS 2880 opcode × PC × edge/random states, same graph, full canonical retained image
+PASS 32 final-slot cases, 27 explicit capacity FAULT; malformed ROM/register input rejected
+PASS Fibonacci + STORE/clear/LOAD, 57 instructions, 133420 visits
+PASS actual native schedule 1 57 checkpoints 133420 visits
+PASS actual native schedule 2 57 checkpoints 133420 visits
+PASS actual native schedule 3 57 checkpoints 133420 visits
+PASS actual native schedule 4 57 checkpoints 133420 visits
+PASS actual native schedule 5 57 checkpoints 133420 visits
+PASS actual native schedule 6 57 checkpoints 133420 visits
+PASS actual native schedule 7 57 checkpoints 133420 visits
+PASS actual native schedule 8 57 checkpoints 133420 visits
+PASS actual native schedule 9 57 checkpoints 133420 visits
+PASS actual native schedule 10 57 checkpoints 133420 visits
+PASS 32 randomized native instruction microscope checks across all ISA operations: 116508 actual leaf visits
+{"sites":37568,"checked":2969,"visits":7813872,"nativeVisits":1334200,"nativeContacts":9443676,"nativeCharged":9339400,"sd":187835,"ed":83559,"zoomVisits":116508,"scope":"conditional VTech-Net, not stock geometry"}

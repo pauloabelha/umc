@@ -1,0 +1,4 @@
+'MarbleRelay.OneBarrel.Decjz.scan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarbleRelay.OneBarrel.Decjz.restore' depends on axioms: [propext, Quot.sound]
+'MarbleRelay.OneBarrel.Decjz.decjz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarbleRelay.OneBarrel.Decjz.barrel_decjz' depends on axioms: [propext, Classical.choice, Quot.sound]

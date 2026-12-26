@@ -1,0 +1,3712 @@
+{
+  "groups": [
+    {
+      "delay": 48,
+      "ms": 50,
+      "passed": 0,
+      "failed": 0,
+      "rejected": 6,
+      "firstExitedAtSecondRelease": 0
+    },
+    {
+      "delay": 96,
+      "ms": 100,
+      "passed": 0,
+      "failed": 0,
+      "rejected": 6,
+      "firstExitedAtSecondRelease": 0
+    },
+    {
+      "delay": 144,
+      "ms": 150,
+      "passed": 0,
+      "failed": 0,
+      "rejected": 6,
+      "firstExitedAtSecondRelease": 0
+    },
+    {
+      "delay": 192,
+      "ms": 200,
+      "passed": 0,
+      "failed": 0,
+      "rejected": 6,
+      "firstExitedAtSecondRelease": 0
+    },
+    {
+      "delay": 240,
+      "ms": 250,
+      "passed": 0,
+      "failed": 0,
+      "rejected": 6,
+      "firstExitedAtSecondRelease": 0
+    },
+    {
+      "delay": 288,
+      "ms": 300,
+      "passed": 6,
+      "failed": 0,
+      "rejected": 0,
+      "firstExitedAtSecondRelease": 0
+    },
+    {
+      "delay": 384,
+      "ms": 400,
+      "passed": 6,
+      "failed": 0,
+      "rejected": 0,
+      "firstExitedAtSecondRelease": 0
+    },
+    {
+      "delay": 480,
+      "ms": 500,
+      "passed": 6,
+      "failed": 0,
+      "rejected": 0,
+      "firstExitedAtSecondRelease": 0
+    },
+    {
+      "delay": 576,
+      "ms": 600,
+      "passed": 6,
+      "failed": 0,
+      "rejected": 0,
+      "firstExitedAtSecondRelease": 0
+    },
+    {
+      "delay": 672,
+      "ms": 700,
+      "passed": 6,
+      "failed": 0,
+      "rejected": 0,
+      "firstExitedAtSecondRelease": 0
+    },
+    {
+      "delay": 768,
+      "ms": 800,
+      "passed": 6,
+      "failed": 0,
+      "rejected": 0,
+      "firstExitedAtSecondRelease": 6
+    }
+  ],
+  "rows": [
+    {
+      "delay": 48,
+      "offset": 0,
+      "init": "left",
+      "admitted": false,
+      "events": {
+        "a": null,
+        "b": null
+      },
+      "minimumSeparation": null,
+      "pass": false,
+      "targets": [
+        "left",
+        "right"
+      ],
+      "start": {
+        "angle": -0.3999999892453308,
+        "omega": 0
+      },
+      "release": {
+        "distance": 0.002462613002686162,
+        "firstPosition": [
+          0.09000000357627869,
+          0.07059824466705322,
+          0.005544090177863836
+        ],
+        "hinge": {
+          "angle": -0.3999999892453308,
+          "omega": 1.1640319264039086e-10
+        },
+        "firstEvent": null,
+        "clearance": -0.09000000357627869
+      },
+      "reason": "overlapping insertion",
+      "end": {
+        "angle": -0.3999999892453308,
+        "omega": 1.1640319264039086e-10
+      },
+      "lastStable": 48
+    },
+    {
+      "delay": 48,
+      "offset": 0,
+      "init": "right",
+      "admitted": false,
+      "events": {
+        "a": null,
+        "b": null
+      },
+      "minimumSeparation": null,
+      "pass": false,
+      "targets": [
+        "right",
+        "left"
+      ],
+      "start": {
+        "angle": 0.3999999892453308,
+        "omega": 0
+      },
+      "release": {
+        "distance": 0.002462613002686162,
+        "firstPosition": [
+          0.09000000357627869,
+          0.07059824466705322,
+          0.005544090177863836
+        ],
+        "hinge": {
+          "angle": 0.3999999892453308,
+          "omega": 1.1640319264039078e-10
+        },
+        "firstEvent": null,
+        "clearance": -0.0899999964237213
+      },
+      "reason": "overlapping insertion",
+      "end": {
+        "angle": 0.3999999892453308,
+        "omega": 1.1640319264039078e-10
+      },
+      "lastStable": 48
+    },
+    {
+      "delay": 48,
+      "offset": -0.002,
+      "init": "left",
+      "admitted": false,
+      "events": {
+        "a": null,
+        "b": null
+      },
+      "minimumSeparation": null,
+      "pass": false,
+      "targets": [
+        "left",
+        "right"
+      ],
+      "start": {
+        "angle": -0.3999999892453308,
+        "omega": 0
+      },
+      "release": {
+        "distance": 0.0024626130026836114,
+        "firstPosition": [
+          0.08799999952316284,
+          0.07059824466705322,
+          0.005544090177863836
+        ],
+        "hinge": {
+          "angle": -0.3999999892453308,
+          "omega": 1.1640319264039086e-10
+        },
+        "firstEvent": null,
+        "clearance": -0.08799999952316284
+      },
+      "reason": "overlapping insertion",
+      "end": {
+        "angle": -0.3999999892453308,
+        "omega": 1.1640319264039086e-10
+      },
+      "lastStable": 48
+    },
+    {
+      "delay": 48,
+      "offset": -0.002,
+      "init": "right",
+      "admitted": false,
+      "events": {
+        "a": null,
+        "b": null
+      },
+      "minimumSeparation": null,
+      "pass": false,
+      "targets": [
+        "right",
+        "left"
+      ],
+      "start": {
+        "angle": 0.3999999892453308,
+        "omega": 0
+      },
+      "release": {
+        "distance": 0.0024626130026836114,
+        "firstPosition": [
+          0.08799999952316284,
+          0.07059824466705322,
+          0.005544090177863836
+        ],
+        "hinge": {
+          "angle": 0.3999999892453308,
+          "omega": 1.1640319264039078e-10
+        },
+        "firstEvent": null,
+        "clearance": -0.09200000047683715
+      },
+      "reason": "overlapping insertion",
+      "end": {
+        "angle": 0.3999999892453308,
+        "omega": 1.1640319264039078e-10
+      },
+      "lastStable": 48
+    },
+    {
+      "delay": 48,
+      "offset": 0.002,
+      "init": "left",
+      "admitted": false,
+      "events": {
+        "a": null,
+        "b": null
+      },
+      "minimumSeparation": null,
+      "pass": false,
+      "targets": [
+        "left",
+        "right"
+      ],
+      "start": {
+        "angle": -0.3999999892453308,
+        "omega": 0
+      },
+      "release": {
+        "distance": 0.002462613002683572,
+        "firstPosition": [
+          0.09200000017881393,
+          0.07059824466705322,
+          0.005544090177863836
+        ],
+        "hinge": {
+          "angle": -0.3999999892453308,
+          "omega": 1.1640319264039086e-10
+        },
+        "firstEvent": null,
+        "clearance": -0.09200000017881393
+      },
+      "reason": "overlapping insertion",
+      "end": {
+        "angle": -0.3999999892453308,
+        "omega": 1.1640319264039086e-10
+      },
+      "lastStable": 48
+    },
+    {
+      "delay": 48,
+      "offset": 0.002,
+      "init": "right",
+      "admitted": false,
+      "events": {
+        "a": null,
+        "b": null
+      },
+      "minimumSeparation": null,
+      "pass": false,
+      "targets": [
+        "right",
+        "left"
+      ],
+      "start": {
+        "angle": 0.3999999892453308,
+        "omega": 0
+      },
+      "release": {
+        "distance": 0.002462613002683572,
+        "firstPosition": [
+          0.09200000017881393,
+          0.07059824466705322,
+          0.005544090177863836
+        ],
+        "hinge": {
+          "angle": 0.3999999892453308,
+          "omega": 1.1640319264039078e-10
+        },
+        "firstEvent": null,
+        "clearance": -0.08799999982118606
+      },
+      "reason": "overlapping insertion",
+      "end": {
+        "angle": 0.3999999892453308,
+        "omega": 1.1640319264039078e-10
+      },
+      "lastStable": 48
+    },
+    {
+      "delay": 96,
+      "offset": 0,
+      "init": "left",
+      "admitted": false,
+      "events": {
+        "a": null,
+        "b": null
+      },
+      "minimumSeparation": null,
+      "pass": false,
+      "targets": [
+        "left",
+        "right"
+      ],
+      "start": {
+        "angle": -0.3999999892453308,
+        "omega": 0
+      },
+      "release": {
+        "distance": 0.003640230249901777,
+        "firstPosition": [
+          0.09000000357627869,
+          0.0704088881611824,
+          0.007556837052106857
+        ],
+        "hinge": {
+          "angle": -0.3999999892453308,
+          "omega": 1.1640319264039086e-10
+        },
+        "firstEvent": null,
+        "clearance": -0.09000000357627869
+      },
+      "reason": "overlapping insertion",
+      "end": {
+        "angle": -0.3999999892453308,
+        "omega": 1.1640319264039086e-10
+      },
+      "lastStable": 96
+    },
+    {
+      "delay": 96,
+      "offset": 0,
+      "init": "right",
+      "admitted": false,
+      "events": {
+        "a": null,
+        "b": null
+      },
+      "minimumSeparation": null,
+      "pass": false,
+      "targets": [
+        "right",
+        "left"
+      ],
+      "start": {
+        "angle": 0.3999999892453308,
+        "omega": 0
+      },
+      "release": {
+        "distance": 0.003640230249901777,
+        "firstPosition": [
+          0.09000000357627869,
+          0.0704088881611824,
+          0.007556837052106857
+        ],
+        "hinge": {
+          "angle": 0.3999999892453308,
+          "omega": 1.1640319264039078e-10
+        },
+        "firstEvent": null,
+        "clearance": -0.0899999964237213
+      },
+      "reason": "overlapping insertion",
+      "end": {
+        "angle": 0.3999999892453308,
+        "omega": 1.1640319264039078e-10
+      },
+      "lastStable": 96
+    },
+    {
+      "delay": 96,
+      "offset": -0.002,
+      "init": "left",
+      "admitted": false,
+      "events": {
+        "a": null,
+        "b": null
+      },
+      "minimumSeparation": null,
+      "pass": false,
+      "targets": [
+        "left",
+        "right"
+      ],
+      "start": {
+        "angle": -0.3999999892453308,
+        "omega": 0
+      },
+      "release": {
+        "distance": 0.003640230249900052,
+        "firstPosition": [
+          0.08799999952316284,
+          0.0704088881611824,
+          0.007556837052106857
+        ],
+        "hinge": {
+          "angle": -0.3999999892453308,
+          "omega": 1.1640319264039086e-10
+        },
+        "firstEvent": null,
+        "clearance": -0.08799999952316284
+      },
+      "reason": "overlapping insertion",
+      "end": {
+        "angle": -0.3999999892453308,
+        "omega": 1.1640319264039086e-10
+      },
+      "lastStable": 96
+    },
+    {
+      "delay": 96,
+      "offset": -0.002,
+      "init": "right",
+      "admitted": false,
+      "events": {
+        "a": null,
+        "b": null
+      },
+      "minimumSeparation": null,
+      "pass": false,
+      "targets": [
+        "right",
+        "left"
+      ],
+      "start": {
+        "angle": 0.3999999892453308,
+        "omega": 0
+      },
+      "release": {
+        "distance": 0.003640230249900052,
+        "firstPosition": [
+          0.08799999952316284,
+          0.0704088881611824,
+          0.007556837052106857
+        ],
+        "hinge": {
+          "angle": 0.3999999892453308,
+          "omega": 1.1640319264039078e-10
+        },
+        "firstEvent": null,
+        "clearance": -0.09200000047683715
+      },
+      "reason": "overlapping insertion",
+      "end": {
+        "angle": 0.3999999892453308,
+        "omega": 1.1640319264039078e-10
+      },
+      "lastStable": 96
+    },
+    {
+      "delay": 96,
+      "offset": 0.002,
+      "init": "left",
+      "admitted": false,
+      "events": {
+        "a": null,
+        "b": null
+      },
+      "minimumSeparation": null,
+      "pass": false,
+      "targets": [
+        "left",
+        "right"
+      ],
+      "start": {
+        "angle": -0.3999999892453308,
+        "omega": 0
+      },
+      "release": {
+        "distance": 0.003640230249900025,
+        "firstPosition": [
+          0.09200000017881393,
+          0.0704088881611824,
+          0.007556837052106857
+        ],
+        "hinge": {
+          "angle": -0.3999999892453308,
+          "omega": 1.1640319264039086e-10
+        },
+        "firstEvent": null,
+        "clearance": -0.09200000017881393
+      },
+      "reason": "overlapping insertion",
+      "end": {
+        "angle": -0.3999999892453308,
+        "omega": 1.1640319264039086e-10
+      },
+      "lastStable": 96
+    },
+    {
+      "delay": 96,
+      "offset": 0.002,
+      "init": "right",
+      "admitted": false,
+      "events": {
+        "a": null,
+        "b": null
+      },
+      "minimumSeparation": null,
+      "pass": false,
+      "targets": [
+        "right",
+        "left"
+      ],
+      "start": {
+        "angle": 0.3999999892453308,
+        "omega": 0
+      },
+      "release": {
+        "distance": 0.003640230249900025,
+        "firstPosition": [
+          0.09200000017881393,
+          0.0704088881611824,
+          0.007556837052106857
+        ],
+        "hinge": {
+          "angle": 0.3999999892453308,
+          "omega": 1.1640319264039078e-10
+        },
+        "firstEvent": null,
+        "clearance": -0.08799999982118606
+      },
+      "reason": "overlapping insertion",
+      "end": {
+        "angle": 0.3999999892453308,
+        "omega": 1.1640319264039078e-10
+      },
+      "lastStable": 96
+    },
+    {
+      "delay": 144,
+      "offset": 0,
+      "init": "left",
+      "admitted": false,
+      "events": {
+        "a": null,
+        "b": null
+      },
+      "minimumSeparation": null,
+      "pass": false,
+      "targets": [
+        "left",
+        "right"
+      ],
+      "start": {
+        "angle": -0.3999999892453308,
+        "omega": 0
+      },
+      "release": {
+        "distance": 0.0065632458272590405,
+        "firstPosition": [
+          0.09000000357627869,
+          0.07014023512601852,
+          0.010907447896897793
+        ],
+        "hinge": {
+          "angle": -0.3999999892453308,
+          "omega": 1.1640319264039086e-10
+        },
+        "firstEvent": null,
+        "clearance": -0.09000000357627869
+      },
+      "reason": "overlapping insertion",
+      "end": {
+        "angle": -0.3999999892453308,
+        "omega": 1.1640319264039086e-10
+      },
+      "lastStable": 144
+    },
+    {
+      "delay": 144,
+      "offset": 0,
+      "init": "right",
+      "admitted": false,
+      "events": {
+        "a": null,
+        "b": null
+      },
+      "minimumSeparation": null,
+      "pass": false,
+      "targets": [
+        "right",
+        "left"
+      ],
+      "start": {
+        "angle": 0.3999999892453308,
+        "omega": 0
+      },
+      "release": {
+        "distance": 0.0065632458272590405,
+        "firstPosition": [
+          0.09000000357627869,
+          0.07014023512601852,
+          0.010907447896897793
+        ],
+        "hinge": {
+          "angle": 0.3999999892453308,
+          "omega": 1.1640319264039078e-10
+        },
+        "firstEvent": null,
+        "clearance": -0.0899999964237213
+      },
+      "reason": "overlapping insertion",
+      "end": {
+        "angle": 0.3999999892453308,
+        "omega": 1.1640319264039078e-10
+      },
+      "lastStable": 144
+    },
+    {
+      "delay": 144,
+      "offset": -0.002,
+      "init": "left",
+      "admitted": false,
+      "events": {
+        "a": null,
+        "b": null
+      },
+      "minimumSeparation": null,
+      "pass": false,
+      "targets": [
+        "left",
+        "right"
+      ],
+      "start": {
+        "angle": -0.3999999892453308,
+        "omega": 0
+      },
+      "release": {
+        "distance": 0.006563245827258083,
+        "firstPosition": [
+          0.08799999952316284,
+          0.07014023512601852,
+          0.010907447896897793
+        ],
+        "hinge": {
+          "angle": -0.3999999892453308,
+          "omega": 1.1640319264039086e-10
+        },
+        "firstEvent": null,
+        "clearance": -0.08799999952316284
+      },
+      "reason": "overlapping insertion",
+      "end": {
+        "angle": -0.3999999892453308,
+        "omega": 1.1640319264039086e-10
+      },
+      "lastStable": 144
+    },
+    {
+      "delay": 144,
+      "offset": -0.002,
+      "init": "right",
+      "admitted": false,
+      "events": {
+        "a": null,
+        "b": null
+      },
+      "minimumSeparation": null,
+      "pass": false,
+      "targets": [
+        "right",
+        "left"
+      ],
+      "start": {
+        "angle": 0.3999999892453308,
+        "omega": 0
+      },
+      "release": {
+        "distance": 0.006563245827258083,
+        "firstPosition": [
+          0.08799999952316284,
+          0.07014023512601852,
+          0.010907447896897793
+        ],
+        "hinge": {
+          "angle": 0.3999999892453308,
+          "omega": 1.1640319264039078e-10
+        },
+        "firstEvent": null,
+        "clearance": -0.09200000047683715
+      },
+      "reason": "overlapping insertion",
+      "end": {
+        "angle": 0.3999999892453308,
+        "omega": 1.1640319264039078e-10
+      },
+      "lastStable": 144
+    },
+    {
+      "delay": 144,
+      "offset": 0.002,
+      "init": "left",
+      "admitted": false,
+      "events": {
+        "a": null,
+        "b": null
+      },
+      "minimumSeparation": null,
+      "pass": false,
+      "targets": [
+        "left",
+        "right"
+      ],
+      "start": {
+        "angle": -0.3999999892453308,
+        "omega": 0
+      },
+      "release": {
+        "distance": 0.006563245827258069,
+        "firstPosition": [
+          0.09200000017881393,
+          0.07014023512601852,
+          0.010907447896897793
+        ],
+        "hinge": {
+          "angle": -0.3999999892453308,
+          "omega": 1.1640319264039086e-10
+        },
+        "firstEvent": null,
+        "clearance": -0.09200000017881393
+      },
+      "reason": "overlapping insertion",
+      "end": {
+        "angle": -0.3999999892453308,
+        "omega": 1.1640319264039086e-10
+      },
+      "lastStable": 144
+    },
+    {
+      "delay": 144,
+      "offset": 0.002,
+      "init": "right",
+      "admitted": false,
+      "events": {
+        "a": null,
+        "b": null
+      },
+      "minimumSeparation": null,
+      "pass": false,
+      "targets": [
+        "right",
+        "left"
+      ],
+      "start": {
+        "angle": 0.3999999892453308,
+        "omega": 0
+      },
+      "release": {
+        "distance": 0.006563245827258069,
+        "firstPosition": [
+          0.09200000017881393,
+          0.07014023512601852,
+          0.010907447896897793
+        ],
+        "hinge": {
+          "angle": 0.3999999892453308,
+          "omega": 1.1640319264039078e-10
+        },
+        "firstEvent": null,
+        "clearance": -0.08799999982118606
+      },
+      "reason": "overlapping insertion",
+      "end": {
+        "angle": 0.3999999892453308,
+        "omega": 1.1640319264039078e-10
+      },
+      "lastStable": 144
+    },
+    {
+      "delay": 192,
+      "offset": 0,
+      "init": "left",
+      "admitted": false,
+      "events": {
+        "a": null,
+        "b": null
+      },
+      "minimumSeparation": null,
+      "pass": false,
+      "targets": [
+        "left",
+        "right"
+      ],
+      "start": {
+        "angle": -0.3999999892453308,
+        "omega": 0
+      },
+      "release": {
+        "distance": 0.011076137854904277,
+        "firstPosition": [
+          0.09000000357627869,
+          0.06977248191833496,
+          0.015595468692481518
+        ],
+        "hinge": {
+          "angle": -0.3999999892453308,
+          "omega": 1.1640319264039086e-10
+        },
+        "firstEvent": null,
+        "clearance": -0.09000000357627869
+      },
+      "reason": "overlapping insertion",
+      "end": {
+        "angle": -0.3999999892453308,
+        "omega": 1.1640319264039086e-10
+      },
+      "lastStable": 192
+    },
+    {
+      "delay": 192,
+      "offset": 0,
+      "init": "right",
+      "admitted": false,
+      "events": {
+        "a": null,
+        "b": null
+      },
+      "minimumSeparation": null,
+      "pass": false,
+      "targets": [
+        "right",
+        "left"
+      ],
+      "start": {
+        "angle": 0.3999999892453308,
+        "omega": 0
+      },
+      "release": {
+        "distance": 0.011076137854904277,
+        "firstPosition": [
+          0.09000000357627869,
+          0.06977248191833496,
+          0.015595468692481518
+        ],
+        "hinge": {
+          "angle": 0.3999999892453308,
+          "omega": 1.1640319264039078e-10
+        },
+        "firstEvent": null,
+        "clearance": -0.0899999964237213
+      },
+      "reason": "overlapping insertion",
+      "end": {
+        "angle": 0.3999999892453308,
+        "omega": 1.1640319264039078e-10
+      },
+      "lastStable": 192
+    },
+    {
+      "delay": 192,
+      "offset": -0.002,
+      "init": "left",
+      "admitted": false,
+      "events": {
+        "a": null,
+        "b": null
+      },
+      "minimumSeparation": null,
+      "pass": false,
+      "targets": [
+        "left",
+        "right"
+      ],
+      "start": {
+        "angle": -0.3999999892453308,
+        "omega": 0
+      },
+      "release": {
+        "distance": 0.011076137854903712,
+        "firstPosition": [
+          0.08799999952316284,
+          0.06977248191833496,
+          0.015595468692481518
+        ],
+        "hinge": {
+          "angle": -0.3999999892453308,
+          "omega": 1.1640319264039086e-10
+        },
+        "firstEvent": null,
+        "clearance": -0.08799999952316284
+      },
+      "reason": "overlapping insertion",
+      "end": {
+        "angle": -0.3999999892453308,
+        "omega": 1.1640319264039086e-10
+      },
+      "lastStable": 192
+    },
+    {
+      "delay": 192,
+      "offset": -0.002,
+      "init": "right",
+      "admitted": false,
+      "events": {
+        "a": null,
+        "b": null
+      },
+      "minimumSeparation": null,
+      "pass": false,
+      "targets": [
+        "right",
+        "left"
+      ],
+      "start": {
+        "angle": 0.3999999892453308,
+        "omega": 0
+      },
+      "release": {
+        "distance": 0.011076137854903712,
+        "firstPosition": [
+          0.08799999952316284,
+          0.06977248191833496,
+          0.015595468692481518
+        ],
+        "hinge": {
+          "angle": 0.3999999892453308,
+          "omega": 1.1640319264039078e-10
+        },
+        "firstEvent": null,
+        "clearance": -0.09200000047683715
+      },
+      "reason": "overlapping insertion",
+      "end": {
+        "angle": 0.3999999892453308,
+        "omega": 1.1640319264039078e-10
+      },
+      "lastStable": 192
+    },
+    {
+      "delay": 192,
+      "offset": 0.002,
+      "init": "left",
+      "admitted": false,
+      "events": {
+        "a": null,
+        "b": null
+      },
+      "minimumSeparation": null,
+      "pass": false,
+      "targets": [
+        "left",
+        "right"
+      ],
+      "start": {
+        "angle": -0.3999999892453308,
+        "omega": 0
+      },
+      "release": {
+        "distance": 0.011076137854903701,
+        "firstPosition": [
+          0.09200000017881393,
+          0.06977248191833496,
+          0.015595468692481518
+        ],
+        "hinge": {
+          "angle": -0.3999999892453308,
+          "omega": 1.1640319264039086e-10
+        },
+        "firstEvent": null,
+        "clearance": -0.09200000017881393
+      },
+      "reason": "overlapping insertion",
+      "end": {
+        "angle": -0.3999999892453308,
+        "omega": 1.1640319264039086e-10
+      },
+      "lastStable": 192
+    },
+    {
+      "delay": 192,
+      "offset": 0.002,
+      "init": "right",
+      "admitted": false,
+      "events": {
+        "a": null,
+        "b": null
+      },
+      "minimumSeparation": null,
+      "pass": false,
+      "targets": [
+        "right",
+        "left"
+      ],
+      "start": {
+        "angle": 0.3999999892453308,
+        "omega": 0
+      },
+      "release": {
+        "distance": 0.011076137854903701,
+        "firstPosition": [
+          0.09200000017881393,
+          0.06977248191833496,
+          0.015595468692481518
+        ],
+        "hinge": {
+          "angle": 0.3999999892453308,
+          "omega": 1.1640319264039078e-10
+        },
+        "firstEvent": null,
+        "clearance": -0.08799999982118606
+      },
+      "reason": "overlapping insertion",
+      "end": {
+        "angle": 0.3999999892453308,
+        "omega": 1.1640319264039078e-10
+      },
+      "lastStable": 192
+    },
+    {
+      "delay": 240,
+      "offset": 0,
+      "init": "left",
+      "admitted": false,
+      "events": {
+        "a": null,
+        "b": null
+      },
+      "minimumSeparation": null,
+      "pass": false,
+      "targets": [
+        "left",
+        "right"
+      ],
+      "start": {
+        "angle": -0.3999999892453308,
+        "omega": 0
+      },
+      "release": {
+        "distance": 0.01702651935972346,
+        "firstPosition": [
+          0.09000000357627869,
+          0.06930387020111084,
+          0.021620498970150948
+        ],
+        "hinge": {
+          "angle": -0.3999999892453308,
+          "omega": 1.1640319264039086e-10
+        },
+        "firstEvent": null,
+        "clearance": -0.09000000357627869
+      },
+      "reason": "overlapping insertion",
+      "end": {
+        "angle": -0.3999999892453308,
+        "omega": 1.1640319264039086e-10
+      },
+      "lastStable": 240
+    },
+    {
+      "delay": 240,
+      "offset": 0,
+      "init": "right",
+      "admitted": false,
+      "events": {
+        "a": null,
+        "b": null
+      },
+      "minimumSeparation": null,
+      "pass": false,
+      "targets": [
+        "right",
+        "left"
+      ],
+      "start": {
+        "angle": 0.3999999892453308,
+        "omega": 0
+      },
+      "release": {
+        "distance": 0.01702651935972346,
+        "firstPosition": [
+          0.09000000357627869,
+          0.06930387020111084,
+          0.021620498970150948
+        ],
+        "hinge": {
+          "angle": 0.3999999892453308,
+          "omega": 1.1640319264039078e-10
+        },
+        "firstEvent": null,
+        "clearance": -0.0899999964237213
+      },
+      "reason": "overlapping insertion",
+      "end": {
+        "angle": 0.3999999892453308,
+        "omega": 1.1640319264039078e-10
+      },
+      "lastStable": 240
+    },
+    {
+      "delay": 240,
+      "offset": -0.002,
+      "init": "left",
+      "admitted": false,
+      "events": {
+        "a": null,
+        "b": null
+      },
+      "minimumSeparation": null,
+      "pass": false,
+      "targets": [
+        "left",
+        "right"
+      ],
+      "start": {
+        "angle": -0.3999999892453308,
+        "omega": 0
+      },
+      "release": {
+        "distance": 0.017026519359723092,
+        "firstPosition": [
+          0.08799999952316284,
+          0.06930387020111084,
+          0.021620498970150948
+        ],
+        "hinge": {
+          "angle": -0.3999999892453308,
+          "omega": 1.1640319264039086e-10
+        },
+        "firstEvent": null,
+        "clearance": -0.08799999952316284
+      },
+      "reason": "overlapping insertion",
+      "end": {
+        "angle": -0.3999999892453308,
+        "omega": 1.1640319264039086e-10
+      },
+      "lastStable": 240
+    },
+    {
+      "delay": 240,
+      "offset": -0.002,
+      "init": "right",
+      "admitted": false,
+      "events": {
+        "a": null,
+        "b": null
+      },
+      "minimumSeparation": null,
+      "pass": false,
+      "targets": [
+        "right",
+        "left"
+      ],
+      "start": {
+        "angle": 0.3999999892453308,
+        "omega": 0
+      },
+      "release": {
+        "distance": 0.017026519359723092,
+        "firstPosition": [
+          0.08799999952316284,
+          0.06930387020111084,
+          0.021620498970150948
+        ],
+        "hinge": {
+          "angle": 0.3999999892453308,
+          "omega": 1.1640319264039078e-10
+        },
+        "firstEvent": null,
+        "clearance": -0.09200000047683715
+      },
+      "reason": "overlapping insertion",
+      "end": {
+        "angle": 0.3999999892453308,
+        "omega": 1.1640319264039078e-10
+      },
+      "lastStable": 240
+    },
+    {
+      "delay": 240,
+      "offset": 0.002,
+      "init": "left",
+      "admitted": false,
+      "events": {
+        "a": null,
+        "b": null
+      },
+      "minimumSeparation": null,
+      "pass": false,
+      "targets": [
+        "left",
+        "right"
+      ],
+      "start": {
+        "angle": -0.3999999892453308,
+        "omega": 0
+      },
+      "release": {
+        "distance": 0.01702651935972309,
+        "firstPosition": [
+          0.09200000017881393,
+          0.06930387020111084,
+          0.021620498970150948
+        ],
+        "hinge": {
+          "angle": -0.3999999892453308,
+          "omega": 1.1640319264039086e-10
+        },
+        "firstEvent": null,
+        "clearance": -0.09200000017881393
+      },
+      "reason": "overlapping insertion",
+      "end": {
+        "angle": -0.3999999892453308,
+        "omega": 1.1640319264039086e-10
+      },
+      "lastStable": 240
+    },
+    {
+      "delay": 240,
+      "offset": 0.002,
+      "init": "right",
+      "admitted": false,
+      "events": {
+        "a": null,
+        "b": null
+      },
+      "minimumSeparation": null,
+      "pass": false,
+      "targets": [
+        "right",
+        "left"
+      ],
+      "start": {
+        "angle": 0.3999999892453308,
+        "omega": 0
+      },
+      "release": {
+        "distance": 0.01702651935972309,
+        "firstPosition": [
+          0.09200000017881393,
+          0.06930387020111084,
+          0.021620498970150948
+        ],
+        "hinge": {
+          "angle": 0.3999999892453308,
+          "omega": 1.1640319264039078e-10
+        },
+        "firstEvent": null,
+        "clearance": -0.08799999982118606
+      },
+      "reason": "overlapping insertion",
+      "end": {
+        "angle": 0.3999999892453308,
+        "omega": 1.1640319264039078e-10
+      },
+      "lastStable": 240
+    },
+    {
+      "delay": 288,
+      "offset": 0,
+      "init": "left",
+      "admitted": true,
+      "events": {
+        "a": {
+          "tick": 712,
+          "status": "exited",
+          "output": "left",
+          "position": [
+            -0.0002784323296509683,
+            0.010954154655337334,
+            0.10200662910938263
+          ],
+          "hinge": {
+            "angle": 0.3999999655621035,
+            "omega": 2.6190719037977317e-10
+          }
+        },
+        "b": {
+          "tick": 1001,
+          "status": "exited",
+          "output": "right",
+          "position": [
+            0.18047431111335754,
+            0.01094050519168377,
+            0.10200624912977219
+          ],
+          "hinge": {
+            "angle": -0.3999999892453308,
+            "omega": 1.1640319264039081e-10
+          }
+        }
+      },
+      "minimumSeparation": 0.024358864344450625,
+      "pass": true,
+      "targets": [
+        "left",
+        "right"
+      ],
+      "start": {
+        "angle": -0.3999999892453308,
+        "omega": 0
+      },
+      "release": {
+        "distance": 0.024358864344450625,
+        "firstPosition": [
+          0.09000000357627869,
+          0.06873421370983124,
+          0.028982438147068024
+        ],
+        "hinge": {
+          "angle": -0.3999999892453308,
+          "omega": 1.1640319264039086e-10
+        },
+        "firstEvent": null,
+        "clearance": -0.09000000357627869
+      },
+      "end": {
+        "angle": -0.3999999892453308,
+        "omega": 1.1640319264039081e-10
+      },
+      "lastStable": 1472
+    },
+    {
+      "delay": 288,
+      "offset": 0,
+      "init": "right",
+      "admitted": true,
+      "events": {
+        "a": {
+          "tick": 712,
+          "status": "exited",
+          "output": "right",
+          "position": [
+            0.1802889108657837,
+            0.010953407734632492,
+            0.10200663655996323
+          ],
+          "hinge": {
+            "angle": -0.3999999655621035,
+            "omega": 2.6190719037977317e-10
+          }
+        },
+        "b": {
+          "tick": 1001,
+          "status": "exited",
+          "output": "left",
+          "position": [
+            -0.00033277992042712867,
+            0.010950655676424503,
+            0.10200615972280502
+          ],
+          "hinge": {
+            "angle": 0.3999999892453308,
+            "omega": 1.1640319264039081e-10
+          }
+        }
+      },
+      "minimumSeparation": 0.024358864344450625,
+      "pass": true,
+      "targets": [
+        "right",
+        "left"
+      ],
+      "start": {
+        "angle": 0.3999999892453308,
+        "omega": 0
+      },
+      "release": {
+        "distance": 0.024358864344450625,
+        "firstPosition": [
+          0.09000000357627869,
+          0.06873421370983124,
+          0.028982438147068024
+        ],
+        "hinge": {
+          "angle": 0.3999999892453308,
+          "omega": 1.1640319264039078e-10
+        },
+        "firstEvent": null,
+        "clearance": -0.0899999964237213
+      },
+      "end": {
+        "angle": 0.3999999892453308,
+        "omega": 1.1640319264039081e-10
+      },
+      "lastStable": 1472
+    },
+    {
+      "delay": 288,
+      "offset": -0.002,
+      "init": "left",
+      "admitted": true,
+      "events": {
+        "a": {
+          "tick": 708,
+          "status": "exited",
+          "output": "left",
+          "position": [
+            -0.0005138067062944174,
+            0.010928800329566002,
+            0.10200658440589905
+          ],
+          "hinge": {
+            "angle": 0.3999999655621035,
+            "omega": 2.6190719037977317e-10
+          }
+        },
+        "b": {
+          "tick": 1023,
+          "status": "exited",
+          "output": "right",
+          "position": [
+            0.18023288249969482,
+            0.010953418910503387,
+            0.10200653225183487
+          ],
+          "hinge": {
+            "angle": -0.3999999655621035,
+            "omega": 2.6190719037977317e-10
+          }
+        }
+      },
+      "minimumSeparation": 0.02435886434445037,
+      "pass": true,
+      "targets": [
+        "left",
+        "right"
+      ],
+      "start": {
+        "angle": -0.3999999892453308,
+        "omega": 0
+      },
+      "release": {
+        "distance": 0.02435886434445037,
+        "firstPosition": [
+          0.08799999952316284,
+          0.06873421370983124,
+          0.028982438147068024
+        ],
+        "hinge": {
+          "angle": -0.3999999892453308,
+          "omega": 1.1640319264039086e-10
+        },
+        "firstEvent": null,
+        "clearance": -0.08799999952316284
+      },
+      "end": {
+        "angle": -0.3999999655621035,
+        "omega": 2.6190719037977317e-10
+      },
+      "lastStable": 1459
+    },
+    {
+      "delay": 288,
+      "offset": -0.002,
+      "init": "right",
+      "admitted": true,
+      "events": {
+        "a": {
+          "tick": 735,
+          "status": "exited",
+          "output": "right",
+          "position": [
+            0.18022991716861725,
+            0.010953656397759914,
+            0.10200650990009308
+          ],
+          "hinge": {
+            "angle": -0.3999999655621035,
+            "omega": 2.6190719037977317e-10
+          }
+        },
+        "b": {
+          "tick": 963,
+          "status": "exited",
+          "output": "left",
+          "position": [
+            -0.00018479318532627076,
+            0.010955131612718105,
+            0.10200732201337814
+          ],
+          "hinge": {
+            "angle": 0.40000004766184966,
+            "omega": 3.259289371726482e-8
+          }
+        }
+      },
+      "minimumSeparation": 0.02435886434445037,
+      "pass": true,
+      "targets": [
+        "right",
+        "left"
+      ],
+      "start": {
+        "angle": 0.3999999892453308,
+        "omega": 0
+      },
+      "release": {
+        "distance": 0.02435886434445037,
+        "firstPosition": [
+          0.08799999952316284,
+          0.06873421370983124,
+          0.028982438147068024
+        ],
+        "hinge": {
+          "angle": 0.3999999892453308,
+          "omega": 1.1640319264039078e-10
+        },
+        "firstEvent": null,
+        "clearance": -0.09200000047683715
+      },
+      "end": {
+        "angle": 0.40000004766184966,
+        "omega": 3.259289371726482e-8
+      },
+      "lastStable": 1483
+    },
+    {
+      "delay": 288,
+      "offset": 0.002,
+      "init": "left",
+      "admitted": true,
+      "events": {
+        "a": {
+          "tick": 735,
+          "status": "exited",
+          "output": "left",
+          "position": [
+            -0.0001736104895826429,
+            0.010957741178572178,
+            0.10200661420822144
+          ],
+          "hinge": {
+            "angle": 0.4000008307598075,
+            "omega": 0.010100914165377617
+          }
+        },
+        "b": {
+          "tick": 964,
+          "status": "exited",
+          "output": "right",
+          "position": [
+            0.18044239282608032,
+            0.010938514024019241,
+            0.10200721770524979
+          ],
+          "hinge": {
+            "angle": -0.3999999892453308,
+            "omega": 1.1640319264039081e-10
+          }
+        }
+      },
+      "minimumSeparation": 0.02435886434445036,
+      "pass": true,
+      "targets": [
+        "left",
+        "right"
+      ],
+      "start": {
+        "angle": -0.3999999892453308,
+        "omega": 0
+      },
+      "release": {
+        "distance": 0.02435886434445036,
+        "firstPosition": [
+          0.09200000017881393,
+          0.06873421370983124,
+          0.028982438147068024
+        ],
+        "hinge": {
+          "angle": -0.3999999892453308,
+          "omega": 1.1640319264039086e-10
+        },
+        "firstEvent": null,
+        "clearance": -0.09200000017881393
+      },
+      "end": {
+        "angle": -0.3999999892453308,
+        "omega": 1.1640319264039081e-10
+      },
+      "lastStable": 1480
+    },
+    {
+      "delay": 288,
+      "offset": 0.002,
+      "init": "right",
+      "admitted": true,
+      "events": {
+        "a": {
+          "tick": 675,
+          "status": "exited",
+          "output": "right",
+          "position": [
+            0.18015214800834656,
+            0.010957825928926468,
+            0.10200732201337814
+          ],
+          "hinge": {
+            "angle": -0.3999999892453308,
+            "omega": 1.1640319264039078e-10
+          }
+        },
+        "b": {
+          "tick": 1023,
+          "status": "exited",
+          "output": "left",
+          "position": [
+            -0.00022786104818806052,
+            0.010953584685921669,
+            0.10200653970241547
+          ],
+          "hinge": {
+            "angle": 0.3999999655621035,
+            "omega": 2.6190719037977317e-10
+          }
+        }
+      },
+      "minimumSeparation": 0.02435886434445036,
+      "pass": true,
+      "targets": [
+        "right",
+        "left"
+      ],
+      "start": {
+        "angle": 0.3999999892453308,
+        "omega": 0
+      },
+      "release": {
+        "distance": 0.02435886434445036,
+        "firstPosition": [
+          0.09200000017881393,
+          0.06873421370983124,
+          0.028982438147068024
+        ],
+        "hinge": {
+          "angle": 0.3999999892453308,
+          "omega": 1.1640319264039078e-10
+        },
+        "firstEvent": null,
+        "clearance": -0.08799999982118606
+      },
+      "end": {
+        "angle": 0.3999999655621035,
+        "omega": 2.6190719037977317e-10
+      },
+      "lastStable": 1457
+    },
+    {
+      "delay": 384,
+      "offset": 0,
+      "init": "left",
+      "admitted": true,
+      "events": {
+        "a": {
+          "tick": 712,
+          "status": "exited",
+          "output": "left",
+          "position": [
+            -0.0002784323296509683,
+            0.010954154655337334,
+            0.10200662910938263
+          ],
+          "hinge": {
+            "angle": 0.3999999655621035,
+            "omega": 2.6190719037977317e-10
+          }
+        },
+        "b": {
+          "tick": 1097,
+          "status": "exited",
+          "output": "right",
+          "position": [
+            0.18047431111335754,
+            0.01094050519168377,
+            0.10200624912977219
+          ],
+          "hinge": {
+            "angle": -0.3999999892453308,
+            "omega": 1.1640319264039081e-10
+          }
+        }
+      },
+      "minimumSeparation": 0.04309691497814083,
+      "pass": true,
+      "targets": [
+        "left",
+        "right"
+      ],
+      "start": {
+        "angle": -0.3999999892453308,
+        "omega": 0
+      },
+      "release": {
+        "distance": 0.04309691497814083,
+        "firstPosition": [
+          0.09000000357627869,
+          0.06728944182395935,
+          0.0477169007062912
+        ],
+        "hinge": {
+          "angle": -0.3999999892453308,
+          "omega": 1.1640319264039086e-10
+        },
+        "firstEvent": null,
+        "clearance": -0.09000000357627869
+      },
+      "end": {
+        "angle": -0.3999999892453308,
+        "omega": 1.1640319264039081e-10
+      },
+      "lastStable": 1376
+    },
+    {
+      "delay": 384,
+      "offset": 0,
+      "init": "right",
+      "admitted": true,
+      "events": {
+        "a": {
+          "tick": 712,
+          "status": "exited",
+          "output": "right",
+          "position": [
+            0.1802889108657837,
+            0.010953407734632492,
+            0.10200663655996323
+          ],
+          "hinge": {
+            "angle": -0.3999999655621035,
+            "omega": 2.6190719037977317e-10
+          }
+        },
+        "b": {
+          "tick": 1097,
+          "status": "exited",
+          "output": "left",
+          "position": [
+            -0.00033277992042712867,
+            0.010950655676424503,
+            0.10200615972280502
+          ],
+          "hinge": {
+            "angle": 0.3999999892453308,
+            "omega": 1.1640319264039081e-10
+          }
+        }
+      },
+      "minimumSeparation": 0.04309691497814083,
+      "pass": true,
+      "targets": [
+        "right",
+        "left"
+      ],
+      "start": {
+        "angle": 0.3999999892453308,
+        "omega": 0
+      },
+      "release": {
+        "distance": 0.04309691497814083,
+        "firstPosition": [
+          0.09000000357627869,
+          0.06728944182395935,
+          0.0477169007062912
+        ],
+        "hinge": {
+          "angle": 0.3999999892453308,
+          "omega": 1.1640319264039078e-10
+        },
+        "firstEvent": null,
+        "clearance": -0.0899999964237213
+      },
+      "end": {
+        "angle": 0.3999999892453308,
+        "omega": 1.1640319264039081e-10
+      },
+      "lastStable": 1376
+    },
+    {
+      "delay": 384,
+      "offset": -0.002,
+      "init": "left",
+      "admitted": true,
+      "events": {
+        "a": {
+          "tick": 708,
+          "status": "exited",
+          "output": "left",
+          "position": [
+            -0.0005138067062944174,
+            0.010928800329566002,
+            0.10200658440589905
+          ],
+          "hinge": {
+            "angle": 0.3999999655621035,
+            "omega": 2.6190719037977317e-10
+          }
+        },
+        "b": {
+          "tick": 1119,
+          "status": "exited",
+          "output": "right",
+          "position": [
+            0.18023288249969482,
+            0.010953418910503387,
+            0.10200653225183487
+          ],
+          "hinge": {
+            "angle": -0.3999999655621035,
+            "omega": 2.6190719037977317e-10
+          }
+        }
+      },
+      "minimumSeparation": 0.04309691497814068,
+      "pass": true,
+      "targets": [
+        "left",
+        "right"
+      ],
+      "start": {
+        "angle": -0.3999999892453308,
+        "omega": 0
+      },
+      "release": {
+        "distance": 0.04309691497814068,
+        "firstPosition": [
+          0.08799999952316284,
+          0.06728944182395935,
+          0.0477169007062912
+        ],
+        "hinge": {
+          "angle": -0.3999999892453308,
+          "omega": 1.1640319264039086e-10
+        },
+        "firstEvent": null,
+        "clearance": -0.08799999952316284
+      },
+      "end": {
+        "angle": -0.3999999655621035,
+        "omega": 2.6190719037977317e-10
+      },
+      "lastStable": 1363
+    },
+    {
+      "delay": 384,
+      "offset": -0.002,
+      "init": "right",
+      "admitted": true,
+      "events": {
+        "a": {
+          "tick": 735,
+          "status": "exited",
+          "output": "right",
+          "position": [
+            0.18022991716861725,
+            0.010953656397759914,
+            0.10200650990009308
+          ],
+          "hinge": {
+            "angle": -0.3999999655621035,
+            "omega": 2.6190719037977317e-10
+          }
+        },
+        "b": {
+          "tick": 1059,
+          "status": "exited",
+          "output": "left",
+          "position": [
+            -0.00018479318532627076,
+            0.010955131612718105,
+            0.10200732201337814
+          ],
+          "hinge": {
+            "angle": 0.40000004766184966,
+            "omega": 3.259289371726482e-8
+          }
+        }
+      },
+      "minimumSeparation": 0.04309691497814068,
+      "pass": true,
+      "targets": [
+        "right",
+        "left"
+      ],
+      "start": {
+        "angle": 0.3999999892453308,
+        "omega": 0
+      },
+      "release": {
+        "distance": 0.04309691497814068,
+        "firstPosition": [
+          0.08799999952316284,
+          0.06728944182395935,
+          0.0477169007062912
+        ],
+        "hinge": {
+          "angle": 0.3999999892453308,
+          "omega": 1.1640319264039078e-10
+        },
+        "firstEvent": null,
+        "clearance": -0.09200000047683715
+      },
+      "end": {
+        "angle": 0.40000004766184966,
+        "omega": 3.259289371726482e-8
+      },
+      "lastStable": 1387
+    },
+    {
+      "delay": 384,
+      "offset": 0.002,
+      "init": "left",
+      "admitted": true,
+      "events": {
+        "a": {
+          "tick": 735,
+          "status": "exited",
+          "output": "left",
+          "position": [
+            -0.0001736104895826429,
+            0.010957741178572178,
+            0.10200661420822144
+          ],
+          "hinge": {
+            "angle": 0.4000008307598075,
+            "omega": 0.010100914165377617
+          }
+        },
+        "b": {
+          "tick": 1060,
+          "status": "exited",
+          "output": "right",
+          "position": [
+            0.18044239282608032,
+            0.010938514024019241,
+            0.10200721770524979
+          ],
+          "hinge": {
+            "angle": -0.3999999892453308,
+            "omega": 1.1640319264039081e-10
+          }
+        }
+      },
+      "minimumSeparation": 0.04309691497814068,
+      "pass": true,
+      "targets": [
+        "left",
+        "right"
+      ],
+      "start": {
+        "angle": -0.3999999892453308,
+        "omega": 0
+      },
+      "release": {
+        "distance": 0.04309691497814068,
+        "firstPosition": [
+          0.09200000017881393,
+          0.06728944182395935,
+          0.0477169007062912
+        ],
+        "hinge": {
+          "angle": -0.3999999892453308,
+          "omega": 1.1640319264039086e-10
+        },
+        "firstEvent": null,
+        "clearance": -0.09200000017881393
+      },
+      "end": {
+        "angle": -0.3999999892453308,
+        "omega": 1.1640319264039081e-10
+      },
+      "lastStable": 1384
+    },
+    {
+      "delay": 384,
+      "offset": 0.002,
+      "init": "right",
+      "admitted": true,
+      "events": {
+        "a": {
+          "tick": 675,
+          "status": "exited",
+          "output": "right",
+          "position": [
+            0.18015214800834656,
+            0.010957825928926468,
+            0.10200732201337814
+          ],
+          "hinge": {
+            "angle": -0.3999999892453308,
+            "omega": 1.1640319264039078e-10
+          }
+        },
+        "b": {
+          "tick": 1119,
+          "status": "exited",
+          "output": "left",
+          "position": [
+            -0.00022786104818806052,
+            0.010953584685921669,
+            0.10200653970241547
+          ],
+          "hinge": {
+            "angle": 0.3999999655621035,
+            "omega": 2.6190719037977317e-10
+          }
+        }
+      },
+      "minimumSeparation": 0.04309691497814068,
+      "pass": true,
+      "targets": [
+        "right",
+        "left"
+      ],
+      "start": {
+        "angle": 0.3999999892453308,
+        "omega": 0
+      },
+      "release": {
+        "distance": 0.04309691497814068,
+        "firstPosition": [
+          0.09200000017881393,
+          0.06728944182395935,
+          0.0477169007062912
+        ],
+        "hinge": {
+          "angle": 0.3999999892453308,
+          "omega": 1.1640319264039078e-10
+        },
+        "firstEvent": null,
+        "clearance": -0.08799999982118606
+      },
+      "end": {
+        "angle": 0.3999999655621035,
+        "omega": 2.6190719037977317e-10
+      },
+      "lastStable": 1361
+    },
+    {
+      "delay": 480,
+      "offset": 0,
+      "init": "left",
+      "admitted": true,
+      "events": {
+        "a": {
+          "tick": 712,
+          "status": "exited",
+          "output": "left",
+          "position": [
+            -0.0002784323296509683,
+            0.010954154655337334,
+            0.10200662910938263
+          ],
+          "hinge": {
+            "angle": 0.3999999655621035,
+            "omega": 2.6190719037977317e-10
+          }
+        },
+        "b": {
+          "tick": 1193,
+          "status": "exited",
+          "output": "right",
+          "position": [
+            0.18047431111335754,
+            0.01094050519168377,
+            0.10200624912977219
+          ],
+          "hinge": {
+            "angle": -0.3999999892453308,
+            "omega": 1.1640319264039081e-10
+          }
+        }
+      },
+      "minimumSeparation": 0.06734173140706927,
+      "pass": true,
+      "targets": [
+        "left",
+        "right"
+      ],
+      "start": {
+        "angle": -0.3999999892453308,
+        "omega": 0
+      },
+      "release": {
+        "distance": 0.06734173140706927,
+        "firstPosition": [
+          0.09000000357627869,
+          0.0639006569981575,
+          0.07172413915395737
+        ],
+        "hinge": {
+          "angle": -0.3999999892453308,
+          "omega": 1.1640319264039086e-10
+        },
+        "firstEvent": null,
+        "clearance": -0.09000000357627869
+      },
+      "end": {
+        "angle": -0.3999999892453308,
+        "omega": 1.1640319264039081e-10
+      },
+      "lastStable": 1280
+    },
+    {
+      "delay": 480,
+      "offset": 0,
+      "init": "right",
+      "admitted": true,
+      "events": {
+        "a": {
+          "tick": 712,
+          "status": "exited",
+          "output": "right",
+          "position": [
+            0.1802889108657837,
+            0.010953407734632492,
+            0.10200663655996323
+          ],
+          "hinge": {
+            "angle": -0.3999999655621035,
+            "omega": 2.6190719037977317e-10
+          }
+        },
+        "b": {
+          "tick": 1193,
+          "status": "exited",
+          "output": "left",
+          "position": [
+            -0.00033277992042712867,
+            0.010950655676424503,
+            0.10200615972280502
+          ],
+          "hinge": {
+            "angle": 0.3999999892453308,
+            "omega": 1.1640319264039081e-10
+          }
+        }
+      },
+      "minimumSeparation": 0.06734173140706927,
+      "pass": true,
+      "targets": [
+        "right",
+        "left"
+      ],
+      "start": {
+        "angle": 0.3999999892453308,
+        "omega": 0
+      },
+      "release": {
+        "distance": 0.06734173140706927,
+        "firstPosition": [
+          0.09000000357627869,
+          0.0639006569981575,
+          0.07172413915395737
+        ],
+        "hinge": {
+          "angle": 0.3999999892453308,
+          "omega": 1.1640319264039078e-10
+        },
+        "firstEvent": null,
+        "clearance": -0.0899999964237213
+      },
+      "end": {
+        "angle": 0.3999999892453308,
+        "omega": 1.1640319264039081e-10
+      },
+      "lastStable": 1280
+    },
+    {
+      "delay": 480,
+      "offset": -0.002,
+      "init": "left",
+      "admitted": true,
+      "events": {
+        "a": {
+          "tick": 708,
+          "status": "exited",
+          "output": "left",
+          "position": [
+            -0.0005138067062944174,
+            0.010928800329566002,
+            0.10200658440589905
+          ],
+          "hinge": {
+            "angle": 0.3999999655621035,
+            "omega": 2.6190719037977317e-10
+          }
+        },
+        "b": {
+          "tick": 1215,
+          "status": "exited",
+          "output": "right",
+          "position": [
+            0.18023288249969482,
+            0.010953418910503387,
+            0.10200653225183487
+          ],
+          "hinge": {
+            "angle": -0.3999999655621035,
+            "omega": 2.6190719037977317e-10
+          }
+        }
+      },
+      "minimumSeparation": 0.06734173140706917,
+      "pass": true,
+      "targets": [
+        "left",
+        "right"
+      ],
+      "start": {
+        "angle": -0.3999999892453308,
+        "omega": 0
+      },
+      "release": {
+        "distance": 0.06734173140706917,
+        "firstPosition": [
+          0.08799999952316284,
+          0.0639006569981575,
+          0.07172413915395737
+        ],
+        "hinge": {
+          "angle": -0.3999999892453308,
+          "omega": 1.1640319264039086e-10
+        },
+        "firstEvent": null,
+        "clearance": -0.08799999952316284
+      },
+      "end": {
+        "angle": -0.3999999655621035,
+        "omega": 2.6190719037977317e-10
+      },
+      "lastStable": 1267
+    },
+    {
+      "delay": 480,
+      "offset": -0.002,
+      "init": "right",
+      "admitted": true,
+      "events": {
+        "a": {
+          "tick": 735,
+          "status": "exited",
+          "output": "right",
+          "position": [
+            0.18022991716861725,
+            0.010953656397759914,
+            0.10200650990009308
+          ],
+          "hinge": {
+            "angle": -0.3999999655621035,
+            "omega": 2.6190719037977317e-10
+          }
+        },
+        "b": {
+          "tick": 1155,
+          "status": "exited",
+          "output": "left",
+          "position": [
+            -0.00018479318532627076,
+            0.010955131612718105,
+            0.10200732201337814
+          ],
+          "hinge": {
+            "angle": 0.40000004766184966,
+            "omega": 3.259289371726482e-8
+          }
+        }
+      },
+      "minimumSeparation": 0.06734173140706917,
+      "pass": true,
+      "targets": [
+        "right",
+        "left"
+      ],
+      "start": {
+        "angle": 0.3999999892453308,
+        "omega": 0
+      },
+      "release": {
+        "distance": 0.06734173140706917,
+        "firstPosition": [
+          0.08799999952316284,
+          0.0639006569981575,
+          0.07172413915395737
+        ],
+        "hinge": {
+          "angle": 0.3999999892453308,
+          "omega": 1.1640319264039078e-10
+        },
+        "firstEvent": null,
+        "clearance": -0.09200000047683715
+      },
+      "end": {
+        "angle": 0.40000004766184966,
+        "omega": 3.259289371726482e-8
+      },
+      "lastStable": 1291
+    },
+    {
+      "delay": 480,
+      "offset": 0.002,
+      "init": "left",
+      "admitted": true,
+      "events": {
+        "a": {
+          "tick": 735,
+          "status": "exited",
+          "output": "left",
+          "position": [
+            -0.0001736104895826429,
+            0.010957741178572178,
+            0.10200661420822144
+          ],
+          "hinge": {
+            "angle": 0.4000008307598075,
+            "omega": 0.010100914165377617
+          }
+        },
+        "b": {
+          "tick": 1156,
+          "status": "exited",
+          "output": "right",
+          "position": [
+            0.18044239282608032,
+            0.010938514024019241,
+            0.10200721770524979
+          ],
+          "hinge": {
+            "angle": -0.3999999892453308,
+            "omega": 1.1640319264039081e-10
+          }
+        }
+      },
+      "minimumSeparation": 0.06734173140706917,
+      "pass": true,
+      "targets": [
+        "left",
+        "right"
+      ],
+      "start": {
+        "angle": -0.3999999892453308,
+        "omega": 0
+      },
+      "release": {
+        "distance": 0.06734173140706917,
+        "firstPosition": [
+          0.09200000017881393,
+          0.0639006569981575,
+          0.07172413915395737
+        ],
+        "hinge": {
+          "angle": -0.3999999892453308,
+          "omega": 1.1640319264039086e-10
+        },
+        "firstEvent": null,
+        "clearance": -0.09200000017881393
+      },
+      "end": {
+        "angle": -0.3999999892453308,
+        "omega": 1.1640319264039081e-10
+      },
+      "lastStable": 1288
+    },
+    {
+      "delay": 480,
+      "offset": 0.002,
+      "init": "right",
+      "admitted": true,
+      "events": {
+        "a": {
+          "tick": 675,
+          "status": "exited",
+          "output": "right",
+          "position": [
+            0.18015214800834656,
+            0.010957825928926468,
+            0.10200732201337814
+          ],
+          "hinge": {
+            "angle": -0.3999999892453308,
+            "omega": 1.1640319264039078e-10
+          }
+        },
+        "b": {
+          "tick": 1215,
+          "status": "exited",
+          "output": "left",
+          "position": [
+            -0.00022786104818806052,
+            0.010953584685921669,
+            0.10200653970241547
+          ],
+          "hinge": {
+            "angle": 0.3999999655621035,
+            "omega": 2.6190719037977317e-10
+          }
+        }
+      },
+      "minimumSeparation": 0.06734173140706917,
+      "pass": true,
+      "targets": [
+        "right",
+        "left"
+      ],
+      "start": {
+        "angle": 0.3999999892453308,
+        "omega": 0
+      },
+      "release": {
+        "distance": 0.06734173140706917,
+        "firstPosition": [
+          0.09200000017881393,
+          0.0639006569981575,
+          0.07172413915395737
+        ],
+        "hinge": {
+          "angle": 0.3999999892453308,
+          "omega": 1.1640319264039078e-10
+        },
+        "firstEvent": null,
+        "clearance": -0.08799999982118606
+      },
+      "end": {
+        "angle": 0.3999999655621035,
+        "omega": 2.6190719037977317e-10
+      },
+      "lastStable": 1265
+    },
+    {
+      "delay": 576,
+      "offset": 0,
+      "init": "left",
+      "admitted": true,
+      "events": {
+        "a": {
+          "tick": 712,
+          "status": "exited",
+          "output": "left",
+          "position": [
+            -0.0002784323296509683,
+            0.010954154655337334,
+            0.10200662910938263
+          ],
+          "hinge": {
+            "angle": 0.3999999655621035,
+            "omega": 2.6190719037977317e-10
+          }
+        },
+        "b": {
+          "tick": 1289,
+          "status": "exited",
+          "output": "right",
+          "position": [
+            0.18047431111335754,
+            0.01094050519168377,
+            0.10200624912977219
+          ],
+          "hinge": {
+            "angle": -0.3999999892453308,
+            "omega": 1.1640319264039081e-10
+          }
+        }
+      },
+      "minimumSeparation": 0.10347330360592182,
+      "pass": true,
+      "targets": [
+        "left",
+        "right"
+      ],
+      "start": {
+        "angle": -0.3999999892453308,
+        "omega": 0
+      },
+      "release": {
+        "distance": 0.10347330360592182,
+        "firstPosition": [
+          0.06676555424928665,
+          0.030497610569000244,
+          0.09643539786338806
+        ],
+        "hinge": {
+          "angle": 0.37698748230033596,
+          "omega": 6.391256809234619
+        },
+        "firstEvent": null,
+        "clearance": -0.06676555424928665
+      },
+      "end": {
+        "angle": -0.3999999892453308,
+        "omega": 1.1640319264039081e-10
+      },
+      "lastStable": 1184
+    },
+    {
+      "delay": 576,
+      "offset": 0,
+      "init": "right",
+      "admitted": true,
+      "events": {
+        "a": {
+          "tick": 712,
+          "status": "exited",
+          "output": "right",
+          "position": [
+            0.1802889108657837,
+            0.010953407734632492,
+            0.10200663655996323
+          ],
+          "hinge": {
+            "angle": -0.3999999655621035,
+            "omega": 2.6190719037977317e-10
+          }
+        },
+        "b": {
+          "tick": 1289,
+          "status": "exited",
+          "output": "left",
+          "position": [
+            -0.00033277992042712867,
+            0.010950655676424503,
+            0.10200615972280502
+          ],
+          "hinge": {
+            "angle": 0.3999999892453308,
+            "omega": 1.1640319264039081e-10
+          }
+        }
+      },
+      "minimumSeparation": 0.10347336311429356,
+      "pass": true,
+      "targets": [
+        "right",
+        "left"
+      ],
+      "start": {
+        "angle": 0.3999999892453308,
+        "omega": 0
+      },
+      "release": {
+        "distance": 0.10347336311429356,
+        "firstPosition": [
+          0.1132345199584961,
+          0.030497506260871887,
+          0.09643539786338806
+        ],
+        "hinge": {
+          "angle": -0.3769750777019354,
+          "omega": 6.390430927276611
+        },
+        "firstEvent": null,
+        "clearance": -0.0667654800415039
+      },
+      "end": {
+        "angle": 0.3999999892453308,
+        "omega": 1.1640319264039081e-10
+      },
+      "lastStable": 1184
+    },
+    {
+      "delay": 576,
+      "offset": -0.002,
+      "init": "left",
+      "admitted": true,
+      "events": {
+        "a": {
+          "tick": 708,
+          "status": "exited",
+          "output": "left",
+          "position": [
+            -0.0005138067062944174,
+            0.010928800329566002,
+            0.10200658440589905
+          ],
+          "hinge": {
+            "angle": 0.3999999655621035,
+            "omega": 2.6190719037977317e-10
+          }
+        },
+        "b": {
+          "tick": 1311,
+          "status": "exited",
+          "output": "right",
+          "position": [
+            0.18023288249969482,
+            0.010953418910503387,
+            0.10200653225183487
+          ],
+          "hinge": {
+            "angle": -0.3999999655621035,
+            "omega": 2.6190719037977317e-10
+          }
+        }
+      },
+      "minimumSeparation": 0.10223531430025733,
+      "pass": true,
+      "targets": [
+        "left",
+        "right"
+      ],
+      "start": {
+        "angle": -0.3999999892453308,
+        "omega": 0
+      },
+      "release": {
+        "distance": 0.10223531430025733,
+        "firstPosition": [
+          0.06852235645055771,
+          0.030858037993311882,
+          0.09608642011880875
+        ],
+        "hinge": {
+          "angle": 0.380619697781314,
+          "omega": 3.4650397300720215
+        },
+        "firstEvent": null,
+        "clearance": -0.06852235645055771
+      },
+      "end": {
+        "angle": -0.3999999655621035,
+        "omega": 2.6190719037977317e-10
+      },
+      "lastStable": 1171
+    },
+    {
+      "delay": 576,
+      "offset": -0.002,
+      "init": "right",
+      "admitted": true,
+      "events": {
+        "a": {
+          "tick": 735,
+          "status": "exited",
+          "output": "right",
+          "position": [
+            0.18022991716861725,
+            0.010953656397759914,
+            0.10200650990009308
+          ],
+          "hinge": {
+            "angle": -0.3999999655621035,
+            "omega": 2.6190719037977317e-10
+          }
+        },
+        "b": {
+          "tick": 1251,
+          "status": "exited",
+          "output": "left",
+          "position": [
+            -0.00018479318532627076,
+            0.010955131612718105,
+            0.10200732201337814
+          ],
+          "hinge": {
+            "angle": 0.40000004766184966,
+            "omega": 3.259289371726482e-8
+          }
+        }
+      },
+      "minimumSeparation": 0.10042486008709371,
+      "pass": true,
+      "targets": [
+        "right",
+        "left"
+      ],
+      "start": {
+        "angle": 0.3999999892453308,
+        "omega": 0
+      },
+      "release": {
+        "distance": 0.10042486008709371,
+        "firstPosition": [
+          0.10613075643777847,
+          0.03864041343331337,
+          0.0976058691740036
+        ],
+        "hinge": {
+          "angle": 0.034796458251911196,
+          "omega": 29.34535789489746
+        },
+        "firstEvent": null,
+        "clearance": -0.07386924356222152
+      },
+      "end": {
+        "angle": 0.40000004766184966,
+        "omega": 3.259289371726482e-8
+      },
+      "lastStable": 1195
+    },
+    {
+      "delay": 576,
+      "offset": 0.002,
+      "init": "left",
+      "admitted": true,
+      "events": {
+        "a": {
+          "tick": 735,
+          "status": "exited",
+          "output": "left",
+          "position": [
+            -0.0001736104895826429,
+            0.010957741178572178,
+            0.10200661420822144
+          ],
+          "hinge": {
+            "angle": 0.4000008307598075,
+            "omega": 0.010100914165377617
+          }
+        },
+        "b": {
+          "tick": 1252,
+          "status": "exited",
+          "output": "right",
+          "position": [
+            0.18044239282608032,
+            0.010938514024019241,
+            0.10200721770524979
+          ],
+          "hinge": {
+            "angle": -0.3999999892453308,
+            "omega": 1.1640319264039081e-10
+          }
+        }
+      },
+      "minimumSeparation": 0.10042548968944645,
+      "pass": true,
+      "targets": [
+        "left",
+        "right"
+      ],
+      "start": {
+        "angle": -0.3999999892453308,
+        "omega": 0
+      },
+      "release": {
+        "distance": 0.10042548968944645,
+        "firstPosition": [
+          0.07386161386966705,
+          0.03864260017871857,
+          0.0976058691740036
+        ],
+        "hinge": {
+          "angle": -0.0350291023220292,
+          "omega": 29.323596954345703
+        },
+        "firstEvent": null,
+        "clearance": -0.07386161386966705
+      },
+      "end": {
+        "angle": -0.3999999892453308,
+        "omega": 1.1640319264039081e-10
+      },
+      "lastStable": 1192
+    },
+    {
+      "delay": 576,
+      "offset": 0.002,
+      "init": "right",
+      "admitted": true,
+      "events": {
+        "a": {
+          "tick": 675,
+          "status": "exited",
+          "output": "right",
+          "position": [
+            0.18015214800834656,
+            0.010957825928926468,
+            0.10200732201337814
+          ],
+          "hinge": {
+            "angle": -0.3999999892453308,
+            "omega": 1.1640319264039078e-10
+          }
+        },
+        "b": {
+          "tick": 1311,
+          "status": "exited",
+          "output": "left",
+          "position": [
+            -0.00022786104818806052,
+            0.010953584685921669,
+            0.10200653970241547
+          ],
+          "hinge": {
+            "angle": 0.3999999655621035,
+            "omega": 2.6190719037977317e-10
+          }
+        }
+      },
+      "minimumSeparation": 0.10505386355057438,
+      "pass": true,
+      "targets": [
+        "right",
+        "left"
+      ],
+      "start": {
+        "angle": 0.3999999892453308,
+        "omega": 0
+      },
+      "release": {
+        "distance": 0.10505386355057438,
+        "firstPosition": [
+          0.1185026541352272,
+          0.028704017400741577,
+          0.09649748355150223
+        ],
+        "hinge": {
+          "angle": -0.3460378736138797,
+          "omega": 2.423650026321411
+        },
+        "firstEvent": null,
+        "clearance": -0.06149734586477279
+      },
+      "end": {
+        "angle": 0.3999999655621035,
+        "omega": 2.6190719037977317e-10
+      },
+      "lastStable": 1169
+    },
+    {
+      "delay": 672,
+      "offset": 0,
+      "init": "left",
+      "admitted": true,
+      "events": {
+        "a": {
+          "tick": 712,
+          "status": "exited",
+          "output": "left",
+          "position": [
+            -0.0002784323296509683,
+            0.010954154655337334,
+            0.10200662910938263
+          ],
+          "hinge": {
+            "angle": 0.3999999655621035,
+            "omega": 2.6190719037977317e-10
+          }
+        },
+        "b": {
+          "tick": 1385,
+          "status": "exited",
+          "output": "right",
+          "position": [
+            0.18047431111335754,
+            0.01094050519168377,
+            0.10200624912977219
+          ],
+          "hinge": {
+            "angle": -0.3999999892453308,
+            "omega": 1.1640319264039081e-10
+          }
+        }
+      },
+      "minimumSeparation": 0.13435511206147943,
+      "pass": true,
+      "targets": [
+        "left",
+        "right"
+      ],
+      "start": {
+        "angle": -0.3999999892453308,
+        "omega": 0
+      },
+      "release": {
+        "distance": 0.13435511206147943,
+        "firstPosition": [
+          0.01953013800084591,
+          0.012380332686007023,
+          0.10200799256563187
+        ],
+        "hinge": {
+          "angle": 0.3999999655621035,
+          "omega": 2.6190719037977317e-10
+        },
+        "firstEvent": null,
+        "clearance": -0.01953013800084591
+      },
+      "end": {
+        "angle": -0.3999999892453308,
+        "omega": 1.1640319264039081e-10
+      },
+      "lastStable": 1088
+    },
+    {
+      "delay": 672,
+      "offset": 0,
+      "init": "right",
+      "admitted": true,
+      "events": {
+        "a": {
+          "tick": 712,
+          "status": "exited",
+          "output": "right",
+          "position": [
+            0.1802889108657837,
+            0.010953407734632492,
+            0.10200663655996323
+          ],
+          "hinge": {
+            "angle": -0.3999999655621035,
+            "omega": 2.6190719037977317e-10
+          }
+        },
+        "b": {
+          "tick": 1385,
+          "status": "exited",
+          "output": "left",
+          "position": [
+            -0.00033277992042712867,
+            0.010950655676424503,
+            0.10200615972280502
+          ],
+          "hinge": {
+            "angle": 0.3999999892453308,
+            "omega": 1.1640319264039081e-10
+          }
+        }
+      },
+      "minimumSeparation": 0.13435955185797643,
+      "pass": true,
+      "targets": [
+        "right",
+        "left"
+      ],
+      "start": {
+        "angle": 0.3999999892453308,
+        "omega": 0
+      },
+      "release": {
+        "distance": 0.13435955185797643,
+        "firstPosition": [
+          0.16047784686088562,
+          0.012379799038171768,
+          0.10200800746679306
+        ],
+        "hinge": {
+          "angle": -0.3999999655621035,
+          "omega": 2.6190719037977317e-10
+        },
+        "firstEvent": null,
+        "clearance": -0.019522153139114373
+      },
+      "end": {
+        "angle": 0.3999999892453308,
+        "omega": 1.1640319264039081e-10
+      },
+      "lastStable": 1088
+    },
+    {
+      "delay": 672,
+      "offset": -0.002,
+      "init": "left",
+      "admitted": true,
+      "events": {
+        "a": {
+          "tick": 708,
+          "status": "exited",
+          "output": "left",
+          "position": [
+            -0.0005138067062944174,
+            0.010928800329566002,
+            0.10200658440589905
+          ],
+          "hinge": {
+            "angle": 0.3999999655621035,
+            "omega": 2.6190719037977317e-10
+          }
+        },
+        "b": {
+          "tick": 1407,
+          "status": "exited",
+          "output": "right",
+          "position": [
+            0.18023288249969482,
+            0.010953418910503387,
+            0.10200653225183487
+          ],
+          "hinge": {
+            "angle": -0.3999999655621035,
+            "omega": 2.6190719037977317e-10
+          }
+        }
+      },
+      "minimumSeparation": 0.1335525217821887,
+      "pass": true,
+      "targets": [
+        "left",
+        "right"
+      ],
+      "start": {
+        "angle": -0.3999999892453308,
+        "omega": 0
+      },
+      "release": {
+        "distance": 0.1335525217821887,
+        "firstPosition": [
+          0.019106512889266014,
+          0.01234156172722578,
+          0.10200782120227814
+        ],
+        "hinge": {
+          "angle": 0.3999999655621035,
+          "omega": 2.6190719037977317e-10
+        },
+        "firstEvent": null,
+        "clearance": -0.019106512889266014
+      },
+      "end": {
+        "angle": -0.3999999655621035,
+        "omega": 2.6190719037977317e-10
+      },
+      "lastStable": 1075
+    },
+    {
+      "delay": 672,
+      "offset": -0.002,
+      "init": "right",
+      "admitted": true,
+      "events": {
+        "a": {
+          "tick": 735,
+          "status": "exited",
+          "output": "right",
+          "position": [
+            0.18022991716861725,
+            0.010953656397759914,
+            0.10200650990009308
+          ],
+          "hinge": {
+            "angle": -0.3999999655621035,
+            "omega": 2.6190719037977317e-10
+          }
+        },
+        "b": {
+          "tick": 1347,
+          "status": "exited",
+          "output": "left",
+          "position": [
+            -0.00018479318532627076,
+            0.010955131612718105,
+            0.10200732201337814
+          ],
+          "hinge": {
+            "angle": 0.40000004766184966,
+            "omega": 3.259289371726482e-8
+          }
+        }
+      },
+      "minimumSeparation": 0.12821400523184334,
+      "pass": true,
+      "targets": [
+        "right",
+        "left"
+      ],
+      "start": {
+        "angle": 0.3999999892453308,
+        "omega": 0
+      },
+      "release": {
+        "distance": 0.12821400523184334,
+        "firstPosition": [
+          0.1469147503376007,
+          0.013355420902371407,
+          0.10200725495815277
+        ],
+        "hinge": {
+          "angle": -0.3999999655621035,
+          "omega": 2.6190719037977317e-10
+        },
+        "firstEvent": null,
+        "clearance": -0.033085249662399285
+      },
+      "end": {
+        "angle": 0.40000004766184966,
+        "omega": 3.259289371726482e-8
+      },
+      "lastStable": 1099
+    },
+    {
+      "delay": 672,
+      "offset": 0.002,
+      "init": "left",
+      "admitted": true,
+      "events": {
+        "a": {
+          "tick": 735,
+          "status": "exited",
+          "output": "left",
+          "position": [
+            -0.0001736104895826429,
+            0.010957741178572178,
+            0.10200661420822144
+          ],
+          "hinge": {
+            "angle": 0.4000008307598075,
+            "omega": 0.010100914165377617
+          }
+        },
+        "b": {
+          "tick": 1348,
+          "status": "exited",
+          "output": "right",
+          "position": [
+            0.18044239282608032,
+            0.010938514024019241,
+            0.10200721770524979
+          ],
+          "hinge": {
+            "angle": -0.3999999892453308,
+            "omega": 1.1640319264039081e-10
+          }
+        }
+      },
+      "minimumSeparation": 0.1281974026232791,
+      "pass": true,
+      "targets": [
+        "left",
+        "right"
+      ],
+      "start": {
+        "angle": -0.3999999892453308,
+        "omega": 0
+      },
+      "release": {
+        "distance": 0.1281974026232791,
+        "firstPosition": [
+          0.033119723200798035,
+          0.013357236050069332,
+          0.10200735926628113
+        ],
+        "hinge": {
+          "angle": 0.4000008307598075,
+          "omega": 0.010100914165377617
+        },
+        "firstEvent": null,
+        "clearance": -0.033119723200798035
+      },
+      "end": {
+        "angle": -0.3999999892453308,
+        "omega": 1.1640319264039081e-10
+      },
+      "lastStable": 1096
+    },
+    {
+      "delay": 672,
+      "offset": 0.002,
+      "init": "right",
+      "admitted": true,
+      "events": {
+        "a": {
+          "tick": 675,
+          "status": "exited",
+          "output": "right",
+          "position": [
+            0.18015214800834656,
+            0.010957825928926468,
+            0.10200732201337814
+          ],
+          "hinge": {
+            "angle": -0.3999999892453308,
+            "omega": 1.1640319264039078e-10
+          }
+        },
+        "b": {
+          "tick": 1407,
+          "status": "exited",
+          "output": "left",
+          "position": [
+            -0.00022786104818806052,
+            0.010953584685921669,
+            0.10200653970241547
+          ],
+          "hinge": {
+            "angle": 0.3999999655621035,
+            "omega": 2.6190719037977317e-10
+          }
+        }
+      },
+      "minimumSeparation": 0.1438119111467218,
+      "pass": true,
+      "targets": [
+        "right",
+        "left"
+      ],
+      "start": {
+        "angle": 0.3999999892453308,
+        "omega": 0
+      },
+      "release": {
+        "distance": 0.1438119111467218,
+        "firstPosition": [
+          0.17825058102607727,
+          0.011094579473137856,
+          0.10200732946395874
+        ],
+        "hinge": {
+          "angle": -0.3999999892453308,
+          "omega": 1.1640319264039078e-10
+        },
+        "firstEvent": null,
+        "clearance": -0.0017494189739227228
+      },
+      "end": {
+        "angle": 0.3999999655621035,
+        "omega": 2.6190719037977317e-10
+      },
+      "lastStable": 1073
+    },
+    {
+      "delay": 768,
+      "offset": 0,
+      "init": "left",
+      "admitted": true,
+      "events": {
+        "a": {
+          "tick": 712,
+          "status": "exited",
+          "output": "left",
+          "position": [
+            -0.0002784323296509683,
+            0.010954154655337334,
+            0.10200662910938263
+          ],
+          "hinge": {
+            "angle": 0.3999999655621035,
+            "omega": 2.6190719037977317e-10
+          }
+        },
+        "b": {
+          "tick": 1481,
+          "status": "exited",
+          "output": "right",
+          "position": [
+            0.18047431111335754,
+            0.01094050519168377,
+            0.10200624912977219
+          ],
+          "hinge": {
+            "angle": -0.3999999892453308,
+            "omega": 1.1640319264039081e-10
+          }
+        }
+      },
+      "minimumSeparation": 0.17247007568022665,
+      "pass": true,
+      "targets": [
+        "left",
+        "right"
+      ],
+      "start": {
+        "angle": -0.3999999892453308,
+        "omega": 0
+      },
+      "release": {
+        "distance": 0.17247007568022665,
+        "firstPosition": [
+          -0.028459597378969193,
+          -0.0063683753833174706,
+          0.10202531516551971
+        ],
+        "hinge": {
+          "angle": 0.3999999655621035,
+          "omega": 2.6190719037977317e-10
+        },
+        "firstEvent": {
+          "tick": 712,
+          "status": "exited",
+          "output": "left",
+          "position": [
+            -0.0002784323296509683,
+            0.010954154655337334,
+            0.10200662910938263
+          ],
+          "hinge": {
+            "angle": 0.3999999655621035,
+            "omega": 2.6190719037977317e-10
+          }
+        },
+        "clearance": 0.028459597378969193
+      },
+      "end": {
+        "angle": -0.3999999892453308,
+        "omega": 1.1640319264039081e-10
+      },
+      "lastStable": 992
+    },
+    {
+      "delay": 768,
+      "offset": 0,
+      "init": "right",
+      "admitted": true,
+      "events": {
+        "a": {
+          "tick": 712,
+          "status": "exited",
+          "output": "right",
+          "position": [
+            0.1802889108657837,
+            0.010953407734632492,
+            0.10200663655996323
+          ],
+          "hinge": {
+            "angle": -0.3999999655621035,
+            "omega": 2.6190719037977317e-10
+          }
+        },
+        "b": {
+          "tick": 1481,
+          "status": "exited",
+          "output": "left",
+          "position": [
+            -0.00033277992042712867,
+            0.010950655676424503,
+            0.10200615972280502
+          ],
+          "hinge": {
+            "angle": 0.3999999892453308,
+            "omega": 1.1640319264039081e-10
+          }
+        }
+      },
+      "minimumSeparation": 0.17249282799862042,
+      "pass": true,
+      "targets": [
+        "right",
+        "left"
+      ],
+      "start": {
+        "angle": 0.3999999892453308,
+        "omega": 0
+      },
+      "release": {
+        "distance": 0.17249282799862042,
+        "firstPosition": [
+          0.20847482979297638,
+          -0.006395088508725166,
+          0.10202530771493912
+        ],
+        "hinge": {
+          "angle": -0.3999999655621035,
+          "omega": 2.6190719037977317e-10
+        },
+        "firstEvent": {
+          "tick": 712,
+          "status": "exited",
+          "output": "right",
+          "position": [
+            0.1802889108657837,
+            0.010953407734632492,
+            0.10200663655996323
+          ],
+          "hinge": {
+            "angle": -0.3999999655621035,
+            "omega": 2.6190719037977317e-10
+          }
+        },
+        "clearance": 0.028474829792976386
+      },
+      "end": {
+        "angle": 0.3999999892453308,
+        "omega": 1.1640319264039081e-10
+      },
+      "lastStable": 992
+    },
+    {
+      "delay": 768,
+      "offset": -0.002,
+      "init": "left",
+      "admitted": true,
+      "events": {
+        "a": {
+          "tick": 708,
+          "status": "exited",
+          "output": "left",
+          "position": [
+            -0.0005138067062944174,
+            0.010928800329566002,
+            0.10200658440589905
+          ],
+          "hinge": {
+            "angle": 0.3999999655621035,
+            "omega": 2.6190719037977317e-10
+          }
+        },
+        "b": {
+          "tick": 1503,
+          "status": "exited",
+          "output": "right",
+          "position": [
+            0.18023288249969482,
+            0.010953418910503387,
+            0.10200653225183487
+          ],
+          "hinge": {
+            "angle": -0.3999999655621035,
+            "omega": 2.6190719037977317e-10
+          }
+        }
+      },
+      "minimumSeparation": 0.1757959388681276,
+      "pass": true,
+      "targets": [
+        "left",
+        "right"
+      ],
+      "start": {
+        "angle": -0.3999999892453308,
+        "omega": 0
+      },
+      "release": {
+        "distance": 0.1757959388681276,
+        "firstPosition": [
+          -0.03366125747561455,
+          -0.008807537145912647,
+          0.10200658440589905
+        ],
+        "hinge": {
+          "angle": 0.3999999655621035,
+          "omega": 2.6190719037977317e-10
+        },
+        "firstEvent": {
+          "tick": 708,
+          "status": "exited",
+          "output": "left",
+          "position": [
+            -0.0005138067062944174,
+            0.010928800329566002,
+            0.10200658440589905
+          ],
+          "hinge": {
+            "angle": 0.3999999655621035,
+            "omega": 2.6190719037977317e-10
+          }
+        },
+        "clearance": 0.03366125747561455
+      },
+      "end": {
+        "angle": -0.3999999655621035,
+        "omega": 2.6190719037977317e-10
+      },
+      "lastStable": 979
+    },
+    {
+      "delay": 768,
+      "offset": -0.002,
+      "init": "right",
+      "admitted": true,
+      "events": {
+        "a": {
+          "tick": 735,
+          "status": "exited",
+          "output": "right",
+          "position": [
+            0.18022991716861725,
+            0.010953656397759914,
+            0.10200650990009308
+          ],
+          "hinge": {
+            "angle": -0.3999999655621035,
+            "omega": 2.6190719037977317e-10
+          }
+        },
+        "b": {
+          "tick": 1443,
+          "status": "exited",
+          "output": "left",
+          "position": [
+            -0.00018479318532627076,
+            0.010955131612718105,
+            0.10200732201337814
+          ],
+          "hinge": {
+            "angle": 0.40000004766184966,
+            "omega": 3.259289371726482e-8
+          }
+        }
+      },
+      "minimumSeparation": 0.16149752843046075,
+      "pass": true,
+      "targets": [
+        "right",
+        "left"
+      ],
+      "start": {
+        "angle": 0.3999999892453308,
+        "omega": 0
+      },
+      "release": {
+        "distance": 0.16149752843046075,
+        "firstPosition": [
+          0.19786958396434784,
+          0.005177708342671394,
+          0.10200650990009308
+        ],
+        "hinge": {
+          "angle": -0.3999999655621035,
+          "omega": 2.6190719037977317e-10
+        },
+        "firstEvent": {
+          "tick": 735,
+          "status": "exited",
+          "output": "right",
+          "position": [
+            0.18022991716861725,
+            0.010953656397759914,
+            0.10200650990009308
+          ],
+          "hinge": {
+            "angle": -0.3999999655621035,
+            "omega": 2.6190719037977317e-10
+          }
+        },
+        "clearance": 0.017869583964347846
+      },
+      "end": {
+        "angle": 0.40000004766184966,
+        "omega": 3.259289371726482e-8
+      },
+      "lastStable": 1003
+    },
+    {
+      "delay": 768,
+      "offset": 0.002,
+      "init": "left",
+      "admitted": true,
+      "events": {
+        "a": {
+          "tick": 735,
+          "status": "exited",
+          "output": "left",
+          "position": [
+            -0.0001736104895826429,
+            0.010957741178572178,
+            0.10200661420822144
+          ],
+          "hinge": {
+            "angle": 0.4000008307598075,
+            "omega": 0.010100914165377617
+          }
+        },
+        "b": {
+          "tick": 1444,
+          "status": "exited",
+          "output": "right",
+          "position": [
+            0.18044239282608032,
+            0.010938514024019241,
+            0.10200721770524979
+          ],
+          "hinge": {
+            "angle": -0.3999999892453308,
+            "omega": 1.1640319264039081e-10
+          }
+        }
+      },
+      "minimumSeparation": 0.16145351174163483,
+      "pass": true,
+      "targets": [
+        "left",
+        "right"
+      ],
+      "start": {
+        "angle": -0.3999999892453308,
+        "omega": 0
+      },
+      "release": {
+        "distance": 0.16145351174163483,
+        "firstPosition": [
+          -0.017807628959417343,
+          0.005182318855077028,
+          0.10200661420822144
+        ],
+        "hinge": {
+          "angle": 0.4000008307598075,
+          "omega": 0.010100914165377617
+        },
+        "firstEvent": {
+          "tick": 735,
+          "status": "exited",
+          "output": "left",
+          "position": [
+            -0.0001736104895826429,
+            0.010957741178572178,
+            0.10200661420822144
+          ],
+          "hinge": {
+            "angle": 0.4000008307598075,
+            "omega": 0.010100914165377617
+          }
+        },
+        "clearance": 0.017807628959417343
+      },
+      "end": {
+        "angle": -0.3999999892453308,
+        "omega": 1.1640319264039081e-10
+      },
+      "lastStable": 1000
+    },
+    {
+      "delay": 768,
+      "offset": 0.002,
+      "init": "right",
+      "admitted": true,
+      "events": {
+        "a": {
+          "tick": 675,
+          "status": "exited",
+          "output": "right",
+          "position": [
+            0.18015214800834656,
+            0.010957825928926468,
+            0.10200732201337814
+          ],
+          "hinge": {
+            "angle": -0.3999999892453308,
+            "omega": 1.1640319264039078e-10
+          }
+        },
+        "b": {
+          "tick": 1503,
+          "status": "exited",
+          "output": "left",
+          "position": [
+            -0.00022786104818806052,
+            0.010953584685921669,
+            0.10200653970241547
+          ],
+          "hinge": {
+            "angle": 0.3999999655621035,
+            "omega": 2.6190719037977317e-10
+          }
+        }
+      },
+      "minimumSeparation": 0.20805241151776394,
+      "pass": true,
+      "targets": [
+        "right",
+        "left"
+      ],
+      "start": {
+        "angle": 0.3999999892453308,
+        "omega": 0
+      },
+      "release": {
+        "distance": 0.20805241151776394,
+        "firstPosition": [
+          0.2390877902507782,
+          -0.0375286303460598,
+          0.10213088989257812
+        ],
+        "hinge": {
+          "angle": -0.3999999892453308,
+          "omega": 1.1640319264039078e-10
+        },
+        "firstEvent": {
+          "tick": 675,
+          "status": "exited",
+          "output": "right",
+          "position": [
+            0.18015214800834656,
+            0.010957825928926468,
+            0.10200732201337814
+          ],
+          "hinge": {
+            "angle": -0.3999999892453308,
+            "omega": 1.1640319264039078e-10
+          }
+        },
+        "clearance": 0.059087790250778205
+      },
+      "end": {
+        "angle": 0.3999999655621035,
+        "omega": 2.6190719037977317e-10
+      },
+      "lastStable": 977
+    }
+  ]
+}

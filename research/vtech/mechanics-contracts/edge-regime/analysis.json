@@ -1,0 +1,1036 @@
+{
+  "sourceSha256": "3bcf6a89bcc7a631346b68634489d939d4b4d7da393bdf19db1f461d8921e6a5",
+  "cases": 42,
+  "stats": {
+    "positiveImpulseAfterLipTicks": [
+      5,
+      24
+    ],
+    "solverActiveAfterLipTicks": [
+      32,
+      47
+    ],
+    "solverTailAfterLastPositiveTicks": [
+      10,
+      41
+    ],
+    "lastPositiveSin": [
+      0.20263856323928178,
+      0.668033405512105
+    ],
+    "maxAbsRadialErrorMm": 0.08528974370388553,
+    "maxAbsSlipMmS": 65.12028717518785,
+    "casesWithCompetingSolver": 16,
+    "casesWithPositiveAfterLip": 42
+  },
+  "rows": [
+    {
+      "case": {
+        "x": 86,
+        "y": 73,
+        "z": 5,
+        "r": 11,
+        "pose": "left",
+        "kind": "nominal"
+      },
+      "lip": 459,
+      "rock": 510,
+      "lastSolverBeforeRock": 506,
+      "lastPositiveBeforeRock": 465,
+      "positiveSampleCount": 7,
+      "solverSampleCount": 48,
+      "lastPositiveSample": {
+        "sin": 0.2297394640489481,
+        "radialErrorMm": 0.006629536691290738,
+        "slipMmS": -0.4890497046694122
+      },
+      "firstCompetingSolver": null,
+      "positiveRadialErrorMaxMm": 0.07871149496346952,
+      "positiveTangentialSlipMaxMmS": 2.1294556205184563
+    },
+    {
+      "case": {
+        "x": 86,
+        "y": 73,
+        "z": 5,
+        "r": 11,
+        "pose": "right",
+        "kind": "nominal"
+      },
+      "lip": 459,
+      "rock": 492,
+      "lastSolverBeforeRock": 491,
+      "lastPositiveBeforeRock": 465,
+      "positiveSampleCount": 7,
+      "solverSampleCount": 33,
+      "lastPositiveSample": {
+        "sin": 0.2297394640489481,
+        "radialErrorMm": 0.006629536691290738,
+        "slipMmS": -0.4890497046694122
+      },
+      "firstCompetingSolver": null,
+      "positiveRadialErrorMaxMm": 0.07871149496346952,
+      "positiveTangentialSlipMaxMmS": 2.1294556205184563
+    },
+    {
+      "case": {
+        "x": 88,
+        "y": 73,
+        "z": 5,
+        "r": 11,
+        "pose": "left",
+        "kind": "nominal"
+      },
+      "lip": 459,
+      "rock": 504,
+      "lastSolverBeforeRock": 503,
+      "lastPositiveBeforeRock": 465,
+      "positiveSampleCount": 7,
+      "solverSampleCount": 45,
+      "lastPositiveSample": {
+        "sin": 0.2297394640489481,
+        "radialErrorMm": 0.006629536691290738,
+        "slipMmS": -0.4890497046694122
+      },
+      "firstCompetingSolver": null,
+      "positiveRadialErrorMaxMm": 0.07871149496346952,
+      "positiveTangentialSlipMaxMmS": 2.1294556205184563
+    },
+    {
+      "case": {
+        "x": 88,
+        "y": 73,
+        "z": 5,
+        "r": 11,
+        "pose": "right",
+        "kind": "nominal"
+      },
+      "lip": 459,
+      "rock": 496,
+      "lastSolverBeforeRock": 495,
+      "lastPositiveBeforeRock": 465,
+      "positiveSampleCount": 7,
+      "solverSampleCount": 37,
+      "lastPositiveSample": {
+        "sin": 0.2297394640489481,
+        "radialErrorMm": 0.006629536691290738,
+        "slipMmS": -0.4890497046694122
+      },
+      "firstCompetingSolver": null,
+      "positiveRadialErrorMaxMm": 0.07871149496346952,
+      "positiveTangentialSlipMaxMmS": 2.1294556205184563
+    },
+    {
+      "case": {
+        "x": 90,
+        "y": 73,
+        "z": 5,
+        "r": 11,
+        "pose": "left",
+        "kind": "nominal"
+      },
+      "lip": 459,
+      "rock": 498,
+      "lastSolverBeforeRock": 497,
+      "lastPositiveBeforeRock": 465,
+      "positiveSampleCount": 7,
+      "solverSampleCount": 39,
+      "lastPositiveSample": {
+        "sin": 0.2297394640489481,
+        "radialErrorMm": 0.006629536691290738,
+        "slipMmS": -0.4890497046694122
+      },
+      "firstCompetingSolver": null,
+      "positiveRadialErrorMaxMm": 0.07871149496346952,
+      "positiveTangentialSlipMaxMmS": 2.1294556205184563
+    },
+    {
+      "case": {
+        "x": 90,
+        "y": 73,
+        "z": 5,
+        "r": 11,
+        "pose": "right",
+        "kind": "nominal"
+      },
+      "lip": 459,
+      "rock": 498,
+      "lastSolverBeforeRock": 497,
+      "lastPositiveBeforeRock": 465,
+      "positiveSampleCount": 7,
+      "solverSampleCount": 39,
+      "lastPositiveSample": {
+        "sin": 0.2297394640489481,
+        "radialErrorMm": 0.006629536691290738,
+        "slipMmS": -0.4890497046694122
+      },
+      "firstCompetingSolver": null,
+      "positiveRadialErrorMaxMm": 0.07871149496346952,
+      "positiveTangentialSlipMaxMmS": 2.1294556205184563
+    },
+    {
+      "case": {
+        "x": 92,
+        "y": 73,
+        "z": 5,
+        "r": 11,
+        "pose": "left",
+        "kind": "nominal"
+      },
+      "lip": 459,
+      "rock": 496,
+      "lastSolverBeforeRock": 495,
+      "lastPositiveBeforeRock": 465,
+      "positiveSampleCount": 7,
+      "solverSampleCount": 37,
+      "lastPositiveSample": {
+        "sin": 0.2297394640489481,
+        "radialErrorMm": 0.006629536691290738,
+        "slipMmS": -0.4890497046694122
+      },
+      "firstCompetingSolver": null,
+      "positiveRadialErrorMaxMm": 0.07871149496346952,
+      "positiveTangentialSlipMaxMmS": 2.1294556205184563
+    },
+    {
+      "case": {
+        "x": 92,
+        "y": 73,
+        "z": 5,
+        "r": 11,
+        "pose": "right",
+        "kind": "nominal"
+      },
+      "lip": 459,
+      "rock": 504,
+      "lastSolverBeforeRock": 503,
+      "lastPositiveBeforeRock": 465,
+      "positiveSampleCount": 7,
+      "solverSampleCount": 45,
+      "lastPositiveSample": {
+        "sin": 0.2297394640489481,
+        "radialErrorMm": 0.006629536691290738,
+        "slipMmS": -0.4890497046694122
+      },
+      "firstCompetingSolver": null,
+      "positiveRadialErrorMaxMm": 0.07871149496346952,
+      "positiveTangentialSlipMaxMmS": 2.1294556205184563
+    },
+    {
+      "case": {
+        "x": 94,
+        "y": 73,
+        "z": 5,
+        "r": 11,
+        "pose": "left",
+        "kind": "nominal"
+      },
+      "lip": 459,
+      "rock": 492,
+      "lastSolverBeforeRock": 491,
+      "lastPositiveBeforeRock": 465,
+      "positiveSampleCount": 7,
+      "solverSampleCount": 33,
+      "lastPositiveSample": {
+        "sin": 0.2297394640489481,
+        "radialErrorMm": 0.006629536691290738,
+        "slipMmS": -0.4890497046694122
+      },
+      "firstCompetingSolver": null,
+      "positiveRadialErrorMaxMm": 0.07871149496346952,
+      "positiveTangentialSlipMaxMmS": 2.1294556205184563
+    },
+    {
+      "case": {
+        "x": 94,
+        "y": 73,
+        "z": 5,
+        "r": 11,
+        "pose": "right",
+        "kind": "nominal"
+      },
+      "lip": 459,
+      "rock": 510,
+      "lastSolverBeforeRock": 506,
+      "lastPositiveBeforeRock": 465,
+      "positiveSampleCount": 7,
+      "solverSampleCount": 48,
+      "lastPositiveSample": {
+        "sin": 0.2297394640489481,
+        "radialErrorMm": 0.006629536691290738,
+        "slipMmS": -0.4890497046694122
+      },
+      "firstCompetingSolver": null,
+      "positiveRadialErrorMaxMm": 0.07871149496346952,
+      "positiveTangentialSlipMaxMmS": 2.1294556205184563
+    },
+    {
+      "case": {
+        "x": 86,
+        "y": 72,
+        "z": 4,
+        "r": 10.9,
+        "pose": "left",
+        "kind": "corner"
+      },
+      "lip": 462,
+      "rock": 514,
+      "lastSolverBeforeRock": 507,
+      "lastPositiveBeforeRock": 478,
+      "positiveSampleCount": 7,
+      "solverSampleCount": 46,
+      "lastPositiveSample": {
+        "sin": 0.48490285333939215,
+        "radialErrorMm": 0.056984917032945503,
+        "slipMmS": 23.912816854707387
+      },
+      "firstCompetingSolver": null,
+      "positiveRadialErrorMaxMm": 0.07775084780979036,
+      "positiveTangentialSlipMaxMmS": 23.912816854707387
+    },
+    {
+      "case": {
+        "x": 86,
+        "y": 72,
+        "z": 4,
+        "r": 10.9,
+        "pose": "right",
+        "kind": "corner"
+      },
+      "lip": 462,
+      "rock": 496,
+      "lastSolverBeforeRock": 495,
+      "lastPositiveBeforeRock": 478,
+      "positiveSampleCount": 7,
+      "solverSampleCount": 34,
+      "lastPositiveSample": {
+        "sin": 0.48490285333939215,
+        "radialErrorMm": 0.056984917032945503,
+        "slipMmS": 23.912816854707387
+      },
+      "firstCompetingSolver": null,
+      "positiveRadialErrorMaxMm": 0.07775084780979036,
+      "positiveTangentialSlipMaxMmS": 23.912816854707387
+    },
+    {
+      "case": {
+        "x": 86,
+        "y": 72,
+        "z": 4,
+        "r": 11.1,
+        "pose": "left",
+        "kind": "corner"
+      },
+      "lip": 462,
+      "rock": 515,
+      "lastSolverBeforeRock": 507,
+      "lastPositiveBeforeRock": 486,
+      "positiveSampleCount": 9,
+      "solverSampleCount": 46,
+      "lastPositiveSample": {
+        "sin": 0.668033405512105,
+        "radialErrorMm": 0.08528974370388553,
+        "slipMmS": 65.12028717518785
+      },
+      "firstCompetingSolver": 462,
+      "positiveRadialErrorMaxMm": 0.08528974370388553,
+      "positiveTangentialSlipMaxMmS": 65.12028717518785
+    },
+    {
+      "case": {
+        "x": 86,
+        "y": 72,
+        "z": 4,
+        "r": 11.1,
+        "pose": "right",
+        "kind": "corner"
+      },
+      "lip": 462,
+      "rock": 497,
+      "lastSolverBeforeRock": 496,
+      "lastPositiveBeforeRock": 486,
+      "positiveSampleCount": 9,
+      "solverSampleCount": 35,
+      "lastPositiveSample": {
+        "sin": 0.668033405512105,
+        "radialErrorMm": 0.08528974370388553,
+        "slipMmS": 65.12028717518785
+      },
+      "firstCompetingSolver": 462,
+      "positiveRadialErrorMaxMm": 0.08528974370388553,
+      "positiveTangentialSlipMaxMmS": 65.12028717518785
+    },
+    {
+      "case": {
+        "x": 86,
+        "y": 72,
+        "z": 6,
+        "r": 10.9,
+        "pose": "left",
+        "kind": "corner"
+      },
+      "lip": 454,
+      "rock": 506,
+      "lastSolverBeforeRock": 500,
+      "lastPositiveBeforeRock": 462,
+      "positiveSampleCount": 9,
+      "solverSampleCount": 47,
+      "lastPositiveSample": {
+        "sin": 0.27256255913225175,
+        "radialErrorMm": 0.03856714683394635,
+        "slipMmS": 1.2293617445557743
+      },
+      "firstCompetingSolver": null,
+      "positiveRadialErrorMaxMm": 0.07877126851866656,
+      "positiveTangentialSlipMaxMmS": 1.6661090448823757
+    },
+    {
+      "case": {
+        "x": 86,
+        "y": 72,
+        "z": 6,
+        "r": 10.9,
+        "pose": "right",
+        "kind": "corner"
+      },
+      "lip": 454,
+      "rock": 488,
+      "lastSolverBeforeRock": 487,
+      "lastPositiveBeforeRock": 462,
+      "positiveSampleCount": 9,
+      "solverSampleCount": 34,
+      "lastPositiveSample": {
+        "sin": 0.27256255913225175,
+        "radialErrorMm": 0.03856714683394635,
+        "slipMmS": 1.2293617445557743
+      },
+      "firstCompetingSolver": null,
+      "positiveRadialErrorMaxMm": 0.07877126851866656,
+      "positiveTangentialSlipMaxMmS": 1.6661090448823757
+    },
+    {
+      "case": {
+        "x": 86,
+        "y": 72,
+        "z": 6,
+        "r": 11.1,
+        "pose": "left",
+        "kind": "corner"
+      },
+      "lip": 455,
+      "rock": 505,
+      "lastSolverBeforeRock": 500,
+      "lastPositiveBeforeRock": 462,
+      "positiveSampleCount": 8,
+      "solverSampleCount": 46,
+      "lastPositiveSample": {
+        "sin": 0.2666339519112803,
+        "radialErrorMm": 0.04112902246202843,
+        "slipMmS": 0.22816638405583944
+      },
+      "firstCompetingSolver": 455,
+      "positiveRadialErrorMaxMm": 0.07590729592706147,
+      "positiveTangentialSlipMaxMmS": 1.80936849533731
+    },
+    {
+      "case": {
+        "x": 86,
+        "y": 72,
+        "z": 6,
+        "r": 11.1,
+        "pose": "right",
+        "kind": "corner"
+      },
+      "lip": 455,
+      "rock": 489,
+      "lastSolverBeforeRock": 488,
+      "lastPositiveBeforeRock": 462,
+      "positiveSampleCount": 8,
+      "solverSampleCount": 34,
+      "lastPositiveSample": {
+        "sin": 0.2666339519112803,
+        "radialErrorMm": 0.04112902246202843,
+        "slipMmS": 0.22816638405583944
+      },
+      "firstCompetingSolver": 455,
+      "positiveRadialErrorMaxMm": 0.07590729592706147,
+      "positiveTangentialSlipMaxMmS": 1.80936849533731
+    },
+    {
+      "case": {
+        "x": 86,
+        "y": 74,
+        "z": 4,
+        "r": 10.9,
+        "pose": "left",
+        "kind": "corner"
+      },
+      "lip": 462,
+      "rock": 513,
+      "lastSolverBeforeRock": 508,
+      "lastPositiveBeforeRock": 467,
+      "positiveSampleCount": 6,
+      "solverSampleCount": 47,
+      "lastPositiveSample": {
+        "sin": 0.20263856323928178,
+        "radialErrorMm": -0.0003740792358151168,
+        "slipMmS": -0.9047939501338078
+      },
+      "firstCompetingSolver": null,
+      "positiveRadialErrorMaxMm": 0.07911695070457547,
+      "positiveTangentialSlipMaxMmS": 2.2473407421925913
+    },
+    {
+      "case": {
+        "x": 86,
+        "y": 74,
+        "z": 4,
+        "r": 10.9,
+        "pose": "right",
+        "kind": "corner"
+      },
+      "lip": 462,
+      "rock": 495,
+      "lastSolverBeforeRock": 494,
+      "lastPositiveBeforeRock": 467,
+      "positiveSampleCount": 6,
+      "solverSampleCount": 33,
+      "lastPositiveSample": {
+        "sin": 0.20263856323928178,
+        "radialErrorMm": -0.0003740792358151168,
+        "slipMmS": -0.9047939501338078
+      },
+      "firstCompetingSolver": null,
+      "positiveRadialErrorMaxMm": 0.07911695070457547,
+      "positiveTangentialSlipMaxMmS": 2.2473407421925913
+    },
+    {
+      "case": {
+        "x": 86,
+        "y": 74,
+        "z": 4,
+        "r": 11.1,
+        "pose": "left",
+        "kind": "corner"
+      },
+      "lip": 463,
+      "rock": 513,
+      "lastSolverBeforeRock": 508,
+      "lastPositiveBeforeRock": 470,
+      "positiveSampleCount": 8,
+      "solverSampleCount": 46,
+      "lastPositiveSample": {
+        "sin": 0.269179968915503,
+        "radialErrorMm": 0.045110522294043776,
+        "slipMmS": 0.15138775998661913
+      },
+      "firstCompetingSolver": 463,
+      "positiveRadialErrorMaxMm": 0.07610798291930188,
+      "positiveTangentialSlipMaxMmS": 1.877632781578427
+    },
+    {
+      "case": {
+        "x": 86,
+        "y": 74,
+        "z": 4,
+        "r": 11.1,
+        "pose": "right",
+        "kind": "corner"
+      },
+      "lip": 463,
+      "rock": 497,
+      "lastSolverBeforeRock": 496,
+      "lastPositiveBeforeRock": 470,
+      "positiveSampleCount": 8,
+      "solverSampleCount": 34,
+      "lastPositiveSample": {
+        "sin": 0.269179968915503,
+        "radialErrorMm": 0.045110522294043776,
+        "slipMmS": 0.15138775998661913
+      },
+      "firstCompetingSolver": 463,
+      "positiveRadialErrorMaxMm": 0.07610798291930188,
+      "positiveTangentialSlipMaxMmS": 1.877632781578427
+    },
+    {
+      "case": {
+        "x": 86,
+        "y": 74,
+        "z": 6,
+        "r": 10.9,
+        "pose": "left",
+        "kind": "corner"
+      },
+      "lip": 455,
+      "rock": 507,
+      "lastSolverBeforeRock": 500,
+      "lastPositiveBeforeRock": 462,
+      "positiveSampleCount": 8,
+      "solverSampleCount": 46,
+      "lastPositiveSample": {
+        "sin": 0.2623671244685219,
+        "radialErrorMm": 0.034745509130654995,
+        "slipMmS": 0.04357786494961147
+      },
+      "firstCompetingSolver": null,
+      "positiveRadialErrorMaxMm": 0.07704504648408061,
+      "positiveTangentialSlipMaxMmS": 1.9251781931636174
+    },
+    {
+      "case": {
+        "x": 86,
+        "y": 74,
+        "z": 6,
+        "r": 10.9,
+        "pose": "right",
+        "kind": "corner"
+      },
+      "lip": 455,
+      "rock": 489,
+      "lastSolverBeforeRock": 488,
+      "lastPositiveBeforeRock": 462,
+      "positiveSampleCount": 8,
+      "solverSampleCount": 34,
+      "lastPositiveSample": {
+        "sin": 0.2623671244685219,
+        "radialErrorMm": 0.034745509130654995,
+        "slipMmS": 0.04357786494961147
+      },
+      "firstCompetingSolver": null,
+      "positiveRadialErrorMaxMm": 0.07704504648408061,
+      "positiveTangentialSlipMaxMmS": 1.9251781931636174
+    },
+    {
+      "case": {
+        "x": 86,
+        "y": 74,
+        "z": 6,
+        "r": 11.1,
+        "pose": "left",
+        "kind": "corner"
+      },
+      "lip": 455,
+      "rock": 507,
+      "lastSolverBeforeRock": 501,
+      "lastPositiveBeforeRock": 462,
+      "positiveSampleCount": 8,
+      "solverSampleCount": 47,
+      "lastPositiveSample": {
+        "sin": 0.25600387934935614,
+        "radialErrorMm": 0.02833927830447358,
+        "slipMmS": 0.02519794393634811
+      },
+      "firstCompetingSolver": 455,
+      "positiveRadialErrorMaxMm": 0.07808124618060752,
+      "positiveTangentialSlipMaxMmS": 1.9041577522809234
+    },
+    {
+      "case": {
+        "x": 86,
+        "y": 74,
+        "z": 6,
+        "r": 11.1,
+        "pose": "right",
+        "kind": "corner"
+      },
+      "lip": 455,
+      "rock": 489,
+      "lastSolverBeforeRock": 488,
+      "lastPositiveBeforeRock": 462,
+      "positiveSampleCount": 8,
+      "solverSampleCount": 34,
+      "lastPositiveSample": {
+        "sin": 0.25600387934935614,
+        "radialErrorMm": 0.02833927830447358,
+        "slipMmS": 0.02519794393634811
+      },
+      "firstCompetingSolver": 455,
+      "positiveRadialErrorMaxMm": 0.07808124618060752,
+      "positiveTangentialSlipMaxMmS": 1.9041577522809234
+    },
+    {
+      "case": {
+        "x": 94,
+        "y": 72,
+        "z": 4,
+        "r": 10.9,
+        "pose": "left",
+        "kind": "corner"
+      },
+      "lip": 462,
+      "rock": 496,
+      "lastSolverBeforeRock": 495,
+      "lastPositiveBeforeRock": 478,
+      "positiveSampleCount": 7,
+      "solverSampleCount": 34,
+      "lastPositiveSample": {
+        "sin": 0.48490285333939215,
+        "radialErrorMm": 0.056984917032945503,
+        "slipMmS": 23.912816854707387
+      },
+      "firstCompetingSolver": null,
+      "positiveRadialErrorMaxMm": 0.07775084780979036,
+      "positiveTangentialSlipMaxMmS": 23.912816854707387
+    },
+    {
+      "case": {
+        "x": 94,
+        "y": 72,
+        "z": 4,
+        "r": 10.9,
+        "pose": "right",
+        "kind": "corner"
+      },
+      "lip": 462,
+      "rock": 514,
+      "lastSolverBeforeRock": 507,
+      "lastPositiveBeforeRock": 478,
+      "positiveSampleCount": 7,
+      "solverSampleCount": 46,
+      "lastPositiveSample": {
+        "sin": 0.48490285333939215,
+        "radialErrorMm": 0.056984917032945503,
+        "slipMmS": 23.912816854707387
+      },
+      "firstCompetingSolver": null,
+      "positiveRadialErrorMaxMm": 0.07775084780979036,
+      "positiveTangentialSlipMaxMmS": 23.912816854707387
+    },
+    {
+      "case": {
+        "x": 94,
+        "y": 72,
+        "z": 4,
+        "r": 11.1,
+        "pose": "left",
+        "kind": "corner"
+      },
+      "lip": 462,
+      "rock": 497,
+      "lastSolverBeforeRock": 496,
+      "lastPositiveBeforeRock": 486,
+      "positiveSampleCount": 9,
+      "solverSampleCount": 35,
+      "lastPositiveSample": {
+        "sin": 0.668033405512105,
+        "radialErrorMm": 0.08528974370388553,
+        "slipMmS": 65.12028717518785
+      },
+      "firstCompetingSolver": 462,
+      "positiveRadialErrorMaxMm": 0.08528974370388553,
+      "positiveTangentialSlipMaxMmS": 65.12028717518785
+    },
+    {
+      "case": {
+        "x": 94,
+        "y": 72,
+        "z": 4,
+        "r": 11.1,
+        "pose": "right",
+        "kind": "corner"
+      },
+      "lip": 462,
+      "rock": 515,
+      "lastSolverBeforeRock": 507,
+      "lastPositiveBeforeRock": 486,
+      "positiveSampleCount": 9,
+      "solverSampleCount": 46,
+      "lastPositiveSample": {
+        "sin": 0.668033405512105,
+        "radialErrorMm": 0.08528974370388553,
+        "slipMmS": 65.12028717518785
+      },
+      "firstCompetingSolver": 462,
+      "positiveRadialErrorMaxMm": 0.08528974370388553,
+      "positiveTangentialSlipMaxMmS": 65.12028717518785
+    },
+    {
+      "case": {
+        "x": 94,
+        "y": 72,
+        "z": 6,
+        "r": 10.9,
+        "pose": "left",
+        "kind": "corner"
+      },
+      "lip": 454,
+      "rock": 488,
+      "lastSolverBeforeRock": 487,
+      "lastPositiveBeforeRock": 462,
+      "positiveSampleCount": 9,
+      "solverSampleCount": 34,
+      "lastPositiveSample": {
+        "sin": 0.27256255913225175,
+        "radialErrorMm": 0.03856714683394635,
+        "slipMmS": 1.2293617445557743
+      },
+      "firstCompetingSolver": null,
+      "positiveRadialErrorMaxMm": 0.07877126851866656,
+      "positiveTangentialSlipMaxMmS": 1.6661090448823757
+    },
+    {
+      "case": {
+        "x": 94,
+        "y": 72,
+        "z": 6,
+        "r": 10.9,
+        "pose": "right",
+        "kind": "corner"
+      },
+      "lip": 454,
+      "rock": 506,
+      "lastSolverBeforeRock": 500,
+      "lastPositiveBeforeRock": 462,
+      "positiveSampleCount": 9,
+      "solverSampleCount": 47,
+      "lastPositiveSample": {
+        "sin": 0.27256255913225175,
+        "radialErrorMm": 0.03856714683394635,
+        "slipMmS": 1.2293617445557743
+      },
+      "firstCompetingSolver": null,
+      "positiveRadialErrorMaxMm": 0.07877126851866656,
+      "positiveTangentialSlipMaxMmS": 1.6661090448823757
+    },
+    {
+      "case": {
+        "x": 94,
+        "y": 72,
+        "z": 6,
+        "r": 11.1,
+        "pose": "left",
+        "kind": "corner"
+      },
+      "lip": 455,
+      "rock": 489,
+      "lastSolverBeforeRock": 488,
+      "lastPositiveBeforeRock": 462,
+      "positiveSampleCount": 8,
+      "solverSampleCount": 34,
+      "lastPositiveSample": {
+        "sin": 0.2666339519112803,
+        "radialErrorMm": 0.04112902246202843,
+        "slipMmS": 0.22816638405583944
+      },
+      "firstCompetingSolver": 455,
+      "positiveRadialErrorMaxMm": 0.07590729592706147,
+      "positiveTangentialSlipMaxMmS": 1.80936849533731
+    },
+    {
+      "case": {
+        "x": 94,
+        "y": 72,
+        "z": 6,
+        "r": 11.1,
+        "pose": "right",
+        "kind": "corner"
+      },
+      "lip": 455,
+      "rock": 505,
+      "lastSolverBeforeRock": 500,
+      "lastPositiveBeforeRock": 462,
+      "positiveSampleCount": 8,
+      "solverSampleCount": 46,
+      "lastPositiveSample": {
+        "sin": 0.2666339519112803,
+        "radialErrorMm": 0.04112902246202843,
+        "slipMmS": 0.22816638405583944
+      },
+      "firstCompetingSolver": 455,
+      "positiveRadialErrorMaxMm": 0.07590729592706147,
+      "positiveTangentialSlipMaxMmS": 1.80936849533731
+    },
+    {
+      "case": {
+        "x": 94,
+        "y": 74,
+        "z": 4,
+        "r": 10.9,
+        "pose": "left",
+        "kind": "corner"
+      },
+      "lip": 462,
+      "rock": 495,
+      "lastSolverBeforeRock": 494,
+      "lastPositiveBeforeRock": 467,
+      "positiveSampleCount": 6,
+      "solverSampleCount": 33,
+      "lastPositiveSample": {
+        "sin": 0.20263856323928178,
+        "radialErrorMm": -0.0003740792358151168,
+        "slipMmS": -0.9047939501338078
+      },
+      "firstCompetingSolver": null,
+      "positiveRadialErrorMaxMm": 0.07911695070457547,
+      "positiveTangentialSlipMaxMmS": 2.2473407421925913
+    },
+    {
+      "case": {
+        "x": 94,
+        "y": 74,
+        "z": 4,
+        "r": 10.9,
+        "pose": "right",
+        "kind": "corner"
+      },
+      "lip": 462,
+      "rock": 513,
+      "lastSolverBeforeRock": 508,
+      "lastPositiveBeforeRock": 467,
+      "positiveSampleCount": 6,
+      "solverSampleCount": 47,
+      "lastPositiveSample": {
+        "sin": 0.20263856323928178,
+        "radialErrorMm": -0.0003740792358151168,
+        "slipMmS": -0.9047939501338078
+      },
+      "firstCompetingSolver": null,
+      "positiveRadialErrorMaxMm": 0.07911695070457547,
+      "positiveTangentialSlipMaxMmS": 2.2473407421925913
+    },
+    {
+      "case": {
+        "x": 94,
+        "y": 74,
+        "z": 4,
+        "r": 11.1,
+        "pose": "left",
+        "kind": "corner"
+      },
+      "lip": 463,
+      "rock": 497,
+      "lastSolverBeforeRock": 496,
+      "lastPositiveBeforeRock": 470,
+      "positiveSampleCount": 8,
+      "solverSampleCount": 34,
+      "lastPositiveSample": {
+        "sin": 0.269179968915503,
+        "radialErrorMm": 0.045110522294043776,
+        "slipMmS": 0.15138775998661913
+      },
+      "firstCompetingSolver": 463,
+      "positiveRadialErrorMaxMm": 0.07610798291930188,
+      "positiveTangentialSlipMaxMmS": 1.877632781578427
+    },
+    {
+      "case": {
+        "x": 94,
+        "y": 74,
+        "z": 4,
+        "r": 11.1,
+        "pose": "right",
+        "kind": "corner"
+      },
+      "lip": 463,
+      "rock": 513,
+      "lastSolverBeforeRock": 508,
+      "lastPositiveBeforeRock": 470,
+      "positiveSampleCount": 8,
+      "solverSampleCount": 46,
+      "lastPositiveSample": {
+        "sin": 0.269179968915503,
+        "radialErrorMm": 0.045110522294043776,
+        "slipMmS": 0.15138775998661913
+      },
+      "firstCompetingSolver": 463,
+      "positiveRadialErrorMaxMm": 0.07610798291930188,
+      "positiveTangentialSlipMaxMmS": 1.877632781578427
+    },
+    {
+      "case": {
+        "x": 94,
+        "y": 74,
+        "z": 6,
+        "r": 10.9,
+        "pose": "left",
+        "kind": "corner"
+      },
+      "lip": 455,
+      "rock": 489,
+      "lastSolverBeforeRock": 488,
+      "lastPositiveBeforeRock": 462,
+      "positiveSampleCount": 8,
+      "solverSampleCount": 34,
+      "lastPositiveSample": {
+        "sin": 0.2623671244685219,
+        "radialErrorMm": 0.034745509130654995,
+        "slipMmS": 0.04357786494961147
+      },
+      "firstCompetingSolver": null,
+      "positiveRadialErrorMaxMm": 0.07704504648408061,
+      "positiveTangentialSlipMaxMmS": 1.9251781931636174
+    },
+    {
+      "case": {
+        "x": 94,
+        "y": 74,
+        "z": 6,
+        "r": 10.9,
+        "pose": "right",
+        "kind": "corner"
+      },
+      "lip": 455,
+      "rock": 507,
+      "lastSolverBeforeRock": 500,
+      "lastPositiveBeforeRock": 462,
+      "positiveSampleCount": 8,
+      "solverSampleCount": 46,
+      "lastPositiveSample": {
+        "sin": 0.2623671244685219,
+        "radialErrorMm": 0.034745509130654995,
+        "slipMmS": 0.04357786494961147
+      },
+      "firstCompetingSolver": null,
+      "positiveRadialErrorMaxMm": 0.07704504648408061,
+      "positiveTangentialSlipMaxMmS": 1.9251781931636174
+    },
+    {
+      "case": {
+        "x": 94,
+        "y": 74,
+        "z": 6,
+        "r": 11.1,
+        "pose": "left",
+        "kind": "corner"
+      },
+      "lip": 455,
+      "rock": 489,
+      "lastSolverBeforeRock": 488,
+      "lastPositiveBeforeRock": 462,
+      "positiveSampleCount": 8,
+      "solverSampleCount": 34,
+      "lastPositiveSample": {
+        "sin": 0.25600387934935614,
+        "radialErrorMm": 0.02833927830447358,
+        "slipMmS": 0.02519794393634811
+      },
+      "firstCompetingSolver": 455,
+      "positiveRadialErrorMaxMm": 0.07808124618060752,
+      "positiveTangentialSlipMaxMmS": 1.9041577522809234
+    },
+    {
+      "case": {
+        "x": 94,
+        "y": 74,
+        "z": 6,
+        "r": 11.1,
+        "pose": "right",
+        "kind": "corner"
+      },
+      "lip": 455,
+      "rock": 507,
+      "lastSolverBeforeRock": 501,
+      "lastPositiveBeforeRock": 462,
+      "positiveSampleCount": 8,
+      "solverSampleCount": 47,
+      "lastPositiveSample": {
+        "sin": 0.25600387934935614,
+        "radialErrorMm": 0.02833927830447358,
+        "slipMmS": 0.02519794393634811
+      },
+      "firstCompetingSolver": 455,
+      "positiveRadialErrorMaxMm": 0.07808124618060752,
+      "positiveTangentialSlipMaxMmS": 1.9041577522809234
+    }
+  ]
+}

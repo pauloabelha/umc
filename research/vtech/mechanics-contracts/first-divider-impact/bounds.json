@@ -1,0 +1,25 @@
+{
+  "scope": "ideal first contact at divider; incident impulse loads current stop, not a bit flip",
+  "sin_0.4": [
+    "389/1000",
+    "39/100"
+  ],
+  "cos_0.4": [
+    "921/1000",
+    "461/500"
+  ],
+  "local_x_at_y47_mm": [
+    "487/100",
+    "3067/250"
+  ],
+  "local_y_at_y47_mm": [
+    "9351/500",
+    "5461/250"
+  ],
+  "minimum_normal_torque_arm_mm": "107/40",
+  "maximum_absolute_friction_torque_arm_mm": "2.6",
+  "flight_to_first_divider_s": [
+    "0.005",
+    "0.050"
+  ]
+}

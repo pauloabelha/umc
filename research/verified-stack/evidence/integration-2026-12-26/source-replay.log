@@ -1,0 +1,157 @@
+{
+  id: 'bit',
+  cases: 2,
+  events: 4,
+  guards: 0,
+  mutations: 2,
+  halts: 2,
+  instructions: 4,
+  ambiguous: 0,
+  stuttering: 0,
+  umcCrossings: 220
+}
+{
+  id: 'loop',
+  cases: 4,
+  events: 26,
+  guards: 10,
+  mutations: 12,
+  halts: 4,
+  instructions: 42,
+  ambiguous: 0,
+  stuttering: 0,
+  umcCrossings: 6284
+}
+{
+  id: 'not',
+  cases: 2,
+  events: 5,
+  guards: 2,
+  mutations: 1,
+  halts: 2,
+  instructions: 5,
+  ambiguous: 0,
+  stuttering: 0,
+  umcCrossings: 386
+}
+{
+  id: 'and',
+  cases: 4,
+  events: 9,
+  guards: 4,
+  mutations: 1,
+  halts: 4,
+  instructions: 11,
+  ambiguous: 0,
+  stuttering: 0,
+  umcCrossings: 938
+}
+{
+  id: 'or',
+  cases: 4,
+  events: 11,
+  guards: 4,
+  mutations: 3,
+  halts: 4,
+  instructions: 13,
+  ambiguous: 0,
+  stuttering: 0,
+  umcCrossings: 1222
+}
+{
+  id: 'nand',
+  cases: 4,
+  events: 11,
+  guards: 4,
+  mutations: 3,
+  halts: 4,
+  instructions: 13,
+  ambiguous: 0,
+  stuttering: 0,
+  umcCrossings: 1198
+}
+{
+  id: 'if',
+  cases: 2,
+  events: 6,
+  guards: 2,
+  mutations: 2,
+  halts: 2,
+  instructions: 6,
+  ambiguous: 0,
+  stuttering: 0,
+  umcCrossings: 540
+}
+{
+  id: 'adder',
+  cases: 16,
+  events: 104,
+  guards: 40,
+  mutations: 48,
+  halts: 16,
+  instructions: 186,
+  ambiguous: 0,
+  stuttering: 0,
+  umcCrossings: 30548
+}
+{
+  id: 'inc',
+  cases: 16,
+  events: 32,
+  guards: 0,
+  mutations: 16,
+  halts: 16,
+  instructions: 46,
+  ambiguous: 0,
+  stuttering: 0,
+  umcCrossings: 4228
+}
+{
+  id: 'decjz',
+  cases: 16,
+  events: 48,
+  guards: 16,
+  mutations: 16,
+  halts: 16,
+  instructions: 73,
+  ambiguous: 0,
+  stuttering: 0,
+  umcCrossings: 10090
+}
+{
+  "totals": {
+    "cases": 70,
+    "events": 256,
+    "guards": 82,
+    "mutations": 104,
+    "halts": 70,
+    "instructions": 399,
+    "ambiguous": 0,
+    "stuttering": 0,
+    "umcCrossings": 55654
+  },
+  "defects": [
+    "erase all source origins",
+    "false source branch receipt",
+    "unrelated frame bit injected",
+    "wrong target PC",
+    "wrong dynamic statement span",
+    "extra step after halt",
+    "executable double frame flip with unchanged final output",
+    "executable swapped branch with unchanged final output"
+  ],
+  "probes": [
+    {
+      "label": "constant guard stutters",
+      "accepted": true
+    },
+    {
+      "label": "no-op assignment reads without writes",
+      "accepted": true
+    },
+    {
+      "label": "merged identical continuations omit nonconstant guard",
+      "accepted": false
+    }
+  ]
+}

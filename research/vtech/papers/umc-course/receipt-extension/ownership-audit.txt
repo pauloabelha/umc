@@ -1,0 +1,6 @@
+'ComponentOwnership.owner_leaf' depends on axioms: [propext, Quot.sound]
+'ComponentOwnership.local_leaf' depends on axioms: [propext, Quot.sound]
+'ComponentOwnership.expand_decode' depends on axioms: [propext, Quot.sound]
+'ComponentOwnership.leaf_injective' depends on axioms: [propext, Quot.sound]
+'ComponentOwnership.leaf_bound' depends on axioms: [propext, Quot.sound]
+'ComponentOwnership.child_frame' depends on axioms: [propext, Quot.sound]

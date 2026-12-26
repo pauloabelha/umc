@@ -1,0 +1,21 @@
+{
+  "successfulInletSamplesByHz": {
+    "240": 7,
+    "480": 8
+  },
+  "phase0OutcomeChanged": true,
+  "maxCommonSuccessfulExitTimeDifferenceS": 5.002083333333334,
+  "successfulDelayRangeS": [
+    3.3291666666666666,
+    8.833333333333334
+  ],
+  "terminalPotentialChangeJ": [
+    0.0028857954357750714,
+    0.0028985219006426636
+  ],
+  "terminalTranslationalKineticChangeJ": [
+    0.0003682320767310367,
+    0.00037771835052953674
+  ],
+  "scope": "Model outlet observation; not readiness, full energy, stock fit or solver convergence"
+}

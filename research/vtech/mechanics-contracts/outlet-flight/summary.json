@@ -1,0 +1,1465 @@
+{
+  "scope": "Nominal isolated fixture projection and sampled trajectories, not validated physical flight or a receiver",
+  "sourceGeometrySha256": "937977bb1394975eed66f171a37a713a2da28e746ab66b8d728260a358cc8640",
+  "fixtureSha256": "1ebf94745cf1a215eb716fcb67e9d457b98d6fdf54c633d32c2e3ec28915ca46",
+  "receiptSha256": "80dbef6bc6ff4699a77a606a40c949a4dfe6b9255edfa8f2d06116972c38cabc",
+  "fixedBodyXBoundsMm": {
+    "gate/in-floor": [
+      56.0,
+      124.0
+    ],
+    "gate/in-wall--1": [
+      54.051217608610756,
+      72.94878239138924
+    ],
+    "gate/in-wall-1": [
+      107.05121760861076,
+      125.94878239138923
+    ],
+    "gate/front-cheek": [
+      0.0,
+      180.0
+    ],
+    "gate/back-cheek": [
+      0.0,
+      180.0
+    ],
+    "gate/out-floor--1": [
+      -0.14249409997583182,
+      42.14249409997581
+    ],
+    "gate/out-floor-1": [
+      137.85750590002417,
+      180.14249409997583
+    ]
+  },
+  "conservativeFixtureXBoundsMm": [
+    -1,
+    181
+  ],
+  "strictClearanceCenterMm": [
+    -13,
+    193
+  ],
+  "runs": 100,
+  "allClearSuffixSamples": 1976,
+  "clearSampleTicks": {
+    "24": 76,
+    "48": 24
+  },
+  "outwardSpeedAtClearMmS": [
+    472.81205654144287,
+    617.806077003479
+  ],
+  "maxBallisticResidualMm": [
+    0.064915418624895,
+    0.220221475511838,
+    0.020330707775428888
+  ],
+  "lastSampleYMetres": [
+    -1.2280254364013672,
+    -1.2086162567138672
+  ],
+  "rows": [
+    {
+      "offsetMm": "0",
+      "initial": "left",
+      "pass": 1,
+      "firstClearSampleTick": 48,
+      "suffixSamples": 19,
+      "outwardSpeedAtClearMmS": 483.1376075744629,
+      "maxBallisticResidualMm": [
+        0.019259005784992,
+        0.207984670251704,
+        0.0030999159207592583
+      ],
+      "lastSampleYMetres": -1.220442295074463
+    },
+    {
+      "offsetMm": "0",
+      "initial": "left",
+      "pass": 2,
+      "firstClearSampleTick": 48,
+      "suffixSamples": 19,
+      "outwardSpeedAtClearMmS": 482.82402753829956,
+      "maxBallisticResidualMm": [
+        0.034219026565542,
+        0.2079124461859876,
+        0.009483285248277072
+      ],
+      "lastSampleYMetres": -1.2112735509872437
+    },
+    {
+      "offsetMm": "0",
+      "initial": "left",
+      "pass": 3,
+      "firstClearSampleTick": 48,
+      "suffixSamples": 19,
+      "outwardSpeedAtClearMmS": 480.3732633590698,
+      "maxBallisticResidualMm": [
+        0.011457875370968,
+        0.2081464409827576,
+        0.012560805771493622
+      ],
+      "lastSampleYMetres": -1.2215877771377563
+    },
+    {
+      "offsetMm": "0",
+      "initial": "left",
+      "pass": 4,
+      "firstClearSampleTick": 48,
+      "suffixSamples": 19,
+      "outwardSpeedAtClearMmS": 481.4609885215759,
+      "maxBallisticResidualMm": [
+        0.038847327232375,
+        0.2078198028728133,
+        0.008555046770197805
+      ],
+      "lastSampleYMetres": -1.2123676538467407
+    },
+    {
+      "offsetMm": "0",
+      "initial": "left",
+      "pass": 5,
+      "firstClearSampleTick": 48,
+      "suffixSamples": 19,
+      "outwardSpeedAtClearMmS": 480.7090163230896,
+      "maxBallisticResidualMm": [
+        0.010841712355615,
+        0.2078240171074645,
+        0.00834608772493084
+      ],
+      "lastSampleYMetres": -1.2123371362686157
+    },
+    {
+      "offsetMm": "0",
+      "initial": "left",
+      "pass": 6,
+      "firstClearSampleTick": 48,
+      "suffixSamples": 19,
+      "outwardSpeedAtClearMmS": 481.2169075012207,
+      "maxBallisticResidualMm": [
+        0.038355588912965,
+        0.2080717023462372,
+        0.008769280520937173
+      ],
+      "lastSampleYMetres": -1.217416524887085
+    },
+    {
+      "offsetMm": "0",
+      "initial": "left",
+      "pass": 7,
+      "firstClearSampleTick": 48,
+      "suffixSamples": 19,
+      "outwardSpeedAtClearMmS": 481.099009513855,
+      "maxBallisticResidualMm": [
+        0.012897327542294,
+        0.2078563572838656,
+        0.00783203558967216
+      ],
+      "lastSampleYMetres": -1.2174415588378906
+    },
+    {
+      "offsetMm": "0",
+      "initial": "left",
+      "pass": 8,
+      "firstClearSampleTick": 48,
+      "suffixSamples": 19,
+      "outwardSpeedAtClearMmS": 480.34557700157166,
+      "maxBallisticResidualMm": [
+        0.016655027866367,
+        0.208301739022185,
+        0.007903420919319615
+      ],
+      "lastSampleYMetres": -1.2224916219711304
+    },
+    {
+      "offsetMm": "0",
+      "initial": "left",
+      "pass": 9,
+      "firstClearSampleTick": 48,
+      "suffixSamples": 19,
+      "outwardSpeedAtClearMmS": 483.86383056640625,
+      "maxBallisticResidualMm": [
+        0.0078637152910105,
+        0.2079032028094112,
+        0.006461428256443469
+      ],
+      "lastSampleYMetres": -1.2125065326690674
+    },
+    {
+      "offsetMm": "0",
+      "initial": "left",
+      "pass": 10,
+      "firstClearSampleTick": 48,
+      "suffixSamples": 19,
+      "outwardSpeedAtClearMmS": 480.2800416946411,
+      "maxBallisticResidualMm": [
+        0.012820959091195,
+        0.2080678373575378,
+        0.008465827795589576
+      ],
+      "lastSampleYMetres": -1.2224886417388916
+    },
+    {
+      "offsetMm": "0",
+      "initial": "right",
+      "pass": 1,
+      "firstClearSampleTick": 48,
+      "suffixSamples": 19,
+      "outwardSpeedAtClearMmS": 483.1607937812805,
+      "maxBallisticResidualMm": [
+        0.031387805938725,
+        0.208221971243643,
+        0.014230585657057655
+      ],
+      "lastSampleYMetres": -1.2206791639328003
+    },
+    {
+      "offsetMm": "0",
+      "initial": "right",
+      "pass": 2,
+      "firstClearSampleTick": 48,
+      "suffixSamples": 19,
+      "outwardSpeedAtClearMmS": 480.2205562591553,
+      "maxBallisticResidualMm": [
+        0.019681826233887,
+        0.208212285488847,
+        0.0092705027782327
+      ],
+      "lastSampleYMetres": -1.2220195531845093
+    },
+    {
+      "offsetMm": "0",
+      "initial": "right",
+      "pass": 3,
+      "firstClearSampleTick": 48,
+      "suffixSamples": 19,
+      "outwardSpeedAtClearMmS": 482.66035318374634,
+      "maxBallisticResidualMm": [
+        0.023132562637327,
+        0.2079527258873004,
+        0.00603022926952817
+      ],
+      "lastSampleYMetres": -1.2194344997406006
+    },
+    {
+      "offsetMm": "0",
+      "initial": "right",
+      "pass": 4,
+      "firstClearSampleTick": 48,
+      "suffixSamples": 19,
+      "outwardSpeedAtClearMmS": 481.55760765075684,
+      "maxBallisticResidualMm": [
+        0.006818026304248,
+        0.2077220838516844,
+        0.008410130703850882
+      ],
+      "lastSampleYMetres": -1.2123807668685913
+    },
+    {
+      "offsetMm": "0",
+      "initial": "right",
+      "pass": 5,
+      "firstClearSampleTick": 48,
+      "suffixSamples": 19,
+      "outwardSpeedAtClearMmS": 481.5016984939575,
+      "maxBallisticResidualMm": [
+        0.057196617126455,
+        0.2077183352783488,
+        0.008267122666438809
+      ],
+      "lastSampleYMetres": -1.2123769521713257
+    },
+    {
+      "offsetMm": "0",
+      "initial": "right",
+      "pass": 6,
+      "firstClearSampleTick": 48,
+      "suffixSamples": 19,
+      "outwardSpeedAtClearMmS": 481.8723499774933,
+      "maxBallisticResidualMm": [
+        0.008170679211622,
+        0.2076664722524751,
+        0.012189559492987312
+      ],
+      "lastSampleYMetres": -1.2095158100128174
+    },
+    {
+      "offsetMm": "0",
+      "initial": "right",
+      "pass": 7,
+      "firstClearSampleTick": 48,
+      "suffixSamples": 19,
+      "outwardSpeedAtClearMmS": 473.6385643482208,
+      "maxBallisticResidualMm": [
+        0.04931241273883,
+        0.2079032493754333,
+        0.0072890519732027315
+      ],
+      "lastSampleYMetres": -1.212072730064392
+    },
+    {
+      "offsetMm": "0",
+      "initial": "right",
+      "pass": 8,
+      "firstClearSampleTick": 48,
+      "suffixSamples": 19,
+      "outwardSpeedAtClearMmS": 481.7343056201935,
+      "maxBallisticResidualMm": [
+        0.00908076763154,
+        0.208113891258811,
+        0.008204113510146271
+      ],
+      "lastSampleYMetres": -1.217448353767395
+    },
+    {
+      "offsetMm": "0",
+      "initial": "right",
+      "pass": 9,
+      "firstClearSampleTick": 48,
+      "suffixSamples": 19,
+      "outwardSpeedAtClearMmS": 481.3195466995239,
+      "maxBallisticResidualMm": [
+        0.008529424667375,
+        0.208006765879682,
+        0.007382599414995639
+      ],
+      "lastSampleYMetres": -1.2174464464187622
+    },
+    {
+      "offsetMm": "0",
+      "initial": "right",
+      "pass": 10,
+      "firstClearSampleTick": 48,
+      "suffixSamples": 19,
+      "outwardSpeedAtClearMmS": 472.81205654144287,
+      "maxBallisticResidualMm": [
+        0.0102687627077145,
+        0.2078816776163994,
+        0.012968192459077843
+      ],
+      "lastSampleYMetres": -1.2086162567138672
+    },
+    {
+      "offsetMm": "-2",
+      "initial": "left",
+      "pass": 1,
+      "firstClearSampleTick": 24,
+      "suffixSamples": 20,
+      "outwardSpeedAtClearMmS": 530.4009318351746,
+      "maxBallisticResidualMm": [
+        0.011635571718195,
+        0.219933976232998,
+        0.008772707496973453
+      ],
+      "lastSampleYMetres": -1.2196364402770996
+    },
+    {
+      "offsetMm": "-2",
+      "initial": "left",
+      "pass": 2,
+      "firstClearSampleTick": 24,
+      "suffixSamples": 20,
+      "outwardSpeedAtClearMmS": 512.3944878578186,
+      "maxBallisticResidualMm": [
+        0.055472552776335,
+        0.219659049809024,
+        0.008048002109717345
+      ],
+      "lastSampleYMetres": -1.2138983011245728
+    },
+    {
+      "offsetMm": "-2",
+      "initial": "left",
+      "pass": 3,
+      "firstClearSampleTick": 24,
+      "suffixSamples": 20,
+      "outwardSpeedAtClearMmS": 531.81391954422,
+      "maxBallisticResidualMm": [
+        0.003267824649829,
+        0.2199177712202195,
+        0.00871399129209749
+      ],
+      "lastSampleYMetres": -1.2199779748916626
+    },
+    {
+      "offsetMm": "-2",
+      "initial": "left",
+      "pass": 4,
+      "firstClearSampleTick": 24,
+      "suffixSamples": 20,
+      "outwardSpeedAtClearMmS": 512.7778649330139,
+      "maxBallisticResidualMm": [
+        0.0504329800605875,
+        0.2197935327887805,
+        0.008187152525351848
+      ],
+      "lastSampleYMetres": -1.2139086723327637
+    },
+    {
+      "offsetMm": "-2",
+      "initial": "left",
+      "pass": 5,
+      "firstClearSampleTick": 24,
+      "suffixSamples": 20,
+      "outwardSpeedAtClearMmS": 610.3291511535645,
+      "maxBallisticResidualMm": [
+        0.0125179067254325,
+        0.220185247063686,
+        0.00441709125879932
+      ],
+      "lastSampleYMetres": -1.2279819250106812
+    },
+    {
+      "offsetMm": "-2",
+      "initial": "left",
+      "pass": 6,
+      "firstClearSampleTick": 24,
+      "suffixSamples": 20,
+      "outwardSpeedAtClearMmS": 512.6379132270813,
+      "maxBallisticResidualMm": [
+        0.0270947813987975,
+        0.2197713673115455,
+        0.007840524995117448
+      ],
+      "lastSampleYMetres": -1.213910460472107
+    },
+    {
+      "offsetMm": "-2",
+      "initial": "left",
+      "pass": 7,
+      "firstClearSampleTick": 24,
+      "suffixSamples": 20,
+      "outwardSpeedAtClearMmS": 599.066972732544,
+      "maxBallisticResidualMm": [
+        0.012032315134987,
+        0.220078890025623,
+        0.0168816506629803
+      ],
+      "lastSampleYMetres": -1.2280254364013672
+    },
+    {
+      "offsetMm": "-2",
+      "initial": "left",
+      "pass": 8,
+      "firstClearSampleTick": 48,
+      "suffixSamples": 19,
+      "outwardSpeedAtClearMmS": 512.4252438545227,
+      "maxBallisticResidualMm": [
+        0.055235624313335,
+        0.2080611551180772,
+        0.007701741196797229
+      ],
+      "lastSampleYMetres": -1.2138924598693848
+    },
+    {
+      "offsetMm": "-2",
+      "initial": "left",
+      "pass": 9,
+      "firstClearSampleTick": 24,
+      "suffixSamples": 20,
+      "outwardSpeedAtClearMmS": 609.9603176116943,
+      "maxBallisticResidualMm": [
+        0.0056931748985985,
+        0.2200374461710055,
+        0.010795576963571493
+      ],
+      "lastSampleYMetres": -1.2279661893844604
+    },
+    {
+      "offsetMm": "-2",
+      "initial": "left",
+      "pass": 10,
+      "firstClearSampleTick": 24,
+      "suffixSamples": 20,
+      "outwardSpeedAtClearMmS": 511.9050145149231,
+      "maxBallisticResidualMm": [
+        0.0051245093345725,
+        0.2195152536034755,
+        0.007740849923720816
+      ],
+      "lastSampleYMetres": -1.2138803005218506
+    },
+    {
+      "offsetMm": "-2",
+      "initial": "right",
+      "pass": 1,
+      "firstClearSampleTick": 24,
+      "suffixSamples": 20,
+      "outwardSpeedAtClearMmS": 513.3224129676819,
+      "maxBallisticResidualMm": [
+        0.0260606408119225,
+        0.2197454765438025,
+        0.008064513531280681
+      ],
+      "lastSampleYMetres": -1.213928461074829
+    },
+    {
+      "offsetMm": "-2",
+      "initial": "right",
+      "pass": 2,
+      "firstClearSampleTick": 24,
+      "suffixSamples": 20,
+      "outwardSpeedAtClearMmS": 587.9626870155334,
+      "maxBallisticResidualMm": [
+        0.006084516644459,
+        0.21969015598296726,
+        0.015476933913299788
+      ],
+      "lastSampleYMetres": -1.2174384593963623
+    },
+    {
+      "offsetMm": "-2",
+      "initial": "right",
+      "pass": 3,
+      "firstClearSampleTick": 24,
+      "suffixSamples": 20,
+      "outwardSpeedAtClearMmS": 513.2700800895691,
+      "maxBallisticResidualMm": [
+        0.0012025237083525,
+        0.2198730677366625,
+        0.008345226706296671
+      ],
+      "lastSampleYMetres": -1.2139232158660889
+    },
+    {
+      "offsetMm": "-2",
+      "initial": "right",
+      "pass": 4,
+      "firstClearSampleTick": 24,
+      "suffixSamples": 20,
+      "outwardSpeedAtClearMmS": 609.0081334114075,
+      "maxBallisticResidualMm": [
+        0.0099312514066715,
+        0.2201028250157335,
+        0.007144795381461892
+      ],
+      "lastSampleYMetres": -1.2279272079467773
+    },
+    {
+      "offsetMm": "-2",
+      "initial": "right",
+      "pass": 5,
+      "firstClearSampleTick": 48,
+      "suffixSamples": 19,
+      "outwardSpeedAtClearMmS": 512.1409893035889,
+      "maxBallisticResidualMm": [
+        0.028625130653365,
+        0.2078211532905335,
+        0.007623026613146067
+      ],
+      "lastSampleYMetres": -1.2138816118240356
+    },
+    {
+      "offsetMm": "-2",
+      "initial": "right",
+      "pass": 6,
+      "firstClearSampleTick": 24,
+      "suffixSamples": 20,
+      "outwardSpeedAtClearMmS": 608.4398031234741,
+      "maxBallisticResidualMm": [
+        0.0192396342754425,
+        0.2198303200304375,
+        0.018330826424065024
+      ],
+      "lastSampleYMetres": -1.217745304107666
+    },
+    {
+      "offsetMm": "-2",
+      "initial": "right",
+      "pass": 7,
+      "firstClearSampleTick": 24,
+      "suffixSamples": 20,
+      "outwardSpeedAtClearMmS": 511.3711953163147,
+      "maxBallisticResidualMm": [
+        0.0585988163947825,
+        0.21971697807307525,
+        0.007772028948238585
+      ],
+      "lastSampleYMetres": -1.2138583660125732
+    },
+    {
+      "offsetMm": "-2",
+      "initial": "right",
+      "pass": 8,
+      "firstClearSampleTick": 24,
+      "suffixSamples": 20,
+      "outwardSpeedAtClearMmS": 531.8384170532227,
+      "maxBallisticResidualMm": [
+        0.0116612762213175,
+        0.21971846818922325,
+        0.008581655401940225
+      ],
+      "lastSampleYMetres": -1.2198665142059326
+    },
+    {
+      "offsetMm": "-2",
+      "initial": "right",
+      "pass": 9,
+      "firstClearSampleTick": 24,
+      "suffixSamples": 20,
+      "outwardSpeedAtClearMmS": 513.8666033744812,
+      "maxBallisticResidualMm": [
+        0.02266615629198,
+        0.2198971889913016,
+        0.009403785952606906
+      ],
+      "lastSampleYMetres": -1.2172861099243164
+    },
+    {
+      "offsetMm": "-2",
+      "initial": "right",
+      "pass": 10,
+      "firstClearSampleTick": 24,
+      "suffixSamples": 20,
+      "outwardSpeedAtClearMmS": 610.2508306503296,
+      "maxBallisticResidualMm": [
+        0.013062730431558,
+        0.2201530233025755,
+        0.006286249845286518
+      ],
+      "lastSampleYMetres": -1.2279787063598633
+    },
+    {
+      "offsetMm": "2",
+      "initial": "left",
+      "pass": 1,
+      "firstClearSampleTick": 48,
+      "suffixSamples": 19,
+      "outwardSpeedAtClearMmS": 513.1098031997681,
+      "maxBallisticResidualMm": [
+        0.0056929886341225,
+        0.2080112129449702,
+        0.007849166922824224
+      ],
+      "lastSampleYMetres": -1.2139167785644531
+    },
+    {
+      "offsetMm": "2",
+      "initial": "left",
+      "pass": 2,
+      "firstClearSampleTick": 24,
+      "suffixSamples": 20,
+      "outwardSpeedAtClearMmS": 542.6396727561951,
+      "maxBallisticResidualMm": [
+        0.0552132725715575,
+        0.21987465098497275,
+        0.00836378844724095
+      ],
+      "lastSampleYMetres": -1.2204862833023071
+    },
+    {
+      "offsetMm": "2",
+      "initial": "left",
+      "pass": 3,
+      "firstClearSampleTick": 24,
+      "suffixSamples": 20,
+      "outwardSpeedAtClearMmS": 513.5014653205872,
+      "maxBallisticResidualMm": [
+        0.012689270079157,
+        0.21976224035020675,
+        0.00829336304377648
+      ],
+      "lastSampleYMetres": -1.2139344215393066
+    },
+    {
+      "offsetMm": "2",
+      "initial": "left",
+      "pass": 4,
+      "firstClearSampleTick": 24,
+      "suffixSamples": 20,
+      "outwardSpeedAtClearMmS": 607.7660918235779,
+      "maxBallisticResidualMm": [
+        0.0402882695198025,
+        0.21977425441142925,
+        0.01343414187430619
+      ],
+      "lastSampleYMetres": -1.217717170715332
+    },
+    {
+      "offsetMm": "2",
+      "initial": "left",
+      "pass": 5,
+      "firstClearSampleTick": 24,
+      "suffixSamples": 20,
+      "outwardSpeedAtClearMmS": 512.380838394165,
+      "maxBallisticResidualMm": [
+        0.009330734610574,
+        0.21955753564829825,
+        0.008037682255235268
+      ],
+      "lastSampleYMetres": -1.2138975858688354
+    },
+    {
+      "offsetMm": "2",
+      "initial": "left",
+      "pass": 6,
+      "firstClearSampleTick": 24,
+      "suffixSamples": 20,
+      "outwardSpeedAtClearMmS": 609.457790851593,
+      "maxBallisticResidualMm": [
+        0.028453767299655,
+        0.2200733952224635,
+        0.0056073651649036
+      ],
+      "lastSampleYMetres": -1.2279458045959473
+    },
+    {
+      "offsetMm": "2",
+      "initial": "left",
+      "pass": 7,
+      "firstClearSampleTick": 24,
+      "suffixSamples": 20,
+      "outwardSpeedAtClearMmS": 513.1133198738098,
+      "maxBallisticResidualMm": [
+        0.007112883031369,
+        0.2197841264307745,
+        0.014839349387327191
+      ],
+      "lastSampleYMetres": -1.2174869775772095
+    },
+    {
+      "offsetMm": "2",
+      "initial": "left",
+      "pass": 8,
+      "firstClearSampleTick": 24,
+      "suffixSamples": 20,
+      "outwardSpeedAtClearMmS": 607.5561046600342,
+      "maxBallisticResidualMm": [
+        0.043988227844225,
+        0.219741471856807,
+        0.0176602916326373
+      ],
+      "lastSampleYMetres": -1.2177082300186157
+    },
+    {
+      "offsetMm": "2",
+      "initial": "left",
+      "pass": 9,
+      "firstClearSampleTick": 24,
+      "suffixSamples": 20,
+      "outwardSpeedAtClearMmS": 512.9627585411072,
+      "maxBallisticResidualMm": [
+        0.014159642159947,
+        0.2196463838219985,
+        0.008108423025987577
+      ],
+      "lastSampleYMetres": -1.2139161825180054
+    },
+    {
+      "offsetMm": "2",
+      "initial": "left",
+      "pass": 10,
+      "firstClearSampleTick": 24,
+      "suffixSamples": 20,
+      "outwardSpeedAtClearMmS": 607.7892780303955,
+      "maxBallisticResidualMm": [
+        0.0358641147613425,
+        0.219859749823773,
+        0.014561100397261818
+      ],
+      "lastSampleYMetres": -1.2177178859710693
+    },
+    {
+      "offsetMm": "2",
+      "initial": "right",
+      "pass": 1,
+      "firstClearSampleTick": 24,
+      "suffixSamples": 20,
+      "outwardSpeedAtClearMmS": 608.4104776382446,
+      "maxBallisticResidualMm": [
+        0.020214915275555,
+        0.2201465971767635,
+        0.006378375110214275
+      ],
+      "lastSampleYMetres": -1.2279020547866821
+    },
+    {
+      "offsetMm": "2",
+      "initial": "right",
+      "pass": 2,
+      "firstClearSampleTick": 24,
+      "suffixSamples": 20,
+      "outwardSpeedAtClearMmS": 513.7574076652527,
+      "maxBallisticResidualMm": [
+        0.007916986942285,
+        0.21985285803673826,
+        0.008409541760556749
+      ],
+      "lastSampleYMetres": -1.2241084575653076
+    },
+    {
+      "offsetMm": "2",
+      "initial": "right",
+      "pass": 3,
+      "firstClearSampleTick": 24,
+      "suffixSamples": 20,
+      "outwardSpeedAtClearMmS": 608.3847284317017,
+      "maxBallisticResidualMm": [
+        0.0079691410064875,
+        0.21969602331519275,
+        0.015136855654421268
+      ],
+      "lastSampleYMetres": -1.217742919921875
+    },
+    {
+      "offsetMm": "2",
+      "initial": "right",
+      "pass": 4,
+      "firstClearSampleTick": 24,
+      "suffixSamples": 20,
+      "outwardSpeedAtClearMmS": 511.2192034721375,
+      "maxBallisticResidualMm": [
+        0.0048018991947385,
+        0.2197957679629165,
+        0.007726835519861197
+      ],
+      "lastSampleYMetres": -1.2138543128967285
+    },
+    {
+      "offsetMm": "2",
+      "initial": "right",
+      "pass": 5,
+      "firstClearSampleTick": 24,
+      "suffixSamples": 20,
+      "outwardSpeedAtClearMmS": 588.191032409668,
+      "maxBallisticResidualMm": [
+        0.03759860992433,
+        0.219879866391455,
+        0.017199997091660254
+      ],
+      "lastSampleYMetres": -1.2174477577209473
+    },
+    {
+      "offsetMm": "2",
+      "initial": "right",
+      "pass": 6,
+      "firstClearSampleTick": 48,
+      "suffixSamples": 19,
+      "outwardSpeedAtClearMmS": 513.1369233131409,
+      "maxBallisticResidualMm": [
+        0.0143785029649875,
+        0.2080123770981471,
+        0.007782696138747269
+      ],
+      "lastSampleYMetres": -1.213915467262268
+    },
+    {
+      "offsetMm": "2",
+      "initial": "right",
+      "pass": 7,
+      "firstClearSampleTick": 24,
+      "suffixSamples": 20,
+      "outwardSpeedAtClearMmS": 554.9958348274231,
+      "maxBallisticResidualMm": [
+        0.0573024153709375,
+        0.2199221484362245,
+        0.006800625124014325
+      ],
+      "lastSampleYMetres": -1.216267704963684
+    },
+    {
+      "offsetMm": "2",
+      "initial": "right",
+      "pass": 8,
+      "firstClearSampleTick": 24,
+      "suffixSamples": 20,
+      "outwardSpeedAtClearMmS": 513.1542086601257,
+      "maxBallisticResidualMm": [
+        0.010972097516047,
+        0.21976000517604,
+        0.00831210968499363
+      ],
+      "lastSampleYMetres": -1.2139250040054321
+    },
+    {
+      "offsetMm": "2",
+      "initial": "right",
+      "pass": 9,
+      "firstClearSampleTick": 24,
+      "suffixSamples": 20,
+      "outwardSpeedAtClearMmS": 607.5963973999023,
+      "maxBallisticResidualMm": [
+        0.0403165817260975,
+        0.21969797909261676,
+        0.020330707775428888
+      ],
+      "lastSampleYMetres": -1.2177097797393799
+    },
+    {
+      "offsetMm": "2",
+      "initial": "right",
+      "pass": 10,
+      "firstClearSampleTick": 24,
+      "suffixSamples": 20,
+      "outwardSpeedAtClearMmS": 513.5113000869751,
+      "maxBallisticResidualMm": [
+        0.01447182148695,
+        0.2201550722122285,
+        0.008359298135474091
+      ],
+      "lastSampleYMetres": -1.224098801612854
+    },
+    {
+      "offsetMm": "-4",
+      "initial": "left",
+      "pass": 1,
+      "firstClearSampleTick": 24,
+      "suffixSamples": 20,
+      "outwardSpeedAtClearMmS": 595.6798195838928,
+      "maxBallisticResidualMm": [
+        0.006482563912843,
+        0.22016652747984974,
+        0.0157178641529801
+      ],
+      "lastSampleYMetres": -1.2228147983551025
+    },
+    {
+      "offsetMm": "-4",
+      "initial": "left",
+      "pass": 2,
+      "firstClearSampleTick": 24,
+      "suffixSamples": 20,
+      "outwardSpeedAtClearMmS": 587.8816246986389,
+      "maxBallisticResidualMm": [
+        0.0377044081687775,
+        0.2201048739254135,
+        0.007649991312067648
+      ],
+      "lastSampleYMetres": -1.2231974601745605
+    },
+    {
+      "offsetMm": "-4",
+      "initial": "left",
+      "pass": 3,
+      "firstClearSampleTick": 24,
+      "suffixSamples": 20,
+      "outwardSpeedAtClearMmS": 544.7056889533997,
+      "maxBallisticResidualMm": [
+        0.0071162357926525,
+        0.219932020455603,
+        0.013607111759494125
+      ],
+      "lastSampleYMetres": -1.2205662727355957
+    },
+    {
+      "offsetMm": "-4",
+      "initial": "left",
+      "pass": 4,
+      "firstClearSampleTick": 24,
+      "suffixSamples": 20,
+      "outwardSpeedAtClearMmS": 571.2018013000488,
+      "maxBallisticResidualMm": [
+        0.02472996711733,
+        0.2199456177652355,
+        0.012503820471462462
+      ],
+      "lastSampleYMetres": -1.2168279886245728
+    },
+    {
+      "offsetMm": "-4",
+      "initial": "left",
+      "pass": 5,
+      "firstClearSampleTick": 24,
+      "suffixSamples": 20,
+      "outwardSpeedAtClearMmS": 613.1181120872498,
+      "maxBallisticResidualMm": [
+        0.014184042811375,
+        0.2200581215321815,
+        0.012866957695226838
+      ],
+      "lastSampleYMetres": -1.22535240650177
+    },
+    {
+      "offsetMm": "-4",
+      "initial": "left",
+      "pass": 6,
+      "firstClearSampleTick": 24,
+      "suffixSamples": 20,
+      "outwardSpeedAtClearMmS": 537.4754667282104,
+      "maxBallisticResidualMm": [
+        0.06181299686432,
+        0.2200950019061685,
+        0.00733020715415135
+      ],
+      "lastSampleYMetres": -1.2257990837097168
+    },
+    {
+      "offsetMm": "-4",
+      "initial": "left",
+      "pass": 7,
+      "firstClearSampleTick": 24,
+      "suffixSamples": 20,
+      "outwardSpeedAtClearMmS": 555.206835269928,
+      "maxBallisticResidualMm": [
+        0.01161359250544,
+        0.220221475511838,
+        0.01171721669378999
+      ],
+      "lastSampleYMetres": -1.2227725982666016
+    },
+    {
+      "offsetMm": "-4",
+      "initial": "left",
+      "pass": 8,
+      "firstClearSampleTick": 24,
+      "suffixSamples": 20,
+      "outwardSpeedAtClearMmS": 553.5225868225098,
+      "maxBallisticResidualMm": [
+        0.023740530014055,
+        0.2199461765586836,
+        0.01113089965655589
+      ],
+      "lastSampleYMetres": -1.2213046550750732
+    },
+    {
+      "offsetMm": "-4",
+      "initial": "left",
+      "pass": 9,
+      "firstClearSampleTick": 24,
+      "suffixSamples": 20,
+      "outwardSpeedAtClearMmS": 580.4206728935242,
+      "maxBallisticResidualMm": [
+        0.009915605187424,
+        0.219853230565779,
+        0.014249444939194557
+      ],
+      "lastSampleYMetres": -1.2175840139389038
+    },
+    {
+      "offsetMm": "-4",
+      "initial": "left",
+      "pass": 10,
+      "firstClearSampleTick": 24,
+      "suffixSamples": 20,
+      "outwardSpeedAtClearMmS": 557.6844811439514,
+      "maxBallisticResidualMm": [
+        0.043760240077985,
+        0.22016745880245,
+        0.01110916782636259
+      ],
+      "lastSampleYMetres": -1.2251373529434204
+    },
+    {
+      "offsetMm": "-4",
+      "initial": "right",
+      "pass": 1,
+      "firstClearSampleTick": 24,
+      "suffixSamples": 20,
+      "outwardSpeedAtClearMmS": 553.9233088493347,
+      "maxBallisticResidualMm": [
+        0.0509157776832525,
+        0.219699189811912,
+        0.00571497366763235
+      ],
+      "lastSampleYMetres": -1.2162222862243652
+    },
+    {
+      "offsetMm": "-4",
+      "initial": "right",
+      "pass": 2,
+      "firstClearSampleTick": 24,
+      "suffixSamples": 20,
+      "outwardSpeedAtClearMmS": 540.6728386878967,
+      "maxBallisticResidualMm": [
+        0.0142408534884565,
+        0.2197928808629165,
+        0.00094989663921266
+      ],
+      "lastSampleYMetres": -1.2203891277313232
+    },
+    {
+      "offsetMm": "-4",
+      "initial": "right",
+      "pass": 3,
+      "firstClearSampleTick": 24,
+      "suffixSamples": 20,
+      "outwardSpeedAtClearMmS": 560.2758526802063,
+      "maxBallisticResidualMm": [
+        0.0127539038658375,
+        0.2200535580516,
+        0.013311768998388155
+      ],
+      "lastSampleYMetres": -1.226629376411438
+    },
+    {
+      "offsetMm": "-4",
+      "initial": "right",
+      "pass": 4,
+      "firstClearSampleTick": 24,
+      "suffixSamples": 20,
+      "outwardSpeedAtClearMmS": 543.4516668319702,
+      "maxBallisticResidualMm": [
+        0.010232999920852,
+        0.2198414959013755,
+        0.013633875641979307
+      ],
+      "lastSampleYMetres": -1.2205140590667725
+    },
+    {
+      "offsetMm": "-4",
+      "initial": "right",
+      "pass": 5,
+      "firstClearSampleTick": 24,
+      "suffixSamples": 20,
+      "outwardSpeedAtClearMmS": 557.2623014450073,
+      "maxBallisticResidualMm": [
+        0.0234842300414975,
+        0.219901659339648,
+        0.0019950704881930873
+      ],
+      "lastSampleYMetres": -1.2214308977127075
+    },
+    {
+      "offsetMm": "-4",
+      "initial": "right",
+      "pass": 6,
+      "firstClearSampleTick": 24,
+      "suffixSamples": 20,
+      "outwardSpeedAtClearMmS": 601.9836664199829,
+      "maxBallisticResidualMm": [
+        0.0089285895228425,
+        0.21999972760679476,
+        0.0139349140226825
+      ],
+      "lastSampleYMetres": -1.217937707901001
+    },
+    {
+      "offsetMm": "-4",
+      "initial": "right",
+      "pass": 7,
+      "firstClearSampleTick": 24,
+      "suffixSamples": 20,
+      "outwardSpeedAtClearMmS": 567.22491979599,
+      "maxBallisticResidualMm": [
+        0.02645701169968,
+        0.21997588574883484,
+        0.018724985420710463
+      ],
+      "lastSampleYMetres": -1.2268564701080322
+    },
+    {
+      "offsetMm": "-4",
+      "initial": "right",
+      "pass": 8,
+      "firstClearSampleTick": 24,
+      "suffixSamples": 20,
+      "outwardSpeedAtClearMmS": 548.2602119445801,
+      "maxBallisticResidualMm": [
+        0.0093244016170675,
+        0.21998203247782874,
+        0.009950302774082626
+      ],
+      "lastSampleYMetres": -1.2155804634094238
+    },
+    {
+      "offsetMm": "-4",
+      "initial": "right",
+      "pass": 9,
+      "firstClearSampleTick": 24,
+      "suffixSamples": 20,
+      "outwardSpeedAtClearMmS": 571.6350674629211,
+      "maxBallisticResidualMm": [
+        0.0012740492820425,
+        0.22011632919301974,
+        0.012544795754371892
+      ],
+      "lastSampleYMetres": -1.227012276649475
+    },
+    {
+      "offsetMm": "-4",
+      "initial": "right",
+      "pass": 10,
+      "firstClearSampleTick": 24,
+      "suffixSamples": 20,
+      "outwardSpeedAtClearMmS": 542.8417921066284,
+      "maxBallisticResidualMm": [
+        0.009284913539859,
+        0.2200097858905715,
+        0.00018646242097055
+      ],
+      "lastSampleYMetres": -1.2204827070236206
+    },
+    {
+      "offsetMm": "4",
+      "initial": "left",
+      "pass": 1,
+      "firstClearSampleTick": 24,
+      "suffixSamples": 20,
+      "outwardSpeedAtClearMmS": 567.6091313362122,
+      "maxBallisticResidualMm": [
+        0.014075823128219,
+        0.2200168639421605,
+        0.017881701933226583
+      ],
+      "lastSampleYMetres": -1.2268749475479126
+    },
+    {
+      "offsetMm": "4",
+      "initial": "left",
+      "pass": 2,
+      "firstClearSampleTick": 24,
+      "suffixSamples": 20,
+      "outwardSpeedAtClearMmS": 548.8345623016357,
+      "maxBallisticResidualMm": [
+        0.0482141971588325,
+        0.21988536119456376,
+        0.0157112837769091
+      ],
+      "lastSampleYMetres": -1.2156065702438354
+    },
+    {
+      "offsetMm": "4",
+      "initial": "left",
+      "pass": 3,
+      "firstClearSampleTick": 24,
+      "suffixSamples": 20,
+      "outwardSpeedAtClearMmS": 554.4664859771729,
+      "maxBallisticResidualMm": [
+        0.0001057982445005,
+        0.2197816118597885,
+        0.018578115850687273
+      ],
+      "lastSampleYMetres": -1.217897891998291
+    },
+    {
+      "offsetMm": "4",
+      "initial": "left",
+      "pass": 4,
+      "firstClearSampleTick": 24,
+      "suffixSamples": 20,
+      "outwardSpeedAtClearMmS": 577.6145458221436,
+      "maxBallisticResidualMm": [
+        0.05281865596773,
+        0.22008783072234875,
+        0.00970323453657795
+      ],
+      "lastSampleYMetres": -1.2217228412628174
+    },
+    {
+      "offsetMm": "4",
+      "initial": "left",
+      "pass": 5,
+      "firstClearSampleTick": 24,
+      "suffixSamples": 20,
+      "outwardSpeedAtClearMmS": 527.3265838623047,
+      "maxBallisticResidualMm": [
+        0.0074144452810315,
+        0.2199672244488815,
+        0.00474317930639292
+      ],
+      "lastSampleYMetres": -1.2233774662017822
+    },
+    {
+      "offsetMm": "4",
+      "initial": "left",
+      "pass": 6,
+      "firstClearSampleTick": 24,
+      "suffixSamples": 20,
+      "outwardSpeedAtClearMmS": 617.806077003479,
+      "maxBallisticResidualMm": [
+        0.064915418624895,
+        0.220154979080017,
+        0.0015275320038252325
+      ],
+      "lastSampleYMetres": -1.2231528759002686
+    },
+    {
+      "offsetMm": "4",
+      "initial": "left",
+      "pass": 7,
+      "firstClearSampleTick": 24,
+      "suffixSamples": 20,
+      "outwardSpeedAtClearMmS": 527.086615562439,
+      "maxBallisticResidualMm": [
+        0.020084157586076,
+        0.220004570484175,
+        0.018940257723441007
+      ],
+      "lastSampleYMetres": -1.2239511013031006
+    },
+    {
+      "offsetMm": "4",
+      "initial": "left",
+      "pass": 8,
+      "firstClearSampleTick": 24,
+      "suffixSamples": 20,
+      "outwardSpeedAtClearMmS": 540.5222177505493,
+      "maxBallisticResidualMm": [
+        0.0448852777480975,
+        0.220151253789715,
+        0.00373898074030625
+      ],
+      "lastSampleYMetres": -1.2203837633132935
+    },
+    {
+      "offsetMm": "4",
+      "initial": "left",
+      "pass": 9,
+      "firstClearSampleTick": 24,
+      "suffixSamples": 20,
+      "outwardSpeedAtClearMmS": 540.3380990028381,
+      "maxBallisticResidualMm": [
+        0.0108148902654605,
+        0.2197888761759295,
+        0.001930427970373755
+      ],
+      "lastSampleYMetres": -1.2208044528961182
+    },
+    {
+      "offsetMm": "4",
+      "initial": "left",
+      "pass": 10,
+      "firstClearSampleTick": 24,
+      "suffixSamples": 20,
+      "outwardSpeedAtClearMmS": 580.228328704834,
+      "maxBallisticResidualMm": [
+        0.00611543655396,
+        0.2200023353099995,
+        0.005758547922600692
+      ],
+      "lastSampleYMetres": -1.2172900438308716
+    },
+    {
+      "offsetMm": "4",
+      "initial": "right",
+      "pass": 1,
+      "firstClearSampleTick": 24,
+      "suffixSamples": 20,
+      "outwardSpeedAtClearMmS": 560.3246092796326,
+      "maxBallisticResidualMm": [
+        0.010375678539285,
+        0.22008252218361474,
+        0.0023617467377256775
+      ],
+      "lastSampleYMetres": -1.2262029647827148
+    },
+    {
+      "offsetMm": "4",
+      "initial": "right",
+      "pass": 2,
+      "firstClearSampleTick": 24,
+      "suffixSamples": 20,
+      "outwardSpeedAtClearMmS": 559.2581033706665,
+      "maxBallisticResidualMm": [
+        0.0063221901655205,
+        0.220028039813106,
+        0.01861273194662883
+      ],
+      "lastSampleYMetres": -1.226583480834961
+    },
+    {
+      "offsetMm": "4",
+      "initial": "right",
+      "pass": 3,
+      "firstClearSampleTick": 24,
+      "suffixSamples": 20,
+      "outwardSpeedAtClearMmS": 565.4416084289551,
+      "maxBallisticResidualMm": [
+        0.0052094459533575,
+        0.21984466239811826,
+        0.0008522416464959325
+      ],
+      "lastSampleYMetres": -1.2212798595428467
+    },
+    {
+      "offsetMm": "4",
+      "initial": "right",
+      "pass": 4,
+      "firstClearSampleTick": 24,
+      "suffixSamples": 20,
+      "outwardSpeedAtClearMmS": 568.1320428848267,
+      "maxBallisticResidualMm": [
+        0.0158272683620455,
+        0.2200477838515315,
+        0.01581242249812556
+      ],
+      "lastSampleYMetres": -1.226904273033142
+    },
+    {
+      "offsetMm": "4",
+      "initial": "right",
+      "pass": 5,
+      "firstClearSampleTick": 24,
+      "suffixSamples": 20,
+      "outwardSpeedAtClearMmS": 541.0227179527283,
+      "maxBallisticResidualMm": [
+        0.0256076455116175,
+        0.2198518335819604,
+        0.00667421554681005
+      ],
+      "lastSampleYMetres": -1.2170510292053223
+    },
+    {
+      "offsetMm": "4",
+      "initial": "right",
+      "pass": 6,
+      "firstClearSampleTick": 24,
+      "suffixSamples": 20,
+      "outwardSpeedAtClearMmS": 532.0866107940674,
+      "maxBallisticResidualMm": [
+        0.015489012002947,
+        0.219767176359885,
+        0.015090737724676433
+      ],
+      "lastSampleYMetres": -1.2154473066329956
+    },
+    {
+      "offsetMm": "4",
+      "initial": "right",
+      "pass": 7,
+      "firstClearSampleTick": 24,
+      "suffixSamples": 20,
+      "outwardSpeedAtClearMmS": 541.8793559074402,
+      "maxBallisticResidualMm": [
+        0.037331879138975,
+        0.21975339278579376,
+        0.006102607585482238
+      ],
+      "lastSampleYMetres": -1.2204430103302002
+    },
+    {
+      "offsetMm": "4",
+      "initial": "right",
+      "pass": 8,
+      "firstClearSampleTick": 24,
+      "suffixSamples": 20,
+      "outwardSpeedAtClearMmS": 551.5037178993225,
+      "maxBallisticResidualMm": [
+        0.0053258612751965,
+        0.21981187984357026,
+        0.010552490130069985
+      ],
+      "lastSampleYMetres": -1.21613347530365
+    },
+    {
+      "offsetMm": "4",
+      "initial": "right",
+      "pass": 9,
+      "firstClearSampleTick": 24,
+      "suffixSamples": 20,
+      "outwardSpeedAtClearMmS": 543.3382987976074,
+      "maxBallisticResidualMm": [
+        0.049567222595225,
+        0.219911903888009,
+        0.011784513480958807
+      ],
+      "lastSampleYMetres": -1.2205091714859009
+    },
+    {
+      "offsetMm": "4",
+      "initial": "right",
+      "pass": 10,
+      "firstClearSampleTick": 24,
+      "suffixSamples": 20,
+      "outwardSpeedAtClearMmS": 564.886748790741,
+      "maxBallisticResidualMm": [
+        0.007152371108519,
+        0.219744638353634,
+        0.00657407217658745
+      ],
+      "lastSampleYMetres": -1.216606616973877
+    }
+  ]
+}

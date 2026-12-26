@@ -1,0 +1,7 @@
+24 December 2026: 64 A4 pages, 63 numbered lessons, PDF size 478503 bytes
+before Library ingestion. Successful two-pass final pdfLaTeX build with 12pt
+Latin Modern and TikZ, no overfull, underfull or LaTeX warnings in final log.
+All pages rendered and contact sheets inspected, detailed individual
+checks at pages 7, 10, 19, 38, 50 and 52. Printed tables, flag traces and
+original arithmetic checked, as well as new counter, conservation and tag
+examples. Scope: explanatory companion only; manuscript and Lean unchanged.

@@ -1,0 +1,5 @@
+Accepted exact combined static control artifact (HALT 16, JMP 256, fetch 256, JNZ 16×16 and ready D-group bindings)
+
+real	7m39.527s
+user	7m34.236s
+sys	0m0.729s

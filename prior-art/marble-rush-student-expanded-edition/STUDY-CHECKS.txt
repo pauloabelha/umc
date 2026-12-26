@@ -1,0 +1,10 @@
+Minsky: all 28 printed table entries match the Lean fixture.
+Flag SET, old 0: 18 room calls; complete restoration verified.
+Flag ASK 0, old 0: 10 room calls; complete restoration verified.
+Flag ASK 1, old 0: 10 room calls; complete restoration verified.
+Flag ASK 0, old 1: 6 room calls; complete restoration verified.
+Flag ASK 1, old 1: 6 room calls; complete restoration verified.
+Room: displayed trace and every local history satisfy the event and debt contracts.
+Tag: 242 literal right-move examples, including empty sides, both parity and write bits.
+Arithmetic: direct example and exercise costs, tape arithmetic and bank size checked.
+New examples: ripple add/subtract, conservation, padded duplication and parity checked.

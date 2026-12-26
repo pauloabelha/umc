@@ -1,0 +1,10 @@
+'UMC.Mechanics.EdgeRegime.cosine_enclosures' does not depend on any axioms
+'UMC.Mechanics.EdgeRegime.initial_sine_small' does not depend on any axioms
+'UMC.Mechanics.EdgeRegime.lowerNormalMonotone' depends on axioms: [propext, Quot.sound]
+'UMC.Mechanics.EdgeRegime.normal_lip_positive' does not depend on any axioms
+'UMC.Mechanics.EdgeRegime.normal_at_sine_tenth' does not depend on any axioms
+'UMC.Mechanics.EdgeRegime.normal_at_sine_fifth' does not depend on any axioms
+'UMC.Mechanics.EdgeRegime.positive_contact_through_interval' depends on axioms: [propext, Quot.sound]
+'UMC.Mechanics.EdgeRegime.static_cone_at_tenth' does not depend on any axioms
+'UMC.Mechanics.EdgeRegime.static_cone_fails_at_fifth' does not depend on any axioms
+'UMC.Mechanics.EdgeRegime.positive_impulse_after_lip_witness' does not depend on any axioms

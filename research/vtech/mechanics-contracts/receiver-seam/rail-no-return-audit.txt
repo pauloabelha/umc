@@ -1,0 +1,5 @@
+'UMC.Mechanics.RailNoReturn.envelope_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UMC.Mechanics.RailNoReturn.envelope_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UMC.Mechanics.RailNoReturn.positive_translation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UMC.Mechanics.RailNoReturn.no_backward_drift' depends on axioms: [propext, Quot.sound]
+'UMC.Mechanics.RailNoReturn.overshoot_counterexample' does not depend on any axioms

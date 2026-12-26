@@ -1,0 +1,16 @@
+{
+  "scope": "ideal first rocker contact; no impact or logical transition proof",
+  "flight_time_s": [
+    "0.005",
+    "0.079"
+  ],
+  "front_cheek_partition_count": 790,
+  "partition_step_s": "1/10000",
+  "minimum_squared_clearance_mm2": "35026739267137978191440849/272003971600000000000000",
+  "minimum_cell_index": 316,
+  "sphere_radius_squared_max_mm2": "12321/100",
+  "z_center_if_no_contact_mm": [
+    "3645298191/52154000",
+    "3835685123/40745000"
+  ]
+}

@@ -1,0 +1,1 @@
+Accepted actual PROGRAM receipt: 802 primitive events, 5614 charged contacts, exact all 512 final retained bits

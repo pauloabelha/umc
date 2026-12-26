@@ -1,0 +1,2 @@
+Accepted static RAM regions, caller/command links, marker ownership and canonical readiness
+Accepted all 512 actual RAM control paths (four physical setters and final LOAD/STORE continuation)

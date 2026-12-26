@@ -1,0 +1,2 @@
+import {bits,pairs,nums,ar} from './shared.mjs';
+export default (()=>{const id='and';return ({id,arch:ar(4,8),inputs:id==='not'?bits.map(a=>[a]):pairs,source:([a,b=0])=>`bit a = ${a};\nbit b = ${b};\nbit y = 0;\nif (${{not:'!a',and:'a && b',or:'a || b',nand:'!(a && b)'}[id]}) {\n  flip(y);\n}\nhalt();`,expected:([a,b=0])=>a+2*b+4*Number({not:!a,and:a&&b,or:a||b,nand:!(a&&b)}[id]),example:id==='not'?[0]:[1,0]});})();

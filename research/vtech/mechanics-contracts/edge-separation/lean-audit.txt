@@ -1,0 +1,14 @@
+'UMC.Mechanics.EdgeSeparation.normal_start_lower' does not depend on any axioms
+'UMC.Mechanics.EdgeSeparation.normal_start_upper' does not depend on any axioms
+'UMC.Mechanics.EdgeSeparation.normal_decreases_at_bound' does not depend on any axioms
+'UMC.Mechanics.EdgeSeparation.cannot_separate_at_nine_tenths' does not depend on any axioms
+'UMC.Mechanics.EdgeSeparation.angle_limit' does not depend on any axioms
+'UMC.Mechanics.EdgeSeparation.must_separate_before_four_fifths' does not depend on any axioms
+'UMC.Mechanics.EdgeSeparation.velocity_increases_while_slipping' does not depend on any axioms
+'UMC.Mechanics.EdgeSeparation.speed_bounds' does not depend on any axioms
+'UMC.Mechanics.EdgeSeparation.sine_bounds' does not depend on any axioms
+'UMC.Mechanics.EdgeSeparation.duration_bounds' does not depend on any axioms
+'UMC.Mechanics.EdgeSeparation.vertical_clearance' does not depend on any axioms
+'UMC.Mechanics.EdgeSeparation.rear_clearance' does not depend on any axioms
+'UMC.Mechanics.EdgeSeparation.side_clearance' does not depend on any axioms
+'UMC.Mechanics.EdgeSeparation.spin_bounds' does not depend on any axioms

@@ -1,0 +1,112 @@
+{
+  "note": "Separate negative diagnostic, not counted in the original matrix. A locked hinge cannot satisfy the alternating pose law.",
+  "volumes": [
+    15.84,
+    4.4
+  ],
+  "uniformFraction": 0.21739130434782608,
+  "variants": [
+    {
+      "name": "locked-hinge-negative-control",
+      "massG": 1,
+      "finFraction": 0.8,
+      "locked": true
+    },
+    {
+      "name": "very-heavy-negative-probe",
+      "massG": 250,
+      "finFraction": 0.8
+    }
+  ],
+  "offsets": [
+    0
+  ],
+  "passes": 2,
+  "results": [
+    {
+      "variant": "locked-hinge-negative-control",
+      "offset": 0,
+      "initialState": "left",
+      "pass": 1,
+      "beforePose": 1,
+      "expectedPose": 0,
+      "observedPose": 1,
+      "output": null,
+      "status": "timeout",
+      "angle": -0.39999990162055127,
+      "time": 8.001041666666666,
+      "ok": false
+    },
+    {
+      "variant": "locked-hinge-negative-control",
+      "offset": 0,
+      "initialState": "right",
+      "pass": 1,
+      "beforePose": 0,
+      "expectedPose": 1,
+      "observedPose": 0,
+      "output": null,
+      "status": "timeout",
+      "angle": 0.3999999308288113,
+      "time": 8.001041666666666,
+      "ok": false
+    },
+    {
+      "variant": "very-heavy-negative-probe",
+      "offset": 0,
+      "initialState": "left",
+      "pass": 1,
+      "beforePose": 1,
+      "expectedPose": 0,
+      "observedPose": 1,
+      "output": null,
+      "status": "timeout",
+      "angle": -0.3999999655621035,
+      "time": 8.001041666666666,
+      "ok": false
+    },
+    {
+      "variant": "very-heavy-negative-probe",
+      "offset": 0,
+      "initialState": "right",
+      "pass": 1,
+      "beforePose": 0,
+      "expectedPose": 1,
+      "observedPose": 0,
+      "output": null,
+      "status": "timeout",
+      "angle": 0.3999999655621035,
+      "time": 8.001041666666666,
+      "ok": false
+    }
+  ],
+  "summary": [
+    {
+      "name": "locked-hinge-negative-control",
+      "massG": 1,
+      "finFraction": 0.8,
+      "locked": true,
+      "pass": 0,
+      "attempt": 2,
+      "planned": 4,
+      "failed": 2,
+      "notRun": 2,
+      "outcomes": {
+        "timeout": 2
+      }
+    },
+    {
+      "name": "very-heavy-negative-probe",
+      "massG": 250,
+      "finFraction": 0.8,
+      "pass": 0,
+      "attempt": 2,
+      "planned": 4,
+      "failed": 2,
+      "notRun": 2,
+      "outcomes": {
+        "timeout": 2
+      }
+    }
+  ]
+}

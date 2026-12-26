@@ -1,0 +1,9 @@
+'UMC.Mechanics.Energy.ledger_balance' depends on axioms: [propext, Quot.sound]
+'UMC.Mechanics.Energy.cycle_work_eq_loss' depends on axioms: [propext, Quot.sound]
+'UMC.Mechanics.Energy.no_supply_bounded_loss' depends on axioms: [propext, Quot.sound]
+'UMC.Mechanics.Energy.finite_passive_budget' depends on axioms: [propext, Quot.sound]
+'UMC.Mechanics.Energy.lift_bound' depends on axioms: [propext, Quot.sound]
+'UMC.Mechanics.Energy.lift_bound_with_drawdown' depends on axioms: [propext, Quot.sound]
+'UMC.Mechanics.Energy.height_alone_not_work' does not depend on any axioms
+'UMC.Mechanics.Energy.nominal_ferry_height_energy' does not depend on any axioms
+'UMC.Mechanics.Energy.four_lift_conditional_bound' depends on axioms: [propext, Quot.sound]

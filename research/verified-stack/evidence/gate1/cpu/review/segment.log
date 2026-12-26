@@ -1,0 +1,3 @@
+'MarbleCore.CPUCheckpointSegment.append' depends on axioms: [propext, Quot.sound]
+'MarbleCore.CPUCheckpointSegment.firstExit' does not depend on any axioms
+'MarbleCore.CPUCheckpointSegment.continueExit' depends on axioms: [propext, Quot.sound]

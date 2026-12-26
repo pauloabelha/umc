@@ -1,0 +1,7 @@
+'UMC.Mechanics.Isolation.swept_radius_arithmetic' does not depend on any axioms
+'UMC.Mechanics.Isolation.left_separated' depends on axioms: [propext, Quot.sound]
+'UMC.Mechanics.Isolation.right_separated' depends on axioms: [propext, Quot.sound]
+'UMC.Mechanics.Isolation.at_left_outlet' depends on axioms: [propext, Quot.sound]
+'UMC.Mechanics.Isolation.at_right_outlet' depends on axioms: [propext, Quot.sound]
+'UMC.Mechanics.Isolation.isolated_if_outward' depends on axioms: [propext, Quot.sound]
+'UMC.Mechanics.Isolation.clearance_now_not_later' does not depend on any axioms

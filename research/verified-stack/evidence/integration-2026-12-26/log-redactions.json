@@ -1,0 +1,8 @@
+[
+  {
+    "path": "full-union-build.log",
+    "raw_sha256": "fdcf371b6e58a66b8c3cc6833ba021c7549699833691cffdfffa61b66e66a9ba",
+    "sanitized_sha256": "20274b60cc132a62b966ad79c043ac7b6048aef169614d22a1dab88248bb571c",
+    "scope": "Only absolute private workspace prefix replaced by portable workspace token; theorem output and errors retained. Raw original retained locally."
+  }
+]

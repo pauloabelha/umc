@@ -1,0 +1,6 @@
+{"k":0,"w":2,"sites":64,"wires":192,"decoderCells":0,"tests":48}
+{"k":1,"w":2,"sites":192,"wires":576,"decoderCells":6,"tests":160}
+{"k":1,"w":3,"sites":288,"wires":864,"decoderCells":9,"tests":160}
+{"k":2,"w":2,"sites":448,"wires":1344,"decoderCells":18,"tests":448}
+{"k":3,"w":1,"sites":480,"wires":1440,"decoderCells":21,"tests":1152}
+PASS exact Lean/runtime wire+entry+state export correspondence; 1968 operation executions

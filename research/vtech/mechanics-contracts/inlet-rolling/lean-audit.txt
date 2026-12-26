@@ -1,0 +1,10 @@
+'UMC.Mechanics.RollingImpact.impulse_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UMC.Mechanics.RollingImpact.frictionless_negative' depends on axioms: [propext, Quot.sound]
+'UMC.Mechanics.RollingImpact.nominal_friction_margin' does not depend on any axioms
+'UMC.Mechanics.RollingImpact.acceleration_bounds' does not depend on any axioms
+'UMC.Mechanics.RollingImpact.initial_speed_bound' does not depend on any axioms
+'UMC.Mechanics.RollingImpact.passage_time_bounds' does not depend on any axioms
+'UMC.Mechanics.RollingImpact.total_time_bounds' does not depend on any axioms
+'UMC.Mechanics.RollingImpact.speed_squared_bounds' does not depend on any axioms
+'UMC.Mechanics.RollingImpact.spin_envelope' does not depend on any axioms
+'UMC.Mechanics.RollingImpact.interior_clearance' does not depend on any axioms

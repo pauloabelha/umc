@@ -1,0 +1,18 @@
+'UMC.Mechanics.first_exit_not_readiness' does not depend on any axioms
+'UMC.Mechanics.no_fault' does not depend on any axioms
+'UMC.Mechanics.completes' does not depend on any axioms
+'UMC.Mechanics.visit_correct' does not depend on any axioms
+'UMC.Mechanics.serial_exists' does not depend on any axioms
+'UMC.Mechanics.serial_sound' depends on axioms: [propext, Quot.sound]
+'UMC.Mechanics.two_reuses_different_timing' depends on axioms: [propext]
+'UMC.Mechanics.early_return_rejected' depends on axioms: [propext]
+'UMC.Mechanics.stale_bit_rejected' depends on axioms: [propext]
+'UMC.Mechanics.ideal_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UMC.Mechanics.reuse_deterministic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UMC.Mechanics.reuse_append' does not depend on any axioms
+'UMC.Mechanics.reuse_extend' depends on axioms: [propext, Quot.sound]
+'UMC.Mechanics.handoff_correct' does not depend on any axioms
+'UMC.Mechanics.handoff_no_fault' does not depend on any axioms
+'UMC.Mechanics.reuse_exists' depends on axioms: [propext]
+'UMC.Mechanics.reuse_sound' depends on axioms: [propext, Quot.sound]
+'UMC.Mechanics.existential_handoff_insufficient' does not depend on any axioms

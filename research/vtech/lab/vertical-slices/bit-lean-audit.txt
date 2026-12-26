@@ -1,0 +1,3 @@
+'PriorArt.FullImportCheck.replayCheck_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorArt.FullImportCheck.replayCheck_native' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorArt.FullImportCheck.replayCheck_native_from_rest' depends on axioms: [propext, Classical.choice, Quot.sound]

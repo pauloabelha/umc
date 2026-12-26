@@ -1,0 +1,24 @@
+ReadMux.lean:48:51: warning: This simp argument is unused:
+  z
+
+Hint: Omit it from the simp argument list.
+  simp [̵o̵u̵t̵e̵r̵W̵i̵r̵e̵,̵o̵f̵f̵s̵e̵t̵,̵d̵e̵c̵o̵d̵e̵B̵a̵n̵k̵,̵z̵,̵l̵t̵,̵g̵e̵,̵[̲o̲u̲t̲e̲r̲W̲i̲r̲e̲,̲ ̲o̲f̲f̲s̲e̲t̲,̲ ̲d̲e̲c̲o̲d̲e̲B̲a̲n̲k̲,̲ ̲l̲t̲,̲ ̲g̲e̲,̲
+      show 3̵*̵n̵+̵1̵+̵(̵3̵*̵i̵+̵1̵)̵-̵(̵3̵*̵n̵+̵1̵)̵=̵3̵*̵i̵+̵1̵3̲ ̲*̲ ̲n̲ ̲+̲ ̲1̲ ̲+̲ ̲(̲3̲ ̲*̲ ̲i̲ ̲+̲ ̲1̲)̲ ̲-̲ ̲(̲3̲ ̲*̲ ̲n̲ ̲+̲ ̲1̲)̲ ̲=̲ ̲3̲ ̲*̲ ̲i̲ ̲+̲ ̲1̲ by omega]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+ReadMux.lean:89:69: warning: This simp argument is unused:
+  liftLow
+
+Hint: Omit it from the simp argument list.
+  simp [̵p̵a̵i̵r̵_̵s̵i̵z̵e̵,̵l̵i̵f̵t̵H̵i̵g̵h̵,̵l̵i̵f̵t̵L̵o̵w̵]̵[̲p̲a̲i̲r̲_̲s̲i̲z̲e̲,̲ ̲l̲i̲f̲t̲H̲i̲g̲h̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+ReadMux.lean:94:60: warning: This simp argument is unused:
+  liftHigh
+
+Hint: Omit it from the simp argument list.
+  simp [̵p̵a̵i̵r̵_̵s̵i̵z̵e̵,̵l̵i̵f̵t̵H̵i̵g̵h̵,̵l̵i̵f̵t̵L̵o̵w̵]̵[̲p̲a̲i̲r̲_̲s̲i̲z̲e̲,̲ ̲l̲i̲f̲t̲L̲o̲w̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'MarbleCore.ReadMux.call_meter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarbleCore.ReadMux.call_first' depends on axioms: [propext, Classical.choice, Quot.sound]

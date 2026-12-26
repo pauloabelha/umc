@@ -1,0 +1,2 @@
+Accepted all 32 real opcode-tree paths and physical caller continuations; no intermediate architectural checkpoint.
+Accepted literal 2912-site ADD/SUB word and two distinct 192-site caller groups (32 callers).

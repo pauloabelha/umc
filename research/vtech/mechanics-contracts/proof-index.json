@@ -1,0 +1,997 @@
+{
+  "lean": "Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+  "proof_scope": "Standalone named theorems, not integrated lake build or physical certification.",
+  "theorem_count": 155,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "modules": [
+    {
+      "source": "PortContract.lean",
+      "sha256": "c87ddc17a206536f859e09e0dcc880a7a1552b5e7068f2bdf81daf386c413d27",
+      "audit": "contract-audit.txt",
+      "checked_scope": "Conditional contract existence, serial inclusion, nondeterministic serial reuse, finite continuation, deterministic projected traces and bounded time.",
+      "not_established": "No implementation of continuous dynamics, complete actual handoff relation, physical mate, energy budget or concurrent feedback.",
+      "declarations": [
+        {
+          "name": "UMC.Mechanics.first_exit_not_readiness",
+          "axioms": []
+        },
+        {
+          "name": "UMC.Mechanics.no_fault",
+          "axioms": []
+        },
+        {
+          "name": "UMC.Mechanics.completes",
+          "axioms": []
+        },
+        {
+          "name": "UMC.Mechanics.visit_correct",
+          "axioms": []
+        },
+        {
+          "name": "UMC.Mechanics.serial_exists",
+          "axioms": []
+        },
+        {
+          "name": "UMC.Mechanics.serial_sound",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "UMC.Mechanics.two_reuses_different_timing",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "UMC.Mechanics.early_return_rejected",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "UMC.Mechanics.stale_bit_rejected",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "UMC.Mechanics.ideal_unique",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "UMC.Mechanics.reuse_deterministic",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "UMC.Mechanics.reuse_append",
+          "axioms": []
+        },
+        {
+          "name": "UMC.Mechanics.reuse_extend",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "UMC.Mechanics.handoff_correct",
+          "axioms": []
+        },
+        {
+          "name": "UMC.Mechanics.handoff_no_fault",
+          "axioms": []
+        },
+        {
+          "name": "UMC.Mechanics.reuse_exists",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "UMC.Mechanics.reuse_sound",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "UMC.Mechanics.existential_handoff_insufficient",
+          "axioms": []
+        }
+      ]
+    },
+    {
+      "source": "RailEnvelope.lean",
+      "sha256": "50e7b107096d712f6b0863dfaf133bf5224ca5769c8344ff9166bf6d3b49fcd1",
+      "audit": "rail-audit.txt",
+      "checked_scope": "Exact arithmetic for an ideal full-length lossless rail and velocity inclusion.",
+      "not_established": "No measured rail or full port envelope.",
+      "declarations": [
+        {
+          "name": "UMC.Mechanics.IdealRail.time_defined",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "UMC.Mechanics.IdealRail.duration_bounds",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "UMC.Mechanics.IdealRail.exact_exit",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "UMC.Mechanics.IdealRail.before_exit",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "UMC.Mechanics.IdealRail.nonvacuous",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "UMC.Mechanics.IdealRail.speed_compatible",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "UMC.Mechanics.IdealRail.strict_receiver_counterexample",
+          "axioms": [
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "contact-regions/ContactWindow.lean",
+      "sha256": "393a0ddcd0ca2d2ed5e6b2a9233f5991cb0c339f3ab37f79b0c95f5c91e30987",
+      "audit": "contact-regions/lean-audit.txt",
+      "checked_scope": "Conditional ordering and separation of bounded contact windows.",
+      "not_established": "No proof actual trajectories stay inside those windows.",
+      "declarations": [
+        {
+          "name": "UMC.Mechanics.ContactWindow.ordered",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "UMC.Mechanics.ContactWindow.separated_by",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "UMC.Mechanics.ContactWindow.conditional_gap",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "UMC.Mechanics.ContactWindow.conditional_margin",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "UMC.Mechanics.ContactWindow.launch_before_exit_example",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "inlet-capture/InletCapture.lean",
+      "sha256": "86fc7c2a678410d62321f94faaf8841d236bad1a0dd35491b4e1e5f8e5e228ae",
+      "audit": "inlet-capture/lean-audit.txt",
+      "checked_scope": "Exact first-contact and clearance arithmetic for a nominal release box.",
+      "not_established": "Hand continuous flight model and stock geometry unvalidated.",
+      "declarations": [
+        {
+          "name": "UMC.Mechanics.InletCapture.nonempty",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "UMC.Mechanics.InletCapture.root_enclosure",
+          "axioms": []
+        },
+        {
+          "name": "UMC.Mechanics.InletCapture.other_bodies_clear",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "UMC.Mechanics.InletCapture.height_bounds",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "UMC.Mechanics.InletCapture.tangent_interior",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "UMC.Mechanics.InletCapture.fall_bounds",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "UMC.Mechanics.InletCapture.endpoint_bounds",
+          "axioms": []
+        },
+        {
+          "name": "UMC.Mechanics.InletCapture.flight_time_endpoints",
+          "axioms": []
+        },
+        {
+          "name": "UMC.Mechanics.InletCapture.insufficient_inlet",
+          "axioms": []
+        }
+      ]
+    },
+    {
+      "source": "inlet-rolling/RollingImpact.lean",
+      "sha256": "efeb1d9e0f994458a5c5156fafddf2e9199fe1a551210d7d0f2b57c0506e2298",
+      "audit": "inlet-rolling/lean-audit.txt",
+      "checked_scope": "Impulse split, friction condition, ideal rolling speed and time bounds.",
+      "not_established": "No contact-law or friction calibration.",
+      "declarations": [
+        {
+          "name": "UMC.Mechanics.RollingImpact.impulse_split",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "UMC.Mechanics.RollingImpact.frictionless_negative",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "UMC.Mechanics.RollingImpact.nominal_friction_margin",
+          "axioms": []
+        },
+        {
+          "name": "UMC.Mechanics.RollingImpact.acceleration_bounds",
+          "axioms": []
+        },
+        {
+          "name": "UMC.Mechanics.RollingImpact.initial_speed_bound",
+          "axioms": []
+        },
+        {
+          "name": "UMC.Mechanics.RollingImpact.passage_time_bounds",
+          "axioms": []
+        },
+        {
+          "name": "UMC.Mechanics.RollingImpact.total_time_bounds",
+          "axioms": []
+        },
+        {
+          "name": "UMC.Mechanics.RollingImpact.speed_squared_bounds",
+          "axioms": []
+        },
+        {
+          "name": "UMC.Mechanics.RollingImpact.spin_envelope",
+          "axioms": []
+        },
+        {
+          "name": "UMC.Mechanics.RollingImpact.interior_clearance",
+          "axioms": []
+        }
+      ]
+    },
+    {
+      "source": "ramp-lip/LipEnvelope.lean",
+      "sha256": "55c3f336817d106ec61018ac00b51b220fb88d88878203ec8f1dd36c6628bfac",
+      "audit": "ramp-lip/lean-audit.txt",
+      "checked_scope": "Ideal lip bounds and observed counterexample to immediate clearance.",
+      "not_established": "No hybrid transition to post-lip contact.",
+      "declarations": [
+        {
+          "name": "UMC.Mechanics.LipEnvelope.lip_z_endpoints",
+          "axioms": []
+        },
+        {
+          "name": "UMC.Mechanics.LipEnvelope.lip_bottom_endpoint",
+          "axioms": []
+        },
+        {
+          "name": "UMC.Mechanics.LipEnvelope.rotor_clearance",
+          "axioms": []
+        },
+        {
+          "name": "UMC.Mechanics.LipEnvelope.travel_distance",
+          "axioms": []
+        },
+        {
+          "name": "UMC.Mechanics.LipEnvelope.rolling_time_endpoints",
+          "axioms": []
+        },
+        {
+          "name": "UMC.Mechanics.LipEnvelope.launch_time",
+          "axioms": []
+        },
+        {
+          "name": "UMC.Mechanics.LipEnvelope.lip_speed_endpoints",
+          "axioms": []
+        },
+        {
+          "name": "UMC.Mechanics.LipEnvelope.observed_late_floor",
+          "axioms": []
+        }
+      ]
+    },
+    {
+      "source": "edge-regime/EdgeRegime.lean",
+      "sha256": "286d60a5c0ad00c67b71ad97c26f782065f3e36f8826fbbbc70c3af4cbff0654",
+      "audit": "edge-regime/lean-audit.txt",
+      "checked_scope": "Arithmetic of normal force and static friction cone before loss of contact.",
+      "not_established": "No mechanized nonlinear contact trajectories.",
+      "declarations": [
+        {
+          "name": "UMC.Mechanics.EdgeRegime.cosine_enclosures",
+          "axioms": []
+        },
+        {
+          "name": "UMC.Mechanics.EdgeRegime.initial_sine_small",
+          "axioms": []
+        },
+        {
+          "name": "UMC.Mechanics.EdgeRegime.lowerNormalMonotone",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "UMC.Mechanics.EdgeRegime.normal_lip_positive",
+          "axioms": []
+        },
+        {
+          "name": "UMC.Mechanics.EdgeRegime.normal_at_sine_tenth",
+          "axioms": []
+        },
+        {
+          "name": "UMC.Mechanics.EdgeRegime.normal_at_sine_fifth",
+          "axioms": []
+        },
+        {
+          "name": "UMC.Mechanics.EdgeRegime.positive_contact_through_interval",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "UMC.Mechanics.EdgeRegime.static_cone_at_tenth",
+          "axioms": []
+        },
+        {
+          "name": "UMC.Mechanics.EdgeRegime.static_cone_fails_at_fifth",
+          "axioms": []
+        },
+        {
+          "name": "UMC.Mechanics.EdgeRegime.positive_impulse_after_lip_witness",
+          "axioms": []
+        }
+      ]
+    },
+    {
+      "source": "edge-separation/EdgeSeparation.lean",
+      "sha256": "bbc82af17946453dd60a9b08b9f14cbfdfce28206f09f886d6ad658057c807c7",
+      "audit": "edge-separation/lean-audit.txt",
+      "checked_scope": "Ideal sliding departure bounds and clearance arithmetic.",
+      "not_established": "No coupled impacts, real friction or certified flow.",
+      "declarations": [
+        {
+          "name": "UMC.Mechanics.EdgeSeparation.normal_start_lower",
+          "axioms": []
+        },
+        {
+          "name": "UMC.Mechanics.EdgeSeparation.normal_start_upper",
+          "axioms": []
+        },
+        {
+          "name": "UMC.Mechanics.EdgeSeparation.normal_decreases_at_bound",
+          "axioms": []
+        },
+        {
+          "name": "UMC.Mechanics.EdgeSeparation.cannot_separate_at_nine_tenths",
+          "axioms": []
+        },
+        {
+          "name": "UMC.Mechanics.EdgeSeparation.angle_limit",
+          "axioms": []
+        },
+        {
+          "name": "UMC.Mechanics.EdgeSeparation.must_separate_before_four_fifths",
+          "axioms": []
+        },
+        {
+          "name": "UMC.Mechanics.EdgeSeparation.velocity_increases_while_slipping",
+          "axioms": []
+        },
+        {
+          "name": "UMC.Mechanics.EdgeSeparation.speed_bounds",
+          "axioms": []
+        },
+        {
+          "name": "UMC.Mechanics.EdgeSeparation.sine_bounds",
+          "axioms": []
+        },
+        {
+          "name": "UMC.Mechanics.EdgeSeparation.duration_bounds",
+          "axioms": []
+        },
+        {
+          "name": "UMC.Mechanics.EdgeSeparation.vertical_clearance",
+          "axioms": []
+        },
+        {
+          "name": "UMC.Mechanics.EdgeSeparation.rear_clearance",
+          "axioms": []
+        },
+        {
+          "name": "UMC.Mechanics.EdgeSeparation.side_clearance",
+          "axioms": []
+        },
+        {
+          "name": "UMC.Mechanics.EdgeSeparation.spin_bounds",
+          "axioms": []
+        }
+      ]
+    },
+    {
+      "source": "ballistic-transfer/BallisticTransfer.lean",
+      "sha256": "89f031268a5cb1e1cc598933c9f82d63466027c297021776209def2efd48a948",
+      "audit": "ballistic-transfer/lean-audit.txt",
+      "checked_scope": "790-cell exact clearance and forced-contact enclosure arithmetic.",
+      "not_established": "Continuous proof in prose, no solver or physical validation.",
+      "declarations": [
+        {
+          "name": "UMC.Mechanics.BallisticTransfer.front_clearance_all_cells",
+          "axioms": []
+        },
+        {
+          "name": "UMC.Mechanics.BallisticTransfer.initial_clearance",
+          "axioms": []
+        },
+        {
+          "name": "UMC.Mechanics.BallisticTransfer.forced_crossing",
+          "axioms": []
+        },
+        {
+          "name": "UMC.Mechanics.BallisticTransfer.rotor_longitudinal_span",
+          "axioms": []
+        },
+        {
+          "name": "UMC.Mechanics.BallisticTransfer.rear_clearance",
+          "axioms": []
+        },
+        {
+          "name": "UMC.Mechanics.BallisticTransfer.other_clearances",
+          "axioms": []
+        }
+      ]
+    },
+    {
+      "source": "first-divider-impact/DividerImpact.lean",
+      "sha256": "42cfb39f676e526f530f525944cfe99a8c9be87db80c2d3319fdc74acee14574",
+      "audit": "first-divider-impact/lean-audit.txt",
+      "checked_scope": "Incident divider impact moment sign for stated ideal geometry and friction bound.",
+      "not_established": "Net hinge-stop response and later readiness unproved.",
+      "declarations": [
+        {
+          "name": "UMC.Mechanics.DividerImpact.sine_bracket",
+          "axioms": []
+        },
+        {
+          "name": "UMC.Mechanics.DividerImpact.cosine_bracket",
+          "axioms": []
+        },
+        {
+          "name": "UMC.Mechanics.DividerImpact.divider_x_range",
+          "axioms": []
+        },
+        {
+          "name": "UMC.Mechanics.DividerImpact.divider_y_range",
+          "axioms": []
+        },
+        {
+          "name": "UMC.Mechanics.DividerImpact.no_board_contact",
+          "axioms": []
+        },
+        {
+          "name": "UMC.Mechanics.DividerImpact.incident_normal_bound",
+          "axioms": []
+        },
+        {
+          "name": "UMC.Mechanics.DividerImpact.torque_arm_bound",
+          "axioms": []
+        },
+        {
+          "name": "UMC.Mechanics.DividerImpact.strict_torque_margin_scaled",
+          "axioms": []
+        },
+        {
+          "name": "UMC.Mechanics.DividerImpact.upper_flight_bound",
+          "axioms": []
+        },
+        {
+          "name": "UMC.Mechanics.DividerImpact.center_of_mass",
+          "axioms": []
+        }
+      ]
+    },
+    {
+      "source": "rocker-event-order/RockerEventOrder.lean",
+      "sha256": "08d9d803bd6a7ed25212abf67d49258db567692a2479950f3628654f436c3f0e",
+      "audit": "rocker-event-order/lean-audit.txt",
+      "checked_scope": "Finite first-occurrence language monitor and distinction of exit from completion.",
+      "not_established": "No event authenticity, completeness of physical behaviors or progress.",
+      "declarations": [
+        {
+          "name": "UMC.Mechanics.RockerOrder.run_iff_suffix",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "UMC.Mechanics.RockerOrder.accepts_three_orders",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "UMC.Mechanics.RockerOrder.run_append",
+          "axioms": []
+        },
+        {
+          "name": "UMC.Mechanics.RockerOrder.exit_prefixes",
+          "axioms": []
+        },
+        {
+          "name": "UMC.Mechanics.RockerOrder.cannot_count_exit_as_ready",
+          "axioms": [
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "lift-phase/LiftEnergy.lean",
+      "sha256": "d468df656bdd515c0e36fadae4424561780004214c1c3396d615e2fcf43567d4",
+      "audit": "lift-phase/lean-audit.txt",
+      "checked_scope": "Conditional exact energy ledger, finite passive loss budget, nominal gravitational energy and drawdown counterexample.",
+      "not_established": "No derivation of continuous energy balance, measured motor work, calibrated dissipation or phase-complete lift capture.",
+      "declarations": [
+        {
+          "name": "UMC.Mechanics.Energy.ledger_balance",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "UMC.Mechanics.Energy.cycle_work_eq_loss",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "UMC.Mechanics.Energy.no_supply_bounded_loss",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "UMC.Mechanics.Energy.finite_passive_budget",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "UMC.Mechanics.Energy.lift_bound",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "UMC.Mechanics.Energy.lift_bound_with_drawdown",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "UMC.Mechanics.Energy.height_alone_not_work",
+          "axioms": []
+        },
+        {
+          "name": "UMC.Mechanics.Energy.nominal_ferry_height_energy",
+          "axioms": []
+        },
+        {
+          "name": "UMC.Mechanics.Energy.four_lift_conditional_bound",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "rocker-retention/Retention.lean",
+      "sha256": "e55aa226615cf8eec51eb2366721d463c012df7325cdc3c51ad28769cce0ca67",
+      "audit": "rocker-retention/lean-audit.txt",
+      "checked_scope": "Conditional strict energy barrier and nominal rigid-body arithmetic.",
+      "not_established": "No proof of continuous angle crossing, full ball isolation, physical energy law, measured tolerances, or inlet readiness.",
+      "declarations": [
+        {
+          "name": "UMC.Mechanics.Retention.upright_impossible",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "UMC.Mechanics.Retention.retains_side",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "UMC.Mechanics.Retention.strict_margin_needed",
+          "axioms": []
+        },
+        {
+          "name": "UMC.Mechanics.Retention.external_work_matters",
+          "axioms": []
+        },
+        {
+          "name": "UMC.Mechanics.Retention.nominal_hinge_inertia",
+          "axioms": []
+        },
+        {
+          "name": "UMC.Mechanics.Retention.nominal_com_height",
+          "axioms": []
+        },
+        {
+          "name": "UMC.Mechanics.Retention.nominal_kinetic",
+          "axioms": []
+        },
+        {
+          "name": "UMC.Mechanics.Retention.nominal_barrier_lower_arithmetic",
+          "axioms": []
+        },
+        {
+          "name": "UMC.Mechanics.Retention.nominal_margin",
+          "axioms": []
+        },
+        {
+          "name": "UMC.Mechanics.Retention.robust_integer_certificate",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "rocker-isolation/Isolation.lean",
+      "sha256": "000896e7fcb9ca6498e9977a2499adfa181e31e09b23da38b47da41e612915f6",
+      "audit": "rocker-isolation/lean-audit.txt",
+      "checked_scope": "Nominal conservative swept slab arithmetic and conditional sphere/rocker separation.",
+      "not_established": "No continuous geometric projection theorem, proof of future outward trajectory, complete fixture clearance or readiness.",
+      "declarations": [
+        {
+          "name": "UMC.Mechanics.Isolation.swept_radius_arithmetic",
+          "axioms": []
+        },
+        {
+          "name": "UMC.Mechanics.Isolation.left_separated",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "UMC.Mechanics.Isolation.right_separated",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "UMC.Mechanics.Isolation.at_left_outlet",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "UMC.Mechanics.Isolation.at_right_outlet",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "UMC.Mechanics.Isolation.isolated_if_outward",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "UMC.Mechanics.Isolation.clearance_now_not_later",
+          "axioms": []
+        }
+      ]
+    },
+    {
+      "source": "outlet-flight/OutletFlight.lean",
+      "sha256": "7641d511ff09e21680292e37fb4b646c1f110cfb9a30d0f31e1a0b0849b611dc",
+      "audit": "outlet-flight/lean-audit.txt",
+      "checked_scope": "Conditional whole-fixture projection, outward displacement under ideal ballistic motion and failure of implied receiver admission.",
+      "not_established": "No mechanized continuous hybrid solution, validated free-flight entry, actual catch/transport or next-component readiness.",
+      "declarations": [
+        {
+          "name": "UMC.Mechanics.OutletFlight.floor_margin_arithmetic",
+          "axioms": []
+        },
+        {
+          "name": "UMC.Mechanics.OutletFlight.wall_bounds_arithmetic",
+          "axioms": []
+        },
+        {
+          "name": "UMC.Mechanics.OutletFlight.first_exit_not_fixture_clear",
+          "axioms": []
+        },
+        {
+          "name": "UMC.Mechanics.OutletFlight.left_free_segment",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "UMC.Mechanics.OutletFlight.right_free_segment",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "UMC.Mechanics.OutletFlight.left_ballistic",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "UMC.Mechanics.OutletFlight.right_ballistic",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "UMC.Mechanics.OutletFlight.separation_not_receiver_admission",
+          "axioms": []
+        }
+      ]
+    },
+    {
+      "source": "receiver-seam/ReceiverSeam.lean",
+      "sha256": "2ee39cd6ba53502b0b357f61ed2a2d2659b7e1f6c125364148fc8fb83d0dd9d5",
+      "audit": "receiver-seam/lean-audit.txt",
+      "checked_scope": "Exact projected non-interference guards and nonempty earlier rocker/receiver separation corridors.",
+      "not_established": "No proof of continuous forward invariant, complete energy law, stock-fit, catch or next admission.",
+      "declarations": [
+        {
+          "name": "UMC.Mechanics.ReceiverSeam.right_guard_noninterference",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "UMC.Mechanics.ReceiverSeam.left_guard_noninterference",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "UMC.Mechanics.ReceiverSeam.right_early_contact",
+          "axioms": []
+        },
+        {
+          "name": "UMC.Mechanics.ReceiverSeam.right_corridor_rocker_clear",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "UMC.Mechanics.ReceiverSeam.right_corridor_receiver_clear",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "UMC.Mechanics.ReceiverSeam.left_corridor_rocker_clear",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "UMC.Mechanics.ReceiverSeam.left_corridor_receiver_clear",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "UMC.Mechanics.ReceiverSeam.corridors_nonempty",
+          "axioms": []
+        },
+        {
+          "name": "UMC.Mechanics.ReceiverSeam.corridor_not_persistent",
+          "axioms": []
+        }
+      ]
+    },
+    {
+      "source": "receiver-seam/RailNoReturn.lean",
+      "sha256": "323582fe2b08b85abb3649361f375777a11999c0f8b30bd4fcfb4cd316bbeeb7",
+      "audit": "receiver-seam/rail-no-return-audit.txt",
+      "checked_scope": "Conditional single-floor friction update preserves outward translation/rolling speed envelope and nonnegative drift.",
+      "not_established": "No validated continuous contact law, exact solver update, wall/compound seam interaction, or stock no-return guarantee.",
+      "declarations": [
+        {
+          "name": "UMC.Mechanics.RailNoReturn.envelope_step",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "UMC.Mechanics.RailNoReturn.envelope_run",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "UMC.Mechanics.RailNoReturn.positive_translation",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "UMC.Mechanics.RailNoReturn.no_backward_drift",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "UMC.Mechanics.RailNoReturn.overshoot_counterexample",
+          "axioms": []
+        }
+      ]
+    },
+    {
+      "source": "receiver-seam/impulse-budget/MomentumBudget.lean",
+      "sha256": "3bd140d35f4ed7acdc428578de260beceb28e544f4942342b63e44a0171ba679",
+      "audit": "receiver-seam/impulse-budget/lean-audit.txt",
+      "checked_scope": "Conditional longitudinal momentum lower bound under conservative cumulative contact and residual budgets.",
+      "not_established": "No proof of impulse completeness, validated residual or progress bound, real seam contact model, or stock qualification.",
+      "declarations": [
+        {
+          "name": "UMC.Mechanics.MomentumBudget.with_residual",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "UMC.Mechanics.MomentumBudget.run_budget",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "UMC.Mechanics.MomentumBudget.positive_endpoint",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "UMC.Mechanics.MomentumBudget.positive_prefix",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "UMC.Mechanics.MomentumBudget.missing_residual_counterexample",
+          "axioms": []
+        }
+      ]
+    }
+  ]
+}

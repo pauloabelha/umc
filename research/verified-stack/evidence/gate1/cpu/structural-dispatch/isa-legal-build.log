@@ -1,0 +1,5 @@
+'MarbleCore.Marbly8ISALegal.jump_self' depends on axioms: [propext]
+'MarbleCore.Marbly8ISALegal.branch_self' depends on axioms: [propext]
+'MarbleCore.Marbly8ISALegal.store_capacity' depends on axioms: [propext]
+'MarbleCore.Marbly8ISALegal.load_capacity' depends on axioms: [propext]
+'MarbleCore.Marbly8ISALegal.step_legal' depends on axioms: [propext, Quot.sound]

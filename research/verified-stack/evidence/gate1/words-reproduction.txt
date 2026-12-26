@@ -1,0 +1,233 @@
+Build completed successfully (240 jobs).
+PASS exact Lean full width tables and all public ports at widths 1,2,4,8,32
+PASS exhaustive width 1 whole ADD including carry-in and ten schedules
+PASS exhaustive width 2 whole ADD including carry-in and ten schedules
+PASS exhaustive width 4 whole ADD including carry-in and ten schedules
+PASS persistent mixed per-bit access + whole-word ADD widths8/32 ×10 schedules
+PASS severed inter-digit carry rail rejected
+{
+  "calls": 8080,
+  "adds": 6160,
+  "visits": 3277838,
+  "contacts": 22748307,
+  "charged": 22944866,
+  "startDebt": 1574398,
+  "endDebt": 1770957,
+  "scope": "native abstract event model, one ADD traversal per call"
+}
+PASS 52 ideal cases and three native schedules per case; 256 mixed reuses with actual retained states {
+  cases: 52,
+  crossings: 4064,
+  nativeCases: 156,
+  nativeCalls: 12192,
+  contacts: 81586,
+  debt: 3758,
+  required: 85344,
+  mixed: 256,
+  mixedCrossings: 19092,
+  mixedActual: 133635,
+  mixedDebt: 9,
+  mixedRequired: 133644
+}
+PASS broken borrow wire, native terminal-range/domain/restore negative tests
+{
+  tested: 5456,
+  visits: 3491856,
+  lowerRuns: 100,
+  actual: 710839,
+  owed: 52511,
+  required: 763350
+}
+PASS all supported JS widths, complete flat wiring/entries/initial and every operand unit vector 672 rows 2288096 numbers
+PASS all 24 supported widths exact typed public entry list: 2796 ports
+PASS mixed same-word external and arithmetic calls, all operation kinds, native residual retained {
+  calls: 320,
+  kinds: [
+    [ 0, 19 ], [ 14, 22 ],
+    [ 6, 33 ], [ 8, 24 ],
+    [ 3, 21 ], [ 13, 31 ],
+    [ 5, 28 ], [ 12, 24 ],
+    [ 4, 26 ], [ 7, 21 ],
+    [ 1, 20 ], [ 9, 31 ],
+    [ 2, 20 ]
+  ],
+  crossings: 102616,
+  executed: 718312,
+  owed: 0,
+  required: 718312
+}
+PASS 52 ideal cases and three native schedules per case; 256 mixed reuses with actual retained states {
+  cases: 52,
+  crossings: 4128,
+  nativeCases: 156,
+  nativeCalls: 12384,
+  contacts: 82864,
+  debt: 3824,
+  required: 86688,
+  mixed: 256,
+  mixedCrossings: 19364,
+  mixedActual: 135539,
+  mixedDebt: 9,
+  mixedRequired: 135548
+}
+PASS broken borrow wire, native terminal-range/domain/restore negative tests
+{
+  tested: 9548,
+  visits: 5683824,
+  mixed: 350,
+  mixedCrossings: 240968,
+  mixedActual: 1686776,
+  mixedOwed: 0,
+  mixedRequired: 1686776
+}
+PASS deliberate merged XOR/AND completion rejection
+AR 18,18,18,18 | 18,18,18,18 | 18,18,18,18
+AW0 4,4,9,9 | 4,4,9,9 | 4,4,9,9
+AW1 9,9,4,4 | 9,9,4,4 | 9,9,4,4
+BR 18,18,18,18 | 18,18,18,18 | 18,18,18,18
+BW0 8,13,8,13 | 8,13,8,13 | 8,13,8,13
+BW1 13,8,13,8 | 13,8,13,8 | 13,8,13,8
+ADD0 24,24,69,69 | 24,24,69,69 | 24,24,69,69
+ADD1 75,75,30,30 | 75,75,30,30 | 75,75,30,30
+AND 48,53,36,36 | 52,57,40,40 | 48,53,36,36
+OR 42,42,59,54 | 50,50,67,62 | 42,42,59,54
+XOR 48,48,95,95 | 60,60,107,107 | 48,48,103,103
+SUB0 54,54,115,115 | 54,54,115,115 | 54,54,119,119
+SUB1 121,121,60,60 | 121,121,60,60 | 125,125,60,60
+sites base/wrapper/distinct 208 220 216 all whole ready states equal
+PASS all supported JS widths, complete flat wiring/entries/initial and every operand unit vector 672 rows 2377968 numbers
+{"k":0,"w":2,"sites":64,"wires":192,"decoderCells":0,"tests":48}
+{"k":1,"w":2,"sites":192,"wires":576,"decoderCells":6,"tests":160}
+{"k":1,"w":3,"sites":288,"wires":864,"decoderCells":9,"tests":160}
+{"k":2,"w":2,"sites":448,"wires":1344,"decoderCells":18,"tests":448}
+{"k":3,"w":1,"sites":480,"wires":1440,"decoderCells":21,"tests":1152}
+PASS exact Lean/runtime wire+entry+state export correspondence; 1968 operation executions
+{"m":1,"sites":28,"tests":8,"readCalls":[36,36],"updateCalls":[8,18]}
+{"m":2,"sites":40,"tests":12,"readCalls":[36,48],"updateCalls":[8,18]}
+PASS exact Lean typed flattened 192 wires, 6 entries and 2 initialized states
+PASS missing twin actual fault exit
+{"m":4,"sites":64,"tests":20,"readCalls":[36,72],"updateCalls":[8,18]}
+{"m":8,"sites":112,"tests":36,"readCalls":[36,120],"updateCalls":[8,18]}
+{
+  "sites": 512,
+  "entries": [
+    913,
+    1009,
+    451,
+    459,
+    941,
+    953,
+    921,
+    69,
+    19,
+    27,
+    837,
+    881,
+    897,
+    285,
+    235,
+    243,
+    757,
+    801,
+    817
+  ],
+  "coverage": {
+    "cases": 9728,
+    "visits": 1024512,
+    "programRange": [
+      608,
+      824
+    ]
+  },
+  "witness": {
+    "start": [
+      1,
+      1,
+      2,
+      3,
+      0
+    ],
+    "finish": [
+      1,
+      1,
+      1,
+      3,
+      1,
+      23
+    ],
+    "visits": 802,
+    "S": 401,
+    "L": 401,
+    "charged": 5614
+  },
+  "checkpoints": [
+    {
+      "label": "afterLOAD",
+      "cursor": 965,
+      "values": [
+        1,
+        1,
+        2,
+        3,
+        2
+      ],
+      "steps": 138
+    },
+    {
+      "label": "afterADD0",
+      "cursor": 1017,
+      "values": [
+        1,
+        1,
+        2,
+        3,
+        1
+      ],
+      "steps": 446
+    },
+    {
+      "label": "afterSTORE",
+      "cursor": 929,
+      "values": [
+        1,
+        1,
+        1,
+        3,
+        1
+      ],
+      "steps": 666
+    },
+    {
+      "label": "afterREADback",
+      "cursor": 1047,
+      "values": [
+        1,
+        1,
+        1,
+        3,
+        1
+      ],
+      "steps": 802
+    }
+  ],
+  "carryWitness": 409
+}
+Accepted actual PROGRAM receipt: 802 primitive events, 5614 charged contacts, exact all 512 final retained bits
+Accepted 9728 state-command pairs; 1024512 actual visits; program range 608..824
+PASS all 9,728 graph operations and all 512 program starts ×10 native schedules
+PASS persistent mixed 64-op sequences ×10 schedules; no bit/helper reinitialization
+PASS severed program entry refused
+{
+  "calls": 15488,
+  "programs": 5668,
+  "visits": 4744542,
+  "contacts": 33938407,
+  "charged": 33211794,
+  "startDebt": 1408238,
+  "endDebt": 681625,
+  "scope": "abstract native one-barrel schedule model"
+}
+Rejected witness
+Rejected witness
+Rejected witness
+PASS three corrupted witness rejections

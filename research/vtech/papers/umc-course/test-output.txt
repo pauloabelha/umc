@@ -1,0 +1,26 @@
+bit 2 6 220 136
+loop 4 12 6284 3424
+not 2 6 386 944
+and 4 12 938 944
+or 4 12 1222 944
+nand 4 12 1198 944
+if 2 6 540 944
+adder 16 48 30548 3424
+jump 2 6 160 280
+inc 16 48 4228 944
+decjz 16 48 10090 3424
+bit 110 exact visits, 2 instruction boundaries, 770 native budget
+loop 2542 exact visits, 16 instruction boundaries, 17794 native budget
+not 258 exact visits, 3 instruction boundaries, 1806 native budget
+and 264 exact visits, 3 instruction boundaries, 1848 native budget
+or 282 exact visits, 3 instruction boundaries, 1974 native budget
+nand 406 exact visits, 4 instruction boundaries, 2842 native budget
+if 282 exact visits, 3 instruction boundaries, 1974 native budget
+adder 3158 exact visits, 18 instruction boundaries, 22106 native budget
+jump 80 exact visits, 3 instruction boundaries, 560 native budget
+inc 430 exact visits, 4 instruction boundaries, 3010 native budget
+decjz 782 exact visits, 6 instruction boundaries, 5474 native budget
+c first exit contacts 10 remaining 2
+h first exit contacts 12 remaining 0
+one-phase counterexample: normal exit, D=0 instead of 1
+Indexed 11 examples; 8594 ideal visits; 600 recorded native contact entries; exact wire arrays checked

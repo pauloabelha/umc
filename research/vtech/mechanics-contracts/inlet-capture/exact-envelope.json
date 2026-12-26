@@ -1,0 +1,51 @@
+{
+  "nominal_correspondence_tolerance_m": 1e-12,
+  "domain_mm": {
+    "x": [
+      86,
+      94
+    ],
+    "y": [
+      72,
+      74
+    ],
+    "z": [
+      4,
+      6
+    ],
+    "r": [
+      "10.9",
+      "11.1"
+    ]
+  },
+  "sqrt170": [
+    "8149/625",
+    "26077/2000"
+  ],
+  "contact_center_y_mm": [
+    "5726221/81250",
+    "18416087/260000"
+  ],
+  "local_tangent_mm": [
+    "-243125/8149",
+    "-718000/26077"
+  ],
+  "minimum_floor_tangent_half_length_mm": "8149/250",
+  "wall_margin_mm": "19/10",
+  "fall_mm": [
+    "303913/260000",
+    "286279/81250"
+  ],
+  "strict_flight_time_s": [
+    "0.015",
+    "0.027"
+  ],
+  "vertical_speed_mps": [
+    "0.14715",
+    "0.26487"
+  ],
+  "negative_controls": [
+    "wider_x_certificate_rejected",
+    "below_contact_height_rejected"
+  ]
+}

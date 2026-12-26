@@ -1,0 +1,5 @@
+'Libbey.sense0' does not depend on any axioms
+'Libbey.sense1' does not depend on any axioms
+'Libbey.toggle0' does not depend on any axioms
+'Libbey.toggle1' does not depend on any axioms
+'Libbey.program_correct' depends on axioms: [propext]

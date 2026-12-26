@@ -1,0 +1,3 @@
+'MarbleCore.RAMControlPath.addressFold_correct' depends on axioms: [propext]
+'MarbleCore.RAMControlPath.stage_reader' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarbleCore.RAMControlPath.stages_segment' depends on axioms: [propext, Classical.choice, Quot.sound]

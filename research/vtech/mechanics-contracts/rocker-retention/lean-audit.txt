@@ -1,0 +1,10 @@
+'UMC.Mechanics.Retention.upright_impossible' depends on axioms: [propext, Quot.sound]
+'UMC.Mechanics.Retention.retains_side' depends on axioms: [propext, Quot.sound]
+'UMC.Mechanics.Retention.strict_margin_needed' does not depend on any axioms
+'UMC.Mechanics.Retention.external_work_matters' does not depend on any axioms
+'UMC.Mechanics.Retention.nominal_hinge_inertia' does not depend on any axioms
+'UMC.Mechanics.Retention.nominal_com_height' does not depend on any axioms
+'UMC.Mechanics.Retention.nominal_kinetic' does not depend on any axioms
+'UMC.Mechanics.Retention.nominal_barrier_lower_arithmetic' does not depend on any axioms
+'UMC.Mechanics.Retention.nominal_margin' does not depend on any axioms
+'UMC.Mechanics.Retention.robust_integer_certificate' depends on axioms: [propext, Quot.sound]

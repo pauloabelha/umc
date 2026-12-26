@@ -1,0 +1,1730 @@
+{
+  "resolutions": [
+    480,
+    960,
+    1920,
+    3840
+  ],
+  "rawSHA256": {
+    "480": "96c66a716a34493ce54b975846817b899a6ad1e60f056601a2492fcb1cde06e8",
+    "960": "e44040157c73f8d9052f6a574678522c92e4f5393a78cf34132d273cc35fd6a1",
+    "1920": "003cbfecf17b392e936e2f3ef4e6e8e46eee779206c27de1dbe826e0ca0efde2",
+    "3840": "96ffb12bf784f1cdd5916fcc772192d3e226f403bd8adaf43d9ad39271241114"
+  },
+  "stats": {
+    "480": {
+      "correct": 10,
+      "firstDivider": 10,
+      "robustSameTick": 10,
+      "armMm": [
+        14.89980059275461,
+        23.423999932347726
+      ],
+      "omegaAway": 8,
+      "departureBefore": 10,
+      "departureSame": 0,
+      "departureAfter": 0
+    },
+    "960": {
+      "correct": 10,
+      "firstDivider": 10,
+      "robustSameTick": 10,
+      "armMm": [
+        15.659390636146599,
+        24.705727985504808
+      ],
+      "omegaAway": 6,
+      "departureBefore": 9,
+      "departureSame": 1,
+      "departureAfter": 0
+    },
+    "1920": {
+      "correct": 10,
+      "firstDivider": 10,
+      "robustSameTick": 10,
+      "armMm": [
+        15.703359076058211,
+        24.654453473303167
+      ],
+      "omegaAway": 6,
+      "departureBefore": 10,
+      "departureSame": 0,
+      "departureAfter": 0
+    },
+    "3840": {
+      "correct": 10,
+      "firstDivider": 10,
+      "robustSameTick": 10,
+      "armMm": [
+        15.752524504650523,
+        24.358223271670152
+      ],
+      "omegaAway": 6,
+      "departureBefore": 7,
+      "departureSame": 0,
+      "departureAfter": 3
+    }
+  },
+  "omegaSignChanges": 10,
+  "departureOrderChanges": 4,
+  "maximumTimeRangeMs": {
+    "positive": 1.822916666666674,
+    "board": 5.989583333333326,
+    "departure": 23.17708333333335,
+    "zero": 8.854166666666718,
+    "exitTime": 36.45833333333337
+  },
+  "adjacentFinestExitDifferenceMs": 20.83333333333337,
+  "runs": {
+    "480": [
+      {
+        "case": {
+          "x": 86,
+          "y": 73,
+          "z": 5,
+          "r": 11,
+          "pose": "left",
+          "kind": "nominal"
+        },
+        "correct": true,
+        "exitTime": 0.7125,
+        "firstPieces": [
+          1
+        ],
+        "robustSameTick": true,
+        "arms": [
+          21.252843365073204
+        ],
+        "omega": -1.2505494356155396,
+        "departureVsBoard": -0.010416666666666666,
+        "solver": 0.5333333333333333,
+        "positive": 0.5395833333333333,
+        "robust": 0.5395833333333333,
+        "board": 0.5541666666666667,
+        "departure": 0.54375,
+        "zero": 0.56875
+      },
+      {
+        "case": {
+          "x": 86,
+          "y": 73,
+          "z": 5,
+          "r": 11,
+          "pose": "right",
+          "kind": "nominal"
+        },
+        "correct": true,
+        "exitTime": 0.7729166666666667,
+        "firstPieces": [
+          1
+        ],
+        "robustSameTick": true,
+        "arms": [
+          14.89980059275461
+        ],
+        "omega": -4.728547096252441,
+        "departureVsBoard": -0.07708333333333334,
+        "solver": 0.5145833333333333,
+        "positive": 0.51875,
+        "robust": 0.51875,
+        "board": 0.6,
+        "departure": 0.5229166666666667,
+        "zero": 0.61875
+      },
+      {
+        "case": {
+          "x": 88,
+          "y": 73,
+          "z": 5,
+          "r": 11,
+          "pose": "left",
+          "kind": "nominal"
+        },
+        "correct": true,
+        "exitTime": 0.7020833333333333,
+        "firstPieces": [
+          1
+        ],
+        "robustSameTick": true,
+        "arms": [
+          23.423999932347726
+        ],
+        "omega": 2.246006727218628,
+        "departureVsBoard": -0.022916666666666665,
+        "solver": 0.525,
+        "positive": 0.5291666666666667,
+        "robust": 0.5291666666666667,
+        "board": 0.5583333333333333,
+        "departure": 0.5354166666666667,
+        "zero": 0.56875
+      },
+      {
+        "case": {
+          "x": 88,
+          "y": 73,
+          "z": 5,
+          "r": 11,
+          "pose": "right",
+          "kind": "nominal"
+        },
+        "correct": true,
+        "exitTime": 0.7583333333333333,
+        "firstPieces": [
+          1
+        ],
+        "robustSameTick": true,
+        "arms": [
+          18.05079453733327
+        ],
+        "omega": -1.8417717218399048,
+        "departureVsBoard": -0.06458333333333334,
+        "solver": 0.5166666666666667,
+        "positive": 0.5208333333333334,
+        "robust": 0.5208333333333334,
+        "board": 0.5895833333333333,
+        "departure": 0.525,
+        "zero": 0.5979166666666667
+      },
+      {
+        "case": {
+          "x": 90,
+          "y": 73,
+          "z": 5,
+          "r": 11,
+          "pose": "left",
+          "kind": "nominal"
+        },
+        "correct": true,
+        "exitTime": 0.75,
+        "firstPieces": [
+          1
+        ],
+        "robustSameTick": true,
+        "arms": [
+          21.116019258997245
+        ],
+        "omega": -4.273871898651123,
+        "departureVsBoard": -0.05,
+        "solver": 0.5208333333333334,
+        "positive": 0.525,
+        "robust": 0.525,
+        "board": 0.5770833333333333,
+        "departure": 0.5270833333333333,
+        "zero": 0.5895833333333333
+      },
+      {
+        "case": {
+          "x": 90,
+          "y": 73,
+          "z": 5,
+          "r": 11,
+          "pose": "right",
+          "kind": "nominal"
+        },
+        "correct": true,
+        "exitTime": 0.75,
+        "firstPieces": [
+          1
+        ],
+        "robustSameTick": true,
+        "arms": [
+          21.116019258997245
+        ],
+        "omega": -4.273874282836914,
+        "departureVsBoard": -0.05,
+        "solver": 0.5208333333333334,
+        "positive": 0.525,
+        "robust": 0.525,
+        "board": 0.5770833333333333,
+        "departure": 0.5270833333333333,
+        "zero": 0.5895833333333333
+      },
+      {
+        "case": {
+          "x": 92,
+          "y": 73,
+          "z": 5,
+          "r": 11,
+          "pose": "left",
+          "kind": "nominal"
+        },
+        "correct": true,
+        "exitTime": 0.7583333333333333,
+        "firstPieces": [
+          1
+        ],
+        "robustSameTick": true,
+        "arms": [
+          18.050804431704528
+        ],
+        "omega": -1.841370701789856,
+        "departureVsBoard": -0.06458333333333334,
+        "solver": 0.5166666666666667,
+        "positive": 0.5208333333333334,
+        "robust": 0.5208333333333334,
+        "board": 0.5895833333333333,
+        "departure": 0.525,
+        "zero": 0.5979166666666667
+      },
+      {
+        "case": {
+          "x": 92,
+          "y": 73,
+          "z": 5,
+          "r": 11,
+          "pose": "right",
+          "kind": "nominal"
+        },
+        "correct": true,
+        "exitTime": 0.7083333333333334,
+        "firstPieces": [
+          1
+        ],
+        "robustSameTick": true,
+        "arms": [
+          23.423996415673578
+        ],
+        "omega": 2.2464020252227783,
+        "departureVsBoard": -0.022916666666666665,
+        "solver": 0.525,
+        "positive": 0.5291666666666667,
+        "robust": 0.5291666666666667,
+        "board": 0.5583333333333333,
+        "departure": 0.5354166666666667,
+        "zero": 0.56875
+      },
+      {
+        "case": {
+          "x": 94,
+          "y": 73,
+          "z": 5,
+          "r": 11,
+          "pose": "left",
+          "kind": "nominal"
+        },
+        "correct": true,
+        "exitTime": 0.7729166666666667,
+        "firstPieces": [
+          1
+        ],
+        "robustSameTick": true,
+        "arms": [
+          14.899813348148816
+        ],
+        "omega": -4.728250980377197,
+        "departureVsBoard": -0.07708333333333334,
+        "solver": 0.5145833333333333,
+        "positive": 0.51875,
+        "robust": 0.51875,
+        "board": 0.6,
+        "departure": 0.5229166666666667,
+        "zero": 0.61875
+      },
+      {
+        "case": {
+          "x": 94,
+          "y": 73,
+          "z": 5,
+          "r": 11,
+          "pose": "right",
+          "kind": "nominal"
+        },
+        "correct": true,
+        "exitTime": 0.7125,
+        "firstPieces": [
+          1
+        ],
+        "robustSameTick": true,
+        "arms": [
+          21.252847090363503
+        ],
+        "omega": -1.251357913017273,
+        "departureVsBoard": -0.010416666666666666,
+        "solver": 0.5333333333333333,
+        "positive": 0.5395833333333333,
+        "robust": 0.5395833333333333,
+        "board": 0.5541666666666667,
+        "departure": 0.54375,
+        "zero": 0.56875
+      }
+    ],
+    "960": [
+      {
+        "case": {
+          "x": 86,
+          "y": 73,
+          "z": 5,
+          "r": 11,
+          "pose": "left",
+          "kind": "nominal"
+        },
+        "correct": true,
+        "exitTime": 0.70625,
+        "firstPieces": [
+          1
+        ],
+        "robustSameTick": true,
+        "arms": [
+          22.335434146225452
+        ],
+        "omega": -3.336580514907837,
+        "departureVsBoard": -0.011458333333333333,
+        "solver": 0.53125,
+        "positive": 0.5395833333333333,
+        "robust": 0.5395833333333333,
+        "board": 0.5541666666666667,
+        "departure": 0.5427083333333333,
+        "zero": 0.5677083333333334
+      },
+      {
+        "case": {
+          "x": 86,
+          "y": 73,
+          "z": 5,
+          "r": 11,
+          "pose": "right",
+          "kind": "nominal"
+        },
+        "correct": true,
+        "exitTime": 0.7677083333333333,
+        "firstPieces": [
+          1
+        ],
+        "robustSameTick": true,
+        "arms": [
+          15.659390636146599
+        ],
+        "omega": -1.6465861797332764,
+        "departureVsBoard": -0.07708333333333334,
+        "solver": 0.5125,
+        "positive": 0.5177083333333333,
+        "robust": 0.5177083333333333,
+        "board": 0.5979166666666667,
+        "departure": 0.5208333333333334,
+        "zero": 0.6145833333333334
+      },
+      {
+        "case": {
+          "x": 88,
+          "y": 73,
+          "z": 5,
+          "r": 11,
+          "pose": "left",
+          "kind": "nominal"
+        },
+        "correct": true,
+        "exitTime": 0.7375,
+        "firstPieces": [
+          1
+        ],
+        "robustSameTick": true,
+        "arms": [
+          24.705727985504808
+        ],
+        "omega": 5.277935028076172,
+        "departureVsBoard": 0.0,
+        "solver": 0.525,
+        "positive": 0.5302083333333333,
+        "robust": 0.5302083333333333,
+        "board": 0.5552083333333333,
+        "departure": 0.5552083333333333,
+        "zero": 0.5760416666666667
+      },
+      {
+        "case": {
+          "x": 88,
+          "y": 73,
+          "z": 5,
+          "r": 11,
+          "pose": "right",
+          "kind": "nominal"
+        },
+        "correct": true,
+        "exitTime": 0.765625,
+        "firstPieces": [
+          1
+        ],
+        "robustSameTick": true,
+        "arms": [
+          18.269011318873485
+        ],
+        "omega": -4.462028503417969,
+        "departureVsBoard": -0.06770833333333333,
+        "solver": 0.5166666666666667,
+        "positive": 0.5208333333333334,
+        "robust": 0.5208333333333334,
+        "board": 0.590625,
+        "departure": 0.5229166666666667,
+        "zero": 0.6020833333333333
+      },
+      {
+        "case": {
+          "x": 90,
+          "y": 73,
+          "z": 5,
+          "r": 11,
+          "pose": "left",
+          "kind": "nominal"
+        },
+        "correct": true,
+        "exitTime": 0.7416666666666667,
+        "firstPieces": [
+          1
+        ],
+        "robustSameTick": true,
+        "arms": [
+          22.256700559938512
+        ],
+        "omega": 4.891875743865967,
+        "departureVsBoard": -0.04479166666666667,
+        "solver": 0.51875,
+        "positive": 0.5239583333333333,
+        "robust": 0.5239583333333333,
+        "board": 0.571875,
+        "departure": 0.5270833333333333,
+        "zero": 0.5822916666666667
+      },
+      {
+        "case": {
+          "x": 90,
+          "y": 73,
+          "z": 5,
+          "r": 11,
+          "pose": "right",
+          "kind": "nominal"
+        },
+        "correct": true,
+        "exitTime": 0.7416666666666667,
+        "firstPieces": [
+          1
+        ],
+        "robustSameTick": true,
+        "arms": [
+          22.256700559938512
+        ],
+        "omega": 4.891875743865967,
+        "departureVsBoard": -0.04479166666666667,
+        "solver": 0.51875,
+        "positive": 0.5239583333333333,
+        "robust": 0.5239583333333333,
+        "board": 0.571875,
+        "departure": 0.5270833333333333,
+        "zero": 0.5822916666666667
+      },
+      {
+        "case": {
+          "x": 92,
+          "y": 73,
+          "z": 5,
+          "r": 11,
+          "pose": "left",
+          "kind": "nominal"
+        },
+        "correct": true,
+        "exitTime": 0.765625,
+        "firstPieces": [
+          1
+        ],
+        "robustSameTick": true,
+        "arms": [
+          18.26902121324474
+        ],
+        "omega": -4.461665630340576,
+        "departureVsBoard": -0.06770833333333333,
+        "solver": 0.5166666666666667,
+        "positive": 0.5208333333333334,
+        "robust": 0.5208333333333334,
+        "board": 0.590625,
+        "departure": 0.5229166666666667,
+        "zero": 0.6020833333333333
+      },
+      {
+        "case": {
+          "x": 92,
+          "y": 73,
+          "z": 5,
+          "r": 11,
+          "pose": "right",
+          "kind": "nominal"
+        },
+        "correct": true,
+        "exitTime": 0.703125,
+        "firstPieces": [
+          1
+        ],
+        "robustSameTick": true,
+        "arms": [
+          24.705727374557096
+        ],
+        "omega": 5.278346061706543,
+        "departureVsBoard": -0.023958333333333335,
+        "solver": 0.525,
+        "positive": 0.5302083333333333,
+        "robust": 0.5302083333333333,
+        "board": 0.5572916666666666,
+        "departure": 0.5333333333333333,
+        "zero": 0.5677083333333334
+      },
+      {
+        "case": {
+          "x": 94,
+          "y": 73,
+          "z": 5,
+          "r": 11,
+          "pose": "left",
+          "kind": "nominal"
+        },
+        "correct": true,
+        "exitTime": 0.765625,
+        "firstPieces": [
+          1
+        ],
+        "robustSameTick": true,
+        "arms": [
+          15.659406371773068
+        ],
+        "omega": -1.6478550434112549,
+        "departureVsBoard": -0.07708333333333334,
+        "solver": 0.5125,
+        "positive": 0.5177083333333333,
+        "robust": 0.5177083333333333,
+        "board": 0.5979166666666667,
+        "departure": 0.5208333333333334,
+        "zero": 0.6145833333333334
+      },
+      {
+        "case": {
+          "x": 94,
+          "y": 73,
+          "z": 5,
+          "r": 11,
+          "pose": "right",
+          "kind": "nominal"
+        },
+        "correct": true,
+        "exitTime": 0.7104166666666667,
+        "firstPieces": [
+          1
+        ],
+        "robustSameTick": true,
+        "arms": [
+          22.335436940193176
+        ],
+        "omega": -3.3369500637054443,
+        "departureVsBoard": -0.011458333333333333,
+        "solver": 0.53125,
+        "positive": 0.5395833333333333,
+        "robust": 0.5395833333333333,
+        "board": 0.5541666666666667,
+        "departure": 0.5427083333333333,
+        "zero": 0.5677083333333334
+      }
+    ],
+    "1920": [
+      {
+        "case": {
+          "x": 86,
+          "y": 73,
+          "z": 5,
+          "r": 11,
+          "pose": "left",
+          "kind": "nominal"
+        },
+        "correct": true,
+        "exitTime": 0.7208333333333333,
+        "firstPieces": [
+          1
+        ],
+        "robustSameTick": true,
+        "arms": [
+          22.487360797822475
+        ],
+        "omega": -1.3520585298538208,
+        "departureVsBoard": -0.0046875,
+        "solver": 0.5307291666666667,
+        "positive": 0.5390625,
+        "robust": 0.5390625,
+        "board": 0.5526041666666667,
+        "departure": 0.5479166666666667,
+        "zero": 0.571875
+      },
+      {
+        "case": {
+          "x": 86,
+          "y": 73,
+          "z": 5,
+          "r": 11,
+          "pose": "right",
+          "kind": "nominal"
+        },
+        "correct": true,
+        "exitTime": 0.7640625,
+        "firstPieces": [
+          1
+        ],
+        "robustSameTick": true,
+        "arms": [
+          15.703359076058211
+        ],
+        "omega": 3.107867956161499,
+        "departureVsBoard": -0.07916666666666666,
+        "solver": 0.5119791666666667,
+        "positive": 0.5171875,
+        "robust": 0.5171875,
+        "board": 0.5989583333333334,
+        "departure": 0.5197916666666667,
+        "zero": 0.6125
+      },
+      {
+        "case": {
+          "x": 88,
+          "y": 73,
+          "z": 5,
+          "r": 11,
+          "pose": "left",
+          "kind": "nominal"
+        },
+        "correct": true,
+        "exitTime": 0.7010416666666667,
+        "firstPieces": [
+          1
+        ],
+        "robustSameTick": true,
+        "arms": [
+          24.654453473303167
+        ],
+        "omega": -3.5430076122283936,
+        "departureVsBoard": -0.025,
+        "solver": 0.5244791666666667,
+        "positive": 0.5302083333333333,
+        "robust": 0.5302083333333333,
+        "board": 0.5578125,
+        "departure": 0.5328125,
+        "zero": 0.5671875
+      },
+      {
+        "case": {
+          "x": 88,
+          "y": 73,
+          "z": 5,
+          "r": 11,
+          "pose": "right",
+          "kind": "nominal"
+        },
+        "correct": true,
+        "exitTime": 0.7645833333333333,
+        "firstPieces": [
+          1
+        ],
+        "robustSameTick": true,
+        "arms": [
+          19.114052255163315
+        ],
+        "omega": 5.564979553222656,
+        "departureVsBoard": -0.0625,
+        "solver": 0.5140625,
+        "positive": 0.5197916666666667,
+        "robust": 0.5197916666666667,
+        "board": 0.5854166666666667,
+        "departure": 0.5229166666666667,
+        "zero": 0.5973958333333333
+      },
+      {
+        "case": {
+          "x": 90,
+          "y": 73,
+          "z": 5,
+          "r": 11,
+          "pose": "left",
+          "kind": "nominal"
+        },
+        "correct": true,
+        "exitTime": 0.7536458333333333,
+        "firstPieces": [
+          1
+        ],
+        "robustSameTick": true,
+        "arms": [
+          22.16403667279555
+        ],
+        "omega": -1.8060609102249146,
+        "departureVsBoard": -0.04479166666666667,
+        "solver": 0.5182291666666666,
+        "positive": 0.5239583333333333,
+        "robust": 0.5239583333333333,
+        "board": 0.5713541666666667,
+        "departure": 0.5265625,
+        "zero": 0.5822916666666667
+      },
+      {
+        "case": {
+          "x": 90,
+          "y": 73,
+          "z": 5,
+          "r": 11,
+          "pose": "right",
+          "kind": "nominal"
+        },
+        "correct": true,
+        "exitTime": 0.753125,
+        "firstPieces": [
+          1
+        ],
+        "robustSameTick": true,
+        "arms": [
+          22.16403667279555
+        ],
+        "omega": -1.806061029434204,
+        "departureVsBoard": -0.04479166666666667,
+        "solver": 0.5182291666666666,
+        "positive": 0.5239583333333333,
+        "robust": 0.5239583333333333,
+        "board": 0.5713541666666667,
+        "departure": 0.5265625,
+        "zero": 0.5822916666666667
+      },
+      {
+        "case": {
+          "x": 92,
+          "y": 73,
+          "z": 5,
+          "r": 11,
+          "pose": "left",
+          "kind": "nominal"
+        },
+        "correct": true,
+        "exitTime": 0.7645833333333333,
+        "firstPieces": [
+          1
+        ],
+        "robustSameTick": true,
+        "arms": [
+          19.114063758860013
+        ],
+        "omega": 5.561911106109619,
+        "departureVsBoard": -0.0625,
+        "solver": 0.5140625,
+        "positive": 0.5197916666666667,
+        "robust": 0.5197916666666667,
+        "board": 0.5854166666666667,
+        "departure": 0.5229166666666667,
+        "zero": 0.5973958333333333
+      },
+      {
+        "case": {
+          "x": 92,
+          "y": 73,
+          "z": 5,
+          "r": 11,
+          "pose": "right",
+          "kind": "nominal"
+        },
+        "correct": true,
+        "exitTime": 0.7041666666666666,
+        "firstPieces": [
+          1
+        ],
+        "robustSameTick": true,
+        "arms": [
+          24.654452713343822
+        ],
+        "omega": -3.5478694438934326,
+        "departureVsBoard": -0.025,
+        "solver": 0.5244791666666667,
+        "positive": 0.5302083333333333,
+        "robust": 0.5302083333333333,
+        "board": 0.5578125,
+        "departure": 0.5328125,
+        "zero": 0.5671875
+      },
+      {
+        "case": {
+          "x": 94,
+          "y": 73,
+          "z": 5,
+          "r": 11,
+          "pose": "left",
+          "kind": "nominal"
+        },
+        "correct": true,
+        "exitTime": 0.7640625,
+        "firstPieces": [
+          1
+        ],
+        "robustSameTick": true,
+        "arms": [
+          15.703370341336287
+        ],
+        "omega": 3.105130910873413,
+        "departureVsBoard": -0.07916666666666666,
+        "solver": 0.5119791666666667,
+        "positive": 0.5171875,
+        "robust": 0.5171875,
+        "board": 0.5989583333333334,
+        "departure": 0.5197916666666667,
+        "zero": 0.6125
+      },
+      {
+        "case": {
+          "x": 94,
+          "y": 73,
+          "z": 5,
+          "r": 11,
+          "pose": "right",
+          "kind": "nominal"
+        },
+        "correct": true,
+        "exitTime": 0.7203125,
+        "firstPieces": [
+          1
+        ],
+        "robustSameTick": true,
+        "arms": [
+          22.4873635917902
+        ],
+        "omega": -1.359702467918396,
+        "departureVsBoard": -0.0046875,
+        "solver": 0.5307291666666667,
+        "positive": 0.5390625,
+        "robust": 0.5390625,
+        "board": 0.5526041666666667,
+        "departure": 0.5479166666666667,
+        "zero": 0.571875
+      }
+    ],
+    "3840": [
+      {
+        "case": {
+          "x": 86,
+          "y": 73,
+          "z": 5,
+          "r": 11,
+          "pose": "left",
+          "kind": "nominal"
+        },
+        "correct": true,
+        "exitTime": 0.73125,
+        "firstPieces": [
+          1
+        ],
+        "robustSameTick": true,
+        "arms": [
+          20.779007859528065
+        ],
+        "omega": 3.260725975036621,
+        "departureVsBoard": 0.0005208333333333333,
+        "solver": 0.5296875,
+        "positive": 0.5388020833333333,
+        "robust": 0.5388020833333333,
+        "board": 0.5518229166666667,
+        "departure": 0.55234375,
+        "zero": 0.5729166666666666
+      },
+      {
+        "case": {
+          "x": 86,
+          "y": 73,
+          "z": 5,
+          "r": 11,
+          "pose": "right",
+          "kind": "nominal"
+        },
+        "correct": true,
+        "exitTime": 0.7690104166666667,
+        "firstPieces": [
+          1
+        ],
+        "robustSameTick": true,
+        "arms": [
+          15.752524504650523
+        ],
+        "omega": 3.956284761428833,
+        "departureVsBoard": -0.0765625,
+        "solver": 0.5119791666666667,
+        "positive": 0.5169270833333334,
+        "robust": 0.5169270833333334,
+        "board": 0.5963541666666666,
+        "departure": 0.5197916666666667,
+        "zero": 0.6127604166666667
+      },
+      {
+        "case": {
+          "x": 88,
+          "y": 73,
+          "z": 5,
+          "r": 11,
+          "pose": "left",
+          "kind": "nominal"
+        },
+        "correct": true,
+        "exitTime": 0.721875,
+        "firstPieces": [
+          1
+        ],
+        "robustSameTick": true,
+        "arms": [
+          24.358223271670152
+        ],
+        "omega": -3.7175939083099365,
+        "departureVsBoard": -0.027083333333333334,
+        "solver": 0.5223958333333333,
+        "positive": 0.5296875,
+        "robust": 0.5296875,
+        "board": 0.5591145833333333,
+        "departure": 0.53203125,
+        "zero": 0.5682291666666667
+      },
+      {
+        "case": {
+          "x": 88,
+          "y": 73,
+          "z": 5,
+          "r": 11,
+          "pose": "right",
+          "kind": "nominal"
+        },
+        "correct": true,
+        "exitTime": 0.7625,
+        "firstPieces": [
+          1
+        ],
+        "robustSameTick": true,
+        "arms": [
+          19.177369019076128
+        ],
+        "omega": -4.319765090942383,
+        "departureVsBoard": -0.06328125,
+        "solver": 0.5140625,
+        "positive": 0.5197916666666667,
+        "robust": 0.5197916666666667,
+        "board": 0.5854166666666667,
+        "departure": 0.5221354166666666,
+        "zero": 0.5971354166666667
+      },
+      {
+        "case": {
+          "x": 90,
+          "y": 73,
+          "z": 5,
+          "r": 11,
+          "pose": "left",
+          "kind": "nominal"
+        },
+        "correct": true,
+        "exitTime": 0.7375,
+        "firstPieces": [
+          1
+        ],
+        "robustSameTick": true,
+        "arms": [
+          22.307807968216785
+        ],
+        "omega": -4.0724992752075195,
+        "departureVsBoard": -0.04505208333333333,
+        "solver": 0.5182291666666666,
+        "positive": 0.5236979166666667,
+        "robust": 0.5236979166666667,
+        "board": 0.57109375,
+        "departure": 0.5260416666666666,
+        "zero": 0.5817708333333333
+      },
+      {
+        "case": {
+          "x": 90,
+          "y": 73,
+          "z": 5,
+          "r": 11,
+          "pose": "right",
+          "kind": "nominal"
+        },
+        "correct": true,
+        "exitTime": 0.7375,
+        "firstPieces": [
+          1
+        ],
+        "robustSameTick": true,
+        "arms": [
+          22.307807968216785
+        ],
+        "omega": -4.0724992752075195,
+        "departureVsBoard": -0.04505208333333333,
+        "solver": 0.5182291666666666,
+        "positive": 0.5236979166666667,
+        "robust": 0.5236979166666667,
+        "board": 0.57109375,
+        "departure": 0.5260416666666666,
+        "zero": 0.5817708333333333
+      },
+      {
+        "case": {
+          "x": 92,
+          "y": 73,
+          "z": 5,
+          "r": 11,
+          "pose": "left",
+          "kind": "nominal"
+        },
+        "correct": true,
+        "exitTime": 0.76171875,
+        "firstPieces": [
+          1
+        ],
+        "robustSameTick": true,
+        "arms": [
+          19.177380403563518
+        ],
+        "omega": -4.305620193481445,
+        "departureVsBoard": -0.06328125,
+        "solver": 0.5140625,
+        "positive": 0.5197916666666667,
+        "robust": 0.5197916666666667,
+        "board": 0.5854166666666667,
+        "departure": 0.5221354166666666,
+        "zero": 0.5971354166666667
+      },
+      {
+        "case": {
+          "x": 92,
+          "y": 73,
+          "z": 5,
+          "r": 11,
+          "pose": "right",
+          "kind": "nominal"
+        },
+        "correct": true,
+        "exitTime": 0.7151041666666667,
+        "firstPieces": [
+          1
+        ],
+        "robustSameTick": true,
+        "arms": [
+          24.358221155705152
+        ],
+        "omega": -1.317701816558838,
+        "departureVsBoard": 0.00026041666666666666,
+        "solver": 0.5223958333333333,
+        "positive": 0.5296875,
+        "robust": 0.5296875,
+        "board": 0.5557291666666667,
+        "departure": 0.5559895833333334,
+        "zero": 0.571875
+      },
+      {
+        "case": {
+          "x": 94,
+          "y": 73,
+          "z": 5,
+          "r": 11,
+          "pose": "left",
+          "kind": "nominal"
+        },
+        "correct": true,
+        "exitTime": 0.76953125,
+        "firstPieces": [
+          1
+        ],
+        "robustSameTick": true,
+        "arms": [
+          15.752537379254038
+        ],
+        "omega": 3.956278085708618,
+        "departureVsBoard": -0.0765625,
+        "solver": 0.5119791666666667,
+        "positive": 0.5169270833333334,
+        "robust": 0.5169270833333334,
+        "board": 0.5963541666666666,
+        "departure": 0.5197916666666667,
+        "zero": 0.6127604166666667
+      },
+      {
+        "case": {
+          "x": 94,
+          "y": 73,
+          "z": 5,
+          "r": 11,
+          "pose": "right",
+          "kind": "nominal"
+        },
+        "correct": true,
+        "exitTime": 0.7309895833333333,
+        "firstPieces": [
+          1
+        ],
+        "robustSameTick": true,
+        "arms": [
+          20.77901065349579
+        ],
+        "omega": 3.2607264518737793,
+        "departureVsBoard": 0.0005208333333333333,
+        "solver": 0.5296875,
+        "positive": 0.5388020833333333,
+        "robust": 0.5388020833333333,
+        "board": 0.5518229166666667,
+        "departure": 0.55234375,
+        "zero": 0.5729166666666666
+      }
+    ]
+  },
+  "comparisons": [
+    {
+      "case": {
+        "x": 86,
+        "y": 73,
+        "z": 5,
+        "r": 11,
+        "pose": "left",
+        "kind": "nominal"
+      },
+      "omegaSigns": [
+        -1.0,
+        -1.0,
+        -1.0,
+        1.0
+      ],
+      "departureOrder": [
+        -1,
+        -1,
+        -1,
+        1
+      ],
+      "timeRangeMs": {
+        "positive": 0.7812499999999556,
+        "board": 2.343749999999978,
+        "departure": 9.635416666666675,
+        "zero": 5.208333333333259,
+        "exitTime": 24.99999999999991
+      },
+      "consecutiveAbsoluteTimeDiffMs": {
+        "positive": [
+          0.0,
+          0.5208333333333037,
+          0.26041666666665186
+        ],
+        "board": [
+          0.0,
+          1.5625000000000222,
+          0.7812499999999556
+        ],
+        "departure": [
+          1.0416666666666075,
+          5.20833333333337,
+          4.427083333333304
+        ],
+        "zero": [
+          1.0416666666666075,
+          4.166666666666652,
+          1.0416666666666075
+        ],
+        "exitTime": [
+          6.249999999999978,
+          14.583333333333282,
+          10.416666666666629
+        ]
+      }
+    },
+    {
+      "case": {
+        "x": 86,
+        "y": 73,
+        "z": 5,
+        "r": 11,
+        "pose": "right",
+        "kind": "nominal"
+      },
+      "omegaSigns": [
+        -1.0,
+        -1.0,
+        1.0,
+        1.0
+      ],
+      "departureOrder": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "timeRangeMs": {
+        "positive": 1.822916666666674,
+        "board": 3.645833333333348,
+        "departure": 3.1250000000000444,
+        "zero": 6.249999999999978,
+        "exitTime": 8.854166666666718
+      },
+      "consecutiveAbsoluteTimeDiffMs": {
+        "positive": [
+          1.0416666666667185,
+          0.5208333333333037,
+          0.26041666666665186
+        ],
+        "board": [
+          2.083333333333326,
+          1.0416666666667185,
+          2.6041666666667407
+        ],
+        "departure": [
+          2.083333333333326,
+          1.0416666666667185,
+          0.0
+        ],
+        "zero": [
+          4.166666666666652,
+          2.083333333333326,
+          0.26041666666665186
+        ],
+        "exitTime": [
+          5.20833333333337,
+          3.645833333333348,
+          4.9479166666667185
+        ]
+      }
+    },
+    {
+      "case": {
+        "x": 88,
+        "y": 73,
+        "z": 5,
+        "r": 11,
+        "pose": "left",
+        "kind": "nominal"
+      },
+      "omegaSigns": [
+        1.0,
+        1.0,
+        -1.0,
+        -1.0
+      ],
+      "departureOrder": [
+        -1,
+        0,
+        -1,
+        -1
+      ],
+      "timeRangeMs": {
+        "positive": 1.0416666666666075,
+        "board": 3.90625,
+        "departure": 23.17708333333335,
+        "zero": 8.854166666666718,
+        "exitTime": 36.45833333333337
+      },
+      "consecutiveAbsoluteTimeDiffMs": {
+        "positive": [
+          1.0416666666666075,
+          0.0,
+          0.5208333333333037
+        ],
+        "board": [
+          3.1250000000000444,
+          2.6041666666667407,
+          1.3020833333332593
+        ],
+        "departure": [
+          19.79166666666665,
+          22.395833333333282,
+          0.7812500000000666
+        ],
+        "zero": [
+          7.291666666666696,
+          8.854166666666718,
+          1.0416666666667185
+        ],
+        "exitTime": [
+          35.416666666666764,
+          36.45833333333337,
+          20.83333333333337
+        ]
+      }
+    },
+    {
+      "case": {
+        "x": 88,
+        "y": 73,
+        "z": 5,
+        "r": 11,
+        "pose": "right",
+        "kind": "nominal"
+      },
+      "omegaSigns": [
+        -1.0,
+        -1.0,
+        1.0,
+        -1.0
+      ],
+      "departureOrder": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "timeRangeMs": {
+        "positive": 1.0416666666667185,
+        "board": 5.208333333333259,
+        "departure": 2.8645833333333925,
+        "zero": 4.9479166666666075,
+        "exitTime": 7.291666666666696
+      },
+      "consecutiveAbsoluteTimeDiffMs": {
+        "positive": [
+          0.0,
+          1.0416666666667185,
+          0.0
+        ],
+        "board": [
+          1.0416666666666075,
+          5.208333333333259,
+          0.0
+        ],
+        "departure": [
+          2.083333333333326,
+          0.0,
+          0.7812500000000666
+        ],
+        "zero": [
+          4.166666666666652,
+          4.687499999999956,
+          0.26041666666665186
+        ],
+        "exitTime": [
+          7.291666666666696,
+          1.0416666666667185,
+          2.083333333333326
+        ]
+      }
+    },
+    {
+      "case": {
+        "x": 90,
+        "y": 73,
+        "z": 5,
+        "r": 11,
+        "pose": "left",
+        "kind": "nominal"
+      },
+      "omegaSigns": [
+        -1.0,
+        1.0,
+        -1.0,
+        -1.0
+      ],
+      "departureOrder": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "timeRangeMs": {
+        "positive": 1.3020833333333703,
+        "board": 5.989583333333326,
+        "departure": 1.0416666666667185,
+        "zero": 7.8125,
+        "exitTime": 16.145833333333304
+      },
+      "consecutiveAbsoluteTimeDiffMs": {
+        "positive": [
+          1.0416666666667185,
+          0.0,
+          0.26041666666665186
+        ],
+        "board": [
+          5.208333333333259,
+          0.5208333333333037,
+          0.2604166666667629
+        ],
+        "departure": [
+          0.0,
+          0.5208333333333037,
+          0.5208333333334147
+        ],
+        "zero": [
+          7.291666666666696,
+          0.0,
+          0.5208333333333037
+        ],
+        "exitTime": [
+          8.333333333333304,
+          11.979166666666652,
+          16.145833333333304
+        ]
+      }
+    },
+    {
+      "case": {
+        "x": 90,
+        "y": 73,
+        "z": 5,
+        "r": 11,
+        "pose": "right",
+        "kind": "nominal"
+      },
+      "omegaSigns": [
+        -1.0,
+        1.0,
+        -1.0,
+        -1.0
+      ],
+      "departureOrder": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "timeRangeMs": {
+        "positive": 1.3020833333333703,
+        "board": 5.989583333333326,
+        "departure": 1.0416666666667185,
+        "zero": 7.8125,
+        "exitTime": 15.625
+      },
+      "consecutiveAbsoluteTimeDiffMs": {
+        "positive": [
+          1.0416666666667185,
+          0.0,
+          0.26041666666665186
+        ],
+        "board": [
+          5.208333333333259,
+          0.5208333333333037,
+          0.2604166666667629
+        ],
+        "departure": [
+          0.0,
+          0.5208333333333037,
+          0.5208333333334147
+        ],
+        "zero": [
+          7.291666666666696,
+          0.0,
+          0.5208333333333037
+        ],
+        "exitTime": [
+          8.333333333333304,
+          11.458333333333348,
+          15.625
+        ]
+      }
+    },
+    {
+      "case": {
+        "x": 92,
+        "y": 73,
+        "z": 5,
+        "r": 11,
+        "pose": "left",
+        "kind": "nominal"
+      },
+      "omegaSigns": [
+        -1.0,
+        -1.0,
+        1.0,
+        -1.0
+      ],
+      "departureOrder": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "timeRangeMs": {
+        "positive": 1.0416666666667185,
+        "board": 5.208333333333259,
+        "departure": 2.8645833333333925,
+        "zero": 4.9479166666666075,
+        "exitTime": 7.291666666666696
+      },
+      "consecutiveAbsoluteTimeDiffMs": {
+        "positive": [
+          0.0,
+          1.0416666666667185,
+          0.0
+        ],
+        "board": [
+          1.0416666666666075,
+          5.208333333333259,
+          0.0
+        ],
+        "departure": [
+          2.083333333333326,
+          0.0,
+          0.7812500000000666
+        ],
+        "zero": [
+          4.166666666666652,
+          4.687499999999956,
+          0.26041666666665186
+        ],
+        "exitTime": [
+          7.291666666666696,
+          1.0416666666667185,
+          2.8645833333332815
+        ]
+      }
+    },
+    {
+      "case": {
+        "x": 92,
+        "y": 73,
+        "z": 5,
+        "r": 11,
+        "pose": "right",
+        "kind": "nominal"
+      },
+      "omegaSigns": [
+        1.0,
+        1.0,
+        -1.0,
+        -1.0
+      ],
+      "departureOrder": [
+        -1,
+        -1,
+        -1,
+        1
+      ],
+      "timeRangeMs": {
+        "positive": 1.0416666666666075,
+        "board": 2.6041666666666297,
+        "departure": 23.17708333333335,
+        "zero": 4.687500000000067,
+        "exitTime": 11.979166666666652
+      },
+      "consecutiveAbsoluteTimeDiffMs": {
+        "positive": [
+          1.0416666666666075,
+          0.0,
+          0.5208333333333037
+        ],
+        "board": [
+          1.0416666666667185,
+          0.5208333333334147,
+          2.083333333333326
+        ],
+        "departure": [
+          2.083333333333326,
+          0.5208333333333037,
+          23.17708333333335
+        ],
+        "zero": [
+          1.0416666666666075,
+          0.5208333333334147,
+          4.687500000000067
+        ],
+        "exitTime": [
+          5.20833333333337,
+          1.0416666666666075,
+          10.937500000000044
+        ]
+      }
+    },
+    {
+      "case": {
+        "x": 94,
+        "y": 73,
+        "z": 5,
+        "r": 11,
+        "pose": "left",
+        "kind": "nominal"
+      },
+      "omegaSigns": [
+        -1.0,
+        -1.0,
+        1.0,
+        1.0
+      ],
+      "departureOrder": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "timeRangeMs": {
+        "positive": 1.822916666666674,
+        "board": 3.645833333333348,
+        "departure": 3.1250000000000444,
+        "zero": 6.249999999999978,
+        "exitTime": 8.854166666666718
+      },
+      "consecutiveAbsoluteTimeDiffMs": {
+        "positive": [
+          1.0416666666667185,
+          0.5208333333333037,
+          0.26041666666665186
+        ],
+        "board": [
+          2.083333333333326,
+          1.0416666666667185,
+          2.6041666666667407
+        ],
+        "departure": [
+          2.083333333333326,
+          1.0416666666667185,
+          0.0
+        ],
+        "zero": [
+          4.166666666666652,
+          2.083333333333326,
+          0.26041666666665186
+        ],
+        "exitTime": [
+          7.291666666666696,
+          1.5625000000000222,
+          5.468750000000022
+        ]
+      }
+    },
+    {
+      "case": {
+        "x": 94,
+        "y": 73,
+        "z": 5,
+        "r": 11,
+        "pose": "right",
+        "kind": "nominal"
+      },
+      "omegaSigns": [
+        -1.0,
+        -1.0,
+        -1.0,
+        1.0
+      ],
+      "departureOrder": [
+        -1,
+        -1,
+        -1,
+        1
+      ],
+      "timeRangeMs": {
+        "positive": 0.7812499999999556,
+        "board": 2.343749999999978,
+        "departure": 9.635416666666675,
+        "zero": 5.208333333333259,
+        "exitTime": 20.572916666666607
+      },
+      "consecutiveAbsoluteTimeDiffMs": {
+        "positive": [
+          0.0,
+          0.5208333333333037,
+          0.26041666666665186
+        ],
+        "board": [
+          0.0,
+          1.5625000000000222,
+          0.7812499999999556
+        ],
+        "departure": [
+          1.0416666666666075,
+          5.20833333333337,
+          4.427083333333304
+        ],
+        "zero": [
+          1.0416666666666075,
+          4.166666666666652,
+          1.0416666666666075
+        ],
+        "exitTime": [
+          2.083333333333326,
+          9.895833333333325,
+          10.677083333333282
+        ]
+      }
+    }
+  ]
+}

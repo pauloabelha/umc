@@ -1,0 +1,3 @@
+independent k 0 count 7776 stages [7486, 290, 0, 0]
+independent k 1 count 823543 stages [793712, 29831, 0, 0]
+independent k 2 sampled 8192 classifications matched; fresh-only designs checked.

@@ -1,0 +1,29 @@
+{
+  "scope": "ideal single contact then exact rolling under explicit assumptions; no real hardware",
+  "effective_mu_nominal": "1/10",
+  "mu_required": "2/91",
+  "z_accel_mm_s2": "63765/119",
+  "initial_z_speed_mm_s": [
+    "38259/4760",
+    "344331/23800"
+  ],
+  "roll_time_s": [
+    "0.378",
+    "0.401"
+  ],
+  "launch_time_s": [
+    "0.393",
+    "0.428"
+  ],
+  "target_tangent_speed_mm_s": [
+    217,
+    224
+  ],
+  "target_spin_rad_s": [
+    "19.5",
+    "20.6"
+  ],
+  "target_actual_port": false,
+  "min_remaining_z_margin_mm": "1.9",
+  "negative_mu_zero": true
+}

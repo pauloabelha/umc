@@ -1,0 +1,1268 @@
+{
+  "receipt_sha256": "e44040157c73f8d9052f6a574678522c92e4f5393a78cf34132d273cc35fd6a1",
+  "prior_receipt_sha256": "3bcf6a89bcc7a631346b68634489d939d4b4d7da393bdf19db1f461d8921e6a5",
+  "stats": {
+    "cases": 42,
+    "firstPositiveDivider": 42,
+    "solverToPositiveTicks": [
+      4,
+      9
+    ],
+    "positiveToBoardTicks": [
+      13,
+      78
+    ],
+    "positiveToDepartureTicks": [
+      2,
+      71
+    ],
+    "positiveToZeroTicks": [
+      27,
+      99
+    ],
+    "normalMomentArmIntoStopMm": [
+      14.808023743301115,
+      24.705727985504808
+    ],
+    "normalImpulseNs": [
+      3.266973726567812e-05,
+      0.0028835090342909098
+    ],
+    "tangentImpulseNs": [
+      0.0,
+      0.0
+    ],
+    "firstSampleOmegaIntoStop": [
+      -4.476526260375977,
+      5.278346061706543
+    ],
+    "firstSampleOmegaAwayFromStop": 28,
+    "departureBeforeBoard": 34,
+    "departureSameTickAsBoard": 6,
+    "otherSolverAtFirst": 22,
+    "otherPositiveAtFirst": 0,
+    "maxAngleDeviationAtFirstImpulse": 0.0024920509264281243
+  },
+  "rows": [
+    {
+      "case": {
+        "x": 86,
+        "y": 73,
+        "z": 5,
+        "r": 11,
+        "pose": "left",
+        "kind": "nominal"
+      },
+      "firstSolver": 510,
+      "firstImpulse": 518,
+      "firstBoard": 532,
+      "departure": 521,
+      "zero": 545,
+      "contacts": [
+        {
+          "normalMomentArmIntoStopMm": 22.335434146225452,
+          "normalImpulseNs": 0.001749859075061977,
+          "tangentImpulseMagnitudeNs": 0.0,
+          "normalizedNormalMomentNsM": 3.9083862136221766e-05
+        }
+      ],
+      "omegaSignedIntoStop": -3.336580514907837,
+      "omegaChangeSignedIntoStop": -3.3365805150242402,
+      "angleDeviationAtImpulse": 0.0001299861135460323,
+      "otherSolverBodies": [],
+      "otherPositiveBodies": []
+    },
+    {
+      "case": {
+        "x": 86,
+        "y": 73,
+        "z": 5,
+        "r": 11,
+        "pose": "right",
+        "kind": "nominal"
+      },
+      "firstSolver": 492,
+      "firstImpulse": 497,
+      "firstBoard": 574,
+      "departure": 500,
+      "zero": 590,
+      "contacts": [
+        {
+          "normalMomentArmIntoStopMm": 15.659390636146599,
+          "normalImpulseNs": 0.002462211763486266,
+          "tangentImpulseMagnitudeNs": 0.0,
+          "normalizedNormalMomentNsM": 3.855673583334684e-05
+        }
+      ],
+      "omegaSignedIntoStop": -1.6465861797332764,
+      "omegaChangeSignedIntoStop": -1.6465861798496795,
+      "angleDeviationAtImpulse": 0.0010802551827731044,
+      "otherSolverBodies": [
+        "gate/in-floor"
+      ],
+      "otherPositiveBodies": []
+    },
+    {
+      "case": {
+        "x": 88,
+        "y": 73,
+        "z": 5,
+        "r": 11,
+        "pose": "left",
+        "kind": "nominal"
+      },
+      "firstSolver": 504,
+      "firstImpulse": 509,
+      "firstBoard": 533,
+      "departure": 533,
+      "zero": 553,
+      "contacts": [
+        {
+          "normalMomentArmIntoStopMm": 24.705727985504808,
+          "normalImpulseNs": 0.0001648823672439903,
+          "tangentImpulseMagnitudeNs": 0.0,
+          "normalizedNormalMomentNsM": 4.073538914736132e-06
+        }
+      ],
+      "omegaSignedIntoStop": 5.277935028076172,
+      "omegaChangeSignedIntoStop": 5.277935027959769,
+      "angleDeviationAtImpulse": 0.00013511947555105985,
+      "otherSolverBodies": [],
+      "otherPositiveBodies": []
+    },
+    {
+      "case": {
+        "x": 88,
+        "y": 73,
+        "z": 5,
+        "r": 11,
+        "pose": "right",
+        "kind": "nominal"
+      },
+      "firstSolver": 496,
+      "firstImpulse": 500,
+      "firstBoard": 567,
+      "departure": 502,
+      "zero": 578,
+      "contacts": [
+        {
+          "normalMomentArmIntoStopMm": 18.269011318873485,
+          "normalImpulseNs": 0.002862934721633792,
+          "tangentImpulseMagnitudeNs": 0.0,
+          "normalizedNormalMomentNsM": 5.230298683472365e-05
+        }
+      ],
+      "omegaSignedIntoStop": -4.462028503417969,
+      "omegaChangeSignedIntoStop": -4.462028503534372,
+      "angleDeviationAtImpulse": 0.0012812867275224238,
+      "otherSolverBodies": [
+        "gate/in-floor"
+      ],
+      "otherPositiveBodies": []
+    },
+    {
+      "case": {
+        "x": 90,
+        "y": 73,
+        "z": 5,
+        "r": 11,
+        "pose": "left",
+        "kind": "nominal"
+      },
+      "firstSolver": 498,
+      "firstImpulse": 503,
+      "firstBoard": 549,
+      "departure": 506,
+      "zero": 559,
+      "contacts": [
+        {
+          "normalMomentArmIntoStopMm": 22.256700559938512,
+          "normalImpulseNs": 9.038943244377151e-05,
+          "tangentImpulseMagnitudeNs": 0.0,
+          "normalizedNormalMomentNsM": 2.011770531683814e-06
+        }
+      ],
+      "omegaSignedIntoStop": 4.891875743865967,
+      "omegaChangeSignedIntoStop": 4.891875743749564,
+      "angleDeviationAtImpulse": 1.0754669210744083e-08,
+      "otherSolverBodies": [
+        "gate/in-floor"
+      ],
+      "otherPositiveBodies": []
+    },
+    {
+      "case": {
+        "x": 90,
+        "y": 73,
+        "z": 5,
+        "r": 11,
+        "pose": "right",
+        "kind": "nominal"
+      },
+      "firstSolver": 498,
+      "firstImpulse": 503,
+      "firstBoard": 549,
+      "departure": 506,
+      "zero": 559,
+      "contacts": [
+        {
+          "normalMomentArmIntoStopMm": 22.256700559938512,
+          "normalImpulseNs": 9.038943244377151e-05,
+          "tangentImpulseMagnitudeNs": 0.0,
+          "normalizedNormalMomentNsM": 2.011770531683814e-06
+        }
+      ],
+      "omegaSignedIntoStop": 4.891875743865967,
+      "omegaChangeSignedIntoStop": 4.891875743749564,
+      "angleDeviationAtImpulse": 1.0754669210744083e-08,
+      "otherSolverBodies": [
+        "gate/in-floor"
+      ],
+      "otherPositiveBodies": []
+    },
+    {
+      "case": {
+        "x": 92,
+        "y": 73,
+        "z": 5,
+        "r": 11,
+        "pose": "left",
+        "kind": "nominal"
+      },
+      "firstSolver": 496,
+      "firstImpulse": 500,
+      "firstBoard": 567,
+      "departure": 502,
+      "zero": 578,
+      "contacts": [
+        {
+          "normalMomentArmIntoStopMm": 18.26902121324474,
+          "normalImpulseNs": 0.002863124944269657,
+          "tangentImpulseMagnitudeNs": 0.0,
+          "normalizedNormalMomentNsM": 5.230649034303254e-05
+        }
+      ],
+      "omegaSignedIntoStop": -4.461665630340576,
+      "omegaChangeSignedIntoStop": -4.461665630456979,
+      "angleDeviationAtImpulse": 0.0012815148202300342,
+      "otherSolverBodies": [
+        "gate/in-floor"
+      ],
+      "otherPositiveBodies": []
+    },
+    {
+      "case": {
+        "x": 92,
+        "y": 73,
+        "z": 5,
+        "r": 11,
+        "pose": "right",
+        "kind": "nominal"
+      },
+      "firstSolver": 504,
+      "firstImpulse": 509,
+      "firstBoard": 535,
+      "departure": 512,
+      "zero": 545,
+      "contacts": [
+        {
+          "normalMomentArmIntoStopMm": 24.705727374557096,
+          "normalImpulseNs": 0.00016491318820044398,
+          "tangentImpulseMagnitudeNs": 0.0,
+          "normalizedNormalMomentNsM": 4.074300268149195e-06
+        }
+      ],
+      "omegaSignedIntoStop": 5.278346061706543,
+      "omegaChangeSignedIntoStop": 5.27834606159014,
+      "angleDeviationAtImpulse": 0.00013517789126876734,
+      "otherSolverBodies": [],
+      "otherPositiveBodies": []
+    },
+    {
+      "case": {
+        "x": 94,
+        "y": 73,
+        "z": 5,
+        "r": 11,
+        "pose": "left",
+        "kind": "nominal"
+      },
+      "firstSolver": 492,
+      "firstImpulse": 497,
+      "firstBoard": 574,
+      "departure": 500,
+      "zero": 590,
+      "contacts": [
+        {
+          "normalMomentArmIntoStopMm": 15.659406371773068,
+          "normalImpulseNs": 0.0024622050113976,
+          "tangentImpulseMagnitudeNs": 0.0,
+          "normalizedNormalMomentNsM": 3.855666884409116e-05
+        }
+      ],
+      "omegaSignedIntoStop": -1.6478550434112549,
+      "omegaChangeSignedIntoStop": -1.647855043527658,
+      "angleDeviationAtImpulse": 0.001080313592888349,
+      "otherSolverBodies": [
+        "gate/in-floor"
+      ],
+      "otherPositiveBodies": []
+    },
+    {
+      "case": {
+        "x": 94,
+        "y": 73,
+        "z": 5,
+        "r": 11,
+        "pose": "right",
+        "kind": "nominal"
+      },
+      "firstSolver": 510,
+      "firstImpulse": 518,
+      "firstBoard": 532,
+      "departure": 521,
+      "zero": 545,
+      "contacts": [
+        {
+          "normalMomentArmIntoStopMm": 22.335436940193176,
+          "normalImpulseNs": 0.0017497597727924585,
+          "tangentImpulseMagnitudeNs": 0.0,
+          "normalizedNormalMomentNsM": 3.90816490656927e-05
+        }
+      ],
+      "omegaSignedIntoStop": -3.3369500637054443,
+      "omegaChangeSignedIntoStop": -3.3369500638218477,
+      "angleDeviationAtImpulse": 0.00012929063911548688,
+      "otherSolverBodies": [],
+      "otherPositiveBodies": []
+    },
+    {
+      "case": {
+        "x": 86,
+        "y": 72,
+        "z": 4,
+        "r": 10.9,
+        "pose": "left",
+        "kind": "corner"
+      },
+      "firstSolver": 514,
+      "firstImpulse": 523,
+      "firstBoard": 536,
+      "departure": 525,
+      "zero": 550,
+      "contacts": [
+        {
+          "normalMomentArmIntoStopMm": 20.27360051870346,
+          "normalImpulseNs": 0.0017320191254839301,
+          "tangentImpulseMagnitudeNs": 0.0,
+          "normalizedNormalMomentNsM": 3.511426384081532e-05
+        }
+      ],
+      "omegaSignedIntoStop": -4.476232051849365,
+      "omegaChangeSignedIntoStop": -4.476232051965768,
+      "angleDeviationAtImpulse": 0.0024919105263354613,
+      "otherSolverBodies": [],
+      "otherPositiveBodies": []
+    },
+    {
+      "case": {
+        "x": 86,
+        "y": 72,
+        "z": 4,
+        "r": 10.9,
+        "pose": "right",
+        "kind": "corner"
+      },
+      "firstSolver": 496,
+      "firstImpulse": 501,
+      "firstBoard": 576,
+      "departure": 504,
+      "zero": 595,
+      "contacts": [
+        {
+          "normalMomentArmIntoStopMm": 15.732172021478807,
+          "normalImpulseNs": 0.0024732996243983507,
+          "tangentImpulseMagnitudeNs": 0.0,
+          "normalizedNormalMomentNsM": 3.891037515169377e-05
+        }
+      ],
+      "omegaSignedIntoStop": -1.8261781930923462,
+      "omegaChangeSignedIntoStop": -1.8261781932087493,
+      "angleDeviationAtImpulse": 0.000945878849985704,
+      "otherSolverBodies": [
+        "gate/in-floor"
+      ],
+      "otherPositiveBodies": []
+    },
+    {
+      "case": {
+        "x": 86,
+        "y": 72,
+        "z": 4,
+        "r": 11.1,
+        "pose": "left",
+        "kind": "corner"
+      },
+      "firstSolver": 515,
+      "firstImpulse": 522,
+      "firstBoard": 536,
+      "departure": 525,
+      "zero": 551,
+      "contacts": [
+        {
+          "normalMomentArmIntoStopMm": 22.128569707274437,
+          "normalImpulseNs": 0.001355028711259365,
+          "tangentImpulseMagnitudeNs": 0.0,
+          "normalizedNormalMomentNsM": 2.9984847292461107e-05
+        }
+      ],
+      "omegaSignedIntoStop": -1.4606894254684448,
+      "omegaChangeSignedIntoStop": -1.460689425584848,
+      "angleDeviationAtImpulse": 0.0006868280056788745,
+      "otherSolverBodies": [],
+      "otherPositiveBodies": []
+    },
+    {
+      "case": {
+        "x": 86,
+        "y": 72,
+        "z": 4,
+        "r": 11.1,
+        "pose": "right",
+        "kind": "corner"
+      },
+      "firstSolver": 497,
+      "firstImpulse": 501,
+      "firstBoard": 576,
+      "departure": 505,
+      "zero": 590,
+      "contacts": [
+        {
+          "normalMomentArmIntoStopMm": 14.895522767323653,
+          "normalImpulseNs": 0.0024001409765332937,
+          "tangentImpulseMagnitudeNs": 0.0,
+          "normalizedNormalMomentNsM": 3.57513545607381e-05
+        }
+      ],
+      "omegaSignedIntoStop": -1.2567639350891113,
+      "omegaChangeSignedIntoStop": -1.2567639352055144,
+      "angleDeviationAtImpulse": 0.0010418840954378172,
+      "otherSolverBodies": [
+        "gate/in-floor"
+      ],
+      "otherPositiveBodies": []
+    },
+    {
+      "case": {
+        "x": 86,
+        "y": 72,
+        "z": 6,
+        "r": 10.9,
+        "pose": "left",
+        "kind": "corner"
+      },
+      "firstSolver": 506,
+      "firstImpulse": 513,
+      "firstBoard": 527,
+      "departure": 516,
+      "zero": 540,
+      "contacts": [
+        {
+          "normalMomentArmIntoStopMm": 21.875935420393944,
+          "normalImpulseNs": 5.03523406223394e-05,
+          "tangentImpulseMagnitudeNs": 0.0,
+          "normalizedNormalMomentNsM": 1.1015045517199753e-06
+        }
+      ],
+      "omegaSignedIntoStop": 2.572096586227417,
+      "omegaChangeSignedIntoStop": 2.5720965861110137,
+      "angleDeviationAtImpulse": 1.0754669210744083e-08,
+      "otherSolverBodies": [],
+      "otherPositiveBodies": []
+    },
+    {
+      "case": {
+        "x": 86,
+        "y": 72,
+        "z": 6,
+        "r": 10.9,
+        "pose": "right",
+        "kind": "corner"
+      },
+      "firstSolver": 488,
+      "firstImpulse": 492,
+      "firstBoard": 561,
+      "departure": 561,
+      "zero": 582,
+      "contacts": [
+        {
+          "normalMomentArmIntoStopMm": 14.893802994477623,
+          "normalImpulseNs": 3.267139254603535e-05,
+          "tangentImpulseMagnitudeNs": 0.0,
+          "normalizedNormalMomentNsM": 4.866012841358951e-07
+        }
+      ],
+      "omegaSignedIntoStop": 1.0144760608673096,
+      "omegaChangeSignedIntoStop": 1.0144760607509065,
+      "angleDeviationAtImpulse": 1.0754669210744083e-08,
+      "otherSolverBodies": [
+        "gate/in-floor"
+      ],
+      "otherPositiveBodies": []
+    },
+    {
+      "case": {
+        "x": 86,
+        "y": 72,
+        "z": 6,
+        "r": 11.1,
+        "pose": "left",
+        "kind": "corner"
+      },
+      "firstSolver": 505,
+      "firstImpulse": 514,
+      "firstBoard": 528,
+      "departure": 516,
+      "zero": 542,
+      "contacts": [
+        {
+          "normalMomentArmIntoStopMm": 20.802653208374977,
+          "normalImpulseNs": 0.0017206869088113308,
+          "tangentImpulseMagnitudeNs": 0.0,
+          "normalizedNormalMomentNsM": 3.579485304419285e-05
+        }
+      ],
+      "omegaSignedIntoStop": -4.261743068695068,
+      "omegaChangeSignedIntoStop": -4.261743068811471,
+      "angleDeviationAtImpulse": 0.0019429449154016454,
+      "otherSolverBodies": [],
+      "otherPositiveBodies": []
+    },
+    {
+      "case": {
+        "x": 86,
+        "y": 72,
+        "z": 6,
+        "r": 11.1,
+        "pose": "right",
+        "kind": "corner"
+      },
+      "firstSolver": 489,
+      "firstImpulse": 493,
+      "firstBoard": 567,
+      "departure": 498,
+      "zero": 581,
+      "contacts": [
+        {
+          "normalMomentArmIntoStopMm": 14.856030874767313,
+          "normalImpulseNs": 0.0024554827250540257,
+          "tangentImpulseMagnitudeNs": 0.0,
+          "normalizedNormalMomentNsM": 3.6478727175860385e-05
+        }
+      ],
+      "omegaSignedIntoStop": -1.126190185546875,
+      "omegaChangeSignedIntoStop": -1.126190185663278,
+      "angleDeviationAtImpulse": 0.0011377670497000891,
+      "otherSolverBodies": [
+        "gate/in-floor"
+      ],
+      "otherPositiveBodies": []
+    },
+    {
+      "case": {
+        "x": 86,
+        "y": 74,
+        "z": 4,
+        "r": 10.9,
+        "pose": "left",
+        "kind": "corner"
+      },
+      "firstSolver": 513,
+      "firstImpulse": 521,
+      "firstBoard": 535,
+      "departure": 524,
+      "zero": 548,
+      "contacts": [
+        {
+          "normalMomentArmIntoStopMm": 22.1405241638422,
+          "normalImpulseNs": 0.001732301781885326,
+          "tangentImpulseMagnitudeNs": 0.0,
+          "normalizedNormalMomentNsM": 3.835406946089896e-05
+        }
+      ],
+      "omegaSignedIntoStop": -3.2070698738098145,
+      "omegaChangeSignedIntoStop": -3.207069873926218,
+      "angleDeviationAtImpulse": 0.0001358733631379172,
+      "otherSolverBodies": [],
+      "otherPositiveBodies": []
+    },
+    {
+      "case": {
+        "x": 86,
+        "y": 74,
+        "z": 4,
+        "r": 10.9,
+        "pose": "right",
+        "kind": "corner"
+      },
+      "firstSolver": 495,
+      "firstImpulse": 500,
+      "firstBoard": 578,
+      "departure": 503,
+      "zero": 591,
+      "contacts": [
+        {
+          "normalMomentArmIntoStopMm": 15.758613476854766,
+          "normalImpulseNs": 0.0028835090342909098,
+          "tangentImpulseMagnitudeNs": 0.0,
+          "normalizedNormalMomentNsM": 4.5440104328409205e-05
+        }
+      ],
+      "omegaSignedIntoStop": -3.796769380569458,
+      "omegaChangeSignedIntoStop": -3.7967693806858613,
+      "angleDeviationAtImpulse": 0.00014877318436884446,
+      "otherSolverBodies": [
+        "gate/in-floor"
+      ],
+      "otherPositiveBodies": []
+    },
+    {
+      "case": {
+        "x": 86,
+        "y": 74,
+        "z": 4,
+        "r": 11.1,
+        "pose": "left",
+        "kind": "corner"
+      },
+      "firstSolver": 513,
+      "firstImpulse": 522,
+      "firstBoard": 536,
+      "departure": 525,
+      "zero": 550,
+      "contacts": [
+        {
+          "normalMomentArmIntoStopMm": 20.759053342044353,
+          "normalImpulseNs": 0.001679629785940051,
+          "tangentImpulseMagnitudeNs": 0.0,
+          "normalizedNormalMomentNsM": 3.486752432121606e-05
+        }
+      ],
+      "omegaSignedIntoStop": -3.9876110553741455,
+      "omegaChangeSignedIntoStop": -3.987611055490549,
+      "angleDeviationAtImpulse": 0.0005969336783257506,
+      "otherSolverBodies": [],
+      "otherPositiveBodies": []
+    },
+    {
+      "case": {
+        "x": 86,
+        "y": 74,
+        "z": 4,
+        "r": 11.1,
+        "pose": "right",
+        "kind": "corner"
+      },
+      "firstSolver": 497,
+      "firstImpulse": 501,
+      "firstBoard": 578,
+      "departure": 505,
+      "zero": 600,
+      "contacts": [
+        {
+          "normalMomentArmIntoStopMm": 14.868968003538807,
+          "normalImpulseNs": 0.002847268246114254,
+          "tangentImpulseMagnitudeNs": 0.0,
+          "normalizedNormalMomentNsM": 4.23359404489649e-05
+        }
+      ],
+      "omegaSignedIntoStop": -2.3026671409606934,
+      "omegaChangeSignedIntoStop": -2.3026671410770967,
+      "angleDeviationAtImpulse": 0.0008423913947822048,
+      "otherSolverBodies": [
+        "gate/in-floor"
+      ],
+      "otherPositiveBodies": []
+    },
+    {
+      "case": {
+        "x": 86,
+        "y": 74,
+        "z": 6,
+        "r": 10.9,
+        "pose": "left",
+        "kind": "corner"
+      },
+      "firstSolver": 507,
+      "firstImpulse": 514,
+      "firstBoard": 527,
+      "departure": 527,
+      "zero": 547,
+      "contacts": [
+        {
+          "normalMomentArmIntoStopMm": 21.787526831030846,
+          "normalImpulseNs": 0.0005701936315745115,
+          "tangentImpulseMagnitudeNs": 0.0,
+          "normalizedNormalMomentNsM": 1.2423109046812586e-05
+        }
+      ],
+      "omegaSignedIntoStop": 2.9029037952423096,
+      "omegaChangeSignedIntoStop": 2.9029037951259062,
+      "angleDeviationAtImpulse": 0.0005438067416418391,
+      "otherSolverBodies": [],
+      "otherPositiveBodies": []
+    },
+    {
+      "case": {
+        "x": 86,
+        "y": 74,
+        "z": 6,
+        "r": 10.9,
+        "pose": "right",
+        "kind": "corner"
+      },
+      "firstSolver": 489,
+      "firstImpulse": 493,
+      "firstBoard": 563,
+      "departure": 563,
+      "zero": 584,
+      "contacts": [
+        {
+          "normalMomentArmIntoStopMm": 14.925480837176663,
+          "normalImpulseNs": 0.0007680763956159353,
+          "tangentImpulseMagnitudeNs": 0.0,
+          "normalizedNormalMomentNsM": 1.1463909524253364e-05
+        }
+      ],
+      "omegaSignedIntoStop": 1.8741507530212402,
+      "omegaChangeSignedIntoStop": 1.8741507529048371,
+      "angleDeviationAtImpulse": 0.0005738431685187728,
+      "otherSolverBodies": [
+        "gate/in-floor"
+      ],
+      "otherPositiveBodies": []
+    },
+    {
+      "case": {
+        "x": 86,
+        "y": 74,
+        "z": 6,
+        "r": 11.1,
+        "pose": "left",
+        "kind": "corner"
+      },
+      "firstSolver": 507,
+      "firstImpulse": 514,
+      "firstBoard": 528,
+      "departure": 517,
+      "zero": 543,
+      "contacts": [
+        {
+          "normalMomentArmIntoStopMm": 22.03097827732563,
+          "normalImpulseNs": 0.0017190208891406655,
+          "tangentImpulseMagnitudeNs": 0.0,
+          "normalizedNormalMomentNsM": 3.787171186692699e-05
+        }
+      ],
+      "omegaSignedIntoStop": -3.202402114868164,
+      "omegaChangeSignedIntoStop": -3.2024021149845674,
+      "angleDeviationAtImpulse": 0.00031754502694014697,
+      "otherSolverBodies": [],
+      "otherPositiveBodies": []
+    },
+    {
+      "case": {
+        "x": 86,
+        "y": 74,
+        "z": 6,
+        "r": 11.1,
+        "pose": "right",
+        "kind": "corner"
+      },
+      "firstSolver": 489,
+      "firstImpulse": 493,
+      "firstBoard": 563,
+      "departure": 564,
+      "zero": 584,
+      "contacts": [
+        {
+          "normalMomentArmIntoStopMm": 14.808023743301115,
+          "normalImpulseNs": 0.0003403509908821434,
+          "tangentImpulseMagnitudeNs": 0.0,
+          "normalizedNormalMomentNsM": 5.039925554038841e-06
+        }
+      ],
+      "omegaSignedIntoStop": 3.5567266941070557,
+      "omegaChangeSignedIntoStop": 3.5567266939906523,
+      "angleDeviationAtImpulse": 0.00020570647020107247,
+      "otherSolverBodies": [
+        "gate/in-floor"
+      ],
+      "otherPositiveBodies": []
+    },
+    {
+      "case": {
+        "x": 94,
+        "y": 72,
+        "z": 4,
+        "r": 10.9,
+        "pose": "left",
+        "kind": "corner"
+      },
+      "firstSolver": 496,
+      "firstImpulse": 501,
+      "firstBoard": 576,
+      "departure": 504,
+      "zero": 595,
+      "contacts": [
+        {
+          "normalMomentArmIntoStopMm": 15.732185015291636,
+          "normalImpulseNs": 0.0024732556194067,
+          "tangentImpulseMagnitudeNs": 0.0,
+          "normalizedNormalMomentNsM": 3.8909714994615925e-05
+        }
+      ],
+      "omegaSignedIntoStop": -1.8261432647705078,
+      "omegaChangeSignedIntoStop": -1.826143264886911,
+      "angleDeviationAtImpulse": 0.000945772962116953,
+      "otherSolverBodies": [
+        "gate/in-floor"
+      ],
+      "otherPositiveBodies": []
+    },
+    {
+      "case": {
+        "x": 94,
+        "y": 72,
+        "z": 4,
+        "r": 10.9,
+        "pose": "right",
+        "kind": "corner"
+      },
+      "firstSolver": 514,
+      "firstImpulse": 523,
+      "firstBoard": 536,
+      "departure": 525,
+      "zero": 550,
+      "contacts": [
+        {
+          "normalMomentArmIntoStopMm": 20.273603778332472,
+          "normalImpulseNs": 0.001732292352244258,
+          "tangentImpulseMagnitudeNs": 0.0,
+          "normalizedNormalMomentNsM": 3.511980877763563e-05
+        }
+      ],
+      "omegaSignedIntoStop": -4.476526260375977,
+      "omegaChangeSignedIntoStop": -4.4765262604923794,
+      "angleDeviationAtImpulse": 0.0024920509264281243,
+      "otherSolverBodies": [],
+      "otherPositiveBodies": []
+    },
+    {
+      "case": {
+        "x": 94,
+        "y": 72,
+        "z": 4,
+        "r": 11.1,
+        "pose": "left",
+        "kind": "corner"
+      },
+      "firstSolver": 497,
+      "firstImpulse": 501,
+      "firstBoard": 576,
+      "departure": 505,
+      "zero": 590,
+      "contacts": [
+        {
+          "normalMomentArmIntoStopMm": 14.895535522717864,
+          "normalImpulseNs": 0.002400149591267109,
+          "tangentImpulseMagnitudeNs": 0.0,
+          "normalizedNormalMomentNsM": 3.575151349655598e-05
+        }
+      ],
+      "omegaSignedIntoStop": -1.256668210029602,
+      "omegaChangeSignedIntoStop": -1.2566682101460052,
+      "angleDeviationAtImpulse": 0.0010419954550421329,
+      "otherSolverBodies": [
+        "gate/in-floor"
+      ],
+      "otherPositiveBodies": []
+    },
+    {
+      "case": {
+        "x": 94,
+        "y": 72,
+        "z": 4,
+        "r": 11.1,
+        "pose": "right",
+        "kind": "corner"
+      },
+      "firstSolver": 515,
+      "firstImpulse": 522,
+      "firstBoard": 536,
+      "departure": 525,
+      "zero": 551,
+      "contacts": [
+        {
+          "normalMomentArmIntoStopMm": 22.128573432564735,
+          "normalImpulseNs": 0.0013550252187997103,
+          "tangentImpulseMagnitudeNs": 0.0,
+          "normalizedNormalMomentNsM": 2.9984775057186487e-05
+        }
+      ],
+      "omegaSignedIntoStop": -1.46113121509552,
+      "omegaChangeSignedIntoStop": -1.4611312152119231,
+      "angleDeviationAtImpulse": 0.0006867221465389761,
+      "otherSolverBodies": [],
+      "otherPositiveBodies": []
+    },
+    {
+      "case": {
+        "x": 94,
+        "y": 72,
+        "z": 6,
+        "r": 10.9,
+        "pose": "left",
+        "kind": "corner"
+      },
+      "firstSolver": 488,
+      "firstImpulse": 492,
+      "firstBoard": 561,
+      "departure": 561,
+      "zero": 582,
+      "contacts": [
+        {
+          "normalMomentArmIntoStopMm": 14.893815869081141,
+          "normalImpulseNs": 3.266973726567812e-05,
+          "tangentImpulseMagnitudeNs": 0.0,
+          "normalizedNormalMomentNsM": 4.865770513262683e-07
+        }
+      ],
+      "omegaSignedIntoStop": 1.0144250392913818,
+      "omegaChangeSignedIntoStop": 1.0144250391749787,
+      "angleDeviationAtImpulse": 1.0754669210744083e-08,
+      "otherSolverBodies": [
+        "gate/in-floor"
+      ],
+      "otherPositiveBodies": []
+    },
+    {
+      "case": {
+        "x": 94,
+        "y": 72,
+        "z": 6,
+        "r": 10.9,
+        "pose": "right",
+        "kind": "corner"
+      },
+      "firstSolver": 506,
+      "firstImpulse": 513,
+      "firstBoard": 527,
+      "departure": 516,
+      "zero": 540,
+      "contacts": [
+        {
+          "normalMomentArmIntoStopMm": 21.875939145684242,
+          "normalImpulseNs": 5.039012467022985e-05,
+          "tangentImpulseMagnitudeNs": 0.0,
+          "normalizedNormalMomentNsM": 1.1023313008293906e-06
+        }
+      ],
+      "omegaSignedIntoStop": 2.5740268230438232,
+      "omegaChangeSignedIntoStop": 2.57402682292742,
+      "angleDeviationAtImpulse": 1.0754669210744083e-08,
+      "otherSolverBodies": [],
+      "otherPositiveBodies": []
+    },
+    {
+      "case": {
+        "x": 94,
+        "y": 72,
+        "z": 6,
+        "r": 11.1,
+        "pose": "left",
+        "kind": "corner"
+      },
+      "firstSolver": 489,
+      "firstImpulse": 493,
+      "firstBoard": 567,
+      "departure": 498,
+      "zero": 581,
+      "contacts": [
+        {
+          "normalMomentArmIntoStopMm": 14.856043630161519,
+          "normalImpulseNs": 0.0024554897099733353,
+          "tangentImpulseMagnitudeNs": 0.0,
+          "normalizedNormalMomentNsM": 3.647886226477652e-05
+        }
+      ],
+      "omegaSignedIntoStop": -1.1263622045516968,
+      "omegaChangeSignedIntoStop": -1.1263622046680999,
+      "angleDeviationAtImpulse": 0.0011378254594699433,
+      "otherSolverBodies": [
+        "gate/in-floor"
+      ],
+      "otherPositiveBodies": []
+    },
+    {
+      "case": {
+        "x": 94,
+        "y": 72,
+        "z": 6,
+        "r": 11.1,
+        "pose": "right",
+        "kind": "corner"
+      },
+      "firstSolver": 505,
+      "firstImpulse": 514,
+      "firstBoard": 528,
+      "departure": 516,
+      "zero": 542,
+      "contacts": [
+        {
+          "normalMomentArmIntoStopMm": 20.802656933665276,
+          "normalImpulseNs": 0.0017206065822392702,
+          "tangentImpulseMagnitudeNs": 0.0,
+          "normalizedNormalMomentNsM": 3.579318844812987e-05
+        }
+      ],
+      "omegaSignedIntoStop": -4.2581868171691895,
+      "omegaChangeSignedIntoStop": -4.258186817285592,
+      "angleDeviationAtImpulse": 0.001940688800630641,
+      "otherSolverBodies": [],
+      "otherPositiveBodies": []
+    },
+    {
+      "case": {
+        "x": 94,
+        "y": 74,
+        "z": 4,
+        "r": 10.9,
+        "pose": "left",
+        "kind": "corner"
+      },
+      "firstSolver": 495,
+      "firstImpulse": 500,
+      "firstBoard": 578,
+      "departure": 503,
+      "zero": 590,
+      "contacts": [
+        {
+          "normalMomentArmIntoStopMm": 15.758626351458284,
+          "normalImpulseNs": 0.0028834957629442215,
+          "tangentImpulseMagnitudeNs": 0.0,
+          "normalizedNormalMomentNsM": 4.543993231425112e-05
+        }
+      ],
+      "omegaSignedIntoStop": -3.7957966327667236,
+      "omegaChangeSignedIntoStop": -3.795796632883127,
+      "angleDeviationAtImpulse": 0.0001485924215303136,
+      "otherSolverBodies": [
+        "gate/in-floor"
+      ],
+      "otherPositiveBodies": []
+    },
+    {
+      "case": {
+        "x": 94,
+        "y": 74,
+        "z": 4,
+        "r": 10.9,
+        "pose": "right",
+        "kind": "corner"
+      },
+      "firstSolver": 513,
+      "firstImpulse": 521,
+      "firstBoard": 535,
+      "departure": 524,
+      "zero": 548,
+      "contacts": [
+        {
+          "normalMomentArmIntoStopMm": 22.1405278891325,
+          "normalImpulseNs": 0.0017321966588497162,
+          "tangentImpulseMagnitudeNs": 0.0,
+          "normalizedNormalMomentNsM": 3.835174843472428e-05
+        }
+      ],
+      "omegaSignedIntoStop": -3.208212375640869,
+      "omegaChangeSignedIntoStop": -3.2082123757572725,
+      "angleDeviationAtImpulse": 0.00013531841383562782,
+      "otherSolverBodies": [],
+      "otherPositiveBodies": []
+    },
+    {
+      "case": {
+        "x": 94,
+        "y": 74,
+        "z": 4,
+        "r": 11.1,
+        "pose": "left",
+        "kind": "corner"
+      },
+      "firstSolver": 497,
+      "firstImpulse": 501,
+      "firstBoard": 578,
+      "departure": 505,
+      "zero": 599,
+      "contacts": [
+        {
+          "normalMomentArmIntoStopMm": 14.868982249049145,
+          "normalImpulseNs": 0.0028472074773162603,
+          "tangentImpulseMagnitudeNs": 0.0,
+          "normalizedNormalMomentNsM": 4.233507743957547e-05
+        }
+      ],
+      "omegaSignedIntoStop": -2.303034782409668,
+      "omegaChangeSignedIntoStop": -2.3030347825260713,
+      "angleDeviationAtImpulse": 0.0008423329832569215,
+      "otherSolverBodies": [
+        "gate/in-floor"
+      ],
+      "otherPositiveBodies": []
+    },
+    {
+      "case": {
+        "x": 94,
+        "y": 74,
+        "z": 4,
+        "r": 11.1,
+        "pose": "right",
+        "kind": "corner"
+      },
+      "firstSolver": 513,
+      "firstImpulse": 522,
+      "firstBoard": 536,
+      "departure": 525,
+      "zero": 550,
+      "contacts": [
+        {
+          "normalMomentArmIntoStopMm": 20.759056136012077,
+          "normalImpulseNs": 0.0016797716962173581,
+          "tangentImpulseMagnitudeNs": 0.0,
+          "normalizedNormalMomentNsM": 3.487047493746036e-05
+        }
+      ],
+      "omegaSignedIntoStop": -3.992159605026245,
+      "omegaChangeSignedIntoStop": -3.9921596051426484,
+      "angleDeviationAtImpulse": 0.0005980380976181032,
+      "otherSolverBodies": [],
+      "otherPositiveBodies": []
+    },
+    {
+      "case": {
+        "x": 94,
+        "y": 74,
+        "z": 6,
+        "r": 10.9,
+        "pose": "left",
+        "kind": "corner"
+      },
+      "firstSolver": 489,
+      "firstImpulse": 493,
+      "firstBoard": 563,
+      "departure": 563,
+      "zero": 584,
+      "contacts": [
+        {
+          "normalMomentArmIntoStopMm": 14.925493711780181,
+          "normalImpulseNs": 0.0007679180125705898,
+          "tangentImpulseMagnitudeNs": 0.0,
+          "normalizedNormalMomentNsM": 1.146155546778507e-05
+        }
+      ],
+      "omegaSignedIntoStop": 1.8747193813323975,
+      "omegaChangeSignedIntoStop": 1.8747193812159944,
+      "angleDeviationAtImpulse": 0.0005736971357191978,
+      "otherSolverBodies": [
+        "gate/in-floor"
+      ],
+      "otherPositiveBodies": []
+    },
+    {
+      "case": {
+        "x": 94,
+        "y": 74,
+        "z": 6,
+        "r": 10.9,
+        "pose": "right",
+        "kind": "corner"
+      },
+      "firstSolver": 507,
+      "firstImpulse": 514,
+      "firstBoard": 528,
+      "departure": 517,
+      "zero": 542,
+      "contacts": [
+        {
+          "normalMomentArmIntoStopMm": 21.787530556321144,
+          "normalImpulseNs": 0.0005703901406377554,
+          "tangentImpulseMagnitudeNs": 0.0,
+          "normalizedNormalMomentNsM": 1.242739261816941e-05
+        }
+      ],
+      "omegaSignedIntoStop": 2.903996229171753,
+      "omegaChangeSignedIntoStop": 2.9039962290553496,
+      "angleDeviationAtImpulse": 0.000543923568228355,
+      "otherSolverBodies": [],
+      "otherPositiveBodies": []
+    },
+    {
+      "case": {
+        "x": 94,
+        "y": 74,
+        "z": 6,
+        "r": 11.1,
+        "pose": "left",
+        "kind": "corner"
+      },
+      "firstSolver": 489,
+      "firstImpulse": 493,
+      "firstBoard": 563,
+      "departure": 564,
+      "zero": 584,
+      "contacts": [
+        {
+          "normalMomentArmIntoStopMm": 14.808037750392835,
+          "normalImpulseNs": 0.00034034682903438807,
+          "tangentImpulseMagnitudeNs": 0.0,
+          "normalizedNormalMomentNsM": 5.039868692567715e-06
+        }
+      ],
+      "omegaSignedIntoStop": 3.556706666946411,
+      "omegaChangeSignedIntoStop": 3.556706666830008,
+      "angleDeviationAtImpulse": 0.00020570647020107247,
+      "otherSolverBodies": [
+        "gate/in-floor"
+      ],
+      "otherPositiveBodies": []
+    },
+    {
+      "case": {
+        "x": 94,
+        "y": 74,
+        "z": 6,
+        "r": 11.1,
+        "pose": "right",
+        "kind": "corner"
+      },
+      "firstSolver": 507,
+      "firstImpulse": 514,
+      "firstBoard": 528,
+      "departure": 517,
+      "zero": 543,
+      "contacts": [
+        {
+          "normalMomentArmIntoStopMm": 22.03098200261593,
+          "normalImpulseNs": 0.0017189854988828301,
+          "tangentImpulseMagnitudeNs": 0.0,
+          "normalizedNormalMomentNsM": 3.78709385886454e-05
+        }
+      ],
+      "omegaSignedIntoStop": -3.2043964862823486,
+      "omegaChangeSignedIntoStop": -3.204396486398752,
+      "angleDeviationAtImpulse": 0.0003178845036892475,
+      "otherSolverBodies": [],
+      "otherPositiveBodies": []
+    }
+  ]
+}

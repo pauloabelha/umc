@@ -1,0 +1,566 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=22mm,bottom=22mm,left=24mm,right=24mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,xcolor,lmodern,graphicx}
+\usepackage[hidelinks]{hyperref}
+\definecolor{pine}{HTML}{264A3F}
+\definecolor{ink}{HTML}{202C2B}
+\definecolor{slate}{HTML}{53696F}
+\definecolor{clay}{HTML}{A34D31}
+\definecolor{fog}{HTML}{EDF3EF}
+\color{ink}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.08}
+\renewcommand{\arraystretch}{1.22}
+\newcommand{\heading}[2]{\clearpage{\sffamily\small\bfseries\color{pine} #1}\par\vspace{2mm}{\sffamily\bfseries\LARGE #2}\par\vspace{2mm}\textcolor{pine}{\rule{\linewidth}{.8pt}}\par}
+\newcommand{\sub}[1]{\par\vspace{2mm}{\sffamily\bfseries\color{pine}#1}\par}
+\newcommand{\boxnote}[2]{\par\vspace{2mm}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\vspace{1.5mm}{\sffamily\bfseries\color{pine}#1}\par\small #2\vspace{1.5mm}}}\par}
+\newcommand{\nodebox}[1]{\fcolorbox{pine}{fog}{\strut #1}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\ready}{\mathsf{Ready}}
+\newcommand{\Run}{\mathsf{run}}
+\newcommand{\halt}{\mathsf{halt}}
+\newcommand{\none}{\mathsf{none}}
+\newcommand{\src}[1]{\par{\footnotesize\raggedright\color{slate}\textit{Lean correspondence:} #1\par}}
+\newcommand{\R}{\mathcal R}
+
+\newcommand{\xRightarrow}[2][]{\overset{#2}{\underset{#1}{\Longrightarrow}}}
+\newcommand{\tb}[1]{\textcolor{clay}{\mathbf{#1}}}
+\begin{document}
+\thispagestyle{empty}
+{\sffamily\large\color{pine} UNIVERSAL MARBLE COMPUTER\par}
+\vspace{18mm}
+{\sffamily\bfseries\fontsize{31}{36}\selectfont A marble can\par compute anything\par}
+\vspace{6mm}
+{\sffamily\Large\color{slate} The abstract universality proof,\par from first principles to the actual UMC construction\par}
+\vspace{14mm}
+\begin{center}
+\setlength{\fboxsep}{6pt}
+\begin{tabular}{ccc}
+\nodebox{configuration $c$}&$\xrightarrow{\text{one instruction}}$&\nodebox{configuration $c'$}\\[3mm]
+$\downarrow$&&$\downarrow$\\[3mm]
+\nodebox{marble + bits}&$\xrightarrow{\text{local visits}}$&\nodebox{marble + bits}
+\end{tabular}
+\end{center}
+\vspace{6mm}
+\textbf{Abstract.} In UMC there is no separate numerical program-counter register. It has a marble at a location and switches that retain bits. We explain why these ingredients, together with fixed connections and enough storage, can simulate arbitrary computation. First we prove a general theorem about correct, repeatable first-exit traversals. Then we instantiate it in the two UMC constructions: a direct compiler and a single stored-program line. The latter uses a seven-state interpreter, deletion-two tag systems, and an output-preserving encoding. Each mathematical bridge is tied to the checked Lean development. Physical reliability remains a separate, unresolved question.
+\vfill
+\textcolor{pine}{\rule{\linewidth}{.8pt}}\par
+{\sffamily\small STUDENT EDITION / DECEMBER 2026\par}
+\small Proof snapshot: \href{https://github.com/pauloabelha/umc/tree/56ce4a67b2a8143b48c8cdad3b105e5c6da17c09}{UMC revision 56ce4a67}. Lean 4.24.0.
+
+\heading{01 / THE QUESTION}{What does universal mean?}
+A computer is not universal merely because it can add, multiply or construct NAND gates. Those are finite tasks. A universal computer can carry out every computation an ordinary Turing machine can carry out, provided it has sufficient memory.
+
+Imagine a row of squares storing bits. A head looks at one square, and a control state $q$ indicates the next instruction. A finite table specifies what to do with the bit under the head: halt, or write a bit, move left or right and choose a new state.
+\[
+ c=(h,q,t),\qquad t:\mathbb Z\to\{0,1\}.
+\]
+Here $h$ is the head address and $t$ gives the tape bit at every integer. Initially only finitely many squares are nonblank. The program is finite; the computation may be arbitrarily long.
+
+\sub{A small program}
+\begin{center}
+\begin{tabular}{ccl}
+\toprule State & Read & Action\\ \midrule
+$0$ & $0$ & write $1$, move right, enter state $1$\\
+$1$ & $0$ & write $b$, move left, enter state $1$\\
+$1$ & $1$ & halt (preserve bit)\\ \bottomrule
+\end{tabular}
+\end{center}
+Let $b$ be a chosen program constant, 0 or 1. Start on an all-zero tape in state 0. The fourth table entry is irrelevant to these inputs.
+\begin{center}
+\begin{tabular}{c|ccc|c}
+ & $-1$ & $0$ & $1$ & control\\\midrule
+start & 0 & $\tb{0}$ & 0 & $q=0$\\
+after write & 0 & 1 & $\tb{0}$ & $q=1$\\
+after return & 0 & $\tb{1}$ & $b$ & $q=1$\\
+halt & 0 & 1 & $b$ & done\\
+\end{tabular}
+\end{center}
+The orange bit is under the head. The two versions differ in a bit away from the head, even though they stop at the same head address and state. A marble reaching an exit is not enough to distinguish their answers.
+\boxnote{Three obligations}{A universal construction must execute each required instruction, halt with the correct output exactly when the source halts, and work on sufficiently large finite memory for every finite computation. A fixed finite toy cannot hold arbitrary memory.}
+
+\heading{02 / COMPONENTS}{Where does a marble carry information?}
+A UMC Component has named entrances, named exits and possibly retained local state. A primitive is level 0; a composition connects Components. Wires specify where a marble goes after leaving an exit. Only the visited primitive may change state.
+
+The primitive used by both universality proofs is a two-entrance shared toggle. The branch entrance is $S$; the blind entrance is $L$. Both flip the same retained bit. Only $S$ reports its old value by choosing an exit.
+\begin{center}
+\setlength{\unitlength}{1mm}
+\begin{picture}(145,40)
+\put(18,3){\color{slate}\framebox(48,32){}}
+\put(1,24){$S$}\put(1,9){$L$}
+\put(7,25){\vector(1,0){27}}\put(7,10){\line(1,0){59}}
+\put(34,25){\line(1,1){9}}\put(43,34){\vector(1,0){31}}
+\put(34,25){\line(1,-1){8}}\put(42,17){\vector(1,0){32}}
+\put(66,10){\vector(1,0){8}}
+\put(76,33){$S_0$}\put(76,16){$S_1$}\put(76,9){$L'$}
+\put(53,25){\color{pine}\circle{8}}\put(52,24){\small $b$}\put(53,14){\color{pine}\line(0,1){7}}
+\put(92,25){\small old $b$ selects route}
+\put(92,10){\small either inlet flips $b$}
+\end{picture}
+\end{center}
+\begin{center}
+\begin{tabular}{cccc}
+\toprule Entrance & Old bit & Exit & New bit\\\midrule
+$S$ & $0$ & $S_0$ & $1$\\
+$S$ & $1$ & $S_1$ & $0$\\
+$L$ & $0$ & $L'$ & $1$\\
+$L$ & $1$ & $L'$ & $0$\\\bottomrule
+\end{tabular}
+\end{center}
+The bit is retained by the Component, not inside the marble. A mechanical candidate could encode it as a bistable rocker orientation; both approaches must truly operate the same latch. The drawing specifies the ideal syntax and semantics, not qualified geometry.
+
+\sub{One rule for primitive execution}
+Within a bank, number sites $j=0,1,\ldots$. The marble's port $p=2j$ denotes $S$, and $p=2j+1$ denotes $L$. For retained bits $B$ and static wiring $W$, a visit applies
+\[
+j=\lfloor p/2\rfloor,\quad r=\begin{cases}B(j)&p\text{ even},\\2&p\text{ odd},\end{cases}
+\quad (p,B)\mapsto(W(j,r),B[j\gets1-B(j)]).
+\]
+Only site $j$ changes. $W$ is a fixed lookup, not a hidden program interpreter.
+\src{Original primitive and wiring: \code{FixedNeighbor.step}; native paper, Section 1.}
+
+\heading{03 / THE COMMON LANGUAGE}{From local visits to an instruction}
+The source machine and marble machine have different clocks. One source transition may correspond to hundreds of primitive visits. Compare them only at meaningful boundaries.
+
+Write $F:A\to\mathrm{Option}(A)$ for the deterministic source transition and $G:B\to\mathrm{Option}(B)$ for the target transition. Here $A$ and $B$ describe entire configurations, not merely their visible outputs. The result $\none$ means no successor. It is not an instruction to wait or restart.
+
+Define $\Run_F(n,a)$ as the result of $n$ successive steps from $a$. Zero steps return $a$. If any step has no successor, the run has no result. The source model can expose a separate explicit done state before giving no successor. This gives the composition law
+\[
+\Run_F(n+m,a)=\Run_F(n,a)\mathbin{\text{ >>= }}\Run_F(m,\cdot).
+\]
+The bind operator means that if the prefix succeeds we execute the suffix; otherwise we retain the failure. Induction on $n$ proves the law.
+
+\sub{First exit, not just some exit}
+Let $\ready(b)$ recognize a completed instruction boundary. Write
+\[
+ b\xRightarrow[G]{k}b'
+\]
+when (i) $k>0$, (ii) the exact $k$-step primitive run ends at $b'$, (iii) $b'$ is ready, and (iv) no strictly intermediate positive step is ready.
+\begin{center}
+\begin{tabular}{ccccc}
+\nodebox{$b$}&$\longrightarrow\ \circ$&$\longrightarrow\ \circ$&$\longrightarrow$&\nodebox{$b'$}\\
+ready&&internal visits&&ready
+\end{tabular}
+\end{center}
+A call may start ready; first exit means its next positive ready boundary. If two alleged first exits had lengths $k<\ell$, the first would be an earlier ready state inside the second, a contradiction. Equal lengths have equal endpoints by determinism.
+
+\boxnote{Why the distinction matters}{A route may cross a junction, expose an intermediate bit, or temporarily return to the same square. These are not necessarily finished instructions. The checkpoint predicate must be justified by the actual primitive trace, not by a counter updated by a reference interpreter.}
+\src{\code{Common.run\_append}, \code{Common.FirstExit}, \code{Common.FirstExit.unique}.}
+
+\heading{04 / THE ABSTRACT THEOREM}{A reusable proof of correctness}
+Introduce a relation $\R(a,b)$ saying that concrete configuration $b$ represents source configuration $a$. It can require all auxiliary switches to be restored, not just the visible tape.
+
+Suppose we prove four facts for a particular machine:
+\begin{enumerate}
+\item \textbf{Representation.} Related concrete configurations are ready.
+\item \textbf{Local simulation.} For every $F(a)=\mathrm{some}(a')$ and every related $b$, there is a positive first-exit traversal $b\xRightarrow[G]{k}b'$ with $k\le K$ and $\R(a',b')$.
+\item \textbf{Stop discipline.} If $\R(a,b)$ and $F(a)=\none$, then $G(b)=\none$.
+\item \textbf{Observation.} Source observation $o_A:A\to\mathrm{Option}(O)$ and target readout $o_B:B\to\mathrm{Option}(O)$ agree at related states. Every nonempty target readout is ready.
+\end{enumerate}
+These are obligations, not definitions that make a circuit correct by fiat. The target transition is already fixed by primitive semantics.
+
+\boxnote{Theorem: forward simulation}{For related initial configurations and a successful $n$-step source run to $a_f$, there is a target run of length $m$, with $n\le m\le Kn$, ending at $b_f$ such that $\R(a_f,b_f)$.}
+\textbf{Proof.} For zero steps take the empty run and given relation. For the induction step, use Obligation 2 on the first source step $a\to a_1$. It gives a first exit of length $k$ and a related state $b_1$. The induction hypothesis applies to the remaining $n$ steps from this state. If its target length is $m$, concatenate the paths using the run composition law. The bounds give
+\[
+ n+1\le k+m\le K(n+1).
+\]
+Its final relation is supplied by induction. $\square$
+\begin{center}
+\begin{tabular}{ccccc}
+$a_0$ &$\longrightarrow$&$a_1$&$\longrightarrow$&$a_2$\\
+$\R\downarrow$&&$\R\downarrow$&&$\R\downarrow$\\
+$b_0$ &$\xRightarrow{k_1}$&$b_1$&$\xRightarrow{k_2}$&$b_2$
+\end{tabular}
+\end{center}
+The induction does not depend on whether the moving token is a marble or train. That is the abstraction.
+\src{\code{Common.Simulation}, \code{Common.Simulation.simulate}.}
+
+\heading{05 / THE OTHER DIRECTION}{No counterfeit halt}
+A forward proof alone is insufficient: a machine that can also produce incorrect terminal outputs is not a faithful implementation.
+
+\boxnote{Theorem: reflection and observation}{Under the four obligations, every reachable ready state is related to a reachable source configuration. The sets of reachable nonempty observations are identical. A genuine halt with output $o$ occurs on the target if and only if it occurs on the source, when the observation distinguishes true halt from other outcomes.}
+\textbf{Proof.} Take a target path of length $m$ from a related checkpoint to a ready state $b_f$. Use strong induction on $m$. The empty path has the initial relation.
+
+If the source is stopped, Obligation 3 excludes every positive path. Otherwise its next step forces a first-exit path of length $k>0$ by Obligation 2. Determinism makes the given path and the first-exit path agree wherever both are defined.
+
+If $m<k$, the given endpoint would be an internal ready state of the first-exit path, impossible. Hence $m\ge k$. Cancel the common first $k$ visits and apply induction to the $m-k$ remaining visits, beginning at a related state. That proves ready-state reflection.
+
+Forward simulation and observation agreement prove one inclusion of observable results. Conversely, a nonempty target observation is ready by Obligation 4. Reflection supplies a source checkpoint, and agreement gives the same observation. $\square$
+\begin{center}
+\begin{tabular}{ccccc}
+\nodebox{$b$}&$\xRightarrow{k}$&\nodebox{$b_1$}&$\xRightarrow{m-k}$&\nodebox{$b_f$}\\
+&forced prefix&&remainder&
+\end{tabular}
+\end{center}
+An exhausted marble supply, a broken rail and a true halt can each stop a real system. A useful observation algebra distinguishes them.
+
+\sub{The proof in Lean}
+The record \code{Observable.Refinement} packages these obligations. Its theorem \code{observation\_iff} proves the exact equivalence. Reflection inducts on the target length, not a count inferred from a reference interpreter.
+\src{\code{Observable.reflect\_ready}, \code{Observable.observation\_iff}.}
+
+\heading{06 / SPACE AND ENERGY}{Why more memory belongs in the theorem}
+A simulation on a fixed board does not prove universality. A finite board with fixed bits and one token has finitely many discrete configurations. It cannot hold arbitrary unbounded memory.
+
+Let $\operatorname{need}(a)$ be a natural-number extent sufficient for a source configuration $a$. Let $B_r$ describe concrete states on a board of size parameter $r$. For each $r$, prove correct input loading and the local first-exit property whenever both source endpoints fit.
+\boxnote{Theorem: every finite prefix fits}{If $a_0\to\cdots\to a_n$ is a finite source run, some $r_0$ exists such that every board with $r\ge r_0$ can implement this prefix from ordinary input initialization.}
+\textbf{Proof.} Choose $r_0=\max_{0\le i\le n}\operatorname{need}(a_i)$. The maximum exists because the prefix is finite. For each larger $r$, initialization is correct by the family hypothesis. Apply the local theorem successively, since all endpoints fit, and concatenate. $\square$
+
+The loader does not need to know the future maximum. Start with enough input space, and restart on a larger board if the run reaches overflow. A halting program eventually fits on some finite board. A nonhalting computation need not fit any one board.
+\begin{center}
+\setlength{\unitlength}{1mm}
+\begin{picture}(140,32)
+\put(10,22){\line(1,0){117}}
+\multiput(10,20)(13,0){10}{\line(0,1){4}}
+\put(48,22){\color{pine}\rule{52mm}{2pt}}
+\put(38,28){\small input and visited addresses}
+\put(9,8){\color{slate}\rule{118mm}{2pt}}
+\put(31,0){\small larger board with unused blank cells}
+\end{picture}
+\end{center}
+UMC uses signed coordinates: radius $r$ gives addresses $[-r,r]$. The extent covers input support as well as visited addresses. New cells start in the complete ready blank state, including auxiliary bits. \code{MemoryFamily.Widening} proves a stronger optional claim: surviving primitive steps are preserved literally by embedding. An overflow itself may change on the enlarged board.
+
+Logical recurrence differs from mechanical replenishment. UMC proposes returning height by a powered elevator; Turing Tumble uses an elevated supply of marbles. The proof counts primitive visits, not seconds or joules.
+\src{\code{MemoryFamily.finite\_extent}, \code{every\_finite\_prefix}, \code{literal\_extension}.}
+
+\heading{07 / THE DIRECT COMPILER}{The marble forgets its caller}
+Begin with the smaller UMC construction, where the source program determines the wiring. Each square holds one data bit and caller markers. Its address represents the head; its entrance represents the control state.
+
+Suppose several callers need to read the same central switch. Their paths merge at its entrance. When the marble leaves, its branch reports the old bit but no longer says which caller asked.
+\begin{center}
+\begin{tabular}{rccc}
+caller 0 & $\searrow$ &&$\nearrow$ old 0\\
+caller 1 & $\rightarrow$&\nodebox{shared data $S$}&$\rightarrow$ old 1\\
+caller 2 & $\nearrow$&&
+\end{tabular}
+\end{center}
+\sub{Leave a mark before the merge}
+Set the caller marker $F_i$. Visit the central data switch. On the return lane, scan the markers in order, finding and clearing the one set marker. Preserve the old-bit lane throughout. Exactly one marker is set, so the search terminates.
+\begin{center}
+\nodebox{set $F_2$}$\longrightarrow$\nodebox{read + flip bit}$\longrightarrow$ old bit $b$\\[4mm]
+$\downarrow$ scan lane $b$\\[2mm]
+\nodebox{$F_0=0$}$\longrightarrow$\nodebox{$F_1=0$}$\longrightarrow$\nodebox{$F_2=1$}$\longrightarrow$ $(2,b)$
+\end{center}
+Each marker is ten actual S/L sites: two logical copies of the marker, each with four auxiliary sites. A set request blindly flips both copies. A miss undoes its own read flip; a hit clears the other copy. The native five first-exit cases are set (18 visits), miss on either lane (10), and hit on either lane (6). Both copies and all auxiliaries return to ready. Thus
+\[
+ \text{call }i:\quad18+1+10i+6=25+10i.
+\]
+The marker supplies the missing caller identity even if the same caller calls twice in succession. A component that merely alternates its exits cannot substitute.
+
+\sub{The marker is a circuit, not a magic instruction}
+Here is the native ten-site wiring, in site order. Each triple is the destination of $(S_0,S_1,L')$. Set enters port 1; query lanes enter ports 0 and 2. Exit ports 3332--3336 mean send, miss 0, miss 1, hit 0, hit 1.
+{\small
+\[
+\begin{array}{ccccc}
+(9,13,7)&(17,5,15)&(3336,5,6)&(11,1,4)&(3333,9,10)\\
+(3,1,8)&(3335,13,14)&(19,3,12)&(3334,17,18)&(3332,3,16)
+\end{array}
+\]
+}
+This wiring is evaluated by the same local rule as every other site. The five checked paths derive the marker contract.
+\src{\code{Flag.lean}, \code{Dispatch.lean}, \code{Direct.call\_exact}.}
+
+\heading{08 / THE DIRECT COMPILER}{Read once or read twice}
+The data switch changes the tape bit even if the source instruction wishes to preserve it. Instead of inventing a nondestructive primitive, the direct compiler uses the same switch again.
+
+Allocate two callers $2q$ and $2q+1$ per state. The even caller performs the first read, the odd one corrects the bit if the first flip was not the desired write. The program determines the fixed return wires.
+\begin{center}
+\begin{tabular}{cccc}
+\toprule Old $b$ & Desired $w$ & After first read & Route\\\midrule
+0&1&1&exit directly\\
+1&0&0&exit directly\\
+0&0&1&second read, restore 0\\
+1&1&0&second read, restore 1\\\bottomrule
+\end{tabular}
+\end{center}
+A halt also needs restoration because the source halt preserves the scanned bit. The second read reports $1-b$, enough to recover the original instruction by static wiring.
+\[
+C(q,b)=
+\begin{cases}
+25+20q,&w\ne b,\\
+60+40q,&w=b.
+\end{cases}
+\]
+The first case uses caller $2q$; the second adds the $2q+1$ call. Each square contains $2n$ ten-site markers and one data site, hence $20n+1$ switches (not transport, supports or terminals). A completed instruction restores the marker array, writes the requested bit, preserves unrelated cells, and enters the next square in the new state or reaches the labeled halt sink.
+
+The odd correction caller remains in the same square. It must not count as a ready checkpoint. \code{DirectObservable.lean} proves first-exit correctness by cutting the actual return wiring, proving locality of these paths, and reconnecting the original wires. A read-only annotation marks crossing tape squares or entering terminals; erasing it recovers original primitive paths.
+
+\boxnote{Two different universality claims}{Direct compilation constructs a new graph for each program. The stronger stored-program theorem fixes the graph before choosing any program, then changes only the program and input inscription. We now turn to that construction.}
+\src{\code{Design.instruction\_exact}, \code{Direct.universal}, \code{DirectObservable.refinement}, \linebreak \code{original\_universality}.}
+
+\heading{09 / THE FIXED INTERPRETER}{Seven states and four symbols}
+The fixed UMC cell implements Minsky's seven-state, four-symbol table. Its wiring does not change with the program. The symbol is stored in two logical bits:
+\[
+\begin{array}{c|cccc}
+\text{symbol}&0&y&1&A\\\hline
+\text{bits}&00&01&10&11
+\end{array}
+\]
+The zero symbol is blank. The marble at the inlet for $q_i$ represents the head in state $q_i$. Seven high-bit readers distinguish $q_i$; fourteen low-bit readers distinguish the pair $(q_i,h)$.
+\begin{center}
+\nodebox{inlet $q_i$}$\longrightarrow$\nodebox{read high $h$}$\longrightarrow$\nodebox{read low $l$}\\[3mm]
+$\downarrow$ one of 28 fixed paths\\[2mm]
+\nodebox{write changed bits}$\longrightarrow$\nodebox{neighbor or halt}
+\end{center}
+\sub{Sharing bits without losing the caller}
+Two equal toggle sites $U,V$ can serve two callers. For caller A first flip $V$ blindly, then branch on $U$; for B reverse their roles. The branching site retains the old bit; both finish equal and the caller is preserved by its own exit.
+
+A two-site edge duplicator supplies two separate ways of traversing a common path once, with its pair starting and ending at 1. To see the duplicator, let $P$ be a common path, and $C,D$ be the two readers of an equal pair initially at 1. Wire
+\[
+ P\to C,\quad C_1\to D,\quad D_1\to P,\quad
+ D_0\to\text{first return},\quad C_0\to\text{second return}.
+\]
+Entering $P$ gives $P,C_1,D_0$; entering $D$ gives $D_1,P,C_0$. Both use $P$ once and restore the pair. Repeated duplication makes a switch with $m$ blind lines from $2m$ sites. To provide $n$ readers, use $n$ equal copies. Each reader blindly flips all other copies before branching on its own copy. Independent return routes flip every copy back. A write-flip visits each group once instead of restoring it.
+
+Each group needs $n-1$ lines for other readers, $2n$ for return restoration, and $k$ for distinct write routes: $m=3n-1+k$. For the high bank $n=7,k=3,m=23$, the cost is $322$ sites. For the low bank $n=14,k=7,m=48$, it is $1344$. The cell has $1666$ sites. Crucially the local proof checks the literal generated wiring, including every auxiliary state, rather than trusting only this design argument.
+\src{Native paper Sections 1--3; \code{cellContract}, \code{minsky\_cell\_frame}.}
+
+\heading{10 / THE LOCAL CERTIFICATE}{One of the twenty-eight cases}
+An entry such as $0L1$ means write symbol $0$, move left and enter $q_1$. The halt preserves the scanned symbol. Here is the complete fixed reference table.
+\begin{center}
+\begin{tabular}{ccrrrr}
+\toprule State & Inlet & $0$ & $y$ & $1$ & $A$\\\midrule
+$q_1$&137&$0L1$&$0L1$&$1L2$&$1L1$\\
+$q_2$&45&$yR2$&\textcolor{pine}{$0L1$}&$AR2$&$yR6$\\
+$q_3$&5&$\halt$&$yL3$&$AL3$&$1L4$\\
+$q_4$&49&$yR5$&$yL4$&$1L7$&$1L4$\\
+$q_5$&25&$yL3$&$yR5$&$AR5$&$1R5$\\
+$q_6$&53&$AL3$&$yR6$&$AR6$&$1R6$\\
+$q_7$&13&$yR6$&$0R7$&$1R7$&$0R2$\\\bottomrule
+\end{tabular}
+\end{center}
+The ready bank for $y$ has its high copies zero, low copies one, and all auxiliary sites one. For $(q_2,y)$ the high and low reads identify the row and column. The fixed return path flips the low bit. The actual serialized graph finishes after 1252 visits at connector 3332 ($L_1$), leaving the complete ready bank for 0.
+\begin{center}
+\nodebox{$y=01$ at $q_2$}\quad$\xRightarrow{1252}$\quad\nodebox{$0=00$ at $L_1$}
+\end{center}
+Start with each of the 28 complete starting banks and inlets. Execute the primitive rule until its first exit (port at least 3332). Check the final port, every bit and finite visit count. Failure to exit within 1500 visits rejects the case. Lean checks all 28 computations and connects the Boolean checks to equality. The enumeration exhausts the input domain.
+
+A native negative control skips one restoration visit, leaving site 1658 wrong. The faulty path agrees with the intact path in six visible source configurations, but on the seventh call the damaged cell loops forever: after 1170 visits the entire internal state repeats every 52 visits. This is why the invariant must include complete auxiliary state, not just visible symbols.
+\src{\code{cellContract}; \code{UMCFault.never\_exits}; native paper Sections 3--4.}
+
+\heading{11 / THE INSTANTIATION}{One cell becomes a line}
+Place a copy of the cell at every integer address. Connect exits $L_j$ and $R_j$ to inlet $q_j$ of the adjacent cell. Its ten exit connectors are
+\[
+ L_1,L_2,L_3,L_4,L_7,\quad R_2,R_5,R_6,R_7,\quad\halt.
+\]
+For a finite interval, redirect outward wires to distinct left/right overflow sinks. No sink has a successor.
+\begin{center}
+\begin{tabular}{ccc}
+\nodebox{cell $i-1$}&\nodebox{cell $i$}&\nodebox{cell $i+1$}\\
+$q_1$ $\longleftarrow$&$q_2$ on $y$&\\
+&\small 1252 visits, write 0&
+\end{tabular}
+\end{center}
+Let $E(c)$ encode a source configuration with the marble at the inlet for $q$ of square $h$ and every cell in the ready bank for its corresponding tape symbol. For the fixed line, $\R(c,b)$ is simply $b=E(c)$.
+
+\sub{Discharging the abstract obligations}
+\begin{enumerate}
+\item The native location and complete initialized store define $E(c)$.
+\item The 28 verified cell cases give bounded paths confined to their cell until the final outward exit. Only that bank can change. The last wire supplies the next head and control state. \code{within\_first\_exit} proves that internal visits are not ready.
+\item An actual terminal sink has no successor. The abstract source makes an explicit last transaction into its done state.
+\item Terminal readout is the native terminal label and the two designated observed bits per bank (sites 0 and 322). These decode the ready bank. The target does not copy an answer from the source.
+\end{enumerate}
+The record \code{UniversalLine.refinement} proves all four obligations with $K=1500$. Its exact observation theorem is an application of the abstract theorem, not a new assumed simulator. The observation annotation does not steer execution; it erases to the original primitive path.
+The finite version distinguishes both overflows, and \code{RadiusFamily} constructs the memory family and its literal embedding of surviving transitions. Together these facts prove that the actual graph faithfully implements the fixed table.
+\src{\code{UMCObservable.UniversalLine.refinement}, \linebreak \code{FiniteLine.refinement}, \code{RadiusFamily.family}.}
+
+\heading{12 / THE LOADER}{How a program enters the same line}
+A fixed table is useful only if it can interpret arbitrary programs encoded on its tape. UMC proves a constructive chain:
+\begin{center}
+\begin{tabular}{c}
+\nodebox{arbitrary binary program + input}\\
+$\downarrow$ \small encode and compile\\
+\nodebox{deletion-two tag rules + a word}\\
+$\downarrow$ \small load rule book and data\\
+\nodebox{fixed seven-state Minsky table}\\
+$\downarrow$ \small ready banks + inlet $q_7$\\
+\nodebox{fixed UMC line}
+\end{tabular}
+\end{center}
+A tag system with production map $\rho$ reads the first letter of a word $abv$, deletes its first two letters, and appends $\rho(a)$:
+\[
+abv\longmapsto v\rho(a).
+\]
+A special first letter $Z$ denotes termination. The finite rule map is computed from the source program.
+
+\sub{How word deletion simulates tape motion}
+Represent the two halves of the binary tape by integers $m$ (left) and $r$ (right), nearest bit first. Keep the state $q$ and scanned bit $\sigma$ in letter indices. Writing $w$ and moving right becomes
+\[
+ (m,\sigma,r,q)\longmapsto
+ (2m+w,\ r\bmod 2,\ \lfloor r/2\rfloor,\ q').
+\]
+For example, with $m=1$ and $r=3$, writing 0 and moving right makes the left value 2, scanned bit 1, and right value 1. Left motion exchanges the two halves. These operations are doubling, parity and halving. The Cocke--Minsky compilation implements them by copying unary blocks and exploiting alignment under pair deletion.
+
+Every rule is derived from the finite syntax of the given table, not from its future execution. This is why the loader is not secretly computing the answer.
+\src{\code{BinaryTape.lean}, \code{Binary.lean}, \code{Cocke.macro\_step}; Cocke and Minsky (1964).}
+
+\heading{13 / THE TAG REDUCTION}{Reading a bit by deleting pairs}
+Here is the core arithmetic behind the tag compiler. Suppress the common state and scanned-bit index on operation letters. Represent the halves by
+\[
+ Ap(ap)^m\; Bp(bp)^r .
+\]
+The padding letter is $p$. For a right move after writing $w$, a pass doubles the left tally and adds $w$: each $a$ emits two $cp$ pairs, and $A$ emits $Cp$ plus $w$ such pairs. The other block produces $Ss^r$. A further pass over the doubled part produces
+\[
+ Ss^rD_1D_0(d_1d_0)^{2m+w}.
+\]
+Every deletion consumes two letters but chooses its rule using the first. Thus the parity of $r$ determines which letter survives as a rule selector.
+\begin{center}
+\begin{tabular}{cccc}
+\toprule $r$ & first pair & next pair & next selected letter\\\midrule
+2&$(S\,s)$&$(s\,D_1)$&$D_0$\\
+3&$(S\,s)$&$(s\,s)$&$D_1$\\\bottomrule
+\end{tabular}
+\end{center}
+The alignment selects $e=r\bmod2$ and counts exactly $j=\lfloor r/2\rfloor$ copies of the surviving $s$ production. The selected $D_e,d_e$ rules rebuild the left block with count $2m+w$. The selected $T_e,t_e$ rules rebuild the right count $j$. For even parity a spare padding letter repairs the shifted boundary, including the case $r=0$. The new common index is $(q',e)$.
+
+For left motion the compiler first rotates the left block to the back, applies the same arithmetic with sides exchanged, then rotates the rebuilt blocks back. Rotation completes even if the new index requests halt.
+
+At source halt the compiled rules emit
+\[
+ ZZ\,H_{q,\sigma}H_{q,\sigma} L^{2m} M^2 R^{2r}.
+\]
+The header $H$ names the state and scanned bit; $M$ distinguishes the halves, including zero counts. Each payload letter is duplicated, preparing an output-preserving final pass. The native proof checks the complete indexed production definitions, nonempty live rules, all parity/padding cases and positive macro-steps. The argument is about that concrete compiler, not arbitrary unverified tag programs.
+\src{\code{Cocke.macro\_step}; \code{Binary.lean}; native paper Section 9.}
+
+\heading{14 / THE RULE BOOK}{How the fixed table interprets a new rule}
+The Minsky table interprets the tag rules from a book to the left of the data. Its own symbols $0,y,1,A$ are different from the tag alphabet.
+
+For each tag letter $a$, let $c(a)$ be one plus the sum of preceding production lengths in an enumeration, counting the stop production as three slots. Encode $a$ as
+\[
+ I(a)=Ay^{c(a)}.
+\]
+Let $I(w)$ mean concatenated letter encodings. For an ordinary production let $E(a)=I(\rho(a))$; $E(Z)=AAA$. For $E(a)=Au$, the book entry stores $11F(u)$, where $F$ reads $u$ backwards, replacing $y$ by 0 and $A$ by 01. Entries are concatenated in reverse enumeration order, followed by a closing 11.
+\begin{center}
+\nodebox{book of rules}\quad\nodebox{blank gap}\quad\nodebox{$I(a)I(b)I(v)$}
+\end{center}
+The first letter's tally counts punctuation slots from the right end of the book. Each round trip erases one tally and moves the selected punctuation marker. Temporary marks remember the region to restore. $q_1$ restores marked book symbols, $q_2$ marks the next portion, $q_6$ crosses the data and appends a separator. Returning scans restore the data; the $q_4,q_5,q_6,q_7$ routes read and copy the selected fragment, restoring the book and clearing the consumed input.
+
+The native theorem proves an exact positive table path, for an arbitrary word tail:
+\[
+ \mathcal B\,0^g\,\triangleright I(a)I(b)I(v)
+ \ \longrightarrow^{+}\
+ \mathcal B\,0^{g+2+c(a)+c(b)}\,
+ \triangleright I(v)E(a).
+\]
+The triangle is the head at a $q_7$ word boundary. For $a\ne Z$, the right side implements precisely $v\rho(a)$. For $a=Z$ it introduces the special delimiter used by the final protocol.
+
+The proof constructs those paths using the fixed table's read, select, copy and restore transitions, with inductive word invariants. It does not extend Minsky's machine with a dictionary lookup. The marble graph has already been shown to implement each move of precisely this table.
+\src{\code{Book.locate}, \code{Interpret.pair\_path}, \code{Interpret.ordinary}, \code{Sound.Path.sound}.}
+
+\heading{15 / THE ANSWER}{A halt must preserve the result}
+The seven-state machine does extra work after the tag computation stops. A proof that a machine stops must also show what it leaves behind.
+
+Let $\Delta(v)$ duplicate every letter of $v$. Each payload letter $x$ is stable, with rule $\rho(x)=xx$. Deleting its leading pair and appending $xx$ rotates the pair without losing data.
+After processing the stop pair $ZZ$, the encoded sequence is
+\[
+ I(\Delta(v))\,AAA.
+\]
+The interpreter rotates each stable pair until the delimiter arrives at the front. For $v=ut$, its invariant is
+\[
+ I(\Delta(t))\,AAA\,I(\Delta(u)).
+\]
+It holds initially for empty $u$, and transferring the first pair of $t$ to the end proves the next split.
+\begin{center}
+\begin{tabular}{c}
+\nodebox{$HH$ $LL$ $MM$}\quad\textcolor{clay}{$AAA$}\\
+$\downarrow$\\
+\nodebox{$LL$ $MM$}\quad\textcolor{clay}{$AAA$}\quad\nodebox{$HH$}\\
+$\downarrow$\\
+\textcolor{clay}{$AAA$}\quad\nodebox{$HH$ $LL$ $MM$}
+\end{tabular}
+\end{center}
+Each pair in the diagram denotes its complete encoded four-symbol string.
+
+At the delimiter a final sweep replaces $AAw0$ by $0ywA$, for $w\in\{y,A\}^*$. The forward scan temporarily marks $A$ as 1; the return restores every mark and halts on the initial zero. It takes $2|w|+4$ ordinary moves, leaving the outside unchanged. With the terminal protocol this leaves a framed copy of $I(\Delta(v))$.
+
+A fixed decoder checks the frame and paired letters, reads the header, counts left/right blocks, and returns $(q,\sigma,m,r)$. Repeated division by two recovers every binary square relative to the final head. Absolute tape translation is deliberately discarded by the fixed interpreter (the direct compiler keeps it). The canonical decoding theorem identifies the full answer, not just a halt.
+\src{\code{Finish.drain}, \code{Finish.finish}, \code{Seven.canonical}, \code{Seven.finite\_universal}.}
+
+\heading{16 / THE MAIN THEOREM}{Universality by composition}
+Fix the switch graph and uniform blank-memory extension rule before choosing a program. Let $P$ be any deterministic binary Turing program, $x$ a finite-support input configuration, and $e(P,x)$ the inscription produced by the tag compiler and rule-book encoder. Start at cell 0, inlet 13 ($q_7$).
+
+\boxnote{Theorem: the fixed UMC line}{The ideal line halts from $e(P,x)$ exactly when $P$ halts from $x$. Its observed terminal tape admits the fixed decoder's answer matching the source state, scanned bit and tape relative to the head. Every halting run succeeds on all sufficiently large finite intervals; any successful finite interval returns that answer. Nonhalting is equivalent to primitive paths of every finite length on the ideal infinite line.}
+
+\textbf{Proof.} The binary tape encoding and tag compiler establish positive macro-steps and the paired terminal payload. The rule-book interpreter realizes each macro through positive table paths, and its terminal protocol preserves the output. Conversely determinism forces the next positive table path whenever the encoded source is not halted. Any putative table halt must include this entire path, so cancel it and induct on the remaining length. The native decoder theorem proves exact output on actual terminal tapes.
+
+The fixed table is simulated by the verified 28 cell contracts. Apply Sections 4--5 to the actual primitive line: its source is the Minsky table, not the original arbitrary program. The native compilation theorem relates those two source levels. Composition of the equivalences gives the arbitrary-program halt and output theorem. Section 6 and the native widening law supply finite memory correctness: a successful finite board reflects a genuine line halt, and enough memory preserves every finite prefix and correct initialization.
+
+For divergence, an arbitrarily long source prefix forces arbitrarily many primitive visits. A genuine target halt at length $K$ precludes a path of length $K+1$ by stop discipline and determinism. This establishes both directions. $\square$
+
+\sub{The checked statement}
+The native theorem \code{Seven.universal} in \code{Full.lean} includes raw termination, fixed initial port, output equivalence and divergence. \code{Seven.finite\_universal} supplies the finite-board result. The common abstraction is not a replacement for those source compiler proofs; \code{UniversalLine.arbitrary\_program} bridges their concrete output to the common observation interface.
+\src{\code{Full.lean}; \code{UMCObservable.UniversalLine.arbitrary\_program}, \code{memory\_extension}.}
+
+\heading{17 / AN ACTUAL EXAMPLE}{Change the inscription, not the machine}
+Return to the two programs of Section 1: one writes 0 next to the original head, the other writes 1. Both return to the original head and halt. The native development gives exact direct-compiler costs:
+\begin{center}
+\begin{tabular}{lrr}
+\toprule&write $b=0$&write $b=1$\\\midrule
+Direct switch sites per square &41&41\\
+first write &25&25\\
+second write &100&45\\
+halt test &100&100\\
+total primitive visits &225&170\\\bottomrule
+\end{tabular}
+\end{center}
+These follow from the two-call formulas in Section 8 for two states. Direct compilation changes the return wires for different programs. The fixed interpreter begins at the same port 13 of cell zero, with different book inscriptions. Its books have 13,351 and 13,605 cells, with the same 60-symbol data word. The native theorem computes the distinct terminal payloads $\Delta(H_{1,1}M)$ and $\Delta(H_{1,1}MR)$. These huge compiled paths are established by simulation, not by claiming a collision replay.
+
+A separate finite ideal replay used a hand-written tag book for identity and NOT on the same 393-cell graph, comprising 654,738 switch sites. The four runs changed the program or input without rewiring and produced $0,1,1,0$ respectively. Those observations illustrate the distinction between a circuit and a stored program. The universal quantifier comes from the theorem, not these four examples.
+
+\boxnote{Exercise}{Could the direct compiler be called a stored-program UMC because all source programs can be compiled to its common vocabulary?}
+\textbf{Answer.} Not in the stronger sense of Section 16. The direct compiler fixes the vocabulary, but changes the destinations of return wires when the source table changes. The stored-program line fixes even those wires. Only the initial inscription changes. Both are legitimate universality constructions, with different quantifier order and costs.
+
+\boxnote{Exercise}{Suppose a local checker accepts every visible output symbol but fails to restore one auxiliary bit. Can we apply the induction theorem?}
+\textbf{Answer.} No. The returned state no longer satisfies the full representation relation. Even a correct first instruction need not enable the next one. Section 10 gives an actual counterexample.
+\src{\code{Direct.Writers.two\_writers}; native paper Sections 15--16.}
+
+\heading{18 / WHAT GENERALIZES}{The abstraction and its instances}
+The common scaffold is deliberately smaller than a mechanical computer. It specifies configurations, local transitions, a representation, a genuine observation boundary, first-exit traversal and memory extension. Its proof is induction and cancellation, not assuming Turing machine behavior.
+
+\small
+\begin{center}
+\begin{tabular}{p{35mm}p{49mm}p{62mm}}
+\toprule Obligation&UMC fixed line&Alternative realization\\\midrule
+retained data&ready bank of 1666 sites&Bickford's shared double-switch memory; Pitt's geared bits\\
+control&cell and state inlet&caller-return routes or released query/compute marbles\\
+next checkpoint&outward cell exit or terminal&completed source-specific protocol\\
+recurrence&fixed wires; physical height requires a drive&new marble release and supply in Turing Tumble\\
+space&signed interval, blank prepared cells&one-sided tape families\\\bottomrule
+\end{tabular}
+\end{center}
+\normalsize
+The native Bickford reconstruction and Pitt development instantiate common checkpoint and memory-family theorems while retaining their different resource assumptions. The common object makes the differences visible; it does not equate their mechanics.
+
+\sub{What is established}
+Ideal local switching, both native UMC compiler forms, genuine first-exit refinement, exact stored-program halt and output, extensible fixed-line storage, and literal surviving-path embedding are formal results. No collision simulation is needed for their mathematical validity.
+
+\sub{What remains to be built}
+A toy must implement the primitive's four-row contract with tolerances, contact dynamics and repeated operation. Transport, elevator, timing, power and the connected shared-memory circuit must then satisfy those same semantics. An escape, jam or shortage cannot count as success. The abstract proof specifies a contract for the physical project to fulfill, not a substitute for realizing it.
+
+\boxnote{The central insight}{The proof lifts a local, repeatable contract to an entire computation. The crucial work is not simply constructing Boolean operations. It is preserving enough state and control information that one independently correct traversal really enables the next, while ensuring an observed halt cannot be counterfeit.}
+
+\heading{19 / FORMAL READING MAP}{Follow the proof in Lean}
+\small
+\begin{tabular}{p{47mm}p{103mm}}
+\toprule Question & File and declaration\\\midrule
+Primitive composition & \code{prior-art/Common.lean}: \code{run\_append}, \code{FirstExit.unique}, \code{Simulation.simulate}\\
+No false outputs & \code{Observable.lean}: \code{reflect\_ready}, \code{observation\_iff}\\
+Extensible memory & \code{MemoryFamily.lean}: \code{every\_finite\_prefix}, \code{literal\_extension}\\
+Actual fixed line & \code{UMCObservable.lean}: \code{UniversalLine.refinement}, \code{FiniteLine.refinement}, \code{RadiusFamily.family}, \code{arbitrary\_program}\\
+Actual direct compiler & \code{DirectObservable.lean}: \code{instruction\_square}, \code{square\_first\_exit}, \code{refinement}, \code{original\_universality}\\
+Native fixed interpreter & \code{research/shared-toggle/universality/Full.lean}: \code{Seven.universal}, \code{Seven.finite\_universal}\\
+Native direct compiler & \code{Direct.lean}, \code{Design.lean}, \code{Footprint.lean}: \code{Direct.universal}, \code{instruction\_exact}, \code{footprint}\\\bottomrule
+\end{tabular}
+The cover snapshot has a clean Lean 4.24.0 integrated audit: 137 jobs, 169 locked files, 2157 declarations and 41 dependency checks. From \code{prior-art/}, run \code{python3 verify\_integrity.py}. The pinned native verifier is \code{research/shared-toggle/universality/verify.py}. These audits do not qualify physical claims.
+
+\sub{References and further reading}
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item UMC, \href{https://github.com/pauloabelha/umc/tree/56ce4a67b2a8143b48c8cdad3b105e5c6da17c09/research/shared-toggle/universality}{One Marble, Two Proofs}, native manuscript and Lean development. Sections 1--14 give the full component and compiler proofs condensed here.
+\item M. L. Minsky, \emph{Computation: Finite and Infinite Machines}, 1967, Section 14.8.1, Table 14.8-1.
+\item J. Cocke and M. Minsky, \href{https://research.ibm.com/publications/universality-of-tag-systems-with-p-2}{Universality of Tag Systems with P=2}, JACM 11(1), 1964.
+\item L. Pitt, \href{https://doi.org/10.1016/j.tcs.2023.113734}{Turing Tumble is Turing-Complete}, TCS 948, 2023.
+\item H. Ani et al., \href{https://erikdemaine.org/papers/GadgetsIO_TCS/}{Trains, Games, and Complexity}, TCS 969, 2023.
+\item Neil Bickford, \emph{Marble Runs and Turing Machines}, 2014; see the source notes and reconstruction boundaries in \code{prior-art/BICKFORD.md}.
+\end{itemize}
+\normalsize
+\end{document}

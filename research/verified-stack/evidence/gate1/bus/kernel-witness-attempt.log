@@ -1,0 +1,8 @@
+Lean 4.24.0 warningAsError direct kernel replay of full 512-site state,
+35 chunks of 24 events (plus split at program milestones).
+BusWitnessData.lean built successfully (11 MB .olean).
+BusWitnessPhase1.lean process killed, exit137:
+real 1m34.708s, user 1m22.080s, sys 0m11.462s.
+No specialized kernel reduction of the external witness is claimed.
+The soundness theorem and executable Lean validation are separate.
+The trial generator emit-bus-witness.mjs preserves the reproducible failed approach.

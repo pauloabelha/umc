@@ -1,0 +1,18 @@
+Accepted 165760 sites, 497280 wires, 128 entry cursors
+Accepted first positive checkpoint at 5099 from 2547: 168 actual leaf crossings, exact entire final retained state
+
+real	0m4.014s
+user	0m3.670s
+sys	0m0.335s
+certificates/reject-old.json
+Rejected instruction receipt
+Accepted 165760 sites, 497280 wires, 128 entry cursors
+exit code 1
+certificates/reject-state.json
+Rejected instruction receipt
+Accepted 165760 sites, 497280 wires, 128 entry cursors
+exit code 1
+certificates/reject-skipped.json
+Rejected instruction receipt
+Accepted 165760 sites, 497280 wires, 128 entry cursors
+exit code 1

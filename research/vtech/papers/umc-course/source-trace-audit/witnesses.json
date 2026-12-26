@@ -1,0 +1,6749 @@
+{
+  "scope": "bounded dynamic source-to-Marbly witnesses, shared parser, no general compiler theorem",
+  "totals": {
+    "cases": 70,
+    "events": 256,
+    "guards": 82,
+    "mutations": 104,
+    "halts": 70,
+    "instructions": 399,
+    "ambiguous": 0,
+    "stuttering": 0,
+    "umcCrossings": 55654
+  },
+  "rows": [
+    {
+      "id": "bit",
+      "cases": 2,
+      "events": 4,
+      "guards": 0,
+      "mutations": 2,
+      "halts": 2,
+      "instructions": 4,
+      "ambiguous": 0,
+      "stuttering": 0,
+      "umcCrossings": 220
+    },
+    {
+      "id": "loop",
+      "cases": 4,
+      "events": 26,
+      "guards": 10,
+      "mutations": 12,
+      "halts": 4,
+      "instructions": 42,
+      "ambiguous": 0,
+      "stuttering": 0,
+      "umcCrossings": 6284
+    },
+    {
+      "id": "not",
+      "cases": 2,
+      "events": 5,
+      "guards": 2,
+      "mutations": 1,
+      "halts": 2,
+      "instructions": 5,
+      "ambiguous": 0,
+      "stuttering": 0,
+      "umcCrossings": 386
+    },
+    {
+      "id": "and",
+      "cases": 4,
+      "events": 9,
+      "guards": 4,
+      "mutations": 1,
+      "halts": 4,
+      "instructions": 11,
+      "ambiguous": 0,
+      "stuttering": 0,
+      "umcCrossings": 938
+    },
+    {
+      "id": "or",
+      "cases": 4,
+      "events": 11,
+      "guards": 4,
+      "mutations": 3,
+      "halts": 4,
+      "instructions": 13,
+      "ambiguous": 0,
+      "stuttering": 0,
+      "umcCrossings": 1222
+    },
+    {
+      "id": "nand",
+      "cases": 4,
+      "events": 11,
+      "guards": 4,
+      "mutations": 3,
+      "halts": 4,
+      "instructions": 13,
+      "ambiguous": 0,
+      "stuttering": 0,
+      "umcCrossings": 1198
+    },
+    {
+      "id": "if",
+      "cases": 2,
+      "events": 6,
+      "guards": 2,
+      "mutations": 2,
+      "halts": 2,
+      "instructions": 6,
+      "ambiguous": 0,
+      "stuttering": 0,
+      "umcCrossings": 540
+    },
+    {
+      "id": "adder",
+      "cases": 16,
+      "events": 104,
+      "guards": 40,
+      "mutations": 48,
+      "halts": 16,
+      "instructions": 186,
+      "ambiguous": 0,
+      "stuttering": 0,
+      "umcCrossings": 30548
+    },
+    {
+      "id": "inc",
+      "cases": 16,
+      "events": 32,
+      "guards": 0,
+      "mutations": 16,
+      "halts": 16,
+      "instructions": 46,
+      "ambiguous": 0,
+      "stuttering": 0,
+      "umcCrossings": 4228
+    },
+    {
+      "id": "decjz",
+      "cases": 16,
+      "events": 48,
+      "guards": 16,
+      "mutations": 16,
+      "halts": 16,
+      "instructions": 73,
+      "ambiguous": 0,
+      "stuttering": 0,
+      "umcCrossings": 10090
+    }
+  ],
+  "defects": [
+    "erase all source origins",
+    "false source branch receipt",
+    "unrelated frame bit injected",
+    "wrong target PC",
+    "wrong dynamic statement span",
+    "extra step after halt",
+    "executable double frame flip with unchanged final output",
+    "executable swapped branch with unchanged final output"
+  ],
+  "probes": [
+    {
+      "label": "constant guard stutters",
+      "accepted": true,
+      "events": [
+        {
+          "kind": "guard",
+          "span": {
+            "start": 9,
+            "end": 24
+          },
+          "condition": {
+            "tag": "number",
+            "value": 1
+          },
+          "decision": true,
+          "before": 1,
+          "after": 1,
+          "range": [
+            0,
+            0
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "flip",
+          "name": "a",
+          "mask": 1,
+          "span": {
+            "start": 15,
+            "end": 23
+          },
+          "before": 1,
+          "after": 0,
+          "range": [
+            0,
+            1
+          ]
+        },
+        {
+          "kind": "halt",
+          "span": {
+            "start": 25,
+            "end": 32
+          },
+          "before": 0,
+          "after": 0,
+          "range": [
+            1,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "label": "no-op assignment reads without writes",
+      "accepted": true,
+      "events": [
+        {
+          "kind": "mutation",
+          "tag": "assign",
+          "name": "a",
+          "mask": 1,
+          "span": {
+            "start": 9,
+            "end": 13
+          },
+          "before": 1,
+          "after": 1,
+          "range": [
+            0,
+            1
+          ]
+        },
+        {
+          "kind": "halt",
+          "span": {
+            "start": 14,
+            "end": 21
+          },
+          "before": 1,
+          "after": 1,
+          "range": [
+            1,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "label": "merged identical continuations omit nonconstant guard",
+      "accepted": false,
+      "reason": "optimizer removes a logically redundant guard; separate equivalence witness required"
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "bit",
+      "input": [
+        0
+      ],
+      "source": "bit x = 0;\nbit frame = 1;\nflip(x);\nhalt();",
+      "assembly": "I0: TGL 0, I1, I1\nI1: HALT",
+      "unique": true,
+      "events": [
+        {
+          "kind": "mutation",
+          "tag": "flip",
+          "name": "x",
+          "mask": 1,
+          "span": {
+            "start": 26,
+            "end": 34
+          },
+          "before": 2,
+          "after": 3,
+          "range": [
+            0,
+            1
+          ],
+          "umcRange": [
+            0,
+            94
+          ]
+        },
+        {
+          "kind": "halt",
+          "span": {
+            "start": 35,
+            "end": 42
+          },
+          "before": 3,
+          "after": 3,
+          "range": [
+            1,
+            2
+          ],
+          "umcRange": [
+            94,
+            110
+          ]
+        }
+      ],
+      "instructions": 2
+    },
+    {
+      "id": "bit",
+      "input": [
+        1
+      ],
+      "source": "bit x = 1;\nbit frame = 1;\nflip(x);\nhalt();",
+      "assembly": "I0: TGL 0, I1, I1\nI1: HALT",
+      "unique": true,
+      "events": [
+        {
+          "kind": "mutation",
+          "tag": "flip",
+          "name": "x",
+          "mask": 1,
+          "span": {
+            "start": 26,
+            "end": 34
+          },
+          "before": 3,
+          "after": 2,
+          "range": [
+            0,
+            1
+          ],
+          "umcRange": [
+            0,
+            94
+          ]
+        },
+        {
+          "kind": "halt",
+          "span": {
+            "start": 35,
+            "end": 42
+          },
+          "before": 2,
+          "after": 2,
+          "range": [
+            1,
+            2
+          ],
+          "umcRange": [
+            94,
+            110
+          ]
+        }
+      ],
+      "instructions": 2
+    },
+    {
+      "id": "loop",
+      "input": [
+        0
+      ],
+      "source": "u4 laps = 0;\nbit x = 0;\nwhile(laps != 0) {\n  flip(x);\n  laps--;\n}\nhalt();",
+      "assembly": "I0: TEST 0, I1, I5\nI1: TEST 1, I2, I5\nI2: TEST 2, I3, I5\nI3: TEST 3, I4, I5\nI4: HALT\nI5: TGL 4, I6, I6\nI6: TGL 0, I7, I0\nI7: TGL 1, I8, I0\nI8: TGL 2, I9, I0\nI9: TGL 3, I0, I0",
+      "unique": true,
+      "events": [
+        {
+          "kind": "guard",
+          "span": {
+            "start": 24,
+            "end": 65
+          },
+          "condition": {
+            "tag": "!=",
+            "a": {
+              "tag": "var",
+              "name": "laps"
+            },
+            "b": {
+              "tag": "number",
+              "value": 0
+            }
+          },
+          "decision": false,
+          "before": 0,
+          "after": 0,
+          "range": [
+            0,
+            4
+          ],
+          "umcRange": [
+            0,
+            584
+          ]
+        },
+        {
+          "kind": "halt",
+          "span": {
+            "start": 66,
+            "end": 73
+          },
+          "before": 0,
+          "after": 0,
+          "range": [
+            4,
+            5
+          ],
+          "umcRange": [
+            584,
+            600
+          ]
+        }
+      ],
+      "instructions": 5
+    },
+    {
+      "id": "loop",
+      "input": [
+        1
+      ],
+      "source": "u4 laps = 1;\nbit x = 0;\nwhile(laps != 0) {\n  flip(x);\n  laps--;\n}\nhalt();",
+      "assembly": "I0: TEST 0, I1, I5\nI1: TEST 1, I2, I5\nI2: TEST 2, I3, I5\nI3: TEST 3, I4, I5\nI4: HALT\nI5: TGL 4, I6, I6\nI6: TGL 0, I7, I0\nI7: TGL 1, I8, I0\nI8: TGL 2, I9, I0\nI9: TGL 3, I0, I0",
+      "unique": true,
+      "events": [
+        {
+          "kind": "guard",
+          "span": {
+            "start": 24,
+            "end": 65
+          },
+          "condition": {
+            "tag": "!=",
+            "a": {
+              "tag": "var",
+              "name": "laps"
+            },
+            "b": {
+              "tag": "number",
+              "value": 0
+            }
+          },
+          "decision": true,
+          "before": 1,
+          "after": 1,
+          "range": [
+            0,
+            1
+          ],
+          "umcRange": [
+            0,
+            128
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "flip",
+          "name": "x",
+          "mask": 16,
+          "span": {
+            "start": 45,
+            "end": 53
+          },
+          "before": 1,
+          "after": 17,
+          "range": [
+            1,
+            2
+          ],
+          "umcRange": [
+            128,
+            322
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "dec",
+          "name": "laps",
+          "mask": 15,
+          "span": {
+            "start": 56,
+            "end": 63
+          },
+          "before": 17,
+          "after": 16,
+          "range": [
+            2,
+            3
+          ],
+          "umcRange": [
+            322,
+            528
+          ]
+        },
+        {
+          "kind": "guard",
+          "span": {
+            "start": 24,
+            "end": 65
+          },
+          "condition": {
+            "tag": "!=",
+            "a": {
+              "tag": "var",
+              "name": "laps"
+            },
+            "b": {
+              "tag": "number",
+              "value": 0
+            }
+          },
+          "decision": false,
+          "before": 16,
+          "after": 16,
+          "range": [
+            3,
+            7
+          ],
+          "umcRange": [
+            528,
+            1112
+          ]
+        },
+        {
+          "kind": "halt",
+          "span": {
+            "start": 66,
+            "end": 73
+          },
+          "before": 16,
+          "after": 16,
+          "range": [
+            7,
+            8
+          ],
+          "umcRange": [
+            1112,
+            1128
+          ]
+        }
+      ],
+      "instructions": 8
+    },
+    {
+      "id": "loop",
+      "input": [
+        2
+      ],
+      "source": "u4 laps = 2;\nbit x = 0;\nwhile(laps != 0) {\n  flip(x);\n  laps--;\n}\nhalt();",
+      "assembly": "I0: TEST 0, I1, I5\nI1: TEST 1, I2, I5\nI2: TEST 2, I3, I5\nI3: TEST 3, I4, I5\nI4: HALT\nI5: TGL 4, I6, I6\nI6: TGL 0, I7, I0\nI7: TGL 1, I8, I0\nI8: TGL 2, I9, I0\nI9: TGL 3, I0, I0",
+      "unique": true,
+      "events": [
+        {
+          "kind": "guard",
+          "span": {
+            "start": 24,
+            "end": 65
+          },
+          "condition": {
+            "tag": "!=",
+            "a": {
+              "tag": "var",
+              "name": "laps"
+            },
+            "b": {
+              "tag": "number",
+              "value": 0
+            }
+          },
+          "decision": true,
+          "before": 2,
+          "after": 2,
+          "range": [
+            0,
+            2
+          ],
+          "umcRange": [
+            0,
+            268
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "flip",
+          "name": "x",
+          "mask": 16,
+          "span": {
+            "start": 45,
+            "end": 53
+          },
+          "before": 2,
+          "after": 18,
+          "range": [
+            2,
+            3
+          ],
+          "umcRange": [
+            268,
+            462
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "dec",
+          "name": "laps",
+          "mask": 15,
+          "span": {
+            "start": 56,
+            "end": 63
+          },
+          "before": 18,
+          "after": 17,
+          "range": [
+            3,
+            5
+          ],
+          "umcRange": [
+            462,
+            886
+          ]
+        },
+        {
+          "kind": "guard",
+          "span": {
+            "start": 24,
+            "end": 65
+          },
+          "condition": {
+            "tag": "!=",
+            "a": {
+              "tag": "var",
+              "name": "laps"
+            },
+            "b": {
+              "tag": "number",
+              "value": 0
+            }
+          },
+          "decision": true,
+          "before": 17,
+          "after": 17,
+          "range": [
+            5,
+            6
+          ],
+          "umcRange": [
+            886,
+            1014
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "flip",
+          "name": "x",
+          "mask": 16,
+          "span": {
+            "start": 45,
+            "end": 53
+          },
+          "before": 17,
+          "after": 1,
+          "range": [
+            6,
+            7
+          ],
+          "umcRange": [
+            1014,
+            1208
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "dec",
+          "name": "laps",
+          "mask": 15,
+          "span": {
+            "start": 56,
+            "end": 63
+          },
+          "before": 1,
+          "after": 0,
+          "range": [
+            7,
+            8
+          ],
+          "umcRange": [
+            1208,
+            1414
+          ]
+        },
+        {
+          "kind": "guard",
+          "span": {
+            "start": 24,
+            "end": 65
+          },
+          "condition": {
+            "tag": "!=",
+            "a": {
+              "tag": "var",
+              "name": "laps"
+            },
+            "b": {
+              "tag": "number",
+              "value": 0
+            }
+          },
+          "decision": false,
+          "before": 0,
+          "after": 0,
+          "range": [
+            8,
+            12
+          ],
+          "umcRange": [
+            1414,
+            1998
+          ]
+        },
+        {
+          "kind": "halt",
+          "span": {
+            "start": 66,
+            "end": 73
+          },
+          "before": 0,
+          "after": 0,
+          "range": [
+            12,
+            13
+          ],
+          "umcRange": [
+            1998,
+            2014
+          ]
+        }
+      ],
+      "instructions": 13
+    },
+    {
+      "id": "loop",
+      "input": [
+        3
+      ],
+      "source": "u4 laps = 3;\nbit x = 0;\nwhile(laps != 0) {\n  flip(x);\n  laps--;\n}\nhalt();",
+      "assembly": "I0: TEST 0, I1, I5\nI1: TEST 1, I2, I5\nI2: TEST 2, I3, I5\nI3: TEST 3, I4, I5\nI4: HALT\nI5: TGL 4, I6, I6\nI6: TGL 0, I7, I0\nI7: TGL 1, I8, I0\nI8: TGL 2, I9, I0\nI9: TGL 3, I0, I0",
+      "unique": true,
+      "events": [
+        {
+          "kind": "guard",
+          "span": {
+            "start": 24,
+            "end": 65
+          },
+          "condition": {
+            "tag": "!=",
+            "a": {
+              "tag": "var",
+              "name": "laps"
+            },
+            "b": {
+              "tag": "number",
+              "value": 0
+            }
+          },
+          "decision": true,
+          "before": 3,
+          "after": 3,
+          "range": [
+            0,
+            1
+          ],
+          "umcRange": [
+            0,
+            128
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "flip",
+          "name": "x",
+          "mask": 16,
+          "span": {
+            "start": 45,
+            "end": 53
+          },
+          "before": 3,
+          "after": 19,
+          "range": [
+            1,
+            2
+          ],
+          "umcRange": [
+            128,
+            322
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "dec",
+          "name": "laps",
+          "mask": 15,
+          "span": {
+            "start": 56,
+            "end": 63
+          },
+          "before": 19,
+          "after": 18,
+          "range": [
+            2,
+            3
+          ],
+          "umcRange": [
+            322,
+            528
+          ]
+        },
+        {
+          "kind": "guard",
+          "span": {
+            "start": 24,
+            "end": 65
+          },
+          "condition": {
+            "tag": "!=",
+            "a": {
+              "tag": "var",
+              "name": "laps"
+            },
+            "b": {
+              "tag": "number",
+              "value": 0
+            }
+          },
+          "decision": true,
+          "before": 18,
+          "after": 18,
+          "range": [
+            3,
+            5
+          ],
+          "umcRange": [
+            528,
+            796
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "flip",
+          "name": "x",
+          "mask": 16,
+          "span": {
+            "start": 45,
+            "end": 53
+          },
+          "before": 18,
+          "after": 2,
+          "range": [
+            5,
+            6
+          ],
+          "umcRange": [
+            796,
+            990
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "dec",
+          "name": "laps",
+          "mask": 15,
+          "span": {
+            "start": 56,
+            "end": 63
+          },
+          "before": 2,
+          "after": 1,
+          "range": [
+            6,
+            8
+          ],
+          "umcRange": [
+            990,
+            1414
+          ]
+        },
+        {
+          "kind": "guard",
+          "span": {
+            "start": 24,
+            "end": 65
+          },
+          "condition": {
+            "tag": "!=",
+            "a": {
+              "tag": "var",
+              "name": "laps"
+            },
+            "b": {
+              "tag": "number",
+              "value": 0
+            }
+          },
+          "decision": true,
+          "before": 1,
+          "after": 1,
+          "range": [
+            8,
+            9
+          ],
+          "umcRange": [
+            1414,
+            1542
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "flip",
+          "name": "x",
+          "mask": 16,
+          "span": {
+            "start": 45,
+            "end": 53
+          },
+          "before": 1,
+          "after": 17,
+          "range": [
+            9,
+            10
+          ],
+          "umcRange": [
+            1542,
+            1736
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "dec",
+          "name": "laps",
+          "mask": 15,
+          "span": {
+            "start": 56,
+            "end": 63
+          },
+          "before": 17,
+          "after": 16,
+          "range": [
+            10,
+            11
+          ],
+          "umcRange": [
+            1736,
+            1942
+          ]
+        },
+        {
+          "kind": "guard",
+          "span": {
+            "start": 24,
+            "end": 65
+          },
+          "condition": {
+            "tag": "!=",
+            "a": {
+              "tag": "var",
+              "name": "laps"
+            },
+            "b": {
+              "tag": "number",
+              "value": 0
+            }
+          },
+          "decision": false,
+          "before": 16,
+          "after": 16,
+          "range": [
+            11,
+            15
+          ],
+          "umcRange": [
+            1942,
+            2526
+          ]
+        },
+        {
+          "kind": "halt",
+          "span": {
+            "start": 66,
+            "end": 73
+          },
+          "before": 16,
+          "after": 16,
+          "range": [
+            15,
+            16
+          ],
+          "umcRange": [
+            2526,
+            2542
+          ]
+        }
+      ],
+      "instructions": 16
+    },
+    {
+      "id": "not",
+      "input": [
+        0
+      ],
+      "source": "bit a = 0;\nbit b = 0;\nbit y = 0;\nif (!a) {\n  flip(y);\n}\nhalt();",
+      "assembly": "I0: TEST 0, I1, I2\nI1: TGL 2, I2, I2\nI2: HALT",
+      "unique": true,
+      "events": [
+        {
+          "kind": "guard",
+          "span": {
+            "start": 33,
+            "end": 55
+          },
+          "condition": {
+            "tag": "not",
+            "e": {
+              "tag": "var",
+              "name": "a"
+            }
+          },
+          "decision": true,
+          "before": 0,
+          "after": 0,
+          "range": [
+            0,
+            1
+          ],
+          "umcRange": [
+            0,
+            112
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "flip",
+          "name": "y",
+          "mask": 4,
+          "span": {
+            "start": 45,
+            "end": 53
+          },
+          "before": 0,
+          "after": 4,
+          "range": [
+            1,
+            2
+          ],
+          "umcRange": [
+            112,
+            242
+          ]
+        },
+        {
+          "kind": "halt",
+          "span": {
+            "start": 56,
+            "end": 63
+          },
+          "before": 4,
+          "after": 4,
+          "range": [
+            2,
+            3
+          ],
+          "umcRange": [
+            242,
+            258
+          ]
+        }
+      ],
+      "instructions": 3
+    },
+    {
+      "id": "not",
+      "input": [
+        1
+      ],
+      "source": "bit a = 1;\nbit b = 0;\nbit y = 0;\nif (!a) {\n  flip(y);\n}\nhalt();",
+      "assembly": "I0: TEST 0, I1, I2\nI1: TGL 2, I2, I2\nI2: HALT",
+      "unique": true,
+      "events": [
+        {
+          "kind": "guard",
+          "span": {
+            "start": 33,
+            "end": 55
+          },
+          "condition": {
+            "tag": "not",
+            "e": {
+              "tag": "var",
+              "name": "a"
+            }
+          },
+          "decision": false,
+          "before": 1,
+          "after": 1,
+          "range": [
+            0,
+            1
+          ],
+          "umcRange": [
+            0,
+            112
+          ]
+        },
+        {
+          "kind": "halt",
+          "span": {
+            "start": 56,
+            "end": 63
+          },
+          "before": 1,
+          "after": 1,
+          "range": [
+            1,
+            2
+          ],
+          "umcRange": [
+            112,
+            128
+          ]
+        }
+      ],
+      "instructions": 2
+    },
+    {
+      "id": "and",
+      "input": [
+        0,
+        0
+      ],
+      "source": "bit a = 0;\nbit b = 0;\nbit y = 0;\nif (a && b) {\n  flip(y);\n}\nhalt();",
+      "assembly": "I0: TEST 0, I1, I2\nI1: HALT\nI2: TEST 1, I1, I3\nI3: TGL 2, I1, I1",
+      "unique": true,
+      "events": [
+        {
+          "kind": "guard",
+          "span": {
+            "start": 33,
+            "end": 59
+          },
+          "condition": {
+            "tag": "and",
+            "a": {
+              "tag": "var",
+              "name": "a"
+            },
+            "b": {
+              "tag": "var",
+              "name": "b"
+            }
+          },
+          "decision": false,
+          "before": 0,
+          "after": 0,
+          "range": [
+            0,
+            1
+          ],
+          "umcRange": [
+            0,
+            112
+          ]
+        },
+        {
+          "kind": "halt",
+          "span": {
+            "start": 60,
+            "end": 67
+          },
+          "before": 0,
+          "after": 0,
+          "range": [
+            1,
+            2
+          ],
+          "umcRange": [
+            112,
+            128
+          ]
+        }
+      ],
+      "instructions": 2
+    },
+    {
+      "id": "and",
+      "input": [
+        0,
+        1
+      ],
+      "source": "bit a = 0;\nbit b = 1;\nbit y = 0;\nif (a && b) {\n  flip(y);\n}\nhalt();",
+      "assembly": "I0: TEST 0, I1, I2\nI1: HALT\nI2: TEST 1, I1, I3\nI3: TGL 2, I1, I1",
+      "unique": true,
+      "events": [
+        {
+          "kind": "guard",
+          "span": {
+            "start": 33,
+            "end": 59
+          },
+          "condition": {
+            "tag": "and",
+            "a": {
+              "tag": "var",
+              "name": "a"
+            },
+            "b": {
+              "tag": "var",
+              "name": "b"
+            }
+          },
+          "decision": false,
+          "before": 2,
+          "after": 2,
+          "range": [
+            0,
+            1
+          ],
+          "umcRange": [
+            0,
+            112
+          ]
+        },
+        {
+          "kind": "halt",
+          "span": {
+            "start": 60,
+            "end": 67
+          },
+          "before": 2,
+          "after": 2,
+          "range": [
+            1,
+            2
+          ],
+          "umcRange": [
+            112,
+            128
+          ]
+        }
+      ],
+      "instructions": 2
+    },
+    {
+      "id": "and",
+      "input": [
+        1,
+        0
+      ],
+      "source": "bit a = 1;\nbit b = 0;\nbit y = 0;\nif (a && b) {\n  flip(y);\n}\nhalt();",
+      "assembly": "I0: TEST 0, I1, I2\nI1: HALT\nI2: TEST 1, I1, I3\nI3: TGL 2, I1, I1",
+      "unique": true,
+      "events": [
+        {
+          "kind": "guard",
+          "span": {
+            "start": 33,
+            "end": 59
+          },
+          "condition": {
+            "tag": "and",
+            "a": {
+              "tag": "var",
+              "name": "a"
+            },
+            "b": {
+              "tag": "var",
+              "name": "b"
+            }
+          },
+          "decision": false,
+          "before": 1,
+          "after": 1,
+          "range": [
+            0,
+            2
+          ],
+          "umcRange": [
+            0,
+            248
+          ]
+        },
+        {
+          "kind": "halt",
+          "span": {
+            "start": 60,
+            "end": 67
+          },
+          "before": 1,
+          "after": 1,
+          "range": [
+            2,
+            3
+          ],
+          "umcRange": [
+            248,
+            264
+          ]
+        }
+      ],
+      "instructions": 3
+    },
+    {
+      "id": "and",
+      "input": [
+        1,
+        1
+      ],
+      "source": "bit a = 1;\nbit b = 1;\nbit y = 0;\nif (a && b) {\n  flip(y);\n}\nhalt();",
+      "assembly": "I0: TEST 0, I1, I2\nI1: HALT\nI2: TEST 1, I1, I3\nI3: TGL 2, I1, I1",
+      "unique": true,
+      "events": [
+        {
+          "kind": "guard",
+          "span": {
+            "start": 33,
+            "end": 59
+          },
+          "condition": {
+            "tag": "and",
+            "a": {
+              "tag": "var",
+              "name": "a"
+            },
+            "b": {
+              "tag": "var",
+              "name": "b"
+            }
+          },
+          "decision": true,
+          "before": 3,
+          "after": 3,
+          "range": [
+            0,
+            2
+          ],
+          "umcRange": [
+            0,
+            248
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "flip",
+          "name": "y",
+          "mask": 4,
+          "span": {
+            "start": 49,
+            "end": 57
+          },
+          "before": 3,
+          "after": 7,
+          "range": [
+            2,
+            3
+          ],
+          "umcRange": [
+            248,
+            402
+          ]
+        },
+        {
+          "kind": "halt",
+          "span": {
+            "start": 60,
+            "end": 67
+          },
+          "before": 7,
+          "after": 7,
+          "range": [
+            3,
+            4
+          ],
+          "umcRange": [
+            402,
+            418
+          ]
+        }
+      ],
+      "instructions": 4
+    },
+    {
+      "id": "or",
+      "input": [
+        0,
+        0
+      ],
+      "source": "bit a = 0;\nbit b = 0;\nbit y = 0;\nif (a || b) {\n  flip(y);\n}\nhalt();",
+      "assembly": "I0: TEST 0, I1, I3\nI1: TEST 1, I2, I3\nI2: HALT\nI3: TGL 2, I2, I2",
+      "unique": true,
+      "events": [
+        {
+          "kind": "guard",
+          "span": {
+            "start": 33,
+            "end": 59
+          },
+          "condition": {
+            "tag": "or",
+            "a": {
+              "tag": "var",
+              "name": "a"
+            },
+            "b": {
+              "tag": "var",
+              "name": "b"
+            }
+          },
+          "decision": false,
+          "before": 0,
+          "after": 0,
+          "range": [
+            0,
+            2
+          ],
+          "umcRange": [
+            0,
+            236
+          ]
+        },
+        {
+          "kind": "halt",
+          "span": {
+            "start": 60,
+            "end": 67
+          },
+          "before": 0,
+          "after": 0,
+          "range": [
+            2,
+            3
+          ],
+          "umcRange": [
+            236,
+            252
+          ]
+        }
+      ],
+      "instructions": 3
+    },
+    {
+      "id": "or",
+      "input": [
+        0,
+        1
+      ],
+      "source": "bit a = 0;\nbit b = 1;\nbit y = 0;\nif (a || b) {\n  flip(y);\n}\nhalt();",
+      "assembly": "I0: TEST 0, I1, I3\nI1: TEST 1, I2, I3\nI2: HALT\nI3: TGL 2, I2, I2",
+      "unique": true,
+      "events": [
+        {
+          "kind": "guard",
+          "span": {
+            "start": 33,
+            "end": 59
+          },
+          "condition": {
+            "tag": "or",
+            "a": {
+              "tag": "var",
+              "name": "a"
+            },
+            "b": {
+              "tag": "var",
+              "name": "b"
+            }
+          },
+          "decision": true,
+          "before": 2,
+          "after": 2,
+          "range": [
+            0,
+            2
+          ],
+          "umcRange": [
+            0,
+            236
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "flip",
+          "name": "y",
+          "mask": 4,
+          "span": {
+            "start": 49,
+            "end": 57
+          },
+          "before": 2,
+          "after": 6,
+          "range": [
+            2,
+            3
+          ],
+          "umcRange": [
+            236,
+            390
+          ]
+        },
+        {
+          "kind": "halt",
+          "span": {
+            "start": 60,
+            "end": 67
+          },
+          "before": 6,
+          "after": 6,
+          "range": [
+            3,
+            4
+          ],
+          "umcRange": [
+            390,
+            406
+          ]
+        }
+      ],
+      "instructions": 4
+    },
+    {
+      "id": "or",
+      "input": [
+        1,
+        0
+      ],
+      "source": "bit a = 1;\nbit b = 0;\nbit y = 0;\nif (a || b) {\n  flip(y);\n}\nhalt();",
+      "assembly": "I0: TEST 0, I1, I3\nI1: TEST 1, I2, I3\nI2: HALT\nI3: TGL 2, I2, I2",
+      "unique": true,
+      "events": [
+        {
+          "kind": "guard",
+          "span": {
+            "start": 33,
+            "end": 59
+          },
+          "condition": {
+            "tag": "or",
+            "a": {
+              "tag": "var",
+              "name": "a"
+            },
+            "b": {
+              "tag": "var",
+              "name": "b"
+            }
+          },
+          "decision": true,
+          "before": 1,
+          "after": 1,
+          "range": [
+            0,
+            1
+          ],
+          "umcRange": [
+            0,
+            112
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "flip",
+          "name": "y",
+          "mask": 4,
+          "span": {
+            "start": 49,
+            "end": 57
+          },
+          "before": 1,
+          "after": 5,
+          "range": [
+            1,
+            2
+          ],
+          "umcRange": [
+            112,
+            266
+          ]
+        },
+        {
+          "kind": "halt",
+          "span": {
+            "start": 60,
+            "end": 67
+          },
+          "before": 5,
+          "after": 5,
+          "range": [
+            2,
+            3
+          ],
+          "umcRange": [
+            266,
+            282
+          ]
+        }
+      ],
+      "instructions": 3
+    },
+    {
+      "id": "or",
+      "input": [
+        1,
+        1
+      ],
+      "source": "bit a = 1;\nbit b = 1;\nbit y = 0;\nif (a || b) {\n  flip(y);\n}\nhalt();",
+      "assembly": "I0: TEST 0, I1, I3\nI1: TEST 1, I2, I3\nI2: HALT\nI3: TGL 2, I2, I2",
+      "unique": true,
+      "events": [
+        {
+          "kind": "guard",
+          "span": {
+            "start": 33,
+            "end": 59
+          },
+          "condition": {
+            "tag": "or",
+            "a": {
+              "tag": "var",
+              "name": "a"
+            },
+            "b": {
+              "tag": "var",
+              "name": "b"
+            }
+          },
+          "decision": true,
+          "before": 3,
+          "after": 3,
+          "range": [
+            0,
+            1
+          ],
+          "umcRange": [
+            0,
+            112
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "flip",
+          "name": "y",
+          "mask": 4,
+          "span": {
+            "start": 49,
+            "end": 57
+          },
+          "before": 3,
+          "after": 7,
+          "range": [
+            1,
+            2
+          ],
+          "umcRange": [
+            112,
+            266
+          ]
+        },
+        {
+          "kind": "halt",
+          "span": {
+            "start": 60,
+            "end": 67
+          },
+          "before": 7,
+          "after": 7,
+          "range": [
+            2,
+            3
+          ],
+          "umcRange": [
+            266,
+            282
+          ]
+        }
+      ],
+      "instructions": 3
+    },
+    {
+      "id": "nand",
+      "input": [
+        0,
+        0
+      ],
+      "source": "bit a = 0;\nbit b = 0;\nbit y = 0;\nif (!(a && b)) {\n  flip(y);\n}\nhalt();",
+      "assembly": "I0: TEST 0, I1, I3\nI1: TGL 2, I2, I2\nI2: HALT\nI3: TEST 1, I1, I2",
+      "unique": true,
+      "events": [
+        {
+          "kind": "guard",
+          "span": {
+            "start": 33,
+            "end": 62
+          },
+          "condition": {
+            "tag": "not",
+            "e": {
+              "tag": "and",
+              "a": {
+                "tag": "var",
+                "name": "a"
+              },
+              "b": {
+                "tag": "var",
+                "name": "b"
+              }
+            }
+          },
+          "decision": true,
+          "before": 0,
+          "after": 0,
+          "range": [
+            0,
+            1
+          ],
+          "umcRange": [
+            0,
+            112
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "flip",
+          "name": "y",
+          "mask": 4,
+          "span": {
+            "start": 52,
+            "end": 60
+          },
+          "before": 0,
+          "after": 4,
+          "range": [
+            1,
+            2
+          ],
+          "umcRange": [
+            112,
+            242
+          ]
+        },
+        {
+          "kind": "halt",
+          "span": {
+            "start": 63,
+            "end": 70
+          },
+          "before": 4,
+          "after": 4,
+          "range": [
+            2,
+            3
+          ],
+          "umcRange": [
+            242,
+            258
+          ]
+        }
+      ],
+      "instructions": 3
+    },
+    {
+      "id": "nand",
+      "input": [
+        0,
+        1
+      ],
+      "source": "bit a = 0;\nbit b = 1;\nbit y = 0;\nif (!(a && b)) {\n  flip(y);\n}\nhalt();",
+      "assembly": "I0: TEST 0, I1, I3\nI1: TGL 2, I2, I2\nI2: HALT\nI3: TEST 1, I1, I2",
+      "unique": true,
+      "events": [
+        {
+          "kind": "guard",
+          "span": {
+            "start": 33,
+            "end": 62
+          },
+          "condition": {
+            "tag": "not",
+            "e": {
+              "tag": "and",
+              "a": {
+                "tag": "var",
+                "name": "a"
+              },
+              "b": {
+                "tag": "var",
+                "name": "b"
+              }
+            }
+          },
+          "decision": true,
+          "before": 2,
+          "after": 2,
+          "range": [
+            0,
+            1
+          ],
+          "umcRange": [
+            0,
+            112
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "flip",
+          "name": "y",
+          "mask": 4,
+          "span": {
+            "start": 52,
+            "end": 60
+          },
+          "before": 2,
+          "after": 6,
+          "range": [
+            1,
+            2
+          ],
+          "umcRange": [
+            112,
+            242
+          ]
+        },
+        {
+          "kind": "halt",
+          "span": {
+            "start": 63,
+            "end": 70
+          },
+          "before": 6,
+          "after": 6,
+          "range": [
+            2,
+            3
+          ],
+          "umcRange": [
+            242,
+            258
+          ]
+        }
+      ],
+      "instructions": 3
+    },
+    {
+      "id": "nand",
+      "input": [
+        1,
+        0
+      ],
+      "source": "bit a = 1;\nbit b = 0;\nbit y = 0;\nif (!(a && b)) {\n  flip(y);\n}\nhalt();",
+      "assembly": "I0: TEST 0, I1, I3\nI1: TGL 2, I2, I2\nI2: HALT\nI3: TEST 1, I1, I2",
+      "unique": true,
+      "events": [
+        {
+          "kind": "guard",
+          "span": {
+            "start": 33,
+            "end": 62
+          },
+          "condition": {
+            "tag": "not",
+            "e": {
+              "tag": "and",
+              "a": {
+                "tag": "var",
+                "name": "a"
+              },
+              "b": {
+                "tag": "var",
+                "name": "b"
+              }
+            }
+          },
+          "decision": true,
+          "before": 1,
+          "after": 1,
+          "range": [
+            0,
+            2
+          ],
+          "umcRange": [
+            0,
+            260
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "flip",
+          "name": "y",
+          "mask": 4,
+          "span": {
+            "start": 52,
+            "end": 60
+          },
+          "before": 1,
+          "after": 5,
+          "range": [
+            2,
+            3
+          ],
+          "umcRange": [
+            260,
+            390
+          ]
+        },
+        {
+          "kind": "halt",
+          "span": {
+            "start": 63,
+            "end": 70
+          },
+          "before": 5,
+          "after": 5,
+          "range": [
+            3,
+            4
+          ],
+          "umcRange": [
+            390,
+            406
+          ]
+        }
+      ],
+      "instructions": 4
+    },
+    {
+      "id": "nand",
+      "input": [
+        1,
+        1
+      ],
+      "source": "bit a = 1;\nbit b = 1;\nbit y = 0;\nif (!(a && b)) {\n  flip(y);\n}\nhalt();",
+      "assembly": "I0: TEST 0, I1, I3\nI1: TGL 2, I2, I2\nI2: HALT\nI3: TEST 1, I1, I2",
+      "unique": true,
+      "events": [
+        {
+          "kind": "guard",
+          "span": {
+            "start": 33,
+            "end": 62
+          },
+          "condition": {
+            "tag": "not",
+            "e": {
+              "tag": "and",
+              "a": {
+                "tag": "var",
+                "name": "a"
+              },
+              "b": {
+                "tag": "var",
+                "name": "b"
+              }
+            }
+          },
+          "decision": false,
+          "before": 3,
+          "after": 3,
+          "range": [
+            0,
+            2
+          ],
+          "umcRange": [
+            0,
+            260
+          ]
+        },
+        {
+          "kind": "halt",
+          "span": {
+            "start": 63,
+            "end": 70
+          },
+          "before": 3,
+          "after": 3,
+          "range": [
+            2,
+            3
+          ],
+          "umcRange": [
+            260,
+            276
+          ]
+        }
+      ],
+      "instructions": 3
+    },
+    {
+      "id": "if",
+      "input": [
+        0
+      ],
+      "source": "bit a = 0;\nbit left = 0;\nbit right = 0;\nif(a) { flip(right); }\nelse { flip(left); }\nhalt();",
+      "assembly": "I0: TEST 0, I1, I3\nI1: TGL 1, I2, I2\nI2: HALT\nI3: TGL 2, I2, I2",
+      "unique": true,
+      "events": [
+        {
+          "kind": "guard",
+          "span": {
+            "start": 40,
+            "end": 83
+          },
+          "condition": {
+            "tag": "var",
+            "name": "a"
+          },
+          "decision": false,
+          "before": 0,
+          "after": 0,
+          "range": [
+            0,
+            1
+          ],
+          "umcRange": [
+            0,
+            112
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "flip",
+          "name": "left",
+          "mask": 2,
+          "span": {
+            "start": 70,
+            "end": 81
+          },
+          "before": 0,
+          "after": 2,
+          "range": [
+            1,
+            2
+          ],
+          "umcRange": [
+            112,
+            242
+          ]
+        },
+        {
+          "kind": "halt",
+          "span": {
+            "start": 84,
+            "end": 91
+          },
+          "before": 2,
+          "after": 2,
+          "range": [
+            2,
+            3
+          ],
+          "umcRange": [
+            242,
+            258
+          ]
+        }
+      ],
+      "instructions": 3
+    },
+    {
+      "id": "if",
+      "input": [
+        1
+      ],
+      "source": "bit a = 1;\nbit left = 0;\nbit right = 0;\nif(a) { flip(right); }\nelse { flip(left); }\nhalt();",
+      "assembly": "I0: TEST 0, I1, I3\nI1: TGL 1, I2, I2\nI2: HALT\nI3: TGL 2, I2, I2",
+      "unique": true,
+      "events": [
+        {
+          "kind": "guard",
+          "span": {
+            "start": 40,
+            "end": 83
+          },
+          "condition": {
+            "tag": "var",
+            "name": "a"
+          },
+          "decision": true,
+          "before": 1,
+          "after": 1,
+          "range": [
+            0,
+            1
+          ],
+          "umcRange": [
+            0,
+            112
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "flip",
+          "name": "right",
+          "mask": 4,
+          "span": {
+            "start": 48,
+            "end": 60
+          },
+          "before": 1,
+          "after": 5,
+          "range": [
+            1,
+            2
+          ],
+          "umcRange": [
+            112,
+            266
+          ]
+        },
+        {
+          "kind": "halt",
+          "span": {
+            "start": 84,
+            "end": 91
+          },
+          "before": 5,
+          "after": 5,
+          "range": [
+            2,
+            3
+          ],
+          "umcRange": [
+            266,
+            282
+          ]
+        }
+      ],
+      "instructions": 3
+    },
+    {
+      "id": "adder",
+      "input": [
+        0,
+        0
+      ],
+      "source": "u4 a = 0;\nu4 b = 0;\nwhile (b != 0) {\n  b--;\n  a++;\n}\nhalt();",
+      "assembly": "I0: TEST 4, I1, I5\nI1: TEST 5, I2, I5\nI2: TEST 6, I3, I5\nI3: TEST 7, I4, I5\nI4: HALT\nI5: TGL 4, I6, I9\nI6: TGL 5, I7, I9\nI7: TGL 6, I8, I9\nI8: TGL 7, I9, I9\nI9: TGL 0, I0, I10\nI10: TGL 1, I0, I11\nI11: TGL 2, I0, I12\nI12: TGL 3, I0, I0",
+      "unique": true,
+      "events": [
+        {
+          "kind": "guard",
+          "span": {
+            "start": 20,
+            "end": 52
+          },
+          "condition": {
+            "tag": "!=",
+            "a": {
+              "tag": "var",
+              "name": "b"
+            },
+            "b": {
+              "tag": "number",
+              "value": 0
+            }
+          },
+          "decision": false,
+          "before": 0,
+          "after": 0,
+          "range": [
+            0,
+            4
+          ],
+          "umcRange": [
+            0,
+            584
+          ]
+        },
+        {
+          "kind": "halt",
+          "span": {
+            "start": 53,
+            "end": 60
+          },
+          "before": 0,
+          "after": 0,
+          "range": [
+            4,
+            5
+          ],
+          "umcRange": [
+            584,
+            600
+          ]
+        }
+      ],
+      "instructions": 5
+    },
+    {
+      "id": "adder",
+      "input": [
+        0,
+        1
+      ],
+      "source": "u4 a = 0;\nu4 b = 1;\nwhile (b != 0) {\n  b--;\n  a++;\n}\nhalt();",
+      "assembly": "I0: TEST 4, I1, I5\nI1: TEST 5, I2, I5\nI2: TEST 6, I3, I5\nI3: TEST 7, I4, I5\nI4: HALT\nI5: TGL 4, I6, I9\nI6: TGL 5, I7, I9\nI7: TGL 6, I8, I9\nI8: TGL 7, I9, I9\nI9: TGL 0, I0, I10\nI10: TGL 1, I0, I11\nI11: TGL 2, I0, I12\nI12: TGL 3, I0, I0",
+      "unique": true,
+      "events": [
+        {
+          "kind": "guard",
+          "span": {
+            "start": 20,
+            "end": 52
+          },
+          "condition": {
+            "tag": "!=",
+            "a": {
+              "tag": "var",
+              "name": "b"
+            },
+            "b": {
+              "tag": "number",
+              "value": 0
+            }
+          },
+          "decision": true,
+          "before": 16,
+          "after": 16,
+          "range": [
+            0,
+            1
+          ],
+          "umcRange": [
+            0,
+            128
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "dec",
+          "name": "b",
+          "mask": 240,
+          "span": {
+            "start": 39,
+            "end": 43
+          },
+          "before": 16,
+          "after": 0,
+          "range": [
+            1,
+            2
+          ],
+          "umcRange": [
+            128,
+            322
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "inc",
+          "name": "a",
+          "mask": 15,
+          "span": {
+            "start": 46,
+            "end": 50
+          },
+          "before": 0,
+          "after": 1,
+          "range": [
+            2,
+            3
+          ],
+          "umcRange": [
+            322,
+            564
+          ]
+        },
+        {
+          "kind": "guard",
+          "span": {
+            "start": 20,
+            "end": 52
+          },
+          "condition": {
+            "tag": "!=",
+            "a": {
+              "tag": "var",
+              "name": "b"
+            },
+            "b": {
+              "tag": "number",
+              "value": 0
+            }
+          },
+          "decision": false,
+          "before": 1,
+          "after": 1,
+          "range": [
+            3,
+            7
+          ],
+          "umcRange": [
+            564,
+            1148
+          ]
+        },
+        {
+          "kind": "halt",
+          "span": {
+            "start": 53,
+            "end": 60
+          },
+          "before": 1,
+          "after": 1,
+          "range": [
+            7,
+            8
+          ],
+          "umcRange": [
+            1148,
+            1164
+          ]
+        }
+      ],
+      "instructions": 8
+    },
+    {
+      "id": "adder",
+      "input": [
+        0,
+        2
+      ],
+      "source": "u4 a = 0;\nu4 b = 2;\nwhile (b != 0) {\n  b--;\n  a++;\n}\nhalt();",
+      "assembly": "I0: TEST 4, I1, I5\nI1: TEST 5, I2, I5\nI2: TEST 6, I3, I5\nI3: TEST 7, I4, I5\nI4: HALT\nI5: TGL 4, I6, I9\nI6: TGL 5, I7, I9\nI7: TGL 6, I8, I9\nI8: TGL 7, I9, I9\nI9: TGL 0, I0, I10\nI10: TGL 1, I0, I11\nI11: TGL 2, I0, I12\nI12: TGL 3, I0, I0",
+      "unique": true,
+      "events": [
+        {
+          "kind": "guard",
+          "span": {
+            "start": 20,
+            "end": 52
+          },
+          "condition": {
+            "tag": "!=",
+            "a": {
+              "tag": "var",
+              "name": "b"
+            },
+            "b": {
+              "tag": "number",
+              "value": 0
+            }
+          },
+          "decision": true,
+          "before": 32,
+          "after": 32,
+          "range": [
+            0,
+            2
+          ],
+          "umcRange": [
+            0,
+            268
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "dec",
+          "name": "b",
+          "mask": 240,
+          "span": {
+            "start": 39,
+            "end": 43
+          },
+          "before": 32,
+          "after": 16,
+          "range": [
+            2,
+            4
+          ],
+          "umcRange": [
+            268,
+            668
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "inc",
+          "name": "a",
+          "mask": 15,
+          "span": {
+            "start": 46,
+            "end": 50
+          },
+          "before": 16,
+          "after": 17,
+          "range": [
+            4,
+            5
+          ],
+          "umcRange": [
+            668,
+            910
+          ]
+        },
+        {
+          "kind": "guard",
+          "span": {
+            "start": 20,
+            "end": 52
+          },
+          "condition": {
+            "tag": "!=",
+            "a": {
+              "tag": "var",
+              "name": "b"
+            },
+            "b": {
+              "tag": "number",
+              "value": 0
+            }
+          },
+          "decision": true,
+          "before": 17,
+          "after": 17,
+          "range": [
+            5,
+            6
+          ],
+          "umcRange": [
+            910,
+            1038
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "dec",
+          "name": "b",
+          "mask": 240,
+          "span": {
+            "start": 39,
+            "end": 43
+          },
+          "before": 17,
+          "after": 1,
+          "range": [
+            6,
+            7
+          ],
+          "umcRange": [
+            1038,
+            1232
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "inc",
+          "name": "a",
+          "mask": 15,
+          "span": {
+            "start": 46,
+            "end": 50
+          },
+          "before": 1,
+          "after": 2,
+          "range": [
+            7,
+            9
+          ],
+          "umcRange": [
+            1232,
+            1728
+          ]
+        },
+        {
+          "kind": "guard",
+          "span": {
+            "start": 20,
+            "end": 52
+          },
+          "condition": {
+            "tag": "!=",
+            "a": {
+              "tag": "var",
+              "name": "b"
+            },
+            "b": {
+              "tag": "number",
+              "value": 0
+            }
+          },
+          "decision": false,
+          "before": 2,
+          "after": 2,
+          "range": [
+            9,
+            13
+          ],
+          "umcRange": [
+            1728,
+            2312
+          ]
+        },
+        {
+          "kind": "halt",
+          "span": {
+            "start": 53,
+            "end": 60
+          },
+          "before": 2,
+          "after": 2,
+          "range": [
+            13,
+            14
+          ],
+          "umcRange": [
+            2312,
+            2328
+          ]
+        }
+      ],
+      "instructions": 14
+    },
+    {
+      "id": "adder",
+      "input": [
+        0,
+        3
+      ],
+      "source": "u4 a = 0;\nu4 b = 3;\nwhile (b != 0) {\n  b--;\n  a++;\n}\nhalt();",
+      "assembly": "I0: TEST 4, I1, I5\nI1: TEST 5, I2, I5\nI2: TEST 6, I3, I5\nI3: TEST 7, I4, I5\nI4: HALT\nI5: TGL 4, I6, I9\nI6: TGL 5, I7, I9\nI7: TGL 6, I8, I9\nI8: TGL 7, I9, I9\nI9: TGL 0, I0, I10\nI10: TGL 1, I0, I11\nI11: TGL 2, I0, I12\nI12: TGL 3, I0, I0",
+      "unique": true,
+      "events": [
+        {
+          "kind": "guard",
+          "span": {
+            "start": 20,
+            "end": 52
+          },
+          "condition": {
+            "tag": "!=",
+            "a": {
+              "tag": "var",
+              "name": "b"
+            },
+            "b": {
+              "tag": "number",
+              "value": 0
+            }
+          },
+          "decision": true,
+          "before": 48,
+          "after": 48,
+          "range": [
+            0,
+            1
+          ],
+          "umcRange": [
+            0,
+            128
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "dec",
+          "name": "b",
+          "mask": 240,
+          "span": {
+            "start": 39,
+            "end": 43
+          },
+          "before": 48,
+          "after": 32,
+          "range": [
+            1,
+            2
+          ],
+          "umcRange": [
+            128,
+            322
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "inc",
+          "name": "a",
+          "mask": 15,
+          "span": {
+            "start": 46,
+            "end": 50
+          },
+          "before": 32,
+          "after": 33,
+          "range": [
+            2,
+            3
+          ],
+          "umcRange": [
+            322,
+            564
+          ]
+        },
+        {
+          "kind": "guard",
+          "span": {
+            "start": 20,
+            "end": 52
+          },
+          "condition": {
+            "tag": "!=",
+            "a": {
+              "tag": "var",
+              "name": "b"
+            },
+            "b": {
+              "tag": "number",
+              "value": 0
+            }
+          },
+          "decision": true,
+          "before": 33,
+          "after": 33,
+          "range": [
+            3,
+            5
+          ],
+          "umcRange": [
+            564,
+            832
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "dec",
+          "name": "b",
+          "mask": 240,
+          "span": {
+            "start": 39,
+            "end": 43
+          },
+          "before": 33,
+          "after": 17,
+          "range": [
+            5,
+            7
+          ],
+          "umcRange": [
+            832,
+            1232
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "inc",
+          "name": "a",
+          "mask": 15,
+          "span": {
+            "start": 46,
+            "end": 50
+          },
+          "before": 17,
+          "after": 18,
+          "range": [
+            7,
+            9
+          ],
+          "umcRange": [
+            1232,
+            1728
+          ]
+        },
+        {
+          "kind": "guard",
+          "span": {
+            "start": 20,
+            "end": 52
+          },
+          "condition": {
+            "tag": "!=",
+            "a": {
+              "tag": "var",
+              "name": "b"
+            },
+            "b": {
+              "tag": "number",
+              "value": 0
+            }
+          },
+          "decision": true,
+          "before": 18,
+          "after": 18,
+          "range": [
+            9,
+            10
+          ],
+          "umcRange": [
+            1728,
+            1856
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "dec",
+          "name": "b",
+          "mask": 240,
+          "span": {
+            "start": 39,
+            "end": 43
+          },
+          "before": 18,
+          "after": 2,
+          "range": [
+            10,
+            11
+          ],
+          "umcRange": [
+            1856,
+            2050
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "inc",
+          "name": "a",
+          "mask": 15,
+          "span": {
+            "start": 46,
+            "end": 50
+          },
+          "before": 2,
+          "after": 3,
+          "range": [
+            11,
+            12
+          ],
+          "umcRange": [
+            2050,
+            2292
+          ]
+        },
+        {
+          "kind": "guard",
+          "span": {
+            "start": 20,
+            "end": 52
+          },
+          "condition": {
+            "tag": "!=",
+            "a": {
+              "tag": "var",
+              "name": "b"
+            },
+            "b": {
+              "tag": "number",
+              "value": 0
+            }
+          },
+          "decision": false,
+          "before": 3,
+          "after": 3,
+          "range": [
+            12,
+            16
+          ],
+          "umcRange": [
+            2292,
+            2876
+          ]
+        },
+        {
+          "kind": "halt",
+          "span": {
+            "start": 53,
+            "end": 60
+          },
+          "before": 3,
+          "after": 3,
+          "range": [
+            16,
+            17
+          ],
+          "umcRange": [
+            2876,
+            2892
+          ]
+        }
+      ],
+      "instructions": 17
+    },
+    {
+      "id": "adder",
+      "input": [
+        1,
+        0
+      ],
+      "source": "u4 a = 1;\nu4 b = 0;\nwhile (b != 0) {\n  b--;\n  a++;\n}\nhalt();",
+      "assembly": "I0: TEST 4, I1, I5\nI1: TEST 5, I2, I5\nI2: TEST 6, I3, I5\nI3: TEST 7, I4, I5\nI4: HALT\nI5: TGL 4, I6, I9\nI6: TGL 5, I7, I9\nI7: TGL 6, I8, I9\nI8: TGL 7, I9, I9\nI9: TGL 0, I0, I10\nI10: TGL 1, I0, I11\nI11: TGL 2, I0, I12\nI12: TGL 3, I0, I0",
+      "unique": true,
+      "events": [
+        {
+          "kind": "guard",
+          "span": {
+            "start": 20,
+            "end": 52
+          },
+          "condition": {
+            "tag": "!=",
+            "a": {
+              "tag": "var",
+              "name": "b"
+            },
+            "b": {
+              "tag": "number",
+              "value": 0
+            }
+          },
+          "decision": false,
+          "before": 1,
+          "after": 1,
+          "range": [
+            0,
+            4
+          ],
+          "umcRange": [
+            0,
+            584
+          ]
+        },
+        {
+          "kind": "halt",
+          "span": {
+            "start": 53,
+            "end": 60
+          },
+          "before": 1,
+          "after": 1,
+          "range": [
+            4,
+            5
+          ],
+          "umcRange": [
+            584,
+            600
+          ]
+        }
+      ],
+      "instructions": 5
+    },
+    {
+      "id": "adder",
+      "input": [
+        1,
+        1
+      ],
+      "source": "u4 a = 1;\nu4 b = 1;\nwhile (b != 0) {\n  b--;\n  a++;\n}\nhalt();",
+      "assembly": "I0: TEST 4, I1, I5\nI1: TEST 5, I2, I5\nI2: TEST 6, I3, I5\nI3: TEST 7, I4, I5\nI4: HALT\nI5: TGL 4, I6, I9\nI6: TGL 5, I7, I9\nI7: TGL 6, I8, I9\nI8: TGL 7, I9, I9\nI9: TGL 0, I0, I10\nI10: TGL 1, I0, I11\nI11: TGL 2, I0, I12\nI12: TGL 3, I0, I0",
+      "unique": true,
+      "events": [
+        {
+          "kind": "guard",
+          "span": {
+            "start": 20,
+            "end": 52
+          },
+          "condition": {
+            "tag": "!=",
+            "a": {
+              "tag": "var",
+              "name": "b"
+            },
+            "b": {
+              "tag": "number",
+              "value": 0
+            }
+          },
+          "decision": true,
+          "before": 17,
+          "after": 17,
+          "range": [
+            0,
+            1
+          ],
+          "umcRange": [
+            0,
+            128
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "dec",
+          "name": "b",
+          "mask": 240,
+          "span": {
+            "start": 39,
+            "end": 43
+          },
+          "before": 17,
+          "after": 1,
+          "range": [
+            1,
+            2
+          ],
+          "umcRange": [
+            128,
+            322
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "inc",
+          "name": "a",
+          "mask": 15,
+          "span": {
+            "start": 46,
+            "end": 50
+          },
+          "before": 1,
+          "after": 2,
+          "range": [
+            2,
+            4
+          ],
+          "umcRange": [
+            322,
+            818
+          ]
+        },
+        {
+          "kind": "guard",
+          "span": {
+            "start": 20,
+            "end": 52
+          },
+          "condition": {
+            "tag": "!=",
+            "a": {
+              "tag": "var",
+              "name": "b"
+            },
+            "b": {
+              "tag": "number",
+              "value": 0
+            }
+          },
+          "decision": false,
+          "before": 2,
+          "after": 2,
+          "range": [
+            4,
+            8
+          ],
+          "umcRange": [
+            818,
+            1402
+          ]
+        },
+        {
+          "kind": "halt",
+          "span": {
+            "start": 53,
+            "end": 60
+          },
+          "before": 2,
+          "after": 2,
+          "range": [
+            8,
+            9
+          ],
+          "umcRange": [
+            1402,
+            1418
+          ]
+        }
+      ],
+      "instructions": 9
+    },
+    {
+      "id": "adder",
+      "input": [
+        1,
+        2
+      ],
+      "source": "u4 a = 1;\nu4 b = 2;\nwhile (b != 0) {\n  b--;\n  a++;\n}\nhalt();",
+      "assembly": "I0: TEST 4, I1, I5\nI1: TEST 5, I2, I5\nI2: TEST 6, I3, I5\nI3: TEST 7, I4, I5\nI4: HALT\nI5: TGL 4, I6, I9\nI6: TGL 5, I7, I9\nI7: TGL 6, I8, I9\nI8: TGL 7, I9, I9\nI9: TGL 0, I0, I10\nI10: TGL 1, I0, I11\nI11: TGL 2, I0, I12\nI12: TGL 3, I0, I0",
+      "unique": true,
+      "events": [
+        {
+          "kind": "guard",
+          "span": {
+            "start": 20,
+            "end": 52
+          },
+          "condition": {
+            "tag": "!=",
+            "a": {
+              "tag": "var",
+              "name": "b"
+            },
+            "b": {
+              "tag": "number",
+              "value": 0
+            }
+          },
+          "decision": true,
+          "before": 33,
+          "after": 33,
+          "range": [
+            0,
+            2
+          ],
+          "umcRange": [
+            0,
+            268
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "dec",
+          "name": "b",
+          "mask": 240,
+          "span": {
+            "start": 39,
+            "end": 43
+          },
+          "before": 33,
+          "after": 17,
+          "range": [
+            2,
+            4
+          ],
+          "umcRange": [
+            268,
+            668
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "inc",
+          "name": "a",
+          "mask": 15,
+          "span": {
+            "start": 46,
+            "end": 50
+          },
+          "before": 17,
+          "after": 18,
+          "range": [
+            4,
+            6
+          ],
+          "umcRange": [
+            668,
+            1164
+          ]
+        },
+        {
+          "kind": "guard",
+          "span": {
+            "start": 20,
+            "end": 52
+          },
+          "condition": {
+            "tag": "!=",
+            "a": {
+              "tag": "var",
+              "name": "b"
+            },
+            "b": {
+              "tag": "number",
+              "value": 0
+            }
+          },
+          "decision": true,
+          "before": 18,
+          "after": 18,
+          "range": [
+            6,
+            7
+          ],
+          "umcRange": [
+            1164,
+            1292
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "dec",
+          "name": "b",
+          "mask": 240,
+          "span": {
+            "start": 39,
+            "end": 43
+          },
+          "before": 18,
+          "after": 2,
+          "range": [
+            7,
+            8
+          ],
+          "umcRange": [
+            1292,
+            1486
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "inc",
+          "name": "a",
+          "mask": 15,
+          "span": {
+            "start": 46,
+            "end": 50
+          },
+          "before": 2,
+          "after": 3,
+          "range": [
+            8,
+            9
+          ],
+          "umcRange": [
+            1486,
+            1728
+          ]
+        },
+        {
+          "kind": "guard",
+          "span": {
+            "start": 20,
+            "end": 52
+          },
+          "condition": {
+            "tag": "!=",
+            "a": {
+              "tag": "var",
+              "name": "b"
+            },
+            "b": {
+              "tag": "number",
+              "value": 0
+            }
+          },
+          "decision": false,
+          "before": 3,
+          "after": 3,
+          "range": [
+            9,
+            13
+          ],
+          "umcRange": [
+            1728,
+            2312
+          ]
+        },
+        {
+          "kind": "halt",
+          "span": {
+            "start": 53,
+            "end": 60
+          },
+          "before": 3,
+          "after": 3,
+          "range": [
+            13,
+            14
+          ],
+          "umcRange": [
+            2312,
+            2328
+          ]
+        }
+      ],
+      "instructions": 14
+    },
+    {
+      "id": "adder",
+      "input": [
+        1,
+        3
+      ],
+      "source": "u4 a = 1;\nu4 b = 3;\nwhile (b != 0) {\n  b--;\n  a++;\n}\nhalt();",
+      "assembly": "I0: TEST 4, I1, I5\nI1: TEST 5, I2, I5\nI2: TEST 6, I3, I5\nI3: TEST 7, I4, I5\nI4: HALT\nI5: TGL 4, I6, I9\nI6: TGL 5, I7, I9\nI7: TGL 6, I8, I9\nI8: TGL 7, I9, I9\nI9: TGL 0, I0, I10\nI10: TGL 1, I0, I11\nI11: TGL 2, I0, I12\nI12: TGL 3, I0, I0",
+      "unique": true,
+      "events": [
+        {
+          "kind": "guard",
+          "span": {
+            "start": 20,
+            "end": 52
+          },
+          "condition": {
+            "tag": "!=",
+            "a": {
+              "tag": "var",
+              "name": "b"
+            },
+            "b": {
+              "tag": "number",
+              "value": 0
+            }
+          },
+          "decision": true,
+          "before": 49,
+          "after": 49,
+          "range": [
+            0,
+            1
+          ],
+          "umcRange": [
+            0,
+            128
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "dec",
+          "name": "b",
+          "mask": 240,
+          "span": {
+            "start": 39,
+            "end": 43
+          },
+          "before": 49,
+          "after": 33,
+          "range": [
+            1,
+            2
+          ],
+          "umcRange": [
+            128,
+            322
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "inc",
+          "name": "a",
+          "mask": 15,
+          "span": {
+            "start": 46,
+            "end": 50
+          },
+          "before": 33,
+          "after": 34,
+          "range": [
+            2,
+            4
+          ],
+          "umcRange": [
+            322,
+            818
+          ]
+        },
+        {
+          "kind": "guard",
+          "span": {
+            "start": 20,
+            "end": 52
+          },
+          "condition": {
+            "tag": "!=",
+            "a": {
+              "tag": "var",
+              "name": "b"
+            },
+            "b": {
+              "tag": "number",
+              "value": 0
+            }
+          },
+          "decision": true,
+          "before": 34,
+          "after": 34,
+          "range": [
+            4,
+            6
+          ],
+          "umcRange": [
+            818,
+            1086
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "dec",
+          "name": "b",
+          "mask": 240,
+          "span": {
+            "start": 39,
+            "end": 43
+          },
+          "before": 34,
+          "after": 18,
+          "range": [
+            6,
+            8
+          ],
+          "umcRange": [
+            1086,
+            1486
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "inc",
+          "name": "a",
+          "mask": 15,
+          "span": {
+            "start": 46,
+            "end": 50
+          },
+          "before": 18,
+          "after": 19,
+          "range": [
+            8,
+            9
+          ],
+          "umcRange": [
+            1486,
+            1728
+          ]
+        },
+        {
+          "kind": "guard",
+          "span": {
+            "start": 20,
+            "end": 52
+          },
+          "condition": {
+            "tag": "!=",
+            "a": {
+              "tag": "var",
+              "name": "b"
+            },
+            "b": {
+              "tag": "number",
+              "value": 0
+            }
+          },
+          "decision": true,
+          "before": 19,
+          "after": 19,
+          "range": [
+            9,
+            10
+          ],
+          "umcRange": [
+            1728,
+            1856
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "dec",
+          "name": "b",
+          "mask": 240,
+          "span": {
+            "start": 39,
+            "end": 43
+          },
+          "before": 19,
+          "after": 3,
+          "range": [
+            10,
+            11
+          ],
+          "umcRange": [
+            1856,
+            2050
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "inc",
+          "name": "a",
+          "mask": 15,
+          "span": {
+            "start": 46,
+            "end": 50
+          },
+          "before": 3,
+          "after": 4,
+          "range": [
+            11,
+            14
+          ],
+          "umcRange": [
+            2050,
+            2812
+          ]
+        },
+        {
+          "kind": "guard",
+          "span": {
+            "start": 20,
+            "end": 52
+          },
+          "condition": {
+            "tag": "!=",
+            "a": {
+              "tag": "var",
+              "name": "b"
+            },
+            "b": {
+              "tag": "number",
+              "value": 0
+            }
+          },
+          "decision": false,
+          "before": 4,
+          "after": 4,
+          "range": [
+            14,
+            18
+          ],
+          "umcRange": [
+            2812,
+            3396
+          ]
+        },
+        {
+          "kind": "halt",
+          "span": {
+            "start": 53,
+            "end": 60
+          },
+          "before": 4,
+          "after": 4,
+          "range": [
+            18,
+            19
+          ],
+          "umcRange": [
+            3396,
+            3412
+          ]
+        }
+      ],
+      "instructions": 19
+    },
+    {
+      "id": "adder",
+      "input": [
+        2,
+        0
+      ],
+      "source": "u4 a = 2;\nu4 b = 0;\nwhile (b != 0) {\n  b--;\n  a++;\n}\nhalt();",
+      "assembly": "I0: TEST 4, I1, I5\nI1: TEST 5, I2, I5\nI2: TEST 6, I3, I5\nI3: TEST 7, I4, I5\nI4: HALT\nI5: TGL 4, I6, I9\nI6: TGL 5, I7, I9\nI7: TGL 6, I8, I9\nI8: TGL 7, I9, I9\nI9: TGL 0, I0, I10\nI10: TGL 1, I0, I11\nI11: TGL 2, I0, I12\nI12: TGL 3, I0, I0",
+      "unique": true,
+      "events": [
+        {
+          "kind": "guard",
+          "span": {
+            "start": 20,
+            "end": 52
+          },
+          "condition": {
+            "tag": "!=",
+            "a": {
+              "tag": "var",
+              "name": "b"
+            },
+            "b": {
+              "tag": "number",
+              "value": 0
+            }
+          },
+          "decision": false,
+          "before": 2,
+          "after": 2,
+          "range": [
+            0,
+            4
+          ],
+          "umcRange": [
+            0,
+            584
+          ]
+        },
+        {
+          "kind": "halt",
+          "span": {
+            "start": 53,
+            "end": 60
+          },
+          "before": 2,
+          "after": 2,
+          "range": [
+            4,
+            5
+          ],
+          "umcRange": [
+            584,
+            600
+          ]
+        }
+      ],
+      "instructions": 5
+    },
+    {
+      "id": "adder",
+      "input": [
+        2,
+        1
+      ],
+      "source": "u4 a = 2;\nu4 b = 1;\nwhile (b != 0) {\n  b--;\n  a++;\n}\nhalt();",
+      "assembly": "I0: TEST 4, I1, I5\nI1: TEST 5, I2, I5\nI2: TEST 6, I3, I5\nI3: TEST 7, I4, I5\nI4: HALT\nI5: TGL 4, I6, I9\nI6: TGL 5, I7, I9\nI7: TGL 6, I8, I9\nI8: TGL 7, I9, I9\nI9: TGL 0, I0, I10\nI10: TGL 1, I0, I11\nI11: TGL 2, I0, I12\nI12: TGL 3, I0, I0",
+      "unique": true,
+      "events": [
+        {
+          "kind": "guard",
+          "span": {
+            "start": 20,
+            "end": 52
+          },
+          "condition": {
+            "tag": "!=",
+            "a": {
+              "tag": "var",
+              "name": "b"
+            },
+            "b": {
+              "tag": "number",
+              "value": 0
+            }
+          },
+          "decision": true,
+          "before": 18,
+          "after": 18,
+          "range": [
+            0,
+            1
+          ],
+          "umcRange": [
+            0,
+            128
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "dec",
+          "name": "b",
+          "mask": 240,
+          "span": {
+            "start": 39,
+            "end": 43
+          },
+          "before": 18,
+          "after": 2,
+          "range": [
+            1,
+            2
+          ],
+          "umcRange": [
+            128,
+            322
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "inc",
+          "name": "a",
+          "mask": 15,
+          "span": {
+            "start": 46,
+            "end": 50
+          },
+          "before": 2,
+          "after": 3,
+          "range": [
+            2,
+            3
+          ],
+          "umcRange": [
+            322,
+            564
+          ]
+        },
+        {
+          "kind": "guard",
+          "span": {
+            "start": 20,
+            "end": 52
+          },
+          "condition": {
+            "tag": "!=",
+            "a": {
+              "tag": "var",
+              "name": "b"
+            },
+            "b": {
+              "tag": "number",
+              "value": 0
+            }
+          },
+          "decision": false,
+          "before": 3,
+          "after": 3,
+          "range": [
+            3,
+            7
+          ],
+          "umcRange": [
+            564,
+            1148
+          ]
+        },
+        {
+          "kind": "halt",
+          "span": {
+            "start": 53,
+            "end": 60
+          },
+          "before": 3,
+          "after": 3,
+          "range": [
+            7,
+            8
+          ],
+          "umcRange": [
+            1148,
+            1164
+          ]
+        }
+      ],
+      "instructions": 8
+    },
+    {
+      "id": "adder",
+      "input": [
+        2,
+        2
+      ],
+      "source": "u4 a = 2;\nu4 b = 2;\nwhile (b != 0) {\n  b--;\n  a++;\n}\nhalt();",
+      "assembly": "I0: TEST 4, I1, I5\nI1: TEST 5, I2, I5\nI2: TEST 6, I3, I5\nI3: TEST 7, I4, I5\nI4: HALT\nI5: TGL 4, I6, I9\nI6: TGL 5, I7, I9\nI7: TGL 6, I8, I9\nI8: TGL 7, I9, I9\nI9: TGL 0, I0, I10\nI10: TGL 1, I0, I11\nI11: TGL 2, I0, I12\nI12: TGL 3, I0, I0",
+      "unique": true,
+      "events": [
+        {
+          "kind": "guard",
+          "span": {
+            "start": 20,
+            "end": 52
+          },
+          "condition": {
+            "tag": "!=",
+            "a": {
+              "tag": "var",
+              "name": "b"
+            },
+            "b": {
+              "tag": "number",
+              "value": 0
+            }
+          },
+          "decision": true,
+          "before": 34,
+          "after": 34,
+          "range": [
+            0,
+            2
+          ],
+          "umcRange": [
+            0,
+            268
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "dec",
+          "name": "b",
+          "mask": 240,
+          "span": {
+            "start": 39,
+            "end": 43
+          },
+          "before": 34,
+          "after": 18,
+          "range": [
+            2,
+            4
+          ],
+          "umcRange": [
+            268,
+            668
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "inc",
+          "name": "a",
+          "mask": 15,
+          "span": {
+            "start": 46,
+            "end": 50
+          },
+          "before": 18,
+          "after": 19,
+          "range": [
+            4,
+            5
+          ],
+          "umcRange": [
+            668,
+            910
+          ]
+        },
+        {
+          "kind": "guard",
+          "span": {
+            "start": 20,
+            "end": 52
+          },
+          "condition": {
+            "tag": "!=",
+            "a": {
+              "tag": "var",
+              "name": "b"
+            },
+            "b": {
+              "tag": "number",
+              "value": 0
+            }
+          },
+          "decision": true,
+          "before": 19,
+          "after": 19,
+          "range": [
+            5,
+            6
+          ],
+          "umcRange": [
+            910,
+            1038
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "dec",
+          "name": "b",
+          "mask": 240,
+          "span": {
+            "start": 39,
+            "end": 43
+          },
+          "before": 19,
+          "after": 3,
+          "range": [
+            6,
+            7
+          ],
+          "umcRange": [
+            1038,
+            1232
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "inc",
+          "name": "a",
+          "mask": 15,
+          "span": {
+            "start": 46,
+            "end": 50
+          },
+          "before": 3,
+          "after": 4,
+          "range": [
+            7,
+            10
+          ],
+          "umcRange": [
+            1232,
+            1994
+          ]
+        },
+        {
+          "kind": "guard",
+          "span": {
+            "start": 20,
+            "end": 52
+          },
+          "condition": {
+            "tag": "!=",
+            "a": {
+              "tag": "var",
+              "name": "b"
+            },
+            "b": {
+              "tag": "number",
+              "value": 0
+            }
+          },
+          "decision": false,
+          "before": 4,
+          "after": 4,
+          "range": [
+            10,
+            14
+          ],
+          "umcRange": [
+            1994,
+            2578
+          ]
+        },
+        {
+          "kind": "halt",
+          "span": {
+            "start": 53,
+            "end": 60
+          },
+          "before": 4,
+          "after": 4,
+          "range": [
+            14,
+            15
+          ],
+          "umcRange": [
+            2578,
+            2594
+          ]
+        }
+      ],
+      "instructions": 15
+    },
+    {
+      "id": "adder",
+      "input": [
+        2,
+        3
+      ],
+      "source": "u4 a = 2;\nu4 b = 3;\nwhile (b != 0) {\n  b--;\n  a++;\n}\nhalt();",
+      "assembly": "I0: TEST 4, I1, I5\nI1: TEST 5, I2, I5\nI2: TEST 6, I3, I5\nI3: TEST 7, I4, I5\nI4: HALT\nI5: TGL 4, I6, I9\nI6: TGL 5, I7, I9\nI7: TGL 6, I8, I9\nI8: TGL 7, I9, I9\nI9: TGL 0, I0, I10\nI10: TGL 1, I0, I11\nI11: TGL 2, I0, I12\nI12: TGL 3, I0, I0",
+      "unique": true,
+      "events": [
+        {
+          "kind": "guard",
+          "span": {
+            "start": 20,
+            "end": 52
+          },
+          "condition": {
+            "tag": "!=",
+            "a": {
+              "tag": "var",
+              "name": "b"
+            },
+            "b": {
+              "tag": "number",
+              "value": 0
+            }
+          },
+          "decision": true,
+          "before": 50,
+          "after": 50,
+          "range": [
+            0,
+            1
+          ],
+          "umcRange": [
+            0,
+            128
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "dec",
+          "name": "b",
+          "mask": 240,
+          "span": {
+            "start": 39,
+            "end": 43
+          },
+          "before": 50,
+          "after": 34,
+          "range": [
+            1,
+            2
+          ],
+          "umcRange": [
+            128,
+            322
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "inc",
+          "name": "a",
+          "mask": 15,
+          "span": {
+            "start": 46,
+            "end": 50
+          },
+          "before": 34,
+          "after": 35,
+          "range": [
+            2,
+            3
+          ],
+          "umcRange": [
+            322,
+            564
+          ]
+        },
+        {
+          "kind": "guard",
+          "span": {
+            "start": 20,
+            "end": 52
+          },
+          "condition": {
+            "tag": "!=",
+            "a": {
+              "tag": "var",
+              "name": "b"
+            },
+            "b": {
+              "tag": "number",
+              "value": 0
+            }
+          },
+          "decision": true,
+          "before": 35,
+          "after": 35,
+          "range": [
+            3,
+            5
+          ],
+          "umcRange": [
+            564,
+            832
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "dec",
+          "name": "b",
+          "mask": 240,
+          "span": {
+            "start": 39,
+            "end": 43
+          },
+          "before": 35,
+          "after": 19,
+          "range": [
+            5,
+            7
+          ],
+          "umcRange": [
+            832,
+            1232
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "inc",
+          "name": "a",
+          "mask": 15,
+          "span": {
+            "start": 46,
+            "end": 50
+          },
+          "before": 19,
+          "after": 20,
+          "range": [
+            7,
+            10
+          ],
+          "umcRange": [
+            1232,
+            1994
+          ]
+        },
+        {
+          "kind": "guard",
+          "span": {
+            "start": 20,
+            "end": 52
+          },
+          "condition": {
+            "tag": "!=",
+            "a": {
+              "tag": "var",
+              "name": "b"
+            },
+            "b": {
+              "tag": "number",
+              "value": 0
+            }
+          },
+          "decision": true,
+          "before": 20,
+          "after": 20,
+          "range": [
+            10,
+            11
+          ],
+          "umcRange": [
+            1994,
+            2122
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "dec",
+          "name": "b",
+          "mask": 240,
+          "span": {
+            "start": 39,
+            "end": 43
+          },
+          "before": 20,
+          "after": 4,
+          "range": [
+            11,
+            12
+          ],
+          "umcRange": [
+            2122,
+            2316
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "inc",
+          "name": "a",
+          "mask": 15,
+          "span": {
+            "start": 46,
+            "end": 50
+          },
+          "before": 4,
+          "after": 5,
+          "range": [
+            12,
+            13
+          ],
+          "umcRange": [
+            2316,
+            2558
+          ]
+        },
+        {
+          "kind": "guard",
+          "span": {
+            "start": 20,
+            "end": 52
+          },
+          "condition": {
+            "tag": "!=",
+            "a": {
+              "tag": "var",
+              "name": "b"
+            },
+            "b": {
+              "tag": "number",
+              "value": 0
+            }
+          },
+          "decision": false,
+          "before": 5,
+          "after": 5,
+          "range": [
+            13,
+            17
+          ],
+          "umcRange": [
+            2558,
+            3142
+          ]
+        },
+        {
+          "kind": "halt",
+          "span": {
+            "start": 53,
+            "end": 60
+          },
+          "before": 5,
+          "after": 5,
+          "range": [
+            17,
+            18
+          ],
+          "umcRange": [
+            3142,
+            3158
+          ]
+        }
+      ],
+      "instructions": 18
+    },
+    {
+      "id": "adder",
+      "input": [
+        3,
+        0
+      ],
+      "source": "u4 a = 3;\nu4 b = 0;\nwhile (b != 0) {\n  b--;\n  a++;\n}\nhalt();",
+      "assembly": "I0: TEST 4, I1, I5\nI1: TEST 5, I2, I5\nI2: TEST 6, I3, I5\nI3: TEST 7, I4, I5\nI4: HALT\nI5: TGL 4, I6, I9\nI6: TGL 5, I7, I9\nI7: TGL 6, I8, I9\nI8: TGL 7, I9, I9\nI9: TGL 0, I0, I10\nI10: TGL 1, I0, I11\nI11: TGL 2, I0, I12\nI12: TGL 3, I0, I0",
+      "unique": true,
+      "events": [
+        {
+          "kind": "guard",
+          "span": {
+            "start": 20,
+            "end": 52
+          },
+          "condition": {
+            "tag": "!=",
+            "a": {
+              "tag": "var",
+              "name": "b"
+            },
+            "b": {
+              "tag": "number",
+              "value": 0
+            }
+          },
+          "decision": false,
+          "before": 3,
+          "after": 3,
+          "range": [
+            0,
+            4
+          ],
+          "umcRange": [
+            0,
+            584
+          ]
+        },
+        {
+          "kind": "halt",
+          "span": {
+            "start": 53,
+            "end": 60
+          },
+          "before": 3,
+          "after": 3,
+          "range": [
+            4,
+            5
+          ],
+          "umcRange": [
+            584,
+            600
+          ]
+        }
+      ],
+      "instructions": 5
+    },
+    {
+      "id": "adder",
+      "input": [
+        3,
+        1
+      ],
+      "source": "u4 a = 3;\nu4 b = 1;\nwhile (b != 0) {\n  b--;\n  a++;\n}\nhalt();",
+      "assembly": "I0: TEST 4, I1, I5\nI1: TEST 5, I2, I5\nI2: TEST 6, I3, I5\nI3: TEST 7, I4, I5\nI4: HALT\nI5: TGL 4, I6, I9\nI6: TGL 5, I7, I9\nI7: TGL 6, I8, I9\nI8: TGL 7, I9, I9\nI9: TGL 0, I0, I10\nI10: TGL 1, I0, I11\nI11: TGL 2, I0, I12\nI12: TGL 3, I0, I0",
+      "unique": true,
+      "events": [
+        {
+          "kind": "guard",
+          "span": {
+            "start": 20,
+            "end": 52
+          },
+          "condition": {
+            "tag": "!=",
+            "a": {
+              "tag": "var",
+              "name": "b"
+            },
+            "b": {
+              "tag": "number",
+              "value": 0
+            }
+          },
+          "decision": true,
+          "before": 19,
+          "after": 19,
+          "range": [
+            0,
+            1
+          ],
+          "umcRange": [
+            0,
+            128
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "dec",
+          "name": "b",
+          "mask": 240,
+          "span": {
+            "start": 39,
+            "end": 43
+          },
+          "before": 19,
+          "after": 3,
+          "range": [
+            1,
+            2
+          ],
+          "umcRange": [
+            128,
+            322
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "inc",
+          "name": "a",
+          "mask": 15,
+          "span": {
+            "start": 46,
+            "end": 50
+          },
+          "before": 3,
+          "after": 4,
+          "range": [
+            2,
+            5
+          ],
+          "umcRange": [
+            322,
+            1084
+          ]
+        },
+        {
+          "kind": "guard",
+          "span": {
+            "start": 20,
+            "end": 52
+          },
+          "condition": {
+            "tag": "!=",
+            "a": {
+              "tag": "var",
+              "name": "b"
+            },
+            "b": {
+              "tag": "number",
+              "value": 0
+            }
+          },
+          "decision": false,
+          "before": 4,
+          "after": 4,
+          "range": [
+            5,
+            9
+          ],
+          "umcRange": [
+            1084,
+            1668
+          ]
+        },
+        {
+          "kind": "halt",
+          "span": {
+            "start": 53,
+            "end": 60
+          },
+          "before": 4,
+          "after": 4,
+          "range": [
+            9,
+            10
+          ],
+          "umcRange": [
+            1668,
+            1684
+          ]
+        }
+      ],
+      "instructions": 10
+    },
+    {
+      "id": "adder",
+      "input": [
+        3,
+        2
+      ],
+      "source": "u4 a = 3;\nu4 b = 2;\nwhile (b != 0) {\n  b--;\n  a++;\n}\nhalt();",
+      "assembly": "I0: TEST 4, I1, I5\nI1: TEST 5, I2, I5\nI2: TEST 6, I3, I5\nI3: TEST 7, I4, I5\nI4: HALT\nI5: TGL 4, I6, I9\nI6: TGL 5, I7, I9\nI7: TGL 6, I8, I9\nI8: TGL 7, I9, I9\nI9: TGL 0, I0, I10\nI10: TGL 1, I0, I11\nI11: TGL 2, I0, I12\nI12: TGL 3, I0, I0",
+      "unique": true,
+      "events": [
+        {
+          "kind": "guard",
+          "span": {
+            "start": 20,
+            "end": 52
+          },
+          "condition": {
+            "tag": "!=",
+            "a": {
+              "tag": "var",
+              "name": "b"
+            },
+            "b": {
+              "tag": "number",
+              "value": 0
+            }
+          },
+          "decision": true,
+          "before": 35,
+          "after": 35,
+          "range": [
+            0,
+            2
+          ],
+          "umcRange": [
+            0,
+            268
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "dec",
+          "name": "b",
+          "mask": 240,
+          "span": {
+            "start": 39,
+            "end": 43
+          },
+          "before": 35,
+          "after": 19,
+          "range": [
+            2,
+            4
+          ],
+          "umcRange": [
+            268,
+            668
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "inc",
+          "name": "a",
+          "mask": 15,
+          "span": {
+            "start": 46,
+            "end": 50
+          },
+          "before": 19,
+          "after": 20,
+          "range": [
+            4,
+            7
+          ],
+          "umcRange": [
+            668,
+            1430
+          ]
+        },
+        {
+          "kind": "guard",
+          "span": {
+            "start": 20,
+            "end": 52
+          },
+          "condition": {
+            "tag": "!=",
+            "a": {
+              "tag": "var",
+              "name": "b"
+            },
+            "b": {
+              "tag": "number",
+              "value": 0
+            }
+          },
+          "decision": true,
+          "before": 20,
+          "after": 20,
+          "range": [
+            7,
+            8
+          ],
+          "umcRange": [
+            1430,
+            1558
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "dec",
+          "name": "b",
+          "mask": 240,
+          "span": {
+            "start": 39,
+            "end": 43
+          },
+          "before": 20,
+          "after": 4,
+          "range": [
+            8,
+            9
+          ],
+          "umcRange": [
+            1558,
+            1752
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "inc",
+          "name": "a",
+          "mask": 15,
+          "span": {
+            "start": 46,
+            "end": 50
+          },
+          "before": 4,
+          "after": 5,
+          "range": [
+            9,
+            10
+          ],
+          "umcRange": [
+            1752,
+            1994
+          ]
+        },
+        {
+          "kind": "guard",
+          "span": {
+            "start": 20,
+            "end": 52
+          },
+          "condition": {
+            "tag": "!=",
+            "a": {
+              "tag": "var",
+              "name": "b"
+            },
+            "b": {
+              "tag": "number",
+              "value": 0
+            }
+          },
+          "decision": false,
+          "before": 5,
+          "after": 5,
+          "range": [
+            10,
+            14
+          ],
+          "umcRange": [
+            1994,
+            2578
+          ]
+        },
+        {
+          "kind": "halt",
+          "span": {
+            "start": 53,
+            "end": 60
+          },
+          "before": 5,
+          "after": 5,
+          "range": [
+            14,
+            15
+          ],
+          "umcRange": [
+            2578,
+            2594
+          ]
+        }
+      ],
+      "instructions": 15
+    },
+    {
+      "id": "adder",
+      "input": [
+        3,
+        3
+      ],
+      "source": "u4 a = 3;\nu4 b = 3;\nwhile (b != 0) {\n  b--;\n  a++;\n}\nhalt();",
+      "assembly": "I0: TEST 4, I1, I5\nI1: TEST 5, I2, I5\nI2: TEST 6, I3, I5\nI3: TEST 7, I4, I5\nI4: HALT\nI5: TGL 4, I6, I9\nI6: TGL 5, I7, I9\nI7: TGL 6, I8, I9\nI8: TGL 7, I9, I9\nI9: TGL 0, I0, I10\nI10: TGL 1, I0, I11\nI11: TGL 2, I0, I12\nI12: TGL 3, I0, I0",
+      "unique": true,
+      "events": [
+        {
+          "kind": "guard",
+          "span": {
+            "start": 20,
+            "end": 52
+          },
+          "condition": {
+            "tag": "!=",
+            "a": {
+              "tag": "var",
+              "name": "b"
+            },
+            "b": {
+              "tag": "number",
+              "value": 0
+            }
+          },
+          "decision": true,
+          "before": 51,
+          "after": 51,
+          "range": [
+            0,
+            1
+          ],
+          "umcRange": [
+            0,
+            128
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "dec",
+          "name": "b",
+          "mask": 240,
+          "span": {
+            "start": 39,
+            "end": 43
+          },
+          "before": 51,
+          "after": 35,
+          "range": [
+            1,
+            2
+          ],
+          "umcRange": [
+            128,
+            322
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "inc",
+          "name": "a",
+          "mask": 15,
+          "span": {
+            "start": 46,
+            "end": 50
+          },
+          "before": 35,
+          "after": 36,
+          "range": [
+            2,
+            5
+          ],
+          "umcRange": [
+            322,
+            1084
+          ]
+        },
+        {
+          "kind": "guard",
+          "span": {
+            "start": 20,
+            "end": 52
+          },
+          "condition": {
+            "tag": "!=",
+            "a": {
+              "tag": "var",
+              "name": "b"
+            },
+            "b": {
+              "tag": "number",
+              "value": 0
+            }
+          },
+          "decision": true,
+          "before": 36,
+          "after": 36,
+          "range": [
+            5,
+            7
+          ],
+          "umcRange": [
+            1084,
+            1352
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "dec",
+          "name": "b",
+          "mask": 240,
+          "span": {
+            "start": 39,
+            "end": 43
+          },
+          "before": 36,
+          "after": 20,
+          "range": [
+            7,
+            9
+          ],
+          "umcRange": [
+            1352,
+            1752
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "inc",
+          "name": "a",
+          "mask": 15,
+          "span": {
+            "start": 46,
+            "end": 50
+          },
+          "before": 20,
+          "after": 21,
+          "range": [
+            9,
+            10
+          ],
+          "umcRange": [
+            1752,
+            1994
+          ]
+        },
+        {
+          "kind": "guard",
+          "span": {
+            "start": 20,
+            "end": 52
+          },
+          "condition": {
+            "tag": "!=",
+            "a": {
+              "tag": "var",
+              "name": "b"
+            },
+            "b": {
+              "tag": "number",
+              "value": 0
+            }
+          },
+          "decision": true,
+          "before": 21,
+          "after": 21,
+          "range": [
+            10,
+            11
+          ],
+          "umcRange": [
+            1994,
+            2122
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "dec",
+          "name": "b",
+          "mask": 240,
+          "span": {
+            "start": 39,
+            "end": 43
+          },
+          "before": 21,
+          "after": 5,
+          "range": [
+            11,
+            12
+          ],
+          "umcRange": [
+            2122,
+            2316
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "inc",
+          "name": "a",
+          "mask": 15,
+          "span": {
+            "start": 46,
+            "end": 50
+          },
+          "before": 5,
+          "after": 6,
+          "range": [
+            12,
+            14
+          ],
+          "umcRange": [
+            2316,
+            2812
+          ]
+        },
+        {
+          "kind": "guard",
+          "span": {
+            "start": 20,
+            "end": 52
+          },
+          "condition": {
+            "tag": "!=",
+            "a": {
+              "tag": "var",
+              "name": "b"
+            },
+            "b": {
+              "tag": "number",
+              "value": 0
+            }
+          },
+          "decision": false,
+          "before": 6,
+          "after": 6,
+          "range": [
+            14,
+            18
+          ],
+          "umcRange": [
+            2812,
+            3396
+          ]
+        },
+        {
+          "kind": "halt",
+          "span": {
+            "start": 53,
+            "end": 60
+          },
+          "before": 6,
+          "after": 6,
+          "range": [
+            18,
+            19
+          ],
+          "umcRange": [
+            3396,
+            3412
+          ]
+        }
+      ],
+      "instructions": 19
+    },
+    {
+      "id": "inc",
+      "input": [
+        0
+      ],
+      "source": "u4 n = 0;\nn++;\nhalt();",
+      "assembly": "I0: TGL 0, I1, I2\nI1: HALT\nI2: TGL 1, I1, I3\nI3: TGL 2, I1, I4\nI4: TGL 3, I1, I1",
+      "unique": true,
+      "events": [
+        {
+          "kind": "mutation",
+          "tag": "inc",
+          "name": "n",
+          "mask": 15,
+          "span": {
+            "start": 10,
+            "end": 14
+          },
+          "before": 0,
+          "after": 1,
+          "range": [
+            0,
+            1
+          ],
+          "umcRange": [
+            0,
+            118
+          ]
+        },
+        {
+          "kind": "halt",
+          "span": {
+            "start": 15,
+            "end": 22
+          },
+          "before": 1,
+          "after": 1,
+          "range": [
+            1,
+            2
+          ],
+          "umcRange": [
+            118,
+            134
+          ]
+        }
+      ],
+      "instructions": 2
+    },
+    {
+      "id": "inc",
+      "input": [
+        1
+      ],
+      "source": "u4 n = 1;\nn++;\nhalt();",
+      "assembly": "I0: TGL 0, I1, I2\nI1: HALT\nI2: TGL 1, I1, I3\nI3: TGL 2, I1, I4\nI4: TGL 3, I1, I1",
+      "unique": true,
+      "events": [
+        {
+          "kind": "mutation",
+          "tag": "inc",
+          "name": "n",
+          "mask": 15,
+          "span": {
+            "start": 10,
+            "end": 14
+          },
+          "before": 1,
+          "after": 2,
+          "range": [
+            0,
+            2
+          ],
+          "umcRange": [
+            0,
+            260
+          ]
+        },
+        {
+          "kind": "halt",
+          "span": {
+            "start": 15,
+            "end": 22
+          },
+          "before": 2,
+          "after": 2,
+          "range": [
+            2,
+            3
+          ],
+          "umcRange": [
+            260,
+            276
+          ]
+        }
+      ],
+      "instructions": 3
+    },
+    {
+      "id": "inc",
+      "input": [
+        2
+      ],
+      "source": "u4 n = 2;\nn++;\nhalt();",
+      "assembly": "I0: TGL 0, I1, I2\nI1: HALT\nI2: TGL 1, I1, I3\nI3: TGL 2, I1, I4\nI4: TGL 3, I1, I1",
+      "unique": true,
+      "events": [
+        {
+          "kind": "mutation",
+          "tag": "inc",
+          "name": "n",
+          "mask": 15,
+          "span": {
+            "start": 10,
+            "end": 14
+          },
+          "before": 2,
+          "after": 3,
+          "range": [
+            0,
+            1
+          ],
+          "umcRange": [
+            0,
+            118
+          ]
+        },
+        {
+          "kind": "halt",
+          "span": {
+            "start": 15,
+            "end": 22
+          },
+          "before": 3,
+          "after": 3,
+          "range": [
+            1,
+            2
+          ],
+          "umcRange": [
+            118,
+            134
+          ]
+        }
+      ],
+      "instructions": 2
+    },
+    {
+      "id": "inc",
+      "input": [
+        3
+      ],
+      "source": "u4 n = 3;\nn++;\nhalt();",
+      "assembly": "I0: TGL 0, I1, I2\nI1: HALT\nI2: TGL 1, I1, I3\nI3: TGL 2, I1, I4\nI4: TGL 3, I1, I1",
+      "unique": true,
+      "events": [
+        {
+          "kind": "mutation",
+          "tag": "inc",
+          "name": "n",
+          "mask": 15,
+          "span": {
+            "start": 10,
+            "end": 14
+          },
+          "before": 3,
+          "after": 4,
+          "range": [
+            0,
+            3
+          ],
+          "umcRange": [
+            0,
+            414
+          ]
+        },
+        {
+          "kind": "halt",
+          "span": {
+            "start": 15,
+            "end": 22
+          },
+          "before": 4,
+          "after": 4,
+          "range": [
+            3,
+            4
+          ],
+          "umcRange": [
+            414,
+            430
+          ]
+        }
+      ],
+      "instructions": 4
+    },
+    {
+      "id": "inc",
+      "input": [
+        4
+      ],
+      "source": "u4 n = 4;\nn++;\nhalt();",
+      "assembly": "I0: TGL 0, I1, I2\nI1: HALT\nI2: TGL 1, I1, I3\nI3: TGL 2, I1, I4\nI4: TGL 3, I1, I1",
+      "unique": true,
+      "events": [
+        {
+          "kind": "mutation",
+          "tag": "inc",
+          "name": "n",
+          "mask": 15,
+          "span": {
+            "start": 10,
+            "end": 14
+          },
+          "before": 4,
+          "after": 5,
+          "range": [
+            0,
+            1
+          ],
+          "umcRange": [
+            0,
+            118
+          ]
+        },
+        {
+          "kind": "halt",
+          "span": {
+            "start": 15,
+            "end": 22
+          },
+          "before": 5,
+          "after": 5,
+          "range": [
+            1,
+            2
+          ],
+          "umcRange": [
+            118,
+            134
+          ]
+        }
+      ],
+      "instructions": 2
+    },
+    {
+      "id": "inc",
+      "input": [
+        5
+      ],
+      "source": "u4 n = 5;\nn++;\nhalt();",
+      "assembly": "I0: TGL 0, I1, I2\nI1: HALT\nI2: TGL 1, I1, I3\nI3: TGL 2, I1, I4\nI4: TGL 3, I1, I1",
+      "unique": true,
+      "events": [
+        {
+          "kind": "mutation",
+          "tag": "inc",
+          "name": "n",
+          "mask": 15,
+          "span": {
+            "start": 10,
+            "end": 14
+          },
+          "before": 5,
+          "after": 6,
+          "range": [
+            0,
+            2
+          ],
+          "umcRange": [
+            0,
+            260
+          ]
+        },
+        {
+          "kind": "halt",
+          "span": {
+            "start": 15,
+            "end": 22
+          },
+          "before": 6,
+          "after": 6,
+          "range": [
+            2,
+            3
+          ],
+          "umcRange": [
+            260,
+            276
+          ]
+        }
+      ],
+      "instructions": 3
+    },
+    {
+      "id": "inc",
+      "input": [
+        6
+      ],
+      "source": "u4 n = 6;\nn++;\nhalt();",
+      "assembly": "I0: TGL 0, I1, I2\nI1: HALT\nI2: TGL 1, I1, I3\nI3: TGL 2, I1, I4\nI4: TGL 3, I1, I1",
+      "unique": true,
+      "events": [
+        {
+          "kind": "mutation",
+          "tag": "inc",
+          "name": "n",
+          "mask": 15,
+          "span": {
+            "start": 10,
+            "end": 14
+          },
+          "before": 6,
+          "after": 7,
+          "range": [
+            0,
+            1
+          ],
+          "umcRange": [
+            0,
+            118
+          ]
+        },
+        {
+          "kind": "halt",
+          "span": {
+            "start": 15,
+            "end": 22
+          },
+          "before": 7,
+          "after": 7,
+          "range": [
+            1,
+            2
+          ],
+          "umcRange": [
+            118,
+            134
+          ]
+        }
+      ],
+      "instructions": 2
+    },
+    {
+      "id": "inc",
+      "input": [
+        7
+      ],
+      "source": "u4 n = 7;\nn++;\nhalt();",
+      "assembly": "I0: TGL 0, I1, I2\nI1: HALT\nI2: TGL 1, I1, I3\nI3: TGL 2, I1, I4\nI4: TGL 3, I1, I1",
+      "unique": true,
+      "events": [
+        {
+          "kind": "mutation",
+          "tag": "inc",
+          "name": "n",
+          "mask": 15,
+          "span": {
+            "start": 10,
+            "end": 14
+          },
+          "before": 7,
+          "after": 8,
+          "range": [
+            0,
+            4
+          ],
+          "umcRange": [
+            0,
+            580
+          ]
+        },
+        {
+          "kind": "halt",
+          "span": {
+            "start": 15,
+            "end": 22
+          },
+          "before": 8,
+          "after": 8,
+          "range": [
+            4,
+            5
+          ],
+          "umcRange": [
+            580,
+            596
+          ]
+        }
+      ],
+      "instructions": 5
+    },
+    {
+      "id": "inc",
+      "input": [
+        8
+      ],
+      "source": "u4 n = 8;\nn++;\nhalt();",
+      "assembly": "I0: TGL 0, I1, I2\nI1: HALT\nI2: TGL 1, I1, I3\nI3: TGL 2, I1, I4\nI4: TGL 3, I1, I1",
+      "unique": true,
+      "events": [
+        {
+          "kind": "mutation",
+          "tag": "inc",
+          "name": "n",
+          "mask": 15,
+          "span": {
+            "start": 10,
+            "end": 14
+          },
+          "before": 8,
+          "after": 9,
+          "range": [
+            0,
+            1
+          ],
+          "umcRange": [
+            0,
+            118
+          ]
+        },
+        {
+          "kind": "halt",
+          "span": {
+            "start": 15,
+            "end": 22
+          },
+          "before": 9,
+          "after": 9,
+          "range": [
+            1,
+            2
+          ],
+          "umcRange": [
+            118,
+            134
+          ]
+        }
+      ],
+      "instructions": 2
+    },
+    {
+      "id": "inc",
+      "input": [
+        9
+      ],
+      "source": "u4 n = 9;\nn++;\nhalt();",
+      "assembly": "I0: TGL 0, I1, I2\nI1: HALT\nI2: TGL 1, I1, I3\nI3: TGL 2, I1, I4\nI4: TGL 3, I1, I1",
+      "unique": true,
+      "events": [
+        {
+          "kind": "mutation",
+          "tag": "inc",
+          "name": "n",
+          "mask": 15,
+          "span": {
+            "start": 10,
+            "end": 14
+          },
+          "before": 9,
+          "after": 10,
+          "range": [
+            0,
+            2
+          ],
+          "umcRange": [
+            0,
+            260
+          ]
+        },
+        {
+          "kind": "halt",
+          "span": {
+            "start": 15,
+            "end": 22
+          },
+          "before": 10,
+          "after": 10,
+          "range": [
+            2,
+            3
+          ],
+          "umcRange": [
+            260,
+            276
+          ]
+        }
+      ],
+      "instructions": 3
+    },
+    {
+      "id": "inc",
+      "input": [
+        10
+      ],
+      "source": "u4 n = 10;\nn++;\nhalt();",
+      "assembly": "I0: TGL 0, I1, I2\nI1: HALT\nI2: TGL 1, I1, I3\nI3: TGL 2, I1, I4\nI4: TGL 3, I1, I1",
+      "unique": true,
+      "events": [
+        {
+          "kind": "mutation",
+          "tag": "inc",
+          "name": "n",
+          "mask": 15,
+          "span": {
+            "start": 11,
+            "end": 15
+          },
+          "before": 10,
+          "after": 11,
+          "range": [
+            0,
+            1
+          ],
+          "umcRange": [
+            0,
+            118
+          ]
+        },
+        {
+          "kind": "halt",
+          "span": {
+            "start": 16,
+            "end": 23
+          },
+          "before": 11,
+          "after": 11,
+          "range": [
+            1,
+            2
+          ],
+          "umcRange": [
+            118,
+            134
+          ]
+        }
+      ],
+      "instructions": 2
+    },
+    {
+      "id": "inc",
+      "input": [
+        11
+      ],
+      "source": "u4 n = 11;\nn++;\nhalt();",
+      "assembly": "I0: TGL 0, I1, I2\nI1: HALT\nI2: TGL 1, I1, I3\nI3: TGL 2, I1, I4\nI4: TGL 3, I1, I1",
+      "unique": true,
+      "events": [
+        {
+          "kind": "mutation",
+          "tag": "inc",
+          "name": "n",
+          "mask": 15,
+          "span": {
+            "start": 11,
+            "end": 15
+          },
+          "before": 11,
+          "after": 12,
+          "range": [
+            0,
+            3
+          ],
+          "umcRange": [
+            0,
+            414
+          ]
+        },
+        {
+          "kind": "halt",
+          "span": {
+            "start": 16,
+            "end": 23
+          },
+          "before": 12,
+          "after": 12,
+          "range": [
+            3,
+            4
+          ],
+          "umcRange": [
+            414,
+            430
+          ]
+        }
+      ],
+      "instructions": 4
+    },
+    {
+      "id": "inc",
+      "input": [
+        12
+      ],
+      "source": "u4 n = 12;\nn++;\nhalt();",
+      "assembly": "I0: TGL 0, I1, I2\nI1: HALT\nI2: TGL 1, I1, I3\nI3: TGL 2, I1, I4\nI4: TGL 3, I1, I1",
+      "unique": true,
+      "events": [
+        {
+          "kind": "mutation",
+          "tag": "inc",
+          "name": "n",
+          "mask": 15,
+          "span": {
+            "start": 11,
+            "end": 15
+          },
+          "before": 12,
+          "after": 13,
+          "range": [
+            0,
+            1
+          ],
+          "umcRange": [
+            0,
+            118
+          ]
+        },
+        {
+          "kind": "halt",
+          "span": {
+            "start": 16,
+            "end": 23
+          },
+          "before": 13,
+          "after": 13,
+          "range": [
+            1,
+            2
+          ],
+          "umcRange": [
+            118,
+            134
+          ]
+        }
+      ],
+      "instructions": 2
+    },
+    {
+      "id": "inc",
+      "input": [
+        13
+      ],
+      "source": "u4 n = 13;\nn++;\nhalt();",
+      "assembly": "I0: TGL 0, I1, I2\nI1: HALT\nI2: TGL 1, I1, I3\nI3: TGL 2, I1, I4\nI4: TGL 3, I1, I1",
+      "unique": true,
+      "events": [
+        {
+          "kind": "mutation",
+          "tag": "inc",
+          "name": "n",
+          "mask": 15,
+          "span": {
+            "start": 11,
+            "end": 15
+          },
+          "before": 13,
+          "after": 14,
+          "range": [
+            0,
+            2
+          ],
+          "umcRange": [
+            0,
+            260
+          ]
+        },
+        {
+          "kind": "halt",
+          "span": {
+            "start": 16,
+            "end": 23
+          },
+          "before": 14,
+          "after": 14,
+          "range": [
+            2,
+            3
+          ],
+          "umcRange": [
+            260,
+            276
+          ]
+        }
+      ],
+      "instructions": 3
+    },
+    {
+      "id": "inc",
+      "input": [
+        14
+      ],
+      "source": "u4 n = 14;\nn++;\nhalt();",
+      "assembly": "I0: TGL 0, I1, I2\nI1: HALT\nI2: TGL 1, I1, I3\nI3: TGL 2, I1, I4\nI4: TGL 3, I1, I1",
+      "unique": true,
+      "events": [
+        {
+          "kind": "mutation",
+          "tag": "inc",
+          "name": "n",
+          "mask": 15,
+          "span": {
+            "start": 11,
+            "end": 15
+          },
+          "before": 14,
+          "after": 15,
+          "range": [
+            0,
+            1
+          ],
+          "umcRange": [
+            0,
+            118
+          ]
+        },
+        {
+          "kind": "halt",
+          "span": {
+            "start": 16,
+            "end": 23
+          },
+          "before": 15,
+          "after": 15,
+          "range": [
+            1,
+            2
+          ],
+          "umcRange": [
+            118,
+            134
+          ]
+        }
+      ],
+      "instructions": 2
+    },
+    {
+      "id": "inc",
+      "input": [
+        15
+      ],
+      "source": "u4 n = 15;\nn++;\nhalt();",
+      "assembly": "I0: TGL 0, I1, I2\nI1: HALT\nI2: TGL 1, I1, I3\nI3: TGL 2, I1, I4\nI4: TGL 3, I1, I1",
+      "unique": true,
+      "events": [
+        {
+          "kind": "mutation",
+          "tag": "inc",
+          "name": "n",
+          "mask": 15,
+          "span": {
+            "start": 11,
+            "end": 15
+          },
+          "before": 15,
+          "after": 0,
+          "range": [
+            0,
+            4
+          ],
+          "umcRange": [
+            0,
+            580
+          ]
+        },
+        {
+          "kind": "halt",
+          "span": {
+            "start": 16,
+            "end": 23
+          },
+          "before": 0,
+          "after": 0,
+          "range": [
+            4,
+            5
+          ],
+          "umcRange": [
+            580,
+            596
+          ]
+        }
+      ],
+      "instructions": 5
+    },
+    {
+      "id": "decjz",
+      "input": [
+        0
+      ],
+      "source": "u4 n = 0;\nbit z = 0;\nif (n == 0) {\n  flip(z);\n} else {\n  n--;\n}\nhalt();",
+      "assembly": "I0: TEST 0, I1, I6\nI1: TEST 1, I2, I6\nI2: TEST 2, I3, I6\nI3: TEST 3, I4, I6\nI4: TGL 4, I5, I5\nI5: HALT\nI6: TGL 0, I7, I5\nI7: TGL 1, I8, I5\nI8: TGL 2, I9, I5\nI9: TGL 3, I5, I5",
+      "unique": true,
+      "events": [
+        {
+          "kind": "guard",
+          "span": {
+            "start": 21,
+            "end": 63
+          },
+          "condition": {
+            "tag": "==",
+            "a": {
+              "tag": "var",
+              "name": "n"
+            },
+            "b": {
+              "tag": "number",
+              "value": 0
+            }
+          },
+          "decision": true,
+          "before": 0,
+          "after": 0,
+          "range": [
+            0,
+            4
+          ],
+          "umcRange": [
+            0,
+            584
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "flip",
+          "name": "z",
+          "mask": 16,
+          "span": {
+            "start": 37,
+            "end": 45
+          },
+          "before": 0,
+          "after": 16,
+          "range": [
+            4,
+            5
+          ],
+          "umcRange": [
+            584,
+            766
+          ]
+        },
+        {
+          "kind": "halt",
+          "span": {
+            "start": 64,
+            "end": 71
+          },
+          "before": 16,
+          "after": 16,
+          "range": [
+            5,
+            6
+          ],
+          "umcRange": [
+            766,
+            782
+          ]
+        }
+      ],
+      "instructions": 6
+    },
+    {
+      "id": "decjz",
+      "input": [
+        1
+      ],
+      "source": "u4 n = 1;\nbit z = 0;\nif (n == 0) {\n  flip(z);\n} else {\n  n--;\n}\nhalt();",
+      "assembly": "I0: TEST 0, I1, I6\nI1: TEST 1, I2, I6\nI2: TEST 2, I3, I6\nI3: TEST 3, I4, I6\nI4: TGL 4, I5, I5\nI5: HALT\nI6: TGL 0, I7, I5\nI7: TGL 1, I8, I5\nI8: TGL 2, I9, I5\nI9: TGL 3, I5, I5",
+      "unique": true,
+      "events": [
+        {
+          "kind": "guard",
+          "span": {
+            "start": 21,
+            "end": 63
+          },
+          "condition": {
+            "tag": "==",
+            "a": {
+              "tag": "var",
+              "name": "n"
+            },
+            "b": {
+              "tag": "number",
+              "value": 0
+            }
+          },
+          "decision": false,
+          "before": 1,
+          "after": 1,
+          "range": [
+            0,
+            1
+          ],
+          "umcRange": [
+            0,
+            128
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "dec",
+          "name": "n",
+          "mask": 15,
+          "span": {
+            "start": 57,
+            "end": 61
+          },
+          "before": 1,
+          "after": 0,
+          "range": [
+            1,
+            2
+          ],
+          "umcRange": [
+            128,
+            334
+          ]
+        },
+        {
+          "kind": "halt",
+          "span": {
+            "start": 64,
+            "end": 71
+          },
+          "before": 0,
+          "after": 0,
+          "range": [
+            2,
+            3
+          ],
+          "umcRange": [
+            334,
+            350
+          ]
+        }
+      ],
+      "instructions": 3
+    },
+    {
+      "id": "decjz",
+      "input": [
+        2
+      ],
+      "source": "u4 n = 2;\nbit z = 0;\nif (n == 0) {\n  flip(z);\n} else {\n  n--;\n}\nhalt();",
+      "assembly": "I0: TEST 0, I1, I6\nI1: TEST 1, I2, I6\nI2: TEST 2, I3, I6\nI3: TEST 3, I4, I6\nI4: TGL 4, I5, I5\nI5: HALT\nI6: TGL 0, I7, I5\nI7: TGL 1, I8, I5\nI8: TGL 2, I9, I5\nI9: TGL 3, I5, I5",
+      "unique": true,
+      "events": [
+        {
+          "kind": "guard",
+          "span": {
+            "start": 21,
+            "end": 63
+          },
+          "condition": {
+            "tag": "==",
+            "a": {
+              "tag": "var",
+              "name": "n"
+            },
+            "b": {
+              "tag": "number",
+              "value": 0
+            }
+          },
+          "decision": false,
+          "before": 2,
+          "after": 2,
+          "range": [
+            0,
+            2
+          ],
+          "umcRange": [
+            0,
+            268
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "dec",
+          "name": "n",
+          "mask": 15,
+          "span": {
+            "start": 57,
+            "end": 61
+          },
+          "before": 2,
+          "after": 1,
+          "range": [
+            2,
+            4
+          ],
+          "umcRange": [
+            268,
+            692
+          ]
+        },
+        {
+          "kind": "halt",
+          "span": {
+            "start": 64,
+            "end": 71
+          },
+          "before": 1,
+          "after": 1,
+          "range": [
+            4,
+            5
+          ],
+          "umcRange": [
+            692,
+            708
+          ]
+        }
+      ],
+      "instructions": 5
+    },
+    {
+      "id": "decjz",
+      "input": [
+        3
+      ],
+      "source": "u4 n = 3;\nbit z = 0;\nif (n == 0) {\n  flip(z);\n} else {\n  n--;\n}\nhalt();",
+      "assembly": "I0: TEST 0, I1, I6\nI1: TEST 1, I2, I6\nI2: TEST 2, I3, I6\nI3: TEST 3, I4, I6\nI4: TGL 4, I5, I5\nI5: HALT\nI6: TGL 0, I7, I5\nI7: TGL 1, I8, I5\nI8: TGL 2, I9, I5\nI9: TGL 3, I5, I5",
+      "unique": true,
+      "events": [
+        {
+          "kind": "guard",
+          "span": {
+            "start": 21,
+            "end": 63
+          },
+          "condition": {
+            "tag": "==",
+            "a": {
+              "tag": "var",
+              "name": "n"
+            },
+            "b": {
+              "tag": "number",
+              "value": 0
+            }
+          },
+          "decision": false,
+          "before": 3,
+          "after": 3,
+          "range": [
+            0,
+            1
+          ],
+          "umcRange": [
+            0,
+            128
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "dec",
+          "name": "n",
+          "mask": 15,
+          "span": {
+            "start": 57,
+            "end": 61
+          },
+          "before": 3,
+          "after": 2,
+          "range": [
+            1,
+            2
+          ],
+          "umcRange": [
+            128,
+            334
+          ]
+        },
+        {
+          "kind": "halt",
+          "span": {
+            "start": 64,
+            "end": 71
+          },
+          "before": 2,
+          "after": 2,
+          "range": [
+            2,
+            3
+          ],
+          "umcRange": [
+            334,
+            350
+          ]
+        }
+      ],
+      "instructions": 3
+    },
+    {
+      "id": "decjz",
+      "input": [
+        4
+      ],
+      "source": "u4 n = 4;\nbit z = 0;\nif (n == 0) {\n  flip(z);\n} else {\n  n--;\n}\nhalt();",
+      "assembly": "I0: TEST 0, I1, I6\nI1: TEST 1, I2, I6\nI2: TEST 2, I3, I6\nI3: TEST 3, I4, I6\nI4: TGL 4, I5, I5\nI5: HALT\nI6: TGL 0, I7, I5\nI7: TGL 1, I8, I5\nI8: TGL 2, I9, I5\nI9: TGL 3, I5, I5",
+      "unique": true,
+      "events": [
+        {
+          "kind": "guard",
+          "span": {
+            "start": 21,
+            "end": 63
+          },
+          "condition": {
+            "tag": "==",
+            "a": {
+              "tag": "var",
+              "name": "n"
+            },
+            "b": {
+              "tag": "number",
+              "value": 0
+            }
+          },
+          "decision": false,
+          "before": 4,
+          "after": 4,
+          "range": [
+            0,
+            3
+          ],
+          "umcRange": [
+            0,
+            420
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "dec",
+          "name": "n",
+          "mask": 15,
+          "span": {
+            "start": 57,
+            "end": 61
+          },
+          "before": 4,
+          "after": 3,
+          "range": [
+            3,
+            6
+          ],
+          "umcRange": [
+            420,
+            1074
+          ]
+        },
+        {
+          "kind": "halt",
+          "span": {
+            "start": 64,
+            "end": 71
+          },
+          "before": 3,
+          "after": 3,
+          "range": [
+            6,
+            7
+          ],
+          "umcRange": [
+            1074,
+            1090
+          ]
+        }
+      ],
+      "instructions": 7
+    },
+    {
+      "id": "decjz",
+      "input": [
+        5
+      ],
+      "source": "u4 n = 5;\nbit z = 0;\nif (n == 0) {\n  flip(z);\n} else {\n  n--;\n}\nhalt();",
+      "assembly": "I0: TEST 0, I1, I6\nI1: TEST 1, I2, I6\nI2: TEST 2, I3, I6\nI3: TEST 3, I4, I6\nI4: TGL 4, I5, I5\nI5: HALT\nI6: TGL 0, I7, I5\nI7: TGL 1, I8, I5\nI8: TGL 2, I9, I5\nI9: TGL 3, I5, I5",
+      "unique": true,
+      "events": [
+        {
+          "kind": "guard",
+          "span": {
+            "start": 21,
+            "end": 63
+          },
+          "condition": {
+            "tag": "==",
+            "a": {
+              "tag": "var",
+              "name": "n"
+            },
+            "b": {
+              "tag": "number",
+              "value": 0
+            }
+          },
+          "decision": false,
+          "before": 5,
+          "after": 5,
+          "range": [
+            0,
+            1
+          ],
+          "umcRange": [
+            0,
+            128
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "dec",
+          "name": "n",
+          "mask": 15,
+          "span": {
+            "start": 57,
+            "end": 61
+          },
+          "before": 5,
+          "after": 4,
+          "range": [
+            1,
+            2
+          ],
+          "umcRange": [
+            128,
+            334
+          ]
+        },
+        {
+          "kind": "halt",
+          "span": {
+            "start": 64,
+            "end": 71
+          },
+          "before": 4,
+          "after": 4,
+          "range": [
+            2,
+            3
+          ],
+          "umcRange": [
+            334,
+            350
+          ]
+        }
+      ],
+      "instructions": 3
+    },
+    {
+      "id": "decjz",
+      "input": [
+        6
+      ],
+      "source": "u4 n = 6;\nbit z = 0;\nif (n == 0) {\n  flip(z);\n} else {\n  n--;\n}\nhalt();",
+      "assembly": "I0: TEST 0, I1, I6\nI1: TEST 1, I2, I6\nI2: TEST 2, I3, I6\nI3: TEST 3, I4, I6\nI4: TGL 4, I5, I5\nI5: HALT\nI6: TGL 0, I7, I5\nI7: TGL 1, I8, I5\nI8: TGL 2, I9, I5\nI9: TGL 3, I5, I5",
+      "unique": true,
+      "events": [
+        {
+          "kind": "guard",
+          "span": {
+            "start": 21,
+            "end": 63
+          },
+          "condition": {
+            "tag": "==",
+            "a": {
+              "tag": "var",
+              "name": "n"
+            },
+            "b": {
+              "tag": "number",
+              "value": 0
+            }
+          },
+          "decision": false,
+          "before": 6,
+          "after": 6,
+          "range": [
+            0,
+            2
+          ],
+          "umcRange": [
+            0,
+            268
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "dec",
+          "name": "n",
+          "mask": 15,
+          "span": {
+            "start": 57,
+            "end": 61
+          },
+          "before": 6,
+          "after": 5,
+          "range": [
+            2,
+            4
+          ],
+          "umcRange": [
+            268,
+            692
+          ]
+        },
+        {
+          "kind": "halt",
+          "span": {
+            "start": 64,
+            "end": 71
+          },
+          "before": 5,
+          "after": 5,
+          "range": [
+            4,
+            5
+          ],
+          "umcRange": [
+            692,
+            708
+          ]
+        }
+      ],
+      "instructions": 5
+    },
+    {
+      "id": "decjz",
+      "input": [
+        7
+      ],
+      "source": "u4 n = 7;\nbit z = 0;\nif (n == 0) {\n  flip(z);\n} else {\n  n--;\n}\nhalt();",
+      "assembly": "I0: TEST 0, I1, I6\nI1: TEST 1, I2, I6\nI2: TEST 2, I3, I6\nI3: TEST 3, I4, I6\nI4: TGL 4, I5, I5\nI5: HALT\nI6: TGL 0, I7, I5\nI7: TGL 1, I8, I5\nI8: TGL 2, I9, I5\nI9: TGL 3, I5, I5",
+      "unique": true,
+      "events": [
+        {
+          "kind": "guard",
+          "span": {
+            "start": 21,
+            "end": 63
+          },
+          "condition": {
+            "tag": "==",
+            "a": {
+              "tag": "var",
+              "name": "n"
+            },
+            "b": {
+              "tag": "number",
+              "value": 0
+            }
+          },
+          "decision": false,
+          "before": 7,
+          "after": 7,
+          "range": [
+            0,
+            1
+          ],
+          "umcRange": [
+            0,
+            128
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "dec",
+          "name": "n",
+          "mask": 15,
+          "span": {
+            "start": 57,
+            "end": 61
+          },
+          "before": 7,
+          "after": 6,
+          "range": [
+            1,
+            2
+          ],
+          "umcRange": [
+            128,
+            334
+          ]
+        },
+        {
+          "kind": "halt",
+          "span": {
+            "start": 64,
+            "end": 71
+          },
+          "before": 6,
+          "after": 6,
+          "range": [
+            2,
+            3
+          ],
+          "umcRange": [
+            334,
+            350
+          ]
+        }
+      ],
+      "instructions": 3
+    },
+    {
+      "id": "decjz",
+      "input": [
+        8
+      ],
+      "source": "u4 n = 8;\nbit z = 0;\nif (n == 0) {\n  flip(z);\n} else {\n  n--;\n}\nhalt();",
+      "assembly": "I0: TEST 0, I1, I6\nI1: TEST 1, I2, I6\nI2: TEST 2, I3, I6\nI3: TEST 3, I4, I6\nI4: TGL 4, I5, I5\nI5: HALT\nI6: TGL 0, I7, I5\nI7: TGL 1, I8, I5\nI8: TGL 2, I9, I5\nI9: TGL 3, I5, I5",
+      "unique": true,
+      "events": [
+        {
+          "kind": "guard",
+          "span": {
+            "start": 21,
+            "end": 63
+          },
+          "condition": {
+            "tag": "==",
+            "a": {
+              "tag": "var",
+              "name": "n"
+            },
+            "b": {
+              "tag": "number",
+              "value": 0
+            }
+          },
+          "decision": false,
+          "before": 8,
+          "after": 8,
+          "range": [
+            0,
+            4
+          ],
+          "umcRange": [
+            0,
+            584
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "dec",
+          "name": "n",
+          "mask": 15,
+          "span": {
+            "start": 57,
+            "end": 61
+          },
+          "before": 8,
+          "after": 7,
+          "range": [
+            4,
+            8
+          ],
+          "umcRange": [
+            584,
+            1480
+          ]
+        },
+        {
+          "kind": "halt",
+          "span": {
+            "start": 64,
+            "end": 71
+          },
+          "before": 7,
+          "after": 7,
+          "range": [
+            8,
+            9
+          ],
+          "umcRange": [
+            1480,
+            1496
+          ]
+        }
+      ],
+      "instructions": 9
+    },
+    {
+      "id": "decjz",
+      "input": [
+        9
+      ],
+      "source": "u4 n = 9;\nbit z = 0;\nif (n == 0) {\n  flip(z);\n} else {\n  n--;\n}\nhalt();",
+      "assembly": "I0: TEST 0, I1, I6\nI1: TEST 1, I2, I6\nI2: TEST 2, I3, I6\nI3: TEST 3, I4, I6\nI4: TGL 4, I5, I5\nI5: HALT\nI6: TGL 0, I7, I5\nI7: TGL 1, I8, I5\nI8: TGL 2, I9, I5\nI9: TGL 3, I5, I5",
+      "unique": true,
+      "events": [
+        {
+          "kind": "guard",
+          "span": {
+            "start": 21,
+            "end": 63
+          },
+          "condition": {
+            "tag": "==",
+            "a": {
+              "tag": "var",
+              "name": "n"
+            },
+            "b": {
+              "tag": "number",
+              "value": 0
+            }
+          },
+          "decision": false,
+          "before": 9,
+          "after": 9,
+          "range": [
+            0,
+            1
+          ],
+          "umcRange": [
+            0,
+            128
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "dec",
+          "name": "n",
+          "mask": 15,
+          "span": {
+            "start": 57,
+            "end": 61
+          },
+          "before": 9,
+          "after": 8,
+          "range": [
+            1,
+            2
+          ],
+          "umcRange": [
+            128,
+            334
+          ]
+        },
+        {
+          "kind": "halt",
+          "span": {
+            "start": 64,
+            "end": 71
+          },
+          "before": 8,
+          "after": 8,
+          "range": [
+            2,
+            3
+          ],
+          "umcRange": [
+            334,
+            350
+          ]
+        }
+      ],
+      "instructions": 3
+    },
+    {
+      "id": "decjz",
+      "input": [
+        10
+      ],
+      "source": "u4 n = 10;\nbit z = 0;\nif (n == 0) {\n  flip(z);\n} else {\n  n--;\n}\nhalt();",
+      "assembly": "I0: TEST 0, I1, I6\nI1: TEST 1, I2, I6\nI2: TEST 2, I3, I6\nI3: TEST 3, I4, I6\nI4: TGL 4, I5, I5\nI5: HALT\nI6: TGL 0, I7, I5\nI7: TGL 1, I8, I5\nI8: TGL 2, I9, I5\nI9: TGL 3, I5, I5",
+      "unique": true,
+      "events": [
+        {
+          "kind": "guard",
+          "span": {
+            "start": 22,
+            "end": 64
+          },
+          "condition": {
+            "tag": "==",
+            "a": {
+              "tag": "var",
+              "name": "n"
+            },
+            "b": {
+              "tag": "number",
+              "value": 0
+            }
+          },
+          "decision": false,
+          "before": 10,
+          "after": 10,
+          "range": [
+            0,
+            2
+          ],
+          "umcRange": [
+            0,
+            268
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "dec",
+          "name": "n",
+          "mask": 15,
+          "span": {
+            "start": 58,
+            "end": 62
+          },
+          "before": 10,
+          "after": 9,
+          "range": [
+            2,
+            4
+          ],
+          "umcRange": [
+            268,
+            692
+          ]
+        },
+        {
+          "kind": "halt",
+          "span": {
+            "start": 65,
+            "end": 72
+          },
+          "before": 9,
+          "after": 9,
+          "range": [
+            4,
+            5
+          ],
+          "umcRange": [
+            692,
+            708
+          ]
+        }
+      ],
+      "instructions": 5
+    },
+    {
+      "id": "decjz",
+      "input": [
+        11
+      ],
+      "source": "u4 n = 11;\nbit z = 0;\nif (n == 0) {\n  flip(z);\n} else {\n  n--;\n}\nhalt();",
+      "assembly": "I0: TEST 0, I1, I6\nI1: TEST 1, I2, I6\nI2: TEST 2, I3, I6\nI3: TEST 3, I4, I6\nI4: TGL 4, I5, I5\nI5: HALT\nI6: TGL 0, I7, I5\nI7: TGL 1, I8, I5\nI8: TGL 2, I9, I5\nI9: TGL 3, I5, I5",
+      "unique": true,
+      "events": [
+        {
+          "kind": "guard",
+          "span": {
+            "start": 22,
+            "end": 64
+          },
+          "condition": {
+            "tag": "==",
+            "a": {
+              "tag": "var",
+              "name": "n"
+            },
+            "b": {
+              "tag": "number",
+              "value": 0
+            }
+          },
+          "decision": false,
+          "before": 11,
+          "after": 11,
+          "range": [
+            0,
+            1
+          ],
+          "umcRange": [
+            0,
+            128
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "dec",
+          "name": "n",
+          "mask": 15,
+          "span": {
+            "start": 58,
+            "end": 62
+          },
+          "before": 11,
+          "after": 10,
+          "range": [
+            1,
+            2
+          ],
+          "umcRange": [
+            128,
+            334
+          ]
+        },
+        {
+          "kind": "halt",
+          "span": {
+            "start": 65,
+            "end": 72
+          },
+          "before": 10,
+          "after": 10,
+          "range": [
+            2,
+            3
+          ],
+          "umcRange": [
+            334,
+            350
+          ]
+        }
+      ],
+      "instructions": 3
+    },
+    {
+      "id": "decjz",
+      "input": [
+        12
+      ],
+      "source": "u4 n = 12;\nbit z = 0;\nif (n == 0) {\n  flip(z);\n} else {\n  n--;\n}\nhalt();",
+      "assembly": "I0: TEST 0, I1, I6\nI1: TEST 1, I2, I6\nI2: TEST 2, I3, I6\nI3: TEST 3, I4, I6\nI4: TGL 4, I5, I5\nI5: HALT\nI6: TGL 0, I7, I5\nI7: TGL 1, I8, I5\nI8: TGL 2, I9, I5\nI9: TGL 3, I5, I5",
+      "unique": true,
+      "events": [
+        {
+          "kind": "guard",
+          "span": {
+            "start": 22,
+            "end": 64
+          },
+          "condition": {
+            "tag": "==",
+            "a": {
+              "tag": "var",
+              "name": "n"
+            },
+            "b": {
+              "tag": "number",
+              "value": 0
+            }
+          },
+          "decision": false,
+          "before": 12,
+          "after": 12,
+          "range": [
+            0,
+            3
+          ],
+          "umcRange": [
+            0,
+            420
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "dec",
+          "name": "n",
+          "mask": 15,
+          "span": {
+            "start": 58,
+            "end": 62
+          },
+          "before": 12,
+          "after": 11,
+          "range": [
+            3,
+            6
+          ],
+          "umcRange": [
+            420,
+            1074
+          ]
+        },
+        {
+          "kind": "halt",
+          "span": {
+            "start": 65,
+            "end": 72
+          },
+          "before": 11,
+          "after": 11,
+          "range": [
+            6,
+            7
+          ],
+          "umcRange": [
+            1074,
+            1090
+          ]
+        }
+      ],
+      "instructions": 7
+    },
+    {
+      "id": "decjz",
+      "input": [
+        13
+      ],
+      "source": "u4 n = 13;\nbit z = 0;\nif (n == 0) {\n  flip(z);\n} else {\n  n--;\n}\nhalt();",
+      "assembly": "I0: TEST 0, I1, I6\nI1: TEST 1, I2, I6\nI2: TEST 2, I3, I6\nI3: TEST 3, I4, I6\nI4: TGL 4, I5, I5\nI5: HALT\nI6: TGL 0, I7, I5\nI7: TGL 1, I8, I5\nI8: TGL 2, I9, I5\nI9: TGL 3, I5, I5",
+      "unique": true,
+      "events": [
+        {
+          "kind": "guard",
+          "span": {
+            "start": 22,
+            "end": 64
+          },
+          "condition": {
+            "tag": "==",
+            "a": {
+              "tag": "var",
+              "name": "n"
+            },
+            "b": {
+              "tag": "number",
+              "value": 0
+            }
+          },
+          "decision": false,
+          "before": 13,
+          "after": 13,
+          "range": [
+            0,
+            1
+          ],
+          "umcRange": [
+            0,
+            128
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "dec",
+          "name": "n",
+          "mask": 15,
+          "span": {
+            "start": 58,
+            "end": 62
+          },
+          "before": 13,
+          "after": 12,
+          "range": [
+            1,
+            2
+          ],
+          "umcRange": [
+            128,
+            334
+          ]
+        },
+        {
+          "kind": "halt",
+          "span": {
+            "start": 65,
+            "end": 72
+          },
+          "before": 12,
+          "after": 12,
+          "range": [
+            2,
+            3
+          ],
+          "umcRange": [
+            334,
+            350
+          ]
+        }
+      ],
+      "instructions": 3
+    },
+    {
+      "id": "decjz",
+      "input": [
+        14
+      ],
+      "source": "u4 n = 14;\nbit z = 0;\nif (n == 0) {\n  flip(z);\n} else {\n  n--;\n}\nhalt();",
+      "assembly": "I0: TEST 0, I1, I6\nI1: TEST 1, I2, I6\nI2: TEST 2, I3, I6\nI3: TEST 3, I4, I6\nI4: TGL 4, I5, I5\nI5: HALT\nI6: TGL 0, I7, I5\nI7: TGL 1, I8, I5\nI8: TGL 2, I9, I5\nI9: TGL 3, I5, I5",
+      "unique": true,
+      "events": [
+        {
+          "kind": "guard",
+          "span": {
+            "start": 22,
+            "end": 64
+          },
+          "condition": {
+            "tag": "==",
+            "a": {
+              "tag": "var",
+              "name": "n"
+            },
+            "b": {
+              "tag": "number",
+              "value": 0
+            }
+          },
+          "decision": false,
+          "before": 14,
+          "after": 14,
+          "range": [
+            0,
+            2
+          ],
+          "umcRange": [
+            0,
+            268
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "dec",
+          "name": "n",
+          "mask": 15,
+          "span": {
+            "start": 58,
+            "end": 62
+          },
+          "before": 14,
+          "after": 13,
+          "range": [
+            2,
+            4
+          ],
+          "umcRange": [
+            268,
+            692
+          ]
+        },
+        {
+          "kind": "halt",
+          "span": {
+            "start": 65,
+            "end": 72
+          },
+          "before": 13,
+          "after": 13,
+          "range": [
+            4,
+            5
+          ],
+          "umcRange": [
+            692,
+            708
+          ]
+        }
+      ],
+      "instructions": 5
+    },
+    {
+      "id": "decjz",
+      "input": [
+        15
+      ],
+      "source": "u4 n = 15;\nbit z = 0;\nif (n == 0) {\n  flip(z);\n} else {\n  n--;\n}\nhalt();",
+      "assembly": "I0: TEST 0, I1, I6\nI1: TEST 1, I2, I6\nI2: TEST 2, I3, I6\nI3: TEST 3, I4, I6\nI4: TGL 4, I5, I5\nI5: HALT\nI6: TGL 0, I7, I5\nI7: TGL 1, I8, I5\nI8: TGL 2, I9, I5\nI9: TGL 3, I5, I5",
+      "unique": true,
+      "events": [
+        {
+          "kind": "guard",
+          "span": {
+            "start": 22,
+            "end": 64
+          },
+          "condition": {
+            "tag": "==",
+            "a": {
+              "tag": "var",
+              "name": "n"
+            },
+            "b": {
+              "tag": "number",
+              "value": 0
+            }
+          },
+          "decision": false,
+          "before": 15,
+          "after": 15,
+          "range": [
+            0,
+            1
+          ],
+          "umcRange": [
+            0,
+            128
+          ]
+        },
+        {
+          "kind": "mutation",
+          "tag": "dec",
+          "name": "n",
+          "mask": 15,
+          "span": {
+            "start": 58,
+            "end": 62
+          },
+          "before": 15,
+          "after": 14,
+          "range": [
+            1,
+            2
+          ],
+          "umcRange": [
+            128,
+            334
+          ]
+        },
+        {
+          "kind": "halt",
+          "span": {
+            "start": 65,
+            "end": 72
+          },
+          "before": 14,
+          "after": 14,
+          "range": [
+            2,
+            3
+          ],
+          "umcRange": [
+            334,
+            350
+          ]
+        }
+      ],
+      "instructions": 3
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+Accepted symbolic loader for 37568 literal physical sites; all 1232 ROM copies, 32 register cells, 128 RAM payload cells, 360 address replicas, ALU flags and caller markers; distinct PC entries.
+Accepted 8 D-register bit groups, arbitrary D, both caller banks per group.
+Accepted exact address region (5760 sites), all address replicas; A/B ALU region (2912 sites), all A/B bits and flags.
+Accepted all 488 exact RAM slices, 8 ALU digits, 16 write banks, 16 read banks, exact full RAM region ownership.

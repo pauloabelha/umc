@@ -1,0 +1,891 @@
+{
+  "scope": "Contact observations in approximate numerical model, not capture certificate",
+  "totalRecords": 78206,
+  "matchesFrozen": 4,
+  "successIntervalRangesS": {
+    "lastFloorTofirst30mm": [
+      1.4536458333333333,
+      1.4697916666666666
+    ],
+    "first30mmTofirst60mm": [
+      0.6822916666666666,
+      0.683203125
+    ],
+    "first60mmTofirstOutFloor": [
+      0.583984375,
+      0.5895833333333333
+    ],
+    "first30mmToExit": [
+      1.6669270833333334,
+      1.6875
+    ],
+    "firstOutFloorToExit": [
+      0.39739583333333334,
+      0.415625
+    ]
+  },
+  "rows": [
+    {
+      "canonicalAtFirst30mm": {
+        "index": 2,
+        "canonicalCenterMm": [
+          4.214322311499645,
+          -58.37433911587858,
+          -9.016141958100306
+        ],
+        "radialOffsetMm": 5.39876624926028
+      },
+      "hz": 960,
+      "phase": 1,
+      "status": "exited",
+      "elapsed": 4.0875,
+      "events": {
+        "firstFloor": {
+          "tick": 29,
+          "seconds": 0.030208333333333334,
+          "position": [
+            0.0200052447617054,
+            0.007540249265730381,
+            -1.3075961008955118e-14
+          ],
+          "positive": [
+            [
+              "component/in-floor",
+              0
+            ]
+          ]
+        },
+        "lastFloor": {
+          "tick": 893,
+          "seconds": 0.9302083333333333,
+          "position": [
+            0.05514882877469063,
+            0.0011286407243460417,
+            -0.002033512806519866
+          ],
+          "positive": [
+            [
+              "component/in-floor",
+              0
+            ],
+            [
+              "component/rotor",
+              32
+            ],
+            [
+              "component/rotor",
+              33
+            ]
+          ]
+        },
+        "firstRotor": {
+          "tick": 171,
+          "seconds": 0.178125,
+          "position": [
+            0.04635898396372795,
+            0.0027088455390185118,
+            -1.6047426470322534e-05
+          ],
+          "positive": [
+            [
+              "component/in-floor",
+              0
+            ],
+            [
+              "component/rotor",
+              17
+            ]
+          ]
+        },
+        "lastRotor": {
+          "tick": 3608,
+          "seconds": 3.7583333333333333,
+          "position": [
+            0.1136140450835228,
+            0.08305812627077103,
+            -0.038829974830150604
+          ],
+          "positive": [
+            [
+              "component/out-floor",
+              0
+            ],
+            [
+              "component/rotor",
+              40
+            ]
+          ]
+        },
+        "firstPocket": {
+          "tick": 171,
+          "seconds": 0.178125,
+          "position": [
+            0.04635898396372795,
+            0.0027088455390185118,
+            -1.6047426470322534e-05
+          ],
+          "positive": [
+            [
+              "component/in-floor",
+              0
+            ],
+            [
+              "component/rotor",
+              17
+            ]
+          ]
+        },
+        "lastPocket": {
+          "tick": 3608,
+          "seconds": 3.7583333333333333,
+          "position": [
+            0.1136140450835228,
+            0.08305812627077103,
+            -0.038829974830150604
+          ],
+          "positive": [
+            [
+              "component/out-floor",
+              0
+            ],
+            [
+              "component/rotor",
+              40
+            ]
+          ]
+        },
+        "first30mm": {
+          "tick": 2304,
+          "seconds": 2.4,
+          "position": [
+            0.09085828065872192,
+            0.030018502846360207,
+            -0.052823059260845184
+          ],
+          "positive": [
+            [
+              "component/retainer",
+              0
+            ],
+            [
+              "component/rotor",
+              34
+            ],
+            [
+              "component/rotor",
+              35
+            ],
+            [
+              "component/rotor",
+              128
+            ]
+          ]
+        },
+        "first60mm": {
+          "tick": 2959,
+          "seconds": 3.082291666666667,
+          "position": [
+            0.09631546586751938,
+            0.0600065253674984,
+            -0.058237235993146896
+          ],
+          "positive": [
+            [
+              "component/retainer",
+              0
+            ],
+            [
+              "component/rotor",
+              34
+            ],
+            [
+              "component/rotor",
+              128
+            ]
+          ]
+        },
+        "firstOutFloor": {
+          "tick": 3525,
+          "seconds": 3.671875,
+          "position": [
+            0.10828593373298645,
+            0.08161120116710663,
+            -0.040860649198293686
+          ],
+          "positive": [
+            [
+              "component/out-floor",
+              0
+            ],
+            [
+              "component/rotor",
+              40
+            ],
+            [
+              "component/rotor",
+              128
+            ]
+          ]
+        },
+        "lastPositiveAny": {
+          "tick": 3924,
+          "seconds": 4.0875,
+          "position": [
+            0.18000435829162598,
+            0.07111354917287827,
+            -0.015306226909160614
+          ],
+          "positive": [
+            [
+              "component/out-floor",
+              0
+            ]
+          ]
+        }
+      },
+      "positivePocketSequence": [
+        {
+          "tick": 171,
+          "ids": [
+            1
+          ]
+        },
+        {
+          "tick": 507,
+          "ids": [
+            2
+          ]
+        }
+      ],
+      "intervalsS": {
+        "lastFloorTofirst30mm": 1.4697916666666666,
+        "first30mmTofirst60mm": 0.6822916666666666,
+        "first60mmTofirstOutFloor": 0.5895833333333333,
+        "first30mmToExit": 1.6875,
+        "firstOutFloorToExit": 0.415625
+      },
+      "records": 3925
+    },
+    {
+      "canonicalAtFirst30mm": null,
+      "hz": 1920,
+      "phase": 1,
+      "status": "escaped",
+      "elapsed": 2.496875,
+      "events": {
+        "firstFloor": {
+          "tick": 58,
+          "seconds": 0.030208333333333334,
+          "position": [
+            0.020004142075777054,
+            0.007540496066212654,
+            -7.12393163936672e-15
+          ],
+          "positive": [
+            [
+              "component/in-floor",
+              0
+            ]
+          ]
+        },
+        "lastFloor": {
+          "tick": 4361,
+          "seconds": 2.271354166666667,
+          "position": [
+            -0.00671785045415163,
+            0.009698678739368916,
+            -0.011848783120512962
+          ],
+          "positive": [
+            [
+              "component/in-floor",
+              0
+            ]
+          ]
+        },
+        "firstRotor": {
+          "tick": 342,
+          "seconds": 0.178125,
+          "position": [
+            0.04636182263493538,
+            0.0027196481823921204,
+            -1.499245445302222e-05
+          ],
+          "positive": [
+            [
+              "component/in-floor",
+              0
+            ],
+            [
+              "component/rotor",
+              17
+            ]
+          ]
+        },
+        "lastRotor": {
+          "tick": 3939,
+          "seconds": 2.0515625,
+          "position": [
+            0.05424328148365021,
+            0.0034189093858003616,
+            -0.0039763664826750755
+          ],
+          "positive": [
+            [
+              "component/rotor",
+              53
+            ]
+          ]
+        },
+        "firstPocket": {
+          "tick": 342,
+          "seconds": 0.178125,
+          "position": [
+            0.04636182263493538,
+            0.0027196481823921204,
+            -1.499245445302222e-05
+          ],
+          "positive": [
+            [
+              "component/in-floor",
+              0
+            ],
+            [
+              "component/rotor",
+              17
+            ]
+          ]
+        },
+        "lastPocket": {
+          "tick": 3939,
+          "seconds": 2.0515625,
+          "position": [
+            0.05424328148365021,
+            0.0034189093858003616,
+            -0.0039763664826750755
+          ],
+          "positive": [
+            [
+              "component/rotor",
+              53
+            ]
+          ]
+        },
+        "first30mm": null,
+        "first60mm": null,
+        "firstOutFloor": null,
+        "lastPositiveAny": {
+          "tick": 4361,
+          "seconds": 2.271354166666667,
+          "position": [
+            -0.00671785045415163,
+            0.009698678739368916,
+            -0.011848783120512962
+          ],
+          "positive": [
+            [
+              "component/in-floor",
+              0
+            ]
+          ]
+        }
+      },
+      "positivePocketSequence": [
+        {
+          "tick": 342,
+          "ids": [
+            1
+          ]
+        },
+        {
+          "tick": 1029,
+          "ids": [
+            2
+          ]
+        },
+        {
+          "tick": 2902,
+          "ids": [
+            3
+          ]
+        }
+      ],
+      "intervalsS": {},
+      "records": 4795
+    },
+    {
+      "canonicalAtFirst30mm": {
+        "index": 6,
+        "canonicalCenterMm": [
+          4.229563778755101,
+          -58.46389361550812,
+          -9.011331667386546
+        ],
+        "radialOffsetMm": 5.466970709461963
+      },
+      "hz": 3840,
+      "phase": 4,
+      "status": "exited",
+      "elapsed": 4.692708333333333,
+      "events": {
+        "firstFloor": {
+          "tick": 116,
+          "seconds": 0.030208333333333334,
+          "position": [
+            0.020003583282232285,
+            0.007540584541857243,
+            -3.678812320691196e-16
+          ],
+          "positive": [
+            [
+              "component/in-floor",
+              0
+            ]
+          ]
+        },
+        "lastFloor": {
+          "tick": 6037,
+          "seconds": 1.5721354166666666,
+          "position": [
+            0.05498692765831947,
+            0.0011704546632245183,
+            -0.003192467615008354
+          ],
+          "positive": [
+            [
+              "component/in-floor",
+              0
+            ],
+            [
+              "component/rotor",
+              104
+            ]
+          ]
+        },
+        "firstRotor": {
+          "tick": 682,
+          "seconds": 0.17760416666666667,
+          "position": [
+            0.04626714810729027,
+            0.0027390664909034967,
+            2.61120953837235e-06
+          ],
+          "positive": [
+            [
+              "component/in-floor",
+              0
+            ],
+            [
+              "component/rotor",
+              130
+            ]
+          ]
+        },
+        "lastRotor": {
+          "tick": 16771,
+          "seconds": 4.367447916666666,
+          "position": [
+            0.11252334713935852,
+            0.08299798518419266,
+            -0.03921320289373398
+          ],
+          "positive": [
+            [
+              "component/out-floor",
+              0
+            ],
+            [
+              "component/rotor",
+              96
+            ]
+          ]
+        },
+        "firstPocket": {
+          "tick": 875,
+          "seconds": 0.22786458333333334,
+          "position": [
+            0.04644903540611267,
+            0.0027000161353498697,
+            0.000881059153471142
+          ],
+          "positive": [
+            [
+              "component/in-floor",
+              0
+            ],
+            [
+              "component/rotor",
+              83
+            ]
+          ]
+        },
+        "lastPocket": {
+          "tick": 16771,
+          "seconds": 4.367447916666666,
+          "position": [
+            0.11252334713935852,
+            0.08299798518419266,
+            -0.03921320289373398
+          ],
+          "positive": [
+            [
+              "component/out-floor",
+              0
+            ],
+            [
+              "component/rotor",
+              96
+            ]
+          ]
+        },
+        "first30mm": {
+          "tick": 11619,
+          "seconds": 3.02578125,
+          "position": [
+            0.09085097163915634,
+            0.030005229637026787,
+            -0.052916381508111954
+          ],
+          "positive": [
+            [
+              "component/retainer",
+              0
+            ],
+            [
+              "component/rotor",
+              106
+            ],
+            [
+              "component/rotor",
+              132
+            ]
+          ]
+        },
+        "first60mm": {
+          "tick": 14239,
+          "seconds": 3.7080729166666666,
+          "position": [
+            0.09631673991680145,
+            0.06000187247991562,
+            -0.05841822549700737
+          ],
+          "positive": [
+            [
+              "component/retainer",
+              0
+            ],
+            [
+              "component/rotor",
+              107
+            ]
+          ]
+        },
+        "firstOutFloor": {
+          "tick": 16494,
+          "seconds": 4.2953125,
+          "position": [
+            0.10820993036031723,
+            0.08156764507293701,
+            -0.04087177664041519
+          ],
+          "positive": [
+            [
+              "component/out-floor",
+              0
+            ],
+            [
+              "component/rotor",
+              96
+            ],
+            [
+              "component/rotor",
+              132
+            ]
+          ]
+        },
+        "lastPositiveAny": {
+          "tick": 18020,
+          "seconds": 4.692708333333333,
+          "position": [
+            0.180069237947464,
+            0.07112371176481247,
+            -0.015270193107426167
+          ],
+          "positive": [
+            [
+              "component/out-floor",
+              0
+            ]
+          ]
+        }
+      },
+      "positivePocketSequence": [
+        {
+          "tick": 875,
+          "ids": [
+            5
+          ]
+        },
+        {
+          "tick": 4153,
+          "ids": [
+            6
+          ]
+        }
+      ],
+      "intervalsS": {
+        "lastFloorTofirst30mm": 1.4536458333333333,
+        "first30mmTofirst60mm": 0.6822916666666666,
+        "first60mmTofirstOutFloor": 0.5872395833333334,
+        "first30mmToExit": 1.6669270833333334,
+        "firstOutFloorToExit": 0.39739583333333334
+      },
+      "records": 18021
+    },
+    {
+      "canonicalAtFirst30mm": {
+        "index": 0,
+        "canonicalCenterMm": [
+          4.195899892697082,
+          -58.41832109521502,
+          -9.026705916546176
+        ],
+        "radialOffsetMm": 5.412069384212234
+      },
+      "hz": 7680,
+      "phase": 4,
+      "status": "exited",
+      "elapsed": 6.701041666666667,
+      "events": {
+        "firstFloor": {
+          "tick": 232,
+          "seconds": 0.030208333333333334,
+          "position": [
+            0.020003292709589005,
+            0.007540646940469742,
+            -5.463659500717368e-16
+          ],
+          "positive": [
+            [
+              "component/in-floor",
+              0
+            ]
+          ]
+        },
+        "lastFloor": {
+          "tick": 27309,
+          "seconds": 3.555859375,
+          "position": [
+            0.05526403337717056,
+            0.0011167452903464437,
+            -0.002109277993440628
+          ],
+          "positive": [
+            [
+              "component/in-floor",
+              0
+            ],
+            [
+              "component/rotor",
+              12
+            ]
+          ]
+        },
+        "firstRotor": {
+          "tick": 1363,
+          "seconds": 0.17747395833333332,
+          "position": [
+            0.04626752808690071,
+            0.0027482770383358,
+            4.699105602412601e-07
+          ],
+          "positive": [
+            [
+              "component/in-floor",
+              0
+            ],
+            [
+              "component/rotor",
+              130
+            ]
+          ]
+        },
+        "lastRotor": {
+          "tick": 48999,
+          "seconds": 6.380078125,
+          "position": [
+            0.11338786035776138,
+            0.08305243402719498,
+            -0.039016395807266235
+          ],
+          "positive": [
+            [
+              "component/out-floor",
+              0
+            ],
+            [
+              "component/rotor",
+              134
+            ]
+          ]
+        },
+        "firstPocket": {
+          "tick": 1748,
+          "seconds": 0.22760416666666666,
+          "position": [
+            0.04644237086176872,
+            0.002712680958211422,
+            0.0008289650431834161
+          ],
+          "positive": [
+            [
+              "component/in-floor",
+              0
+            ],
+            [
+              "component/rotor",
+              83
+            ]
+          ]
+        },
+        "lastPocket": {
+          "tick": 48934,
+          "seconds": 6.371614583333334,
+          "position": [
+            0.11278913170099258,
+            0.08301786333322525,
+            -0.039194148033857346
+          ],
+          "positive": [
+            [
+              "component/rotor",
+              4
+            ],
+            [
+              "component/rotor",
+              134
+            ]
+          ]
+        },
+        "first30mm": {
+          "tick": 38589,
+          "seconds": 5.024609375,
+          "position": [
+            0.09086596965789795,
+            0.030001763254404068,
+            -0.052862998098134995
+          ],
+          "positive": [
+            [
+              "component/retainer",
+              0
+            ],
+            [
+              "component/rotor",
+              14
+            ],
+            [
+              "component/rotor",
+              15
+            ]
+          ]
+        },
+        "first60mm": {
+          "tick": 43836,
+          "seconds": 5.7078125,
+          "position": [
+            0.09633737057447433,
+            0.060003913938999176,
+            -0.05832679197192192
+          ],
+          "positive": [
+            [
+              "component/retainer",
+              0
+            ],
+            [
+              "component/rotor",
+              14
+            ],
+            [
+              "component/rotor",
+              134
+            ]
+          ]
+        },
+        "firstOutFloor": {
+          "tick": 48321,
+          "seconds": 6.291796875,
+          "position": [
+            0.10808555781841278,
+            0.0814860388636589,
+            -0.04097007215023041
+          ],
+          "positive": [
+            [
+              "component/out-floor",
+              0
+            ],
+            [
+              "component/rotor",
+              4
+            ],
+            [
+              "component/rotor",
+              134
+            ]
+          ]
+        },
+        "lastPositiveAny": {
+          "tick": 51464,
+          "seconds": 6.701041666666667,
+          "position": [
+            0.1800069361925125,
+            0.07114692032337189,
+            -0.015302694402635098
+          ],
+          "positive": [
+            [
+              "component/out-floor",
+              0
+            ]
+          ]
+        }
+      },
+      "positivePocketSequence": [
+        {
+          "tick": 1748,
+          "ids": [
+            5
+          ]
+        },
+        {
+          "tick": 8755,
+          "ids": [
+            6
+          ]
+        },
+        {
+          "tick": 16175,
+          "ids": [
+            7
+          ]
+        },
+        {
+          "tick": 24334,
+          "ids": [
+            0
+          ]
+        }
+      ],
+      "intervalsS": {
+        "lastFloorTofirst30mm": 1.46875,
+        "first30mmTofirst60mm": 0.683203125,
+        "first60mmTofirstOutFloor": 0.583984375,
+        "first30mmToExit": 1.6764322916666667,
+        "firstOutFloorToExit": 0.40924479166666666
+      },
+      "records": 51465
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+1 sorter (control delta,helper delta,discord) {'X': (0, 0, 0), 'L': (1, -1, 1), 'R': (-1, 1, 1)} sum 2 exit excess 1
+2 sorter (control delta,helper delta,discord) {'X': (0, 0, 0), 'L': (2, -2, 2), 'R': (-2, 2, 2)} sum 4 exit excess 2
+10 sorter (control delta,helper delta,discord) {'X': (0, 0, 0), 'L': (10, -10, 10), 'R': (-10, 10, 10)} sum 20 exit excess 10
+100 sorter (control delta,helper delta,discord) {'X': (0, 0, 0), 'L': (100, -100, 100), 'R': (-100, 100, 100)} sum 200 exit excess 100
+1000 sorter (control delta,helper delta,discord) {'X': (0, 0, 0), 'L': (1000, -1000, 1000), 'R': (-1000, 1000, 1000)} sum 2000 exit excess 1000

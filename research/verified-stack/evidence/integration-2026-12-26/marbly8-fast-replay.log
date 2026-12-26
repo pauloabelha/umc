@@ -1,0 +1,16 @@
+{
+  "warmMs": 396.090264,
+  "fastMs": 38.9044100000001,
+  "checkedCheckpoints": 57,
+  "nonzeroResidualCheckpoints": 56,
+  "alternateZoomTraversals": 171,
+  "alternateZoomLeafVisits": 400260,
+  "telemetry": {
+    "visits": 133420,
+    "ss": 66710,
+    "ls": 66710,
+    "raw": 898314,
+    "charge": 933940,
+    "debt": 35626
+  }
+}

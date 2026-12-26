@@ -1,0 +1,24 @@
+Rejected ISA reference/canonical observation
+PASS rejected certificates/circuit.json certificates/reject-layout-alias.json certificates/receipt4.json
+Rejected ISA reference/canonical observation
+PASS rejected certificates/circuit.json certificates/reject-layout-missing.json certificates/receipt4.json
+Rejected ISA reference/canonical observation
+PASS rejected certificates/circuit.json certificates/reject-layout-template.json certificates/receipt4.json
+Rejected ISA reference/canonical observation
+PASS rejected certificates/circuit.json certificates/reject-phantom-marker-layout.json certificates/reject-phantom-marker-receipt.json
+Rejected ISA reference/canonical observation
+PASS rejected certificates/reject-entry.json certificates/layout.json certificates/receipt4.json
+Rejected primitive checkpoint
+Accepted independent ISA observation from 25027 to 25643
+PASS rejected certificates/circuit.json certificates/layout.json certificates/reject-event.json
+Rejected primitive checkpoint
+Accepted independent ISA observation from 26875 to 24411
+PASS rejected certificates/reject-branch-wire.json certificates/layout.json certificates/receipt7.json
+Rejected ISA reference/canonical observation
+PASS rejected certificates/circuit.json certificates/layout.json certificates/reject-final.json
+Rejected declared Fibonacci ROM/initial/final endpoints
+PASS rejected certificates/circuit.json certificates/layout.json certificates/reject-empty.json chain
+Rejected declared Fibonacci ROM/initial/final endpoints
+PASS rejected certificates/circuit.json certificates/layout.json certificates/reject-init.json chain
+Rejected declared Fibonacci ROM/initial/final endpoints
+PASS rejected certificates/circuit.json certificates/layout.json certificates/reject-terminal.json chain

@@ -1,0 +1,7 @@
+PASS exhaustive width 1 sites 34 cases 8
+PASS exhaustive width 2 sites 68 cases 32
+PASS exhaustive width 3 sites 102 cases 128
+PASS exhaustive width 4 sites 136 cases 512
+PASS exhaustive width 5 sites 170 cases 2048
+PASS exhaustive width 6 sites 204 cases 8192
+{"cases":12920,"visits":3347500,"lowerCases":384,"lowerCalls":92640,"contacts":621914,"owed":26566,"completedCost":648480}

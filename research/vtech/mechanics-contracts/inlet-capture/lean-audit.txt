@@ -1,0 +1,9 @@
+'UMC.Mechanics.InletCapture.nonempty' depends on axioms: [propext]
+'UMC.Mechanics.InletCapture.root_enclosure' does not depend on any axioms
+'UMC.Mechanics.InletCapture.other_bodies_clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UMC.Mechanics.InletCapture.height_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UMC.Mechanics.InletCapture.tangent_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UMC.Mechanics.InletCapture.fall_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UMC.Mechanics.InletCapture.endpoint_bounds' does not depend on any axioms
+'UMC.Mechanics.InletCapture.flight_time_endpoints' does not depend on any axioms
+'UMC.Mechanics.InletCapture.insufficient_inlet' does not depend on any axioms

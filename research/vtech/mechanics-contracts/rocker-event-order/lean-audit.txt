@@ -1,0 +1,5 @@
+'UMC.Mechanics.RockerOrder.run_iff_suffix' depends on axioms: [propext]
+'UMC.Mechanics.RockerOrder.accepts_three_orders' depends on axioms: [propext]
+'UMC.Mechanics.RockerOrder.run_append' does not depend on any axioms
+'UMC.Mechanics.RockerOrder.exit_prefixes' does not depend on any axioms
+'UMC.Mechanics.RockerOrder.cannot_count_exit_as_ready' depends on axioms: [propext]

@@ -189,10 +189,13 @@ python3 verify_integrity.py
 The verifier checks all locked source bytes, cleans and rebuilds the
 integrated native and prior-art libraries, rejects nonstandard axioms and
 warnings, audits every public PriorArt theorem and checks critical native
-dependency paths. The [current receipt](verification.log) records 202 locked files, 169
-build jobs, 3,739 theorem declarations audited and 127 explicit dependency
-checks. This project-wide count includes supporting lemmas and generated
-theorems.
+dependency paths. The historical main receipt is preserved at commit 2f4d19b (202 locked files,
+169 build jobs, 3,739 audited declarations, 127 dependency checks).
+The [combined receipt](verification.log) verifies 452 locked files, 345
+Lake jobs, 8,019 audited PriorArt/MarbleCore theorem declarations and
+202 dependency checks. One memory-heavy independent job was isolated
+and retried with identical source; see the [integration evidence](../research/verified-stack/evidence/integration-2026-12-26/README.md). Counts include supporting and generated theorems;
+they do not count independent research discoveries.
 
 Change a locked definition only through explicit review of its claim and
 dependent contracts; do not regenerate the lock to conceal a failure.

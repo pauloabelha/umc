@@ -1,0 +1,562 @@
+{
+  "cases": 4,
+  "schedules": 20,
+  "crossings": 3030,
+  "nativeContacts": 20526,
+  "localTransportSegments": 33065,
+  "endingDebt": 684,
+  "chargedContacts": 21210,
+  "failures": [
+    "wrong component owner",
+    "wrong device ID",
+    "discontinuous pre-state",
+    "suppressed/extra data write",
+    "wrong route ID",
+    "missing transport route",
+    "boundary without native contacts",
+    "helper contact after first exit within active call",
+    "rerouted transport destination"
+  ],
+  "rows": [
+    {
+      "lesson": "bit",
+      "input": [
+        0
+      ],
+      "schedule": {
+        "seed": 7,
+        "priority": "control",
+        "idle": "hold"
+      },
+      "contacts": 672,
+      "crossings": 110,
+      "transport": 1021,
+      "debt": 98,
+      "baseCost": 770,
+      "distinctLeaves": 350,
+      "counters": {
+        "B": 110,
+        "X": 171,
+        "C": 110,
+        "H": 61,
+        "D": 110,
+        "S0": 56,
+        "S1": 54
+      },
+      "traceSha256": "926465e57d386df8a0027b12865bf7b9da1584c14b2b5dbaf313e9261ea6e10f"
+    },
+    {
+      "lesson": "bit",
+      "input": [
+        0
+      ],
+      "schedule": {
+        "seed": 11,
+        "priority": "helper",
+        "idle": "drain"
+      },
+      "contacts": 770,
+      "crossings": 110,
+      "transport": 1266,
+      "debt": 0,
+      "baseCost": 770,
+      "distinctLeaves": 350,
+      "counters": {
+        "B": 110,
+        "X": 220,
+        "C": 110,
+        "H": 110,
+        "D": 110,
+        "S0": 56,
+        "S1": 54
+      },
+      "traceSha256": "4eaa852d1ce858c5f322aafa304fca5be925a3c8ef77edf59d47ca482dd9375c"
+    },
+    {
+      "lesson": "bit",
+      "input": [
+        0
+      ],
+      "schedule": {
+        "seed": 6517,
+        "priority": "random",
+        "idle": "random"
+      },
+      "contacts": 770,
+      "crossings": 110,
+      "transport": 1266,
+      "debt": 0,
+      "baseCost": 770,
+      "distinctLeaves": 350,
+      "counters": {
+        "B": 110,
+        "X": 220,
+        "C": 110,
+        "H": 110,
+        "D": 110,
+        "S0": 56,
+        "S1": 54
+      },
+      "traceSha256": "e9e452223ccc031da0057e7d50376fab2fdfe187e3b14ef9abbcebf853cd5549"
+    },
+    {
+      "lesson": "bit",
+      "input": [
+        0
+      ],
+      "schedule": {
+        "seed": 78343,
+        "priority": "random",
+        "idle": "hold"
+      },
+      "contacts": 742,
+      "crossings": 110,
+      "transport": 1184,
+      "debt": 28,
+      "baseCost": 770,
+      "distinctLeaves": 350,
+      "counters": {
+        "B": 110,
+        "X": 210,
+        "C": 110,
+        "H": 92,
+        "D": 110,
+        "S0": 56,
+        "S1": 54
+      },
+      "traceSha256": "996ef185a0cbd4f125f762d97fcb3769cacff642371f208b3006b038291f5338"
+    },
+    {
+      "lesson": "bit",
+      "input": [
+        0
+      ],
+      "schedule": {
+        "seed": 281117,
+        "priority": "random",
+        "idle": "random"
+      },
+      "contacts": 770,
+      "crossings": 110,
+      "transport": 1266,
+      "debt": 0,
+      "baseCost": 770,
+      "distinctLeaves": 350,
+      "counters": {
+        "B": 110,
+        "X": 220,
+        "C": 110,
+        "H": 110,
+        "D": 110,
+        "S0": 56,
+        "S1": 54
+      },
+      "traceSha256": "8b0d053a32f3393488b17b09b3b0d0b3fa039c75eec61006e76f1a24031e3144"
+    },
+    {
+      "lesson": "bit",
+      "input": [
+        1
+      ],
+      "schedule": {
+        "seed": 7,
+        "priority": "control",
+        "idle": "hold"
+      },
+      "contacts": 672,
+      "crossings": 110,
+      "transport": 1019,
+      "debt": 98,
+      "baseCost": 770,
+      "distinctLeaves": 350,
+      "counters": {
+        "B": 110,
+        "X": 171,
+        "C": 110,
+        "H": 61,
+        "D": 110,
+        "S0": 54,
+        "S1": 56
+      },
+      "traceSha256": "20fc4ef1fa15f3ae16d829bb90b015039e3731d54d05300315f87baaa42a33eb"
+    },
+    {
+      "lesson": "bit",
+      "input": [
+        1
+      ],
+      "schedule": {
+        "seed": 11,
+        "priority": "helper",
+        "idle": "drain"
+      },
+      "contacts": 770,
+      "crossings": 110,
+      "transport": 1264,
+      "debt": 0,
+      "baseCost": 770,
+      "distinctLeaves": 350,
+      "counters": {
+        "B": 110,
+        "X": 220,
+        "C": 110,
+        "H": 110,
+        "D": 110,
+        "S0": 54,
+        "S1": 56
+      },
+      "traceSha256": "8124bed5750a2a4536f65ad58dc04bfa8bd767ccb536fa05f210a4bc5c5945b2"
+    },
+    {
+      "lesson": "bit",
+      "input": [
+        1
+      ],
+      "schedule": {
+        "seed": 6517,
+        "priority": "random",
+        "idle": "random"
+      },
+      "contacts": 770,
+      "crossings": 110,
+      "transport": 1264,
+      "debt": 0,
+      "baseCost": 770,
+      "distinctLeaves": 350,
+      "counters": {
+        "B": 110,
+        "X": 220,
+        "C": 110,
+        "H": 110,
+        "D": 110,
+        "S0": 54,
+        "S1": 56
+      },
+      "traceSha256": "49111322448512319115cd4ced375954f496a21b0b6ba7cb5d6de88c9803606c"
+    },
+    {
+      "lesson": "bit",
+      "input": [
+        1
+      ],
+      "schedule": {
+        "seed": 78343,
+        "priority": "random",
+        "idle": "hold"
+      },
+      "contacts": 740,
+      "crossings": 110,
+      "transport": 1177,
+      "debt": 30,
+      "baseCost": 770,
+      "distinctLeaves": 350,
+      "counters": {
+        "B": 110,
+        "X": 209,
+        "C": 110,
+        "H": 91,
+        "D": 110,
+        "S0": 54,
+        "S1": 56
+      },
+      "traceSha256": "e356ce6a257f5c955d31e8c34d2a60aa9d3f0618f9f4da0b3b1a935a1c20dff5"
+    },
+    {
+      "lesson": "bit",
+      "input": [
+        1
+      ],
+      "schedule": {
+        "seed": 281117,
+        "priority": "random",
+        "idle": "random"
+      },
+      "contacts": 770,
+      "crossings": 110,
+      "transport": 1264,
+      "debt": 0,
+      "baseCost": 770,
+      "distinctLeaves": 350,
+      "counters": {
+        "B": 110,
+        "X": 220,
+        "C": 110,
+        "H": 110,
+        "D": 110,
+        "S0": 54,
+        "S1": 56
+      },
+      "traceSha256": "db59a1070184286b121b004bd51981a4334b6093aa76cb49c72678dbdc2c449f"
+    },
+    {
+      "lesson": "not",
+      "input": [
+        0
+      ],
+      "schedule": {
+        "seed": 7,
+        "priority": "control",
+        "idle": "hold"
+      },
+      "contacts": 1580,
+      "crossings": 258,
+      "transport": 2403,
+      "debt": 226,
+      "baseCost": 1806,
+      "distinctLeaves": 804,
+      "counters": {
+        "B": 258,
+        "X": 403,
+        "C": 258,
+        "H": 145,
+        "D": 258,
+        "S0": 130,
+        "S1": 128
+      },
+      "traceSha256": "9cf4c3486ba792950fc2ffb4b57acbb1b8e642c26e0545acfa0354aaf0d911b9"
+    },
+    {
+      "lesson": "not",
+      "input": [
+        0
+      ],
+      "schedule": {
+        "seed": 11,
+        "priority": "helper",
+        "idle": "drain"
+      },
+      "contacts": 1806,
+      "crossings": 258,
+      "transport": 2968,
+      "debt": 0,
+      "baseCost": 1806,
+      "distinctLeaves": 804,
+      "counters": {
+        "B": 258,
+        "X": 516,
+        "C": 258,
+        "H": 258,
+        "D": 258,
+        "S0": 130,
+        "S1": 128
+      },
+      "traceSha256": "73be7a976077fb9d33e8037dc1251ca0187ce43caaf4df4bf32ff53d3daea4bf"
+    },
+    {
+      "lesson": "not",
+      "input": [
+        0
+      ],
+      "schedule": {
+        "seed": 6517,
+        "priority": "random",
+        "idle": "random"
+      },
+      "contacts": 1806,
+      "crossings": 258,
+      "transport": 2968,
+      "debt": 0,
+      "baseCost": 1806,
+      "distinctLeaves": 804,
+      "counters": {
+        "B": 258,
+        "X": 516,
+        "C": 258,
+        "H": 258,
+        "D": 258,
+        "S0": 130,
+        "S1": 128
+      },
+      "traceSha256": "63f5a2527f6430e71b65dd7eb40b462158687c0fab1511abeb0524feb2c22d65"
+    },
+    {
+      "lesson": "not",
+      "input": [
+        0
+      ],
+      "schedule": {
+        "seed": 78343,
+        "priority": "random",
+        "idle": "hold"
+      },
+      "contacts": 1746,
+      "crossings": 258,
+      "transport": 2782,
+      "debt": 60,
+      "baseCost": 1806,
+      "distinctLeaves": 804,
+      "counters": {
+        "B": 258,
+        "X": 498,
+        "C": 258,
+        "H": 216,
+        "D": 258,
+        "S0": 130,
+        "S1": 128
+      },
+      "traceSha256": "cc3bb35114549491355c06ee6d7bd19f0be050ef74832df4dde214e8981f2366"
+    },
+    {
+      "lesson": "not",
+      "input": [
+        0
+      ],
+      "schedule": {
+        "seed": 281117,
+        "priority": "random",
+        "idle": "random"
+      },
+      "contacts": 1806,
+      "crossings": 258,
+      "transport": 2968,
+      "debt": 0,
+      "baseCost": 1806,
+      "distinctLeaves": 804,
+      "counters": {
+        "B": 258,
+        "X": 516,
+        "C": 258,
+        "H": 258,
+        "D": 258,
+        "S0": 130,
+        "S1": 128
+      },
+      "traceSha256": "bdaa02841271a30c508cfc0db8492b76576558e7722f502f81dff26eacd253d4"
+    },
+    {
+      "lesson": "not",
+      "input": [
+        1
+      ],
+      "schedule": {
+        "seed": 7,
+        "priority": "control",
+        "idle": "hold"
+      },
+      "contacts": 780,
+      "crossings": 128,
+      "transport": 1182,
+      "debt": 116,
+      "baseCost": 896,
+      "distinctLeaves": 412,
+      "counters": {
+        "B": 128,
+        "X": 198,
+        "C": 128,
+        "H": 70,
+        "D": 128,
+        "S0": 64,
+        "S1": 64
+      },
+      "traceSha256": "db2821a3ee4a5e89eded67c71547f7b95e6f0373ccfaca1a55164e46d973042d"
+    },
+    {
+      "lesson": "not",
+      "input": [
+        1
+      ],
+      "schedule": {
+        "seed": 11,
+        "priority": "helper",
+        "idle": "drain"
+      },
+      "contacts": 896,
+      "crossings": 128,
+      "transport": 1472,
+      "debt": 0,
+      "baseCost": 896,
+      "distinctLeaves": 412,
+      "counters": {
+        "B": 128,
+        "X": 256,
+        "C": 128,
+        "H": 128,
+        "D": 128,
+        "S0": 64,
+        "S1": 64
+      },
+      "traceSha256": "6c45ce26267f7ba89e8a4b1a4bffdbd40681297e10df57b1310d941842a1ad15"
+    },
+    {
+      "lesson": "not",
+      "input": [
+        1
+      ],
+      "schedule": {
+        "seed": 6517,
+        "priority": "random",
+        "idle": "random"
+      },
+      "contacts": 896,
+      "crossings": 128,
+      "transport": 1472,
+      "debt": 0,
+      "baseCost": 896,
+      "distinctLeaves": 412,
+      "counters": {
+        "B": 128,
+        "X": 256,
+        "C": 128,
+        "H": 128,
+        "D": 128,
+        "S0": 64,
+        "S1": 64
+      },
+      "traceSha256": "28d8b6840fd92dcae15bcf1dbb09bd1ef068a3d32ca9299f38c09d475d30fb3e"
+    },
+    {
+      "lesson": "not",
+      "input": [
+        1
+      ],
+      "schedule": {
+        "seed": 78343,
+        "priority": "random",
+        "idle": "hold"
+      },
+      "contacts": 868,
+      "crossings": 128,
+      "transport": 1387,
+      "debt": 28,
+      "baseCost": 896,
+      "distinctLeaves": 412,
+      "counters": {
+        "B": 128,
+        "X": 247,
+        "C": 128,
+        "H": 109,
+        "D": 128,
+        "S0": 64,
+        "S1": 64
+      },
+      "traceSha256": "a051b98c7e6a18a7344741abf3fe62fc2743b35c5447964ba0ec684ad0a9c0b4"
+    },
+    {
+      "lesson": "not",
+      "input": [
+        1
+      ],
+      "schedule": {
+        "seed": 281117,
+        "priority": "random",
+        "idle": "random"
+      },
+      "contacts": 896,
+      "crossings": 128,
+      "transport": 1472,
+      "debt": 0,
+      "baseCost": 896,
+      "distinctLeaves": 412,
+      "counters": {
+        "B": 128,
+        "X": 256,
+        "C": 128,
+        "H": 128,
+        "D": 128,
+        "S0": 64,
+        "S1": 64
+      },
+      "traceSha256": "88cdd314f5ba6cc120577ef226364608e6f4d8d5fccd8c64a84664497b838d09"
+    }
+  ]
+}

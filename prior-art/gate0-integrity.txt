@@ -1,0 +1,22 @@
+Gate 0 integration at 24 December 2026, 20:00 Rio
+Lean 4.24.0, warningAsError = true.
+Base tree 76915a98f1249178cc5aadee781d683754e8d1bc; all changed Lean/config
+blobs from parent 09cc4a565ad731d279decc8c616d5a2fb7b239a2 read back exactly.
+Fresh baseline lake build: 162 jobs.
+Final clean integration prior to initialization lemma: 178 jobs;
+210 locked files, 3570 theorem declarations, 79 dependency checks.
+Added FullImportInitialization.lean, audited final integrated lake build:
+179 jobs, 215 locked files, 3578 theorem declarations, 80 dependency checks.
+Zero warnings, no sorryAx, only standard axioms.
+Final namespace and native-dependency checks include:
+  PriorArt.TypedElaboration.flatten_sound
+  PriorArt.FlatImport.importCircuit_exact
+  PriorArt.FlatImportFixture.smallCPU_roundTrip
+  PriorArt.OneBarrelReceiptAdapter.blueprint_metered
+  PriorArt.OneBarrelReceiptAdapter.next_blueprint_metered
+  PriorArt.FullImportCheck.replayCheck_sound
+  PriorArt.FullImportCheck.replayCheck_native
+  PriorArt.FullImportCheck.replayCheck_native_from_rest
+Exact reproduction: python verify_integrity.py (clean) or --incremental.
+Actual full game receipt replay: bash replay-gate0.sh /path/to/VTech/research/vtech/lab
+Both inputs 0 and 4 pass, mutated old state/final bit/deleted event rejected.

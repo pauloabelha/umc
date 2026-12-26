@@ -1,0 +1,8 @@
+'UMC.Mechanics.LipEnvelope.lip_z_endpoints' does not depend on any axioms
+'UMC.Mechanics.LipEnvelope.lip_bottom_endpoint' does not depend on any axioms
+'UMC.Mechanics.LipEnvelope.rotor_clearance' does not depend on any axioms
+'UMC.Mechanics.LipEnvelope.travel_distance' does not depend on any axioms
+'UMC.Mechanics.LipEnvelope.rolling_time_endpoints' does not depend on any axioms
+'UMC.Mechanics.LipEnvelope.launch_time' does not depend on any axioms
+'UMC.Mechanics.LipEnvelope.lip_speed_endpoints' does not depend on any axioms
+'UMC.Mechanics.LipEnvelope.observed_late_floor' does not depend on any axioms

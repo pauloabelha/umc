@@ -1,0 +1,1 @@
+Accepted 9728 state-command pairs; 1024512 actual visits; program range 608..824

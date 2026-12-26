@@ -1,0 +1,10 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> universal-marble-computer@0.1.0 test:gpu-schema
+> python3 -m unittest discover -s gpu -p "test_*.py"
+
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.005s
+
+OK

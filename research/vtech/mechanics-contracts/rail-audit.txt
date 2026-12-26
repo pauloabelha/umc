@@ -1,0 +1,7 @@
+'UMC.Mechanics.IdealRail.time_defined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UMC.Mechanics.IdealRail.duration_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UMC.Mechanics.IdealRail.exact_exit' depends on axioms: [propext, Quot.sound]
+'UMC.Mechanics.IdealRail.before_exit' depends on axioms: [propext]
+'UMC.Mechanics.IdealRail.nonvacuous' depends on axioms: [propext]
+'UMC.Mechanics.IdealRail.speed_compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UMC.Mechanics.IdealRail.strict_receiver_counterexample' depends on axioms: [propext]

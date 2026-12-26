@@ -1,0 +1,19 @@
+{
+  "commit": "4fac0cf3b1f9212f0f02c173bac342e6f7508ca2",
+  "source": "src/components/t-gate-mechanism.js",
+  "sourceSha256": "937977bb1394975eed66f171a37a713a2da28e746ab66b8d728260a358cc8640",
+  "nominalHingeInertiaKgM2": "303/1000000000",
+  "nominalCOMHeightM": "1/100",
+  "barrierAt035NJFence": [
+    "76125273/12800",
+    "304513915741/51200000"
+  ],
+  "barrierAt040NJFence": [
+    "193584/25",
+    "24199744/3125"
+  ],
+  "kineticAt6RadPerSecNJ": "5454",
+  "conservativeBarrierLowerNJ": 5947,
+  "allowedFuturePositiveWorkUpperNJ": 492,
+  "scope": "Uniform rigid nominal boxes; Taylor interval conditional on ideal isolated hinge gravity, not actual calibration"
+}

@@ -1,0 +1,7 @@
+Accepted eight flag digits, all B caller banks, LOAD/STORE caller banks
+Accepted 488 actual RAM RegisterCells
+Accepted all shared B write/read links and exact caller routing
+Accepted all literal LOAD/STORE bit callback links
+Accepted all word region disjointness checks
+Accepted all 10 command caller banks, entry/return links, disjoint frames and quiet areas
+Accepted all structural RAM regions

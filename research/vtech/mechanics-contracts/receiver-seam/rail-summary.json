@@ -1,0 +1,224 @@
+{
+  "scope": "Post-guard nominal floor-only sampled segment, not validated continuous Coulomb law",
+  "receiptSha256": "982e40ffec46e405aa7ac46d0ddac7d05b440b180d8b795b3c8a6fb863b7c5b1",
+  "runs": 20,
+  "samples": 15649,
+  "steps": 15629,
+  "floorOnlyRuns": 20,
+  "initialEnvelopePreservedAtAllSamples": 20,
+  "outwardSampleMonotonicRuns": 20,
+  "entryVRange": [
+    0.455888032913208,
+    0.6079117059707642
+  ],
+  "entryURange": [
+    0.46148546600341794,
+    0.5305162315368652
+  ],
+  "minObservedV": 0.455888032913208,
+  "minObservedU": 0.4585449180603027,
+  "maxOneStepLowerHullDecreaseMps": 1.0132789612e-06,
+  "maxOneStepUpperHullIncreaseMps": 2.51770019534e-06,
+  "rows": [
+    {
+      "hz": 960,
+      "x": 86,
+      "side": "left",
+      "samples": 468,
+      "entryV": 0.5917612314224243,
+      "entryU": 0.5106086502075196,
+      "minObservedV": 0.5880869626998901,
+      "minObservedU": 0.5106086502075196
+    },
+    {
+      "hz": 960,
+      "x": 86,
+      "side": "right",
+      "samples": 505,
+      "entryV": 0.5488204956054688,
+      "entryU": 0.5231647567749024,
+      "minObservedV": 0.5448551177978516,
+      "minObservedU": 0.5231647567749024
+    },
+    {
+      "hz": 960,
+      "x": 88,
+      "side": "left",
+      "samples": 525,
+      "entryV": 0.5251057147979736,
+      "entryU": 0.5305162315368652,
+      "minObservedV": 0.5251057147979736,
+      "minObservedU": 0.5277360610961914
+    },
+    {
+      "hz": 960,
+      "x": 88,
+      "side": "right",
+      "samples": 543,
+      "entryV": 0.506803035736084,
+      "entryU": 0.5127287635803223,
+      "minObservedV": 0.506803035736084,
+      "minObservedU": 0.5094214706420899
+    },
+    {
+      "hz": 960,
+      "x": 90,
+      "side": "left",
+      "samples": 576,
+      "entryV": 0.47811639308929443,
+      "entryU": 0.48317952346801757,
+      "minObservedV": 0.47811639308929443,
+      "minObservedU": 0.48050325012207035
+    },
+    {
+      "hz": 960,
+      "x": 90,
+      "side": "right",
+      "samples": 576,
+      "entryV": 0.4782331883907318,
+      "entryU": 0.48322454833984374,
+      "minObservedV": 0.4782331883907318,
+      "minObservedU": 0.4805951881408691
+    },
+    {
+      "hz": 960,
+      "x": 92,
+      "side": "left",
+      "samples": 543,
+      "entryV": 0.5065866708755493,
+      "entryU": 0.5126023330688476,
+      "minObservedV": 0.5065866708755493,
+      "minObservedU": 0.5092413291931152
+    },
+    {
+      "hz": 960,
+      "x": 92,
+      "side": "right",
+      "samples": 457,
+      "entryV": 0.6053856015205383,
+      "entryU": 0.5206052207946777,
+      "minObservedV": 0.602124035358429,
+      "minObservedU": 0.5206052207946777
+    },
+    {
+      "hz": 960,
+      "x": 94,
+      "side": "left",
+      "samples": 493,
+      "entryV": 0.5622872710227966,
+      "entryU": 0.5226212272644043,
+      "minObservedV": 0.5584163069725037,
+      "minObservedU": 0.5226212272644043
+    },
+    {
+      "hz": 960,
+      "x": 94,
+      "side": "right",
+      "samples": 498,
+      "entryV": 0.5562438368797302,
+      "entryU": 0.5062498397827149,
+      "minObservedV": 0.5523335337638855,
+      "minObservedU": 0.5062498397827149
+    },
+    {
+      "hz": 1920,
+      "x": 86,
+      "side": "left",
+      "samples": 999,
+      "entryV": 0.5542731285095215,
+      "entryU": 0.5067380218505859,
+      "minObservedV": 0.5507040023803711,
+      "minObservedU": 0.5067380218505859
+    },
+    {
+      "hz": 1920,
+      "x": 86,
+      "side": "right",
+      "samples": 1001,
+      "entryV": 0.5533586740493774,
+      "entryU": 0.5191796150207519,
+      "minObservedV": 0.5491700768470764,
+      "minObservedU": 0.5191796150207519
+    },
+    {
+      "hz": 1920,
+      "x": 88,
+      "side": "left",
+      "samples": 910,
+      "entryV": 0.6079117059707642,
+      "entryU": 0.5109933128356934,
+      "minObservedV": 0.6046608686447144,
+      "minObservedU": 0.5109933128356934
+    },
+    {
+      "hz": 1920,
+      "x": 88,
+      "side": "right",
+      "samples": 1101,
+      "entryV": 0.49933019280433655,
+      "entryU": 0.5077104835510253,
+      "minObservedV": 0.49933019280433655,
+      "minObservedU": 0.5026409263610839
+    },
+    {
+      "hz": 1920,
+      "x": 90,
+      "side": "left",
+      "samples": 1205,
+      "entryV": 0.45691773295402527,
+      "entryU": 0.46148546600341794,
+      "minObservedV": 0.45691773295402527,
+      "minObservedU": 0.4589267692565918
+    },
+    {
+      "hz": 1920,
+      "x": 90,
+      "side": "right",
+      "samples": 1206,
+      "entryV": 0.455888032913208,
+      "entryU": 0.46247601318359377,
+      "minObservedV": 0.455888032913208,
+      "minObservedU": 0.4585449180603027
+    },
+    {
+      "hz": 1920,
+      "x": 92,
+      "side": "left",
+      "samples": 1106,
+      "entryV": 0.49732017517089844,
+      "entryU": 0.5057717704772949,
+      "minObservedV": 0.49732017517089844,
+      "minObservedU": 0.5006183738708496
+    },
+    {
+      "hz": 1920,
+      "x": 92,
+      "side": "right",
+      "samples": 943,
+      "entryV": 0.5869790315628052,
+      "entryU": 0.5155889549255371,
+      "minObservedV": 0.5836101770401001,
+      "minObservedU": 0.5155889549255371
+    },
+    {
+      "hz": 1920,
+      "x": 94,
+      "side": "left",
+      "samples": 1000,
+      "entryV": 0.5540010333061218,
+      "entryU": 0.5192485580444336,
+      "minObservedV": 0.5497338771820068,
+      "minObservedU": 0.5192485580444336
+    },
+    {
+      "hz": 1920,
+      "x": 94,
+      "side": "right",
+      "samples": 994,
+      "entryV": 0.556757390499115,
+      "entryU": 0.5067604713439942,
+      "minObservedV": 0.5532061457633972,
+      "minObservedU": 0.5067604713439942
+    }
+  ]
+}

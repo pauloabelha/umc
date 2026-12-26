@@ -1,0 +1,1965 @@
+{
+  "rawSHA256": {
+    "960": "e44040157c73f8d9052f6a574678522c92e4f5393a78cf34132d273cc35fd6a1",
+    "480": "96c66a716a34493ce54b975846817b899a6ad1e60f056601a2492fcb1cde06e8",
+    "1920": "003cbfecf17b392e936e2f3ef4e6e8e46eee779206c27de1dbe826e0ca0efde2",
+    "3840": "96ffb12bf784f1cdd5916fcc772192d3e226f403bd8adaf43d9ad39271241114"
+  },
+  "visits": 72,
+  "orders": {
+    "divider,departure,board,zero,exit": 61,
+    "divider,departureAndBoard,zero,exit": 6,
+    "divider,board,departure,zero,exit": 5
+  },
+  "rejected_corruptions": {
+    "omitted": 354,
+    "repeated": 354,
+    "premature_zero": 72,
+    "premature_ready": 72,
+    "wrong_outlet": 72,
+    "wrong_pose": 72
+  },
+  "complete_actual": 0,
+  "exit_prefixes": 72,
+  "readiness_unknown": 72,
+  "rows": [
+    {
+      "resolution": 960,
+      "case": {
+        "x": 86,
+        "y": 73,
+        "z": 5,
+        "r": 11,
+        "pose": "left",
+        "kind": "nominal"
+      },
+      "events": [
+        "divider",
+        "departure",
+        "board",
+        "zero",
+        "exit"
+      ],
+      "ticks": {
+        "divider": 518,
+        "departure": 521,
+        "board": 532,
+        "zero": 545,
+        "exit": 678
+      },
+      "endPhase": "afterExit",
+      "readiness_observed": false
+    },
+    {
+      "resolution": 960,
+      "case": {
+        "x": 86,
+        "y": 73,
+        "z": 5,
+        "r": 11,
+        "pose": "right",
+        "kind": "nominal"
+      },
+      "events": [
+        "divider",
+        "departure",
+        "board",
+        "zero",
+        "exit"
+      ],
+      "ticks": {
+        "divider": 497,
+        "departure": 500,
+        "board": 574,
+        "zero": 590,
+        "exit": 737
+      },
+      "endPhase": "afterExit",
+      "readiness_observed": false
+    },
+    {
+      "resolution": 960,
+      "case": {
+        "x": 88,
+        "y": 73,
+        "z": 5,
+        "r": 11,
+        "pose": "left",
+        "kind": "nominal"
+      },
+      "events": [
+        "divider",
+        "departureAndBoard",
+        "zero",
+        "exit"
+      ],
+      "ticks": {
+        "divider": 509,
+        "departure": 533,
+        "board": 533,
+        "zero": 553,
+        "exit": 708
+      },
+      "endPhase": "afterExit",
+      "readiness_observed": false
+    },
+    {
+      "resolution": 960,
+      "case": {
+        "x": 88,
+        "y": 73,
+        "z": 5,
+        "r": 11,
+        "pose": "right",
+        "kind": "nominal"
+      },
+      "events": [
+        "divider",
+        "departure",
+        "board",
+        "zero",
+        "exit"
+      ],
+      "ticks": {
+        "divider": 500,
+        "departure": 502,
+        "board": 567,
+        "zero": 578,
+        "exit": 735
+      },
+      "endPhase": "afterExit",
+      "readiness_observed": false
+    },
+    {
+      "resolution": 960,
+      "case": {
+        "x": 90,
+        "y": 73,
+        "z": 5,
+        "r": 11,
+        "pose": "left",
+        "kind": "nominal"
+      },
+      "events": [
+        "divider",
+        "departure",
+        "board",
+        "zero",
+        "exit"
+      ],
+      "ticks": {
+        "divider": 503,
+        "departure": 506,
+        "board": 549,
+        "zero": 559,
+        "exit": 712
+      },
+      "endPhase": "afterExit",
+      "readiness_observed": false
+    },
+    {
+      "resolution": 960,
+      "case": {
+        "x": 90,
+        "y": 73,
+        "z": 5,
+        "r": 11,
+        "pose": "right",
+        "kind": "nominal"
+      },
+      "events": [
+        "divider",
+        "departure",
+        "board",
+        "zero",
+        "exit"
+      ],
+      "ticks": {
+        "divider": 503,
+        "departure": 506,
+        "board": 549,
+        "zero": 559,
+        "exit": 712
+      },
+      "endPhase": "afterExit",
+      "readiness_observed": false
+    },
+    {
+      "resolution": 960,
+      "case": {
+        "x": 92,
+        "y": 73,
+        "z": 5,
+        "r": 11,
+        "pose": "left",
+        "kind": "nominal"
+      },
+      "events": [
+        "divider",
+        "departure",
+        "board",
+        "zero",
+        "exit"
+      ],
+      "ticks": {
+        "divider": 500,
+        "departure": 502,
+        "board": 567,
+        "zero": 578,
+        "exit": 735
+      },
+      "endPhase": "afterExit",
+      "readiness_observed": false
+    },
+    {
+      "resolution": 960,
+      "case": {
+        "x": 92,
+        "y": 73,
+        "z": 5,
+        "r": 11,
+        "pose": "right",
+        "kind": "nominal"
+      },
+      "events": [
+        "divider",
+        "departure",
+        "board",
+        "zero",
+        "exit"
+      ],
+      "ticks": {
+        "divider": 509,
+        "departure": 512,
+        "board": 535,
+        "zero": 545,
+        "exit": 675
+      },
+      "endPhase": "afterExit",
+      "readiness_observed": false
+    },
+    {
+      "resolution": 960,
+      "case": {
+        "x": 94,
+        "y": 73,
+        "z": 5,
+        "r": 11,
+        "pose": "left",
+        "kind": "nominal"
+      },
+      "events": [
+        "divider",
+        "departure",
+        "board",
+        "zero",
+        "exit"
+      ],
+      "ticks": {
+        "divider": 497,
+        "departure": 500,
+        "board": 574,
+        "zero": 590,
+        "exit": 735
+      },
+      "endPhase": "afterExit",
+      "readiness_observed": false
+    },
+    {
+      "resolution": 960,
+      "case": {
+        "x": 94,
+        "y": 73,
+        "z": 5,
+        "r": 11,
+        "pose": "right",
+        "kind": "nominal"
+      },
+      "events": [
+        "divider",
+        "departure",
+        "board",
+        "zero",
+        "exit"
+      ],
+      "ticks": {
+        "divider": 518,
+        "departure": 521,
+        "board": 532,
+        "zero": 545,
+        "exit": 682
+      },
+      "endPhase": "afterExit",
+      "readiness_observed": false
+    },
+    {
+      "resolution": 960,
+      "case": {
+        "x": 86,
+        "y": 72,
+        "z": 4,
+        "r": 10.9,
+        "pose": "left",
+        "kind": "corner"
+      },
+      "events": [
+        "divider",
+        "departure",
+        "board",
+        "zero",
+        "exit"
+      ],
+      "ticks": {
+        "divider": 523,
+        "departure": 525,
+        "board": 536,
+        "zero": 550,
+        "exit": 686
+      },
+      "endPhase": "afterExit",
+      "readiness_observed": false
+    },
+    {
+      "resolution": 960,
+      "case": {
+        "x": 86,
+        "y": 72,
+        "z": 4,
+        "r": 10.9,
+        "pose": "right",
+        "kind": "corner"
+      },
+      "events": [
+        "divider",
+        "departure",
+        "board",
+        "zero",
+        "exit"
+      ],
+      "ticks": {
+        "divider": 501,
+        "departure": 504,
+        "board": 576,
+        "zero": 595,
+        "exit": 738
+      },
+      "endPhase": "afterExit",
+      "readiness_observed": false
+    },
+    {
+      "resolution": 960,
+      "case": {
+        "x": 86,
+        "y": 72,
+        "z": 4,
+        "r": 11.1,
+        "pose": "left",
+        "kind": "corner"
+      },
+      "events": [
+        "divider",
+        "departure",
+        "board",
+        "zero",
+        "exit"
+      ],
+      "ticks": {
+        "divider": 522,
+        "departure": 525,
+        "board": 536,
+        "zero": 551,
+        "exit": 686
+      },
+      "endPhase": "afterExit",
+      "readiness_observed": false
+    },
+    {
+      "resolution": 960,
+      "case": {
+        "x": 86,
+        "y": 72,
+        "z": 4,
+        "r": 11.1,
+        "pose": "right",
+        "kind": "corner"
+      },
+      "events": [
+        "divider",
+        "departure",
+        "board",
+        "zero",
+        "exit"
+      ],
+      "ticks": {
+        "divider": 501,
+        "departure": 505,
+        "board": 576,
+        "zero": 590,
+        "exit": 729
+      },
+      "endPhase": "afterExit",
+      "readiness_observed": false
+    },
+    {
+      "resolution": 960,
+      "case": {
+        "x": 86,
+        "y": 72,
+        "z": 6,
+        "r": 10.9,
+        "pose": "left",
+        "kind": "corner"
+      },
+      "events": [
+        "divider",
+        "departure",
+        "board",
+        "zero",
+        "exit"
+      ],
+      "ticks": {
+        "divider": 513,
+        "departure": 516,
+        "board": 527,
+        "zero": 540,
+        "exit": 671
+      },
+      "endPhase": "afterExit",
+      "readiness_observed": false
+    },
+    {
+      "resolution": 960,
+      "case": {
+        "x": 86,
+        "y": 72,
+        "z": 6,
+        "r": 10.9,
+        "pose": "right",
+        "kind": "corner"
+      },
+      "events": [
+        "divider",
+        "departureAndBoard",
+        "zero",
+        "exit"
+      ],
+      "ticks": {
+        "divider": 492,
+        "departure": 561,
+        "board": 561,
+        "zero": 582,
+        "exit": 744
+      },
+      "endPhase": "afterExit",
+      "readiness_observed": false
+    },
+    {
+      "resolution": 960,
+      "case": {
+        "x": 86,
+        "y": 72,
+        "z": 6,
+        "r": 11.1,
+        "pose": "left",
+        "kind": "corner"
+      },
+      "events": [
+        "divider",
+        "departure",
+        "board",
+        "zero",
+        "exit"
+      ],
+      "ticks": {
+        "divider": 514,
+        "departure": 516,
+        "board": 528,
+        "zero": 542,
+        "exit": 675
+      },
+      "endPhase": "afterExit",
+      "readiness_observed": false
+    },
+    {
+      "resolution": 960,
+      "case": {
+        "x": 86,
+        "y": 72,
+        "z": 6,
+        "r": 11.1,
+        "pose": "right",
+        "kind": "corner"
+      },
+      "events": [
+        "divider",
+        "departure",
+        "board",
+        "zero",
+        "exit"
+      ],
+      "ticks": {
+        "divider": 493,
+        "departure": 498,
+        "board": 567,
+        "zero": 581,
+        "exit": 719
+      },
+      "endPhase": "afterExit",
+      "readiness_observed": false
+    },
+    {
+      "resolution": 960,
+      "case": {
+        "x": 86,
+        "y": 74,
+        "z": 4,
+        "r": 10.9,
+        "pose": "left",
+        "kind": "corner"
+      },
+      "events": [
+        "divider",
+        "departure",
+        "board",
+        "zero",
+        "exit"
+      ],
+      "ticks": {
+        "divider": 521,
+        "departure": 524,
+        "board": 535,
+        "zero": 548,
+        "exit": 679
+      },
+      "endPhase": "afterExit",
+      "readiness_observed": false
+    },
+    {
+      "resolution": 960,
+      "case": {
+        "x": 86,
+        "y": 74,
+        "z": 4,
+        "r": 10.9,
+        "pose": "right",
+        "kind": "corner"
+      },
+      "events": [
+        "divider",
+        "departure",
+        "board",
+        "zero",
+        "exit"
+      ],
+      "ticks": {
+        "divider": 500,
+        "departure": 503,
+        "board": 578,
+        "zero": 591,
+        "exit": 732
+      },
+      "endPhase": "afterExit",
+      "readiness_observed": false
+    },
+    {
+      "resolution": 960,
+      "case": {
+        "x": 86,
+        "y": 74,
+        "z": 4,
+        "r": 11.1,
+        "pose": "left",
+        "kind": "corner"
+      },
+      "events": [
+        "divider",
+        "departure",
+        "board",
+        "zero",
+        "exit"
+      ],
+      "ticks": {
+        "divider": 522,
+        "departure": 525,
+        "board": 536,
+        "zero": 550,
+        "exit": 683
+      },
+      "endPhase": "afterExit",
+      "readiness_observed": false
+    },
+    {
+      "resolution": 960,
+      "case": {
+        "x": 86,
+        "y": 74,
+        "z": 4,
+        "r": 11.1,
+        "pose": "right",
+        "kind": "corner"
+      },
+      "events": [
+        "divider",
+        "departure",
+        "board",
+        "zero",
+        "exit"
+      ],
+      "ticks": {
+        "divider": 501,
+        "departure": 505,
+        "board": 578,
+        "zero": 600,
+        "exit": 762
+      },
+      "endPhase": "afterExit",
+      "readiness_observed": false
+    },
+    {
+      "resolution": 960,
+      "case": {
+        "x": 86,
+        "y": 74,
+        "z": 6,
+        "r": 10.9,
+        "pose": "left",
+        "kind": "corner"
+      },
+      "events": [
+        "divider",
+        "departureAndBoard",
+        "zero",
+        "exit"
+      ],
+      "ticks": {
+        "divider": 514,
+        "departure": 527,
+        "board": 527,
+        "zero": 547,
+        "exit": 704
+      },
+      "endPhase": "afterExit",
+      "readiness_observed": false
+    },
+    {
+      "resolution": 960,
+      "case": {
+        "x": 86,
+        "y": 74,
+        "z": 6,
+        "r": 10.9,
+        "pose": "right",
+        "kind": "corner"
+      },
+      "events": [
+        "divider",
+        "departureAndBoard",
+        "zero",
+        "exit"
+      ],
+      "ticks": {
+        "divider": 493,
+        "departure": 563,
+        "board": 563,
+        "zero": 584,
+        "exit": 743
+      },
+      "endPhase": "afterExit",
+      "readiness_observed": false
+    },
+    {
+      "resolution": 960,
+      "case": {
+        "x": 86,
+        "y": 74,
+        "z": 6,
+        "r": 11.1,
+        "pose": "left",
+        "kind": "corner"
+      },
+      "events": [
+        "divider",
+        "departure",
+        "board",
+        "zero",
+        "exit"
+      ],
+      "ticks": {
+        "divider": 514,
+        "departure": 517,
+        "board": 528,
+        "zero": 543,
+        "exit": 679
+      },
+      "endPhase": "afterExit",
+      "readiness_observed": false
+    },
+    {
+      "resolution": 960,
+      "case": {
+        "x": 86,
+        "y": 74,
+        "z": 6,
+        "r": 11.1,
+        "pose": "right",
+        "kind": "corner"
+      },
+      "events": [
+        "divider",
+        "board",
+        "departure",
+        "zero",
+        "exit"
+      ],
+      "ticks": {
+        "divider": 493,
+        "departure": 564,
+        "board": 563,
+        "zero": 584,
+        "exit": 745
+      },
+      "endPhase": "afterExit",
+      "readiness_observed": false
+    },
+    {
+      "resolution": 960,
+      "case": {
+        "x": 94,
+        "y": 72,
+        "z": 4,
+        "r": 10.9,
+        "pose": "left",
+        "kind": "corner"
+      },
+      "events": [
+        "divider",
+        "departure",
+        "board",
+        "zero",
+        "exit"
+      ],
+      "ticks": {
+        "divider": 501,
+        "departure": 504,
+        "board": 576,
+        "zero": 595,
+        "exit": 746
+      },
+      "endPhase": "afterExit",
+      "readiness_observed": false
+    },
+    {
+      "resolution": 960,
+      "case": {
+        "x": 94,
+        "y": 72,
+        "z": 4,
+        "r": 10.9,
+        "pose": "right",
+        "kind": "corner"
+      },
+      "events": [
+        "divider",
+        "departure",
+        "board",
+        "zero",
+        "exit"
+      ],
+      "ticks": {
+        "divider": 523,
+        "departure": 525,
+        "board": 536,
+        "zero": 550,
+        "exit": 686
+      },
+      "endPhase": "afterExit",
+      "readiness_observed": false
+    },
+    {
+      "resolution": 960,
+      "case": {
+        "x": 94,
+        "y": 72,
+        "z": 4,
+        "r": 11.1,
+        "pose": "left",
+        "kind": "corner"
+      },
+      "events": [
+        "divider",
+        "departure",
+        "board",
+        "zero",
+        "exit"
+      ],
+      "ticks": {
+        "divider": 501,
+        "departure": 505,
+        "board": 576,
+        "zero": 590,
+        "exit": 733
+      },
+      "endPhase": "afterExit",
+      "readiness_observed": false
+    },
+    {
+      "resolution": 960,
+      "case": {
+        "x": 94,
+        "y": 72,
+        "z": 4,
+        "r": 11.1,
+        "pose": "right",
+        "kind": "corner"
+      },
+      "events": [
+        "divider",
+        "departure",
+        "board",
+        "zero",
+        "exit"
+      ],
+      "ticks": {
+        "divider": 522,
+        "departure": 525,
+        "board": 536,
+        "zero": 551,
+        "exit": 685
+      },
+      "endPhase": "afterExit",
+      "readiness_observed": false
+    },
+    {
+      "resolution": 960,
+      "case": {
+        "x": 94,
+        "y": 72,
+        "z": 6,
+        "r": 10.9,
+        "pose": "left",
+        "kind": "corner"
+      },
+      "events": [
+        "divider",
+        "departureAndBoard",
+        "zero",
+        "exit"
+      ],
+      "ticks": {
+        "divider": 492,
+        "departure": 561,
+        "board": 561,
+        "zero": 582,
+        "exit": 744
+      },
+      "endPhase": "afterExit",
+      "readiness_observed": false
+    },
+    {
+      "resolution": 960,
+      "case": {
+        "x": 94,
+        "y": 72,
+        "z": 6,
+        "r": 10.9,
+        "pose": "right",
+        "kind": "corner"
+      },
+      "events": [
+        "divider",
+        "departure",
+        "board",
+        "zero",
+        "exit"
+      ],
+      "ticks": {
+        "divider": 513,
+        "departure": 516,
+        "board": 527,
+        "zero": 540,
+        "exit": 674
+      },
+      "endPhase": "afterExit",
+      "readiness_observed": false
+    },
+    {
+      "resolution": 960,
+      "case": {
+        "x": 94,
+        "y": 72,
+        "z": 6,
+        "r": 11.1,
+        "pose": "left",
+        "kind": "corner"
+      },
+      "events": [
+        "divider",
+        "departure",
+        "board",
+        "zero",
+        "exit"
+      ],
+      "ticks": {
+        "divider": 493,
+        "departure": 498,
+        "board": 567,
+        "zero": 581,
+        "exit": 719
+      },
+      "endPhase": "afterExit",
+      "readiness_observed": false
+    },
+    {
+      "resolution": 960,
+      "case": {
+        "x": 94,
+        "y": 72,
+        "z": 6,
+        "r": 11.1,
+        "pose": "right",
+        "kind": "corner"
+      },
+      "events": [
+        "divider",
+        "departure",
+        "board",
+        "zero",
+        "exit"
+      ],
+      "ticks": {
+        "divider": 514,
+        "departure": 516,
+        "board": 528,
+        "zero": 542,
+        "exit": 672
+      },
+      "endPhase": "afterExit",
+      "readiness_observed": false
+    },
+    {
+      "resolution": 960,
+      "case": {
+        "x": 94,
+        "y": 74,
+        "z": 4,
+        "r": 10.9,
+        "pose": "left",
+        "kind": "corner"
+      },
+      "events": [
+        "divider",
+        "departure",
+        "board",
+        "zero",
+        "exit"
+      ],
+      "ticks": {
+        "divider": 500,
+        "departure": 503,
+        "board": 578,
+        "zero": 590,
+        "exit": 733
+      },
+      "endPhase": "afterExit",
+      "readiness_observed": false
+    },
+    {
+      "resolution": 960,
+      "case": {
+        "x": 94,
+        "y": 74,
+        "z": 4,
+        "r": 10.9,
+        "pose": "right",
+        "kind": "corner"
+      },
+      "events": [
+        "divider",
+        "departure",
+        "board",
+        "zero",
+        "exit"
+      ],
+      "ticks": {
+        "divider": 521,
+        "departure": 524,
+        "board": 535,
+        "zero": 548,
+        "exit": 684
+      },
+      "endPhase": "afterExit",
+      "readiness_observed": false
+    },
+    {
+      "resolution": 960,
+      "case": {
+        "x": 94,
+        "y": 74,
+        "z": 4,
+        "r": 11.1,
+        "pose": "left",
+        "kind": "corner"
+      },
+      "events": [
+        "divider",
+        "departure",
+        "board",
+        "zero",
+        "exit"
+      ],
+      "ticks": {
+        "divider": 501,
+        "departure": 505,
+        "board": 578,
+        "zero": 599,
+        "exit": 759
+      },
+      "endPhase": "afterExit",
+      "readiness_observed": false
+    },
+    {
+      "resolution": 960,
+      "case": {
+        "x": 94,
+        "y": 74,
+        "z": 4,
+        "r": 11.1,
+        "pose": "right",
+        "kind": "corner"
+      },
+      "events": [
+        "divider",
+        "departure",
+        "board",
+        "zero",
+        "exit"
+      ],
+      "ticks": {
+        "divider": 522,
+        "departure": 525,
+        "board": 536,
+        "zero": 550,
+        "exit": 685
+      },
+      "endPhase": "afterExit",
+      "readiness_observed": false
+    },
+    {
+      "resolution": 960,
+      "case": {
+        "x": 94,
+        "y": 74,
+        "z": 6,
+        "r": 10.9,
+        "pose": "left",
+        "kind": "corner"
+      },
+      "events": [
+        "divider",
+        "departureAndBoard",
+        "zero",
+        "exit"
+      ],
+      "ticks": {
+        "divider": 493,
+        "departure": 563,
+        "board": 563,
+        "zero": 584,
+        "exit": 743
+      },
+      "endPhase": "afterExit",
+      "readiness_observed": false
+    },
+    {
+      "resolution": 960,
+      "case": {
+        "x": 94,
+        "y": 74,
+        "z": 6,
+        "r": 10.9,
+        "pose": "right",
+        "kind": "corner"
+      },
+      "events": [
+        "divider",
+        "departure",
+        "board",
+        "zero",
+        "exit"
+      ],
+      "ticks": {
+        "divider": 514,
+        "departure": 517,
+        "board": 528,
+        "zero": 542,
+        "exit": 681
+      },
+      "endPhase": "afterExit",
+      "readiness_observed": false
+    },
+    {
+      "resolution": 960,
+      "case": {
+        "x": 94,
+        "y": 74,
+        "z": 6,
+        "r": 11.1,
+        "pose": "left",
+        "kind": "corner"
+      },
+      "events": [
+        "divider",
+        "board",
+        "departure",
+        "zero",
+        "exit"
+      ],
+      "ticks": {
+        "divider": 493,
+        "departure": 564,
+        "board": 563,
+        "zero": 584,
+        "exit": 747
+      },
+      "endPhase": "afterExit",
+      "readiness_observed": false
+    },
+    {
+      "resolution": 960,
+      "case": {
+        "x": 94,
+        "y": 74,
+        "z": 6,
+        "r": 11.1,
+        "pose": "right",
+        "kind": "corner"
+      },
+      "events": [
+        "divider",
+        "departure",
+        "board",
+        "zero",
+        "exit"
+      ],
+      "ticks": {
+        "divider": 514,
+        "departure": 517,
+        "board": 528,
+        "zero": 543,
+        "exit": 680
+      },
+      "endPhase": "afterExit",
+      "readiness_observed": false
+    },
+    {
+      "resolution": 480,
+      "case": {
+        "x": 86,
+        "y": 73,
+        "z": 5,
+        "r": 11,
+        "pose": "left",
+        "kind": "nominal"
+      },
+      "events": [
+        "divider",
+        "departure",
+        "board",
+        "zero",
+        "exit"
+      ],
+      "ticks": {
+        "divider": 259,
+        "departure": 261,
+        "board": 266,
+        "zero": 273,
+        "exit": 342
+      },
+      "endPhase": "afterExit",
+      "readiness_observed": false
+    },
+    {
+      "resolution": 480,
+      "case": {
+        "x": 86,
+        "y": 73,
+        "z": 5,
+        "r": 11,
+        "pose": "right",
+        "kind": "nominal"
+      },
+      "events": [
+        "divider",
+        "departure",
+        "board",
+        "zero",
+        "exit"
+      ],
+      "ticks": {
+        "divider": 249,
+        "departure": 251,
+        "board": 288,
+        "zero": 297,
+        "exit": 371
+      },
+      "endPhase": "afterExit",
+      "readiness_observed": false
+    },
+    {
+      "resolution": 480,
+      "case": {
+        "x": 88,
+        "y": 73,
+        "z": 5,
+        "r": 11,
+        "pose": "left",
+        "kind": "nominal"
+      },
+      "events": [
+        "divider",
+        "departure",
+        "board",
+        "zero",
+        "exit"
+      ],
+      "ticks": {
+        "divider": 254,
+        "departure": 257,
+        "board": 268,
+        "zero": 273,
+        "exit": 337
+      },
+      "endPhase": "afterExit",
+      "readiness_observed": false
+    },
+    {
+      "resolution": 480,
+      "case": {
+        "x": 88,
+        "y": 73,
+        "z": 5,
+        "r": 11,
+        "pose": "right",
+        "kind": "nominal"
+      },
+      "events": [
+        "divider",
+        "departure",
+        "board",
+        "zero",
+        "exit"
+      ],
+      "ticks": {
+        "divider": 250,
+        "departure": 252,
+        "board": 283,
+        "zero": 287,
+        "exit": 364
+      },
+      "endPhase": "afterExit",
+      "readiness_observed": false
+    },
+    {
+      "resolution": 480,
+      "case": {
+        "x": 90,
+        "y": 73,
+        "z": 5,
+        "r": 11,
+        "pose": "left",
+        "kind": "nominal"
+      },
+      "events": [
+        "divider",
+        "departure",
+        "board",
+        "zero",
+        "exit"
+      ],
+      "ticks": {
+        "divider": 252,
+        "departure": 253,
+        "board": 277,
+        "zero": 283,
+        "exit": 360
+      },
+      "endPhase": "afterExit",
+      "readiness_observed": false
+    },
+    {
+      "resolution": 480,
+      "case": {
+        "x": 90,
+        "y": 73,
+        "z": 5,
+        "r": 11,
+        "pose": "right",
+        "kind": "nominal"
+      },
+      "events": [
+        "divider",
+        "departure",
+        "board",
+        "zero",
+        "exit"
+      ],
+      "ticks": {
+        "divider": 252,
+        "departure": 253,
+        "board": 277,
+        "zero": 283,
+        "exit": 360
+      },
+      "endPhase": "afterExit",
+      "readiness_observed": false
+    },
+    {
+      "resolution": 480,
+      "case": {
+        "x": 92,
+        "y": 73,
+        "z": 5,
+        "r": 11,
+        "pose": "left",
+        "kind": "nominal"
+      },
+      "events": [
+        "divider",
+        "departure",
+        "board",
+        "zero",
+        "exit"
+      ],
+      "ticks": {
+        "divider": 250,
+        "departure": 252,
+        "board": 283,
+        "zero": 287,
+        "exit": 364
+      },
+      "endPhase": "afterExit",
+      "readiness_observed": false
+    },
+    {
+      "resolution": 480,
+      "case": {
+        "x": 92,
+        "y": 73,
+        "z": 5,
+        "r": 11,
+        "pose": "right",
+        "kind": "nominal"
+      },
+      "events": [
+        "divider",
+        "departure",
+        "board",
+        "zero",
+        "exit"
+      ],
+      "ticks": {
+        "divider": 254,
+        "departure": 257,
+        "board": 268,
+        "zero": 273,
+        "exit": 340
+      },
+      "endPhase": "afterExit",
+      "readiness_observed": false
+    },
+    {
+      "resolution": 480,
+      "case": {
+        "x": 94,
+        "y": 73,
+        "z": 5,
+        "r": 11,
+        "pose": "left",
+        "kind": "nominal"
+      },
+      "events": [
+        "divider",
+        "departure",
+        "board",
+        "zero",
+        "exit"
+      ],
+      "ticks": {
+        "divider": 249,
+        "departure": 251,
+        "board": 288,
+        "zero": 297,
+        "exit": 371
+      },
+      "endPhase": "afterExit",
+      "readiness_observed": false
+    },
+    {
+      "resolution": 480,
+      "case": {
+        "x": 94,
+        "y": 73,
+        "z": 5,
+        "r": 11,
+        "pose": "right",
+        "kind": "nominal"
+      },
+      "events": [
+        "divider",
+        "departure",
+        "board",
+        "zero",
+        "exit"
+      ],
+      "ticks": {
+        "divider": 259,
+        "departure": 261,
+        "board": 266,
+        "zero": 273,
+        "exit": 342
+      },
+      "endPhase": "afterExit",
+      "readiness_observed": false
+    },
+    {
+      "resolution": 1920,
+      "case": {
+        "x": 86,
+        "y": 73,
+        "z": 5,
+        "r": 11,
+        "pose": "left",
+        "kind": "nominal"
+      },
+      "events": [
+        "divider",
+        "departure",
+        "board",
+        "zero",
+        "exit"
+      ],
+      "ticks": {
+        "divider": 1035,
+        "departure": 1052,
+        "board": 1061,
+        "zero": 1098,
+        "exit": 1384
+      },
+      "endPhase": "afterExit",
+      "readiness_observed": false
+    },
+    {
+      "resolution": 1920,
+      "case": {
+        "x": 86,
+        "y": 73,
+        "z": 5,
+        "r": 11,
+        "pose": "right",
+        "kind": "nominal"
+      },
+      "events": [
+        "divider",
+        "departure",
+        "board",
+        "zero",
+        "exit"
+      ],
+      "ticks": {
+        "divider": 993,
+        "departure": 998,
+        "board": 1150,
+        "zero": 1176,
+        "exit": 1467
+      },
+      "endPhase": "afterExit",
+      "readiness_observed": false
+    },
+    {
+      "resolution": 1920,
+      "case": {
+        "x": 88,
+        "y": 73,
+        "z": 5,
+        "r": 11,
+        "pose": "left",
+        "kind": "nominal"
+      },
+      "events": [
+        "divider",
+        "departure",
+        "board",
+        "zero",
+        "exit"
+      ],
+      "ticks": {
+        "divider": 1018,
+        "departure": 1023,
+        "board": 1071,
+        "zero": 1089,
+        "exit": 1346
+      },
+      "endPhase": "afterExit",
+      "readiness_observed": false
+    },
+    {
+      "resolution": 1920,
+      "case": {
+        "x": 88,
+        "y": 73,
+        "z": 5,
+        "r": 11,
+        "pose": "right",
+        "kind": "nominal"
+      },
+      "events": [
+        "divider",
+        "departure",
+        "board",
+        "zero",
+        "exit"
+      ],
+      "ticks": {
+        "divider": 998,
+        "departure": 1004,
+        "board": 1124,
+        "zero": 1147,
+        "exit": 1468
+      },
+      "endPhase": "afterExit",
+      "readiness_observed": false
+    },
+    {
+      "resolution": 1920,
+      "case": {
+        "x": 90,
+        "y": 73,
+        "z": 5,
+        "r": 11,
+        "pose": "left",
+        "kind": "nominal"
+      },
+      "events": [
+        "divider",
+        "departure",
+        "board",
+        "zero",
+        "exit"
+      ],
+      "ticks": {
+        "divider": 1006,
+        "departure": 1011,
+        "board": 1097,
+        "zero": 1118,
+        "exit": 1447
+      },
+      "endPhase": "afterExit",
+      "readiness_observed": false
+    },
+    {
+      "resolution": 1920,
+      "case": {
+        "x": 90,
+        "y": 73,
+        "z": 5,
+        "r": 11,
+        "pose": "right",
+        "kind": "nominal"
+      },
+      "events": [
+        "divider",
+        "departure",
+        "board",
+        "zero",
+        "exit"
+      ],
+      "ticks": {
+        "divider": 1006,
+        "departure": 1011,
+        "board": 1097,
+        "zero": 1118,
+        "exit": 1446
+      },
+      "endPhase": "afterExit",
+      "readiness_observed": false
+    },
+    {
+      "resolution": 1920,
+      "case": {
+        "x": 92,
+        "y": 73,
+        "z": 5,
+        "r": 11,
+        "pose": "left",
+        "kind": "nominal"
+      },
+      "events": [
+        "divider",
+        "departure",
+        "board",
+        "zero",
+        "exit"
+      ],
+      "ticks": {
+        "divider": 998,
+        "departure": 1004,
+        "board": 1124,
+        "zero": 1147,
+        "exit": 1468
+      },
+      "endPhase": "afterExit",
+      "readiness_observed": false
+    },
+    {
+      "resolution": 1920,
+      "case": {
+        "x": 92,
+        "y": 73,
+        "z": 5,
+        "r": 11,
+        "pose": "right",
+        "kind": "nominal"
+      },
+      "events": [
+        "divider",
+        "departure",
+        "board",
+        "zero",
+        "exit"
+      ],
+      "ticks": {
+        "divider": 1018,
+        "departure": 1023,
+        "board": 1071,
+        "zero": 1089,
+        "exit": 1352
+      },
+      "endPhase": "afterExit",
+      "readiness_observed": false
+    },
+    {
+      "resolution": 1920,
+      "case": {
+        "x": 94,
+        "y": 73,
+        "z": 5,
+        "r": 11,
+        "pose": "left",
+        "kind": "nominal"
+      },
+      "events": [
+        "divider",
+        "departure",
+        "board",
+        "zero",
+        "exit"
+      ],
+      "ticks": {
+        "divider": 993,
+        "departure": 998,
+        "board": 1150,
+        "zero": 1176,
+        "exit": 1467
+      },
+      "endPhase": "afterExit",
+      "readiness_observed": false
+    },
+    {
+      "resolution": 1920,
+      "case": {
+        "x": 94,
+        "y": 73,
+        "z": 5,
+        "r": 11,
+        "pose": "right",
+        "kind": "nominal"
+      },
+      "events": [
+        "divider",
+        "departure",
+        "board",
+        "zero",
+        "exit"
+      ],
+      "ticks": {
+        "divider": 1035,
+        "departure": 1052,
+        "board": 1061,
+        "zero": 1098,
+        "exit": 1383
+      },
+      "endPhase": "afterExit",
+      "readiness_observed": false
+    },
+    {
+      "resolution": 3840,
+      "case": {
+        "x": 86,
+        "y": 73,
+        "z": 5,
+        "r": 11,
+        "pose": "left",
+        "kind": "nominal"
+      },
+      "events": [
+        "divider",
+        "board",
+        "departure",
+        "zero",
+        "exit"
+      ],
+      "ticks": {
+        "divider": 2069,
+        "departure": 2121,
+        "board": 2119,
+        "zero": 2200,
+        "exit": 2808
+      },
+      "endPhase": "afterExit",
+      "readiness_observed": false
+    },
+    {
+      "resolution": 3840,
+      "case": {
+        "x": 86,
+        "y": 73,
+        "z": 5,
+        "r": 11,
+        "pose": "right",
+        "kind": "nominal"
+      },
+      "events": [
+        "divider",
+        "departure",
+        "board",
+        "zero",
+        "exit"
+      ],
+      "ticks": {
+        "divider": 1985,
+        "departure": 1996,
+        "board": 2290,
+        "zero": 2353,
+        "exit": 2953
+      },
+      "endPhase": "afterExit",
+      "readiness_observed": false
+    },
+    {
+      "resolution": 3840,
+      "case": {
+        "x": 88,
+        "y": 73,
+        "z": 5,
+        "r": 11,
+        "pose": "left",
+        "kind": "nominal"
+      },
+      "events": [
+        "divider",
+        "departure",
+        "board",
+        "zero",
+        "exit"
+      ],
+      "ticks": {
+        "divider": 2034,
+        "departure": 2043,
+        "board": 2147,
+        "zero": 2182,
+        "exit": 2772
+      },
+      "endPhase": "afterExit",
+      "readiness_observed": false
+    },
+    {
+      "resolution": 3840,
+      "case": {
+        "x": 88,
+        "y": 73,
+        "z": 5,
+        "r": 11,
+        "pose": "right",
+        "kind": "nominal"
+      },
+      "events": [
+        "divider",
+        "departure",
+        "board",
+        "zero",
+        "exit"
+      ],
+      "ticks": {
+        "divider": 1996,
+        "departure": 2005,
+        "board": 2248,
+        "zero": 2293,
+        "exit": 2928
+      },
+      "endPhase": "afterExit",
+      "readiness_observed": false
+    },
+    {
+      "resolution": 3840,
+      "case": {
+        "x": 90,
+        "y": 73,
+        "z": 5,
+        "r": 11,
+        "pose": "left",
+        "kind": "nominal"
+      },
+      "events": [
+        "divider",
+        "departure",
+        "board",
+        "zero",
+        "exit"
+      ],
+      "ticks": {
+        "divider": 2011,
+        "departure": 2020,
+        "board": 2193,
+        "zero": 2234,
+        "exit": 2832
+      },
+      "endPhase": "afterExit",
+      "readiness_observed": false
+    },
+    {
+      "resolution": 3840,
+      "case": {
+        "x": 90,
+        "y": 73,
+        "z": 5,
+        "r": 11,
+        "pose": "right",
+        "kind": "nominal"
+      },
+      "events": [
+        "divider",
+        "departure",
+        "board",
+        "zero",
+        "exit"
+      ],
+      "ticks": {
+        "divider": 2011,
+        "departure": 2020,
+        "board": 2193,
+        "zero": 2234,
+        "exit": 2832
+      },
+      "endPhase": "afterExit",
+      "readiness_observed": false
+    },
+    {
+      "resolution": 3840,
+      "case": {
+        "x": 92,
+        "y": 73,
+        "z": 5,
+        "r": 11,
+        "pose": "left",
+        "kind": "nominal"
+      },
+      "events": [
+        "divider",
+        "departure",
+        "board",
+        "zero",
+        "exit"
+      ],
+      "ticks": {
+        "divider": 1996,
+        "departure": 2005,
+        "board": 2248,
+        "zero": 2293,
+        "exit": 2925
+      },
+      "endPhase": "afterExit",
+      "readiness_observed": false
+    },
+    {
+      "resolution": 3840,
+      "case": {
+        "x": 92,
+        "y": 73,
+        "z": 5,
+        "r": 11,
+        "pose": "right",
+        "kind": "nominal"
+      },
+      "events": [
+        "divider",
+        "board",
+        "departure",
+        "zero",
+        "exit"
+      ],
+      "ticks": {
+        "divider": 2034,
+        "departure": 2135,
+        "board": 2134,
+        "zero": 2196,
+        "exit": 2746
+      },
+      "endPhase": "afterExit",
+      "readiness_observed": false
+    },
+    {
+      "resolution": 3840,
+      "case": {
+        "x": 94,
+        "y": 73,
+        "z": 5,
+        "r": 11,
+        "pose": "left",
+        "kind": "nominal"
+      },
+      "events": [
+        "divider",
+        "departure",
+        "board",
+        "zero",
+        "exit"
+      ],
+      "ticks": {
+        "divider": 1985,
+        "departure": 1996,
+        "board": 2290,
+        "zero": 2353,
+        "exit": 2955
+      },
+      "endPhase": "afterExit",
+      "readiness_observed": false
+    },
+    {
+      "resolution": 3840,
+      "case": {
+        "x": 94,
+        "y": 73,
+        "z": 5,
+        "r": 11,
+        "pose": "right",
+        "kind": "nominal"
+      },
+      "events": [
+        "divider",
+        "board",
+        "departure",
+        "zero",
+        "exit"
+      ],
+      "ticks": {
+        "divider": 2069,
+        "departure": 2121,
+        "board": 2119,
+        "zero": 2200,
+        "exit": 2807
+      },
+      "endPhase": "afterExit",
+      "readiness_observed": false
+    }
+  ]
+}

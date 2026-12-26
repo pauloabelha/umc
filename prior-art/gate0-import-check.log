@@ -1,0 +1,38 @@
+[
+  {
+    "dataBits": 2,
+    "slots": 2,
+    "sites": 136,
+    "wires": 408,
+    "entries": 2,
+    "leafInlets": 272,
+    "sha256Int32LE": "0d0ffab000815c3a18bd0b35e7a182368a4fd02131697493027bf0e9b58d8757"
+  },
+  {
+    "dataBits": 4,
+    "slots": 4,
+    "sites": 400,
+    "wires": 1200,
+    "entries": 4,
+    "leafInlets": 800,
+    "sha256Int32LE": "bad79e950e369f9dafc01aaa54aaf443d93a3727829e1506c19be9460fa53242"
+  },
+  {
+    "dataBits": 8,
+    "slots": 8,
+    "sites": 1312,
+    "wires": 3936,
+    "entries": 8,
+    "leafInlets": 2624,
+    "sha256Int32LE": "1ab80ccd39d6e18feb35f296f21201d6a8518c153c96343de218a499a52680f7"
+  },
+  {
+    "dataBits": 32,
+    "slots": 128,
+    "sites": 165760,
+    "wires": 497280,
+    "entries": 128,
+    "leafInlets": 331520,
+    "sha256Int32LE": "994099182f7fc017caf75b7b506115105b2be12106cde04b3538fc79a7ea343f"
+  }
+]

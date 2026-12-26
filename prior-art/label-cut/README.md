@@ -4,6 +4,17 @@
 
 All four developments refer to the actual boundary operation. Moving a public mark to a one-way entrance leaves every completed call available. A real interrupted return to the old inlet disappears while an inert loop remains possible at the named entrance.
 
+## Executable compact label-cut compiler
+
+The newer proof track adds [ExecutableLabelCut](../ExecutableLabelCut.lean).
+Its `safe_correct` theorem links the backward reachability checker to the
+explicit safe-disconnection relation; `quotient_correct` links compilation,
+the positive and extra transitions, the quotient label-cut relation, and
+native network advance. The integrated dependency audit retains these
+two obligations **alongside** the older full-reset, short-call and
+boundary-spectrum checks. This does not erase the distinction between
+the compact explicit-table construction and the reset-preserving one.
+
 ## Four results and their proof files
 
 | Result | Main declarations under `PriorArt` | What the proof checks |

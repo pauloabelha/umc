@@ -1,0 +1,664 @@
+{
+  "scope": "Approximate rigid-body numerical model; no continuous mechanics, stock qualification, readiness, or motor-work proof",
+  "runs": 36,
+  "successes": 34,
+  "faults": [
+    {
+      "hz": 240,
+      "phase": 0,
+      "elapsed": 1.6541666666666666,
+      "peakHeight": 0.012000000104308128,
+      "terminal": {
+        "tick": 397,
+        "position": [
+          -0.04983777180314064,
+          -0.25391849875450134,
+          -0.019277511164546013
+        ],
+        "velocity": [
+          -0.18715083599090576,
+          -2.2704265117645264,
+          -0.0326729379594326
+        ]
+      }
+    },
+    {
+      "hz": 1920,
+      "phase": 1,
+      "elapsed": 2.496875,
+      "peakHeight": 0.012000000104308128,
+      "terminal": {
+        "tick": 4794,
+        "position": [
+          -0.048373207449913025,
+          -0.25094011425971985,
+          -0.019884049892425537
+        ],
+        "velocity": [
+          -0.18469806015491486,
+          -2.2617499828338623,
+          -0.03563135117292404
+        ]
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "lo": 240,
+      "hi": 480,
+      "outcomeChanges": [
+        0
+      ],
+      "exitTimeDifferenceS": {
+        "1": 2.997916666666667,
+        "2": 1.9937500000000004,
+        "3": 4.997916666666667,
+        "4": 0.0,
+        "5": 5.002083333333334,
+        "6": 0.002083333333333215,
+        "7": 0.0
+      },
+      "over100ms": [
+        1,
+        2,
+        3,
+        5
+      ]
+    },
+    {
+      "lo": 480,
+      "hi": 960,
+      "outcomeChanges": [],
+      "exitTimeDifferenceS": {
+        "0": 2.0041666666666664,
+        "1": 0.002083333333334103,
+        "2": 0.9989583333333334,
+        "3": 0.002083333333333215,
+        "4": 0.994791666666667,
+        "5": 3.9979166666666677,
+        "6": 0.008333333333333304,
+        "7": 0.0031249999999998224
+      },
+      "over100ms": [
+        0,
+        2,
+        4,
+        5
+      ]
+    },
+    {
+      "lo": 960,
+      "hi": 1920,
+      "outcomeChanges": [
+        1
+      ],
+      "exitTimeDifferenceS": {
+        "0": 0.00364583333333357,
+        "2": 0.9984375000000001,
+        "3": 0.002083333333333659,
+        "4": 2.002083333333333,
+        "5": 1.0182291666666665,
+        "6": 0.009895833333333659,
+        "7": 0.007291666666666696
+      },
+      "over100ms": [
+        2,
+        4,
+        5
+      ]
+    },
+    {
+      "lo": 1920,
+      "hi": 3840,
+      "outcomeChanges": [
+        1
+      ],
+      "exitTimeDifferenceS": {
+        "4": 3.0125
+      },
+      "over100ms": [
+        4
+      ]
+    },
+    {
+      "lo": 3840,
+      "hi": 7680,
+      "outcomeChanges": [],
+      "exitTimeDifferenceS": {
+        "1": 1.0066406250000002,
+        "4": 2.0083333333333337
+      },
+      "over100ms": [
+        1,
+        4
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "phase": 0,
+      "waitSeconds": 0.0,
+      "samples": {
+        "240": {
+          "status": "escaped",
+          "elapsed": 1.6541666666666666,
+          "peakHeight": 0.012000000104308128,
+          "potentialChangeJ": -0.013043302369024606,
+          "translationalKineticChangeJ": 0.012977323754025579
+        },
+        "480": {
+          "status": "exited",
+          "elapsed": 6.210416666666666,
+          "peakHeight": 0.08306099474430084,
+          "potentialChangeJ": 0.002895694406423718,
+          "translationalKineticChangeJ": 0.00036933820484710557
+        },
+        "960": {
+          "status": "exited",
+          "elapsed": 4.20625,
+          "peakHeight": 0.08306065201759338,
+          "potentialChangeJ": 0.002898896122444421,
+          "translationalKineticChangeJ": 0.000369322619103576
+        },
+        "1920": {
+          "status": "exited",
+          "elapsed": 4.202604166666666,
+          "peakHeight": 0.08305902779102325,
+          "potentialChangeJ": 0.0028999581229873003,
+          "translationalKineticChangeJ": 0.000370127295265263
+        }
+      }
+    },
+    {
+      "phase": 1,
+      "waitSeconds": 1.125,
+      "samples": {
+        "240": {
+          "status": "exited",
+          "elapsed": 7.083333333333333,
+          "peakHeight": 0.08306267112493515,
+          "potentialChangeJ": 0.0028857954357750714,
+          "translationalKineticChangeJ": 0.00037771835052953674
+        },
+        "480": {
+          "status": "exited",
+          "elapsed": 4.085416666666666,
+          "peakHeight": 0.08306209743022919,
+          "potentialChangeJ": 0.0028935437274165456,
+          "translationalKineticChangeJ": 0.0003714375317064628
+        },
+        "960": {
+          "status": "exited",
+          "elapsed": 4.0875,
+          "peakHeight": 0.08305900543928146,
+          "potentialChangeJ": 0.0028995195818133654,
+          "translationalKineticChangeJ": 0.0003666506373387124
+        },
+        "1920": {
+          "status": "escaped",
+          "elapsed": 2.496875,
+          "peakHeight": 0.012000000104308128,
+          "potentialChangeJ": -0.012897212609555573,
+          "translationalKineticChangeJ": 0.012877239878650932
+        },
+        "3840": {
+          "status": "exited",
+          "elapsed": 6.081770833333334,
+          "peakHeight": 0.08305776119232178,
+          "potentialChangeJ": 0.0029001050342805684,
+          "translationalKineticChangeJ": 0.0003692808165696582
+        },
+        "7680": {
+          "status": "exited",
+          "elapsed": 5.075130208333333,
+          "peakHeight": 0.08305811136960983,
+          "potentialChangeJ": 0.0029011187952943146,
+          "translationalKineticChangeJ": 0.0003713059208634173
+        }
+      }
+    },
+    {
+      "phase": 2,
+      "waitSeconds": 2.25,
+      "samples": {
+        "240": {
+          "status": "exited",
+          "elapsed": 5.95,
+          "peakHeight": 0.0830664113163948,
+          "potentialChangeJ": 0.002894786991644651,
+          "translationalKineticChangeJ": 0.00037291413872882705
+        },
+        "480": {
+          "status": "exited",
+          "elapsed": 3.95625,
+          "peakHeight": 0.08306138962507248,
+          "potentialChangeJ": 0.0028985219006426636,
+          "translationalKineticChangeJ": 0.0003689350721732515
+        },
+        "960": {
+          "status": "exited",
+          "elapsed": 4.955208333333333,
+          "peakHeight": 0.08306095004081726,
+          "potentialChangeJ": 0.0028987718691118065,
+          "translationalKineticChangeJ": 0.0003696600064161293
+        },
+        "1920": {
+          "status": "exited",
+          "elapsed": 3.956770833333333,
+          "peakHeight": 0.08305820822715759,
+          "potentialChangeJ": 0.0028986991443671287,
+          "translationalKineticChangeJ": 0.00036999280707492754
+        }
+      }
+    },
+    {
+      "phase": 3,
+      "waitSeconds": 3.375,
+      "samples": {
+        "240": {
+          "status": "exited",
+          "elapsed": 8.833333333333334,
+          "peakHeight": 0.08306337147951126,
+          "potentialChangeJ": 0.002894059378746897,
+          "translationalKineticChangeJ": 0.0003712336354956432
+        },
+        "480": {
+          "status": "exited",
+          "elapsed": 3.8354166666666667,
+          "peakHeight": 0.08306106179952621,
+          "potentialChangeJ": 0.002897240629512817,
+          "translationalKineticChangeJ": 0.0003682320767310367
+        },
+        "960": {
+          "status": "exited",
+          "elapsed": 3.8333333333333335,
+          "peakHeight": 0.08306101709604263,
+          "potentialChangeJ": 0.002896593781281263,
+          "translationalKineticChangeJ": 0.0003702515541812168
+        },
+        "1920": {
+          "status": "exited",
+          "elapsed": 3.83125,
+          "peakHeight": 0.08305899053812027,
+          "potentialChangeJ": 0.002899570379499346,
+          "translationalKineticChangeJ": 0.00036943507044691375
+        }
+      }
+    },
+    {
+      "phase": 4,
+      "waitSeconds": 4.5,
+      "samples": {
+        "240": {
+          "status": "exited",
+          "elapsed": 4.708333333333333,
+          "peakHeight": 0.08306314051151276,
+          "potentialChangeJ": 0.002887904087919742,
+          "translationalKineticChangeJ": 0.0003757786926761503
+        },
+        "480": {
+          "status": "exited",
+          "elapsed": 4.708333333333333,
+          "peakHeight": 0.08306062966585159,
+          "potentialChangeJ": 0.0028950588871724907,
+          "translationalKineticChangeJ": 0.000371152985850807
+        },
+        "960": {
+          "status": "exited",
+          "elapsed": 5.703125,
+          "peakHeight": 0.08305975049734116,
+          "potentialChangeJ": 0.0028985372495837513,
+          "translationalKineticChangeJ": 0.00037062986546529067
+        },
+        "1920": {
+          "status": "exited",
+          "elapsed": 7.705208333333333,
+          "peakHeight": 0.08305851370096207,
+          "potentialChangeJ": 0.002898717782367021,
+          "translationalKineticChangeJ": 0.0003703105695578121
+        },
+        "3840": {
+          "status": "exited",
+          "elapsed": 4.692708333333333,
+          "peakHeight": 0.08306217938661575,
+          "potentialChangeJ": 0.002900018056947738,
+          "translationalKineticChangeJ": 0.0003729580405042815
+        },
+        "7680": {
+          "status": "exited",
+          "elapsed": 6.701041666666667,
+          "peakHeight": 0.0830577090382576,
+          "potentialChangeJ": 0.0029011564367450774,
+          "translationalKineticChangeJ": 0.00037076232005177904
+        }
+      }
+    },
+    {
+      "phase": 5,
+      "waitSeconds": 5.625,
+      "samples": {
+        "240": {
+          "status": "exited",
+          "elapsed": 3.5791666666666666,
+          "peakHeight": 0.0830644965171814,
+          "potentialChangeJ": 0.0028918505930341783,
+          "translationalKineticChangeJ": 0.000373629595530275
+        },
+        "480": {
+          "status": "exited",
+          "elapsed": 8.58125,
+          "peakHeight": 0.08306136727333069,
+          "potentialChangeJ": 0.0028952686560340226,
+          "translationalKineticChangeJ": 0.0003716192276996928
+        },
+        "960": {
+          "status": "exited",
+          "elapsed": 4.583333333333333,
+          "peakHeight": 0.0830591693520546,
+          "potentialChangeJ": 0.002898982368875295,
+          "translationalKineticChangeJ": 0.0003682136703857855
+        },
+        "1920": {
+          "status": "exited",
+          "elapsed": 3.5651041666666665,
+          "peakHeight": 0.08306082338094711,
+          "potentialChangeJ": 0.0029000136715359986,
+          "translationalKineticChangeJ": 0.0003728815600902219
+        }
+      }
+    },
+    {
+      "phase": 6,
+      "waitSeconds": 6.75,
+      "samples": {
+        "240": {
+          "status": "exited",
+          "elapsed": 3.4541666666666666,
+          "peakHeight": 0.08306464552879333,
+          "potentialChangeJ": 0.002889235791284591,
+          "translationalKineticChangeJ": 0.00037560084264339546
+        },
+        "480": {
+          "status": "exited",
+          "elapsed": 3.45625,
+          "peakHeight": 0.08305943012237549,
+          "potentialChangeJ": 0.0028968638495542112,
+          "translationalKineticChangeJ": 0.00036955353054763664
+        },
+        "960": {
+          "status": "exited",
+          "elapsed": 3.4479166666666665,
+          "peakHeight": 0.08305975794792175,
+          "potentialChangeJ": 0.0028978450854308907,
+          "translationalKineticChangeJ": 0.0003716333564041474
+        },
+        "1920": {
+          "status": "exited",
+          "elapsed": 3.4578125,
+          "peakHeight": 0.08305905014276505,
+          "potentialChangeJ": 0.002899494365695864,
+          "translationalKineticChangeJ": 0.0003687713132923115
+        }
+      }
+    },
+    {
+      "phase": 7,
+      "waitSeconds": 7.875,
+      "samples": {
+        "240": {
+          "status": "exited",
+          "elapsed": 3.3291666666666666,
+          "peakHeight": 0.08306429535150528,
+          "potentialChangeJ": 0.0028951586552895606,
+          "translationalKineticChangeJ": 0.00037118899978820356
+        },
+        "480": {
+          "status": "exited",
+          "elapsed": 3.3291666666666666,
+          "peakHeight": 0.0830613523721695,
+          "potentialChangeJ": 0.00289615048924461,
+          "translationalKineticChangeJ": 0.00037129550731979625
+        },
+        "960": {
+          "status": "exited",
+          "elapsed": 3.326041666666667,
+          "peakHeight": 0.08305954933166504,
+          "potentialChangeJ": 0.0028965517544187608,
+          "translationalKineticChangeJ": 0.0003717765510018231
+        },
+        "1920": {
+          "status": "exited",
+          "elapsed": 3.3333333333333335,
+          "peakHeight": 0.08305810391902924,
+          "potentialChangeJ": 0.002899586093891412,
+          "translationalKineticChangeJ": 0.0003686824551723758
+        }
+      }
+    }
+  ],
+  "successPotentialJ": [
+    0.0028857954357750714,
+    0.0029011564367450774
+  ],
+  "successTranslationalJ": [
+    0.0003666506373387124,
+    0.00037771835052953674
+  ],
+  "exploratoryPocketClock": {
+    "referencePeriodS": 1,
+    "instant": "elapsed since empty world start, not since release",
+    "phaseRangeExactS": [
+      "73/384",
+      "17/80"
+    ],
+    "phaseWidthExactS": "43/1920",
+    "phaseWidthMilliseconds": 22.395833333333332,
+    "successfulExits": [
+      {
+        "hz": 240,
+        "releasePhase": 1,
+        "pocketIndex": 8,
+        "residualS": "5/24"
+      },
+      {
+        "hz": 240,
+        "releasePhase": 2,
+        "pocketIndex": 8,
+        "residualS": "1/5"
+      },
+      {
+        "hz": 240,
+        "releasePhase": 3,
+        "pocketIndex": 12,
+        "residualS": "5/24"
+      },
+      {
+        "hz": 240,
+        "releasePhase": 4,
+        "pocketIndex": 9,
+        "residualS": "5/24"
+      },
+      {
+        "hz": 240,
+        "releasePhase": 5,
+        "pocketIndex": 9,
+        "residualS": "49/240"
+      },
+      {
+        "hz": 240,
+        "releasePhase": 6,
+        "pocketIndex": 10,
+        "residualS": "49/240"
+      },
+      {
+        "hz": 240,
+        "releasePhase": 7,
+        "pocketIndex": 11,
+        "residualS": "49/240"
+      },
+      {
+        "hz": 480,
+        "releasePhase": 0,
+        "pocketIndex": 6,
+        "residualS": "101/480"
+      },
+      {
+        "hz": 480,
+        "releasePhase": 1,
+        "pocketIndex": 5,
+        "residualS": "101/480"
+      },
+      {
+        "hz": 480,
+        "releasePhase": 2,
+        "pocketIndex": 6,
+        "residualS": "33/160"
+      },
+      {
+        "hz": 480,
+        "releasePhase": 3,
+        "pocketIndex": 7,
+        "residualS": "101/480"
+      },
+      {
+        "hz": 480,
+        "releasePhase": 4,
+        "pocketIndex": 9,
+        "residualS": "5/24"
+      },
+      {
+        "hz": 480,
+        "releasePhase": 5,
+        "pocketIndex": 14,
+        "residualS": "33/160"
+      },
+      {
+        "hz": 480,
+        "releasePhase": 6,
+        "pocketIndex": 10,
+        "residualS": "33/160"
+      },
+      {
+        "hz": 480,
+        "releasePhase": 7,
+        "pocketIndex": 11,
+        "residualS": "49/240"
+      },
+      {
+        "hz": 960,
+        "releasePhase": 0,
+        "pocketIndex": 4,
+        "residualS": "33/160"
+      },
+      {
+        "hz": 960,
+        "releasePhase": 1,
+        "pocketIndex": 5,
+        "residualS": "17/80"
+      },
+      {
+        "hz": 960,
+        "releasePhase": 2,
+        "pocketIndex": 7,
+        "residualS": "197/960"
+      },
+      {
+        "hz": 960,
+        "releasePhase": 3,
+        "pocketIndex": 7,
+        "residualS": "5/24"
+      },
+      {
+        "hz": 960,
+        "releasePhase": 4,
+        "pocketIndex": 10,
+        "residualS": "13/64"
+      },
+      {
+        "hz": 960,
+        "releasePhase": 5,
+        "pocketIndex": 10,
+        "residualS": "5/24"
+      },
+      {
+        "hz": 960,
+        "releasePhase": 6,
+        "pocketIndex": 10,
+        "residualS": "19/96"
+      },
+      {
+        "hz": 960,
+        "releasePhase": 7,
+        "pocketIndex": 11,
+        "residualS": "193/960"
+      },
+      {
+        "hz": 1920,
+        "releasePhase": 0,
+        "pocketIndex": 4,
+        "residualS": "389/1920"
+      },
+      {
+        "hz": 1920,
+        "releasePhase": 2,
+        "pocketIndex": 6,
+        "residualS": "397/1920"
+      },
+      {
+        "hz": 1920,
+        "releasePhase": 3,
+        "pocketIndex": 7,
+        "residualS": "33/160"
+      },
+      {
+        "hz": 1920,
+        "releasePhase": 4,
+        "pocketIndex": 12,
+        "residualS": "197/960"
+      },
+      {
+        "hz": 1920,
+        "releasePhase": 5,
+        "pocketIndex": 9,
+        "residualS": "73/384"
+      },
+      {
+        "hz": 1920,
+        "releasePhase": 6,
+        "pocketIndex": 10,
+        "residualS": "133/640"
+      },
+      {
+        "hz": 1920,
+        "releasePhase": 7,
+        "pocketIndex": 11,
+        "residualS": "5/24"
+      },
+      {
+        "hz": 3840,
+        "releasePhase": 1,
+        "pocketIndex": 7,
+        "residualS": "397/1920"
+      },
+      {
+        "hz": 3840,
+        "releasePhase": 4,
+        "pocketIndex": 9,
+        "residualS": "37/192"
+      },
+      {
+        "hz": 7680,
+        "releasePhase": 1,
+        "pocketIndex": 6,
+        "residualS": "1537/7680"
+      },
+      {
+        "hz": 7680,
+        "releasePhase": 4,
+        "pocketIndex": 11,
+        "residualS": "193/960"
+      }
+    ],
+    "scope": "Post hoc descriptive phase locking, not independently validated bound or identified capture mechanism"
+  }
+}

@@ -1,0 +1,5 @@
+Accepted ADD/SUB and DECD static tables (control checks must have passed separately)
+
+real	2m54.893s
+user	2m52.579s
+sys	0m0.424s

@@ -1,0 +1,20 @@
+{
+  "cases": 4,
+  "schedules": 20,
+  "crossings": 3030,
+  "nativeContacts": 20526,
+  "localTransportSegments": 33065,
+  "endingDebt": 684,
+  "chargedContacts": 21210,
+  "failures": [
+    "wrong component owner",
+    "wrong device ID",
+    "discontinuous pre-state",
+    "suppressed/extra data write",
+    "wrong route ID",
+    "missing transport route",
+    "boundary without native contacts",
+    "helper contact after first exit within active call",
+    "rerouted transport destination"
+  ]
+}

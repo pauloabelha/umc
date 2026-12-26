@@ -12,6 +12,12 @@ that can keep going starts there.
 
 *The marble rounding the bend after the yellow ramp, in CPU physics mode.*
 
+## Reading and verified-stack index
+
+[Verified stack, manuscripts, proof registry and booklet](research/verified-stack/README.md). The registry distinguishes the Marble Rush FUN/Student editions, the living engineering booklet, and the independent abstract boundary papers. Stock-kit universality remains open.
+
+[Research index and proof registry](docs/RESEARCH-INDEX.md) · [Mechanical bridge plan](docs/MECHANICAL-BRIDGE-PLAN.md) · [Student course](research/vtech/papers/umc-course/README.md).
+
 ## One marble, two proofs
 
 **The ideal UMC is Turing universal.** In the first construction, the wiring

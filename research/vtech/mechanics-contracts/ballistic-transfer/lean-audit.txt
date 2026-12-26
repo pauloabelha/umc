@@ -1,0 +1,6 @@
+'UMC.Mechanics.BallisticTransfer.front_clearance_all_cells' does not depend on any axioms
+'UMC.Mechanics.BallisticTransfer.initial_clearance' does not depend on any axioms
+'UMC.Mechanics.BallisticTransfer.forced_crossing' does not depend on any axioms
+'UMC.Mechanics.BallisticTransfer.rotor_longitudinal_span' does not depend on any axioms
+'UMC.Mechanics.BallisticTransfer.rear_clearance' does not depend on any axioms
+'UMC.Mechanics.BallisticTransfer.other_clearances' does not depend on any axioms

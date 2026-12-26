@@ -1,0 +1,9 @@
+'UMC.Mechanics.ReceiverSeam.right_guard_noninterference' depends on axioms: [propext, Quot.sound]
+'UMC.Mechanics.ReceiverSeam.left_guard_noninterference' depends on axioms: [propext, Quot.sound]
+'UMC.Mechanics.ReceiverSeam.right_early_contact' does not depend on any axioms
+'UMC.Mechanics.ReceiverSeam.right_corridor_rocker_clear' depends on axioms: [propext, Quot.sound]
+'UMC.Mechanics.ReceiverSeam.right_corridor_receiver_clear' depends on axioms: [propext, Quot.sound]
+'UMC.Mechanics.ReceiverSeam.left_corridor_rocker_clear' depends on axioms: [propext, Quot.sound]
+'UMC.Mechanics.ReceiverSeam.left_corridor_receiver_clear' depends on axioms: [propext, Quot.sound]
+'UMC.Mechanics.ReceiverSeam.corridors_nonempty' does not depend on any axioms
+'UMC.Mechanics.ReceiverSeam.corridor_not_persistent' does not depend on any axioms

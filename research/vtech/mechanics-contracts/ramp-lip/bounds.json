@@ -1,0 +1,30 @@
+{
+  "scope": "conditional nominal model up to top-face lip, no edge departure assumption",
+  "center_z_mm": [
+    "1720805/26077",
+    "1075745/16298"
+  ],
+  "center_y_mm": [
+    "1717481/26077",
+    "1076669/16298"
+  ],
+  "sphere_bottom_min_mm": "14332263/260770",
+  "rotor_ymax_bound_mm": "50.8",
+  "front_cheek_ymax_mm": "48",
+  "roll_time_s": [
+    "0.445",
+    "0.468"
+  ],
+  "launch_to_lip_s": [
+    "0.460",
+    "0.495"
+  ],
+  "lip_z_speed_mm_s": [
+    253,
+    259
+  ],
+  "lip_tangent_speed_mm_s": [
+    253,
+    260
+  ]
+}

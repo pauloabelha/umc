@@ -1,0 +1,352 @@
+ℹ [2/87] Replayed Bickford
+info: Bickford.lean:305:0: 'PriorArt.Bickford.cross_twice' depends on axioms: [propext]
+info: Bickford.lean:306:0: 'PriorArt.Bickford.readReturn_correct' does not depend on any axioms
+info: Bickford.lean:307:0: 'PriorArt.Bickford.nSwitch' depends on axioms: [propext, Quot.sound]
+info: Bickford.lean:308:0: 'PriorArt.Bickford.nSwitch_beforeExit' depends on axioms: [propext, Quot.sound]
+info: Bickford.lean:309:0: 'PriorArt.Bickford.exit_absorbing' does not depend on any axioms
+info: Bickford.lean:310:0: 'PriorArt.Bickford.callerSearch' depends on axioms: [propext, Quot.sound]
+ℹ [3/87] Replayed BickfordRefinement
+info: BickfordRefinement.lean:571:0: 'PriorArt.BickfordRefinement.anchorBy_perm' depends on axioms: [propext]
+info: BickfordRefinement.lean:572:0: 'PriorArt.BickfordRefinement.decodeDoor_id' depends on axioms: [propext, Quot.sound]
+info: BickfordRefinement.lean:573:0: 'PriorArt.BickfordRefinement.oneVisit' depends on axioms: [propext, Quot.sound]
+info: BickfordRefinement.lean:574:0: 'PriorArt.BickfordRefinement.oneVisit_notEarlier' depends on axioms: [propext, Quot.sound]
+info: BickfordRefinement.lean:575:0: 'PriorArt.BickfordRefinement.cell_correct' depends on axioms: [propext, Quot.sound]
+info: BickfordRefinement.lean:576:0: 'PriorArt.BickfordRefinement.cell_correct_any' depends on axioms: [propext, Quot.sound]
+info: BickfordRefinement.lean:577:0: 'PriorArt.BickfordRefinement.anchorBy_rotation' depends on axioms: [propext, Quot.sound]
+info: BickfordRefinement.lean:578:0: 'PriorArt.BickfordRefinement.anchorBy_offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BickfordRefinement.lean:579:0: 'PriorArt.BickfordRefinement.staticOffset_stateIndependent' does not depend on any axioms
+info: BickfordRefinement.lean:580:0: 'PriorArt.BickfordRefinement.native_tags' depends on axioms: [propext]
+info: BickfordRefinement.lean:581:0: 'PriorArt.BickfordRefinement.board_correct' depends on axioms: [propext, Quot.sound]
+info: BickfordRefinement.lean:582:0: 'PriorArt.BickfordRefinement.board_prefix' depends on axioms: [propext, Quot.sound]
+info: BickfordRefinement.lean:583:0: 'PriorArt.BickfordRefinement.readCell_correct' depends on axioms: [propext, Quot.sound]
+info: BickfordRefinement.lean:584:0: 'PriorArt.BickfordRefinement.haltAt_iff' depends on axioms: [propext, Quot.sound]
+info: BickfordRefinement.lean:585:0: 'PriorArt.BickfordRefinement.capacityAt_iff' depends on axioms: [propext, Quot.sound]
+info: BickfordRefinement.lean:586:0: 'PriorArt.BickfordRefinement.finite_readout' depends on axioms: [propext, Quot.sound]
+info: BickfordRefinement.lean:587:0: 'PriorArt.BickfordRefinement.site_count' depends on axioms: [propext, Quot.sound]
+ℹ [4/87] Replayed Common
+info: Common.lean:141:0: 'PriorArt.Common.run_append' depends on axioms: [propext]
+info: Common.lean:142:0: 'PriorArt.Common.FirstExit.unique' does not depend on any axioms
+info: Common.lean:143:0: 'PriorArt.Common.extract_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Common.lean:144:0: 'PriorArt.Common.Simulation.simulate' depends on axioms: [propext, Quot.sound]
+info: Common.lean:145:0: 'PriorArt.Common.terminal_stops' depends on axioms: [propext]
+ℹ [5/87] Replayed BickfordSchema
+info: BickfordSchema.lean:426:0: 'PriorArt.BickfordSchema.ring_prefix' depends on axioms: [propext, Quot.sound]
+info: BickfordSchema.lean:427:0: 'PriorArt.BickfordSchema.ring_exit' depends on axioms: [propext, Quot.sound]
+info: BickfordSchema.lean:428:0: 'PriorArt.BickfordSchema.cell_firstExit' depends on axioms: [propext, Quot.sound]
+info: BickfordSchema.lean:429:0: 'PriorArt.BickfordSchema.liftCellRun' depends on axioms: [propext, Quot.sound]
+info: BickfordSchema.lean:430:0: 'PriorArt.BickfordSchema.board_firstExit' depends on axioms: [propext, Quot.sound]
+info: BickfordSchema.lean:431:0: 'PriorArt.BickfordSchema.board_simulation' depends on axioms: [propext, Quot.sound]
+info: BickfordSchema.lean:432:0: 'PriorArt.BickfordSchema.board_primitive_prefix' depends on axioms: [propext, Quot.sound]
+info: BickfordSchema.lean:433:0: 'PriorArt.BickfordSchema.board_ready_reflect' depends on axioms: [propext, Quot.sound]
+info: BickfordSchema.lean:434:0: 'PriorArt.BickfordSchema.related_unique' depends on axioms: [propext, Quot.sound]
+info: BickfordSchema.lean:435:0: 'PriorArt.BickfordSchema.primitive_halt_iff' depends on axioms: [propext, Quot.sound]
+info: BickfordSchema.lean:436:0: 'PriorArt.BickfordSchema.primitive_capacity_iff' depends on axioms: [propext, Quot.sound]
+info: BickfordSchema.lean:437:0: 'PriorArt.BickfordSchema.haltTable_noWrite' depends on axioms: [propext, Quot.sound]
+ℹ [6/87] Replayed Certificate
+info: Certificate.lean:222:0: 'PriorArt.Certificate.check_complete' depends on axioms: [propext, Quot.sound]
+info: Certificate.lean:223:0: 'PriorArt.Certificate.check_sound' depends on axioms: [propext, Quot.sound]
+info: Certificate.lean:224:0: 'PriorArt.Certificate.document_sound' depends on axioms: [propext, Quot.sound]
+ℹ [7/87] Replayed CertificateExamples
+info: CertificateExamples.lean:71:0: 'PriorArt.Certificate.Examples.umc_checked' does not depend on any axioms
+info: CertificateExamples.lean:72:0: 'PriorArt.Certificate.Examples.bickford_checked' does not depend on any axioms
+info: CertificateExamples.lean:73:0: 'PriorArt.Certificate.Examples.pitt_checked' does not depend on any axioms
+info: CertificateExamples.lean:74:0: 'PriorArt.Certificate.Examples.ani_checked' does not depend on any axioms
+info: CertificateExamples.lean:75:0: 'PriorArt.Certificate.Examples.umc_contract' depends on axioms: [propext, Quot.sound]
+info: CertificateExamples.lean:76:0: 'PriorArt.Certificate.Examples.cut_rejected' does not depend on any axioms
+info: CertificateExamples.lean:77:0: 'PriorArt.Certificate.Examples.wrong_result_rejected' does not depend on any axioms
+ℹ [8/87] Replayed BickfordExample
+info: BickfordExample.lean:121:0: 'PriorArt.BickfordExample.unaryOne' depends on axioms: [propext, Quot.sound]
+info: BickfordExample.lean:122:0: 'PriorArt.BickfordExample.noExtraStep' depends on axioms: [propext, Quot.sound]
+info: BickfordExample.lean:123:0: 'PriorArt.BickfordExample.narrowCapacity' depends on axioms: [propext, Quot.sound]
+info: BickfordExample.lean:124:0: 'PriorArt.BickfordExample.Flat.checked' depends on axioms: [propext, Quot.sound]
+info: BickfordExample.lean:125:0: 'PriorArt.BickfordExample.Flat.allSix' depends on axioms: [propext, Quot.sound]
+info: BickfordExample.lean:126:0: 'PriorArt.BickfordExample.Flat.cutRejected' depends on axioms: [propext, Quot.sound]
+ℹ [9/87] Replayed Network
+info: Network.lean:159:0: 'PriorArt.Network.merged_histories' does not depend on any axioms
+info: Network.lean:160:0: 'PriorArt.Network.merge_requires_memory' does not depend on any axioms
+info: Network.lean:161:0: 'PriorArt.Network.three_callers_one_bit' depends on axioms: [propext, Quot.sound]
+info: Network.lean:162:0: 'PriorArt.Network.cross_wire' depends on axioms: [propext]
+info: Network.lean:163:0: 'PriorArt.Network.cross_frame' depends on axioms: [propext]
+info: Network.lean:164:0: 'PriorArt.Network.rewire_components' does not depend on any axioms
+info: Network.lean:165:0: 'PriorArt.Network.assemble_left_frame' depends on axioms: [propext]
+info: Network.lean:166:0: 'PriorArt.Network.transaction_compose' depends on axioms: [propext]
+ℹ [10/87] Replayed Basis
+info: Basis.lean:135:0: 'PriorArt.Basis.pair_network_step' depends on axioms: [propext, Quot.sound]
+info: Basis.lean:136:0: 'PriorArt.Basis.double_to_sl' does not depend on any axioms
+info: Basis.lean:137:0: 'PriorArt.Basis.sl_to_double' depends on axioms: [propext, Quot.sound]
+info: Basis.lean:138:0: 'PriorArt.Basis.cut_pair' does not depend on any axioms
+ℹ [11/87] Replayed Substitution
+info: Substitution.lean:401:0: 'PriorArt.Substitution.Example.pair_contract' depends on axioms: [propext, Quot.sound]
+info: Substitution.lean:402:0: 'PriorArt.Substitution.Example.feedback_exit' does not depend on any axioms
+info: Substitution.lean:403:0: 'PriorArt.Substitution.Example.feedback_no_early_exit' depends on axioms: [propext, Quot.sound]
+info: Substitution.lean:404:0: 'PriorArt.Substitution.Example.cut_blocks' does not depend on any axioms
+info: Substitution.lean:405:0: 'PriorArt.Substitution.Example.failed_contract' does not depend on any axioms
+info: Substitution.lean:406:0: 'PriorArt.Substitution.Example.blocked_dead_end' does not depend on any axioms
+info: Substitution.lean:407:0: 'PriorArt.Substitution.Example.divergent_active' depends on axioms: [propext, Quot.sound]
+info: Substitution.lean:410:0: 'PriorArt.Substitution.active_lift' depends on axioms: [propext, Quot.sound]
+info: Substitution.lean:411:0: 'PriorArt.Substitution.first_exit_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Substitution.lean:412:0: 'PriorArt.Substitution.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Substitution.lean:413:0: 'PriorArt.Substitution.finite_context' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Substitution.lean:414:0: 'PriorArt.Substitution.active_no_exit' depends on axioms: [propext]
+info: Substitution.lean:415:0: 'PriorArt.Substitution.undefined_no_boundary' depends on axioms: [propext, Quot.sound]
+info: Substitution.lean:416:0: 'PriorArt.Substitution.reflect_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Substitution.lean:417:0: 'PriorArt.Substitution.context_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [13/87] Replayed Neighbor
+info: ../research/shared-toggle/fixed-neighbor/Neighbor.lean:127:0: 'FixedNeighbor.embedded_step' depends on axioms: [propext]
+info: ../research/shared-toggle/fixed-neighbor/Neighbor.lean:128:0: 'FixedNeighbor.first_exit_substitution' depends on axioms: [propext, Quot.sound]
+ℹ [16/87] Replayed Arcs.A00
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A00.lean:5:0: 'arc0' does not depend on any axioms
+ℹ [17/87] Replayed Arcs.A01
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A01.lean:5:0: 'arc1' does not depend on any axioms
+ℹ [18/87] Replayed Arcs.A02
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A02.lean:5:0: 'arc2' does not depend on any axioms
+ℹ [19/87] Replayed Arcs.A03
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A03.lean:5:0: 'arc3' does not depend on any axioms
+ℹ [20/87] Replayed Arcs.A04
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A04.lean:5:0: 'arc4' does not depend on any axioms
+ℹ [21/87] Replayed Arcs.A05
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A05.lean:5:0: 'arc5' does not depend on any axioms
+ℹ [22/87] Replayed Arcs.A06
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A06.lean:5:0: 'arc6' does not depend on any axioms
+ℹ [23/87] Replayed Arcs.A07
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A07.lean:5:0: 'arc7' does not depend on any axioms
+ℹ [24/87] Replayed Arcs.A08
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A08.lean:5:0: 'arc8' does not depend on any axioms
+ℹ [25/87] Replayed Arcs.A09
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A09.lean:5:0: 'arc9' does not depend on any axioms
+ℹ [26/87] Replayed Arcs.A10
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A10.lean:5:0: 'arc10' does not depend on any axioms
+ℹ [27/87] Replayed Arcs.A11
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A11.lean:5:0: 'arc11' does not depend on any axioms
+ℹ [28/87] Replayed Arcs.A12
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A12.lean:5:0: 'arc12' does not depend on any axioms
+ℹ [29/87] Replayed Arcs.A13
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A13.lean:5:0: 'arc13' does not depend on any axioms
+ℹ [30/87] Replayed Arcs.A14
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A14.lean:5:0: 'arc14' does not depend on any axioms
+ℹ [31/87] Replayed Arcs.A15
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A15.lean:5:0: 'arc15' does not depend on any axioms
+ℹ [32/87] Replayed Arcs.A16
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A16.lean:5:0: 'arc16' does not depend on any axioms
+ℹ [33/87] Replayed Arcs.A17
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A17.lean:5:0: 'arc17' does not depend on any axioms
+ℹ [34/87] Replayed Arcs.A18
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A18.lean:5:0: 'arc18' does not depend on any axioms
+ℹ [35/87] Replayed Arcs.A19
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A19.lean:5:0: 'arc19' does not depend on any axioms
+ℹ [36/87] Replayed Arcs.A20
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A20.lean:5:0: 'arc20' does not depend on any axioms
+ℹ [37/87] Replayed Arcs.A21
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A21.lean:5:0: 'arc21' does not depend on any axioms
+ℹ [38/87] Replayed Arcs.A22
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A22.lean:5:0: 'arc22' does not depend on any axioms
+ℹ [39/87] Replayed Arcs.A23
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A23.lean:5:0: 'arc23' does not depend on any axioms
+ℹ [40/87] Replayed Arcs.A24
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A24.lean:5:0: 'arc24' does not depend on any axioms
+ℹ [41/87] Replayed Arcs.A25
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A25.lean:5:0: 'arc25' does not depend on any axioms
+ℹ [42/87] Replayed Arcs.A26
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A26.lean:5:0: 'arc26' does not depend on any axioms
+ℹ [43/87] Replayed Arcs.A27
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A27.lean:5:0: 'arc27' does not depend on any axioms
+ℹ [44/87] Replayed Check
+info: ../research/shared-toggle/minsky-cell-lean/Check.lean:60:0: 'allArcs' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/minsky-cell-lean/Check.lean:88:0: 'cellContract' depends on axioms: [propext, Quot.sound]
+ℹ [45/87] Replayed Flag
+info: ../research/shared-toggle/universality/Flag.lean:90:0: 'Direct.flag_read' does not depend on any axioms
+info: ../research/shared-toggle/universality/Flag.lean:91:0: 'Direct.set_ok' does not depend on any axioms
+info: ../research/shared-toggle/universality/Flag.lean:92:0: 'Direct.ask_ok' does not depend on any axioms
+info: ../research/shared-toggle/universality/Flag.lean:93:0: 'Direct.set_trace' does not depend on any axioms
+info: ../research/shared-toggle/universality/Flag.lean:94:0: 'Direct.ask_trace' does not depend on any axioms
+ℹ [46/87] Replayed MinskyNeighbor
+info: ../research/shared-toggle/fixed-neighbor/MinskyNeighbor.lean:35:0: 'FixedNeighbor.minsky_inlet_inside' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/fixed-neighbor/MinskyNeighbor.lean:36:0: 'FixedNeighbor.minsky_cell_frame' depends on axioms: [propext, Quot.sound]
+ℹ [47/87] Replayed Signed
+info: ../research/shared-toggle/fixed-neighbor/Signed.lean:79:0: 'FixedNeighbor.signed_transaction' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/fixed-neighbor/Signed.lean:80:0: 'FixedNeighbor.signed_left_in_bounds' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/fixed-neighbor/Signed.lean:81:0: 'FixedNeighbor.signed_right_in_bounds' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/fixed-neighbor/Signed.lean:82:0: 'FixedNeighbor.signed_left_at_bound' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/fixed-neighbor/Signed.lean:83:0: 'FixedNeighbor.signed_right_at_bound' depends on axioms: [propext, Quot.sound]
+ℹ [48/87] Replayed Replay
+info: ../research/shared-toggle/signed-prefix/Replay.lean:133:0: 'FixedNeighbor.SignedReplay.signed_source_step' depends on axioms: [propext, Quot.sound]
+ℹ [49/87] Replayed Prefix
+info: ../research/shared-toggle/signed-prefix/Prefix.lean:92:0: 'FixedNeighbor.SignedReplay.replay_prefix' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/signed-prefix/Prefix.lean:93:0: 'FixedNeighbor.SignedReplay.replay_to_terminal' depends on axioms: [propext, Quot.sound]
+ℹ [50/87] Replayed Dispatch
+info: ../research/shared-toggle/universality/Dispatch.lean:225:0: 'Direct.call_exact' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Dispatch.lean:226:0: 'Direct.call_bound' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Dispatch.lean:227:0: 'Direct.call' depends on axioms: [propext, Quot.sound]
+ℹ [53/87] Replayed BinaryTape
+info: ../research/shared-toggle/universality/BinaryTape.lean:264:0: 'Cocke.Ordinary.matches_encode' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/BinaryTape.lean:265:0: 'Cocke.Ordinary.Matches.step' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/BinaryTape.lean:266:0: 'Cocke.Ordinary.trace_iff' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/BinaryTape.lean:267:0: 'Cocke.Ordinary.halt_iff' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/BinaryTape.lean:268:0: 'Cocke.Ordinary.encode_unique' depends on axioms: [propext, Quot.sound]
+ℹ [54/87] Replayed Design
+info: ../research/shared-toggle/universality/Design.lean:124:0: 'Direct.instruction_exact' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Design.lean:125:0: 'Direct.cost' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Design.lean:126:0: 'Direct.transaction' depends on axioms: [propext, Quot.sound]
+ℹ [55/87] Replayed Capacity
+info: ../research/shared-toggle/signed-prefix/Capacity.lean:73:0: 'FixedNeighbor.SignedReplay.some_capacity' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/signed-prefix/Capacity.lean:74:0: 'FixedNeighbor.SignedReplay.finite_prefix_with_inscription' depends on axioms: [propext, Quot.sound]
+ℹ [56/87] Replayed Transfer
+info: ../research/shared-toggle/universality/Transfer.lean:118:0: 'FixedNeighbor.SignedReplay.readSymbol_initial' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Transfer.lean:119:0: 'FixedNeighbor.SignedReplay.halt_write' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Transfer.lean:120:0: 'FixedNeighbor.SignedReplay.readTape_after_prefix' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Transfer.lean:121:0: 'FixedNeighbor.SignedReplay.halt_transfer' depends on axioms: [propext, Quot.sound]
+ℹ [57/87] Replayed Reflection
+info: ../research/shared-toggle/universality/Reflection.lean:100:0: 'FixedNeighbor.SignedReplay.reflect_halt' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Reflection.lean:101:0: 'FixedNeighbor.SignedReplay.board_halt_iff' depends on axioms: [propext, Quot.sound]
+ℹ [58/87] Replayed Direct
+info: ../research/shared-toggle/universality/Direct.lean:144:0: 'Direct.stop' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Direct.lean:145:0: 'Direct.reflect' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Direct.lean:146:0: 'Direct.universal' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Direct.lean:147:0: 'Direct.divergence' depends on axioms: [propext, Quot.sound]
+ℹ [59/87] Replayed Footprint
+info: ../research/shared-toggle/universality/Footprint.lean:162:0: 'Direct.wire_live' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Footprint.lean:163:0: 'Direct.live_steps' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Footprint.lean:164:0: 'Direct.siteAt_valid' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Footprint.lean:165:0: 'Direct.siteAt_inj' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Footprint.lean:166:0: 'Direct.footprint' depends on axioms: [propext, Quot.sound]
+ℹ [60/87] Replayed Observable
+info: Observable.lean:81:0: 'PriorArt.Observable.reflect_ready' depends on axioms: [propext, Quot.sound]
+info: Observable.lean:82:0: 'PriorArt.Observable.observation_iff' depends on axioms: [propext, Quot.sound]
+ℹ [61/87] Replayed MemoryFamily
+info: MemoryFamily.lean:144:0: 'PriorArt.MemoryFamily.finite_extent' depends on axioms: [propext]
+info: MemoryFamily.lean:145:0: 'PriorArt.MemoryFamily.lift_fitting_prefix' depends on axioms: [propext, Quot.sound]
+info: MemoryFamily.lean:146:0: 'PriorArt.MemoryFamily.every_finite_prefix' depends on axioms: [propext, Quot.sound]
+info: MemoryFamily.lean:147:0: 'PriorArt.MemoryFamily.literal_extension' depends on axioms: [propext]
+ℹ [64/87] Replayed Interop
+info: Interop.lean:77:0: 'PriorArt.Interop.iteration_eq' depends on axioms: [propext]
+info: Interop.lean:78:0: 'PriorArt.Interop.toSimulationEncoding' depends on axioms: [propext]
+info: Interop.lean:79:0: 'PriorArt.Interop.toSimulation' depends on axioms: [propext]
+info: Interop.lean:80:0: 'PriorArt.Interop.retained_observation' depends on axioms: [propext, Quot.sound]
+ℹ [65/87] Replayed Unbounded
+info: ../research/shared-toggle/universality/Unbounded.lean:212:0: 'FixedNeighbor.SignedReplay.unbounded_transaction' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Unbounded.lean:213:0: 'FixedNeighbor.SignedReplay.unbounded_prefix' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Unbounded.lean:214:0: 'FixedNeighbor.SignedReplay.unbounded_halt' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Unbounded.lean:215:0: 'FixedNeighbor.SignedReplay.unbounded_reflect' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Unbounded.lean:216:0: 'FixedNeighbor.SignedReplay.unbounded_tape' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Unbounded.lean:217:0: 'FixedNeighbor.SignedReplay.source_nonhalting_iff_arbitrarily_long_traces' depends on axioms: [propext, Quot.sound]
+ℹ [67/87] Replayed Book
+info: ../research/shared-toggle/universality/Book.lean:145:0: 'Seven.code_injective' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Book.lean:146:0: 'Seven.locate' depends on axioms: [propext, Quot.sound]
+ℹ [68/87] Replayed Select
+info: ../research/shared-toggle/universality/Select.lean:133:0: 'Seven.select' depends on axioms: [propext, Quot.sound]
+ℹ [69/87] Replayed Copy
+info: ../research/shared-toggle/universality/Copy.lean:211:0: 'Seven.sweep' depends on axioms: [propext]
+info: ../research/shared-toggle/universality/Copy.lean:212:0: 'Seven.copy' depends on axioms: [propext]
+ℹ [70/87] Replayed Sound
+info: ../research/shared-toggle/universality/Sound.lean:232:0: 'Seven.tape_inside' depends on axioms: [propext]
+info: ../research/shared-toggle/universality/Sound.lean:233:0: 'Seven.tape_outside' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Sound.lean:234:0: 'Seven.wordImage_finite' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Sound.lean:235:0: 'Seven.cfg_halt' depends on axioms: [propext]
+info: ../research/shared-toggle/universality/Sound.lean:236:0: 'Seven.Path.sound' depends on axioms: [propext, Quot.sound]
+ℹ [71/87] Replayed Interpret
+info: ../research/shared-toggle/universality/Interpret.lean:102:0: '_private.Interpret.0.Seven.pass_second' depends on axioms: [propext]
+info: ../research/shared-toggle/universality/Interpret.lean:103:0: 'Seven.pair_path' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Interpret.lean:104:0: 'Seven.interpret' depends on axioms: [propext, Quot.sound]
+ℹ [72/87] Replayed Drain
+info: ../research/shared-toggle/universality/Drain.lean:96:0: 'Cocke.drain' depends on axioms: [propext]
+info: ../research/shared-toggle/universality/Drain.lean:97:0: 'Cocke.drain_head' depends on axioms: [propext]
+info: ../research/shared-toggle/universality/Drain.lean:98:0: 'Cocke.drain_shift' depends on axioms: [propext]
+ℹ [73/87] Replayed Decode
+info: ../research/shared-toggle/universality/Decode.lean:109:0: 'Cocke.macro_halt' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Decode.lean:110:0: 'Cocke.decode_payload' depends on axioms: [propext]
+info: ../research/shared-toggle/universality/Decode.lean:111:0: 'Cocke.decode_iff' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Decode.lean:112:0: 'Cocke.payload_stable' depends on axioms: [propext, Quot.sound]
+ℹ [74/87] Replayed Read
+info: ../research/shared-toggle/universality/Read.lean:175:0: 'Seven.recover_ok' depends on axioms: [propext, Quot.sound]
+ℹ [75/87] Replayed CockeMachine
+info: ../research/shared-toggle/universality/CockeMachine.lean:199:0: 'Cocke.macro_step' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/CockeMachine.lean:200:0: 'Cocke.macro_trace' depends on axioms: [propext, Quot.sound]
+ℹ [76/87] Replayed Finish
+info: ../research/shared-toggle/universality/Finish.lean:93:0: 'Seven.finish' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Finish.lean:94:0: 'Seven.run_to_answer' depends on axioms: [propext, Quot.sound]
+ℹ [77/87] Replayed Exact
+info: ../research/shared-toggle/universality/Exact.lean:88:0: 'FixedNeighbor.SignedReplay.exact_tape' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Exact.lean:89:0: 'FixedNeighbor.SignedReplay.stable_tape' depends on axioms: [propext, Quot.sound]
+ℹ [78/87] Replayed Universality
+info: ../research/shared-toggle/universality/Universality.lean:120:0: 'FixedNeighbor.SignedReplay.BoardResult.extend' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Universality.lean:121:0: 'FixedNeighbor.SignedReplay.boards_agree' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Universality.lean:122:0: 'FixedNeighbor.SignedReplay.main_theorem' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Universality.lean:123:0: 'FixedNeighbor.SignedReplay.reuse_encoding' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Universality.lean:124:0: 'FixedNeighbor.SignedReplay.same_interpreter' depends on axioms: [propext, Quot.sound]
+ℹ [79/87] Replayed Origin
+info: ../research/shared-toggle/universality/Origin.lean:110:0: 'Seven.shift_cancel' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Origin.lean:111:0: 'Seven.shift_result' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Origin.lean:112:0: 'Seven.unshift_result' depends on axioms: [propext, Quot.sound]
+ℹ [80/87] Replayed Window
+info: ../research/shared-toggle/universality/Window.lean:62:0: 'Seven.sample_tape' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Window.lean:63:0: 'Seven.board_contains' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Window.lean:64:0: 'Seven.sample_board' depends on axioms: [propext, Quot.sound]
+ℹ [81/87] Replayed ExactMinsky
+info: ../research/shared-toggle/universality/ExactMinsky.lean:128:0: 'Seven.same_inlet' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/ExactMinsky.lean:129:0: 'Seven.reflect_program' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/ExactMinsky.lean:130:0: 'Seven.writes_answer' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/ExactMinsky.lean:131:0: 'Seven.reads_answer' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/ExactMinsky.lean:132:0: 'Seven.output_at' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/ExactMinsky.lean:133:0: 'Seven.table_domain' depends on axioms: [propext, Quot.sound]
+ℹ [82/87] Replayed Line
+info: ../research/shared-toggle/universality/Line.lean:88:0: 'Seven.fixed_start' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Line.lean:89:0: 'Seven.simulate' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Line.lean:90:0: 'Seven.reflect' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Line.lean:91:0: 'Seven.halting' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Line.lean:92:0: 'Seven.divergence' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Line.lean:93:0: 'Seven.window' depends on axioms: [propext, Quot.sound]
+ℹ [83/87] Replayed Codes
+info: ../research/shared-toggle/universality/Codes.lean:62:0: 'Seven.code_state' depends on axioms: [propext, Quot.sound]
+ℹ [84/87] Replayed UniversalRead
+info: ../research/shared-toggle/universality/UniversalRead.lean:66:0: 'Seven.readUniversal_ok' depends on axioms: [propext, Quot.sound]
+ℹ [85/87] Replayed Full
+info: ../research/shared-toggle/universality/Full.lean:151:0: 'Seven.canonical' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Full.lean:152:0: 'Seven.universal' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/universality/Full.lean:153:0: 'Seven.finite_universal' depends on axioms: [propext, Quot.sound]
+ℹ [86/87] Replayed UMCObservable
+info: UMCObservable.lean:344:0: 'PriorArt.UMCObservable.UniversalLine.native_observation' depends on axioms: [propext]
+info: UMCObservable.lean:345:0: 'PriorArt.UMCObservable.UniversalLine.table_observation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: UMCObservable.lean:346:0: 'PriorArt.UMCObservable.UniversalLine.memory_extension' depends on axioms: [propext, Quot.sound]
+info: UMCObservable.lean:347:0: 'PriorArt.UMCObservable.UniversalLine.arbitrary_program' depends on axioms: [propext, Quot.sound]
+info: UMCObservable.lean:354:0: 'PriorArt.UMCObservable.UniversalLine.exportSimulation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: UMCObservable.lean:355:0: 'PriorArt.UMCObservable.UniversalLine.refinement' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: UMCObservable.lean:356:0: 'PriorArt.UMCObservable.UniversalLine.exact_observation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: UMCObservable.lean:527:0: 'PriorArt.UMCObservable.FiniteLine.read_clip' depends on axioms: [propext, Quot.sound]
+info: UMCObservable.lean:528:0: 'PriorArt.UMCObservable.FiniteLine.overflow_route' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: UMCObservable.lean:529:0: 'PriorArt.UMCObservable.FiniteLine.refinement' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: UMCObservable.lean:530:0: 'PriorArt.UMCObservable.FiniteLine.exact_observation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: UMCObservable.lean:538:0: 'PriorArt.UMCObservable.FiniteLine.exportSimulation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: UMCObservable.lean:539:0: 'PriorArt.UMCObservable.FiniteLine.distinct_sinks' depends on axioms: [propext]
+info: UMCObservable.lean:839:0: 'PriorArt.UMCObservable.RadiusFamily.wire_embed' depends on axioms: [propext, Quot.sound]
+info: UMCObservable.lean:840:0: 'PriorArt.UMCObservable.RadiusFamily.embed_initialized' depends on axioms: [propext, Quot.sound]
+info: UMCObservable.lean:841:0: 'PriorArt.UMCObservable.RadiusFamily.embed_step' depends on axioms: [propext, Quot.sound]
+info: UMCObservable.lean:842:0: 'PriorArt.UMCObservable.RadiusFamily.widening' depends on axioms: [propext, Quot.sound]
+info: UMCObservable.lean:843:0: 'PriorArt.UMCObservable.RadiusFamily.literal_extension' depends on axioms: [propext, Quot.sound]
+info: UMCObservable.lean:845:0: 'PriorArt.UMCObservable.RadiusFamily.fits_of_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: UMCObservable.lean:846:0: 'PriorArt.UMCObservable.RadiusFamily.crop_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: UMCObservable.lean:847:0: 'PriorArt.UMCObservable.RadiusFamily.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: UMCObservable.lean:848:0: 'PriorArt.UMCObservable.RadiusFamily.every_finite_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: UMCObservable.lean:935:0: 'PriorArt.UMCObservable.DirectCompiler.unary_trace' depends on axioms: [propext, Quot.sound]
+info: UMCObservable.lean:936:0: 'PriorArt.UMCObservable.DirectCompiler.unary_run' depends on axioms: [propext, Quot.sound]
+info: UMCObservable.lean:937:0: 'PriorArt.UMCObservable.DirectCompiler.universal_run' depends on axioms: [propext, Quot.sound]
+info: UMCObservable.lean:940:0: 'PriorArt.UMCObservable.raw_run_iff' depends on axioms: [propext]
+info: UMCObservable.lean:941:0: 'PriorArt.UMCObservable.erase_run' depends on axioms: [propext]
+info: UMCObservable.lean:942:0: 'PriorArt.UMCObservable.lift_run' depends on axioms: [propext]
+info: UMCObservable.lean:943:0: 'PriorArt.UMCObservable.within_first_exit' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [87/87] Built ResourceComparison (27s)
+info: ResourceComparison.lean:214:0: 'PriorArt.ResourceComparison.countRun_erases' depends on axioms: [propext, Quot.sound]
+info: ResourceComparison.lean:215:0: 'PriorArt.ResourceComparison.native_counts' depends on axioms: [propext, Quot.sound]
+info: ResourceComparison.lean:216:0: 'PriorArt.ResourceComparison.pair_context_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ResourceComparison.lean:217:0: 'PriorArt.ResourceComparison.substituted_sites' depends on axioms: [propext, Quot.sound]
+info: ResourceComparison.lean:218:0: 'PriorArt.ResourceComparison.footprint_comparison' depends on axioms: [propext, Quot.sound]
+info: ResourceComparison.lean:219:0: 'PriorArt.ResourceComparison.Flat.expand_count' depends on axioms: [propext, Quot.sound]
+info: ResourceComparison.lean:220:0: 'PriorArt.ResourceComparison.Flat.translated_site_count' depends on axioms: [propext, Quot.sound]
+info: ResourceComparison.lean:221:0: 'PriorArt.ResourceComparison.Flat.translated_checked' depends on axioms: [propext, Quot.sound]
+info: ResourceComparison.lean:222:0: 'PriorArt.ResourceComparison.Flat.translated_allSix' depends on axioms: [propext, Quot.sound]
+info: ResourceComparison.lean:223:0: 'PriorArt.ResourceComparison.Flat.translated_cut_rejected' depends on axioms: [propext, Quot.sound]
+info: ResourceComparison.lean:224:0: 'PriorArt.ResourceComparison.Flat.nativeBoard_checked' depends on axioms: [propext, Quot.sound]
+info: ResourceComparison.lean:225:0: 'PriorArt.ResourceComparison.Flat.boardCounts' depends on axioms: [propext, Quot.sound]
+info: ResourceComparison.lean:226:0: 'PriorArt.ResourceComparison.Flat.translatedBoard_checked' depends on axioms: [propext, Quot.sound]
+info: ResourceComparison.lean:227:0: 'PriorArt.ResourceComparison.Flat.translatedBoard_contract' depends on axioms: [propext, Quot.sound]
+info: ResourceComparison.lean:228:0: 'PriorArt.ResourceComparison.literal_unary_comparison' does not depend on any axioms
+Build completed successfully (87 jobs).

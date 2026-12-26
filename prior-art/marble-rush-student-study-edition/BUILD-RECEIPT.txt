@@ -1,0 +1,6 @@
+2026-12-24. Three successful pdfLaTeX passes with Latin Modern and TikZ.
+44 A4 pages, 43 numbered PDF bookmarks. Zero overfull boxes or LaTeX
+warnings in final log. Rendered every page at 95 dpi, reviewed each;
+final two affected pages individually rechecked after text edits,
+remaining pages pixel-identical. Math checks in STUDY-CHECKS.txt.
+Scope: explanatory companion only. Conference paper and Lean unchanged.

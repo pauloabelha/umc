@@ -1,0 +1,3 @@
+# UMC abstract universality: student companion
+
+A 20-page exposition of the shared checkpoint and memory scaffold and its two actual UMC instantiations, grounded in the native proof at main 56ce4a67. No new theorem or physical qualification is asserted. Build with ./build.sh (pdfLaTeX, Latin Modern and AMS packages); verify pinned source and PDF with sha256sum -c SHA256SUMS. The proof authority is Common.lean, Observable.lean, MemoryFamily.lean, UMCObservable.lean, DirectObservable.lean, and ../../research/shared-toggle/universality/Full.lean. The original native manuscript supplies full component and compiler details.

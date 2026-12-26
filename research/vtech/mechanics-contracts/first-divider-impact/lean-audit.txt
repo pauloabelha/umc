@@ -1,0 +1,10 @@
+'UMC.Mechanics.DividerImpact.sine_bracket' does not depend on any axioms
+'UMC.Mechanics.DividerImpact.cosine_bracket' does not depend on any axioms
+'UMC.Mechanics.DividerImpact.divider_x_range' does not depend on any axioms
+'UMC.Mechanics.DividerImpact.divider_y_range' does not depend on any axioms
+'UMC.Mechanics.DividerImpact.no_board_contact' does not depend on any axioms
+'UMC.Mechanics.DividerImpact.incident_normal_bound' does not depend on any axioms
+'UMC.Mechanics.DividerImpact.torque_arm_bound' does not depend on any axioms
+'UMC.Mechanics.DividerImpact.strict_torque_margin_scaled' does not depend on any axioms
+'UMC.Mechanics.DividerImpact.upper_flight_bound' does not depend on any axioms
+'UMC.Mechanics.DividerImpact.center_of_mass' does not depend on any axioms

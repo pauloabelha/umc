@@ -1,0 +1,642 @@
+{
+  "origin_sha256": "3bcf6a89bcc7a631346b68634489d939d4b4d7da393bdf19db1f461d8921e6a5",
+  "stats": {
+    "cases": 42,
+    "within_0.01_rad_all_four_ticks": 42,
+    "positive_first_impulse": 0,
+    "any_positive_impulse_in_four_ticks": 0,
+    "max_departure_rad": 1.0754669210744083e-08
+  },
+  "rows": [
+    {
+      "case": {
+        "x": 86,
+        "y": 73,
+        "z": 5,
+        "r": 11,
+        "pose": "left",
+        "kind": "nominal"
+      },
+      "k": 510,
+      "angle_at_first": -0.3999999892453308,
+      "angle_departure_max_rad": 1.0754669210744083e-08,
+      "first_positive_impulse": false,
+      "positive_impulse_in_prefix": false
+    },
+    {
+      "case": {
+        "x": 86,
+        "y": 73,
+        "z": 5,
+        "r": 11,
+        "pose": "right",
+        "kind": "nominal"
+      },
+      "k": 492,
+      "angle_at_first": 0.3999999892453308,
+      "angle_departure_max_rad": 1.0754669210744083e-08,
+      "first_positive_impulse": false,
+      "positive_impulse_in_prefix": false
+    },
+    {
+      "case": {
+        "x": 88,
+        "y": 73,
+        "z": 5,
+        "r": 11,
+        "pose": "left",
+        "kind": "nominal"
+      },
+      "k": 504,
+      "angle_at_first": -0.3999999892453308,
+      "angle_departure_max_rad": 1.0754669210744083e-08,
+      "first_positive_impulse": false,
+      "positive_impulse_in_prefix": false
+    },
+    {
+      "case": {
+        "x": 88,
+        "y": 73,
+        "z": 5,
+        "r": 11,
+        "pose": "right",
+        "kind": "nominal"
+      },
+      "k": 496,
+      "angle_at_first": 0.3999999892453308,
+      "angle_departure_max_rad": 1.0754669210744083e-08,
+      "first_positive_impulse": false,
+      "positive_impulse_in_prefix": false
+    },
+    {
+      "case": {
+        "x": 90,
+        "y": 73,
+        "z": 5,
+        "r": 11,
+        "pose": "left",
+        "kind": "nominal"
+      },
+      "k": 498,
+      "angle_at_first": -0.3999999892453308,
+      "angle_departure_max_rad": 1.0754669210744083e-08,
+      "first_positive_impulse": false,
+      "positive_impulse_in_prefix": false
+    },
+    {
+      "case": {
+        "x": 90,
+        "y": 73,
+        "z": 5,
+        "r": 11,
+        "pose": "right",
+        "kind": "nominal"
+      },
+      "k": 498,
+      "angle_at_first": 0.3999999892453308,
+      "angle_departure_max_rad": 1.0754669210744083e-08,
+      "first_positive_impulse": false,
+      "positive_impulse_in_prefix": false
+    },
+    {
+      "case": {
+        "x": 92,
+        "y": 73,
+        "z": 5,
+        "r": 11,
+        "pose": "left",
+        "kind": "nominal"
+      },
+      "k": 496,
+      "angle_at_first": -0.3999999892453308,
+      "angle_departure_max_rad": 1.0754669210744083e-08,
+      "first_positive_impulse": false,
+      "positive_impulse_in_prefix": false
+    },
+    {
+      "case": {
+        "x": 92,
+        "y": 73,
+        "z": 5,
+        "r": 11,
+        "pose": "right",
+        "kind": "nominal"
+      },
+      "k": 504,
+      "angle_at_first": 0.3999999892453308,
+      "angle_departure_max_rad": 1.0754669210744083e-08,
+      "first_positive_impulse": false,
+      "positive_impulse_in_prefix": false
+    },
+    {
+      "case": {
+        "x": 94,
+        "y": 73,
+        "z": 5,
+        "r": 11,
+        "pose": "left",
+        "kind": "nominal"
+      },
+      "k": 492,
+      "angle_at_first": -0.3999999892453308,
+      "angle_departure_max_rad": 1.0754669210744083e-08,
+      "first_positive_impulse": false,
+      "positive_impulse_in_prefix": false
+    },
+    {
+      "case": {
+        "x": 94,
+        "y": 73,
+        "z": 5,
+        "r": 11,
+        "pose": "right",
+        "kind": "nominal"
+      },
+      "k": 510,
+      "angle_at_first": 0.3999999892453308,
+      "angle_departure_max_rad": 1.0754669210744083e-08,
+      "first_positive_impulse": false,
+      "positive_impulse_in_prefix": false
+    },
+    {
+      "case": {
+        "x": 86,
+        "y": 72,
+        "z": 4,
+        "r": 10.9,
+        "pose": "left",
+        "kind": "corner"
+      },
+      "k": 514,
+      "angle_at_first": -0.3999999892453308,
+      "angle_departure_max_rad": 1.0754669210744083e-08,
+      "first_positive_impulse": false,
+      "positive_impulse_in_prefix": false
+    },
+    {
+      "case": {
+        "x": 86,
+        "y": 72,
+        "z": 4,
+        "r": 10.9,
+        "pose": "right",
+        "kind": "corner"
+      },
+      "k": 496,
+      "angle_at_first": 0.3999999892453308,
+      "angle_departure_max_rad": 1.0754669210744083e-08,
+      "first_positive_impulse": false,
+      "positive_impulse_in_prefix": false
+    },
+    {
+      "case": {
+        "x": 86,
+        "y": 72,
+        "z": 4,
+        "r": 11.1,
+        "pose": "left",
+        "kind": "corner"
+      },
+      "k": 515,
+      "angle_at_first": -0.3999999892453308,
+      "angle_departure_max_rad": 1.0754669210744083e-08,
+      "first_positive_impulse": false,
+      "positive_impulse_in_prefix": false
+    },
+    {
+      "case": {
+        "x": 86,
+        "y": 72,
+        "z": 4,
+        "r": 11.1,
+        "pose": "right",
+        "kind": "corner"
+      },
+      "k": 497,
+      "angle_at_first": 0.3999999892453308,
+      "angle_departure_max_rad": 1.0754669210744083e-08,
+      "first_positive_impulse": false,
+      "positive_impulse_in_prefix": false
+    },
+    {
+      "case": {
+        "x": 86,
+        "y": 72,
+        "z": 6,
+        "r": 10.9,
+        "pose": "left",
+        "kind": "corner"
+      },
+      "k": 506,
+      "angle_at_first": -0.3999999892453308,
+      "angle_departure_max_rad": 1.0754669210744083e-08,
+      "first_positive_impulse": false,
+      "positive_impulse_in_prefix": false
+    },
+    {
+      "case": {
+        "x": 86,
+        "y": 72,
+        "z": 6,
+        "r": 10.9,
+        "pose": "right",
+        "kind": "corner"
+      },
+      "k": 488,
+      "angle_at_first": 0.3999999892453308,
+      "angle_departure_max_rad": 1.0754669210744083e-08,
+      "first_positive_impulse": false,
+      "positive_impulse_in_prefix": false
+    },
+    {
+      "case": {
+        "x": 86,
+        "y": 72,
+        "z": 6,
+        "r": 11.1,
+        "pose": "left",
+        "kind": "corner"
+      },
+      "k": 505,
+      "angle_at_first": -0.3999999892453308,
+      "angle_departure_max_rad": 1.0754669210744083e-08,
+      "first_positive_impulse": false,
+      "positive_impulse_in_prefix": false
+    },
+    {
+      "case": {
+        "x": 86,
+        "y": 72,
+        "z": 6,
+        "r": 11.1,
+        "pose": "right",
+        "kind": "corner"
+      },
+      "k": 489,
+      "angle_at_first": 0.3999999892453308,
+      "angle_departure_max_rad": 1.0754669210744083e-08,
+      "first_positive_impulse": false,
+      "positive_impulse_in_prefix": false
+    },
+    {
+      "case": {
+        "x": 86,
+        "y": 74,
+        "z": 4,
+        "r": 10.9,
+        "pose": "left",
+        "kind": "corner"
+      },
+      "k": 513,
+      "angle_at_first": -0.3999999892453308,
+      "angle_departure_max_rad": 1.0754669210744083e-08,
+      "first_positive_impulse": false,
+      "positive_impulse_in_prefix": false
+    },
+    {
+      "case": {
+        "x": 86,
+        "y": 74,
+        "z": 4,
+        "r": 10.9,
+        "pose": "right",
+        "kind": "corner"
+      },
+      "k": 495,
+      "angle_at_first": 0.3999999892453308,
+      "angle_departure_max_rad": 1.0754669210744083e-08,
+      "first_positive_impulse": false,
+      "positive_impulse_in_prefix": false
+    },
+    {
+      "case": {
+        "x": 86,
+        "y": 74,
+        "z": 4,
+        "r": 11.1,
+        "pose": "left",
+        "kind": "corner"
+      },
+      "k": 513,
+      "angle_at_first": -0.3999999892453308,
+      "angle_departure_max_rad": 1.0754669210744083e-08,
+      "first_positive_impulse": false,
+      "positive_impulse_in_prefix": false
+    },
+    {
+      "case": {
+        "x": 86,
+        "y": 74,
+        "z": 4,
+        "r": 11.1,
+        "pose": "right",
+        "kind": "corner"
+      },
+      "k": 497,
+      "angle_at_first": 0.3999999892453308,
+      "angle_departure_max_rad": 1.0754669210744083e-08,
+      "first_positive_impulse": false,
+      "positive_impulse_in_prefix": false
+    },
+    {
+      "case": {
+        "x": 86,
+        "y": 74,
+        "z": 6,
+        "r": 10.9,
+        "pose": "left",
+        "kind": "corner"
+      },
+      "k": 507,
+      "angle_at_first": -0.3999999892453308,
+      "angle_departure_max_rad": 1.0754669210744083e-08,
+      "first_positive_impulse": false,
+      "positive_impulse_in_prefix": false
+    },
+    {
+      "case": {
+        "x": 86,
+        "y": 74,
+        "z": 6,
+        "r": 10.9,
+        "pose": "right",
+        "kind": "corner"
+      },
+      "k": 489,
+      "angle_at_first": 0.3999999892453308,
+      "angle_departure_max_rad": 1.0754669210744083e-08,
+      "first_positive_impulse": false,
+      "positive_impulse_in_prefix": false
+    },
+    {
+      "case": {
+        "x": 86,
+        "y": 74,
+        "z": 6,
+        "r": 11.1,
+        "pose": "left",
+        "kind": "corner"
+      },
+      "k": 507,
+      "angle_at_first": -0.3999999892453308,
+      "angle_departure_max_rad": 1.0754669210744083e-08,
+      "first_positive_impulse": false,
+      "positive_impulse_in_prefix": false
+    },
+    {
+      "case": {
+        "x": 86,
+        "y": 74,
+        "z": 6,
+        "r": 11.1,
+        "pose": "right",
+        "kind": "corner"
+      },
+      "k": 489,
+      "angle_at_first": 0.3999999892453308,
+      "angle_departure_max_rad": 1.0754669210744083e-08,
+      "first_positive_impulse": false,
+      "positive_impulse_in_prefix": false
+    },
+    {
+      "case": {
+        "x": 94,
+        "y": 72,
+        "z": 4,
+        "r": 10.9,
+        "pose": "left",
+        "kind": "corner"
+      },
+      "k": 496,
+      "angle_at_first": -0.3999999892453308,
+      "angle_departure_max_rad": 1.0754669210744083e-08,
+      "first_positive_impulse": false,
+      "positive_impulse_in_prefix": false
+    },
+    {
+      "case": {
+        "x": 94,
+        "y": 72,
+        "z": 4,
+        "r": 10.9,
+        "pose": "right",
+        "kind": "corner"
+      },
+      "k": 514,
+      "angle_at_first": 0.3999999892453308,
+      "angle_departure_max_rad": 1.0754669210744083e-08,
+      "first_positive_impulse": false,
+      "positive_impulse_in_prefix": false
+    },
+    {
+      "case": {
+        "x": 94,
+        "y": 72,
+        "z": 4,
+        "r": 11.1,
+        "pose": "left",
+        "kind": "corner"
+      },
+      "k": 497,
+      "angle_at_first": -0.3999999892453308,
+      "angle_departure_max_rad": 1.0754669210744083e-08,
+      "first_positive_impulse": false,
+      "positive_impulse_in_prefix": false
+    },
+    {
+      "case": {
+        "x": 94,
+        "y": 72,
+        "z": 4,
+        "r": 11.1,
+        "pose": "right",
+        "kind": "corner"
+      },
+      "k": 515,
+      "angle_at_first": 0.3999999892453308,
+      "angle_departure_max_rad": 1.0754669210744083e-08,
+      "first_positive_impulse": false,
+      "positive_impulse_in_prefix": false
+    },
+    {
+      "case": {
+        "x": 94,
+        "y": 72,
+        "z": 6,
+        "r": 10.9,
+        "pose": "left",
+        "kind": "corner"
+      },
+      "k": 488,
+      "angle_at_first": -0.3999999892453308,
+      "angle_departure_max_rad": 1.0754669210744083e-08,
+      "first_positive_impulse": false,
+      "positive_impulse_in_prefix": false
+    },
+    {
+      "case": {
+        "x": 94,
+        "y": 72,
+        "z": 6,
+        "r": 10.9,
+        "pose": "right",
+        "kind": "corner"
+      },
+      "k": 506,
+      "angle_at_first": 0.3999999892453308,
+      "angle_departure_max_rad": 1.0754669210744083e-08,
+      "first_positive_impulse": false,
+      "positive_impulse_in_prefix": false
+    },
+    {
+      "case": {
+        "x": 94,
+        "y": 72,
+        "z": 6,
+        "r": 11.1,
+        "pose": "left",
+        "kind": "corner"
+      },
+      "k": 489,
+      "angle_at_first": -0.3999999892453308,
+      "angle_departure_max_rad": 1.0754669210744083e-08,
+      "first_positive_impulse": false,
+      "positive_impulse_in_prefix": false
+    },
+    {
+      "case": {
+        "x": 94,
+        "y": 72,
+        "z": 6,
+        "r": 11.1,
+        "pose": "right",
+        "kind": "corner"
+      },
+      "k": 505,
+      "angle_at_first": 0.3999999892453308,
+      "angle_departure_max_rad": 1.0754669210744083e-08,
+      "first_positive_impulse": false,
+      "positive_impulse_in_prefix": false
+    },
+    {
+      "case": {
+        "x": 94,
+        "y": 74,
+        "z": 4,
+        "r": 10.9,
+        "pose": "left",
+        "kind": "corner"
+      },
+      "k": 495,
+      "angle_at_first": -0.3999999892453308,
+      "angle_departure_max_rad": 1.0754669210744083e-08,
+      "first_positive_impulse": false,
+      "positive_impulse_in_prefix": false
+    },
+    {
+      "case": {
+        "x": 94,
+        "y": 74,
+        "z": 4,
+        "r": 10.9,
+        "pose": "right",
+        "kind": "corner"
+      },
+      "k": 513,
+      "angle_at_first": 0.3999999892453308,
+      "angle_departure_max_rad": 1.0754669210744083e-08,
+      "first_positive_impulse": false,
+      "positive_impulse_in_prefix": false
+    },
+    {
+      "case": {
+        "x": 94,
+        "y": 74,
+        "z": 4,
+        "r": 11.1,
+        "pose": "left",
+        "kind": "corner"
+      },
+      "k": 497,
+      "angle_at_first": -0.3999999892453308,
+      "angle_departure_max_rad": 1.0754669210744083e-08,
+      "first_positive_impulse": false,
+      "positive_impulse_in_prefix": false
+    },
+    {
+      "case": {
+        "x": 94,
+        "y": 74,
+        "z": 4,
+        "r": 11.1,
+        "pose": "right",
+        "kind": "corner"
+      },
+      "k": 513,
+      "angle_at_first": 0.3999999892453308,
+      "angle_departure_max_rad": 1.0754669210744083e-08,
+      "first_positive_impulse": false,
+      "positive_impulse_in_prefix": false
+    },
+    {
+      "case": {
+        "x": 94,
+        "y": 74,
+        "z": 6,
+        "r": 10.9,
+        "pose": "left",
+        "kind": "corner"
+      },
+      "k": 489,
+      "angle_at_first": -0.3999999892453308,
+      "angle_departure_max_rad": 1.0754669210744083e-08,
+      "first_positive_impulse": false,
+      "positive_impulse_in_prefix": false
+    },
+    {
+      "case": {
+        "x": 94,
+        "y": 74,
+        "z": 6,
+        "r": 10.9,
+        "pose": "right",
+        "kind": "corner"
+      },
+      "k": 507,
+      "angle_at_first": 0.3999999892453308,
+      "angle_departure_max_rad": 1.0754669210744083e-08,
+      "first_positive_impulse": false,
+      "positive_impulse_in_prefix": false
+    },
+    {
+      "case": {
+        "x": 94,
+        "y": 74,
+        "z": 6,
+        "r": 11.1,
+        "pose": "left",
+        "kind": "corner"
+      },
+      "k": 489,
+      "angle_at_first": -0.3999999892453308,
+      "angle_departure_max_rad": 1.0754669210744083e-08,
+      "first_positive_impulse": false,
+      "positive_impulse_in_prefix": false
+    },
+    {
+      "case": {
+        "x": 94,
+        "y": 74,
+        "z": 6,
+        "r": 11.1,
+        "pose": "right",
+        "kind": "corner"
+      },
+      "k": 507,
+      "angle_at_first": 0.3999999892453308,
+      "angle_departure_max_rad": 1.0754669210744083e-08,
+      "first_positive_impulse": false,
+      "positive_impulse_in_prefix": false
+    }
+  ]
+}

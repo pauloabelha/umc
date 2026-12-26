@@ -35,7 +35,7 @@ export function parseMarbleC(source){
  }
  const body=[];while(peek()!=='<eof>')body.push(stmt());return {declarations,body};
 }
-export function compileMarbleC(src,{dataBits=4,slots=8}={}){
+export function emitMarbly(src,{dataBits=4,slots=8}={}){
  const ast=parseMarbleC(src),vars=new Map();let offset=0,data=0;
  for(const d of ast.declarations){const width={bit:1,u4:4,u8:8}[d.type];if(vars.has(d.name))throw Error('Duplicate declaration '+d.name);if(!Number.isSafeInteger(d.value)||d.value>=2**width)throw Error('Value does not fit '+d.type);if(offset+width>dataBits)throw Error('Allocation exceeds '+dataBits+' data bits');vars.set(d.name,{offset,width,type:d.type});data+=d.value*2**offset;offset+=width;}
  const lookup=x=>{if(!vars.has(x))throw Error('Undefined variable '+x);return vars.get(x);};
@@ -81,7 +81,13 @@ export function compileMarbleC(src,{dataBits=4,slots=8}={}){
  const order=[],pc=new Map();function visit(n){n=resolve(n);if(pc.has(n))return;pc.set(n,order.length);order.push(n);const a=ir[n];if(a.op!=='HALT'){visit(a.z);if(a.op!=='JMP')visit(a.o);}}
  visit(start);if(order.length>slots)throw Error('Program requires '+order.length+' words; hardware has '+slots);
  const assembly=order.map((id,i)=>{const a=ir[id],z=a.op==='HALT'?0:pc.get(resolve(a.z)),o=a.op==='HALT'||a.op==='JMP'?0:pc.get(resolve(a.o));return 'I'+i+': '+(a.op==='HALT'?'HALT':a.op==='JMP'?'JMP I'+z:a.op+' '+a.bit+', I'+z+', I'+o);}).join('\n');
- const arch={dataBits,slots},program=assemble(arch,assembly),rom=encodeProgram(arch,program);
- return Object.freeze({assembly,program,rom,initialData:data,variables:Object.fromEntries(vars),words:order.length,allocatedBits:offset,origins:Object.freeze(Array.from({length:slots},(_,i)=>Object.freeze((i<order.length?ir[order[i]].origins:[]).slice().sort((a,b)=>a.start-b.start||a.end-b.end))))});
+ return Object.freeze({assembly,initialData:data,variables:Object.fromEntries(vars),words:order.length,allocatedBits:offset,origins:Object.freeze(Array.from({length:slots},(_,i)=>Object.freeze((i<order.length?ir[order[i]].origins:[]).slice().sort((a,b)=>a.start-b.start||a.end-b.end))))});
+}
+// Legacy driver: keep public UI compatibility. The strict staged compiler
+// consumes emitMarbly's assembly artifact, not this convenience bundle.
+export function compileMarbleC(src,{dataBits=4,slots=8}={}){
+ const emitted=emitMarbly(src,{dataBits,slots}),arch={dataBits,slots};
+ const program=assemble(arch,emitted.assembly),rom=encodeProgram(arch,program);
+ return Object.freeze({...emitted,program,rom});
 }
 export const EXAMPLES=Object.freeze({increment:'u4 count = 7;\ncount++;\nhalt();',countdown:'u4 count = 7;\nwhile (count != 0) {\n  count--;\n}\nhalt();',conditional:'bit a = 1;\nbit b = 0;\nif (a && !b) {\n  flip(b);\n}\nhalt();'});

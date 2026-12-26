@@ -1,0 +1,173 @@
+Build completed successfully (261 jobs).
+{
+  tested: 20460,
+  visits: 14672088,
+  mixed: 350,
+  mixedCrossings: 286888,
+  mixedActual: 2008216,
+  mixedOwed: 0,
+  mixedRequired: 2008216
+}
+PASS deliberate merged XOR/AND completion rejection
+PASS broken reverse shift continuation rejected
+PASS all supported JS widths, complete flat wiring/entries/initial and every operand unit vector 672 rows 4006160 numbers
+PASS 1 callers target 0 all initial bits × 10 schedules × repeated calls; cut rejected
+PASS 1 callers target 1 all initial bits × 10 schedules × repeated calls; cut rejected
+PASS 2 callers target 0 all initial bits × 10 schedules × repeated calls; cut rejected
+PASS 2 callers target 1 all initial bits × 10 schedules × repeated calls; cut rejected
+PASS 4 callers target 0 all initial bits × 10 schedules × repeated calls; cut rejected
+PASS 4 callers target 1 all initial bits × 10 schedules × repeated calls; cut rejected
+PASS 8 callers target 0 all initial bits × 10 schedules × repeated calls; cut rejected
+PASS 8 callers target 1 all initial bits × 10 schedules × repeated calls; cut rejected
+PASS 32 callers target 0 all initial bits × 10 schedules × repeated calls; cut rejected
+PASS 32 callers target 1 all initial bits × 10 schedules × repeated calls; cut rejected
+{"calls":3760,"visits":409400,"contacts":2995444,"charged":2865800,"startDebt":294621,"endDebt":164977}
+PASS exact standalone Lean RAM wires restricted to its 488 cells, actual B callback substitution; all 23,424 destinations and ten entries
+{"totalSites":8256,"ramSites":7808,"physicalBCells":8,"callerMarkerSites":320,"tests":7680,"loadVisits":[752,752],"storeVisits":[852,892]}
+{"nativeSchedules":10,"nativeCalls":300,"nativeVisits":70210,"contacts":493292,"scope":"conditional one-barrel discrete events, not physical collision"}
+Accepted actual shared B RAM operation 0: 682 literal events, full spec frame and exact RAM embedding checked
+Rejected traversal
+Accepted actual shared B RAM operation 1: 842 literal events, full spec frame and exact RAM embedding checked
+Rejected traversal
+PASS exact standalone Lean RAM wires restricted to its 488 cells, actual B callback substitution; all 23,424 destinations and ten entries
+{"totalSites":8256,"ramSites":7808,"physicalBCells":8,"callerMarkerSites":320,"tests":7680,"loadVisits":[752,752],"storeVisits":[852,892]}
+{"nativeSchedules":10,"nativeCalls":300,"nativeVisits":70210,"contacts":493292,"scope":"conditional one-barrel discrete events, not physical collision"}
+Accepted shared RAM mode 1, logical { address := 0, memory := [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16], b := 165 }, events 862
+Accepted shared RAM mode 0, logical { address := 0, memory := [165, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16], b := 90 }, events 752
+Accepted shared RAM mode 1, logical { address := 7, memory := [165, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16], b := 162 }, events 872
+Accepted shared RAM mode 0, logical { address := 7, memory := [165, 2, 3, 4, 5, 6, 7, 162, 9, 10, 11, 12, 13, 14, 15, 16], b := 93 }, events 752
+Accepted shared RAM mode 1, logical { address := 15, memory := [165, 2, 3, 4, 5, 6, 7, 162, 9, 10, 11, 12, 13, 14, 15, 16], b := 170 }, events 882
+Accepted shared RAM mode 0, logical { address := 15, memory := [165, 2, 3, 4, 5, 6, 7, 162, 9, 10, 11, 12, 13, 14, 15, 170], b := 85 }, events 752
+Rejected ready/frame spec
+PASS 2880 opcode × PC × edge/random states, same graph, full canonical retained image
+PASS 32 final-slot cases, 27 explicit capacity FAULT; malformed ROM/register input rejected
+PASS Fibonacci + STORE/clear/LOAD, 57 instructions, 133420 visits
+PASS actual native schedule 1 57 checkpoints 133420 visits
+PASS actual native schedule 2 57 checkpoints 133420 visits
+PASS actual native schedule 3 57 checkpoints 133420 visits
+PASS actual native schedule 4 57 checkpoints 133420 visits
+PASS actual native schedule 5 57 checkpoints 133420 visits
+PASS actual native schedule 6 57 checkpoints 133420 visits
+PASS actual native schedule 7 57 checkpoints 133420 visits
+PASS actual native schedule 8 57 checkpoints 133420 visits
+PASS actual native schedule 9 57 checkpoints 133420 visits
+PASS actual native schedule 10 57 checkpoints 133420 visits
+PASS 32 randomized native instruction microscope checks across all ISA operations: 116508 actual leaf visits
+{"sites":37568,"checked":2969,"visits":7813872,"nativeVisits":1334200,"nativeContacts":9443676,"nativeCharged":9339400,"sd":187835,"ed":83559,"zoomVisits":116508,"scope":"conditional VTech-Net, not stock geometry"}
+{
+  "warmMs": 476.22363099999995,
+  "fastMs": 14.776341000000002,
+  "checkedCheckpoints": 57,
+  "nonzeroResidualCheckpoints": 56,
+  "alternateZoomTraversals": 171,
+  "alternateZoomLeafVisits": 400260,
+  "telemetry": {
+    "visits": 133420,
+    "ss": 66710,
+    "ls": 66710,
+    "raw": 898314,
+    "charge": 933940,
+    "debt": 35626
+  }
+}
+PASS exact four generated CPU artifact hashes
+literal entire ALU internal wire equality 8575 internal links, 161 boundary links remapped
+{ count: 8704, visits: 23276276, overflow: 3584, branchTaken: 512 }
+all single set bits branch nonzero, high arg bits ignored
+REJECTED malformed NaN opcode Invalid word
+REJECTED malformed fractional opcode Invalid word
+REJECTED malformed NaN argument Invalid word
+REJECTED malformed fractional argument Invalid word
+REJECTED malformed raw invalid opcode Invalid word
+REJECTED malformed negative register Invalid register initialization
+REJECTED malformed undefined opcode Invalid word
+PASS independent exhaustive argument/last-slot/whole-ready-image checks
+marker: 32 unused ROM copies: 3
+Rejected declared Fibonacci ROM/initial/final endpoints
+PASS rejected empty
+Rejected declared Fibonacci ROM/initial/final endpoints
+PASS rejected bad-initial
+Rejected declared Fibonacci ROM/initial/final endpoints
+PASS rejected bad-final
+Rejected declared Fibonacci ROM/initial/final endpoints
+PASS rejected bad-rom
+Rejected ISA reference/canonical observation
+PASS rejected spoof-marker
+Rejected ISA reference/canonical observation
+PASS rejected capacity-as-success
+Accepted instruction 1: 2144 leaf crossings, full canonical state
+Accepted instruction 2: 2154 leaf crossings, full canonical state
+Accepted instruction 3: 2804 leaf crossings, full canonical state
+Accepted instruction 4: 4650 leaf crossings, full canonical state
+Accepted instruction 5: 572 leaf crossings, full canonical state
+Accepted instruction 6: 3818 leaf crossings, full canonical state
+Accepted instruction 7: 1076 leaf crossings, full canonical state
+Accepted instruction 8: 292 leaf crossings, full canonical state
+Accepted instruction 9: 4640 leaf crossings, full canonical state
+Accepted instruction 10: 764 leaf crossings, full canonical state
+Accepted instruction 11: 3808 leaf crossings, full canonical state
+Accepted instruction 12: 554 leaf crossings, full canonical state
+Accepted instruction 13: 976 leaf crossings, full canonical state
+Accepted instruction 14: 4660 leaf crossings, full canonical state
+Accepted instruction 15: 662 leaf crossings, full canonical state
+Accepted instruction 16: 3828 leaf crossings, full canonical state
+Accepted instruction 17: 2120 leaf crossings, full canonical state
+Accepted instruction 18: 292 leaf crossings, full canonical state
+Accepted instruction 19: 4650 leaf crossings, full canonical state
+Accepted instruction 20: 764 leaf crossings, full canonical state
+Accepted instruction 21: 3818 leaf crossings, full canonical state
+Accepted instruction 22: 554 leaf crossings, full canonical state
+Accepted instruction 23: 520 leaf crossings, full canonical state
+Accepted instruction 24: 4660 leaf crossings, full canonical state
+Accepted instruction 25: 878 leaf crossings, full canonical state
+Accepted instruction 26: 3828 leaf crossings, full canonical state
+Accepted instruction 27: 1076 leaf crossings, full canonical state
+Accepted instruction 28: 292 leaf crossings, full canonical state
+Accepted instruction 29: 4670 leaf crossings, full canonical state
+Accepted instruction 30: 752 leaf crossings, full canonical state
+Accepted instruction 31: 3838 leaf crossings, full canonical state
+Accepted instruction 32: 554 leaf crossings, full canonical state
+Accepted instruction 33: 748 leaf crossings, full canonical state
+Accepted instruction 34: 4660 leaf crossings, full canonical state
+Accepted instruction 35: 764 leaf crossings, full canonical state
+Accepted instruction 36: 3828 leaf crossings, full canonical state
+Accepted instruction 37: 1598 leaf crossings, full canonical state
+Accepted instruction 38: 292 leaf crossings, full canonical state
+Accepted instruction 39: 4660 leaf crossings, full canonical state
+Accepted instruction 40: 1070 leaf crossings, full canonical state
+Accepted instruction 41: 3828 leaf crossings, full canonical state
+Accepted instruction 42: 554 leaf crossings, full canonical state
+Accepted instruction 43: 520 leaf crossings, full canonical state
+Accepted instruction 44: 4690 leaf crossings, full canonical state
+Accepted instruction 45: 842 leaf crossings, full canonical state
+Accepted instruction 46: 3858 leaf crossings, full canonical state
+Accepted instruction 47: 1076 leaf crossings, full canonical state
+Accepted instruction 48: 292 leaf crossings, full canonical state
+Accepted instruction 49: 4670 leaf crossings, full canonical state
+Accepted instruction 50: 1058 leaf crossings, full canonical state
+Accepted instruction 51: 3838 leaf crossings, full canonical state
+Accepted instruction 52: 554 leaf crossings, full canonical state
+Accepted instruction 53: 1856 leaf crossings, full canonical state
+Accepted instruction 54: 10168 leaf crossings, full canonical state
+Accepted instruction 55: 1160 leaf crossings, full canonical state
+Accepted instruction 56: 6136 leaf crossings, full canonical state
+Accepted instruction 57: 32 leaf crossings, full canonical state
+Full connected named Fibonacci chain accepted (57 instructions), input zero, result B=89, mem[13]=89, actual HALT
+Accepted 23424 projected RAM wires, ten raw entries and 10168 actual CPU instruction events
+Accepted 23424 projected RAM wires, ten raw entries and 6136 actual CPU instruction events
+Accepted structural HALT path PC0: four original ROM readers; exact first CPU checkpoint in arbitrary frame
+Accepted structural HALT path PC1: four original ROM readers; exact first CPU checkpoint in arbitrary frame
+Accepted structural HALT path PC2: four original ROM readers; exact first CPU checkpoint in arbitrary frame
+Accepted structural HALT path PC3: four original ROM readers; exact first CPU checkpoint in arbitrary frame
+Accepted structural HALT path PC4: four original ROM readers; exact first CPU checkpoint in arbitrary frame
+Accepted structural HALT path PC5: four original ROM readers; exact first CPU checkpoint in arbitrary frame
+Accepted structural HALT path PC6: four original ROM readers; exact first CPU checkpoint in arbitrary frame
+Accepted structural HALT path PC7: four original ROM readers; exact first CPU checkpoint in arbitrary frame
+Accepted structural HALT path PC8: four original ROM readers; exact first CPU checkpoint in arbitrary frame
+Accepted structural HALT path PC9: four original ROM readers; exact first CPU checkpoint in arbitrary frame
+Accepted structural HALT path PC10: four original ROM readers; exact first CPU checkpoint in arbitrary frame
+Accepted structural HALT path PC11: four original ROM readers; exact first CPU checkpoint in arbitrary frame
+Accepted structural HALT path PC12: four original ROM readers; exact first CPU checkpoint in arbitrary frame
+Accepted structural HALT path PC13: four original ROM readers; exact first CPU checkpoint in arbitrary frame
+Accepted structural HALT path PC14: four original ROM readers; exact first CPU checkpoint in arbitrary frame
+Accepted structural HALT path PC15: four original ROM readers; exact first CPU checkpoint in arbitrary frame

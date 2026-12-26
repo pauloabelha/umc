@@ -1,0 +1,12 @@
+'PriorArt.Common.run_append' depends on axioms: [propext]
+'PriorArt.Common.FirstExit.unique' does not depend on any axioms
+'PriorArt.Common.extract_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriorArt.Common.Simulation.simulate' depends on axioms: [propext, Quot.sound]
+'PriorArt.Common.terminal_stops' depends on axioms: [propext]
+'PriorArt.Certificate.check_complete' depends on axioms: [propext, Quot.sound]
+'PriorArt.Certificate.check_sound' depends on axioms: [propext, Quot.sound]
+'PriorArt.Certificate.document_sound' depends on axioms: [propext, Quot.sound]
+'PriorArt.RippleBit.checked' does not depend on any axioms
+'PriorArt.RippleBit.full_adder' depends on axioms: [propext, Quot.sound]
+'PriorArt.RippleBit.exact_port_count' does not depend on any axioms
+'PriorArt.RippleBit.rejects_broken_carry' does not depend on any axioms

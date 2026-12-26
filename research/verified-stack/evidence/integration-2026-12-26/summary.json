@@ -1,0 +1,55 @@
+{
+  "scope": "Fresh local union of two historical audited proof tracks; resource retry without source changes. Conditional VTech-Net, not physical stock. No remote merge yet.",
+  "lake_jobs": 345,
+  "prior_art_marblecore_theorems": 8019,
+  "dependency_checks": 202,
+  "locked_paths": 452,
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "mechanics_standalone_named": 155,
+  "mechanics_modules": 18,
+  "runtime_tests": 143,
+  "compiler_slice_tests": 14,
+  "gpu_schema_tests": 4,
+  "source_course_cases": 70,
+  "course_native_schedules": 360,
+  "cpu_instruction_cases": 2969,
+  "cpu_native_schedules": 10,
+  "cpu_random_zoom_checks": 32,
+  "cpu_named_zoom_traversals": 171,
+  "artifact_hashes": {
+    "circuit.json": "de4ae9bb40b9ee467c1cd332b0e7cabb430009f3720557ee31358f6e285aa8aa",
+    "layout.json": "9d65c07e61fe5292e61a3d34abcb5855901528b42018b5abf6380088eb6a4f68",
+    "receipts.json": "d6acd2c0438960861b6ec02ed748f75ac527f65fe41a311a25b20f80494efce5",
+    "ram-projection.json": "98b1968e070db19871e64ec49a0cdd5f1a7074bcf275c4181a5f69703698734d",
+    "uniform-artifact-matching.json": "e08bc19691de7ce18ff925dfd6057f4514abad09110caeca1d944dd9e224dd36"
+  },
+  "module_origin_audited_modules": 363,
+  "module_origin_audited_theorems": 11197,
+  "module_origin_opaque_definitions": 0,
+  "additional_configured_native_roots": 20,
+  "additional_native_library_build_jobs": 96,
+  "fresh_static_factor_replay": {
+    "accepted": [
+      "control",
+      "arith",
+      "decd",
+      "move",
+      "bits",
+      "ram-ready",
+      "ram-path"
+    ],
+    "timeout_seconds": 420,
+    "pending": [],
+    "scope": "All seven re-accepted in bounded waves on identical regenerated graph/layout/metadata. RAM path isolated retry passed after 180s parallel cap."
+  },
+  "connected_receiver_nominal_runs": 20,
+  "connected_receiver_nominal_passes": 20,
+  "post_guard_floor_samples": 15649,
+  "seam_exact_instrumentation_matches": 37692,
+  "seam_impulse_budget_steps": 2441,
+  "seam_per_step_impulse_accounting_discrepancies": 582
+}

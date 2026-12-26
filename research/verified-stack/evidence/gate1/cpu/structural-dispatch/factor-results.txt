@@ -1,0 +1,26 @@
+Static artifact SHA-256: e08bc19691de7ce18ff925dfd6057f4514abad09110caeca1d944dd9e224dd36
+
+All factors refer to the same pinned graph, layout, and constituent
+static data. The kernel theorem uniform_factors proves equivalence to
+the combined uniformCheck. The checks were split into the following
+actual executable invocations; the combined artifact was subsequently
+regenerated and byte-compared to the exact input.
+
+Control, arithmetic and decrement: combined six-opcode artifact
+accepted (combined-six-check.log, with diagnostic control-check.log
+and six-body-check.log). That exact six artifact is the arithmeticControl
+field of the final merged artifact.
+
+MOV and LDI: exact final artifact move factor accepted
+(../structural-move/uniform-move-check.log).
+
+Canonical Boolean bits: exact final artifact bits factor accepted
+(canonical-bits.log).
+
+RAM readiness and all 512 paths: CheckRAMControlPath accepted the
+same projection, groups, paths and control artifact independently
+(../structural-ram/control-path-check.log). The exact final merged
+RAM path factor independently accepted (../structural-ram/uniform-ram-path.log).
+
+The three altered selected caller, fetch link and argument nibble
+negative fixtures were rejected by the exact merged artifact checker.

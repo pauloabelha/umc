@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 210" width="740" height="210">
+ <rect width="740" height="210" rx="14" fill="#f5f2eb"/>
+ <g font-family="DejaVu Sans,sans-serif" fill="#273e3b" font-size="13">
+ <text x="24" y="27" font-weight="bold">STATIC CONTAINMENT</text><text x="398" y="27" font-weight="bold">DYNAMIC LEAF TRACE</text>
+ <g stroke="#738c7b" stroke-width="2" fill="none"><path d="M178 75V94H76V117 M178 94H280V117"/><path d="M486 139H550 M610 139H668" stroke="#ad7635"/><path d="M668 150C653 188 454 191 447 154" stroke="#ad7635" stroke-dasharray="4 4"/></g>
+ <rect x="112" y="44" width="132" height="32" rx="7" fill="#c8dce7"/><text x="178" y="64" text-anchor="middle">Composite C</text>
+ <rect x="27" y="117" width="98" height="38" rx="7" fill="#cdddc7"/><rect x="231" y="117" width="98" height="38" rx="7" fill="#cdddc7"/>
+ <text x="76" y="140" text-anchor="middle">leaf A</text><text x="280" y="140" text-anchor="middle">leaf B</text>
+ <circle cx="452" cy="139" r="27" fill="#e9c77e"/><circle cx="579" cy="139" r="27" fill="#cdddc7"/><circle cx="689" cy="139" r="27" fill="#e9c77e"/>
+ <text x="452" y="144" text-anchor="middle">A</text><text x="579" y="144" text-anchor="middle">B</text><text x="689" y="144" text-anchor="middle">A</text>
+ <text x="398" y="66">A, B and A again</text><text x="398" y="84" font-size="11">Same leaf ID, new state.</text><text x="24" y="188" font-size="11">Every instance has one owner.</text><text x="513" y="194" font-size="11">Feedback revisits a physical leaf.</text>
+ </g>
+ <path d="M370 20V190" stroke="#d1d8ce"/>
+</svg>

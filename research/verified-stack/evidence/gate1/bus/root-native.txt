@@ -1,0 +1,13 @@
+PASS all 9,728 graph operations and all 512 program starts ×10 native schedules
+PASS persistent mixed 64-op sequences ×10 schedules; no bit/helper reinitialization
+PASS severed program entry refused
+{
+  "calls": 15488,
+  "programs": 5668,
+  "visits": 4744542,
+  "contacts": 33938407,
+  "charged": 33211794,
+  "startDebt": 1408238,
+  "endDebt": 681625,
+  "scope": "abstract native one-barrel schedule model"
+}
