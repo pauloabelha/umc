@@ -16,6 +16,12 @@ import subprocess
 ROOT = Path(__file__).resolve().parent
 ALLOWED = {"propext", "Quot.sound", "Classical.choice"}
 EXPECTED = {
+    "nativeAllArcs",
+    "MarbleCore.Marbly8DomainWitness.every_opcode_argument_pc",
+    "MarbleCore.Marbly8Observation.checked_roundtrip",
+    "MarbleCore.Marbly8Observation.observed_progress",
+    "UMC.UniversalityWitness.native_writes",
+    "UMC.UniversalityWitness.native_never_stuck",
     "MarbleCore.Bus.alu_embeds",
     "MarbleCore.Bus.ram_embeds",
     "MarbleCore.BusCheck.witness_native",

@@ -16,7 +16,7 @@ that can keep going starts there.
 
 [Verified stack, manuscripts, proof registry and booklet](research/verified-stack/README.md). The registry distinguishes the Marble Rush FUN/Student editions, the living engineering booklet, and the independent abstract boundary papers. Stock-kit universality remains open.
 
-[Research index and proof registry](docs/RESEARCH-INDEX.md) · [Mechanical bridge plan](docs/MECHANICAL-BRIDGE-PLAN.md) · [Student course](research/vtech/papers/umc-course/README.md).
+[Research index and proof registry](docs/RESEARCH-INDEX.md) · [Mechanical bridge plan](docs/MECHANICAL-BRIDGE-PLAN.md) · [Student course](research/vtech/papers/umc-course/README.md) · [Proof statement review and non-vacuity witnesses](research/verified-stack/evidence/main-integration-2026-12-26/REVIEW.md).
 
 ## One marble, two proofs
 
@@ -94,8 +94,8 @@ checking the intended path, but it does not tell you whether the geometry works.
 
 ## What's demonstrated
 
-The public lab demonstrates circulation, one-bit memory, and a physical
-two-bit carry in separate lessons. The public **closed Two-Bit Counter**
+The public lab demonstrates circulation, one-bit memory, and a simulated
+rigid-body two-bit carry in separate lessons. The public **closed Two-Bit Counter**
 is still route-model only.
 
 In a separate [CPU collision experiment](research/shared-toggle/counter-eight/README.md),

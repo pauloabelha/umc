@@ -1,0 +1,83 @@
+ℹ [3/41] Replayed Neighbor
+info: ../research/shared-toggle/fixed-neighbor/Neighbor.lean:127:0: 'FixedNeighbor.embedded_step' depends on axioms: [propext]
+info: ../research/shared-toggle/fixed-neighbor/Neighbor.lean:128:0: 'FixedNeighbor.first_exit_substitution' depends on axioms: [propext, Quot.sound]
+ℹ [6/41] Replayed Arcs.A00
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A00.lean:5:0: 'arc0' does not depend on any axioms
+ℹ [7/41] Replayed Arcs.A01
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A01.lean:5:0: 'arc1' does not depend on any axioms
+ℹ [8/41] Replayed Arcs.A02
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A02.lean:5:0: 'arc2' does not depend on any axioms
+ℹ [9/41] Replayed Arcs.A03
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A03.lean:5:0: 'arc3' does not depend on any axioms
+ℹ [10/41] Replayed Arcs.A04
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A04.lean:5:0: 'arc4' does not depend on any axioms
+ℹ [11/41] Replayed Arcs.A05
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A05.lean:5:0: 'arc5' does not depend on any axioms
+ℹ [12/41] Replayed Arcs.A06
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A06.lean:5:0: 'arc6' does not depend on any axioms
+ℹ [13/41] Replayed Arcs.A07
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A07.lean:5:0: 'arc7' does not depend on any axioms
+ℹ [14/41] Replayed Arcs.A08
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A08.lean:5:0: 'arc8' does not depend on any axioms
+ℹ [15/41] Replayed Arcs.A09
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A09.lean:5:0: 'arc9' does not depend on any axioms
+ℹ [16/41] Replayed Arcs.A10
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A10.lean:5:0: 'arc10' does not depend on any axioms
+ℹ [17/41] Replayed Arcs.A11
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A11.lean:5:0: 'arc11' does not depend on any axioms
+ℹ [18/41] Replayed Arcs.A12
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A12.lean:5:0: 'arc12' does not depend on any axioms
+ℹ [19/41] Replayed Arcs.A13
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A13.lean:5:0: 'arc13' does not depend on any axioms
+ℹ [20/41] Replayed Arcs.A14
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A14.lean:5:0: 'arc14' does not depend on any axioms
+ℹ [21/41] Replayed Arcs.A15
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A15.lean:5:0: 'arc15' does not depend on any axioms
+ℹ [22/41] Replayed Arcs.A16
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A16.lean:5:0: 'arc16' does not depend on any axioms
+ℹ [23/41] Replayed Arcs.A17
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A17.lean:5:0: 'arc17' does not depend on any axioms
+ℹ [24/41] Replayed Arcs.A18
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A18.lean:5:0: 'arc18' does not depend on any axioms
+ℹ [25/41] Replayed Arcs.A19
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A19.lean:5:0: 'arc19' does not depend on any axioms
+ℹ [26/41] Replayed Arcs.A20
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A20.lean:5:0: 'arc20' does not depend on any axioms
+ℹ [27/41] Replayed Arcs.A21
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A21.lean:5:0: 'arc21' does not depend on any axioms
+ℹ [28/41] Replayed Arcs.A22
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A22.lean:5:0: 'arc22' does not depend on any axioms
+ℹ [29/41] Replayed Arcs.A23
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A23.lean:5:0: 'arc23' does not depend on any axioms
+ℹ [30/41] Replayed Arcs.A24
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A24.lean:5:0: 'arc24' does not depend on any axioms
+ℹ [31/41] Replayed Arcs.A25
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A25.lean:5:0: 'arc25' does not depend on any axioms
+ℹ [32/41] Replayed Arcs.A26
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A26.lean:5:0: 'arc26' does not depend on any axioms
+ℹ [33/41] Replayed Arcs.A27
+info: ../research/shared-toggle/minsky-cell-lean/Arcs/A27.lean:5:0: 'arc27' does not depend on any axioms
+ℹ [34/41] Replayed Check
+info: ../research/shared-toggle/minsky-cell-lean/Check.lean:60:0: 'allArcs' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/minsky-cell-lean/Check.lean:88:0: 'cellContract' depends on axioms: [propext, Quot.sound]
+ℹ [35/41] Replayed MinskyNeighbor
+info: ../research/shared-toggle/fixed-neighbor/MinskyNeighbor.lean:35:0: 'FixedNeighbor.minsky_inlet_inside' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/fixed-neighbor/MinskyNeighbor.lean:36:0: 'FixedNeighbor.minsky_cell_frame' depends on axioms: [propext, Quot.sound]
+ℹ [36/41] Replayed Signed
+info: ../research/shared-toggle/fixed-neighbor/Signed.lean:79:0: 'FixedNeighbor.signed_transaction' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/fixed-neighbor/Signed.lean:80:0: 'FixedNeighbor.signed_left_in_bounds' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/fixed-neighbor/Signed.lean:81:0: 'FixedNeighbor.signed_right_in_bounds' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/fixed-neighbor/Signed.lean:82:0: 'FixedNeighbor.signed_left_at_bound' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/fixed-neighbor/Signed.lean:83:0: 'FixedNeighbor.signed_right_at_bound' depends on axioms: [propext, Quot.sound]
+ℹ [37/41] Replayed Replay
+info: ../research/shared-toggle/signed-prefix/Replay.lean:133:0: 'FixedNeighbor.SignedReplay.signed_source_step' depends on axioms: [propext, Quot.sound]
+ℹ [38/41] Replayed Prefix
+info: ../research/shared-toggle/signed-prefix/Prefix.lean:92:0: 'FixedNeighbor.SignedReplay.replay_prefix' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/signed-prefix/Prefix.lean:93:0: 'FixedNeighbor.SignedReplay.replay_to_terminal' depends on axioms: [propext, Quot.sound]
+ℹ [39/41] Replayed Capacity
+info: ../research/shared-toggle/signed-prefix/Capacity.lean:73:0: 'FixedNeighbor.SignedReplay.some_capacity' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/signed-prefix/Capacity.lean:74:0: 'FixedNeighbor.SignedReplay.finite_prefix_with_inscription' depends on axioms: [propext, Quot.sound]
+ℹ [40/41] Built Witness (434ms)
+info: ../research/shared-toggle/signed-prefix/Witness.lean:27:0: 'FixedNeighbor.SignedReplay.demo_symbols' depends on axioms: [propext, Quot.sound]
+info: ../research/shared-toggle/signed-prefix/Witness.lean:28:0: 'FixedNeighbor.SignedReplay.demo_flat_run' depends on axioms: [propext, Quot.sound]
+Build completed successfully (41 jobs).

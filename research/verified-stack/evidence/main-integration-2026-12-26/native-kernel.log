@@ -1,0 +1,3 @@
+'nativeAllArcs' depends on axioms: [propext, Quot.sound]
+[true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true,
+ true, true, true, true, true, true, true, true]

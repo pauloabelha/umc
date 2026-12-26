@@ -1,0 +1,1 @@
+Initial module-origin run passed main and two executable groups. NativeExtraAudit was blocked by missing compiled Witness from SignedPrefix; build that configured library and retry only this disjoint group. No proof source or gate changed.

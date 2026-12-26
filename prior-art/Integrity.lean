@@ -1,3 +1,8 @@
+import Marbly8Observation
+import Marbly8DomainWitness
+import ProofDomainChecks
+import UniversalityWitness
+import Native
 import Marbly8Uniform
 import Marbly8StaticFactors
 import CanonicalRAMCommand
@@ -968,4 +973,17 @@ run_cmd (checkDependencies ``PriorArt.BoundarySpectrum.ab_iterate
    ``PriorArt.Common.run])
 run_cmd (checkDependencies ``PriorArt.BoundarySpectrum.selfReturn_square
   [``PriorArt.BoundarySpectrum.selfReturn])
+run_cmd (checkDependencies ``nativeAllArcs [``allArcs])
+run_cmd (checkDependencies ``MarbleCore.Marbly8DomainWitness.every_opcode_argument_pc
+  [``MarbleCore.Marbly8DomainWitness.legal_witness])
+run_cmd (checkDependencies ``MarbleCore.Marbly8Observation.checked_roundtrip
+  [``MarbleCore.Marbly8Observation.state_roundtrip,
+   ``MarbleCore.Marbly8Observation.rom_roundtrip])
+run_cmd (checkDependencies ``MarbleCore.Marbly8Observation.observed_progress
+  [``MarbleCore.Marbly8Uniform.instruction_honesty_progress,
+   ``MarbleCore.Marbly8Observation.checked_roundtrip])
+run_cmd (checkDependencies ``UMC.UniversalityWitness.native_writes
+  [``MarbleRelay.OneBarrel.direct,``UMC.UniversalityWitness.source_writes])
+run_cmd (checkDependencies ``UMC.UniversalityWitness.native_never_stuck
+  [``MarbleRelay.OneBarrel.direct_divergence])
 end PriorArtIntegrity

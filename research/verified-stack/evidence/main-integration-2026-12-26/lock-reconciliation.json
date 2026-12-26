@@ -1,0 +1,46 @@
+{
+  "unchanged_locked_files": 448,
+  "changes": [
+    {
+      "path": "../research/shared-toggle/minsky-cell-lean/Native.lean",
+      "previous": "30d3461ec2aa3a27557bda7f1b8ea5697419f7fb699b11663cea40dd56852cb6",
+      "current": "ffaab9e0d4eecf4a7933f9d74b89fb94c7919dea66023c4fb489c1279f2dd061"
+    },
+    {
+      "path": "Integrity.lean",
+      "previous": "feb16c4e6da81ac5647a3f86e1868f84493fc25d888d6880bd0fe4e5f87004ce",
+      "current": "5736a7f2374bfd963156f404afded5314bf5f16362a19ef9b97db4798ef7a9dd"
+    },
+    {
+      "path": "lakefile.toml",
+      "previous": "9048982738c9a66c6d1a35b35a4ae6bf2f69712abf97de7b4b82507dfaa56075",
+      "current": "eca74eb0292b7b48743f0d0b91c59814798d5436f14e774a072b3a5fbc462aea"
+    },
+    {
+      "path": "verify_integrity.py",
+      "previous": "0b8be6f3e3ef5b980cebc2c670aacb377a310039da57dd5cf17cf92a053bb592",
+      "current": "8d0c178ed3655cbdc9bca4f3f068537482c0f969436850772b69fbd1981b77a7"
+    },
+    {
+      "path": "Marbly8Observation.lean",
+      "previous": null,
+      "current": "61937d0e4f036f0c97fdb98f5389127a81166c2cfcdc22c2b591ead1bfb581c2"
+    },
+    {
+      "path": "Marbly8DomainWitness.lean",
+      "previous": null,
+      "current": "1fcfd0c33fcb1d8748789cac65f05e1be8b7b599b3d8b28e894961fed621e02c"
+    },
+    {
+      "path": "ProofDomainChecks.lean",
+      "previous": null,
+      "current": "81ef8d5c99b1a867327a54f6cccad3b68af585ab71ffbb668faf40176bf9e8a8"
+    },
+    {
+      "path": "UniversalityWitness.lean",
+      "previous": null,
+      "current": "78aa8144034d6b6e92e56d7646b8d43d30cf58618c29b8538330451d877f37f4"
+    }
+  ],
+  "reason": "Explicitly eliminate compiler-trusted archival theorem by deriving from existing kernel proof; add observation/no-vacuity modules and gate dependencies. All other locked sources unchanged."
+}

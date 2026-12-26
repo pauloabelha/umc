@@ -1,0 +1,22 @@
+PortContract.lean: 18 named theorems, audit agrees
+RailEnvelope.lean: 7 named theorems, audit agrees
+contact-regions/ContactWindow.lean: 5 named theorems, audit agrees
+inlet-capture/InletCapture.lean: 9 named theorems, audit agrees
+inlet-rolling/RollingImpact.lean: 10 named theorems, audit agrees
+ramp-lip/LipEnvelope.lean: 8 named theorems, audit agrees
+edge-regime/EdgeRegime.lean: 10 named theorems, audit agrees
+edge-separation/EdgeSeparation.lean: 14 named theorems, audit agrees
+ballistic-transfer/BallisticTransfer.lean: 6 named theorems, audit agrees
+first-divider-impact/DividerImpact.lean: 10 named theorems, audit agrees
+rocker-event-order/RockerEventOrder.lean: 5 named theorems, audit agrees
+lift-phase/LiftEnergy.lean: 9 named theorems, audit agrees
+rocker-retention/Retention.lean: 10 named theorems, audit agrees
+rocker-isolation/Isolation.lean: 7 named theorems, audit agrees
+outlet-flight/OutletFlight.lean: 8 named theorems, audit agrees
+receiver-seam/ReceiverSeam.lean: 9 named theorems, audit agrees
+receiver-seam/RailNoReturn.lean: 5 named theorems, audit agrees
+receiver-seam/impulse-budget/MomentumBudget.lean: 5 named theorems, audit agrees
+barrel-threshold/ThresholdRendezvous.lean: 13 named theorems, audit agrees
+barrel-threshold/seat-torque/SeatTorque.lean: 9 named theorems, audit agrees
+receiver-seam/rolling-budget/RollingBudget.lean: 10 named theorems, audit agrees
+TOTAL 187 named theorems in 21 modules; axioms ['Classical.choice', 'Quot.sound', 'propext']

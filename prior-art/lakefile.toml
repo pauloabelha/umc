@@ -36,7 +36,7 @@ roots = [
   "Marbly8MoveControl", "Marbly8Fourteen", "Marbly8RepresentationReady", "Marbly8StaticFactors", "Marbly8CanonicalAddress", "RegionEmbedding", "CheckedRegion", "RAMRegions",
   "RAMBodyBlocks", "CallerBody", "BWriteCall", "BReadCall", "RAMDecoderBody", "LoadBitBody", "StoreBitBody", "WordReady",
   "LoadWordBody", "StoreWordBody", "AddressBody", "RAMQuiet", "CommandBody", "CommandStatic", "Marbly8CanonicalRAM", "Marbly8CanonicalRAMPost",
-  "Marbly8CanonicalCommand", "CanonicalRAMCommand", "Marbly8CanonicalSTORE", "RAMControlPath", "RAMInstruction", "Marbly8Uniform", "Marbly8CanonicalObserve", "CheckFullImport",
+  "Marbly8CanonicalCommand", "CanonicalRAMCommand", "Marbly8CanonicalSTORE", "RAMControlPath", "RAMInstruction", "Marbly8Uniform", "Marbly8CanonicalObserve", "Marbly8Observation", "Marbly8DomainWitness", "ProofDomainChecks", "UniversalityWitness", "CheckFullImport",
   "CertificateExamples", "CertificateImport", "ExternalCertificates", "Cycle", "Schema", "CompareSources", "CompareHalts", "BoundaryCuts",
   "BoundaryAlternator", "BoundaryUndecidable", "BoundaryFixedLine", "BoundaryCapacity", "BoundaryLocal", "BoundaryLocalBridge", "BoundarySwitch", "BoundaryInjective",
   "BoundaryMerge", "BoundaryPolicy", "BoundarySpectrum"
@@ -51,7 +51,7 @@ roots = ["MergedPayload"]
 [[lean_lib]]
 name = "MinskyCell"
 srcDir = "../research/shared-toggle/minsky-cell-lean"
-globs = ["Core", "Graph", "Fixture", "Arcs.+", "Check"]
+globs = ["Core", "Graph", "Fixture", "Arcs.+", "Check", "Native"]
 
 [[lean_lib]]
 name = "FixedNeighbor"

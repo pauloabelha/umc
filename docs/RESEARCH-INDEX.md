@@ -56,9 +56,9 @@ stock-kit guarantee.
 
 ## Historical snapshot reconciliation
 
-| Snapshot | Tracked blobs | Lean sources | Relative to current main |
+| Snapshot | Tracked blobs | Lean sources | Relative to pre-integration main |
 |---|---:|---:|---|
-| main | 1509 | 226 | baseline, 2f4d19b |
+| pre-integration main | 1509 | 226 | baseline, 2f4d19b |
 | VTech | 1935 | 233 | +426, 2 changed, no missing main paths |
 | research/directed-gizmos | 2047 | 456 | +601, 28 changed, 63 main paths absent |
 
@@ -94,7 +94,7 @@ physical-computation research remains distinct from the Marble Rush FUN paper.
 
 
 
-## Audited integration candidate
+## Audited integration candidate (historical receipt)
 
 [Integration evidence](../research/verified-stack/evidence/integration-2026-12-26/README.md)
 records a fresh combined build followed by an isolated identical-source retry
@@ -127,3 +127,14 @@ The [receiver rolling-momentum ledger](../research/vtech/mechanics-contracts/rec
 proves conditional point-impulse cancellation and bounds off-axis effects.
 Whole-run holdout failures are retained; neither stock qualification nor
 a prospective uniform error law follows.
+
+## Main integration and proof hardening — 26 December
+
+Main was fast-forwarded, without discarding either history, from 2f4d19b
+to e63633e. All 1,509 paths of the previous main and all 2,047 of the
+Gate 1A snapshot remain present. The [statement review](../research/verified-stack/evidence/main-integration-2026-12-26/REVIEW.md)
+separates kernel checking from semantic non-vacuity. New named witnesses
+cover source-domain admission, actual native write and divergence,
+failed wire/terminal examples, and independent CPU boundary decoding.
+The 187 standalone mechanical theorems remain conditional, including the
+explicit failed receiver envelopes; no gate or stock claim has changed.

@@ -9,5 +9,5 @@ lean -o Fixture.olean Fixture.lean
 for f in Arcs/*.lean; do
   prlimit --as=4000000000 lean -o "${f%.lean}.olean" "$f"
 done
-lean Check.lean
+lean -o Check.olean Check.lean
 lean Native.lean

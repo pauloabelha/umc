@@ -1,0 +1,6 @@
+MODULE AUDIT PASS: 20 modules, 599 theorems, 0 opaque definitions
+STATEMENT TRIAGE: Selector MarbleRelay.Selector.instDecidableEqGate.decEq._proof_1 [syntactically_reflexive_equality]
+STATEMENT TRIAGE: Selector MarbleRelay.Selector.instDecidableEqExit.decEq._proof_1 [syntactically_reflexive_equality]
+STATEMENT TRIAGE: SelectorFlow MarbleRelay.Selector.Flow.instDecidableEqPort.decEq._proof_1 [syntactically_reflexive_equality]
+STATEMENT SCAN: 20 modules, 599 theorems, 3 flagged
+TOTAL 599 theorem declarations in disjoint module-origin audits

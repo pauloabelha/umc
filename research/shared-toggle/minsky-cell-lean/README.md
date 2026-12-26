@@ -41,9 +41,11 @@ and the entire ready state (all 1,666 actual bits, including aux, plus
 unchanged padding). Each `Arcs/Axx.lean` requests `decide +kernel` and
 prints its axiom audit. `Check.lean` puts those facts into one quantified
 theorem, `cellContract`, with an actual equality of final states rather
-than only a Boolean observation. `Native.lean` independently exercises
-the same checker via native evaluation: its proof is compiler-trusted
-and is **not** a dependency of any `Arcs` proof or `Check.lean`.
+than only a Boolean observation. `Native.lean` now derives the same
+whole-table Boolean theorem from the 28 kernel-checked rows. Its
+`#eval` remains an independent executable diagnostic, not a proof
+premise. The older compiler-trusted audit is preserved in history
+and in the historical log files; it is not a current proof result.
 
 Proof jobs are isolated per row because the monolithic 28-row reduction
 hit a 4-GB address space cap. Generated `.olean` files and transient
