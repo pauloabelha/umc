@@ -170,3 +170,13 @@ It separately excludes true guarded DECJZ on up to three switches; the
 four-switch two-report modular upper bound is not a guarded DECJZ upper
 bound. All lower bounds are computational, not yet Lean-certified;
 the physical qualifications are unchanged.
+
+The [guarded DECJZ experiment](../research/vtech/layout-proof/evidence/guarded-decjz-2026-12-26/README.md)
+now supplies the missing upper bound: four fixed shared switches,
+two ordinary data poses and two restored temporary poses, implement modular
+INC and true guarded DECJZ (zero unchanged, distinct Zero exit). All eight
+contracts kernel checked, 12,240 independent native/ideal schedule replays,
+including explicit missing-branch negative control. Combined with the earlier
+exhaustive search, the minimum is four in this finite ideal model (lower
+bound computational). No positive-overflow report, unbounded capacity or
+stock qualification follows.

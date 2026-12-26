@@ -1,0 +1,4 @@
+'Guarded.exact' depends on axioms: [propext, Quot.sound]
+'Guarded.zero_preserved' depends on axioms: [propext]
+'Guarded.becoming_zero_is_normal' depends on axioms: [propext]
+'Guarded.encode_aux_ready' depends on axioms: [propext, Quot.sound]
