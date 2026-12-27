@@ -1,0 +1,8 @@
+480 Hz: max analytic x difference 0.002406 cells
+960 Hz: max analytic x difference 0.001186 cells
+1920 Hz: max analytic x difference 0.000591 cells
+y=2.50: x [-0.882704,-0.618646], z [-0.080000,0.080000], projected full sphere footprint width 0.809512 x 0.705455 cells
+y=2.25: x [-0.728039,-0.416551], z [-0.080000,0.080000], projected full sphere footprint width 0.856942 x 0.705455 cells
+y=2.00: x [-0.628012,-0.262075], z [-0.080000,0.080000], projected full sphere footprint width 0.911392 x 0.705455 cells
+y=1.75: x [-0.547966,-0.132045], z [-0.080000,0.080000], projected full sphere footprint width 0.961376 x 0.705455 cells
+81/81 contact-free launches, 324 plane crossings. These are not successful sorter trials.
