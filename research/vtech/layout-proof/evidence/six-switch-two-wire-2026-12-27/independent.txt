@@ -1,0 +1,3 @@
+Independent integer-pose first-failure counts: {'wrong exit': 23539, 'wrong retained state': 9183, 'cycle': 1703}
+All 34,425 distinct two-edge replacements fail; no timeout counted.
+Native sample: {'runs': 1836, 'crossings': 6684, 'contacts': 48839, 'debt': 1729}

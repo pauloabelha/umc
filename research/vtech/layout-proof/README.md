@@ -127,3 +127,12 @@ has a wrong terminal, wrong retained state or witnessed cycle; 18 local
 Lean certificate checks and 3,240 native prefix replays. This proves local
 necessity for the fixed board, not a lower bound on the number of switches
 or a qualification of stock mechanics.
+
+### Coordinated two-wire replacements
+
+[Two-wire exhaustive audit](evidence/six-switch-two-wire-2026-12-27/README.md):
+none of 34,425 distinct two-wire replacements preserves the canonical
+six-switch four-exit contract. Independent integer-pose replay agrees
+with the source engine; 1,836 native prefix sample runs. Computational
+local error-detection evidence only, not a new Lean-certified bound
+or a physical qualification.
