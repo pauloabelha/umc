@@ -193,3 +193,5 @@ transcribes the manufacturer A3/D3 assembly through step 3-4, with the
 T-04 and T-06 observation paths before possible reconvergence at F3.
 The F7/I7 T-17 arrangement is explicitly distinct. Source topology only;
 no dynamics or stock sorting qualification follows.
+
+The [T-04 projected factory-arc inlet screen](../research/vtech/mechanics-contracts/m56-factory-arc/README.md) derives perpendicular planar port directions from the A3/C1 plan. Of 216 descending-track cases, chord-aligned launches pass 216 while plan-tangent launches pass 210. A matched 24-case intervention locates the six discrepancies at the inlet, not the outlet observer. Eight-section candidates pass all 108 descending cases under the tested settings; zero-drop and missing-segment failures are retained. Projection only, height/profile/stock fit and readiness unqualified.
