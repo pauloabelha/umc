@@ -1,0 +1,12 @@
+3-2/T06 (8, 1, 0) (6, 1, 0) delta (half-cells x,z, tier) (-2, 0, 0)
+3-3/T02 (9, 0, 1) (5, 0, 1) delta (half-cells x,z, tier) (-4, 0, 0)
+3-3/M56 (5, 2, 1) (5, 6, 0) delta (half-cells x,z, tier) (0, 4, -1)
+3-4/T04 (4, 1, 0) (1, 4, 0) delta (half-cells x,z, tier) (-3, 3, 0)
+3-4/M07 (1, 6, 0) (1, 10, 0) delta (half-cells x,z, tier) (0, 4, 0)
+3-4/T02 (1, 12, 0) (5, 12, 0) delta (half-cells x,z, tier) (4, 0, 0)
+3-4/T06 (5, 8, 0) (5, 10, 0) delta (half-cells x,z, tier) (0, 2, 0)
+pretend support mates traverse (False, False) near reachable False far reachable True
+pretend support mates traverse (False, True) near reachable True far reachable True
+pretend support mates traverse (True, False) near reachable True far reachable True
+pretend support mates traverse (True, True) near reachable True far reachable True
+pass: 10 distinct blocks, 7 rail adjacencies, 2 support-only edges excluded, all 4 projection controls

@@ -1,0 +1,37 @@
+{
+  "source": {
+    "url": "https://www.marblerush.com/assets/images/mr/FRfre/items/1fb90a49-eed4-41a9-a29e-b2e127b01fd8/5yhyCIftHVBvLWC8I1IGeqLFxSmTIThxbrng3cBB.pdf",
+    "sha256": "209c9db1c829e0b93926b111990f88f7eb9bfcf6d2f15c59714a958ca4e5b0b6",
+    "pages": [3,4,5],
+    "scope": "visible instance and socket adjacency, not measured geometry or directed traversal"
+  },
+  "blocks": [
+    {"id":"A3.lower","part":"B-01","cell":"A3","tier":0,"step":"3-2","axis":"EW"},
+    {"id":"A5.lower","part":"B-01","cell":"A5","tier":0,"step":"3-2","axis":"EW"},
+    {"id":"B3.lower","part":"B-02","cell":"B3","tier":0,"step":"3-2","axis":null},
+    {"id":"C3.lower","part":"B-01","cell":"C3","tier":0,"step":"3-2","axis":null},
+    {"id":"A3.upper","part":"B-01","cell":"A3","tier":1,"step":"3-3","axis":"NS"},
+    {"id":"A5.upper","part":"B-01","cell":"A5","tier":1,"step":"3-3","axis":"NS"},
+    {"id":"D3.lower","part":"B-01","cell":"D3","tier":0,"step":"3-3","axis":"NS"},
+    {"id":"C1.lower","part":"B-01","cell":"C1","tier":0,"step":"3-4","axis":"NS"},
+    {"id":"F1.lower","part":"B-01","cell":"F1","tier":0,"step":"3-4","axis":"NS"},
+    {"id":"F3.lower","part":"B-01","cell":"F3","tier":0,"step":"3-4","axis":"NS"}
+  ],
+  "rails": [
+    {"id":"3-2/T06","part":"T-06","a":["A5.lower","W"],"b":["A3.lower","E"]},
+    {"id":"3-3/T02","part":"T-02","a":["A5.upper","N"],"b":["A3.upper","N"]},
+    {"id":"3-3/M56","part":"M-56","a":["A3.upper","S"],"b":["D3.lower","N"]},
+    {"id":"3-4/T04","part":"T-04","a":["A3.lower","W"],"b":["C1.lower","N"]},
+    {"id":"3-4/M07","part":"M-07","a":["C1.lower","S"],"b":["F1.lower","N"]},
+    {"id":"3-4/T02","part":"T-02","a":["F1.lower","S"],"b":["F3.lower","S"]},
+    {"id":"3-4/T06","part":"T-06","a":["D3.lower","S"],"b":["F3.lower","N"]}
+  ],
+  "stack_mates": [["A3.lower","A3.upper"],["A5.lower","A5.upper"]],
+  "unknown_trajectory_interfaces": [
+    "M-56 ordinary release to lower A3 travel, if any, including B3 and C3 underneath the bar",
+    "A5 upper common entry and connection to earlier assembly",
+    "D3 far magnetic delivery and actual clip geometry",
+    "any internal or inter-tier aperture of stacked blocks",
+    "F3 reconvergence, direction and readiness"
+  ]
+}
