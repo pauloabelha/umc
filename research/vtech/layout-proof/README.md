@@ -81,3 +81,40 @@ conservation lemmas. At settled boundaries both cuts carry four marbles
 per Blind call; the before-barrel seam defers a helper return at some
 first exits. Highlighting the paired release once cannot count the
 two transported marbles. Conditional model only.
+
+## Small fixed-wire counters (logical evidence; stock mechanics open)
+
+The following experiments concern L2 ideal shared switches and L1 conditional
+discrete barrel-room behavior. They do not change the locked CPU or claim
+L0 physical qualification.
+
+- [Two-switch modular INC/DEC](evidence/bidirectional-minimality-2026-12-26/README.md):
+  shared memory, one fixed geometry, no separate wrap report.
+- [One-wrap flag](evidence/one-wrap-flag-2026-12-26/README.md):
+  three-switch construction; underflow is reported but the modular result
+  is not restored to zero.
+- [Four-switch guarded DECJZ](evidence/guarded-decjz-2026-12-26/README.md):
+  preserves the old zero and reports a distinct Zero outlet; INC uses
+  a common Normal terminal and wraps silently.
+- [Fixed countdown](evidence/countdown-2026-12-26/README.md):
+  normal decrement outcomes feed back into the same DECJZ entry; the
+  unchanged Zero route alone stops the marble. A wrong wire gives
+  provable nontermination, with exact finite prefixes and cycle.
+- [Continuation at the merge](evidence/merge-marker-2026-12-26/README.md):
+  two reachable histories with identical data and next inlet require
+  different future outlets. The actual six-switch marker states retain
+  the distinction. One marker coordinate is sufficient to predict final
+  outlet on the finite canonical reachable set, not a proof of component
+  deletion. The exact dependency
+  [fixed-wiring-six.mjs](../papers/umc-course/primitives/fixed-wiring-six.mjs)
+  is pinned to the main source blob `05d47cc5446db97e2b3a363146ab99eba4b10610`.
+- [Bounded four-exit synthesis](evidence/full-four-exits-search-2026-12-26/README.md)
+  and [rank-certificate encoding](evidence/ranked-synthesis-2026-12-27/README.md):
+  the earlier bounded search found no witness, and the independent
+  rank-based solver timed out at four and five switches. The six-switch
+  known board is a SAT positive control. Neither timeout proves a new
+  lower bound; the generic ranking theorem is not a certified SMT
+  translation.
+
+These are research evidence, not a replacement for the canonical FUN
+paper, student course, physical qualification or CPU proof snapshot.

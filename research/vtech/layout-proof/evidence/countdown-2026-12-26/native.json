@@ -1,0 +1,893 @@
+{
+  "good": {
+    "runs": 408,
+    "crossings": 6528,
+    "contacts": 30977,
+    "debt": 439,
+    "examples": [
+      {
+        "n": 0,
+        "boundaries": [],
+        "trace": [
+          {
+            "crossing": 1,
+            "port": 6,
+            "pose": "0010"
+          },
+          {
+            "crossing": 2,
+            "port": 4,
+            "pose": "1010"
+          },
+          {
+            "crossing": 3,
+            "port": 0,
+            "pose": "1110"
+          },
+          {
+            "crossing": 4,
+            "port": 2,
+            "pose": "1111"
+          },
+          {
+            "crossing": 5,
+            "port": 5,
+            "pose": "1101"
+          },
+          {
+            "crossing": 6,
+            "port": 6,
+            "pose": "1001"
+          },
+          {
+            "crossing": 7,
+            "port": 1,
+            "pose": "0001"
+          },
+          {
+            "crossing": 8,
+            "port": -3,
+            "pose": "0000"
+          }
+        ]
+      },
+      {
+        "n": 1,
+        "boundaries": [
+          5
+        ],
+        "trace": [
+          {
+            "crossing": 1,
+            "port": 5,
+            "pose": "0000"
+          },
+          {
+            "crossing": 2,
+            "port": 6,
+            "pose": "0100"
+          },
+          {
+            "crossing": 3,
+            "port": 4,
+            "pose": "1100"
+          },
+          {
+            "crossing": 4,
+            "port": 7,
+            "pose": "1000"
+          },
+          {
+            "crossing": 5,
+            "port": 2,
+            "pose": "0000"
+          },
+          {
+            "crossing": 6,
+            "port": 6,
+            "pose": "0010"
+          },
+          {
+            "crossing": 7,
+            "port": 4,
+            "pose": "1010"
+          },
+          {
+            "crossing": 8,
+            "port": 0,
+            "pose": "1110"
+          },
+          {
+            "crossing": 9,
+            "port": 2,
+            "pose": "1111"
+          },
+          {
+            "crossing": 10,
+            "port": 5,
+            "pose": "1101"
+          },
+          {
+            "crossing": 11,
+            "port": 6,
+            "pose": "1001"
+          },
+          {
+            "crossing": 12,
+            "port": 1,
+            "pose": "0001"
+          },
+          {
+            "crossing": 13,
+            "port": -3,
+            "pose": "0000"
+          }
+        ]
+      },
+      {
+        "n": 2,
+        "boundaries": [
+          6,
+          11
+        ],
+        "trace": [
+          {
+            "crossing": 1,
+            "port": 6,
+            "pose": "0011"
+          },
+          {
+            "crossing": 2,
+            "port": 4,
+            "pose": "1011"
+          },
+          {
+            "crossing": 3,
+            "port": 0,
+            "pose": "1111"
+          },
+          {
+            "crossing": 4,
+            "port": 4,
+            "pose": "1110"
+          },
+          {
+            "crossing": 5,
+            "port": 7,
+            "pose": "1010"
+          },
+          {
+            "crossing": 6,
+            "port": 2,
+            "pose": "0010"
+          },
+          {
+            "crossing": 7,
+            "port": 5,
+            "pose": "0000"
+          },
+          {
+            "crossing": 8,
+            "port": 6,
+            "pose": "0100"
+          },
+          {
+            "crossing": 9,
+            "port": 4,
+            "pose": "1100"
+          },
+          {
+            "crossing": 10,
+            "port": 7,
+            "pose": "1000"
+          },
+          {
+            "crossing": 11,
+            "port": 2,
+            "pose": "0000"
+          },
+          {
+            "crossing": 12,
+            "port": 6,
+            "pose": "0010"
+          },
+          {
+            "crossing": 13,
+            "port": 4,
+            "pose": "1010"
+          },
+          {
+            "crossing": 14,
+            "port": 0,
+            "pose": "1110"
+          },
+          {
+            "crossing": 15,
+            "port": 2,
+            "pose": "1111"
+          },
+          {
+            "crossing": 16,
+            "port": 5,
+            "pose": "1101"
+          },
+          {
+            "crossing": 17,
+            "port": 6,
+            "pose": "1001"
+          },
+          {
+            "crossing": 18,
+            "port": 1,
+            "pose": "0001"
+          },
+          {
+            "crossing": 19,
+            "port": -3,
+            "pose": "0000"
+          }
+        ]
+      },
+      {
+        "n": 3,
+        "boundaries": [
+          5,
+          11,
+          16
+        ],
+        "trace": [
+          {
+            "crossing": 1,
+            "port": 5,
+            "pose": "0001"
+          },
+          {
+            "crossing": 2,
+            "port": 6,
+            "pose": "0101"
+          },
+          {
+            "crossing": 3,
+            "port": 4,
+            "pose": "1101"
+          },
+          {
+            "crossing": 4,
+            "port": 7,
+            "pose": "1001"
+          },
+          {
+            "crossing": 5,
+            "port": 2,
+            "pose": "0001"
+          },
+          {
+            "crossing": 6,
+            "port": 6,
+            "pose": "0011"
+          },
+          {
+            "crossing": 7,
+            "port": 4,
+            "pose": "1011"
+          },
+          {
+            "crossing": 8,
+            "port": 0,
+            "pose": "1111"
+          },
+          {
+            "crossing": 9,
+            "port": 4,
+            "pose": "1110"
+          },
+          {
+            "crossing": 10,
+            "port": 7,
+            "pose": "1010"
+          },
+          {
+            "crossing": 11,
+            "port": 2,
+            "pose": "0010"
+          },
+          {
+            "crossing": 12,
+            "port": 5,
+            "pose": "0000"
+          },
+          {
+            "crossing": 13,
+            "port": 6,
+            "pose": "0100"
+          },
+          {
+            "crossing": 14,
+            "port": 4,
+            "pose": "1100"
+          },
+          {
+            "crossing": 15,
+            "port": 7,
+            "pose": "1000"
+          },
+          {
+            "crossing": 16,
+            "port": 2,
+            "pose": "0000"
+          },
+          {
+            "crossing": 17,
+            "port": 6,
+            "pose": "0010"
+          },
+          {
+            "crossing": 18,
+            "port": 4,
+            "pose": "1010"
+          },
+          {
+            "crossing": 19,
+            "port": 0,
+            "pose": "1110"
+          },
+          {
+            "crossing": 20,
+            "port": 2,
+            "pose": "1111"
+          },
+          {
+            "crossing": 21,
+            "port": 5,
+            "pose": "1101"
+          },
+          {
+            "crossing": 22,
+            "port": 6,
+            "pose": "1001"
+          },
+          {
+            "crossing": 23,
+            "port": 1,
+            "pose": "0001"
+          },
+          {
+            "crossing": 24,
+            "port": -3,
+            "pose": "0000"
+          }
+        ]
+      }
+    ]
+  },
+  "broken": {
+    "runs": 408,
+    "crossings": 9792,
+    "contacts": 45648,
+    "debt": 456,
+    "examples": [
+      {
+        "n": 0,
+        "boundaries": [
+          8,
+          16
+        ],
+        "trace": [
+          {
+            "crossing": 1,
+            "port": 6,
+            "pose": "0010"
+          },
+          {
+            "crossing": 2,
+            "port": 4,
+            "pose": "1010"
+          },
+          {
+            "crossing": 3,
+            "port": 0,
+            "pose": "1110"
+          },
+          {
+            "crossing": 4,
+            "port": 2,
+            "pose": "1111"
+          },
+          {
+            "crossing": 5,
+            "port": 5,
+            "pose": "1101"
+          },
+          {
+            "crossing": 6,
+            "port": 6,
+            "pose": "1001"
+          },
+          {
+            "crossing": 7,
+            "port": 1,
+            "pose": "0001"
+          },
+          {
+            "crossing": 8,
+            "port": 2,
+            "pose": "0000"
+          },
+          {
+            "crossing": 9,
+            "port": 6,
+            "pose": "0010"
+          },
+          {
+            "crossing": 10,
+            "port": 4,
+            "pose": "1010"
+          },
+          {
+            "crossing": 11,
+            "port": 0,
+            "pose": "1110"
+          },
+          {
+            "crossing": 12,
+            "port": 2,
+            "pose": "1111"
+          },
+          {
+            "crossing": 13,
+            "port": 5,
+            "pose": "1101"
+          },
+          {
+            "crossing": 14,
+            "port": 6,
+            "pose": "1001"
+          },
+          {
+            "crossing": 15,
+            "port": 1,
+            "pose": "0001"
+          },
+          {
+            "crossing": 16,
+            "port": 2,
+            "pose": "0000"
+          }
+        ]
+      },
+      {
+        "n": 1,
+        "boundaries": [
+          5,
+          13,
+          21
+        ],
+        "trace": [
+          {
+            "crossing": 1,
+            "port": 5,
+            "pose": "0000"
+          },
+          {
+            "crossing": 2,
+            "port": 6,
+            "pose": "0100"
+          },
+          {
+            "crossing": 3,
+            "port": 4,
+            "pose": "1100"
+          },
+          {
+            "crossing": 4,
+            "port": 7,
+            "pose": "1000"
+          },
+          {
+            "crossing": 5,
+            "port": 2,
+            "pose": "0000"
+          },
+          {
+            "crossing": 6,
+            "port": 6,
+            "pose": "0010"
+          },
+          {
+            "crossing": 7,
+            "port": 4,
+            "pose": "1010"
+          },
+          {
+            "crossing": 8,
+            "port": 0,
+            "pose": "1110"
+          },
+          {
+            "crossing": 9,
+            "port": 2,
+            "pose": "1111"
+          },
+          {
+            "crossing": 10,
+            "port": 5,
+            "pose": "1101"
+          },
+          {
+            "crossing": 11,
+            "port": 6,
+            "pose": "1001"
+          },
+          {
+            "crossing": 12,
+            "port": 1,
+            "pose": "0001"
+          },
+          {
+            "crossing": 13,
+            "port": 2,
+            "pose": "0000"
+          },
+          {
+            "crossing": 14,
+            "port": 6,
+            "pose": "0010"
+          },
+          {
+            "crossing": 15,
+            "port": 4,
+            "pose": "1010"
+          },
+          {
+            "crossing": 16,
+            "port": 0,
+            "pose": "1110"
+          },
+          {
+            "crossing": 17,
+            "port": 2,
+            "pose": "1111"
+          },
+          {
+            "crossing": 18,
+            "port": 5,
+            "pose": "1101"
+          },
+          {
+            "crossing": 19,
+            "port": 6,
+            "pose": "1001"
+          },
+          {
+            "crossing": 20,
+            "port": 1,
+            "pose": "0001"
+          },
+          {
+            "crossing": 21,
+            "port": 2,
+            "pose": "0000"
+          }
+        ]
+      },
+      {
+        "n": 2,
+        "boundaries": [
+          6,
+          11,
+          19,
+          27
+        ],
+        "trace": [
+          {
+            "crossing": 1,
+            "port": 6,
+            "pose": "0011"
+          },
+          {
+            "crossing": 2,
+            "port": 4,
+            "pose": "1011"
+          },
+          {
+            "crossing": 3,
+            "port": 0,
+            "pose": "1111"
+          },
+          {
+            "crossing": 4,
+            "port": 4,
+            "pose": "1110"
+          },
+          {
+            "crossing": 5,
+            "port": 7,
+            "pose": "1010"
+          },
+          {
+            "crossing": 6,
+            "port": 2,
+            "pose": "0010"
+          },
+          {
+            "crossing": 7,
+            "port": 5,
+            "pose": "0000"
+          },
+          {
+            "crossing": 8,
+            "port": 6,
+            "pose": "0100"
+          },
+          {
+            "crossing": 9,
+            "port": 4,
+            "pose": "1100"
+          },
+          {
+            "crossing": 10,
+            "port": 7,
+            "pose": "1000"
+          },
+          {
+            "crossing": 11,
+            "port": 2,
+            "pose": "0000"
+          },
+          {
+            "crossing": 12,
+            "port": 6,
+            "pose": "0010"
+          },
+          {
+            "crossing": 13,
+            "port": 4,
+            "pose": "1010"
+          },
+          {
+            "crossing": 14,
+            "port": 0,
+            "pose": "1110"
+          },
+          {
+            "crossing": 15,
+            "port": 2,
+            "pose": "1111"
+          },
+          {
+            "crossing": 16,
+            "port": 5,
+            "pose": "1101"
+          },
+          {
+            "crossing": 17,
+            "port": 6,
+            "pose": "1001"
+          },
+          {
+            "crossing": 18,
+            "port": 1,
+            "pose": "0001"
+          },
+          {
+            "crossing": 19,
+            "port": 2,
+            "pose": "0000"
+          },
+          {
+            "crossing": 20,
+            "port": 6,
+            "pose": "0010"
+          },
+          {
+            "crossing": 21,
+            "port": 4,
+            "pose": "1010"
+          },
+          {
+            "crossing": 22,
+            "port": 0,
+            "pose": "1110"
+          },
+          {
+            "crossing": 23,
+            "port": 2,
+            "pose": "1111"
+          },
+          {
+            "crossing": 24,
+            "port": 5,
+            "pose": "1101"
+          },
+          {
+            "crossing": 25,
+            "port": 6,
+            "pose": "1001"
+          },
+          {
+            "crossing": 26,
+            "port": 1,
+            "pose": "0001"
+          },
+          {
+            "crossing": 27,
+            "port": 2,
+            "pose": "0000"
+          }
+        ]
+      },
+      {
+        "n": 3,
+        "boundaries": [
+          5,
+          11,
+          16,
+          24,
+          32
+        ],
+        "trace": [
+          {
+            "crossing": 1,
+            "port": 5,
+            "pose": "0001"
+          },
+          {
+            "crossing": 2,
+            "port": 6,
+            "pose": "0101"
+          },
+          {
+            "crossing": 3,
+            "port": 4,
+            "pose": "1101"
+          },
+          {
+            "crossing": 4,
+            "port": 7,
+            "pose": "1001"
+          },
+          {
+            "crossing": 5,
+            "port": 2,
+            "pose": "0001"
+          },
+          {
+            "crossing": 6,
+            "port": 6,
+            "pose": "0011"
+          },
+          {
+            "crossing": 7,
+            "port": 4,
+            "pose": "1011"
+          },
+          {
+            "crossing": 8,
+            "port": 0,
+            "pose": "1111"
+          },
+          {
+            "crossing": 9,
+            "port": 4,
+            "pose": "1110"
+          },
+          {
+            "crossing": 10,
+            "port": 7,
+            "pose": "1010"
+          },
+          {
+            "crossing": 11,
+            "port": 2,
+            "pose": "0010"
+          },
+          {
+            "crossing": 12,
+            "port": 5,
+            "pose": "0000"
+          },
+          {
+            "crossing": 13,
+            "port": 6,
+            "pose": "0100"
+          },
+          {
+            "crossing": 14,
+            "port": 4,
+            "pose": "1100"
+          },
+          {
+            "crossing": 15,
+            "port": 7,
+            "pose": "1000"
+          },
+          {
+            "crossing": 16,
+            "port": 2,
+            "pose": "0000"
+          },
+          {
+            "crossing": 17,
+            "port": 6,
+            "pose": "0010"
+          },
+          {
+            "crossing": 18,
+            "port": 4,
+            "pose": "1010"
+          },
+          {
+            "crossing": 19,
+            "port": 0,
+            "pose": "1110"
+          },
+          {
+            "crossing": 20,
+            "port": 2,
+            "pose": "1111"
+          },
+          {
+            "crossing": 21,
+            "port": 5,
+            "pose": "1101"
+          },
+          {
+            "crossing": 22,
+            "port": 6,
+            "pose": "1001"
+          },
+          {
+            "crossing": 23,
+            "port": 1,
+            "pose": "0001"
+          },
+          {
+            "crossing": 24,
+            "port": 2,
+            "pose": "0000"
+          },
+          {
+            "crossing": 25,
+            "port": 6,
+            "pose": "0010"
+          },
+          {
+            "crossing": 26,
+            "port": 4,
+            "pose": "1010"
+          },
+          {
+            "crossing": 27,
+            "port": 0,
+            "pose": "1110"
+          },
+          {
+            "crossing": 28,
+            "port": 2,
+            "pose": "1111"
+          },
+          {
+            "crossing": 29,
+            "port": 5,
+            "pose": "1101"
+          },
+          {
+            "crossing": 30,
+            "port": 6,
+            "pose": "1001"
+          },
+          {
+            "crossing": 31,
+            "port": 1,
+            "pose": "0001"
+          },
+          {
+            "crossing": 32,
+            "port": 2,
+            "pose": "0000"
+          }
+        ]
+      }
+    ]
+  }
+}

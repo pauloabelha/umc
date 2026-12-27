@@ -1,0 +1,2 @@
+'Ranking.ranked_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ranking.zero_rank_not_progress' does not depend on any axioms

@@ -1,0 +1,428 @@
+{
+  "stats": {
+    "runs": 816,
+    "crossings": 3672,
+    "contacts": 25188,
+    "debt": 516
+  },
+  "uniqueReducedViews": 30,
+  "snapshots": [
+    {
+      "op": "inc",
+      "value": 0,
+      "k": 0,
+      "port": 3,
+      "pose": 0,
+      "out": -2
+    },
+    {
+      "op": "inc",
+      "value": 0,
+      "k": 1,
+      "port": 0,
+      "pose": 2,
+      "out": -2
+    },
+    {
+      "op": "inc",
+      "value": 1,
+      "k": 0,
+      "port": 3,
+      "pose": 3,
+      "out": -2
+    },
+    {
+      "op": "inc",
+      "value": 1,
+      "k": 1,
+      "port": 0,
+      "pose": 1,
+      "out": -2
+    },
+    {
+      "op": "inc",
+      "value": 1,
+      "k": 2,
+      "port": 7,
+      "pose": 0,
+      "out": -2
+    },
+    {
+      "op": "inc",
+      "value": 1,
+      "k": 3,
+      "port": 4,
+      "pose": 8,
+      "out": -2
+    },
+    {
+      "op": "inc",
+      "value": 2,
+      "k": 0,
+      "port": 3,
+      "pose": 12,
+      "out": -2
+    },
+    {
+      "op": "inc",
+      "value": 2,
+      "k": 1,
+      "port": 0,
+      "pose": 14,
+      "out": -2
+    },
+    {
+      "op": "inc",
+      "value": 3,
+      "k": 0,
+      "port": 3,
+      "pose": 15,
+      "out": -3
+    },
+    {
+      "op": "inc",
+      "value": 3,
+      "k": 1,
+      "port": 0,
+      "pose": 13,
+      "out": -3
+    },
+    {
+      "op": "inc",
+      "value": 3,
+      "k": 2,
+      "port": 7,
+      "pose": 12,
+      "out": -3
+    },
+    {
+      "op": "inc",
+      "value": 3,
+      "k": 3,
+      "port": 4,
+      "pose": 4,
+      "out": -3
+    },
+    {
+      "op": "inc",
+      "value": 3,
+      "k": 4,
+      "port": 9,
+      "pose": 0,
+      "out": -3
+    },
+    {
+      "op": "inc",
+      "value": 3,
+      "k": 5,
+      "port": 10,
+      "pose": 16,
+      "out": -3
+    },
+    {
+      "op": "inc",
+      "value": 3,
+      "k": 6,
+      "port": 11,
+      "pose": 48,
+      "out": -3
+    },
+    {
+      "op": "inc",
+      "value": 3,
+      "k": 7,
+      "port": 8,
+      "pose": 16,
+      "out": -3
+    },
+    {
+      "op": "decjz",
+      "value": 0,
+      "k": 0,
+      "port": 1,
+      "pose": 0,
+      "out": -4
+    },
+    {
+      "op": "decjz",
+      "value": 0,
+      "k": 1,
+      "port": 2,
+      "pose": 1,
+      "out": -4
+    },
+    {
+      "op": "decjz",
+      "value": 0,
+      "k": 2,
+      "port": 5,
+      "pose": 3,
+      "out": -4
+    },
+    {
+      "op": "decjz",
+      "value": 0,
+      "k": 3,
+      "port": 6,
+      "pose": 7,
+      "out": -4
+    },
+    {
+      "op": "decjz",
+      "value": 0,
+      "k": 4,
+      "port": 11,
+      "pose": 15,
+      "out": -4
+    },
+    {
+      "op": "decjz",
+      "value": 0,
+      "k": 5,
+      "port": 8,
+      "pose": 47,
+      "out": -4
+    },
+    {
+      "op": "decjz",
+      "value": 0,
+      "k": 6,
+      "port": 3,
+      "pose": 63,
+      "out": -4
+    },
+    {
+      "op": "decjz",
+      "value": 0,
+      "k": 7,
+      "port": 0,
+      "pose": 61,
+      "out": -4
+    },
+    {
+      "op": "decjz",
+      "value": 0,
+      "k": 8,
+      "port": 7,
+      "pose": 60,
+      "out": -4
+    },
+    {
+      "op": "decjz",
+      "value": 0,
+      "k": 9,
+      "port": 4,
+      "pose": 52,
+      "out": -4
+    },
+    {
+      "op": "decjz",
+      "value": 0,
+      "k": 10,
+      "port": 9,
+      "pose": 48,
+      "out": -4
+    },
+    {
+      "op": "decjz",
+      "value": 0,
+      "k": 11,
+      "port": 10,
+      "pose": 32,
+      "out": -4
+    },
+    {
+      "op": "decjz",
+      "value": 1,
+      "k": 0,
+      "port": 1,
+      "pose": 3,
+      "out": -5
+    },
+    {
+      "op": "decjz",
+      "value": 1,
+      "k": 1,
+      "port": 2,
+      "pose": 2,
+      "out": -5
+    },
+    {
+      "op": "decjz",
+      "value": 2,
+      "k": 0,
+      "port": 1,
+      "pose": 12,
+      "out": -5
+    },
+    {
+      "op": "decjz",
+      "value": 2,
+      "k": 1,
+      "port": 2,
+      "pose": 13,
+      "out": -5
+    },
+    {
+      "op": "decjz",
+      "value": 2,
+      "k": 2,
+      "port": 5,
+      "pose": 15,
+      "out": -5
+    },
+    {
+      "op": "decjz",
+      "value": 2,
+      "k": 3,
+      "port": 6,
+      "pose": 11,
+      "out": -5
+    },
+    {
+      "op": "decjz",
+      "value": 3,
+      "k": 0,
+      "port": 1,
+      "pose": 15,
+      "out": -5
+    },
+    {
+      "op": "decjz",
+      "value": 3,
+      "k": 1,
+      "port": 2,
+      "pose": 14,
+      "out": -5
+    }
+  ],
+  "collisionGroups": [
+    [
+      "15:3",
+      [
+        {
+          "op": "inc",
+          "value": 3,
+          "k": 0,
+          "port": 3,
+          "pose": 15,
+          "out": -3
+        },
+        {
+          "op": "decjz",
+          "value": 0,
+          "k": 6,
+          "port": 3,
+          "pose": 63,
+          "out": -4
+        }
+      ]
+    ],
+    [
+      "13:0",
+      [
+        {
+          "op": "inc",
+          "value": 3,
+          "k": 1,
+          "port": 0,
+          "pose": 13,
+          "out": -3
+        },
+        {
+          "op": "decjz",
+          "value": 0,
+          "k": 7,
+          "port": 0,
+          "pose": 61,
+          "out": -4
+        }
+      ]
+    ],
+    [
+      "12:7",
+      [
+        {
+          "op": "inc",
+          "value": 3,
+          "k": 2,
+          "port": 7,
+          "pose": 12,
+          "out": -3
+        },
+        {
+          "op": "decjz",
+          "value": 0,
+          "k": 8,
+          "port": 7,
+          "pose": 60,
+          "out": -4
+        }
+      ]
+    ],
+    [
+      "4:4",
+      [
+        {
+          "op": "inc",
+          "value": 3,
+          "k": 3,
+          "port": 4,
+          "pose": 4,
+          "out": -3
+        },
+        {
+          "op": "decjz",
+          "value": 0,
+          "k": 9,
+          "port": 4,
+          "pose": 52,
+          "out": -4
+        }
+      ]
+    ],
+    [
+      "0:9",
+      [
+        {
+          "op": "inc",
+          "value": 3,
+          "k": 4,
+          "port": 9,
+          "pose": 0,
+          "out": -3
+        },
+        {
+          "op": "decjz",
+          "value": 0,
+          "k": 10,
+          "port": 9,
+          "pose": 48,
+          "out": -4
+        }
+      ]
+    ],
+    [
+      "0:10",
+      [
+        {
+          "op": "inc",
+          "value": 3,
+          "k": 5,
+          "port": 10,
+          "pose": 16,
+          "out": -3
+        },
+        {
+          "op": "decjz",
+          "value": 0,
+          "k": 11,
+          "port": 10,
+          "pose": 32,
+          "out": -4
+        }
+      ]
+    ]
+  ],
+  "eitherMarkerSuffices": true
+}

@@ -1,0 +1,3 @@
+'Countdown.exact_countdown' depends on axioms: [propext, Quot.sound]
+'Countdown.broken_reaches_cycle' depends on axioms: [propext, Quot.sound]
+'Countdown.broken_never_exits' depends on axioms: [propext, Quot.sound]

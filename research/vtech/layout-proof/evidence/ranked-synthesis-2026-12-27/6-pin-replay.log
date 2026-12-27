@@ -1,0 +1,8 @@
+ip 0 visits 2 terminal 12 state 3
+dp 0 visits 12 terminal 14 state 0
+ip 1 visits 4 terminal 12 state 12
+dp 1 visits 2 terminal 15 state 0
+ip 2 visits 2 terminal 12 state 15
+dp 2 visits 4 terminal 15 state 3
+ip 3 visits 8 terminal 13 state 0
+dp 3 visits 2 terminal 15 state 12
