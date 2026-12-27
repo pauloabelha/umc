@@ -106,9 +106,10 @@ export function createLab(kind,{restoringMass=3,maxTilt=1.72,outletDrop=0,broken
   addAll(channel('M-07 receiver',receiver,{color:'yellow',width:1.15,wall:.27}));connect('T08 → receiver',outlet.at(-1),receiver[0]);
  }
  add(box('test-bench floor',[0,-.15,0],[12,.12,9],'base',0,true));
- function drop(material='ordinary',speed=.35,offset=0){
+ function drop(material='ordinary',speed=.35,offset=0,approachGap=0){
+   if(!Number.isFinite(approachGap)||approachGap<0)throw new RangeError('approach gap must be finite and nonnegative');
    if(balls.length>=24) return false;let pos,vel=[0,0,0];
-   if(strip){pos=strip.p(.04,-RADIUS-.012,offset);vel=[speed*strip.e[0],speed*strip.e[1],0]}
+   if(strip){pos=strip.p(.04,-RADIUS-.012-approachGap,offset);vel=[speed*strip.e[0],speed*strip.e[1],0]}
    else if(kind==='track'){pos=[-2.8,3.45,offset]}else {pos=[-2.62,4.27,offset]}
    if(balls.some(b=>{const p=b.body.translation();return Math.hypot(p.x-pos[0]*PITCH,p.y-pos[1]*PITCH,p.z-pos[2]*PITCH)<2*RADIUS*PITCH}))return false;
    const b=world.createRigidBody(R.RigidBodyDesc.dynamic().setTranslation(...Object.values(v(pos))).setLinvel(...vel).setCcdEnabled(true));let m=.002*(material==='metal'?2:1);const collider=world.createCollider(R.ColliderDesc.ball(RADIUS*PITCH).setMass(m).setFriction(ballFriction).setRestitution(.018),b);balls.push({body:b,collider,material,m,start:clock,seen:false,drop:false,far:false,nearCaught:false,out:false,escaped:false});events.push({t:clock,what:`${material} injected`});return true;

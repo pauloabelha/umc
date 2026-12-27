@@ -81,3 +81,15 @@ single-launch grid stops at the first valid crossing; the stronger basin
 tests run until the allotted horizon and require exactly one correct
 crossing. Counts reflect deterministic modeled trials, not independent
 physical experiments or statistical confidence bounds.
+
+## Interactive receipt clarification
+
+The live score is exactly-one-correct outlet within 4 s divided by all launch
+requests in the current run, including explicitly refused requests. Refusals,
+queued requests, admitted marbles, pending traversals and failed traversals are
+shown separately. No failed admission is retried automatically. The approach
+gap is used for both occupancy checking and initial collider placement.
+Run `node test-receipt.mjs` from this directory for duplicate launch,
+selected-gap guard, field-off, late/duplicate exit and receipt accounting tests.
+The archived grid evidence remains unchanged and uses its recorded protocol;
+these UI/feeder corrections add no stock-hardware qualification.
