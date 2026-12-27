@@ -1,8 +1,8 @@
 # Current main booklet: Universal Marble Computer — Fixed-Wiring edition
 
-**[Main PDF (54 pages)](Universal-Marble-Computer-Fixed-Wiring.pdf) · [Who flips A?](https://umc-rust.vercel.app/research/vtech/papers/umc-course/DECJZ.html) · [Six-switch register](https://umc-rust.vercel.app/research/vtech/lab/booklet/index.html?lesson=direct-fixed-counter) · [Complete laboratory](https://umc-rust.vercel.app/).**
+**[Main PDF (57 pages)](Universal-Marble-Computer-Fixed-Wiring.pdf) · [Who flips A?](https://umc-rust.vercel.app/research/vtech/papers/umc-course/DECJZ.html) · [Six-switch register](https://umc-rust.vercel.app/research/vtech/lab/booklet/index.html?lesson=direct-fixed-counter) · [Complete laboratory](https://umc-rust.vercel.app/).**
 
-This is the user-selected 26 December Fixed-Wiring edition, with an expanded illustrated merge explanation on page 12. Pages 10–19
+This is the user-selected Fixed-Wiring edition, with the expanded merge on page 12 and the new illustrated barrel and M56 separator progression on pages 13 and 14A–C. The physical model and complete test evidence are at [M56 lab](../../lab/m56/README.md). Pages 10–19
 teach the lost-continuation problem before introducing the shared switch.
 Pages 44–46 and 54 develop the six-switch shared INC/DECJZ register. Both
 operations use one fixed board, with separate incremented, overflow,
@@ -10,7 +10,7 @@ decremented, and zero exits. The older four-switch *modular* register and
 the recent four-switch guarded/unflagged-INC design have different public
 interfaces; they are not interchangeable.
 
-The supplied PDF and self-contained DECJZ story were originally imported byte-for-byte in [27890d6](https://github.com/pauloabelha/umc/blob/27890d6e3c4d069d3ebee76f9ec1ca83877fbac8/research/vtech/papers/umc-course/Universal-Marble-Computer-Fixed-Wiring.pdf). The current revision replaces only page 12, with its source in [editions/2026-12-26-merge](editions/2026-12-26-merge/README.md). All 53 other pages rendered pixel-identically and every link remained unchanged. Current hashes are in [FIXED-WIRING-SHA256SUMS](FIXED-WIRING-SHA256SUMS).
+The supplied PDF and self-contained DECJZ story were originally imported byte-for-byte in [27890d6](https://github.com/pauloabelha/umc/blob/27890d6e3c4d069d3ebee76f9ec1ca83877fbac8/research/vtech/papers/umc-course/Universal-Marble-Computer-Fixed-Wiring.pdf). The prior revision replaced only page 12. The current revision adds the barrel and M56 lessons, with its source in [editions/2026-12-27-m56](editions/2026-12-27-m56/README.md). Other substantive pages remain rendered-identical; navigation is remapped. Current hashes are in [FIXED-WIRING-SHA256SUMS](FIXED-WIRING-SHA256SUMS).
 The story is a pedagogical discrete animation for pages 11–19, not a
 physical simulation or the six-switch board itself. The original editable
 layout source was not supplied; the earlier `build.py` and source ZIP still
