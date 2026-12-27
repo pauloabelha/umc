@@ -118,3 +118,12 @@ L0 physical qualification.
 
 These are research evidence, not a replacement for the canonical FUN
 paper, student course, physical qualification or CPU proof snapshot.
+
+### Six-switch four-exit counter: single-wire necessity
+
+[Exact mutation audit](evidence/six-switch-wire-necessity-2026-12-27/README.md):
+all 270 legal one-wire replacements fail a canonical request. Each failure
+has a wrong terminal, wrong retained state or witnessed cycle; 18 local
+Lean certificate checks and 3,240 native prefix replays. This proves local
+necessity for the fixed board, not a lower bound on the number of switches
+or a qualification of stock mechanics.
