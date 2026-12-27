@@ -187,3 +187,9 @@ Both 960 Hz stalls are supported by the same three segmented T-17 wall
 colliders; both disappear at 480 and 1920 Hz. This is numerical sensitivity,
 not a reliability improvement or a stock geometry certificate. The exact
 observations and reproducer are archived; no upper-layer proof changes.
+
+The [M-56 factory observation fixture](../research/vtech/mechanics-contracts/m56-factory-fixture/README.md)
+transcribes the manufacturer A3/D3 assembly through step 3-4, with the
+T-04 and T-06 observation paths before possible reconvergence at F3.
+The F7/I7 T-17 arrangement is explicitly distinct. Source topology only;
+no dynamics or stock sorting qualification follows.
