@@ -93,3 +93,18 @@ Run `node test-receipt.mjs` from this directory for duplicate launch,
 selected-gap guard, field-off, late/duplicate exit and receipt accounting tests.
 The archived grid evidence remains unchanged and uses its recorded protocol;
 these UI/feeder corrections add no stock-hardware qualification.
+
+## VTech part appearance
+
+The default display now uses stock-inspired hollow supports and open P01 base
+lattice, the M56 yellow strip and end clips, and continuous blue/gray tray skins
+derived from the existing segmented centerlines. These are visual reconstructions,
+not stock CAD and not newly measured fits. The original physical shapes remain
+available through the collider toggle. No dynamics, magnetic force, ports,
+inlet pose or archived evidence changed. The existing model does not establish
+a load-bearing support/connector for every inferred route. The experimental gaps
+remain open rather than being filled with imaginary parts.
+
+`node test-part-appearance.mjs` verifies that the appearance layer creates no
+Rapier colliders and that the separate collider view preserves all 31 model
+boxes and their transforms. `node test-receipt.mjs` checks unchanged routing.

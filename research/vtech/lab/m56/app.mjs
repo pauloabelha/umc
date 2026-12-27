@@ -2,9 +2,10 @@ import * as THREE from 'three';
 import {SoftwareRenderer} from '../software-renderer.mjs';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {initPhysics,createLab,DT} from './physics.mjs';
-import {PITCH,RADIUS,colors} from './catalog.mjs';
+import {PITCH,RADIUS} from './catalog.mjs';
 import centerCfg from './basin-protocol.json';
 import {observedPort,receipt} from './trial-receipt.mjs';
+import {buildPartViews} from './part-appearance.mjs';
 async function start(){
 const p=centerCfg.center,$=id=>document.getElementById(id);
 await initPhysics();
@@ -12,12 +13,14 @@ const scene=new THREE.Scene();scene.background=new THREE.Color('#f4f3ef');
 const camera=new THREE.PerspectiveCamera(36,1,.1,100);
 let renderer;try{renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true})}catch{renderer=new SoftwareRenderer();}renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));$('view').appendChild(renderer.domElement);
 renderer.outputColorSpace=THREE.SRGBColorSpace;
-const controls=new OrbitControls(camera,renderer.domElement);controls.target.set(.62,1.6,-.45);camera.position.set(5.1,4.6,9.4);controls.enableDamping=true;controls.minDistance=3;controls.maxDistance=20;controls.update();
+const controls=new OrbitControls(camera,renderer.domElement);controls.target.set(.62,1.6,-.45);camera.position.set(5.1,4.6,-9.4);controls.enableDamping=true;controls.minDistance=3;controls.maxDistance=20;controls.update();
 scene.add(new THREE.HemisphereLight(0xffffff,0x778899,2.4));const light=new THREE.DirectionalLight(0xffffff,3);light.position.set(-3,7,5);scene.add(light);
 const group=new THREE.Group();scene.add(group);const geomGroup=new THREE.Group(), marbleGroup=new THREE.Group();group.add(geomGroup,marbleGroup);
 let lab,queue=[],slots=[],paused=false,refused=0,manual=false;
-function createMesh(s){let size=s.size||[.84,s.height||.84,.84];let o=new THREE.Mesh(new THREE.BoxGeometry(...size),new THREE.MeshStandardMaterial({color:renderer.isSoftware&&!s.physical?new THREE.Color(colors[s.color]||'#d2d7d9').lerp(new THREE.Color('#f4f3ef'),.72):colors[s.color]||'#d2d7d9',roughness:.4,transparent:!s.physical,opacity:s.physical?1:.28,depthWrite:!!s.physical}));o.position.set(...s.p);if(s.rotation){let q=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),s.rotation[0]);q.multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,0,1),s.rotation[1]));o.quaternion.copy(q)}else o.rotation.z=s.rot||0;geomGroup.add(o);}
-function reset(){if(lab)lab.free();geomGroup.clear();marbleGroup.clear();slots=[];queue=[];refused=0;lab=createLab('m56',{sourceHandoff:'b01',...p});lab.field=+$('field').value;lab.sigma=p.sigma;for(const s of lab.shapes)if(s.id!=='test-bench floor')createMesh(s);$('log').textContent='';updateReceipt();paused=false;$('pause').textContent='Pausar';}
+let partViews;
+function setDisplay(){if(!partViews)return;const colliders=$('collider-view').checked;partViews.parts.visible=!colliders;partViews.collision.visible=colliders;}
+function disposeGroup(g){g.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose();}});g.clear();}
+function reset(){if(lab)lab.free();disposeGroup(geomGroup);disposeGroup(marbleGroup);slots=[];queue=[];refused=0;lab=createLab('m56',{sourceHandoff:'b01',...p});lab.field=+$('field').value;lab.sigma=p.sigma;partViews=buildPartViews(lab.shapes);geomGroup.add(partViews.parts,partViews.collision);setDisplay();$('log').textContent='';updateReceipt();paused=false;$('pause').textContent='Pausar';}
 function schedule(material,at=lab.time,offset=0){queue.push({material,at,offset});queue.sort((a,b)=>a.at-b.at);updateReceipt()}
 function updateReceipt(){const r=receipt(queue.length,refused,slots,lab.time);$('pass').textContent=r.correct+' / '+r.requested;$('receipt').textContent='Solicitadas: '+r.requested+' · Recusadas: '+r.refused+' · Admitidas: '+r.admitted+' · Na fila: '+r.queued+' · Em trânsito: '+r.pending+' · Falhas: '+r.failed;}
 function log(s){$('log').textContent=s+'\n'+$('log').textContent}
@@ -30,7 +33,7 @@ slot.prev=q;mesh.position.set(...q);mesh.visible=q[1]>-.5&&Math.abs(q[0])<5&&Mat
 updateReceipt();$('time').textContent=lab.time.toFixed(2)+' s'}
 function resize(){const el=$('view');renderer.setSize(el.clientWidth,el.clientHeight);camera.aspect=el.clientWidth/el.clientHeight;camera.updateProjectionMatrix()}new ResizeObserver(resize).observe($('view'));
 let prevTime=performance.now(),acc=0;function frame(t){requestAnimationFrame(frame);if(!manual&&!paused){acc+=Math.min(.05,(t-prevTime)/1000)*.5;while(acc>=DT){step();acc-=DT;}}prevTime=t;controls.update();renderer.render(scene,camera)}
-$('ordinary').onclick=()=>schedule('ordinary');$('metal').onclick=()=>schedule('metal');$('pair').onclick=()=>{schedule('ordinary',lab.time,-.03);schedule('metal',lab.time+.50,.03)};$('reset').onclick=reset;$('pause').onclick=()=>{paused=!paused;$('pause').textContent=paused?'Continuar':'Pausar'};$('field').onchange=reset;$('gap').onchange=reset;
+$('ordinary').onclick=()=>schedule('ordinary');$('metal').onclick=()=>schedule('metal');$('pair').onclick=()=>{schedule('ordinary',lab.time,-.03);schedule('metal',lab.time+.50,.03)};$('reset').onclick=reset;$('pause').onclick=()=>{paused=!paused;$('pause').textContent=paused?'Continuar':'Pausar'};$('field').onchange=reset;$('gap').onchange=reset;$('collider-view').onchange=setDisplay;
 reset();resize();if(renderer.isSoftware)document.querySelector('small').textContent='UMC / LABORATÓRIO FÍSICO · VISUALIZAÇÃO CPU';window.demo={reset,advance(n){manual=true;for(let i=0;i<n;i++)step();renderer.render(scene,camera)},pair(){schedule('ordinary',0,-.03);schedule('metal',.5,.03)},get receipt(){return receipt(queue.length,refused,slots,lab.time)},get outcomes(){return slots.map(s=>({kind:s.b.material,visits:s.events,expected:s.expected}))}};requestAnimationFrame(frame);
 
 }

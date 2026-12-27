@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {initPhysics,createLab} from './physics.mjs';
+import {buildPartViews} from './part-appearance.mjs';
+const p=JSON.parse(readFileSync(new URL('./basin-protocol.json',import.meta.url))).center;
+await initPhysics();
+const lab=createLab('m56',{sourceHandoff:'b01',...p});
+const physical=lab.shapes.filter(s=>s.physical&&s.id!=='test-bench floor');
+const n=lab.world.colliders.len();
+const {parts,collision}=buildPartViews(lab.shapes);
+assert.equal(lab.world.colliders.len(),n,'visual geometry must not change colliders');
+assert.equal(collision.children.length,physical.length);
+physical.forEach((s,i)=>{
+ const o=collision.children[i];assert.deepEqual(o.position.toArray(),s.p);
+ const q=o.geometry.parameters;assert.deepEqual([q.width,q.height,q.depth],s.size);
+});
+assert.ok(parts.children.some(o=>o.isGroup&&o.children.length>4),'recognizable hollow support');
+assert.ok(parts.children.some(o=>o.geometry?.type==='BufferGeometry'),'continuous display trough');
+assert.equal(collision.visible,false);
+console.log('PASS: '+physical.length+' original collider boxes, separate stock-inspired shell; no Rapier changes');
+lab.free();
