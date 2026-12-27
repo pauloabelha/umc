@@ -180,3 +180,10 @@ including explicit missing-branch negative control. Combined with the earlier
 exhaustive search, the minimum is four in this finite ideal model (lower
 bound computational). No positive-overflow report, unbounded capacity or
 stock qualification follows.
+
+The [M-56 lower-track stall audit](../research/vtech/mechanics-contracts/m56-lower-stall/README.md)
+replays eight frozen ordinary-marble inputs at three solver timesteps.
+Both 960 Hz stalls are supported by the same three segmented T-17 wall
+colliders; both disappear at 480 and 1920 Hz. This is numerical sensitivity,
+not a reliability improvement or a stock geometry certificate. The exact
+observations and reproducer are archived; no upper-layer proof changes.
