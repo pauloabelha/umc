@@ -21,7 +21,7 @@ const local = (p) =>
   );
 const seamOrigin = [0.18, 0.06, 0];
 const relative = (p) => local(p).map((x, i) => x - seamOrigin[i]);
-function bevel() {
+export function bevel() {
   const vertices = plate.shape.vertices.flatMap((_, i, v) => (i % 3 ? [] : relative(v.slice(i, i + 3))));
   return new Component({
     name: 'Beveled seam',

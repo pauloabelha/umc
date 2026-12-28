@@ -23,10 +23,17 @@ function lip(group, points, radius, material, closed = false) {
 // The two slots, rolled edges and tabs follow T-08 on the 5036 and
 // 5194 inventory sheets. The candidate's contact bed is continuous.
 function ramp(actual) {
-  const [floor, ...walls] = actual.children;
-  const {width: length, height: t, depth: w} = floor.geometry.parameters;
   const skin = new T.Group(),
     enamel = plastic(colors.red);
+  // Every channel segment has its own floor and two walls, including
+  // the uphill extension of merge3.left. Keep the individual poses.
+  const pieces = actual.children;
+  if (pieces.length % 3) throw Error('Incomplete T-08 channel');
+  for (let i = 0; i < pieces.length; i += 3) rampSegment(skin, enamel, pieces.slice(i, i + 3));
+  return skin;
+}
+function rampSegment(skin, enamel, [floor, ...walls]) {
+  const {width: length, height: t, depth: w} = floor.geometry.parameters;
   const base = new T.Shape();
   const x = length / 2,
     z = w / 2;
@@ -37,7 +44,7 @@ function ramp(actual) {
   base.closePath();
   for (const sign of [-1, 1]) {
     const center = sign * x * 0.48,
-      r = w * 0.105,
+      r = Math.min(w * 0.105, length * 0.08),
       a = center - length * 0.125,
       b = center + length * 0.125;
     const slot = new T.Path();
@@ -70,7 +77,6 @@ function ramp(actual) {
         0,
       ]);
   }
-  return skin;
 }
 
 // The octagonal body, throat and aperture stay on the M-03 mesh. Read
@@ -151,23 +157,52 @@ function scoop(profile) {
   return skin;
 }
 
-// Two exposed yellow cheeks at the fixed revolute axis. Their centers
-// stay still while the scoop rotates, as in the lab's M-18 hinge sketch.
+// The 5194 inventory shows a yellow saddle with a scalloped foot.
+// Frame dimensions are visual estimates around the actual fixed axis.
+// Keep the cheeks outside the widest swept wall. The back bridge lies
+// under the sweep, behind the free fall into the separate T-08 receiver.
 export function trayPivot() {
   const pivot = new T.Group(),
-    yellow = plastic(colors.yellow);
+    yellow = plastic(colors.yellow),
+    axle = plastic(0xe79d12),
+    pin = plastic(colors.green);
+  const cheek = new T.Shape();
+  cheek.moveTo(-0.51, -1.56);
+  cheek.lineTo(-0.3, -0.08);
+  cheek.quadraticCurveTo(-0.27, 0.245, 0, 0.245);
+  cheek.quadraticCurveTo(0.27, 0.245, 0.3, -0.08);
+  cheek.lineTo(0.46, -1.56);
+  cheek.lineTo(0.3, -1.56);
+  cheek.bezierCurveTo(0.3, -1.12, -0.35, -1.12, -0.35, -1.56);
+  cheek.closePath();
+  const web = new T.Path();
+  web.moveTo(-0.185, -0.92);
+  web.lineTo(-0.13, -0.48);
+  web.quadraticCurveTo(0, -0.33, 0.13, -0.48);
+  web.lineTo(0.185, -0.92);
+  web.closePath();
+  cheek.holes.push(web);
+  const wall = new T.ExtrudeGeometry(cheek, {
+    depth: 0.1,
+    curveSegments: 12,
+    bevelSegments: 3,
+    bevelThickness: 0.025,
+    bevelSize: 0.025,
+  });
   for (const side of [-1, 1]) {
-    add(pivot, rounded([0.69, 0.44, 0.125], 0.065), yellow, [0, -0.16, side * 0.67]);
-    for (const sign of [-1, 1])
-      add(pivot, rounded([0.125, 0.18, 0.125]), yellow, [sign * 0.28, -0.43, side * 0.67]);
-    add(pivot, new T.CylinderGeometry(0.225, 0.225, 0.225, 32), yellow, [
-      0,
-      0,
-      side * 0.6575,
-    ]).rotation.x = Math.PI / 2;
-    add(pivot, new T.CylinderGeometry(0.104, 0.104, 0.2, 32), yellow, [0, 0, side * 0.68]).rotation.x =
-      Math.PI / 2;
+    add(pivot, wall, yellow, [0, 0, side * 0.76 - 0.05]);
+    // The pins meet the outside of the rotating green tray at its axle.
+    for (const [r, h, z, material] of [
+      [0.225, 0.205, 0.755, axle],
+      [0.18, 0.235, 0.755, yellow],
+      [0.109, 0.4, 0.715, pin],
+      [0.063, 0.019, 0.92, axle],
+    ])
+      add(pivot, new T.CylinderGeometry(r, r, h, 40), material, [0, 0, side * z]).rotation.x =
+        Math.PI / 2;
+    add(pivot, rounded([0.73, 0.1, 0.205]), yellow, [-0.02, -1.095, side * 0.76]);
   }
+  add(pivot, rounded([0.22, 0.15, 1.57]), yellow, [-0.43, -1.4, 0]);
   return pivot;
 }
 

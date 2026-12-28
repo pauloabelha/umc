@@ -1,15 +1,22 @@
-// Teaching prose recovered exactly from the deployed literal values.
+// Chapters share one reading template. Keep the order in reader.mjs.
 export const content = {
   'direct-bit': [
     '01 · Memory',
-    'One-bit counter',
+    'Bit',
     'A stationary rocker can retain one of two poses. Calling its left pose 0 and right pose 1, a marble flips the rocker. The marble leaves through the new pose’s branch. The bit remains after the marble is gone.',
     'Set the rocker to 0. Predict the pose after one crossing, then step.',
     'Without a bistable rocker, both visits would leave the same memory.',
   ],
-  'direct-loop': [
-    '02 · Feedback',
+  'simple-loop': [
+    '02a · Transport',
     'Loop',
+    'A lift, four bends, three straight tracks and a ramp bring one marble back to the lift. This closed path contains no rocker. Its state records where the marble is.',
+    'Load a marble. Count laps, then cut the return.',
+    'A missing rail interrupts circulation. No new marble is supplied.',
+  ],
+  'direct-loop': [
+    '02b · Feedback',
+    'One-Bit Loop',
     'Both exits bring one marble back to the same rocker. Each return triggers another flip. One bit alternates between 0 and 1. The logical loop needs a powered return in a real assembly.',
     'Count returns at the funnel. Then cut the return and drop again.',
     'Remove the return: the marble performs exactly one flip instead of a sequence.',
@@ -53,7 +60,7 @@ export const content = {
     '10 · Shared switch',
     'Shared bit',
     'Branch flips one shared bit and chooses an outlet using the new pose. Blind flips that very same bit but returns to a fixed outlet. In the native model, a resident helper, barrel, phase levers and sorters preserve the pending continuation. After the merge at D the marble itself carries the distinction. The arm sorter sends C out and B back to the barrel. The C and H phase levers remember which meeting is in progress.',
-    'Run two crossings; open the contact microscope to follow the two meetings.',
+    'In either VTech view, place B once. Try Branch and then Blind.',
     'Without the material distinction, the helper and control token cannot reliably choose their separate routes.',
   ],
   'direct-bidirectional': [
@@ -157,18 +164,24 @@ export const content = {
 };
 export const mechanismText = {
   merge: [
-    '07 · Merge',
+    '07 · Convergence',
     'Merge',
-    'Two inlets, one outlet, no memory. The two actual links entering a native merge reach the same outgoing link. If the next action depends on the inlet, merging alone is insufficient.',
+    'Two paths meet in one bowl. The marble leaves unchanged, but its outlet no longer tells us where it entered.',
+    'Send a marble down each side. Try changing the material.',
+    'A later decision needs another way to distinguish the two arrivals.',
   ],
   barrel: [
-    '08 · Barrel',
+    '08 · Rendezvous',
     'Barrel',
-    'One inlet, one outlet, occupancy as state. In the conditional room model a resident helper waits. When the control arrives the barrel releases both, and both proceed to the sorter. No claim that a stock barrel always releases at exactly two.',
+    'The first marble waits in the tray. With one B and one C, the second adds enough weight to tip the tray and release both. In a shared bit this lets the control marble meet a waiting helper.',
+    'Drop B, then C. Wait for the tray to settle and reverse the order.',
+    'The M-18 responds to the load. The proof covers one normal and one control marble.',
   ],
   magnetic: [
     '09 · Sorter',
     'Magnetic sorter',
-    'One inlet, two outlets, no stored bit. The conditional sorter distinguishes control and helper material. The M-56 magnetic zipline experiment uses a separate force/contact simulation; it is not a complete room or stock-qualified separator.',
+    'B falls onto the near track. Magnetic attraction carries the metal control marble C to the far track.',
+    'Send both materials through the same inlet. Compare their exits.',
+    'The field and arrival speed determine whether the receivers catch the marbles.',
   ],
 };

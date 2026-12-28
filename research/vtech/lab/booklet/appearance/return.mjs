@@ -190,7 +190,7 @@ export function returnSkin(part, body, geometry) {
     case 'Beveled seam':
       return shell(geometry.clone(), body.color);
     case 'StraightTrack':
-      return straight(body);
+      return body.shape.kind === 'trimesh' ? channel(body, false) : straight(body);
     default:
       return null;
   }

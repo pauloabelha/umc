@@ -10,25 +10,19 @@ const button = (name, onclick) => Object.assign(el('button', name), {onclick});
 const press = (b, value) => b.setAttribute('aria-pressed', String(value));
 const details = {
   merge: {
-    title: 'VTech physics',
-    task: 'Send a marble from either side. Can you tell which inlet it used by looking at the outlet?',
     scope:
       'Two proposed T-08 approaches feed the M-03 bowl. A downward crossing ends this test. The downstream T-10 spiral still jams in broader tests.',
     proof: 'The room model treats a merge as a wire joining a common destination.',
   },
   barrel: {
-    title: 'Run M-18 physics',
-    task: 'Drop one of each kind. The first waits in the tray. Together they should tip it and reach the same exit.',
     scope:
       'A hinged M-18 tray releases the marbles onto a candidate T-08 receiver. First retention is checked at 1.5 s and rearm 3 s after the second drop. Wider tests found escapes and failed releases.',
     proof:
       'The room model releases two different marbles together. The tray may discharge them at different times.',
   },
   magnetic: {
-    title: 'Open live 3D physics',
-    task: 'B falls to the lower catch. The magnetic strip should carry C to the far receiver. Try both paths.',
     scope:
-      'The M-56 strip, T-17 catch and B-01 receiver model a manual tangent launch. The feeder and mounting clips remain open. A real connection from the barrel still needs a tested approach angle and spacing.',
+      'The M-56 strip, T-17 catch and B-01 receiver model a manual tangent launch. The feeder and mounting clips remain open. See Shared bit for the connected approach from the barrel.',
     proof: 'The room model assumes separation by material. It does not establish magnetic capture.',
   },
 };
@@ -61,7 +55,8 @@ function references(board, info) {
       Object.assign(el('a', title + ' ↗'), {
         target: '_blank',
         rel: 'noopener',
-        href: 'https://github.com/pauloabelha/umc/blob/main/research/' + path,
+        href:
+          'https://github.com/pauloabelha/umc/blob/feature/recursive-component-algebra/research/' + path,
       }),
     );
   }
@@ -75,11 +70,6 @@ export function createMechanismView(name) {
   const semantic = $('mechanism-diagram'),
     panel = $('physical-window'),
     physical = $('mechanism-physical-view');
-  const layers = $('mechanism-controls'),
-    badge = $('mechanism').querySelector('.badge');
-  physical.hidden = false;
-  $('mechanism-idea').textContent = info.task;
-  $('mechanism-result').hidden = true;
   const stage = el('div', '', 'bit-stage mechanism-stage');
   const body = el('div', '', 'mechanism-session'),
     actions = el('div', '', 'bar'),
@@ -165,16 +155,9 @@ export function createMechanismView(name) {
   const reset = button('Reset', init);
   actions.append(...drops, play, step, speed, reset);
   body.append(actions, stage, status, modes, legend, caption, references(board, info));
-  const toSem = button('VTech semantics', () => show(false));
-  const toPhysics = button(info.title, () => show(true));
-  layers.replaceChildren(toSem, toPhysics);
   function show(value) {
     playing = false;
     live = value;
-    press(toSem, !live);
-    press(toPhysics, live);
-    toSem.textContent = live ? 'Return to semantics' : 'VTech semantics';
-    badge.textContent = live ? 'Candidate physics' : 'Leaf semantics';
     semantic.hidden = live;
     panel.hidden = !live;
     (live ? physical : semantic).replaceChildren(body);
@@ -271,12 +254,16 @@ export function createMechanismView(name) {
   init();
   frame = requestAnimationFrame(loop);
   return {
+    show,
+    pause() {
+      playing = false;
+      update();
+    },
     dispose() {
       disposed = true;
       cancelAnimationFrame(frame);
       scene?.dispose();
       rig?.dispose();
-      layers.replaceChildren();
       semantic.replaceChildren();
       physical.replaceChildren();
     },

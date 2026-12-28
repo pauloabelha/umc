@@ -2,7 +2,7 @@
 
 [Open the book](https://umc-rust.vercel.app/) · [PDF](../../papers/umc-course/Universal-Marble-Computer-Fixed-Wiring.pdf) · [Papers](../../../../papers/README.md) · [Chapter map](chapters.json)
 
-There are 25 lessons. Nine direct boards start at UMC, one experiment revisits DEC at zero, three lessons isolate physical devices, and twelve programs start at MarbleC. The program and the direct circuit can compute the same function with very different machinery. The chapter selector keeps them separate.
+There are 26 lessons. A closed Loop starts at transport, nine direct boards start at UMC, one experiment revisits DEC at zero, three lessons isolate physical devices, and twelve programs start at MarbleC. The program and the direct circuit can compute the same function with very different machinery. The chapter selector keeps them separate.
 
 ## How to read a run
 
@@ -19,23 +19,30 @@ Choose the initial bits before admitting a marble. Reset or a change of input st
 
 ## Inspect the parts
 
+Open **Component · ports, state and wiring**. Follow child instances down to a leaf and use the path above it to go back. The [same contract](library/README.md) describes leaves and assemblies. Tables for the small components run the transition function. On Bit, **Try a support stack** changes the proposed mounting height and the color of the supporting cubes. Stock construction and the continuous physics trials have separate checks.
+
 Both VTech views open with the kit exterior. The [M-08](m08/README.md), [return](loop/README.md) and [isolated devices](mechanisms/README.md) share the lab’s [molded plastic finish](appearance/plastic.mjs). Select **Inside** to expose a rocker. **Colliders** shows the surfaces used for contact. **Cubes** samples those surfaces. Select the active control again to restore the exterior. All three views follow the same named bodies. The printed details and shell dimensions are estimates from manuals and photographs.
 
-In shared and compiled lessons, the [room microscope](appearance/room.mjs) fits the M-18 scoop and M-56 clips to the existing compact model. The T gates and level mergers retain their own shapes. **Geometry** shows the source solids, also used when WebGL is unavailable. The 20 dashed links in a room are logical connections. Their physical routes remain open.
+On Shared bit, select **Place B** once. Use **Blind** or **Branch** when the room is ready. Both views include the four driven returns. **All tracks** shows the whole installation. **Observed contacts** records the path of each marble. In physics, **Max** advances the solver as fast as the worker allows. Stop at the first rejected operation and inspect the trace. See the [powered room protocol](shared-physics/PROTOCOL.md) for the failure on repeated use.
+
+In multi-room and compiled lessons, the [room microscope](appearance/room.mjs) fits the M-18 scoop and M-56 clips to the existing compact model. The T gates and level mergers retain their own shapes. **Geometry** shows the source solids, also used when WebGL is unavailable. The 20 dashed links in a room are logical connections. Their physical routes remain open.
 
 ## Circuits and evidence
 
 | Lesson | Observable result | Limit of the evidence |
 | --- | --- | --- |
 | [Bit](m08/README.md) | [180 successive admissions across 18 worlds](m08/dynamics-receipt.json) produced the expected outlet and retained pose. | Central release. The original M-08 hinge, rails and stops are estimates. |
-| [Loop and counter](loop/README.md) | One ball returns through stacked M-09 lifts. Held-out runs completed 36 and 44 laps. Removing the active return prevents a lap. | [Clearance](loop/receipts/clearance.jsonl) found 4 and 10 surface intersections. Supports, tandem plates and connector fit need physical dimensions. |
+| [Loop](loop/simple.mjs) | One B or C circulates without a Bit. [44 records](loop/simple.jsonl) include three consecutive laps, a removed return and obstruction of each of nine joints on lap two in each model. | The continuous model closes with a 60 mm wheel rise. A supported stock layout still needs measured wheel and ramp interfaces. |
+| [One-Bit Loop and counter](loop/README.md) | One ball returns through stacked M-09 lifts. Held-out runs completed 36 and 44 laps. Removing the active return prevents a lap. | [Clearance](loop/receipts/clearance.jsonl) found 4 and 10 surface intersections. Supports, tandem plates and connector fit need physical dimensions. |
 | INC, DEC and the DECJZ problem | [400 repeated drops](receipts/umc-neck-validation.jsonl) across both operations, all starting words and five offset pairs. [Port removals](m08/ports.jsonl) break the affected routes. A second ordinary DEC from underflow changes 11 to 10. | The high-bit capture bowl has an unmeasured neck. Ordinary DEC cannot restore zero by itself. |
 | [Merge, M-18 and M-56](mechanisms/README.md) | The [isolated experiments](mechanisms/receipt.jsonl) record common outlet, mixed-pair discharge and material separation. | The downstream spiral misses arrivals, the tray can fail to rearm, and the sorter is sensitive to [arrival time](barrel-sorter-admission.md) and [lateral position](barrel-sorter-lateral-envelope.md). |
-| [Shared bit and DECJZ](audit/README.md) | At merge4 the inlet disappears. C reaches D on a Branch visit. B reaches D on a Blind visit. S0 or S1 sorts the material after D, and the phase levers remember the meeting. | Seven active sites and five mergers per room. The [room gate](receipts/umc-shared-room-physical-gate.json) remains open. |
+| [Barrel and receiver](m18/README.md) | The widened passive tray discharged 288/288 validation pairs. | The coupled sorter passed 94/95 attempts. In one failure both marbles took the control path. |
+| [Shared bit](shared-physics/PROTOCOL.md) | At merge4 the approach disappears. C reaches D on Branch, B on Blind. S0 or S1 separates them. Both starts completed Blind, Blind, Branch, Branch with a single B in the candidate physics model. | From D=1, SLSLSSLL fails on request seven and SSLLL fails on request four. Support, full interference tests, repeated use and exhaustive physical cuts remain open. |
+| [Two-bit DECJZ](audit/README.md) | The shared rooms pass the logical repair test at underflow. | A physical pair needs reliable rooms and a connected handoff. The [earlier gate](receipts/umc-shared-room-physical-gate.json) records the predecessor fixture. |
 | Shared INC / DEC and shared INC / DECJZ | [Ideal contracts](audit/Boards.lean) and [mixed requests](audit/evidence/mixed.json) exercise the earlier four-switch board and the current six-switch board. The order of Blind and Branch entries selects the operation. | Same room obligations plus the inter-room connections, transport, support and timing. |
 | [Programs](../../papers/umc-course/lessons) | Bit, Loop, NOT, AND, OR, NAND, IF, adder, Jump, INC, DEC and DECJZ execute through the real compiled network. | The room graph is a logical drawing. A complete physical CPU needs placed and tested rooms and transport. |
 
-The [audit](audit/README.md) covers 126 inputs under three schedules and 98,304 length-12 mixed request sequences. Its cuts cover all observed board outputs and all local room routes. Unvisited general CPU edges remain outside that experiment. The [physical research log](receipts/README.md) includes earlier candidates and negative runs. The original flat receipt files at the top of this directory describe the previous reader. Current measurements live with each experiment.
+The [component checks](library/test.mjs) exercise nested material transitions and repeated requests. The [powered semantic check](library/test-powered.mjs) cuts all 209 installed wires one at a time. The [audit](audit/README.md) covers 126 inputs under three schedules and 98,304 length-12 mixed request sequences. Its cuts cover all observed board outputs and all local room routes. Unvisited general CPU edges remain outside that experiment. The [physical research log](receipts/README.md) includes earlier candidates and negative runs. The original flat receipt files at the top of this directory describe the previous reader. Current measurements live with each experiment.
 
 The printed edition remains unchanged. Three embedded links on pages 12, 14 and 57 open related older lessons. Use the chapter selector for Merge, Barrel and Shared INC / DECJZ. The four-switch example links to the earlier edition. Compiled DEC is an additional example.
 
@@ -56,6 +63,6 @@ UMC_URL=http://127.0.0.1:4173 npm run test:browser
 npm run test:booklet:browser
 ```
 
-[Browser observations](audit/evidence/browser.txt) record the chapter checks, interactive controls, drops and interrupted returns at 390 and 1440 pixels. The public browser command checks the [current parts lab](../../../../src/simulator/catalog.js) and all chapters. The earlier seven-instruction machine and logic demo were withdrawn before this edition. Their old assertions remain under `npm run test:browser:withdrawn` for historical builds. They fail on the current public pages.
+[Browser observations](library/browser.txt) record the chapter checks, interactive controls, drops and interrupted returns at 390 and 1440 pixels. The public browser command checks the [current parts lab](../../../../src/simulator/catalog.js) and all chapters. The earlier seven-instruction machine and logic demo were withdrawn before this edition. Their old assertions remain under `npm run test:browser:withdrawn` for historical builds. They fail on the current public pages.
 
 For the slower physical grids, removals and independent validation, run `bash research/vtech/lab/booklet/check.sh --full`. [Loop's protocol](loop/PROTOCOL.md) gives the selection and validation rules. The [research archive](../../../../docs/RESEARCH-INDEX.md) and [proof registry](../../../verified-stack/README.md) distinguish the ideal theorems, software experiments and outstanding hardware obligations.

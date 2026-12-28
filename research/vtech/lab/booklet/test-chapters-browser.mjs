@@ -18,7 +18,7 @@ try {
     const chapters = await p
       .locator('#chapter-picker option')
       .evaluateAll((os) => os.map((x) => x.value));
-    assert.equal(new Set(chapters).size, 25);
+    assert.equal(new Set(chapters).size, 26);
     if (width === 390) {
       const files = await p
         .locator('.library a[href^="/book/"]')
@@ -45,7 +45,43 @@ try {
     };
     for (const id of chapters) {
       await select(id);
-      if (['merge', 'barrel', 'magnetic'].includes(id)) {
+      await p.locator('#component-book summary').first().click();
+      await p.locator('#component-contract dl').first().waitFor();
+      if (id === 'direct-bit') {
+        assert.match(await p.locator('#component-contract').innerText(), /4 × 3 × 3/);
+        await p.getByText('Try a support stack').click();
+        await p.getByLabel('Raise Bit').selectOption('3');
+        assert.equal(await p.locator('.support-plan i').count(), 6);
+        await p.getByLabel('Support cube').selectOption('B-02');
+        assert.equal(await p.locator('.support-plan i[title^="B-02"]').count(), 6);
+      }
+      if (id === 'direct-shared') {
+        await p.locator('#component-contract button').filter({hasText: 'C-return'}).click();
+        await p.locator('#component-contract button').filter({hasText: 'C-lift1 ·'}).first().click();
+        assert.match(await p.locator('#component-contract').innerText(), /\+3 levels/);
+      }
+      await p.locator('#component-book summary').first().click();
+      if (id === 'simple-loop') {
+        for (const key of ['native', 'physics']) {
+          await layer(key);
+          const box = p.locator(key === 'native' ? '#transport' : '#physical-scope');
+          await box.locator('canvas').waitFor();
+          await box.getByRole('button', {name: 'Step', exact: true}).click();
+          assert.equal(await box.getAttribute('data-result'), 'paused');
+          await box.getByRole('button', {name: 'Reset', exact: true}).click();
+          const start = () => box.getByRole('button', {name: 'Drop marble'}).click();
+          await box.getByLabel('Simulation speed').selectOption('32');
+          await start();
+          await box.locator('canvas').first().waitFor();
+          await p.waitForFunction((el) => Number(el.dataset.laps) >= 2, await box.elementHandle());
+          await box.getByRole('button', {name: 'Pause', exact: true}).click();
+          assert.equal(await box.getAttribute('data-result'), 'paused');
+          await box.getByRole('button', {name: 'Cut return'}).click();
+          await start();
+          await p.waitForFunction((el) => el.dataset.result === 'fail', await box.elementHandle());
+          assert.equal(await box.getAttribute('data-laps'), '0');
+        }
+      } else if (['merge', 'barrel', 'magnetic'].includes(id)) {
         await p.locator('#mechanism-diagram canvas').waitFor();
       } else {
         const direct = id.startsWith('direct-');
@@ -74,12 +110,14 @@ try {
         assert.equal(await p.evaluate(() => window.__booklet.run.net.calls), 1);
         await layer('native');
         const room = await p.evaluate(() => window.__booklet.run.net.kind !== 'ordinary-rockers');
-        if (room) {
+        if (id === 'direct-shared') await p.locator('#transport canvas').waitFor();
+        else if (room) {
           await p.locator('#room3d').waitFor();
           await p.locator('#net').waitFor();
         } else await p.locator('#circuit-window canvas:visible').first().waitFor();
         await layer('physics');
-        if (room) assert.match(await p.locator('#physical-scope').innerText(), /open|No connected/);
+        if (room && id !== 'direct-shared')
+          assert.match(await p.locator('#physical-scope').innerText(), /open|No connected/);
         else await p.locator('#physical-scope canvas').waitFor();
         if (['direct-problem', 'direct-fixed-counter', 'direct-bidirectional', 'not'].includes(id)) {
           await layer('umc');

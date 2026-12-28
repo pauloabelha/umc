@@ -13,7 +13,7 @@ try {
     (process.env.UMC_URL ?? 'http://127.0.0.1:5210') +
       '/research/vtech/lab/booklet/index.html?mechanism=barrel',
   );
-  await p.getByRole('button', {name: 'Run M-18 physics'}).click();
+  await p.locator('[data-layer=physics]').click();
   const scope = p.locator('#mechanism-physical-view');
   await p.waitForFunction(
     () => document.querySelector('#mechanism-physical-view').dataset.result === 'ready',

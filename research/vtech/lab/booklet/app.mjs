@@ -21,7 +21,7 @@ const $ = (id) => document.getElementById(id),
   };
 const query = new URLSearchParams(location.search),
   requested = query.get('lesson'),
-  initialMechanism = query.get('mechanism');
+  initialMechanism = query.get('mechanism') ?? (requested === 'simple-loop' ? requested : null);
 // A second experiment on the identical DEC board, with the underflow input.
 const problem = {
   ...lessons.find((l) => l.id === 'direct-dec'),
@@ -224,6 +224,20 @@ function render() {
       ? 'Continue'
       : 'Drop marble';
   $('requests').replaceChildren();
+  if (run.lesson.direct === 'shared' && !queue.length && !playing) {
+    for (const [line, label] of ['Branch', 'Blind'].entries()) {
+      const b = document.createElement('button');
+      b.textContent = 'Drop · ' + label;
+      b.onclick = () =>
+        safe(() => {
+          run.selectInlet(line);
+          displayCursor = line;
+          playing = true;
+          last = performance.now();
+        });
+      $('requests').append(b);
+    }
+  }
   if (complete && ['bidirectional', 'fixed-counter'].includes(run.lesson.direct)) {
     for (const op of ['inc', run.lesson.direct === 'bidirectional' ? 'dec' : 'decjz']) {
       const b = document.createElement('button');

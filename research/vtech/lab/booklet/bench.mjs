@@ -1,3 +1,4 @@
+import {createSimple} from './loop/simple.mjs';
 import {partView} from './part-view.mjs';
 import {passage} from './m08/board.mjs';
 import {createLoop} from './loop/index.mjs';
@@ -12,11 +13,13 @@ function element(parent, tag, text, cls) {
 function wiring(host, exp) {
   const details = element(host, 'details', '', 'bench-links');
   element(details, 'summary', 'Parts and connections');
-  element(
-    details, 'p',
-    'The exterior follows the kit guides and photos. Inside exposes the rocker. Colliders shows the surfaces used for contact. Dimensions are estimates.',
-    'caption',
-  );
+  if (exp.parts.some((p) => p.kind === 'M-08 Bit'))
+    element(
+      details,
+      'p',
+      'The exterior follows the kit guides and photos. Inside exposes the rocker. Colliders shows the surfaces used for contact. Dimensions are estimates.',
+      'caption',
+    );
   const from = (p) => p.component + '.' + p.port;
   element(
     details,
@@ -61,8 +64,9 @@ export function ordinaryView(host, exp) {
 // Pausing and changing perspective preserve the same world, including
 // motor phase. Only the explicit reset, input edits and rewiring start over.
 export function bench(host, kind, bit, mode = 'physics') {
-  const counter = kind === 'counter',
-    loop = kind === 'loop' || counter,
+  const simple = kind === 'simple-loop',
+    counter = kind === 'counter',
+    loop = simple || kind === 'loop' || counter,
     physical = mode === 'physics';
   host.replaceChildren();
   const controls = element(host, 'div', '', 'bit-controls');
@@ -154,8 +158,8 @@ export function bench(host, kind, bit, mode = 'physics') {
       result,
       drops: s.laps,
       laps: s.laps,
-      pose: s.bit,
-      word: s.bit,
+      pose: s.bit ?? '',
+      word: s.bit ?? '',
       out: s.out ?? '',
       time: s.current.time,
       cut,
@@ -171,11 +175,12 @@ export function bench(host, kind, bit, mode = 'physics') {
         (s.status === 'ready' && s.exit != null
           ? ' · ' + (s.exit === -3 ? (kind === 'dec' ? 'underflow' : 'overflow') : 'exit ' + s.out)
           : '');
-    state.textContent = format(s.bit) + ' · ' + label + ' · ' + clock + (failed ? ' · ' + s.reason : '');
+    state.textContent =
+      (simple ? bit : format(s.bit)) + ' · ' + label + ' · ' + clock + (failed ? ' · ' + s.reason : '');
     const events = run.events;
     if (events.length !== seen) {
       if (loop) {
-        const words = events.filter((e) => e.lap).map((e) => format(e.bit));
+        const words = events.filter((e) => e.lap).map((e) => (simple ? String(e.laps) : format(e.bit)));
         laps.textContent = words.length ? 'Completed · ' + words.slice(-8).join('  →  ') : '';
         host.dataset.completed = words.slice(-16).join(',');
       }
@@ -183,7 +188,14 @@ export function bench(host, kind, bit, mode = 'physics') {
         .slice(-60)
         .map((e) =>
           loop
-            ? e.tick + '  ' + e.component + '.' + e.output + '  ' + e.bit + (e.lap ? '  ↺' : '')
+            ? e.tick +
+              '  ' +
+              e.component +
+              '.' +
+              e.output +
+              '  ' +
+              (simple ? e.material : e.bit) +
+              (e.lap ? '  ↺' : '')
             : e.marble +
               '  ' +
               (e.crossings ?? [e])
@@ -226,7 +238,11 @@ export function bench(host, kind, bit, mode = 'physics') {
     state.textContent = 'Preparing parts…';
     if (toggle) toggle.textContent = cut ? 'Restore return' : 'Cut return';
     try {
-      const next = loop ? await createLoop({bit, mode, cut, counter}) : await passage(kind, bit);
+      const next = simple
+        ? await createSimple({mode, cut, material: bit})
+        : loop
+          ? await createLoop({bit, mode, cut, counter})
+          : await passage(kind, bit);
       if (version !== epoch) {
         next.dispose();
         return;
@@ -234,13 +250,15 @@ export function bench(host, kind, bit, mode = 'physics') {
       run = next;
       view = partView(mount, run.exp, {loop});
       wiring(mount, run.exp);
-      line.textContent = loop
-        ? physical
-          ? 'Candidate · ' +
-            (counter ? 'thirteen' : 'six') +
-            ' powered lifts. Stock fit open. Some mating surfaces overlap.'
-          : 'One B marble. Step through each named outlet. A lap ends at the funnel neck.'
-        : 'B · normal marble. Gravity and contact determine the exit. Hinge and receiver dimensions are estimates.';
+      line.textContent = simple
+        ? 'Closed circuit · the same marble crosses the lift inlet on each lap.'
+        : loop
+          ? physical
+            ? 'Candidate · ' +
+              (counter ? 'thirteen' : 'six') +
+              ' powered lifts. Stock fit open. Some mating surfaces overlap.'
+            : 'One B marble. Step through each named outlet. A lap ends at the funnel neck.'
+          : 'B · normal marble. Gravity and contact determine the exit. Hinge and receiver dimensions are estimates.';
       draw();
     } catch (e) {
       if (version === epoch) {

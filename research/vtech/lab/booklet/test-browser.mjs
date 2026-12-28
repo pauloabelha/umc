@@ -14,7 +14,7 @@ try {
       (process.env.UMC_URL ?? 'http://127.0.0.1:5197') + '/research/vtech/lab/booklet/index.html',
     );
     await page.waitForFunction(() => window.__booklet);
-    assert.equal(await page.locator('#tabs button[data-id],#direct-tabs button[data-id]').count(), 22);
+    assert.equal(await page.locator('#tabs button[data-id],#direct-tabs button[data-id]').count(), 23);
     for (const [id, input] of [
       ['not', 0],
       ['not', 1],

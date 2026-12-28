@@ -206,7 +206,7 @@ export function newRun(lesson, input, schedule = {seed: 7, priority: 'control', 
     const kind = lesson.direct;
     if (!kind || !done || ideal.cursor !== net.cursor) throw Error('Not at a public boundary');
     if (repeating(kind)) {
-      if (net.cursor !== n.entry) throw Error('Return has not reached the inlet');
+      if (kind !== 'shared' && net.cursor !== n.entry) throw Error('Return has not reached the inlet');
       stopAt += 12;
     } else if (kind === 'bidirectional' || kind === 'fixed-counter') {
       const board = kind === 'bidirectional' ? paired : six;
@@ -231,6 +231,14 @@ export function newRun(lesson, input, schedule = {seed: 7, priority: 'control', 
     net,
     step,
     admit,
+    selectInlet(line) {
+      if (lesson.direct !== 'shared' || ![0, 1].includes(line) || ideal.cursor !== net.cursor)
+        throw Error('No such inlet');
+      net.balance();
+      ideal.cursor = previousEntry = net.cursor = line;
+      stopAt = laps + 1;
+      done = false;
+    },
     get observed() {
       return observed;
     },

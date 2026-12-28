@@ -54,8 +54,8 @@ The isolated serial sample gave 8/8 merge exits, 4/4 complete mixed barrel pairs
 and 64/64 separator exits in 16 four-marble streams. Each of the five internal
 handoff deletions interrupted semantic execution. Removing the corresponding
 physical rail or receiver prevented completion in all five tests. Turning the
-field off sent C through the B outlet. These checks exercise existing candidates
-without tuning them. They do not supersede [broader failures](../receipts/README.md).
+field off sent C through the B outlet. The barrel uses the [broad outlet candidate](../m18/README.md)
+selected in a separate receiver study. They do not supersede [broader failures](../receipts/README.md).
 
 | Remaining problem | Required measurement |
 | --- | --- |

@@ -149,7 +149,7 @@ async function reset({historyMode='replace'}={}) {
       speed: Number($('speed').value), expectedDuration: Number($('duration').value)});
     view.load(experimentScene(experiment));
     view.highlight(experiment.instance.id);
-    renderComposition($('composition-tree'),experiment.circuit.composition,id=>view.highlight(id));
+    renderComposition($('composition-tree'),experiment.circuit.contract(),id=>view.highlight(id));
     finished = false;
     $('tracking').hidden = $('mode').value !== 'semantic';
     renderProgram(experiment.instance.id);

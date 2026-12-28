@@ -1,0 +1,102 @@
+import {leaf, compose} from '../../../../../src/assembly.js';
+import {elaborateRoom} from '../../../papers/umc-course/engine/room-topology.mjs';
+import {bitModule} from '../m08/assembly.mjs';
+import {device} from './device.mjs';
+
+const topology = elaborateRoom();
+const source = 'research/vtech/papers/umc-course/engine/room-topology.mjs';
+const rocker = bitModule(0);
+
+// A phase lever names the two physical outlets for what they feed. Its
+// retained value here is the pose, the complement of the Lean next arm.
+function lever(part, id, pose) {
+  const [left, right] = part.outputs;
+  return leaf({
+    id,
+    kind: 'M-08 Bit',
+    label: part.role,
+    gravity: 'fall',
+    inputs: part.inputs,
+    outputs: part.outputs,
+    initial: pose,
+    state: 'One retained pose, 0 or 1.',
+    transition: '0 → 1 via ' + right + '. 1 → 0 via ' + left + '.',
+    geometry: 'The Bit rocker contract with named room outlets.',
+    limits:
+      'In the room the lever is schematic. M-08 placement and its surrounding tracks are unqualified.',
+    source: 'research/vtech/lab/booklet/m08/assembly.mjs',
+    lessonId: 'direct-bit',
+    receive({token, value}) {
+      const result = rocker.semantic({state: value, marble: token});
+      return {
+        output: result.output === 'left' ? left : right,
+        value: result.state,
+        emitted: [token],
+        held: [],
+      };
+    },
+  });
+}
+
+export function roomNode(id, pose, stage = 0, template = topology, label = null) {
+  const prefix = id === 'direct-shared' ? '' : id + '/';
+  const helper = {id: 'helper@' + id, material: 'B'};
+  // At a first exit a helper can still owe X and H, or just H. Such a
+  // snapshot is *not* permission to install another B in the barrel.
+  const pending = stage ? {[prefix + (stage === 1 ? 'H' : 'X') + '.in']: [helper]} : {};
+  return compose({
+    id,
+    kind: 'Shared bit',
+    label,
+    inputs: ['S', 'L'],
+    outputs: ['0', '1', 'Lexit'],
+    lessonId: 'direct-shared',
+    source,
+    state: 'D stores the bit. C and H store the meeting phase. One B stays in the room.',
+    transition:
+      'S sends C to D and reports the new pose. L sends B to D between two meetings and C to Lexit. At merge4 the material preserves the distinction.',
+    geometry: 'Three levers, one barrel, three separators and five merges.',
+    limits:
+      'A control exit may precede the return of B. The 20 internal connections still require physical qualification.',
+    pending,
+    build() {
+      const children = [],
+        boundary = new Map();
+      for (const part of template.pieces) {
+        const key = prefix + part.id;
+        switch (part.role) {
+          case 'boundary inlet':
+            boundary.set(part.id + '.out', id + '.' + part.id);
+            break;
+          case 'boundary exit':
+            boundary.set(part.id + '.in', id + '.' + part.id);
+            break;
+          case 'data lever':
+            children.push(lever(part, key, pose));
+            break;
+          case 'phase lever':
+            children.push(lever(part, key, part.id === 'H' && stage ? 0 : 1));
+            break;
+          case 'barrel':
+            children.push(device('barrel', key, stage ? [] : [helper], true));
+            break;
+          case 'sorter':
+            children.push(device('magnetic', key));
+            break;
+          case 'merge':
+            children.push(device('merge', key));
+            break;
+          default:
+            throw Error('Unknown room part ' + key);
+        }
+      }
+      const socket = (s) => boundary.get(s) ?? prefix + s;
+      const wires = template.routes.map((r) => ({
+        id: id + '#' + r.id,
+        from: socket(r.from),
+        to: socket(r.to),
+      }));
+      return {children, wires};
+    },
+  });
+}

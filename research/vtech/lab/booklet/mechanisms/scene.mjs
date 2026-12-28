@@ -1,6 +1,6 @@
 import * as T from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import {cells as occupiedCells} from '../part-view.mjs';
+import {buildDisplay, cells as occupiedCells} from '../part-view.mjs';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {partSkin, trayPivot} from './skins.mjs';
 import {plastic, lightStudio, lightBounds} from '../appearance/plastic.mjs';
@@ -8,7 +8,16 @@ import {SoftwareRenderer} from '../../software-renderer.mjs';
 
 const vec = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z);
 const paint = (color) => new T.MeshStandardMaterial({color, roughness: 0.54, side: T.DoubleSide});
-const center = (node) => new T.Box3().setFromObject(node).getCenter(vec());
+function center(node) {
+  node.updateWorldMatrix(true, false);
+  return new T.Box3().setFromObject(node).getCenter(vec());
+}
+function collectMaterials(node, materials = new Set()) {
+  node.traverse((mesh) => {
+    if (mesh.material?.emissive) materials.add(mesh.material);
+  });
+  return materials;
+}
 
 function collider(shape) {
   let geom;
@@ -54,6 +63,37 @@ function shell(node, software) {
   return batch;
 }
 
+// The M-08 already owns its rocker, rails and bowl in SI units. Nest
+// that display intact, scaling only its parent into this view's 40 mm cells.
+function rockerDisplay(id, {bodies, origin, entry}) {
+  const bowl = bodies.find((body) => body.id.endsWith('/bowl'));
+  const localEntry = entry.map((v, i) => v - origin[i]);
+  const neck = bowl ? [0, bowl.shape.vertices[1], 0] : localEntry;
+  const display = buildDisplay({
+    parts: [
+      {id, kind: 'M-08 Bit', ports: {in: neck}},
+      ...(bowl ? [{id: id + '-bowl', kind: 'M-08 funnel'}] : []),
+    ],
+    entry: localEntry,
+    bodies: bodies.map((body) => ({...body, owner: body.id.split('/')[0]})),
+  });
+  const arm = display.bodies.get(id + '/rocker');
+  display.world.scale.setScalar(1 / 0.04);
+  display.world.position.fromArray(origin).divideScalar(0.04);
+  return {
+    world: display.world,
+    show: display.show,
+    pose(q) {
+      arm.quaternion.fromArray(q.rotation);
+      if (q.position)
+        arm.position
+          .fromArray(q.position)
+          .multiplyScalar(0.04)
+          .sub(vec(...origin));
+    },
+  };
+}
+
 export function createScene(stage, board, rig, onFocus) {
   let renderer;
   try {
@@ -75,19 +115,37 @@ export function createScene(stage, board, rig, onFocus) {
   const orbit = new OrbitControls(camera, canvas);
   orbit.enablePan = false;
   orbit.minZoom = 0.6;
-  orbit.maxZoom = 6;
+  orbit.maxZoom = rig.returnExp ? 32 : 6;
   const model = new T.Group();
   scene.add(model);
   const leaves = board.children.map(({id, kind}) => {
-    const node = new T.Group(),
-      actual = new T.Group();
+    // Socket frames are fixed. Motion belongs only to a shaft or tray.
+    const frame = new T.Group(),
+      node = new T.Group();
+    const transform = rig.transforms?.[id];
+    if (transform?.position) frame.position.fromArray(transform.position);
+    if (transform?.rotation) frame.quaternion.fromArray(transform.rotation);
+    model.add(frame);
+    if (kind === 'M-08') {
+      const bit = rockerDisplay(id, rig.display[id]);
+      frame.add(bit.world);
+      return {
+        id,
+        kind,
+        frame,
+        actual: bit.world,
+        parts: bit.world,
+        bit,
+        materials: collectMaterials(bit.world),
+      };
+    }
+    const actual = new T.Group();
     const shapes = rig.geometry.filter((s) => s.id === id);
     for (const s of shapes) actual.add(collider(s));
     const parts = partSkin(kind, actual, rig.display?.[id]);
-    // Separate the fixed axle from the rotating tray at the same hinge.
     const pivot = kind === 'M-18' ? trayPivot() : null;
-    if (pivot) model.add(pivot);
-    model.add(node);
+    if (pivot) frame.add(pivot);
+    frame.add(node);
     node.add(actual, parts);
     actual.visible = false;
     const materials = new Set();
@@ -97,9 +155,37 @@ export function createScene(stage, board, rig, onFocus) {
         if (group !== actual) mesh.castShadow = mesh.receiveShadow = true;
         materials.add(mesh.material);
       });
-    return {id, kind, node, actual, parts, pivot, materials, moving: shapes.some((s) => s.moving)};
+    return {
+      id,
+      kind,
+      frame,
+      node,
+      actual,
+      parts,
+      pivot,
+      materials,
+      moving: shapes.some((s) => s.moving),
+    };
   });
-  canvas.dataset.owners = leaves.map((l) => l.id).join(' ');
+  // The connected lift trains are the same Loop parts and SI poses.
+  // Their parent is the only conversion to this scene's 40 mm cells.
+  const tracks = rig.returnExp && buildDisplay(rig.returnExp, true);
+  const returns = new Map();
+  let showAll = false;
+  if (tracks) {
+    tracks.world.scale.setScalar(1 / 0.04);
+    model.add(tracks.world);
+    for (const body of tracks.bodies.values()) {
+      const id = body.userData.owner;
+      if (!returns.has(id))
+        returns.set(id, {...tracks.byId.get(id), actual: body, materials: new Set()});
+      collectMaterials(body, returns.get(id).materials);
+    }
+    canvas.dataset.framing = 'core';
+  }
+  const byId = new Map([...leaves.map((l) => [l.id, l]), ...returns]);
+  let highlighted = [];
+  canvas.dataset.owners = [...byId.keys()].join(' ');
   canvas.dataset.appearance = 'parts';
   canvas.dataset.cells = 0;
   const balls = ['B', 'C'].map((material) => {
@@ -147,39 +233,51 @@ export function createScene(stage, board, rig, onFocus) {
   orbit.addEventListener('change', draw);
   const bounds = new T.Box3().setFromObject(model),
     home = bounds.getCenter(vec());
-  lightBounds(scene, renderer, key, home, bounds.getSize(vec()).length() * 0.53);
-  const direction = () =>
-    flat
-      ? board.id === 'merge0'
-        ? vec(0, 1, 0.0001)
-        : vec(0, 0, 1)
-      : board.id === 'merge0'
-        ? vec(3, 13, 7)
-        : board.id === 'X'
-          ? vec(-4, 9, 6)
-          : vec(1, 15, 9);
+  const diameter = bounds.getSize(vec()).length();
+  const cameraDistance = Math.max(18, diameter * 1.2);
+  camera.far = Math.max(100, 3 * cameraDistance);
+  lightBounds(scene, renderer, key, home, diameter * 0.53);
+  function direction() {
+    if (tracks) {
+      if (flat) return vec(1, 0.0001, 0);
+      // View from +X and +Z to keep the long H and S ramps off the barrel.
+      return showAll ? vec(10, 7, -5) : vec(12, 4, 7);
+    }
+    if (flat) return board.id === 'merge0' ? vec(0, 1, 0.0001) : vec(0, 0, 1);
+    if (board.id === 'merge0') return vec(3, 13, 7);
+    if (board.id === 'X') return vec(-4, 9, 6);
+    if (board.id === 'B') return vec(4.5, 6, 13);
+    return vec(5, 6, 12);
+  }
   function fit() {
     if (!width || !height) return;
-    camera.position.copy(home).addScaledVector(direction().normalize(), 18);
+    camera.position.copy(home).addScaledVector(direction().normalize(), cameraDistance);
     camera.lookAt(home);
     camera.zoom = 1;
     orbit.target.copy(home);
-    orbit.update();
     camera.updateMatrixWorld();
     // Fit actual visible surfaces, not all eight corners of the bounding
     // volume. The empty corners dominate when viewing the ramps diagonally.
     const projected = new T.Box3(),
       vertex = vec(),
       toCamera = new T.Matrix4();
-    for (const {parts, pivot} of leaves)
-      for (const group of [parts, pivot])
-        group?.traverse((mesh) => {
-          if (!mesh.isMesh) return;
-          const p = mesh.geometry.attributes.position;
-          toCamera.multiplyMatrices(camera.matrixWorldInverse, mesh.matrixWorld);
-          for (let i = 0; i < p.count; i++)
-            projected.expandByPoint(vertex.fromBufferAttribute(p, i).applyMatrix4(toCamera));
-        });
+    const groups = leaves.flatMap(({parts, pivot}) => [parts, pivot]);
+    if (showAll && tracks)
+      for (const body of tracks.bodies.values()) groups.push(body.getObjectByName('parts'));
+    model.updateMatrixWorld(true);
+    for (const group of groups)
+      group?.traverse((mesh) => {
+        if (!mesh.isMesh) return;
+        const p = mesh.geometry.attributes.position;
+        toCamera.multiplyMatrices(camera.matrixWorldInverse, mesh.matrixWorld);
+        for (let i = 0; i < p.count; i++)
+          projected.expandByPoint(vertex.fromBufferAttribute(p, i).applyMatrix4(toCamera));
+      });
+    if (rig.inlet) {
+      vertex.fromArray(rig.inlet).applyMatrix4(camera.matrixWorldInverse);
+      projected.expandByPoint(vertex.addScalar(rig.radius));
+      projected.expandByPoint(vertex.addScalar(-2 * rig.radius));
+    }
     const target = projected.getCenter(vec()).applyMatrix4(camera.matrixWorld);
     camera.position.add(target.clone().sub(orbit.target));
     orbit.target.copy(target);
@@ -202,18 +300,17 @@ export function createScene(stage, board, rig, onFocus) {
   function shift(p) {
     camera.position.add(p.clone().sub(orbit.target));
     orbit.target.copy(p);
-    orbit.update();
   }
   function select(leaf) {
     focus = leaf;
     canvas.dataset.focus = leaf?.id ?? '';
     if (leaf) {
       shift(center(leaf.actual));
-      camera.zoom = 1.65;
+      camera.zoom = tracks ? Math.min(orbit.maxZoom, camera.top / 4) : 1.65;
       camera.updateProjectionMatrix();
+      draw();
     } else fit();
     onFocus(leaf);
-    draw();
   }
   let down;
   canvas.addEventListener('pointerdown', (e) => {
@@ -232,13 +329,18 @@ export function createScene(stage, board, rig, onFocus) {
       if (mesh.isMesh) visible.push(mesh);
     });
     let object = ray.intersectObjects(visible, false)[0]?.object;
-    while (object && object.parent !== model) object = object.parent;
-    const leaf = leaves.find((l) => l.node === object || l.pivot === object);
+    while (object && object.parent !== model && object.parent !== tracks?.world) object = object.parent;
+    const leaf = returns.get(object?.userData.owner) ?? leaves.find((l) => l.frame === object);
     select(leaf === focus ? null : leaf);
   });
   return {
     fit: () => select(null),
-    focus: (id) => select(leaves.find((l) => l.id === id)),
+    focus: (id) => select(byId.get(id)),
+    fitReturns(value = true) {
+      showAll = !!tracks && value;
+      canvas.dataset.framing = showAll ? 'all' : 'core';
+      select(null);
+    },
     follow(value) {
       follow = value;
     },
@@ -249,8 +351,12 @@ export function createScene(stage, board, rig, onFocus) {
     },
     appearance(mode) {
       const blocks = mode === 'cubes';
-      let count = 0;
+      let count = tracks?.show(mode) ?? 0;
       for (const leaf of leaves) {
+        if (leaf.bit) {
+          count += leaf.bit.show(mode);
+          continue;
+        }
         if (!leaf.cubes && blocks) {
           leaf.cubes = shell(leaf.actual, renderer.isSoftware);
           leaf.node.add(leaf.cubes);
@@ -268,26 +374,42 @@ export function createScene(stage, board, rig, onFocus) {
       draw();
     },
     update(snapshot) {
-      const {active, pose} = snapshot;
+      const {active} = snapshot;
+      for (const pose of snapshot.mechanisms ?? []) {
+        const body = tracks.bodies.get(pose.id);
+        if (pose.position) body.position.fromArray(pose.position);
+        body.quaternion.fromArray(pose.rotation);
+      }
       for (const leaf of leaves) {
+        const pose = snapshot.poses?.[leaf.id] ?? snapshot.pose;
+        if (leaf.bit && pose) leaf.bit.pose(pose);
         if (leaf.moving) {
           leaf.node.position.set(...(pose?.position ?? [0, 0, 0]));
           leaf.node.quaternion.set(...(pose?.rotation ?? [0, 0, 0, 1]));
         }
-        for (const material of leaf.materials)
-          material.emissive.set(leaf.id === active ? '#645017' : '#000000');
       }
-      for (const {material, mesh} of balls) {
+      const activeIds = snapshot.activeIds ?? (active ? [active] : []);
+      for (const id of new Set([...highlighted, ...activeIds])) {
+        for (const material of byId.get(id)?.materials ?? [])
+          material.emissive.set(activeIds.includes(id) ? '#645017' : '#000000');
+      }
+      highlighted = activeIds;
+      canvas.dataset.active = activeIds.join(' ');
+      for (const {material, mesh, halo} of balls) {
         const marble = snapshot.balls.find((b) => b.material === material);
         mesh.visible = !!marble;
+        halo.dataset.at = marble?.at ?? '';
         if (!marble) continue;
         // A semantic token sits at a leaf marker. Only the physical solver
         // supplies continuous positions. Neither path interpolates motion.
         if (marble.position) mesh.position.set(...marble.position);
         else {
-          const leaf = leaves.find((l) => l.id === active);
+          const id = marble.at ?? active;
+          const leaf = byId.get(id);
+          if (!leaf) throw Error('No geometry for semantic marker ' + id);
           mesh.position.copy(center(leaf.actual));
-          if (snapshot.balls.length === 2) mesh.position.x += material === 'C' ? 0.3 : -0.3;
+          if (snapshot.balls.some((b) => b !== marble && (b.at ?? active) === id))
+            mesh.position.x += material === 'C' ? 0.3 : -0.3;
         }
       }
       const target = balls.findLast((b) => b.mesh.visible);
@@ -303,7 +425,7 @@ export function createScene(stage, board, rig, onFocus) {
         if (n.isInstancedMesh) n.dispose();
       });
       key.shadow.dispose();
-      renderer.dispose();
+      renderer.dispose?.();
       stage.replaceChildren();
     },
   };

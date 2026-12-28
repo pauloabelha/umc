@@ -1,5 +1,5 @@
 import {elaborateRoom} from '../../../papers/umc-course/engine/room-topology.mjs';
-import {barrel, merge, sort} from './contracts.mjs';
+import {deviceOutlet} from './contracts.mjs';
 
 // Each refinement exposes exactly the ports of the original room device.
 // "from" and "to" are stable sockets. A link here is a *testable handoff*,
@@ -37,10 +37,53 @@ export function checkInput(board, material, inlet, waiting) {
   if (waiting === material) throw Error('Expected the other material');
 }
 
-export function createSemantics(name, cut = null) {
-  const board = assemblies[name];
+// Instantiate a fixture at a room site by renaming its sockets. The leaves
+// and links are always those of the fixture inspected in isolation.
+export function instance(name,id=assemblies[name].id) {
+  const board=assemblies[name];
+  if(id===board.id)return board;
+  const rename=s=>id+s.slice(board.id.length);
+  return {
+    id,
+    children:board.children.map(child=>({...child,id:rename(child.id)})),
+    entries:Object.fromEntries(Object.entries(board.entries).map(([k,v])=>[k,rename(v)])),
+    edges:board.edges.map(({from,to})=>({from:rename(from),to:rename(to)})),
+    exits:Object.fromEntries(Object.entries(board.exits).map(([k,v])=>[rename(k),v])),
+  };
+}
+
+// Resolve one device through its actual children. The first-exit ledger
+// contracts these internal passes into a single active room contact.
+export function devicePaths(board, cut = null) {
   const wires = new Map(board.edges.filter(e=>e.from!==cut).map(e=>[e.from,e.to]));
   const kinds = new Map(board.children.map(c=>[c.id,c.kind]));
+  const mouths = new Map([...Object.values(board.entries), ...wires.values()].map(s=>{
+    const [id,input]=s.split('.');
+    return [s,{id,input,kind:kinds.get(id)}];
+  }));
+  function visit(port, first, second, site, observe) {
+    const {kind,input,id}=mouths.get(port);
+    const out=deviceOutlet(kind,input,first,second);
+    const from=out && id+'.'+out;
+    const to=wires.get(from)??null,exit=board.exits[from]??null;
+    if(observe)observe({site,id,kind,enter:port,from,to,exit,balls:second?[first,second]:[first]});
+    return out ? to??exit??false : null;
+  }
+  function pass(inlet,first,second,site,observe) {
+    let at=board.entries[inlet];
+    for(let i=0;i<board.children.length;i++) {
+      const next=visit(at,first,second,site,observe);
+      if(next===false)throw Error('Disconnected device after '+at);
+      if(next===null || !mouths.has(next))return next;
+      at=next;
+    }
+    throw Error('Device cycle '+board.id);
+  }
+  return {visit,pass};
+}
+
+export function createSemantics(name, cut = null) {
+  const board = assemblies[name], {visit}=devicePaths(board,cut);
   const history = [];
   let port = null, waiting = null, balls = [], status = 'ready', tick = 0;
   function drop(material, inlet='in') {
@@ -52,25 +95,13 @@ export function createSemantics(name, cut = null) {
   }
   function step() {
     if (!port) return;
-    const [id, input] = port.split('.');
-    let out;
-    switch (kinds.get(id)) {
-      case 'M-03': out=merge(input); break;
-      case 'M-18': out=barrel(...balls); break;
-      case 'M-56': out=sort(balls[0]); break;
-      case 'T-08': case 'T-17': case 'B-01':
-        if (input!=='in') throw Error('Unknown track port');
-        out='out'; break;
-      default: throw Error('Missing leaf '+id);
-    }
-    const from = out && id+'.'+out;
-    const exit = board.exits[from] ?? null;
-    const to = wires.get(from) ?? null;
-    status = !out ? 'waiting' : exit ? 'pass' : to ? 'running' : 'fail';
-    waiting = out ? null : balls[0];
-    history.push({tick:++tick, enter:port, balls:[...balls], from, to, exit, status});
-    port = to;
-    if (exit) balls=[];
+    visit(port,balls[0],balls[1],null,({from,to,exit})=>{
+      status = !from ? 'waiting' : exit ? 'pass' : to ? 'running' : 'fail';
+      waiting = from ? null : balls[0];
+      history.push({tick:++tick, enter:port, balls:[...balls], from, to, exit, status});
+      port = to;
+      if (exit) balls=[];
+    });
   }
   return {drop, step, history, get tick(){return tick}, get status(){return status},
     get waiting(){return waiting}, get active(){return port?.split('.')[0] ?? (waiting ? board.id+'/tray' : null)},

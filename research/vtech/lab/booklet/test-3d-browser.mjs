@@ -16,6 +16,7 @@ try {
     );
     await p.waitForFunction(() => window.__booklet);
     await p.locator('[data-layer=native]').click();
+    await p.locator('#inspect-room').click();
     const data = () =>
       p.evaluate(() => ({
         mode: document.querySelector('#net').dataset.view,

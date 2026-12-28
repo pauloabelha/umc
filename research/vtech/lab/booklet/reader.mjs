@@ -1,3 +1,5 @@
+import {bindContract} from './component-page.mjs';
+import {roomBench} from './room-bench.mjs';
 import {decjzInventory} from './decjz-contract.mjs';
 import {sharedRoomInventory} from './shared-room-contract.mjs';
 import {createMechanismView} from './mechanisms/view.mjs';
@@ -10,6 +12,7 @@ import {upperTraces, decodedState} from './reader-model.mjs';
 const $ = (id) => document.getElementById(id);
 const sequence = [
   'direct-bit',
+  'simple-loop',
   'direct-loop',
   'direct-counter',
   'direct-inc',
@@ -75,7 +78,7 @@ const text = (id, value) => {
 };
 const tab = (id) => document.querySelector('[data-id="' + id + '"]');
 function navigate(id) {
-  if (mechanismText[id]) showMechanism(id);
+  if (mechanismText[id] || id === 'simple-loop') openPage(id);
   else tab(id)?.click();
 }
 function updateNavigation() {
@@ -84,46 +87,58 @@ function updateNavigation() {
   $('next-lesson').disabled = i === sequence.length - 1;
 }
 function selectChapter(run, chapter = window.__booklet.chapter) {
-  if (current !== chapter.id) {
-    mode =
-      ['bit', 'loop', 'counter', 'inc', 'dec'].includes(chapter.direct) &&
-      chapter.id !== 'direct-problem'
+  openPage(chapter.id, run);
+}
+function openPage(id, run = null) {
+  stopAll();
+  const device = !!mechanismText[id],
+    simple = id === 'simple-loop',
+    chapter = run?.lesson;
+  if (current !== id)
+    mode = device
+      ? 'native'
+      : simple ||
+          (['bit', 'loop', 'counter', 'inc', 'dec'].includes(chapter?.direct) && id !== 'direct-problem')
         ? 'physics'
         : 'umc';
-  }
   clearPhysicsView();
   clearStockView();
-  current = chapter.id;
-  component = null;
+  current = id;
+  component = run ? null : id;
   show3d = false;
-  $('chapter-picker').value = current;
-  $('reading').hidden = false;
-  $('circuit-window').hidden = false;
-  $('mechanism').hidden = true;
-  document.querySelectorAll('[data-mechanism]').forEach((b) => b.setAttribute('aria-pressed', 'false'));
-  const [k, title, idea, predict, failure] = content[current];
+  $('chapter-picker').value = id;
+  $('mechanism').hidden = !device;
+  $('load-loop').hidden = !simple;
+  document.querySelector('.input-panel').hidden = !run;
+  for (const b of document.querySelectorAll('[data-mechanism],[data-id]'))
+    b.setAttribute('aria-pressed', String((b.dataset.mechanism ?? b.dataset.id) === id));
+  if (!run) history.replaceState(null, '', (device ? '?mechanism=' : '?lesson=') + id);
+  const [k, title, idea, predict, failure] = mechanismText[id] ?? content[id];
   text('chapter-kicker', k);
   text('chapter-title', title);
   text(
     'chapter-idea',
-    current === 'direct-bit'
+    id === 'direct-bit'
       ? 'One M-08 rocker stores a bit. Each marble flips it.'
       : idea.split(/(?<=\. )/)[0],
   );
   text('full-explanation', idea);
-  text('chapter-predict', current === 'direct-bit' ? 'Choose 0 or 1. Drop a marble.' : predict);
+  text('chapter-predict', id === 'direct-bit' ? 'Choose 0 or 1. Drop a marble.' : predict);
   text('chapter-failure', failure);
-  traces = upperTraces(run);
+  traces = run ? upperTraces(run) : {};
   cursor = 0;
-  snapshot = {run, bits: run.n.initial, cursor: run.n.entry, cross: null};
-  references(current, run);
-  renderInputEditor($('input-editor'), chapter, run.input, chooseInput);
-  document.querySelector('[data-layer=source]').hidden = !traces.source;
-  document.querySelector('[data-layer=isa]').hidden = !traces.isa;
-  if ((mode === 'source' && !traces.source) || (mode === 'isa' && !traces.isa)) mode = 'native';
+  snapshot = run ? {run, bits: run.n.initial, cursor: run.n.entry, cross: null} : null;
+  references(id, run);
+  bindContract(id, run, navigate);
+  if (run) renderInputEditor($('input-editor'), chapter, run.input, chooseInput);
+  if (device) physicsView = createMechanismView(id);
+  for (const key of ['source', 'isa', 'umc'])
+    document.querySelector('[data-layer=' + key + ']').hidden = key === 'umc' ? !run : !traces[key];
+  if ((mode === 'source' || mode === 'isa') && !traces[mode]) mode = 'native';
   setLayer(mode);
   updateNavigation();
 }
+$('load-material').onchange = () => openPage('simple-loop');
 function chooseInput(index) {
   if (index < 0 || index === +$('input').value) return;
   $('input').value = String(index);
@@ -135,27 +150,52 @@ $('direct-diagram').addEventListener('edit-diagram-input', (e) => {
   chooseInput(editInput(chapter, input, 0, input[0] ^ (1 << e.detail)));
 });
 
-function setLayer(next) {
+function setLayer(next, inspect = false) {
   stopAll();
   mode = next;
   document.body.dataset.executionLayer = mode;
   if (mode !== 'physics') physicsView?.pause?.();
-  const hasReturn = ['direct-loop', 'direct-counter'].includes(current) && mode === 'native';
+  const powered = current === 'direct-shared' && mode === 'native' && !inspect;
+  $('inspect-room').hidden = !powered;
+  const hasReturn =
+    powered || (['simple-loop', 'direct-loop', 'direct-counter'].includes(current) && mode === 'native');
   if (!hasReturn) transport?.pause();
   $('transport').hidden = !hasReturn;
   if (hasReturn && !transport)
-    transport = bench(
-      $('transport'),
-      window.__booklet.chapter.direct,
-      window.__booklet.run.input[0],
-      'semantic',
-    );
+    transport = powered
+      ? roomBench($('transport'), window.__booklet.run.input[0], true)
+      : bench(
+          $('transport'),
+          current === 'simple-loop' ? 'simple-loop' : window.__booklet.chapter.direct,
+          current === 'simple-loop' ? $('load-material').value : window.__booklet.run.input[0],
+          'semantic',
+        );
   for (const b of $('layer-switch').querySelectorAll('button'))
     b.setAttribute('aria-pressed', String(b.dataset.layer === mode));
   const upper = mode === 'source' || mode === 'isa';
   $('upper-window').hidden = !upper;
   $('lower-window').hidden = upper || mode === 'physics' || hasReturn;
   $('physics-note').hidden = mode !== 'physics';
+  if (component) {
+    document.body.dataset.m08 = 'false';
+    document.body.dataset.simpleBit = 'false';
+    $('lower-window').hidden = true;
+    const simple = component === 'simple-loop',
+      physical = mode === 'physics';
+    $('physics-note').hidden = !simple || !physical;
+    if (simple) {
+      if (physical && !physicsView)
+        physicsView = bench($('physical-scope'), 'simple-loop', $('load-material').value);
+    } else physicsView.show(physical);
+    text('mode-badge', physical ? 'Candidate physics' : 'Leaf transitions');
+    text(
+      'layer-note',
+      physical
+        ? 'Gravity, contacts and moving mechanisms. Stock dimensions remain unverified.'
+        : 'A step executes a local component transition.',
+    );
+    return;
+  }
   const ordinary = window.__booklet.run.net.kind === 'ordinary-rockers';
   $('room-section').hidden = mode !== 'native' || ordinary;
   syncDiagram();
@@ -175,11 +215,13 @@ function setLayer(next) {
       : mode === 'physics'
         ? ordinary
           ? current === 'direct-loop'
-            ? 'Loop · candidate physics'
+            ? 'One-Bit Loop · candidate physics'
             : current === 'direct-counter'
               ? 'Counter · candidate physics'
               : 'M-08 · physics model'
-          : 'Assembly open'
+          : current === 'direct-shared'
+            ? 'Candidate physics'
+            : 'Assembly open'
         : hasReturn
           ? 'Port by port'
           : upper
@@ -199,11 +241,13 @@ function setLayer(next) {
         'The source interpreter executes MarbleC independently. Its final encoded state is checked against the Marbly execution.',
       isa: 'The Marbly ISA interpreter executes the actual compiled instruction listing. The lower traversal compares every completed instruction boundary.',
       umc: 'One click advances one actual UMC crossing. The independent native model is checked at every crossing; no physics is invoked.',
-      native: hasReturn
-        ? 'Follow one B marble through the rocker, the powered lifts and the return tracks. Time is measured in discrete steps.'
-        : ordinary
-          ? 'One rocker per bit. One inlet, two exits. No helper or shared-switch protocol. Each marker is a discrete contact.'
-          : 'Shared-switch contacts and pending helper state. The UMC crossing is independently checked.',
+      native: powered
+        ? 'Blind uses the powered returns. Branch goes straight to D. Both retain the same B.'
+        : hasReturn
+          ? 'Follow one B marble through the rocker, the powered lifts and the return tracks. Time is measured in discrete steps.'
+          : ordinary
+            ? 'One rocker per bit. One inlet, two exits. No helper or shared-switch protocol. Each marker is a discrete contact.'
+            : 'Shared-switch contacts and pending helper state. The UMC crossing is independently checked.',
       physics:
         current === 'direct-counter'
           ? 'One marble climbs three lifts on the short branch or five after a carry. The high rocker and the returns share one gravity simulation.'
@@ -213,7 +257,9 @@ function setLayer(next) {
               ? 'Rapier rigid-body model, unmeasured M-08 geometry. Gravity and collisions determine each outlet and retained hinge pose.'
               : ['direct-inc', 'direct-dec'].includes(window.__booklet.chapter.id) && ordinary
                 ? 'Two M-08 rockers, one marble, one world. The carry or borrow handoff is physical; the geometry is a candidate, not measured stock.'
-                : 'This board has no qualified continuous physical backend.',
+                : current === 'direct-shared'
+                  ? 'A physical B waits in the barrel. Each request sends one C. Tracks, friction and fields are experimental.'
+                  : 'This board has no qualified continuous physical backend.',
     }[mode],
   );
   if (upper) {
@@ -238,8 +284,10 @@ function renderPhysicsScope() {
   ) {
     const isDecjz = chapter.id === 'direct-decjz',
       i = isDecjz ? decjzInventory : sharedRoomInventory;
-    p.textContent = 'No connected physics assembly yet. The fixed semantic circuit needs these parts:';
-    root.append(p);
+    if (isDecjz) {
+      p.textContent = 'No connected physics assembly yet. The fixed semantic circuit needs these parts.';
+      root.append(p);
+    } else physicsView = roomBench(root, window.__booklet.run.input[0]);
     const parts = document.createElement('div');
     parts.className = 'shared-physical-parts';
     for (const [label, id] of [
@@ -268,7 +316,7 @@ function renderPhysicsScope() {
       ' Stock port fit, repeated discharge and magnetic handoff remain open.';
     const b = document.createElement('button');
     b.textContent = 'Inspect fixed wiring';
-    b.onclick = () => setLayer('native');
+    b.onclick = () => setLayer('native', true);
     if (isDecjz) {
       const shared = document.createElement('button');
       shared.textContent = 'Inspect one shared bit';
@@ -302,6 +350,7 @@ function syncDiagram() {
   if (small && !show3d && !stock && mode === 'umc')
     drawDirectDiagram($('direct-diagram'), snapshot.run, snapshot.bits, snapshot.cursor, snapshot.cross);
 }
+$('inspect-room').onclick = () => setLayer('native', true);
 $('show-schematic').onclick = () => {
   show3d = !show3d;
   syncDiagram();
@@ -397,48 +446,25 @@ $('upper-run').onclick = () => {
 };
 $('prev-lesson').onclick = () => navigate(sequence[sequence.indexOf(current) - 1]);
 $('next-lesson').onclick = () => navigate(sequence[sequence.indexOf(current) + 1]);
+const simpleTab = document.createElement('button');
+simpleTab.dataset.id = 'simple-loop';
+simpleTab.textContent = 'Loop';
+simpleTab.onclick = () => navigate('simple-loop');
+$('direct-tabs').append(simpleTab);
+tab('direct-bit').textContent = 'Bit';
+tab('direct-loop').textContent = 'One-Bit Loop';
 for (const b of document.querySelectorAll('[data-mechanism]'))
-  b.onclick = () => showMechanism(b.dataset.mechanism);
-for (const id of sequence.slice(0, 13)) {
+  b.onclick = () => navigate(b.dataset.mechanism);
+for (const id of sequence.slice(0, 14)) {
   const node = tab(id) ?? document.querySelector('[data-mechanism="' + id + '"]');
   if (node) $('direct-tabs').append(node);
 }
 document.querySelector('.mechanism-nav').hidden = true;
-function showMechanism(id) {
-  stopAll();
-  clearPhysicsView();
-  clearStockView();
-  current = id;
-  component = id;
-  $('chapter-picker').value = id;
-  $('reading').hidden = true;
-  $('circuit-window').hidden = true;
-  $('mechanism').hidden = false;
-  for (const b of document.querySelectorAll('[data-id]')) b.setAttribute('aria-pressed', 'false');
-  for (const b of document.querySelectorAll('[data-mechanism]'))
-    b.setAttribute('aria-pressed', String(b.dataset.mechanism === id));
-  history.replaceState(null, '', '?mechanism=' + id);
-  const [k, title, idea] = mechanismText[id];
-  text('mechanism-kicker', k);
-  text('mechanism-title', title);
-  text('mechanism-idea', idea);
-  text(
-    'chapter-failure',
-    id === 'merge'
-      ? 'The outgoing port no longer identifies the incoming branch.'
-      : id === 'barrel'
-        ? 'Without the rendezvous, one marble can proceed before the other arrives.'
-        : 'Without a reliable type distinction, separate control and data paths cannot be justified.',
-  );
-  text('full-explanation', idea);
-  references(id);
-  physicsView = createMechanismView(id);
-  updateNavigation();
-}
 const labels = {
   'direct-problem': 'Why DECJZ needs a repair',
-  'direct-bit': 'One-bit counter',
-  'direct-loop': 'Loop',
+  'direct-bit': 'Bit',
+  'simple-loop': 'Loop',
+  'direct-loop': 'One-Bit Loop',
   'direct-counter': 'Two-bit counter',
   'direct-inc': 'INC',
   'direct-dec': 'DEC',
@@ -470,4 +496,4 @@ window.addEventListener('booklet-admitted', () => {
 });
 selectChapter(window.__booklet.run);
 const requested = window.__booklet.initialMechanism;
-if (mechanismText[requested]) showMechanism(requested);
+if (mechanismText[requested] || requested === 'simple-loop') navigate(requested);

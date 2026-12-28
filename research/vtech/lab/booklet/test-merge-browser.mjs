@@ -32,7 +32,7 @@ try {
     }
     if (width === 390) await p.screenshot({path: '/tmp/merge-mobile.png', fullPage: true});
     assert.deepEqual(errors, []);
-    await p.getByRole('button', {name: 'Return to semantics'}).click();
+    await p.locator('[data-layer=native]').click();
     assert(await p.locator('#mechanism-diagram').isVisible());
     await p.close();
     console.log(width, 'PASS alternating physical entry, common outlet, no reset');

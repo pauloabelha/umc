@@ -67,24 +67,6 @@
           <p id="chapter-idea" class="lead"></p>
           <p id="chapter-predict" class="exercise"></p>
         </div>
-        <section id="mechanism" hidden>
-          <p id="mechanism-kicker" class="eyebrow"></p>
-          <h1 id="mechanism-title"></h1>
-          <p id="mechanism-idea" class="lead"></p>
-          <div class="window">
-            <div class="window-top">
-              <span class="window-dot"></span>
-              <span>COMPONENT WINDOW</span>
-              <span class="badge">Conditional model</span>
-            </div>
-            <div class="mechanism-body">
-              <div id="mechanism-diagram"></div>
-              <div class="viewbar" id="mechanism-controls"></div>
-              <p id="mechanism-result" role="status"></p>
-              <div id="physical-window" hidden><div id="mechanism-physical-view" hidden></div></div>
-            </div>
-          </div>
-        </section>
         <section id="circuit-window" class="window">
           <div class="window-top">
             <span class="window-dot"></span>
@@ -101,6 +83,7 @@
                   <select id="input"></select>
                 </label>
               </div>
+              <label id="load-loop" hidden>Marble <select id="load-material"><option value="B">B · normal</option><option value="C">C · control</option></select></label>
               <a id="chapter" target="_blank" rel="noopener">Read this chapter ↗</a>
               <a id="source-link" target="_blank" rel="noopener">Circuit source ↗</a>
             </div>
@@ -116,6 +99,10 @@
               <p id="layer-note" class="caption"></p>
               <div id="source-links"><a href="https://github.com/pauloabelha/umc">Repository ↗</a></div>
             </details>
+            <section id="mechanism" hidden>
+              <div id="mechanism-diagram"></div>
+              <div id="physical-window" hidden><div id="mechanism-physical-view"></div></div>
+            </section>
             <section id="upper-window" hidden>
               <div class="bar">
                 <button id="upper-play">Play</button>
@@ -147,6 +134,7 @@
             </section>
             <section id="physics-note" hidden><div id="physical-scope"></div></section>
             <section id="transport" hidden></section>
+            <button id="inspect-room" hidden>Inspect fixed wiring</button>
             <section id="lower-window">
               <div class="bar controlbar">
                 <button id="run">Run</button>
@@ -277,6 +265,10 @@
           </div>
         </section>
         <div id="lesson-close">
+          <details id="component-book">
+            <summary>Component · ports, state and wiring</summary>
+            <div id="component-contract"></div>
+          </details>
           <nav id="references" aria-label="Lesson sources"></nav>
           <details class="explain">
             <summary>Explanation</summary>

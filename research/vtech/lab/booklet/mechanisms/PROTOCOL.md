@@ -1,6 +1,6 @@
 # Three isolated handoffs
 
-Freeze the existing lesson geometry and release conditions before replay.
+Freeze each lesson before replay, including the [broad M-18 outlet](../m18/PROTOCOL.md).
 Do not search for a new parameter point. The earlier grids and subsequent
 failures in [the laboratory record](../receipts/README.md) still apply.
 A successful replay cannot overturn an earlier failure outside its sample.

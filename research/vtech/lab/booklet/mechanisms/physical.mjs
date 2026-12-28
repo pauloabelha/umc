@@ -2,7 +2,7 @@
 // Units in the view are 40 mm cells. Solver inputs stay in their native units.
 import {assemblies, materials, checkInput} from './assembly.mjs';
 import {createMerge} from '../merge/dynamics.mjs';
-import {createM18,trayProfile} from '../m18/dynamics.mjs';
+import {createM18, trayProfile, broadMouthSettings, barrelGeometry, inTray} from '../m18/dynamics.mjs';
 import {createLab, initPhysics} from '../../m56/physics.mjs';
 import {PITCH,RADIUS,colors} from '../../m56/catalog.mjs';
 import {observedPort} from '../../m56/trial-receipt.mjs';
@@ -10,16 +10,11 @@ import settings from '../../m56/basin-protocol.json' with {type:'json'};
 
 const inCells = xyz => xyz.map(n=>n/PITCH);
 const position = body => inCells(Object.values(body.translation()));
-const barrelSettings = {balance:2.5,balanceY:-.35,tilt:1.45,lip:.25,friction:.1,receiver:true,receiverY:-2.1};
 const side = inlet => inlet==='left' ? -1 : 1;
 
 async function makeMerge(cut) {
   const sim = await createMerge({boundaryOnly:true,omitRail:cut ? side(cut.from.split('/')[1].split('.')[0]) : null});
-  const geometry = sim.shapes.map(s => ({
-    id:'merge0/'+(s.owner==='M-03'?'bowl':s.owner.split(' ')[0]),color:s.color,
-    position:inCells(s.position),rotation:s.rotation,size:s.shape.size && inCells(s.shape.size),
-    vertices:s.shape.vertices && inCells(s.shape.vertices),indices:s.shape.indices
-  }));
+  const {geometry}=sim;
   let active;
   return {
     geometry, radius:.25,
@@ -37,14 +32,11 @@ async function makeMerge(cut) {
 }
 
 async function makeBarrel(cut) {
-  const sim = await createM18({...barrelSettings,omitReceiver:!!cut});
-  const geometry = sim.geometry.map(s => ({
-    id:s.moving?'B/tray':'B/receiver',moving:s.moving,color:s.moving?'#81b44e':'#3479bd',
-    position:s.center,roll:s.angle,size:s.half.map(n=>2*n)
-  }));
+  const sim = await createM18({...broadMouthSettings,omitReceiver:!!cut});
+  const geometry = barrelGeometry(sim);
   let first=0, count=0;
   return {
-    geometry,radius:.25,display:{'B/tray':trayProfile(sim.p)},
+    geometry,radius:sim.p.marbleRadius,inlet:sim.port.in,display:{'B/tray':trayProfile(sim.p)},
     drop(m){if (!count) first=sim.balls.length; count++; sim.drop(materials[m])},
     step(elapsed) {
       sim.step();
@@ -54,15 +46,14 @@ async function makeBarrel(cut) {
       const settled = Math.abs(angle)<.05 && Math.abs(angularVelocity)<.15;
       const state = {balls,angle,angularVelocity,settled};
       if (count===1) {
-        const [x,y,z] = balls[0].position;
-        const held = !balls[0].exit && x>=-.99 && x<=1.25 && Math.abs(z)<=.59 && y>=-.14 && y<=.8;
+        const held = !balls[0].exit && inTray(balls[0].position);
         return {...state,status:held && settled ? 'waiting' : 'fail',held};
       }
       const pass = settled && balls.every(b=>b.exit?.correct);
       if (pass) {sim.clearExited(); count=0}
       return {...state,status:pass?'pass':'fail',exit:pass?'out':null};
     },
-    snapshot(){return {pose:sim.trayPose,balls:sim.balls.slice(first).filter(b=>b.position)
+    snapshot(){return {pose:sim.trayPose,balls:sim.balls.slice(first).filter(b=>b.position&&!b.exit?.correct)
       .map(b=>({material:b.type==='metal'?'C':'B',position:b.position}))}},
     dispose:()=>sim.dispose()
   };
@@ -125,7 +116,7 @@ export async function createPhysical(name, {cut=null,fieldOff=false}={}) {
   const history=[];
   let status='ready',tick=0,started=0,waiting=null,material,inlet;
   return {
-    geometry:rig.geometry,display:rig.display,radius:rig.radius,history,snapshot:rig.snapshot,dispose:rig.dispose,
+    geometry:rig.geometry,display:rig.display,inlet:rig.inlet,radius:rig.radius,history,snapshot:rig.snapshot,dispose:rig.dispose,
     get tick(){return tick},get status(){return status},get waiting(){return waiting},
     drop(m,i='in') {
       if (status==='running'||status==='fail') throw Error('Not ready');

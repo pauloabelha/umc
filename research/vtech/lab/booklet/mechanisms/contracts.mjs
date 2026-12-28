@@ -19,3 +19,16 @@ export function barrel(first, second = null) {
   if ((second !== 'B' && second !== 'C') || first === second) throw Error('Expected a mixed pair');
   return 'out';
 }
+
+// One local rule for the isolated device, the recursive stepper and
+// the certified first-exit scheduler. A null outlet retains the visitor.
+export function deviceOutlet(kind,input,first,second=null) {
+  if(kind==='M-03')return merge(input);
+  if(input!=='in')throw Error('Unknown inlet '+input);
+  switch(kind) {
+    case 'M-18':return barrel(first,second);
+    case 'M-56':return sort(first);
+    case 'T-08':case 'T-17':case 'B-01':return 'out';
+    default:throw Error('Missing leaf '+kind);
+  }
+}

@@ -1,3 +1,4 @@
+import {circuitContract} from './circuit-contract.js';
 import {placeCell, placeFace, requireFaceMating, validateFixtureScale} from './lattice-layout.js';
 import {Composition} from './composition.js';
 import {add, yawVector, yawRotation, multiply, scaleShape} from './geometry/transforms.js';
@@ -29,7 +30,7 @@ export class Circuit {
     this.connections = Object.freeze(connections.map(({from, to}) => Object.freeze({
       from: Object.freeze({...from}), to: Object.freeze({...to}),
     })));
-    const outputs = new Set();
+    const outputs = new Set(), inputs = new Set();
     for (const {from, to} of this.connections) {
       const a = this.port(from.component, from.port), b = this.port(to.component, to.port);
       if (a.direction !== 'output' || b.direction !== 'input') throw new Error('Connect an output to an input');
@@ -37,6 +38,9 @@ export class Circuit {
       const key = `${from.component}/${from.port}`;
       if (outputs.has(key)) throw new Error('An output cannot duplicate a marble');
       outputs.add(key);
+      const input = to.component+'/'+to.port;
+      if (inputs.has(input)) throw new Error('Multiple wires at one input require a merge');
+      inputs.add(input);
       this.#routes.set(key,to);
       if (a.position.some((v, i) => Math.abs(v - b.position[i]) > 1e-9 * scale) ||
           a.normal.some((v, i) => Math.abs(v + b.normal[i]) > 1e-9) ||
@@ -74,6 +78,11 @@ export class Circuit {
       this.#cellRoutes.set(key,Object.freeze({id:routeId,total:route.total,steps:Object.freeze(steps)}));
     }
     return this.#cellRoutes.get(key);
+  }
+
+  // Executable recursive port contract over these same placed instances.
+  contract(options) {
+    return circuitContract(this, options);
   }
 
   // Introspection only: the runner never builds geometry or walks this tree.

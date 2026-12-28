@@ -796,3 +796,24 @@ body[data-simple-bit=true] .controlbar label:last-child {display:none}
 #lower-window,#physics-note,#transport,#upper-window {order:3}
 .m08-stage {height:clamp(285px,43vh,460px)}
 @media(max-width:600px){.m08-stage {height:278px}.book {padding-top:12px}.chapter-picker {margin-bottom:12px}.library {flex-wrap:nowrap;white-space:nowrap}}
+#layer-switch:has([data-layer=umc][hidden]) {grid-template-columns:repeat(2,1fr)}
+#mechanism {order:3;}
+.powered-room .bit-stage {position:relative}
+.powered-room {margin-bottom:1rem}
+#component-book {margin:1.2rem 0 .6rem}
+#component-contract {font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+#component-contract dl {display:grid;grid-template-columns:minmax(5.6rem,18%) minmax(0,1fr);gap:.35rem}
+#component-contract dd {margin:0}
+#component-contract dt {font-weight:600;color:var(--muted)}
+#component-contract button {padding:6px 9px;font-size:13px}
+#component-contract .bar {margin:12px 0}
+#component-contract .scroll {overflow:auto;max-height:22rem}
+#component-contract table {border-collapse:collapse;width:100%;font:13px/1.45 ui-monospace,monospace}
+#component-contract td,#component-contract th {border-bottom:1px solid var(--line);text-align:left;padding:6px 5px;white-space:nowrap}
+#component-contract .links {display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#component-contract .caption {margin:8px 0;}
+
+#inspect-room {order:3;align-self:flex-start}
+.support-plan {display:grid;grid-template-columns:repeat(4,24px);width:max-content;margin:18px auto;border-bottom:2px solid var(--ink)}
+.support-plan i {margin:1px;border-radius:3px}
+.support-plan span {display:grid;place-items:center;border:1px dashed var(--muted);font:13px ui-monospace,monospace}

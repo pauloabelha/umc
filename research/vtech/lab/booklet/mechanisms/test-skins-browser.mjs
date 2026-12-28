@@ -36,7 +36,7 @@ try {
       let identity;
       for (const selector of ['#mechanism-diagram', '#mechanism-physical-view']) {
         if (selector === '#mechanism-physical-view')
-          await p.locator('#mechanism-controls button').last().click();
+          await p.locator('[data-layer=physics]').click();
         const host = p.locator(selector);
         const click = (label) => host.getByRole('button', {name: label, exact: true}).click();
         const wait = (result) =>

@@ -16,6 +16,10 @@ export function placeFace(face, turns) {
   return face;
 }
 
+export function adjacentCell({cell,face}) {
+  return cell.map((v,i)=>v+dirs[face][i]);
+}
+
 export function requireFaceMating(output,input) {
   const normal=dirs[output.face], other=dirs[input.face];
   if (!normal.every((delta,i)=>delta===-other[i] && output.cell[i]+delta===input.cell[i]))

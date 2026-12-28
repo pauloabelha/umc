@@ -4,9 +4,11 @@ Follow a marble from one rocker to a programmable computer.
 
 **[Read the booklet · PDF](research/vtech/papers/umc-course/Universal-Marble-Computer-Fixed-Wiring.pdf)**　·　**[Open the virtual booklet](https://umc-rust.vercel.app/)**　·　**[Papers](papers/README.md)**
 
-The 57-page *Fixed Wiring Edition* and the interactive lessons share a [chapter map](research/vtech/lab/booklet/chapters.json). Start with [Bit](https://umc-rust.vercel.app/research/vtech/lab/booklet/index.html?lesson=direct-bit) or [Loop](https://umc-rust.vercel.app/research/vtech/lab/booklet/index.html?lesson=direct-loop). Change the starting bit, follow a marble, then try a broken return.
+The 57-page *Fixed Wiring Edition* and the interactive lessons share a [chapter map](research/vtech/lab/booklet/chapters.json). Start with [Bit](https://umc-rust.vercel.app/research/vtech/lab/booklet/index.html?lesson=direct-bit), then compare the nine-part closed Loop with [One-Bit Loop](https://umc-rust.vercel.app/research/vtech/lab/booklet/index.html?lesson=direct-loop). Change the starting bit, follow a marble, then try a broken return.
 
 The program chapters follow **MarbleC → Marbly → UMC → VTech semantics → VTech physics**. Direct circuits start at their UMC wiring. Each physics view identifies its tested extent and any missing parts.
+
+Each lesson has a **Component** section. Open it to inspect the [recursive component library](research/vtech/lab/booklet/library/README.md), trace a named connection or run a transition table. The Bit lesson includes a construction plan with a colored unit cube for each level under each mounting point.
 
 ## Papers
 
@@ -24,6 +26,6 @@ Lean proves universality for the ideal machine with extensible memory. The virtu
 
 ## Run locally
 
-Use Node 24. Run `npm ci`, `npm test`, `npm run build` and `npm run preview`. Open [localhost:4173](http://localhost:4173/). With the preview running, use `UMC_URL=http://127.0.0.1:4173 npm run test:browser` to check the public lab and all 25 lessons in Chromium.
+Use Node 24. Run `npm ci`, `npm test`, `npm run build` and `npm run preview`. Open [localhost:4173](http://localhost:4173/). With the preview running, use `UMC_URL=http://127.0.0.1:4173 npm run test:browser` to check the public lab and all 26 lessons in Chromium.
 
 [Research archive](docs/RESEARCH-INDEX.md) · [Earlier experiments and simulator guide](https://github.com/pauloabelha/umc/blob/ddd8cb68195b850ca7cec14582a9f17c5da62732/README.md)

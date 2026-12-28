@@ -1,0 +1,184 @@
+Recursive booklet • built site • Node 24.24.0 • Chromium 158.0.8127.0
+390 and 1440 CSS pixels, SwiftShader. Browser timing can vary.
+Outputs from separate runs during development, grouped by script.
+The first serial run encountered the older speed selector on a stale build.
+The shared room result below is from a separate run on the rebuilt site.
+The chapter walkthrough also runs the two-lap and broken-return checks.
+
+npm run test:browser
+[
+  'shared browser, recursive hierarchy, complete semantic ramp lap',
+  'both physical-topology branches, retained semantic memory and reset',
+  'four retained route-only counter laps and trace export',
+  'URL settings',
+  'CPU loop in browser, live lap readout, pause',
+  'GPU failure remains visible without fallback',
+  'mobile follow and explicit withdrawal of both unsupported demos'
+]
+390 direct-bit PASS
+390 simple-loop PASS
+390 direct-loop PASS
+390 direct-counter PASS
+390 direct-inc PASS
+390 direct-dec PASS
+390 direct-problem PASS
+390 merge PASS
+390 barrel PASS
+390 magnetic PASS
+390 direct-shared PASS
+390 direct-decjz PASS
+390 direct-bidirectional PASS
+390 direct-fixed-counter PASS
+390 bit PASS
+390 loop PASS
+390 not PASS
+390 and PASS
+390 or PASS
+390 nand PASS
+390 if PASS
+390 adder PASS
+390 jump PASS
+390 inc PASS
+390 dec PASS
+390 decjz PASS
+1440 direct-bit PASS
+1440 simple-loop PASS
+1440 direct-loop PASS
+1440 direct-counter PASS
+1440 direct-inc PASS
+1440 direct-dec PASS
+1440 direct-problem PASS
+1440 merge PASS
+1440 barrel PASS
+1440 magnetic PASS
+1440 direct-shared PASS
+1440 direct-decjz PASS
+1440 direct-bidirectional PASS
+1440 direct-fixed-counter PASS
+1440 bit PASS
+1440 loop PASS
+1440 not PASS
+1440 and PASS
+1440 or PASS
+1440 nand PASS
+1440 if PASS
+1440 adder PASS
+1440 jump PASS
+1440 inc PASS
+1440 dec PASS
+1440 decjz PASS
+
+npm run test:booklet:browser (combined script outputs)
+test-browser.mjs
+390 not 0 PASS · independent UMC and VTech-Net agree 1580 1 a = 0 · b = 0 · y = 1
+390 not 1 PASS · independent UMC and VTech-Net agree 780 0 a = 1 · b = 0 · y = 0
+390 direct-shared 0 PASS · independent UMC and VTech-Net agree · 12 boundaries observed 82 0 Retained pose word: 0
+390 direct-decjz 0 PASS · independent UMC and VTech-Net agree · ZERO 24 0 Retained pose word: 00
+390 direct-counter 3 PASS · independent UMC and VTech-Net agree · 12 boundaries observed 18 3 Retained pose word: 11
+390 adder 11 PASS · independent UMC and VTech-Net agree 20764 5 a = 5 · b = 0
+1440 not 0 PASS · independent UMC and VTech-Net agree 1580 1 a = 0 · b = 0 · y = 1
+1440 not 1 PASS · independent UMC and VTech-Net agree 780 0 a = 1 · b = 0 · y = 0
+1440 direct-shared 0 PASS · independent UMC and VTech-Net agree · 12 boundaries observed 82 0 Retained pose word: 0
+1440 direct-decjz 0 PASS · independent UMC and VTech-Net agree · ZERO 24 0 Retained pose word: 00
+1440 direct-counter 3 PASS · independent UMC and VTech-Net agree · 12 boundaries observed 18 3 Retained pose word: 11
+1440 adder 11 PASS · independent UMC and VTech-Net agree 20764 5 a = 5 · b = 0
+test-3d-browser.mjs
+390 PASS orbit, top, follow, contact, voxel identity, room zoom, NOT 944 2832
+1440 PASS orbit, top, follow, contact, voxel identity, room zoom, NOT 944 2832
+test-chapters-browser.mjs runs in the public check above.
+test-decjz-browser.mjs
+390 PASS five repeated DECJZ passages and source-bound physics gate
+1440 PASS five repeated DECJZ passages and source-bound physics gate
+test-fixed-wiring-browser.mjs
+390 PASS six-switch model, exact chapter links, all four story inputs
+1440 PASS six-switch model, exact chapter links, all four story inputs
+test-m08-physics-browser.mjs
+390 PASS repeated actual physics and semantic drops
+1440 PASS repeated actual physics and semantic drops
+test-m18-browser.mjs
+BARREL · mobile · two mixed pairs in both orders, no reset
+test-merge-browser.mjs
+390 PASS alternating physical entry, common outlet, no reset
+1440 PASS alternating physical entry, common outlet, no reset
+test-return-browser.mjs
+390 loop native [ '1', '0', '1', '0', '1' ] 65 cut failed as expected
+390 loop physics [ '1', '0' ] 43.21666666666667 cut failed as expected
+390 counter native [ '10', '11', '00', '01' ] 73 cut failed as expected
+390 counter physics [ '10', '11' ] 60.016666666666666 cut failed as expected
+1440 loop native [ '1', '0', '1', '0', '1' ] 65 cut failed as expected
+1440 loop physics [ '1', '0' ] 43.21666666666667 cut failed as expected
+1440 counter native [ '10', '11', '00', '01' ] 73 cut failed as expected
+1440 counter physics [ '10', '11' ] 60.016666666666666 cut failed as expected
+test-ripple-browser.mjs
+390 inc PASS 4 repeated drops
+390 dec PASS 4 repeated drops
+1440 inc PASS 4 repeated drops
+1440 dec PASS 4 repeated drops
+test-shared-gate-browser.mjs
+390 native 0 Branch
+390 native 1 Blind
+390 native 2 Blind
+390 native 3 Branch
+390 physics 0 Blind
+390 physics 1 Blind
+390 physics 2 Branch
+390 physics 3 Branch
+390 PASS installed IDs, room requests, retained B, wiring and physical merge navigation
+1440 native 0 Branch
+1440 native 1 Blind
+1440 native 2 Blind
+1440 native 3 Branch
+1440 physics 0 Branch
+1440 physics 1 Branch
+1440 PASS installed IDs, room requests, retained B, wiring and physical merge navigation
+test-physics-window.mjs
+390 merge semantics 4 drops, visible canvas, controls and retention PASS
+390 merge Rapier 4 drops, visible canvas, controls and retention PASS
+390 barrel semantics 4 drops, visible canvas, controls and retention PASS
+390 barrel Rapier 4 drops, visible canvas, controls and retention PASS
+390 magnetic semantics 4 drops, visible canvas, controls and retention PASS
+390 magnetic Rapier 4 drops, visible canvas, controls and retention PASS
+1440 merge semantics 4 drops, visible canvas, controls and retention PASS
+1440 merge Rapier 4 drops, visible canvas, controls and retention PASS
+1440 barrel semantics 4 drops, visible canvas, controls and retention PASS
+1440 barrel Rapier 4 drops, visible canvas, controls and retention PASS
+1440 magnetic semantics 4 drops, visible canvas, controls and retention PASS
+1440 magnetic Rapier 4 drops, visible canvas, controls and retention PASS
+mechanisms/test-skins-browser.mjs
+390 merge #mechanism-diagram parts, colliders, cubes, retained state PASS
+390 merge #mechanism-physical-view parts, colliders, cubes, retained state PASS
+390 barrel #mechanism-diagram parts, colliders, cubes, retained state PASS
+390 barrel #mechanism-physical-view parts, colliders, cubes, retained state PASS
+390 magnetic #mechanism-diagram parts, colliders, cubes, retained state PASS
+390 magnetic #mechanism-physical-view parts, colliders, cubes, retained state PASS
+1440 merge #mechanism-diagram parts, colliders, cubes, retained state PASS
+1440 merge #mechanism-physical-view parts, colliders, cubes, retained state PASS
+1440 barrel #mechanism-diagram parts, colliders, cubes, retained state PASS
+1440 barrel #mechanism-physical-view parts, colliders, cubes, retained state PASS
+1440 magnetic #mechanism-diagram parts, colliders, cubes, retained state PASS
+1440 magnetic #mechanism-physical-view parts, colliders, cubes, retained state PASS
+appearance/room-browser.mjs
+390 parts PASS visible room, picking, projection, pose, geometry and voxel owner IDs
+1440 parts PASS visible room, picking, projection, pose, geometry and voxel owner IDs
+390 geometry PASS visible room, picking, projection, pose, geometry and voxel owner IDs
+appearance/test-views-browser.mjs
+390 bit physics parts, inside, colliders and cubes
+390 bit native parts, inside, colliders and cubes
+390 loop physics parts, inside, colliders and cubes
+390 loop native parts, inside, colliders and cubes
+390 counter physics parts, inside, colliders and cubes
+390 counter native parts, inside, colliders and cubes
+390 inc physics parts, inside, colliders and cubes
+390 inc native parts, inside, colliders and cubes
+390 dec physics parts, inside, colliders and cubes
+390 dec native parts, inside, colliders and cubes
+1440 bit physics parts, inside, colliders and cubes
+1440 bit native parts, inside, colliders and cubes
+1440 loop physics parts, inside, colliders and cubes
+1440 loop native parts, inside, colliders and cubes
+1440 counter physics parts, inside, colliders and cubes
+1440 counter native parts, inside, colliders and cubes
+1440 inc physics parts, inside, colliders and cubes
+1440 inc native parts, inside, colliders and cubes
+1440 dec physics parts, inside, colliders and cubes
+1440 dec native parts, inside, colliders and cubes

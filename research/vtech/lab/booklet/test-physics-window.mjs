@@ -45,7 +45,7 @@ try {
       for (const sel of diagrams) {
         const live = sel === diagrams[1],
           host = page.locator(sel);
-        if (live) await page.locator('#mechanism-controls button').last().click();
+        if (live) await page.locator('[data-layer=physics]').click();
         const byName = (name) => host.getByRole('button', {name, exact: true});
         await result(page, sel, 'ready');
         const canvas = host.locator('canvas');
@@ -91,12 +91,12 @@ try {
         assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
         assert.deepEqual(errors, []);
         if (live) {
-          await page.getByRole('button', {name: 'Return to semantics'}).click();
+          await page.locator('[data-layer=native]').click();
           assert.equal(
             await page.locator(diagrams[0]).getAttribute('data-drops'),
             id === 'barrel' ? '2' : '4',
           );
-          await page.locator('#mechanism-controls button').last().click();
+          await page.locator('[data-layer=physics]').click();
           assert.equal(await host.getAttribute('data-drops'), id === 'barrel' ? '2' : '4');
           await byName('Reset').click();
           await result(page, sel, 'ready');

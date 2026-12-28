@@ -1,6 +1,6 @@
 import chapters from './chapters.json' with {type: 'json'};
 import {sharedRoomInventory} from './shared-room-contract.mjs';
-const git = 'https://github.com/pauloabelha/umc/blob/main/';
+export const git = 'https://github.com/pauloabelha/umc/blob/feature/recursive-component-algebra/';
 const lab = 'research/vtech/lab/',
   course = 'research/vtech/papers/umc-course/';
 const files = {merge: 'merge/dynamics.mjs', barrel: 'm18/dynamics.mjs', magnetic: '../m56/physics.mjs'};
@@ -10,7 +10,7 @@ const wires = {
   loop: 'loop/assembly.mjs',
   bit: 'm08/assembly.mjs',
   counter: 'loop/assembly.mjs',
-  shared: 'audit/leaf-net.mjs',
+  shared: 'library/powered.mjs',
 };
 export function references(id, run) {
   const nav = document.getElementById('references');
@@ -25,6 +25,13 @@ export function references(id, run) {
   }
   const [page] = chapters[id] ?? [],
     kind = run?.lesson.direct;
+  if (id === 'simple-loop') {
+    add('PDF · related loop, p. 7', '/book/Universal-Marble-Computer-Fixed-Wiring.pdf#page=7');
+    add('Source', git + lab + 'booklet/loop/simple.mjs');
+    add('Wiring', git + 'src/simulator/catalog.js');
+    add('Evidence', git + lab + 'booklet/loop/simple.jsonl');
+    return;
+  }
   if (page)
     add(
       'PDF · ' + page,
@@ -45,7 +52,7 @@ export function references(id, run) {
             ? course + 'primitives/bidirectional-two-bit.mjs'
             : lab + 'booklet/model.mjs'
       : course + 'lessons/' + (id === 'jump' ? 'jump-source' : id) + '.mjs';
-  add('Source', git + src);
+  add('Source', git + (id === 'direct-shared' ? lab + 'booklet/shared-physics/room.mjs' : src));
   add(
     'Wiring',
     git +
@@ -62,7 +69,15 @@ export function references(id, run) {
     git +
       (kind ? lab + 'booklet/audit/Boards.lean' : 'research/shared-toggle/universality/OneBarrel.lean'),
   );
-  add('Evidence', git + lab + 'booklet/README.md');
+  const evidence = {
+    barrel: 'm18/README.md',
+    merge: 'merge/PROTOCOL.md',
+    'direct-bit': 'm08/README.md',
+    'direct-loop': 'loop/README.md',
+    'direct-counter': 'loop/README.md',
+    'direct-shared': 'shared-physics/PROTOCOL.md',
+  };
+  add('Evidence', git + lab + 'booklet/' + (evidence[id] ?? 'README.md'));
 }
 export function physicalGap(root, run, navigate, inspect) {
   const count = run.n.initial.length,
@@ -75,7 +90,7 @@ export function physicalGap(root, run, navigate, inspect) {
     count * i.barrels +
     ' tipping barrels and ' +
     count * i.sorters +
-    ' sorters. The barrel still misses repeat releases. A measured track from its outlet to the first sorter is missing.';
+    ' sorters. Track placement between rooms and reliable returns inside each room still need verification.';
   root.append(p);
   const links = document.createElement('div');
   links.className = 'shared-physical-parts';

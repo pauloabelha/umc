@@ -2,11 +2,11 @@ import {MARBLE_FRICTION} from '../materials.js';
 import {drivePose,scaleShape,multiply} from '../geometry/transforms.js';
 import RAPIER from '@dimforge/rapier3d-compat';
 
-let initialization;
+import {initRapier} from "./rapier.js";
 export async function physicalWorld(circuit, {timestep = 1 / 240} = {}) {
   if (!circuit.physicalSupported) throw new Error('Physical mechanism not implemented for this lattice prototype');
   if (!Number.isFinite(timestep) || timestep <= 0 || timestep > 1 / 30) throw new Error('Invalid timestep');
-  await (initialization ??= RAPIER.init());
+  await initRapier();
   const world = new RAPIER.World({x: 0, y: -9.81, z: 0});
   world.timestep = timestep / Math.sqrt(circuit.scale);
   world.integrationParameters.lengthUnit = .1;

@@ -24,6 +24,7 @@ try {
       });
     await page.goto(base + '/research/vtech/lab/booklet/index.html?lesson=direct-shared');
     await page.locator('[data-layer=native]').click();
+    await page.locator('#inspect-room').click();
     const canvas = page.locator('#room3d');
     await canvas.scrollIntoViewIfNeeded();
     const sample = () =>

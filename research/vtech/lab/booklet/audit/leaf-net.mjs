@@ -5,7 +5,7 @@ import {OneBarrelNet} from '../../../papers/umc-course/engine/one-barrel-net.mjs
 import {elaborateRoom} from '../../../papers/umc-course/engine/room-topology.mjs';
 
 import {flipPose} from '../rocker-net.mjs';
-import {sort,merge,barrel} from '../mechanisms/contracts.mjs';
+import {instance, devicePaths} from '../mechanisms/assembly.mjs';
 
 const names = {
   B:'B · tipping barrel', X:'X · material sorter', C:'C · control phase lever',
@@ -19,9 +19,19 @@ const positions = {
 const exits = ['0','1','Lexit'];
 // Inactive B (normal marble) can owe zero, one or two more contacts.
 const held = ['B','H','X'];
-const view = s => ({...s, control:positions[s.control], helper:positions[s.helper]});
+const view = ({waiting,partner,...s}) => ({...s, control:positions[s.control], helper:positions[s.helper]});
+const material = who => who==='control' ? 'C' : 'B';
+function devices(cut) {
+  const paths = {};
+  for(const piece of elaborateRoom().pieces) {
+    const type=({barrel:'barrel',sorter:'magnetic',merge:'merge'})[piece.role];
+    if(type)paths[piece.id]=devicePaths(instance(type,piece.id),cut).pass;
+  }
+  return paths;
+}
+const intact=devices();
 
-function network(template) {
+function network(template, partsById, observe) {
   const edges = new Map(), parts = new Map(template.pieces.map(p => [p.id,p]));
   const inputs = new Set();
   for (const {from,to,id} of template.routes) {
@@ -34,13 +44,13 @@ function network(template) {
   }
   // A merge carries one arrival along its only outlet. It adds no active
   // contact to the Lean cost, but every traversed socket is indispensable.
-  return function follow(port, ids) {
+  return function follow(port, ids, site, token) {
     for (let i=0; i<parts.size; ++i) {
       const edge = edges.get(port);
       if (!edge) throw Error('Disconnected room output ' + port);
       ids.push(edge.id);
       if (parts.get(edge.dst).role !== 'merge') return edge.dst;
-      port = edge.dst + '.' + merge(edge.pin);
+      port = edge.dst + '.' + partsById[edge.dst](edge.pin,token,null,site,observe);
     }
     throw Error('Merge cycle');
   };
@@ -57,10 +67,16 @@ function rocker(s, key, left, right) {
 // Return an outlet of this device, never the next device. At X and the arm
 // sorters it is the material of the marble that preserves the distinction
 // after fan-in. The B barrel releases both arrivals in a single contact.
-function outlet(s, device, who) {
+function outlet(s, device, who, site, runtime) {
   switch (device) {
-    case 'B': return barrel('B','C');
-    case 'X': case 'S0': case 'S1': return sort(who === 'helper' ? 'B' : 'C');
+    case 'B': {
+      if(who!=='both'||!s.waiting||!s.partner)throw Error('Barrel has no waiting partner');
+      const exit = runtime.parts.B('in',s.waiting,s.partner,site,runtime.observe);
+      s.waiting=s.partner=null;
+      return exit;
+    }
+    case 'X': case 'S0': case 'S1':
+      return runtime.parts[device]('in',material(who),null,site,runtime.observe);
     case 'D': return rocker(s,'bit','left','right');
     case 'C': return rocker(s,'cPhase','return','exit');
     case 'H': return rocker(s,'hPhase','data','return');
@@ -70,7 +86,8 @@ function outlet(s, device, who) {
 
 function ready(s) {
   const stage = held.indexOf(s.helper);
-  if (stage < 0 || s.cPhase || s.hPhase !== Number(stage !== 0))
+  if (stage < 0 || s.cPhase || s.hPhase !== Number(stage !== 0) ||
+      (stage === 0) !== (s.waiting === 'B') || s.partner)
     throw Error('Unready room at control exit');
   return stage;
 }
@@ -78,7 +95,22 @@ function ready(s) {
 export class LeafNet extends OneBarrelNet {
   constructor(wire, initial, cursor, options = {}) {
     super(wire, initial, cursor, options);
-    this.follow = network(options.roomTemplate ?? elaborateRoom());
+    this.parts = options.cutLeaf ? devices(options.cutLeaf) : intact;
+    this.observe = options.onLeaf;
+    this.follow = network(options.roomTemplate ?? elaborateRoom(),this.parts,this.observe);
+  }
+
+  // Retention is a real tray admission, even when the control marble
+  // arrives first. Waiting alone does not count as a Lean firing.
+  arrive(s,who,site) {
+    if (s[who] !== 'B') return;
+    if (s.waiting) {
+      s.partner=material(who);
+      return;
+    }
+    s.waiting=material(who);
+    if(this.parts.B('in',s.waiting,null,site,this.observe)!==null)
+      throw Error('Single arrival discharged the tray');
   }
 
   static restore(wire, snapshot, options = {}) {
@@ -90,9 +122,15 @@ export class LeafNet extends OneBarrelNet {
   contact(s, site, who, record, idle, ingressIds) {
     const device = s[who === 'both' ? 'control' : who];
     const before = record && view(s), routeIds = [];
-    const next = this.follow(device + '.' + outlet(s,device,who), routeIds);
+    const output=outlet(s,device,who,site,this);
+    if(this.observe && !this.parts[device])
+      this.observe({site,id:device,kind:'M-08 Bit',enter:device+'.in',from:device+'.'+output,balls:[material(who)]});
+    const next = this.follow(device + '.' + output, routeIds,site,material(who));
     if (who === 'both') s.control = s.helper = next;
-    else s[who] = next;
+    else {
+      s[who] = next;
+      this.arrive(s,who,site);
+    }
     record?.({site, who, idle, part:names[device], device, before, room:view(s),
       routeIds, ingressIds, marble:who === 'both' ? 'BC' : who === 'helper' ? 'B' : 'C'});
   }
@@ -114,8 +152,10 @@ export class LeafNet extends OneBarrelNet {
     this.idleReturns(record);
     const site = this.cursor >> 1, line = this.cursor & 1, entrance = line ? 'L' : 'S';
     const old = this.bits[site], r = this.stages[site], ingress = [];
-    const s = {control:this.follow(entrance + '.out',ingress), helper:held[r],
+    const s = {control:this.follow(entrance + '.out',ingress,site,'C'), helper:held[r],
       bit:old, cPhase:0, hPhase:Number(r !== 0)};
+    s.waiting=r ? null : 'B';
+    this.arrive(s,'control',site);
     let n = 0;
     while (!exits.includes(s.control)) {
       if (n >= 14) throw Error('No first exit in 14 contacts');

@@ -153,8 +153,8 @@ export function partView(host, exp, {loop = false} = {}) {
   const radius = box.getSize(new T.Vector3()).length() * 0.53;
   lightBounds(scene, renderer, key, center, radius);
   const ball = new T.Mesh(
-    new T.SphereGeometry(0.0108, 32, 20),
-    plastic(0x029bb4, {roughness: 0.18, clearcoat: 0.65}),
+    new T.SphereGeometry(exp.radius ?? 0.0108, 32, 20),
+    plastic(exp.material === "C" ? 0xde5728 : 0x029bb4, {roughness: 0.18, clearcoat: 0.65}),
   );
   ball.castShadow = true;
   const halo = new T.Mesh(
@@ -277,6 +277,7 @@ export function partView(host, exp, {loop = false} = {}) {
     inside = !inside;
     display('parts');
   });
+  insideButton.hidden = !exp.parts.some(p=>p.kind==='M-08 Bit');
   const colliders = button('Colliders', () => display(mode === 'colliders' ? 'parts' : 'colliders'));
   const lattice = button('Cubes', () => display(mode === 'cubes' ? 'parts' : 'cubes'));
   function display(next) {
