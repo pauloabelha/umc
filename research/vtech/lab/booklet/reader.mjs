@@ -1,3 +1,4 @@
+import {physicsPanel} from './physics-panel.mjs';
 import {playback} from './controls.mjs';
 import {inputModel} from './run-presentation.mjs';
 import {catalog, lessonFor} from './booklet.mjs';
@@ -26,7 +27,9 @@ function pause() {
   controller.pause();
   for (const session of sessions.values()) session.pause?.();
 }
-function navigate(id) {
+let requestedLayer = controller.initialParameters.get('layer');
+function navigate(id, layer) {
+  requestedLayer = layer;
   if (catalog.get(id).standalone) openPage(id);
   else controller.selectChapter(id);
 }
@@ -69,7 +72,10 @@ function openPage(id, run = null) {
   for (const session of sessions.values()) session.dispose();
   sessions.clear();
   clearStockView();
-  $('physical-scope').replaceChildren();
+  // A new chapter must not inherit a result or input from a disposed world.
+  const scope = $('physical-scope');
+  scope.replaceChildren();
+  for (const key of Object.keys(scope.dataset)) delete scope.dataset[key];
   $('model-scope').replaceChildren();
   for (const d of document.querySelectorAll('.chapter details[open]')) d.open = false;
   const entry = catalog.get(id);
@@ -107,64 +113,58 @@ function openPage(id, run = null) {
     b.dataset.availability = state;
   }
   const open = available.physics === 'open';
+  text('physics-status', open ? 'Unbuilt' : '');
   physics.setAttribute(
     'aria-description',
-    open ? 'Assembly open. Show missing connections.' : 'Experimental simulation',
+    open ? 'View assembly limits and test a child component' : 'Experimental simulation',
   );
-  text('physics-status', open ? 'Open' : '');
-  $('close-gap').hidden = !open;
-  if (open) {
-    physics.setAttribute('aria-controls', 'physics-note');
-    lesson.evidence($('physical-scope'), navigate, inspect);
-  } else {
-    physics.removeAttribute('aria-controls');
-    physics.removeAttribute('aria-expanded');
-    if (!lesson.layers.physics.inventory) lesson.evidence($('model-scope'), navigate, inspect);
-  }
-  setLayer(same && lesson.layers[mode] ? mode : lesson.start);
+  if (!open) $('model-scope').append(physicalInfo());
+  const first = requestedLayer ?? (same && mode);
+  requestedLayer = null;
+  setLayer(Object.hasOwn(lesson.layers, first) ? first : lesson.start);
+}
+function physicalInfo() {
+  return physicsPanel(lesson, {
+    openChild: (id) => navigate(id, 'physics'),
+    name: (id) => catalog.get(id).name,
+    inspect,
+  });
 }
 function inspect() {
   setLayer('native', true);
 }
-$('inspect-room').onclick = inspect;
-$('close-gap').onclick = () => {
-  physics.click();
-  physics.focus();
-};
 
-// Surfaces expose the same mount/pause/dispose lifecycle. Changing a camera
-// or inspecting missing hardware never re-admits the marble.
+// Every selection owns exactly one surface. An unbuilt assembly pauses
+// the current session and has no clock, controls or simulated results.
 function setLayer(next, inspectWiring = false) {
   pause();
-  const gap = $('physics-note');
-  if (lesson.available.physics === 'open') {
-    const show = next === 'physics' && gap.hidden;
-    gap.hidden = !show;
-    physics.setAttribute('aria-expanded', String(show));
-    if (next === 'physics') return;
-  }
   mode = next;
   const layer = lesson.layers[mode];
   active = inspectWiring && layer.inspect ? layer.inspect : layer;
-  document.body.dataset.executionLayer = mode;
+  const host = $(active.host);
+  document.body.dataset.executionLayer = active.missing ? 'none' : mode;
   for (const b of layers) b.setAttribute('aria-pressed', String(b.dataset.layer === mode));
-  for (const host of document.querySelectorAll('[data-surface]')) host.hidden = host.id !== active.host;
-  $('inspect-room').hidden = !active.inspect;
+  for (const el of document.querySelectorAll('[data-surface]')) el.hidden = el !== host;
+  document.querySelectorAll('#circuit-window details[open]').forEach((d) => (d.open = false));
   text('mode-badge', active.badge);
   text('layer-note', active.note);
+  const url = new URL(location.href);
+  url.searchParams.set('layer', mode);
+  history.replaceState(null, '', url);
   if (active.host !== 'lower-window') clearStockView();
-  if (active.mount) {
+  if (active.missing) {
+    const scope = $('physical-scope');
+    if (!scope.firstElementChild) scope.append(physicalInfo());
+  } else if (active.mount) {
     const key = active.key ?? mode;
     if (!sessions.has(key)) {
-      sessions.set(key, active.mount($(active.host)));
-      if (active.inventory) {
-        const details = document.createElement('details');
-        details.className = 'installed';
-        const label = document.createElement('summary');
-        label.textContent = 'Installed parts';
-        details.append(label);
-        lesson.evidence(details, navigate, inspect);
-        $('physical-scope').append(details);
+      sessions.set(key, active.mount(host));
+      if (active.inspect) {
+        const link = document.createElement('button');
+        link.id = 'inspect-room';
+        link.textContent = 'Inspect fixed wiring';
+        link.onclick = inspect;
+        host.querySelector('.view-options').append(link);
       }
     }
     active.activate?.(sessions.get(key));
@@ -181,6 +181,8 @@ function showCircuit() {
   controller.refresh(inside);
 }
 function chooseLens(inside) {
+  const options = $(inside ? 'room-section' : 'graph-controls').querySelector('.view-options');
+  options.append($('native-view'));
   $('room-section').hidden = !inside;
   $('graph-section').hidden = inside;
   $('detail').hidden = inside || !active.microscope;
@@ -212,6 +214,9 @@ function syncDiagram() {
   $('show-schematic').hidden = mode !== 'umc' || !active.diagram || !active.microscope;
   $('graph-controls').hidden = diagram || stock;
   $('show-schematic').setAttribute('aria-pressed', String(show3d));
+  const switcher = $('show-schematic');
+  if (show3d) $('graph-controls').querySelector('.view-options').append(switcher);
+  else if (switcher.parentNode !== $('graph-section')) $('graph-controls').before(switcher);
   text('show-schematic', show3d ? '2D wiring' : '3D wiring');
   if (diagram) active.diagram($('direct-diagram'), bits, cursor, cross);
 }
@@ -359,5 +364,6 @@ window.addEventListener('booklet-admitted', () => {
   traces = upperTraces(controller.run);
   cursors = {source: 0, isa: 0};
 });
-if (catalog.get(controller.initialMechanism)?.standalone) navigate(controller.initialMechanism);
+if (catalog.get(controller.initialMechanism)?.standalone)
+  navigate(controller.initialMechanism, requestedLayer);
 else openPage(controller.chapter.id, controller.run);

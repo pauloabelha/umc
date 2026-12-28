@@ -1,6 +1,6 @@
+import {moreAction, viewTools} from './browser-tools.mjs';
 import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
-import {viewTools} from './browser-tools.mjs';
 const browser = await chromium.launch({
   executablePath: process.env.CHROME_BIN,
   headless: true,
@@ -17,10 +17,13 @@ try {
     );
     await p.waitForFunction(() => window.__booklet);
     await p.locator('[data-layer=native]').click();
+    await viewTools(p);
     await p.locator('#inspect-room').click();
     const view = async (name) => {
+      await viewTools(p);
       await p.locator('#view-' + name).click();
       await p.locator(name === 'room' ? '#room3d' : '#net').waitFor();
+      assert.equal(await p.locator('.camera-tools:visible').count(), 1);
     };
     const cameraTool = async (selector) => {
       await viewTools(p);
@@ -55,7 +58,7 @@ try {
     assert.notEqual((await data()).camera.yaw, start.camera.yaw);
     await cameraTool('#follow');
     assert((await data()).camera.follow);
-    await p.locator('#step').click();
+    await moreAction(p, '#step');
     assert.equal((await data()).displayed, 1);
     // The 3D model, its voxelization and top view are actual displays, not
     // alternative execution engines. Merely switch views while paused.
@@ -94,7 +97,7 @@ try {
     const d = await data();
     assert(d.n > 1);
     assert.equal(d.edges, 3 * d.n);
-    await p.locator('#step').click();
+    await moreAction(p, '#step');
     assert.equal((await data()).displayed, 1);
     await cameraTool('#top');
     await view('room');
@@ -103,7 +106,7 @@ try {
     assert(!room.following && !room.focused && !room.top);
     assert.equal(await p.locator('#room-follow').getAttribute('aria-pressed'), 'false');
     await cameraTool('#room-top');
-    await p.locator('#finish').click();
+    await moreAction(p, '#finish');
     await p.waitForFunction(() => window.__booklet.run.done && !window.__booklet.queued);
     const end = await p.evaluate(() => {
       return {
@@ -126,7 +129,7 @@ try {
         fillRect.apply(this, arguments);
       };
       ctx.fillText = function (text, x, y) {
-        if (text.startsWith('exit ')) {
+        if (Object.hasOwn(window.__booklet.component.outletLines, text)) {
           const m = this.measureText(text);
           const inset = Math.min(x - m.actualBoundingBoxLeft, canvas.width - x - m.actualBoundingBoxRight,
             y - m.actualBoundingBoxAscent, canvas.height - y - m.actualBoundingBoxDescent);

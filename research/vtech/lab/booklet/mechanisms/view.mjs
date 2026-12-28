@@ -1,10 +1,10 @@
+import {viewToolbar} from '../view-toolbar.mjs';
 import {stageWithTools, observations} from '../player.mjs';
 import {playback, portFields} from '../controls.mjs';
 import {admittedTypes, assemblies, createSemantics} from './assembly.mjs';
 import {notes, reading} from './observations.mjs';
 import {createPhysical} from './physical.mjs';
 import {createScene} from './scene.mjs';
-import './style.css';
 
 const el = (tag, text = '', cls = '') =>
   Object.assign(document.createElement(tag), {textContent: text, className: cls});
@@ -30,7 +30,7 @@ function references(board, info) {
         target: '_blank',
         rel: 'noopener',
         href:
-          'https://github.com/pauloabelha/umc/blob/feature/recursive-component-algebra/research/' + path,
+          'https://github.com/pauloabelha/umc/blob/main/research/' + path,
       }),
     );
   }
@@ -52,7 +52,7 @@ export function createMechanismView(name, host, component) {
   const stage = el('div', '', 'simulation-stage mechanism-stage');
   const body = el('div', '', 'simulation-session'),
     actions = el('div'),
-    modes = el('div', '', 'bar');
+    modes = el('div');
   const status = el('output', '', 'simulation-status'),
     caption = el('p', '', 'caption'),
     legend = el('div', '', 'bar');
@@ -65,36 +65,19 @@ export function createMechanismView(name, host, component) {
     playing = false;
   let rig, net, scene;
   const current = () => (live ? rig : net);
-  function toggle(label, handler) {
-    const b = button(label, () => {
-      const on = b.getAttribute('aria-pressed') !== 'true';
-      press(b, on);
-      handler(on);
-    });
-    press(b, false);
-    return b;
-  }
-  const follow = toggle('Follow', (on) => scene.follow(on));
-  const trails = toggle('Paths', () => update());
-  press(trails, true);
-  const blocks = toggle('Cubes', (on) => appearance(on ? 'cubes' : 'parts'));
-  const colliders = toggle('Colliders', (on) => appearance(on ? 'colliders' : 'parts'));
-  function appearance(mode) {
-    press(blocks, mode === 'cubes');
-    press(colliders, mode === 'colliders');
-    scene.appearance(mode);
-  }
-  const flat = button('2D', () => project(true)),
-    orbit = button('3D', () => project(false));
-  function project(isFlat) {
-    press(flat, isFlat);
-    press(orbit, !isFlat);
-    scene.flat(isFlat);
-  }
-  modes.append(orbit, flat, colliders, blocks, follow, trails);
+  const view = viewToolbar(modes, {
+    flat: (on) => scene.flat(on),
+    appearance: (mode) => scene.appearance(mode),
+    follow(on) {
+      scene.follow(on);
+      if (on) update();
+    },
+    fit: () => scene.fit(),
+  });
+  const trails = view.toggle('paths', 'Paths', true, update);
+  trails.hidden = true;
   function focus(leaf) {
-    press(follow, false);
-    scene.follow(false);
+    view.follow(false);
     for (const b of legend.children) press(b, b.dataset.part === leaf?.id);
   }
   for (const leaf of board.children) {
@@ -192,7 +175,8 @@ export function createMechanismView(name, host, component) {
     rig = null;
     for (const host of [semantic, physical]) host.dataset.result = 'loading';
     bar.update({phase: 'loading'});
-    for (const b of [...modes.children, ...legend.children]) b.disabled = true;
+    view.enable(false);
+    for (const b of legend.children) b.disabled = true;
     status.textContent = 'Loading components…';
     try {
       const candidate = await createPhysical(name);
@@ -203,9 +187,9 @@ export function createMechanismView(name, host, component) {
       rig = candidate;
       net = createSemantics(name);
       scene = createScene(stage, board, rig, focus);
-      for (const b of [...modes.children, ...legend.children]) b.disabled = false;
-      appearance('parts');
-      project(false);
+      view.enable(true);
+      for (const b of legend.children) b.disabled = false;
+      view.reset();
       update();
     } catch (err) {
       status.textContent = 'Unavailable · ' + err.message;

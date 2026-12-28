@@ -60,7 +60,7 @@ export function playback(host, model) {
   main.className = 'primary';
   const step = model.step && button('step', model.step);
   const reset = model.reset && button('reset', model.reset);
-  const others = extra.map((item) => [item, button(item.id, item.invoke)]);
+
   let rate;
   if (speed) {
     rate = add('select');
@@ -71,6 +71,35 @@ export function playback(host, model) {
         new Option(speed.format?.(n) ?? (n === 'max' ? 'Max' : n + '×'), n, false, n === speed.value),
       );
   }
+
+  // Advanced actions belong to the session. The four primary controls
+  // stay in the same order and position for every runnable component.
+  const more = extra.length ? add('details') : null;
+  let actions;
+  if (more) {
+    more.className = 'more-actions';
+    const summary = add('summary', more);
+    summary.textContent = '•••';
+    summary.setAttribute('aria-label', 'More controls');
+    actions = add('div', more);
+    more.onkeydown = (event) => {
+      if (event.key === 'Escape') {
+        more.open = false;
+        summary.focus();
+      }
+    };
+    more.onfocusout = (event) => {
+      if (!more.contains(event.relatedTarget)) more.open = false;
+    };
+  }
+  const others = extra.map((item) => {
+    const b = button(item.id, (values) => {
+      more.open = false;
+      item.invoke(values);
+    });
+    actions.append(b);
+    return [item, b];
+  });
 
   // Keep focus and the user's selection across frames. A new admission
   // constraint may invalidate a choice, but must never submit its replacement.
@@ -107,6 +136,7 @@ export function playback(host, model) {
       b.hidden = hidden;
       b.disabled = phase === 'loading' || disabled;
     }
+    if (more) more.hidden = others.every(([, b]) => b.hidden);
   }
   update();
   return {

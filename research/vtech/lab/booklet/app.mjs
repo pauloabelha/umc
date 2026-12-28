@@ -1,3 +1,4 @@
+import {cameraBar} from './camera-tools.mjs';
 import {playback, portFields} from './controls.mjs';
 import {newRun} from './model.mjs';
 import {initialChapter, chapterFor, inputChoices, presentRun} from './run-presentation.mjs';
@@ -92,7 +93,7 @@ function reset() {
   setProjection(false);
   selectRoomMode('parts');
   resetRoomCamera();
-  circuitView.setNetwork(run.n);
+  circuitView.setNetwork(run.n, presentation.component);
   $('native-lattice').disabled = !presentation.expandable;
   circuitView.setNative(presentation.expanded);
   $('native-lattice').setAttribute('aria-pressed', String(circuitView.expanded));
@@ -350,14 +351,18 @@ $('follow').onclick = () => {
   focus = null;
   render();
 };
-$('zoom-in').onclick = () => circuitView.changeZoom(1.4);
-$('zoom-out').onclick = () => circuitView.changeZoom(1 / 1.4);
-$('overview').onclick = () => {
-  focus = null;
-  circuitView.reset();
-  resetRoomCamera();
-  render();
-};
+$('net').before(
+  cameraBar({
+    ids: {in: 'zoom-in', out: 'zoom-out', fit: 'overview'},
+    zoom: (factor) => circuitView.changeZoom(factor),
+    fit() {
+      focus = null;
+      circuitView.reset();
+      resetRoomCamera();
+      render();
+    },
+  }),
+);
 $('room-orbit').onclick = () => setRoomMode('parts');
 $('room-geometry').onclick = () => setRoomMode('geometry');
 $('room-blocks').onclick = () => setRoomMode('voxels');
@@ -369,13 +374,13 @@ $('room-follow').onclick = () => {
 $('room-focus').onclick = () => {
   room3d.focus();
 };
-$('room-reset').onclick = resetRoomCamera;
-$('room-in').onclick = () => {
-  if (room3d) room3d.changeZoom(1.4);
-};
-$('room-out').onclick = () => {
-  if (room3d) room3d.changeZoom(1 / 1.4);
-};
+$('room3d').before(
+  cameraBar({
+    ids: {in: 'room-in', out: 'room-out', fit: 'room-reset'},
+    zoom: (factor) => room3d?.changeZoom(factor),
+    fit: resetRoomCamera,
+  }),
+);
 select(selected);
 window.__booklet = {
   initialMechanism,

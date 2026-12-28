@@ -1,6 +1,6 @@
+import {moreAction, viewTools} from './browser-tools.mjs';
 import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
-import {viewTools} from './browser-tools.mjs';
 const base = process.env.UMC_URL ?? 'http://127.0.0.1:5210';
 const b = await chromium.launch({
   executablePath: process.env.CHROME_BIN,
@@ -118,14 +118,14 @@ try {
             (parseInt(words[i - 1], 2) + 1) % (kind === 'loop' ? 2 : 4),
           );
         assert(words.length >= 2);
-        await button('Disconnect').click();
+        await moreAction(host, '[data-action=cut]:text-is("Disconnect")');
         await wait('result', 'ready');
         await button('Run').click();
         await wait('result', 'fail');
         assert.equal(await host.getAttribute('data-laps'), '0');
         assert(await button('Run').isDisabled());
         assert(await button('Step').isDisabled());
-        await button('Reconnect').click();
+        await moreAction(host, '[data-action=cut]:text-is("Reconnect")');
         await wait('result', 'ready');
         await button('Reset').click();
         await wait('result', 'ready');

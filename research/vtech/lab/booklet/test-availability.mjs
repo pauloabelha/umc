@@ -1,47 +1,102 @@
 import assert from 'node:assert/strict';
-import {layersFor} from './availability.mjs';
-import {lessons, newRun} from './model.mjs';
+import {explainPhysics, layersFor} from './availability.mjs';
+import {catalog, lessonFor} from './booklet.mjs';
+import {chapterFor} from './run-presentation.mjs';
+import {newRun} from './model.mjs';
 import {content, mechanismText} from './reader-content.mjs';
-import {upperTraces} from './reader-model.mjs';
+import {decjzInventory} from './decjz-contract.mjs';
+import {sharedRoomInventory} from './shared-room-contract.mjs';
 
-const problem = {...lessons.find((l) => l.id === 'direct-dec'), id: 'direct-problem'};
-const pages = new Set();
+assert.deepEqual(
+  new Set(catalog.keys()),
+  new Set([...Object.keys(content), ...Object.keys(mechanismText)]),
+);
 let inputs = 0;
-for (const lesson of [...lessons, problem]) {
-  const {id} = lesson;
-  pages.add(id);
-  for (const input of lesson.inputs) {
-    const run = newRun(lesson, input);
-    const upper = lesson.direct ? 'absent' : 'ready';
-    const active = run.net.kind === 'ordinary-rockers' || lesson.direct === 'shared';
+for (const [id, entry] of catalog) {
+  const chapter = entry.standalone ? null : chapterFor(id);
+  for (const input of chapter?.inputs ?? [null]) {
+    const run = chapter && newRun(chapter, input);
+    const page = lessonFor(entry, run, entry.option?.options[0][0]);
+    const upper = !chapter || chapter.direct ? 'absent' : 'ready';
+    const candidate = !run || run.net.kind === 'ordinary-rockers' || chapter.direct === 'shared';
     assert.deepEqual(
-      layersFor(id, run, upperTraces(run)),
+      page.available,
       {
         source: upper,
         isa: upper,
-        umc: 'ready',
+        umc: run ? 'ready' : 'absent',
         native: 'ready',
-        physics: active ? 'candidate' : 'open',
+        physics: candidate ? 'candidate' : 'open',
       },
       id,
     );
-    inputs++;
+    if (run) inputs++;
+    // One inventory per topology. Other poses must leave the layer set intact.
+    if (run && input !== chapter.inputs[0]) continue;
+    const info = page.evidence();
+    assert.equal(info, page.evidence());
+    assert(info.note);
+    if (!candidate) assert(info.reason);
+    for (const {target} of info.parts) assert(catalog.has(target), target);
+    const counts = Object.fromEntries(info.parts.map(({target, count}) => [target, count]));
+    if (id === 'direct-shared') {
+      assert.equal(info.connections, sharedRoomInventory.connections);
+      assert.deepEqual(counts, {
+        'direct-bit': sharedRoomInventory.rockers,
+        barrel: sharedRoomInventory.barrels,
+        magnetic: sharedRoomInventory.sorters,
+        merge: sharedRoomInventory.merges,
+      });
+    } else if (id === 'direct-decjz') {
+      // The second copy must not be expanded to inspect identical wiring.
+      const [first, second, join] = page.component.children;
+      const repeated = new Proxy(second, {
+        get(node, key) {
+          assert(!['children', 'wires'].includes(key));
+          return node[key];
+        },
+      });
+      assert.deepEqual(
+        explainPhysics({...page.component, children: [first, repeated, join]}, false),
+        info,
+      );
+      assert.equal(info.roomRoutes, decjzInventory.internalRoomRoutes);
+      assert.equal(info.boardWires, decjzInventory.boardConnections);
+      assert.equal(info.connections, 8); // Six room outlets, the input and the explicit join.
+      assert.deepEqual(counts, {
+        'direct-shared': decjzInventory.rooms,
+        'direct-bit': decjzInventory.rockers,
+        barrel: decjzInventory.barrels,
+        magnetic: decjzInventory.sorters,
+        merge: decjzInventory.merges + 1,
+      });
+    } else if (!candidate) {
+      assert.equal(info.rooms, run.n.initial.length);
+      assert.equal(counts['direct-shared'], info.rooms);
+      assert.equal(
+        counts.merge,
+        info.rooms * sharedRoomInventory.merges +
+          page.component.children.filter((c) => c.lessonId === 'merge').length,
+      );
+    }
   }
 }
 
-for (const id of ['simple-loop', ...Object.keys(mechanismText)]) {
-  pages.add(id);
-  assert.deepEqual(
-    layersFor(id, null),
-    {
-      source: 'absent',
-      isa: 'absent',
-      umc: 'absent',
-      native: 'ready',
-      physics: 'candidate',
-    },
-    id,
-  );
-}
-assert.deepEqual(pages, new Set([...Object.keys(content), ...Object.keys(mechanismText)]));
-console.log(`PASS layer availability across ${pages.size} lessons and ${inputs} circuit inputs`);
+// Metadata and a familiar name never create an executable adapter.
+assert.equal(layersFor({physics: {badge: 'M-08'}}).physics, 'open');
+assert.equal(layersFor({physics: {mount() {}}}).physics, 'candidate');
+const unusual = {
+  id: 'custom',
+  lessonId: 'custom',
+  kind: 'Custom',
+  limits: 'Joint fit unknown.',
+  wires: [],
+  children: [
+    {lessonId: 'diverter', kind: 'Diverter', children: []},
+    {children: [{lessonId: 'diverter', kind: 'Diverter', children: []}]},
+  ],
+};
+assert.deepEqual(explainPhysics(unusual, false).parts, [
+  {target: 'diverter', label: '2 × Diverter', count: 2},
+]);
+console.log(`PASS layer availability across ${catalog.size} lessons and ${inputs} circuit inputs`);

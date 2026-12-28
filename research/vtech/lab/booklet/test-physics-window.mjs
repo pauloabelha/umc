@@ -46,7 +46,7 @@ try {
       for (const sel of diagrams) {
         const live = sel === diagrams[1],
           host = page.locator(sel);
-        if (live) await page.locator('[data-layer=physics]').click();
+        await page.locator(live ? '[data-layer=physics]' : '[data-layer=native]').click();
         const byName = (name) => host.getByRole('button', {name, exact: true});
         await result(page, sel, 'ready');
         assert.deepEqual(await host.locator('.playback button').allTextContents(), [

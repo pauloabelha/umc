@@ -36,7 +36,8 @@ export class CircuitView {
   canvas.addEventListener('pointerup',up);canvas.addEventListener('pointercancel',up);
  }
  distance(){if(this.pointers.size!==2)return null;const [a,b]=this.pointers.values();return Math.hypot(a[0]-b[0],a[1]-b[1]);}
- setNetwork(n){
+ setNetwork(n, component){
+  this.terminals = new Map(Object.entries(component?.outletLines ?? {}).map(([name,line])=>[line,name]));
   this.n=n;const count=n.initial.length;this.cols=Math.ceil(Math.sqrt(count*1.4));this.rows=Math.ceil(count/this.cols);
   this.points=Array.from({length:count},(_,i)=>v((i%this.cols)*2,0,Math.floor(i/this.cols)*2));
   const terminals=[...new Set(n.wire.filter(x=>x<0))];this.exits=new Map(terminals.map((t,i)=>[t,v((i+1)*2,0,this.rows*2+1)]));
@@ -74,23 +75,25 @@ export class CircuitView {
   for(let i=0;i<n;i++)add(this.points[i],i,D.bits[i]);for(const [id,p] of this.exits)add(p,id,0);
   polys.sort((a,b)=>a.z-b.z);
   for(const p of polys){g.beginPath();p.pp.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fillStyle=p.color;g.fill();if(p.id===this.selected||p.id===D.control){g.strokeStyle=p.id===D.control?'#ff5500':'#345a78';g.lineWidth=1.5;g.stroke();}}
-  if (scale > 12) {
+  if (scale > 13 * dpr) {
     g.fillStyle = '#34483f';
-    g.font = 11 * dpr + 'px system-ui';
+    g.font = '550 ' + 11 * dpr + 'px system-ui';
     g.textAlign = 'center';
     const below = .48 * scale * sp * (Math.abs(co) + Math.abs(si)) + 11 * dpr;
     const label = (text, point) => {
       const [x, y] = project(point);
-      g.fillText(text, x, y + below);
+      // Keep names inside the canvas at overview scale, including long terminal labels.
+      const width = Math.min(g.measureText(text).width, scale * 1.85);
+      const margin = width / 2 + 4 * dpr;
+      g.fillText(text, Math.min(w-margin,Math.max(margin,x)), y + below, width);
     };
-    this.points.forEach((point, id) => label(String(id), point));
-    for (const [id, point] of this.exits) label('exit ' + id, point);
+    this.points.forEach((point, id) => label(this.n.names?.[id] ?? 'R' + id, point));
+    for (const [id, point] of this.exits) label(this.terminals.get(id) ?? 'exit ' + id, point);
     g.textAlign = 'left';
   }
   // Halo is a locator for the actual control token, not a physical trajectory.
   const marker=(id,color)=>{if(id==null||!this.points[id])return;const [x,y]=project([this.points[id][0],.95,this.points[id][2]]),r=Math.max(5,Math.min(10,scale*.22)),gradient=g.createRadialGradient(x,y,r*.25,x,y,r*3);gradient.addColorStop(0,color+'bb');gradient.addColorStop(1,color+'00');g.fillStyle=gradient;g.fillRect(x-r*3,y-r*3,r*6,r*6);g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fillStyle=color;g.fill();g.strokeStyle='#fff';g.stroke();};
   marker(D.control,'#ff5500');if(D.event?.who==='helper'||D.event?.who==='both')marker(D.event.site,'#00a9bd');
-  g.fillStyle='#293d33';g.font='bold '+12*dpr+'px system-ui';g.textAlign='left';g.fillText((this.top?'Top':'3D')+' · '+n+' exact room IDs · '+this.edges.length+' outlet relations',12,18);g.font=10*dpr+'px system-ui';g.fillText('Logical schematic only · not track placement',12,h-10);
   c.dataset.view=this.top?'top':'3d';c.dataset.roomCount=String(n);c.dataset.edgeCount=String(this.edges.length);c.dataset.control=D.control==null?'':String(D.control);c.dataset.camera=JSON.stringify({yaw:this.yaw,pitch:this.pitch,zoom:this.zoom,follow:this.follow,target:this.target});c.dataset.selected=this.selected==null?'':String(this.selected);
   if(this.pick.length){const p=this.pick.find(k=>k.id===D.control)??this.pick[0];c.dataset.pickProbe=JSON.stringify({x:p.x/w,y:p.y/h,id:p.id});}
  }
@@ -110,11 +113,10 @@ export class CircuitView {
    for(const f of faces){const pp=f.map(j=>verts[j]);polys.push({pp,z:pp.reduce((a,b)=>a+b[2],0)/4,color});}
   }
   polys.sort((a,b)=>a.z-b.z);for(const p of polys){g.beginPath();p.pp.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fillStyle=p.color;g.fill();g.strokeStyle='#74837a';g.lineWidth=.6;g.stroke();}
-  if(scale>=10){g.font=10*dpr+'px system-ui';g.fillStyle='#34483f';g.textAlign='center';for(const n of G.nodes){const [x,y]=P(n.point);g.fillText(n.site==null?n.local:(n.site+':'+n.local),x,y+11);}g.textAlign='left';}
+  if(scale>=31*dpr){g.font=10*dpr+'px system-ui';g.fillStyle='#34483f';g.textAlign='center';for(const n of G.nodes){const [x,y]=P(n.point);g.fillText(n.site==null?n.local:(n.site+':'+n.local),x,y+11);}g.textAlign='left';}
   const mark=(site,id,color)=>{const n=G.byId.get(site+'/'+id);if(!n)return;const [x,y]=P([n.point[0],.7,n.point[2]]),r=5,gr=g.createRadialGradient(x,y,1,x,y,18);gr.addColorStop(0,color+'bb');gr.addColorStop(1,color+'00');g.fillStyle=gr;g.fillRect(x-18,y-18,36,36);g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fillStyle=color;g.fill();};
   if(D.control!=null){const id=D.inContact&&D.event?.site===D.control&&!D.event.idle?canonicalRoomPosition(D.event.room.control,'control'):(D.cursor&1?'L':'S');mark(D.control,id,'#ff5500');}
   if(D.event){const id=canonicalRoomPosition(D.event.room.helper,'helper');mark(D.event.site,id,'#00a9bd');}
-  g.fillStyle='#293d33';g.font='bold '+12*dpr+'px system-ui';g.fillText((this.top?'Top':'3D')+' · '+7*this.n.initial.length+' native device sites · '+5*this.n.initial.length+' mergers',12,18);g.font=10*dpr+'px system-ui';g.fillText('Dashed lines: actual logical connections, not solid tracks',12,h-10);
   c.dataset.view=this.top?'top':'3d';c.dataset.roomCount=String(this.n.initial.length);c.dataset.edgeCount=String(this.edges.length);c.dataset.leafCount=String(7*this.n.initial.length);c.dataset.nativeLinks=String(G.links.length);c.dataset.control=D.control==null?'':String(D.control);c.dataset.camera=JSON.stringify({yaw:this.yaw,pitch:this.pitch,zoom:this.zoom,follow:this.follow,target:this.target});
  }
 

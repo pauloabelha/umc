@@ -102,7 +102,7 @@ export function presentRun(run) {
     direct: Boolean(direct),
     construction: direct ? 'direct' : 'compiled',
     hasRooms,
-    expanded: Boolean(direct && hasRooms),
+    expanded: false,
     expandable: n.initial.length <= 2,
     title: lesson.title ?? titles[id],
     source: run.m?.source ?? 'Direct component wiring. This construction has no MarbleC source.',

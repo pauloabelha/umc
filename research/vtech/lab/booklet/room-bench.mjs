@@ -1,3 +1,4 @@
+import {viewToolbar} from './view-toolbar.mjs';
 import {playback, portFields} from './controls.mjs';
 import {installationNote, roomReading} from './room-observations.mjs';
 import {stageWithTools, observations} from './player.mjs';
@@ -13,11 +14,6 @@ export function roomBench(host, input, semantic, layout, component) {
   let scene, worker, frame, playing, pending, state, last, credit, navigation;
   const body = el(host, 'section', 'simulation-session');
   const controls = el(body, 'div');
-  function button(parent, label, onclick) {
-    const b = el(parent, 'button', '', label);
-    b.onclick = onclick;
-    return b;
-  }
   function resume() {
     playing = true;
     last = credit = 0;
@@ -44,46 +40,20 @@ export function roomBench(host, input, semantic, layout, component) {
   });
   const stage = el(body, 'div', 'simulation-stage');
   const status = el(body, 'output', 'simulation-status');
-  const modes = el(body, 'div', 'part-bar');
-  function toggle(label, fn) {
-    const b = button(modes, label, () => {
-      const enabled = b.getAttribute('aria-pressed') !== 'true';
-      press(b, enabled);
-      fn(enabled);
-    });
-    return b;
-  }
-  function press(b, on) {
-    b.setAttribute('aria-pressed', String(on));
-  }
-
-  const orbit = button(modes, '3D', () => project(false)),
-    flat = button(modes, '2D', () => project(true));
-  function project(on) {
-    press(flat, on);
-    press(orbit, !on);
-    scene.flat(on);
-  }
-  const cubes = toggle('Cubes', (on) => appearance(on ? 'cubes' : 'parts'));
-  const colliders = toggle('Colliders', (on) => appearance(on ? 'colliders' : 'parts'));
-  function appearance(mode) {
-    press(cubes, mode === 'cubes');
-    press(colliders, mode === 'colliders');
-    scene.appearance(mode);
-  }
+  const modes = el(body, 'div');
+  const view = viewToolbar(modes, {
+    flat: (on) => scene.flat(on),
+    appearance: (mode) => scene.appearance(mode),
+    follow(on, target) {
+      scene.watch(on ? (target ?? state.view.balls.at(-1)?.material) : null);
+      scene.follow(on);
+      if (on) updateView();
+    },
+    fit: () => scene.fit(),
+  });
   function updateView() {
     if (state && scene) navigation?.update(scene.update(state.view));
   }
-  function watch(material) {
-    press(follow, !!material);
-    scene.watch(material);
-    scene.follow(!!material);
-    if (material) updateView();
-  }
-  const follow = toggle('Follow', (on) => {
-    watch(on ? state.view.balls.at(-1)?.material : null);
-    if (!on) scene.fit();
-  });
   const caption = el(body, 'p', 'caption');
   const trace = el(body, 'details', 'bench-links');
   el(trace, 'summary', '', 'Observed contacts');
@@ -138,8 +108,7 @@ export function roomBench(host, input, semantic, layout, component) {
       canStep: state?.phase === 'running' && !pending,
       fields: {inlet: {allowed: phase === 'ready' ? state.allowed : undefined}},
     });
-    for (const b of modes.children) b.disabled = !scene;
-    follow.disabled = !state?.view.balls.length;
+    view.enable(!!scene, !!state?.view.balls.length);
   }
   function fail(error) {
     clear();
@@ -169,12 +138,10 @@ export function roomBench(host, input, semantic, layout, component) {
         try {
           scene = createScene(stage, parts.board, parts, (leaf, section) => {
             navigation?.focus(leaf, section);
-            press(follow, false);
-            scene.follow(false);
+            view.follow(false);
           });
-          navigation = roomNavigation(camera, scene, watch);
-          for (const b of [follow, cubes, colliders]) press(b, false);
-          project(false);
+          navigation = roomNavigation(camera, scene, (target) => view.follow(!!target, target));
+          view.reset();
         } catch (err) {
           return fail(err.message);
         }
@@ -184,10 +151,7 @@ export function roomBench(host, input, semantic, layout, component) {
       Object.assign(host.dataset, reading.dataset);
       status.textContent = reading.text;
       log.textContent = reading.log;
-      if (data.phase !== 'running' && follow.getAttribute('aria-pressed') === 'true') {
-        watch(null);
-        scene.fit();
-      }
+      if (data.phase !== 'running' && view.following) view.fit();
       updateView();
       renderControls();
       schedule();

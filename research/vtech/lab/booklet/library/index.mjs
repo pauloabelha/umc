@@ -114,6 +114,7 @@ function network(run, id) {
     inputs: Object.keys(entries),
     inletLabels: Object.fromEntries(Object.keys(entries).map((k) => [k, k.toUpperCase()])),
     outputs: Object.keys(exits),
+    outletLines: Object.freeze({...exits}),
     state: register
       ? 'Paired copies of each digit agree at a completed request.'
       : lesson.direct

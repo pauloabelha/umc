@@ -105,12 +105,12 @@ test-merge-browser.mjs
 test-return-browser.mjs
 390 loop native [ '1', '0', '1', '0', '1' ] 69 cut failed as expected
 390 loop physics [ '1', '0' ] 50.416666666666664 cut failed as expected
-390 counter native [ '10', '11', '00', '01' ] 65 cut failed as expected
+390 counter native [ '10', '11', '00', '01' ] 73 cut failed as expected
 390 counter physics [ '10', '11' ] 60.016666666666666 cut failed as expected
 1440 loop native [ '1', '0', '1', '0', '1' ] 69 cut failed as expected
 1440 loop physics [ '1', '0' ] 50.416666666666664 cut failed as expected
 1440 counter native [ '10', '11', '00', '01' ] 73 cut failed as expected
-1440 counter physics [ '10', '11' ] 60.016666666666666 cut failed as expected
+1440 counter physics [ '10', '11' ] 59.21666666666667 cut failed as expected
 test-ripple-browser.mjs
 390 inc PASS 4 repeated drops
 390 dec PASS 4 repeated drops

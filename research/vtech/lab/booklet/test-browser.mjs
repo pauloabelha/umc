@@ -1,3 +1,4 @@
+import {moreAction} from './browser-tools.mjs';
 import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
 const b = await chromium.launch({
@@ -37,7 +38,7 @@ try {
         node.value = i;
         node.dispatchEvent(new Event('change'));
       }, input);
-      await page.locator('#finish').click();
+      await moreAction(page, '#finish');
       await page.waitForFunction(() => window.__booklet.run.done && !window.__booklet.queued);
       const x = await page.evaluate(() => {
         let n = window.__booklet.run.net.calls;

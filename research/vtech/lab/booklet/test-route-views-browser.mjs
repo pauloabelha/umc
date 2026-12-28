@@ -81,6 +81,7 @@ try {
       assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
     await p.goto(base + '/research/vtech/lab/booklet/index.html?lesson=direct-shared&returns=reference');
     await p.getByRole('button', {name: /Toggle input bit D/}).waitFor();
+    await layer('umc');
     const diagram = p.locator('#direct-diagram');
     await diagram.locator('[data-diagram-bit]').waitFor();
     const bit = diagram.locator('[data-diagram-bit]');

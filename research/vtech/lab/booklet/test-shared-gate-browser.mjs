@@ -143,15 +143,16 @@ try {
       }
       await p.screenshot({path: '/tmp/shared-' + layer + '-' + width + '.png'});
     }
-    const scope = p.locator('#physical-scope');
-    await setPanel(scope, 'details.installed');
+    const scope = p.locator('#engineering');
+    await setPanel(p, '#engineering');
     for (const label of ['3 × M-08 rocker', '1 × M-18 barrel', '3 × M-56 sorter', '5 × merge'])
       assert(await scope.getByRole('button', {name: label, exact: true}).isVisible());
     assert.match(await scope.innerText(), /20 actual semantic connections/);
-    await scope.getByRole('button', {name: 'Inspect fixed wiring'}).click();
+    await p.locator('[data-layer=native]').click();
+    await viewTools(p);
+    await p.locator('#inspect-room').click();
     assert.equal(await p.locator('body').getAttribute('data-execution-layer'), 'native');
     await p.locator('[data-layer=physics]').click();
-    await setPanel(scope, 'details.installed');
     await scope.getByRole('button', {name: '5 × merge'}).click();
     assert(await p.locator('#mechanism').isVisible());
     await p.getByRole('button', {name: 'VTech physics'}).click();

@@ -18,6 +18,7 @@ const layout = {
   id: 'room-layout',
   query: 'returns',
   label: 'Return layout. Changing resets the simulation',
+  prompt: {compact: 'Which requests bring the same helper back to the barrel?'},
   options: [
     ['reference', '58 wheels'],
     ['compact', '19 · prototype'],
@@ -30,7 +31,7 @@ const load = {
 };
 const lessons = [
   ['direct-bit', 'Bit'],
-  ['simple-loop', 'Loop', load],
+  ['simple-loop', 'Loop', load, placed, simpleExperiment],
   ['direct-loop', 'One-Bit Loop'],
   ['direct-counter', 'Two-bit counter'],
   ['direct-inc', 'INC'],
@@ -39,20 +40,22 @@ const lessons = [
   ['merge', 'Merge'],
   ['barrel', 'Barrel'],
   ['magnetic', 'Magnetic sorter'],
-  ['direct-shared', 'Shared bit', layout],
+  ['direct-shared', 'Shared bit', layout, powered],
   ['direct-decjz', 'DECJZ'],
   ['direct-bidirectional', 'Shared INC / DEC'],
   ['direct-fixed-counter', 'Shared INC / DECJZ'],
 ];
 export const catalog = new Map();
-for (const [id, name, option] of lessons)
+for (const [id, name, option, adapter, assembly] of lessons)
   catalog.set(id, {
     id,
     name,
     option,
     copy: mechanismText[id] ?? content[id],
     group: 'Components · UMC and VTech',
-    standalone: !!mechanismText[id] || option === load,
+    adapter: adapter ?? (mechanismText[id] ? device : undefined),
+    assembly,
+    standalone: !!mechanismText[id] || !!assembly,
     query: mechanismText[id] ? 'mechanism' : 'lesson',
   });
 for (const [id, copy] of Object.entries(content))
@@ -102,15 +105,8 @@ const isa = {
   note: 'The Marbly interpreter runs the compiled listing. The circuit checks every instruction boundary.',
 };
 
-// Both modes of an isolated device share one camera and distinct live states.
-function device(id, physical, component) {
-  return {
-    host: 'mechanism',
-    key: 'device',
-    mount: (host) => createMechanismView(id, host, component),
-    activate: (view) => view.show(physical),
-  };
-}
+// Adapters supply sessions, never chapter markup. The same projection can
+// have its own solver or share a camera across independent executions.
 function session(mount, physical = false) {
   return {
     host: physical ? 'physics-note' : 'transport',
@@ -118,14 +114,63 @@ function session(mount, physical = false) {
   };
 }
 
+function device({id, component}) {
+  const surface = {
+    host: 'mechanism',
+    key: 'device',
+    mount: (host) => createMechanismView(id, host, component),
+  };
+  return {
+    native: {
+      ...surface,
+      activate: (view) => view.show(false),
+      note: 'A step executes a local component transition.',
+    },
+    physics: {...surface, activate: (view) => view.show(true)},
+  };
+}
+
+function placed({id, component, input, run, assembly, graph}) {
+  const builder = new VTechBuilder(component);
+  const start = (host, mode) =>
+    bench(host, boardRun(run?.lesson.direct ?? id, input, mode, {builder, assembly}));
+  return {
+    native: component.outputs.length
+      ? graph
+      : {
+          ...session((host) => start(host, 'semantic')),
+          note: 'One marble circulates. Each step marks the next contact along the return.',
+        },
+    physics: session((host) => start(host, 'physics'), true),
+  };
+}
+
+function powered({input, option, component, graph}) {
+  const start = (host, semantic) => roomBench(host, input, semantic, option, component);
+  return {
+    native: {
+      ...session((host) => start(host, true)),
+      inspect: graph,
+      note: 'Blind uses the returns. Branch goes straight to D. Both retain the same B.',
+    },
+    physics: session((host) => start(host, false), true),
+    resolve: () => installedRoom(input, option),
+  };
+}
+
 export function lessonFor(entry, run, option, root) {
   const {id} = entry;
-  const assembly = entry.option === load ? simpleExperiment() : run?.net.assembly;
+  const assembly = entry.assembly?.() ?? run?.net.assembly;
   const component = root ?? describe(run, id, assembly);
-  const builder = new VTechBuilder(component);
   const traces = run ? upperTraces(run) : {};
-  const available = layersFor(id, run, traces);
   const graph = run && circuit(run);
+  const input = run?.input[0] ?? option;
+  const adapter = entry.adapter ?? (assembly ? placed : null);
+  const {
+    native = graph,
+    physics,
+    resolve,
+  } = adapter?.({id, component, run, input, option, assembly, graph}) ?? {};
   const layers = {};
   if (traces.source) layers.source = source;
   if (traces.isa) layers.isa = isa;
@@ -136,53 +181,30 @@ export function lessonFor(entry, run, option, root) {
       badge: 'Wiring',
       note: 'Step advances one crossing. The contact model checks every completed crossing.',
     };
-  let native = graph,
-    physics,
-    resolve;
-  const input = run?.input[0] ?? option;
-  const example = {
-    word: run?.input[0],
-    inlet: run?.input[1],
-    material: entry.option === load ? option : undefined,
-  };
-  if (assembly) {
-    const kind = run?.lesson.direct ?? id;
-    const start = (host, mode) => bench(host, boardRun(kind, input, mode, {builder, assembly}));
-    if (!component.outputs.length)
-      native = {
-        ...session((host) => start(host, 'semantic')),
-        badge: 'Port by port',
-        note: 'One marble circulates. Each step marks the next contact along the return.',
-      };
-    physics = session((host) => start(host, 'physics'), true);
-  } else if (entry.option === layout) {
-    const start = (host, semantic) => roomBench(host, input, semantic, option, component);
-    native = {
-      ...session((host) => start(host, true)),
-      badge: 'Port by port',
-      inspect: graph,
-      note: 'Blind uses the returns. Branch goes straight to D. Both retain the same B.',
-    };
-    physics = {...session((host) => start(host, false), true), inventory: true};
-    resolve = () => installedRoom(input, option);
-  } else if (entry.standalone) {
-    native = {
-      ...device(id, false, component),
-      badge: 'Leaf transitions',
-      note: 'A step executes a local component transition.',
-    };
-    physics = device(id, true, component);
-  }
-  layers.native = native;
+  layers.native = {...native, badge: 'Leaf transitions'};
   if (physics)
     layers.physics = {
       ...physics,
-      badge: id === 'direct-problem' ? 'DEC · candidate' : 'Candidate physics',
+      badge: 'Candidate physics',
       note: 'Gravity and contacts determine the motion. Stock dimensions remain unverified.',
     };
-  if (Boolean(physics) !== (available.physics === 'candidate'))
-    throw Error('Missing or unlisted physics adapter for ' + id);
+  const available = layersFor(layers);
+  // The interface is always inspectable. Only a runnable adapter earns a
+  // simulation. Keep the missing layer separate from every live surface.
+  if (available.physics === 'open')
+    layers.physics = {
+      host: 'physics-note',
+      badge: 'Assembly open',
+      missing: true,
+      note: 'No connected physics assembly is available for this component.',
+    };
   const [kicker, title, idea, prompt, failure] = entry.copy;
+  const example = {
+    word: run?.input[0],
+    inlet: run?.input[1],
+    material: entry.assembly ? option : undefined,
+  };
+  let evidence;
   return {
     id,
     run,
@@ -194,20 +216,11 @@ export function lessonFor(entry, run, option, root) {
     title,
     idea,
     failure,
-    prompt:
-      entry.option === layout && option === 'compact'
-        ? 'Which requests bring the same helper back to the barrel?'
-        : prompt,
+    prompt: entry.option?.prompt?.[option] ?? prompt,
     references: references(id, run),
     optimization: () => optimization(component, id),
     inspection: {resolve, describe: annotations, example},
-    start: layers.source
-      ? 'source'
-      : physics?.host === 'physics-note' && !resolve && id !== 'direct-problem'
-        ? 'physics'
-        : layers.umc
-          ? 'umc'
-          : 'native',
-    evidence: (host, navigate, inspect) => explainPhysics(host, id, run, navigate, inspect),
+    start: layers.source ? 'source' : physics ? 'physics' : 'native',
+    evidence: () => (evidence ??= explainPhysics(component, available.physics === 'candidate')),
   };
 }

@@ -67,7 +67,6 @@
             <span id="mode-badge"></span>
           </div>
           <section data-surface id="physics-note" hidden>
-            <button id="close-gap" hidden aria-label="Close assembly notes">×</button>
             <div id="physical-scope"></div>
           </section>
           <section data-surface id="mechanism" hidden></section>
@@ -88,9 +87,8 @@
             </details>
           </section>
           <section data-surface id="transport" hidden></section>
-          <button id="inspect-room" hidden>Inspect fixed wiring</button>
           <section data-surface id="lower-window">
-            <div id="native-view" hidden>
+            <div id="native-view" class="viewbar" hidden>
               <button id="view-circuit">Circuit</button><button id="view-room">Inside</button>
             </div>
             <section id="visuals">
@@ -98,7 +96,7 @@
                 <div id="direct-diagram" hidden></div>
                 <div id="stock-view" hidden></div>
                 <button id="show-schematic" hidden aria-pressed="false">Inspect 3D wiring ↗</button>
-                <div id="graph-controls" class="stage-wrap">
+                <div id="graph-controls" class="stage-wrap graph-stage">
                   <canvas
                     id="net"
                     width="800"
@@ -109,19 +107,16 @@
                     <summary>View</summary>
                     <div class="view-options">
                       <div class="viewbar">
-                        <button id="orbit" aria-pressed="true">3D circuit</button>
-                        <button id="top" aria-pressed="false">Top view</button>
+                        <button id="orbit" aria-pressed="true">3D</button>
+                        <button id="top" aria-pressed="false">2D</button>
                         <button id="native-lattice" aria-pressed="false">Native leaves</button>
                         <button id="follow" aria-pressed="false">Follow</button>
-                        <button id="zoom-in" aria-label="Zoom in">+</button>
-                        <button id="zoom-out" aria-label="Zoom out">−</button>
-                        <button id="overview">Fit</button>
                       </div>
                     </div>
                   </details>
                 </div>
               </section>
-              <section id="room-section" class="stage-wrap">
+              <section id="room-section" class="stage-wrap graph-stage">
                 <canvas
                   id="room3d"
                   width="800"
@@ -132,15 +127,12 @@
                   <summary>View</summary>
                   <div class="view-options">
                     <div class="viewbar">
-                      <button id="room-orbit" aria-pressed="true">3D parts</button>
+                      <button id="room-orbit" aria-pressed="true">3D</button>
                       <button id="room-geometry" aria-pressed="false">Geometry</button>
-                      <button id="room-blocks" aria-pressed="false">Voxel parts</button>
-                      <button id="room-top" aria-pressed="false">Top routes</button>
+                      <button id="room-blocks" aria-pressed="false">Cubes</button>
+                      <button id="room-top" aria-pressed="false">2D</button>
                       <button id="room-follow" aria-pressed="false">Follow</button>
                       <button id="room-focus">Focus</button>
-                      <button id="room-reset">Fit</button>
-                      <button id="room-in">+</button>
-                      <button id="room-out">−</button>
                     </div>
                   </div>
                 </details>

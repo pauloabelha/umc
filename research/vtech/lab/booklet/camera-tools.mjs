@@ -1,30 +1,36 @@
 // The camera is a reader of the assembly. No operation here touches the solver.
-export function cameraTools(orbit, {fit, manual, pick, draw}) {
-  const canvas = orbit.domElement,
-    camera = orbit.object;
+export function cameraBar({fit, zoom, ids = {}}) {
   const bar = document.createElement('div');
   bar.className = 'camera-tools';
   bar.setAttribute('role', 'group');
   bar.setAttribute('aria-label', 'Camera');
-  canvas.parentElement.before(bar);
-  function button(text, name, action) {
+  function button(id, text, name, action) {
     const b = document.createElement('button');
     b.type = 'button';
+    if (ids[id]) b.id = ids[id];
     b.textContent = text;
     b.title = name;
     b.setAttribute('aria-label', name);
     b.onclick = action;
     bar.append(b);
   }
+  button('out', '−', 'Zoom out', () => zoom(1 / 1.5));
+  button('in', '+', 'Zoom in', () => zoom(1.5));
+  button('fit', 'Fit', 'Fit', fit);
+  return bar;
+}
+
+export function cameraTools(orbit, {fit, manual, pick, draw}) {
+  const canvas = orbit.domElement,
+    camera = orbit.object;
   function zoom(factor) {
     manual();
     camera.zoom = Math.min(orbit.maxZoom, Math.max(orbit.minZoom, camera.zoom * factor));
     camera.updateProjectionMatrix();
     draw();
   }
-  button('−', 'Zoom out', () => zoom(1 / 1.5));
-  button('+', 'Zoom in', () => zoom(1.5));
-  button('Fit', 'Fit', fit);
+  const bar = cameraBar({fit, zoom});
+  canvas.parentElement.before(bar);
   orbit.addEventListener('start', manual);
   orbit.addEventListener('change', draw);
 

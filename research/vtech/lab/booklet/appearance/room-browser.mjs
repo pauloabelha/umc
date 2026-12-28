@@ -1,6 +1,6 @@
+import {moreAction, viewTools} from '../browser-tools.mjs';
 import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
-import {viewTools} from '../browser-tools.mjs';
 
 const base = process.env.UMC_URL ?? 'http://127.0.0.1:4173';
 const browser = await chromium.launch({
@@ -25,7 +25,9 @@ try {
       });
     await page.goto(base + '/research/vtech/lab/booklet/index.html?lesson=direct-shared');
     await page.locator('[data-layer=native]').click();
+    await viewTools(page);
     await page.locator('#inspect-room').click();
+    await viewTools(page);
     await page.locator('#view-room').click();
     const canvas = page.locator('#room3d');
     await canvas.scrollIntoViewIfNeeded();
@@ -69,7 +71,7 @@ try {
     await page.locator('#room-reset').click();
     await page.locator('#room-orbit').click();
     await viewTools(page, false);
-    await page.locator('#step').click();
+    await moreAction(page, '#step');
     assert((await sample()).calls > start.calls);
     assert.deepEqual(errors, []);
     console.log(

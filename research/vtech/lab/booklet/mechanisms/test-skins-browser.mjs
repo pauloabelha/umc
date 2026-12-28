@@ -36,7 +36,7 @@ try {
       await p.selectOption('#chapter-picker', name);
       let identity;
       for (const selector of ['#mechanism-diagram', '#mechanism-physical-view']) {
-        if (selector === '#mechanism-physical-view') await p.locator('[data-layer=physics]').click();
+        await p.locator(selector === '#mechanism-physical-view' ? '[data-layer=physics]' : '[data-layer=native]').click();
         const host = p.locator(selector);
         const click = (label) => host.getByRole('button', {name: label, exact: true}).click();
         const wait = (result) =>

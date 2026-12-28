@@ -7,3 +7,10 @@ export async function setPanel(host, selector, open = true) {
 }
 
 export const viewTools = (host, open) => setPanel(host, 'details.view-tools', open);
+
+// Use the same optional actions a reader sees on the primary toolbar.
+export async function moreAction(host, selector) {
+  const more = host.locator('details.more-actions:visible');
+  await more.locator('summary').click();
+  await more.locator(selector).click();
+}

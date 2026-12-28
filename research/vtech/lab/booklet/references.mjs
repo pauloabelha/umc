@@ -1,5 +1,5 @@
 import chapters from './chapters.json' with {type: 'json'};
-export const git = 'https://github.com/pauloabelha/umc/blob/feature/recursive-component-algebra/';
+export const git = 'https://github.com/pauloabelha/umc/blob/main/';
 const lab = 'research/vtech/lab/',
   course = 'research/vtech/papers/umc-course/';
 const files = {merge: 'merge/dynamics.mjs', barrel: 'm18/dynamics.mjs', magnetic: '../m56/physics.mjs'};

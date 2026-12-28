@@ -6,7 +6,7 @@ export function roomNavigation(frame, scene, onView) {
   bar.className = 'room-lens';
   bar.setAttribute('aria-label', 'Component sections');
   caption.className = 'room-choice';
-  frame.querySelector('.view-options').prepend(bar, caption);
+  frame.querySelector('.view-options').append(bar, caption);
   const buttons = new Map();
   function add(parent, text, fn) {
     const b = document.createElement('button');

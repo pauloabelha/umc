@@ -32,8 +32,8 @@ function display(host, state, view, {current, data, text}) {
 export function ordinaryView(host, model) {
   host.replaceChildren();
   const view = partView(host, model.exp, model.scene);
-  const state = element(host, 'output', '', 'simulation-status');
   const evidence = document.getElementById('stock-evidence');
+  const state = element(evidence, 'output', '', 'simulation-status');
   wiring(evidence, model);
   return {
     update(...args) {

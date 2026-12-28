@@ -1,3 +1,4 @@
+import {viewToolbar} from './view-toolbar.mjs';
 import {cameraTools} from './camera-tools.mjs';
 import {stageWithTools} from './player.mjs';
 // Read-only, SI units. All display modes use the solver's body transforms.
@@ -132,7 +133,6 @@ export function partView(host, exp, {loop = false, color = 0x029bb4} = {}) {
     bar = document.createElement('div'),
     info = document.createElement('span');
   stage.className = 'simulation-stage';
-  bar.className = 'viewbar part-bar';
   info.className = 'caption';
   const frame = stageWithTools(stage, bar);
   host.append(frame, info);
@@ -179,10 +179,7 @@ export function partView(host, exp, {loop = false, color = 0x029bb4} = {}) {
   orbit.minZoom = 0.45;
   orbit.maxZoom = 10;
   orbit.enableDamping = false;
-  let follow = false,
-    mode = 'parts',
-    inside = false,
-    top = false,
+  let top = false,
     disposed = false,
     scheduled;
   function draw() {
@@ -197,13 +194,6 @@ export function partView(host, exp, {loop = false, color = 0x029bb4} = {}) {
         if (+canvas.dataset.zoom !== camera.zoom) canvas.dataset.zoom = camera.zoom;
         renderer.render(scene, camera);
       });
-  }
-  function button(title, fn) {
-    const b = document.createElement('button');
-    b.textContent = title;
-    b.onclick = fn;
-    bar.append(b);
-    return b;
   }
   function track(point) {
     camera.position.add(point.clone().sub(orbit.target));
@@ -267,55 +257,41 @@ export function partView(host, exp, {loop = false, color = 0x029bb4} = {}) {
     camera.bottom = -half;
     camera.left = (-half * w) / h;
     camera.right = (half * w) / h;
-    if (framed && !follow) return fit();
+    if (framed && !view.following) return fit();
     camera.updateProjectionMatrix();
     draw();
   }
-  function setFollow(value) {
-    follow = value;
-    followButton.setAttribute('aria-pressed', String(value));
-    if (follow && ball.visible) track(ball.position);
-  }
-  function projection(value) {
-    top = value;
-    orbit.enableRotate = !top;
-    overhead.setAttribute('aria-pressed', String(top));
-    orbit3d.setAttribute('aria-pressed', String(!top));
-    setFollow(false);
+  function overview() {
     info.textContent = '';
     delete canvas.dataset.focus;
     fit();
   }
-  const orbit3d = button('3D', () => projection(false)),
-    overhead = button('2D', () => projection(true));
-  const insideButton = button('Inside', () => {
-    inside = !inside;
-    display('parts');
+  const view = viewToolbar(bar, {
+    inside: canOpen,
+    // Canvas fallback does not implement instancing.
+    cubes: !renderer.isSoftware,
+    flat(value) {
+      top = value;
+      orbit.enableRotate = !top;
+      overview();
+    },
+    appearance(mode) {
+      canvas.dataset.appearance = mode;
+      canvas.dataset.cells = mode === 'inside' ? show('parts', true) : show(mode);
+      draw();
+    },
+    follow(on) {
+      if (on && ball.visible) track(ball.position);
+    },
+    fit: overview,
   });
-  insideButton.hidden = !canOpen;
-  const colliders = button('Colliders', () => display(mode === 'colliders' ? 'parts' : 'colliders'));
-  const lattice = button('Cubes', () => display(mode === 'cubes' ? 'parts' : 'cubes'));
-  function display(next) {
-    mode = next;
-    if (mode !== 'parts') inside = false;
-    canvas.dataset.appearance = inside ? 'inside' : mode;
-    canvas.dataset.cells = show(mode, inside);
-    insideButton.setAttribute('aria-pressed', String(inside));
-    lattice.setAttribute('aria-pressed', String(mode === 'cubes'));
-    colliders.setAttribute('aria-pressed', String(mode === 'colliders'));
-    draw();
-  }
-  display('parts');
-  // Canvas fallback does not implement instancing.
-  if (renderer.isSoftware) lattice.hidden = true;
-  const followButton = button('Follow', () => setFollow(!follow));
   canvas.dataset.owners = [...byId.keys()].join(' ');
   cameraTools(orbit, {
     draw,
-    fit: () => projection(top),
+    fit: view.fit,
     manual() {
       framed = false;
-      setFollow(false);
+      view.follow(false);
     },
     pick(e) {
       const r = canvas.getBoundingClientRect(),
@@ -339,7 +315,7 @@ export function partView(host, exp, {loop = false, color = 0x029bb4} = {}) {
       while (group.parent !== world) group = group.parent;
       const owner = group.userData.owner,
         part = byId.get(owner);
-      setFollow(false);
+      view.follow(false);
       camera.zoom = Math.max(camera.zoom, loop ? 2.65 : 1.94);
       camera.updateProjectionMatrix();
       track(hit.point);
@@ -350,7 +326,7 @@ export function partView(host, exp, {loop = false, color = 0x029bb4} = {}) {
   const observer = new ResizeObserver(resize);
   observer.observe(stage);
   resize();
-  projection(false);
+  view.reset();
   return {
     update({position, mechanisms = []}) {
       for (const body of mechanisms) {
@@ -363,7 +339,7 @@ export function partView(host, exp, {loop = false, color = 0x029bb4} = {}) {
       if (position) {
         ball.position.fromArray(position);
         halo.position.copy(ball.position);
-        if (follow) track(ball.position);
+        if (view.following) track(ball.position);
       }
       draw();
     },
