@@ -145,16 +145,17 @@ try {
       for (const [i, port] of [...'SSLL'].entries()) {
         await host.locator('[data-field=inlet]').selectOption(port);
         await click('Run');
-        const result = i === 3 ? 'fail' : 'pass';
-        const count = Math.min(i + 1, 3);
+        const count = i + 1;
         await page
-          .locator('#physical-scope[data-result=' + result + '][data-drops="' + count + '"]')
+          .locator('#physical-scope[data-result=pass][data-drops="' + count + '"]')
           .waitFor({timeout: 180000});
       }
-      assert.match(await host.locator('output').innerText(), /B took the control outlet at X/);
-      assert.equal(await host.getAttribute('data-out'), '');
-      assert.equal(await host.getAttribute('data-word'), '1');
-      console.log(width, 'physics reproduces rejected SSLL from 0');
+      assert.equal(await host.getAttribute('data-out'), 'Lexit');
+      assert.equal(await host.getAttribute('data-word'), '0');
+      const events = await host.locator('.bench-links pre').textContent();
+      assert.doesNotMatch(events, /B  X\.control/);
+      assert.match(events, /B  X\.helper/);
+      console.log(width, 'physics retains the resident after SSLL from 0');
     }
     await chooser.selectOption('compact');
     await page.locator('#physical-scope[data-layout=compact] canvas').waitFor();

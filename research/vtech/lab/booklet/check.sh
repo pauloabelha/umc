@@ -39,11 +39,20 @@ node loop/test-simple.mjs | cmp - loop/simple.jsonl
 node m08/test-dynamics.mjs | cmp - m08/dynamics-receipt.json
 node m08/test-ports.mjs | cmp - m08/ports.jsonl
 node mechanisms/test.mjs | cmp - mechanisms/receipt.jsonl
+node separation/test-sorter.mjs
+node separation/verify.mjs
+node connected/test-contract.mjs | cmp - <(gzip -dc connected/semantic.jsonl.gz)
+node connected/test-display.mjs
+node connected/test-geometry.mjs
+node connected/neck-test.mjs > /dev/null
+node connected/verify.mjs
 if [[ "${1:-}" == "--full" ]]; then
   node library/test.mjs --programs
   node compact/verify.mjs --replay
   node compact-room/verify.mjs --replay
   node joint-room/verify.mjs --replay
+  node separation/verify.mjs --screen
+  node connected/verify.mjs --replay
   node joint-room/screen.mjs | cmp - joint-room/screen.jsonl
   node joint-room/confluence-test.mjs all | cmp - joint-room/confluence.jsonl
   node library/test-optimizer.mjs --all | LC_ALL=C sort | cmp - <(gzip -dc library/optimization.jsonl.gz)

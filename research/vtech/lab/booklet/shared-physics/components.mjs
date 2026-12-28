@@ -90,8 +90,11 @@ export function createWorld() {
 }
 
 export function buildBarrel(world, settings = {}, cut = null, fieldOff = false) {
-  const {gap, nearShift, mouth, width, drop, ...tuning} = {...barrelLayout, ...settings};
-  const x = installSorter(world, 'X', {nearShift, omitted: cut, fieldOff});
+  const {gap, nearShift, mouth, width, drop, rim, rimSegments, ...tuning} = {
+    ...barrelLayout,
+    ...settings,
+  };
+  const x = installSorter(world, 'X', {nearShift, omitted: cut, fieldOff, rim, rimSegments});
   const y = barrelSettings.receiverY - drop;
   const origin = relative(x.strip.origin, [4, y + gap, 0]);
   const assembly = installM18(world, {

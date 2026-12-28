@@ -140,8 +140,9 @@ export function createJointRoom(options = {}) {
   return createRoomPhysics({
     bit,
     cut,
-    settings: {barrel: {balance: options.balance ?? 2.5}},
-    feed: barrelFeed({x: options.x ?? -0.004, y: neck, leftExtension: 0.04}),
+    world: options.world,
+    settings: {barrel: {balance: options.balance ?? 2.5, ...options.barrel}},
+    feed: barrelFeed({x: options.x ?? -0.004, y: neck, throat: options.throat, leftExtension: 0.04}),
     install(world, parts) {
       const r = installJoint(world, parts, options);
       options.onInstall?.(world, parts, r);
@@ -179,6 +180,7 @@ function selectedPlan(parts) {
     throw Error('No minimum plan at the screened location');
   return best;
 }
+export const separatorProfile = Object.freeze({rim: 0.4, balance: 2.6});
 export function createSharedRoom(bit) {
-  return createJointRoom({...center, bit, optimize: true});
+  return createJointRoom({...center, bit, barrel: separatorProfile, optimize: true});
 }

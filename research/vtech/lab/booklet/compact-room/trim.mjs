@@ -42,7 +42,7 @@ export function trimInlet(c) {
 // Last pitch in a compact return. 60 mm wide return meets a 35 mm wide
 // collector tongue. Keep the outside wall continuous and bring the inside
 // wall and channel bed to the exact terminal frame. This is a custom seam.
-export function collar({length = 0.06, drop, offset}) {
+export function collar({length = 0.06, drop, offset, allowance = 0.0005}) {
   if (!(drop >= 0 && drop < 0.012 && Math.abs(offset) <= 0.0125001)) throw Error('Bad terminal fit');
   const vertices = [],
     indices = [],
@@ -69,7 +69,7 @@ export function collar({length = 0.06, drop, offset}) {
       // wall plane, leaving a quarter mm of running clearance at the bed.
       const slope = 25 / 107;
       const yLocal = up === 0.04 ? 0.04 - 0.0175 * f : up;
-      const miter = i === 12 ? yLocal * slope - 0.0005 * Math.hypot(1, slope) : 0;
+      const miter = i === 12 ? yLocal * slope - allowance * Math.hypot(1, slope) : 0;
       vertices.push(x + miter, y + yLocal, z + from);
     }
     if (i)

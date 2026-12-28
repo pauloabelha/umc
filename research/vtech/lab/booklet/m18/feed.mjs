@@ -14,11 +14,12 @@ export function barrelFeed({
   y = 0.072,
   cut = null,
   distance = 0.14,
+  throat,
   leftExtension = 0,
 } = {}) {
   return (world, source) => {
     const origin = source.origin.map((n, i) => n * pitch + [x, y, 0][i]);
-    const {entry, geometry} = installMerge(world, {id: 'merge3', origin, cut, leftExtension});
+    const {entry, geometry} = installMerge(world, {id: 'merge3', origin, cut, throat, leftExtension});
     const children = board.children.filter((c) => geometry.some((s) => s.id === c.id));
     const edges = [
       ...board.edges,

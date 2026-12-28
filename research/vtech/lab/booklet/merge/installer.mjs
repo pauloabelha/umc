@@ -20,6 +20,7 @@ export function installMerge(
     funnelFriction = 0.2,
     boundaryOnly = true,
     continuous = false,
+    throat,
     leftExtension = 0,
   } = {},
 ) {
@@ -50,10 +51,45 @@ export function installMerge(
     world.createCollider(d, fixed);
     shapes.push({shape, position, rotation, color, owner});
   }
+  // Optional centering taper in the final approach. Start downstream
+  // of the upper collector. End in a parallel channel, keeping its bed,
+  // wall thickness, height, slope and centreline unchanged.
+  function tapered(section, width) {
+    if (!(width >= 0.023 && width <= 0.035)) throw Error('T-08 width out of bounds');
+    const {indices, vertices} = section;
+    const last = vertices.slice(-24);
+    const v = vertices.slice(0, -24),
+      f = indices.slice(0, -48);
+    for (const [x, w] of [
+      [-0.12, 0.035],
+      [-0.08, width],
+      [-0.048, width],
+    ]) {
+      const n = v.length / 3 - 8;
+      for (let i = 0; i < 24; i += 3) {
+        const z = last[i + 2];
+        v.push(
+          x,
+          last[i + 1] - ((x + 0.048) * railSlope) / (0.155 - railDistance),
+          z + (Math.sign(z) * (w - 0.035)) / 2,
+        );
+      }
+      for (let i = 0; i < 8; i++) {
+        const a = n + i,
+          c = n + ((i + 1) % 8);
+        f.push(a, a + 8, c, a + 8, c + 8, c);
+      }
+    }
+    return {...section, vertices: v, indices: f};
+  }
   function component(def, name, offset = [0, 0, 0], friction) {
     for (const b of def.physical(name).bodies)
       collider(
-        continuous ? b.shape : (b.collisionShape ?? b.shape),
+        name === 'left T-08' && throat?.rail
+          ? tapered(b.shape, throat.rail)
+          : continuous
+            ? b.shape
+            : (b.collisionShape ?? b.shape),
         add(b.position, offset),
         b.rotation,
         b.color,
@@ -61,7 +97,13 @@ export function installMerge(
         friction ?? b.friction ?? 0.2,
       );
   }
-  if (cut !== 'bowl') component(m03CollectorModel(), 'M-03', [0, 0, 0], funnelFriction);
+  if (cut !== 'bowl')
+    component(
+      m03CollectorModel({throat: throat?.rail ? undefined : throat}),
+      'M-03',
+      [0, 0, 0],
+      funnelFriction,
+    );
   if (!boundaryOnly) component(t10SpiralModel(), 'T-10', [0, spiralShift, 0]);
   for (const s of [-1, 1]) {
     const side = s < 0 ? 'left' : 'right';

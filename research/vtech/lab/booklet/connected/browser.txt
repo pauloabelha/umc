@@ -1,0 +1,20 @@
+390 native framed 125 parts { pixels: 20199, margin: 25 }
+390 native 1 zero 0 128 { pixels: 20199, margin: 25 }
+390 native 2 zero 0 253 { pixels: 20199, margin: 25 }
+390 native 3 zero 0 378 { pixels: 20199, margin: 25 }
+390 native 4 zero 0 503 { pixels: 20199, margin: 25 }
+390 native 5 zero 0 628 { pixels: 20199, margin: 25 }
+390 physics framed 125 parts { pixels: 20199, margin: 25 }
+390 physics 1 zero 0 178.86041666666668 { pixels: 20199, margin: 25 }
+390 physics 2 zero 0 356.03125 { pixels: 20199, margin: 25 }
+390 PASS repeated DECJZ across three layers and both installed room instances
+1440 native framed 125 parts { pixels: 68707, margin: 31 }
+1440 native 1 decremented 2 10 { pixels: 68707, margin: 31 }
+1440 native 2 decremented 1 30 { pixels: 68707, margin: 31 }
+1440 native 3 decremented 0 37 { pixels: 68707, margin: 31 }
+1440 native 4 zero 0 162 { pixels: 68707, margin: 31 }
+1440 native 5 zero 0 287 { pixels: 68707, margin: 31 }
+1440 physics framed 125 parts { pixels: 68707, margin: 31 }
+1440 physics 1 decremented 2 5.729166666666667 { pixels: 68707, margin: 31 }
+1440 physics 2 decremented 1 25.172916666666666 { pixels: 68707, margin: 31 }
+1440 PASS repeated DECJZ across three layers and both installed room instances

@@ -1,3 +1,4 @@
+import {boardCore} from './connected/contract.mjs';
 import {jointCore, swappedTopology} from './joint-room/contract.mjs';
 import {typeLabels} from './library/materials.mjs';
 // The book chooses examples and supplies backends. It never edits a component's wiring.
@@ -46,7 +47,7 @@ const lessons = [
   ['barrel', 'Barrel'],
   ['magnetic', 'Magnetic sorter'],
   ['direct-shared', 'Shared bit', layout, powered],
-  ['direct-decjz', 'DECJZ'],
+  ['direct-decjz', 'DECJZ', null, connected],
   ['direct-bidirectional', 'Shared INC / DEC'],
   ['direct-fixed-counter', 'Shared INC / DECJZ'],
 ];
@@ -71,16 +72,6 @@ for (const [id, copy] of Object.entries(content))
       name: 'Program · ' + id.toUpperCase(),
       group: 'Programs · MarbleC to VTech',
     });
-
-async function installedRoom(bit, layout) {
-  const {installRoom, installedComponent, returnReport} = await import('./room-installation.mjs');
-  const rig = await installRoom(bit, layout);
-  try {
-    return {node: installedComponent(bit, rig), report: returnReport(rig)};
-  } finally {
-    rig.dispose();
-  }
-}
 
 function circuit(run) {
   const placed = run.net.kind === 'ordinary-rockers';
@@ -147,27 +138,46 @@ function placed({id, component, input, run, assembly, graph}) {
   };
 }
 
-function powered({input, option, component, graph}) {
+function connected(context) {
+  return roomSessions(context, {
+    layout: 'connected',
+    inventory: () => boardCore(context.input),
+    note: 'Prepare places one B in each barrel. Run sends one C through the board.',
+  });
+}
+
+function powered(context) {
+  const shared = context.option === 'shared';
+  return roomSessions(context, {
+    layout: context.option,
+    inventory: shared ? () => jointCore(context.input, swappedTopology) : undefined,
+    note: 'Blind uses the returns. Branch goes straight to D. Both retain the same B.',
+  });
+}
+
+function roomSessions({input, component, graph}, {layout, inventory, note}) {
   let installation;
-  const inspect = () => (installation ??= installedRoom(input, option));
-  const start = (host, semantic) => roomBench(host, input, semantic, option, component);
+  const inspect = () =>
+    (installation ??= import('./room-installation.mjs').then(({inspectInstallation}) =>
+      inspectInstallation(input, layout),
+    ));
+  const start = (host, semantic) => roomBench(host, input, semantic, layout, component);
   return {
     native: {
       ...session((host) => start(host, true)),
-      inspect:
-        option === 'shared'
-          ? {
-              ...graph,
-              label: 'Inspect original wiring',
-              note: 'The original wiring has four returns. Open Structure to inspect the shared returns.',
-            }
-          : graph,
-      note: 'Blind uses the returns. Branch goes straight to D. Both retain the same B.',
+      inspect: inventory
+        ? {
+            ...graph,
+            label: 'Inspect original wiring',
+            note: 'Open Structure for the installed tracks and shared returns.',
+          }
+        : graph,
+      note,
     },
     physics: session((host) => start(host, false), true),
     resolve: async () => (await inspect()).node,
     report: async () => (await inspect()).report,
-    inventory: option === 'shared' ? () => jointCore(input, swappedTopology) : undefined,
+    inventory,
   };
 }
 

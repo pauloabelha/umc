@@ -78,7 +78,7 @@ try {
       const direct = id.startsWith('direct-');
       const device = ['merge', 'barrel', 'magnetic'].includes(id);
       const open = direct
-        ? ['direct-decjz', 'direct-fixed-counter', 'direct-bidirectional'].includes(id)
+        ? ['direct-fixed-counter', 'direct-bidirectional'].includes(id)
         : !device && id !== 'simple-loop';
       assert.equal(await physics.getAttribute('data-availability'), open ? 'open' : 'candidate', id);
       assert.equal(await p.locator('#physics-status').textContent(), open ? 'Unbuilt' : '', id);
@@ -164,7 +164,7 @@ try {
         assert.equal(await p.evaluate(() => window.__booklet.run.net.calls), 1);
         await layer('native');
         const room = await p.evaluate(() => window.__booklet.run.net.kind !== 'ordinary-rockers');
-        if (id === 'direct-shared') await p.locator('#transport canvas').waitFor();
+        if (room && !open) await p.locator('#transport canvas').waitFor();
         else if (room) {
           await p.locator('#net').waitFor();
           assert(await p.locator('#room3d').isHidden());
@@ -178,7 +178,7 @@ try {
         } else await p.locator('#circuit-window canvas:visible').first().waitFor();
         const beforeNotes = await p.evaluate(() => window.__booklet.displayedContacts);
         await layer('physics');
-        if (room && id !== 'direct-shared') {
+        if (room && open) {
           const surface = p.locator('#physical-scope');
           assert.equal(await physics.getAttribute('aria-pressed'), 'true');
           assert.equal(await p.locator('[data-surface]:visible').count(), 1);

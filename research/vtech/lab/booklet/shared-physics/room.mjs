@@ -34,6 +34,7 @@ export const createPoweredRoomPhysics = (options = {}) =>
   });
 const template = experiment('room', ['merge3', 'B', 'X', 'C', 'H', 'merge4', 'D', 'S0', 'S1']);
 export async function createRoomPhysics({
+  world: sharedWorld,
   bit = 0,
   cut = null,
   fieldOff = false,
@@ -42,7 +43,7 @@ export async function createRoomPhysics({
   settings: {clearance = 0.003, seam = 0, barrel = {}} = {},
 } = {}) {
   await initPhysics();
-  const world = createWorld();
+  const world = sharedWorld ?? createWorld();
   const edge = template.edges.find((e) => e.from === cut);
   const omitted = edge?.to.split('.')[0];
   const b = buildBarrel(world, barrel, omitted, fieldOff);
@@ -129,6 +130,11 @@ export async function createRoomPhysics({
       events.push(record);
       ball.visits.push(record);
     };
+    sample(prev, q, v, tick, event);
+    ball.prev = q;
+  }
+  // Passive, reusable room-local planes. The enclosing world owns time.
+  function sample(prev, q, v, tick, event) {
     for (const feed of [m3, m4]) {
       const mark = {};
       feed.observe(mark, prev, q, tick);
@@ -142,7 +148,6 @@ export async function createRoomPhysics({
       const port = s.observe(prev, q, v);
       if (port) event(s.id + '.' + (port === 'far' ? 'control' : 'helper'));
     }
-    ball.prev = q;
   }
   function step() {
     if (status !== 'running') return;
@@ -172,12 +177,7 @@ export async function createRoomPhysics({
     }
     const held = !!balls[0].body && b.held(balls[0].prev);
     const escaped = balls.some((ball) => ball.body && ball.prev[1] < -16);
-    const settled =
-      phases.ready() &&
-      Math.abs(Math.abs(d.angle()) - 0.4) < 0.03 &&
-      Math.abs(d.mover.angvel().z) < 0.15 &&
-      Math.abs(b.angle()) < 0.05 &&
-      Math.abs(b.mover.angvel().z) < 0.15;
+    const settled = isSettled();
     const rearmed =
       blind &&
       transport &&
@@ -263,6 +263,15 @@ export async function createRoomPhysics({
     });
     if (pass && !preload) balls.pop();
   }
+  function isSettled() {
+    return (
+      phases.ready() &&
+      Math.abs(Math.abs(d.angle()) - 0.4) < 0.03 &&
+      Math.abs(d.mover.angvel().z) < 0.15 &&
+      Math.abs(b.angle()) < 0.05 &&
+      Math.abs(b.mover.angvel().z) < 0.15
+    );
+  }
   function snapshot() {
     return {
       mechanisms: transport?.mechanisms?.(),
@@ -275,6 +284,7 @@ export async function createRoomPhysics({
   }
   return {
     board,
+    station: {sample, isSettled, b, phases, d, m3, m4, transport, sorters},
     topology: transport?.topology,
     plan: transport?.plan,
     returnExp: transport?.returnExp,
@@ -288,7 +298,9 @@ export async function createRoomPhysics({
     drop,
     canDrop,
     step,
-    dispose: () => world.free(),
+    dispose: () => {
+      if (!sharedWorld) world.free();
+    },
     get events() {
       return events;
     },

@@ -10,6 +10,7 @@ const wires = {
   bit: 'm08/assembly.mjs',
   counter: 'loop/assembly.mjs',
   shared: 'library/powered.mjs',
+  decjz: 'connected/contract.mjs',
 };
 export function references(id, run, option) {
   const shared = id === 'direct-shared' && option === 'shared';
@@ -17,6 +18,7 @@ export function references(id, run, option) {
   const add = (label, href) => links.push({label, href, chapter: label.startsWith('PDF')});
   const [page] = chapters[id] ?? [],
     kind = run?.lesson.direct;
+  if (id === 'direct-decjz') add('Physics', git + lab + 'booklet/connected/board.mjs');
   if (shared) add('Shared returns', git + lab + 'booklet/joint-room/bank.mjs');
   else if (id === 'direct-shared')
     add('Shorter returns', git + lab + 'booklet/compact-room/protocol.md');
@@ -87,6 +89,7 @@ export function references(id, run, option) {
     'direct-bit': 'm08/README.md',
     'direct-loop': 'compact/README.md',
     'direct-counter': 'loop/README.md',
+    'direct-decjz': 'connected/README.md',
     'direct-shared': shared ? 'joint-room/README.md' : 'shared-physics/PROTOCOL.md',
   };
   add('Evidence', git + lab + 'booklet/' + (evidence[id] ?? 'README.md'));

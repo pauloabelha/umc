@@ -1,13 +1,13 @@
 # Shared Bit with eight powered wheels
 
-**Eight wheels suffice for the return geometry. Repeated operation still fails in simulation.** In the [booklet](../README.md), choose Shared bit, start at 0 and prepare one normal marble B. Send one control marble C per request. Wait for readiness each time.
+**The original eight-wheel installation exposed a separator failure.** The [current installation](../separation/README.md) changes the passive receiver rim and the barrel balance. It completed 58 requests over ten uninterrupted sequences. The results below describe the earlier installation. In the [booklet](../README.md), choose Shared bit, start at 0 and prepare one normal marble B. Send one control marble C per request. Wait for readiness each time.
 
 | Request | Marble that flips D | Expected exit of C |
 | --- | --- | --- |
 | Branch (S) | C | New D, either 0 or 1 |
 | Blind (L) | B | Lexit |
 
-Try `LLSS`. The exits are Lexit, Lexit, 1, 0. Now reset to 0 and try `SSLL`. On the last request, watch which outlet B takes at separator X.
+Try `LLSS`. The exits are Lexit, Lexit, 1, 0. Now reset to 0 and try `SSLL`. On the last request, watch B take the lower catch at X. The earlier installation missed it.
 
 ## Why the returns can share wheels
 

@@ -16,10 +16,10 @@ export function roomNavigation(frame, scene, onView) {
     parent.append(b);
     return b;
   }
-  const {byName, shortNames, coreNote} = scene.scope;
+  const {byName, shortNames, coreNote, tokenNames} = scene.scope;
   const select = document.createElement('select');
-  select.setAttribute('aria-label', 'Powered return');
-  select.append(new Option('Returns', ''));
+  select.setAttribute('aria-label', scene.scope.selectorLabel ?? 'Powered return');
+  select.append(new Option(scene.scope.selectorTitle ?? 'Returns', ''));
   const live = document.createElement('div');
   live.className = 'room-live';
   const markers = new Map();
@@ -76,7 +76,8 @@ export function roomNavigation(frame, scene, onView) {
         const loc = last.locations[m];
         b.hidden = !loc;
         if (!loc) continue;
-        b.textContent = m + (loc.near ? ' near ' : ' · ') + (shortNames[loc.id] ?? loc.id);
+        b.textContent =
+          (tokenNames?.[m] ?? m) + (loc.near ? ' near ' : ' · ') + (shortNames[loc.id] ?? loc.id);
         b.title = 'Follow ' + m + ' near ' + loc.id;
       }
     },

@@ -22,10 +22,12 @@ export const nominal = Object.freeze({
 });
 const rot = (a) => ({x: 0, y: 0, z: Math.sin(a / 2), w: Math.cos(a / 2)});
 export function trayProfile(p) {
+  // The wider upstream sections belong to the rejected intake study only.
+  if (p.intake !== undefined && !(p.intake >= 0.5 && p.intake <= 0.6)) throw Error('Invalid M18 intake');
   return [
-    [-1.25, 0.32, 0.35],
-    [-0.72, 0.17, 0.43],
-    [-0.15, 0.02, 0.51],
+    [-1.25, 0.32, Math.max(0.35, p.intake ?? 0)],
+    [-0.72, 0.17, Math.max(0.43, p.intake ?? 0)],
+    [-0.15, 0.02, Math.max(0.51, p.intake ?? 0)],
     [0.45, -0.1, 0.58],
     [0.86, -0.11, 0.58],
     [1.13, 0.03, p.mouth ?? 0.52],

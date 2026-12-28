@@ -1,3 +1,4 @@
+import {buildBoard} from './connected/board.mjs';
 import {createSharedRoom} from './joint-room/bank.mjs';
 import {jointRoom} from './joint-room/contract.mjs';
 import {poweredRoom} from './library/powered.mjs';
@@ -29,7 +30,7 @@ export function returnReport(rig) {
     notes: shared
       ? [
           'S0 and S1 are alternatives. C must return before the barrel can release B toward H. Each pair can share one lift bank.',
-          'The two banks can be busy together. A Blind request can still fail at the separator.',
+          'Both banks can be busy together. The taller receiver rim at X and the barrel balance still need physical measurements.',
         ]
       : [
           'Each outlet has a separate return. Choose the shared layout to compare how the same four outlets use two banks.',
@@ -46,4 +47,36 @@ export function returnReport(rig) {
       return [from, count + ' wheels', sink].filter(Boolean).join(' → ');
     }),
   };
+}
+
+function boardReport({rooms, links}) {
+  const wheels = (exp) => exp.parts.filter((p) => p.kind === 'FerryElevator').length;
+  const returns = rooms.reduce((n, room) => n + wheels(room.returnExp), 0);
+  const bridges = links.filter((link) => link.from);
+  const lifts = bridges.reduce((n, link) => n + wheels(link.exp), 0);
+  return {
+    title: returns + lifts + ' powered wheels',
+    notes: [
+      returns +
+        ' serve the returns inside the shared bits. The remaining ' +
+        lifts +
+        ' connect the rooms.',
+      'This counts the installed wheels. A minimum has yet to be established.',
+    ],
+    routes: bridges.map(({from, to, exp}) => [from, wheels(exp) + ' wheels', to].join(' → ')),
+  };
+}
+
+// Use the installation's own component and inventory for inspection.
+// The reader never reuses, advances or resets a running simulation.
+export async function inspectInstallation(input, layout) {
+  const board = layout === 'connected';
+  const rig = board ? await buildBoard(input, {semantic: true}) : await installRoom(input, layout);
+  try {
+    return board
+      ? {node: rig.component, report: boardReport(rig)}
+      : {node: installedComponent(input, rig), report: returnReport(rig)};
+  } finally {
+    rig.dispose();
+  }
 }

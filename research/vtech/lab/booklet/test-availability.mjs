@@ -4,6 +4,7 @@ import {catalog, lessonFor} from './booklet.mjs';
 import {chapterFor} from './run-presentation.mjs';
 import {newRun} from './model.mjs';
 import {content, mechanismText} from './reader-content.mjs';
+import {boardCore} from './connected/contract.mjs';
 import {decjzInventory} from './decjz-contract.mjs';
 import {sharedRoomInventory} from './shared-room-contract.mjs';
 
@@ -18,7 +19,8 @@ for (const [id, entry] of catalog) {
     const run = chapter && newRun(chapter, input);
     const page = lessonFor(entry, run, entry.option?.options[0][0]);
     const upper = !chapter || chapter.direct ? 'absent' : 'ready';
-    const candidate = !run || run.net.kind === 'ordinary-rockers' || chapter.direct === 'shared';
+    const candidate =
+      !run || run.net.kind === 'ordinary-rockers' || ['shared', 'decjz'].includes(chapter.direct);
     assert.deepEqual(
       page.available,
       {
@@ -63,17 +65,25 @@ for (const [id, entry] of catalog) {
       }
     } else if (id === 'direct-decjz') {
       // The second copy must not be expanded to inspect identical wiring.
-      const [first, second, join] = page.component.children;
+      const installed = await page.inspection.resolve();
+      assert.deepEqual(explainPhysics(installed, true).parts, info.parts);
+      const lifts = (node) =>
+        node.kind === 'FerryElevator' ? 1 : node.children.reduce((n, child) => n + lifts(child), 0);
+      const report = await page.optimization();
+      assert.equal(report.title, lifts(installed) + ' powered wheels');
+      assert.equal(
+        report.routes.length,
+        installed.children.filter((n) => n.kind === 'Connecting track').length,
+      );
+      const core = boardCore(input[0]);
+      const [first, second, join] = core.children;
       const repeated = new Proxy(second, {
         get(node, key) {
           assert(!['children', 'wires'].includes(key));
           return node[key];
         },
       });
-      assert.deepEqual(
-        explainPhysics({...page.component, children: [first, repeated, join]}, false),
-        info,
-      );
+      assert.deepEqual(explainPhysics({...core, children: [first, repeated, join]}, true), info);
       assert.equal(info.roomRoutes, decjzInventory.internalRoomRoutes);
       assert.equal(info.boardWires, decjzInventory.boardConnections);
       assert.equal(info.connections, 8); // Six room outlets, the input and the explicit join.
@@ -82,7 +92,7 @@ for (const [id, entry] of catalog) {
         'direct-bit': decjzInventory.rockers,
         barrel: decjzInventory.barrels,
         magnetic: decjzInventory.sorters,
-        merge: decjzInventory.merges + 1,
+        merge: decjzInventory.merges - 2 * decjzInventory.rooms,
       });
     } else if (!candidate) {
       assert.equal(info.rooms, run.n.initial.length);

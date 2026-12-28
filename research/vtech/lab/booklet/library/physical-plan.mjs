@@ -75,7 +75,10 @@ function assemble({parts, connections, missing}, options) {
 
 export class VTechBuilder {
   #plan;
-  constructor(component) {
+  #backend;
+  constructor(component, backend) {
+    if (backend && typeof backend.physics !== 'function') throw Error('Missing installation backend');
+    this.#backend = backend;
     this.component = component;
     Object.freeze(this);
   }
@@ -88,8 +91,26 @@ export class VTechBuilder {
   circuit(options) {
     return assemble(this.plan, options);
   }
-  async physics({timestep, ...options} = {}) {
-    return physicalWorld(this.circuit(options), {timestep});
+  async physics(options = {}) {
+    // A mixed mechanism installation can own a single live world even
+    // when its joints and forces cannot be expressed as a static Circuit.
+    if (this.#backend) {
+      const installed = await this.#backend.physics(this.component, options);
+      try {
+        const actual = installed?.component;
+        if (typeof actual?.session !== 'function') throw Error('Missing installed Component');
+        for (const key of ['id', 'inputs', 'outputs'])
+          if (!same(this.component[key], actual[key])) throw Error('Installation changed ' + key);
+        if (typeof installed.step !== 'function' || typeof installed.snapshot !== 'function')
+          throw Error('Missing physical session');
+        return installed;
+      } catch (error) {
+        installed?.dispose?.();
+        throw error;
+      }
+    }
+    const {timestep, ...circuit} = options;
+    return physicalWorld(this.circuit(circuit), {timestep});
   }
   check(exp) {
     return checkPlan(this.plan, exp);

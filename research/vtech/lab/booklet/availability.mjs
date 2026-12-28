@@ -52,6 +52,9 @@ const experiments = new Map(
       unit: true,
       note: 'The M-56 model separates B and C. The magnetic field and entry speed need measurements.',
     },
+    'direct-decjz': {
+      note: 'Four custom Y guides share the returns. A fifth joins the decrement exits. In a test from 01, shifting the release by −1 mm and the wheel phase by −0.25 s trapped C in a lift on the second request.',
+    },
     'direct-shared': {
       label: 'shared bit',
       room: true,

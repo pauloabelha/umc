@@ -77,9 +77,10 @@ export const swappedCrossings = (...ports) => crossings(swappedTopology, ports);
 // The sorters send C to the public exits. Therefore only B can arrive at
 // the sorter Y, via exactly one of its inputs. Its next destination is identical
 // in either case. This argument does not apply to concurrent B/C routes.
-export function jointCore(bit, topology = jointTopology, joins = []) {
+export function jointCore(bit, topology = jointTopology, joins = [], scope) {
   if (bit !== 0 && bit !== 1) throw Error('Expected a rocker pose');
-  const room = roomNode('direct-shared', bit, 0, topology);
+  const prefix = scope && scope !== 'direct-shared' ? scope + '/' : '';
+  const room = roomNode(scope ?? 'direct-shared', bit, 0, topology);
   const paired = topology !== jointTopology;
   const {id, kind, inputs, outputs, state, transition, lessonId, wires} = room;
   return compose({
@@ -99,27 +100,30 @@ export function jointCore(bit, topology = jointTopology, joins = []) {
       (paired ? 'three collectors and two passive Ys.' : 'four collectors and one passive Y.'),
     limits: 'A single resident helper. Wait for it to return before the next request.',
     children: room.children.map((child) => {
-      if (child.id !== 'merge1' && !(paired && child.id === 'merge0')) return child;
+      if (child.id !== prefix + 'merge1' && !(paired && child.id === prefix + 'merge0')) return child;
       const join = joins.find((item) => item.id === child.id);
-      const fixture = new Circuit([join ?? confluence().instantiate(child.id)]);
+      const fixture = new Circuit([join ?? confluence().instantiate(child.id.slice(prefix.length))]);
       const guide = fixture.contract({
         single: true,
         enrich: () => ({
           source:
-            child.id === 'merge0'
+            child.id === prefix + 'merge0'
               ? 'research/vtech/lab/booklet/joint-room/relay.mjs'
               : 'research/vtech/lab/booklet/joint-room/confluence.mjs',
           transition: 'Pass one arrival unchanged from either inlet to the shared return.',
         }),
       });
-      return join ? guide : unplace(guide);
+      return join ? guide : unplace(guide, child.id);
     }),
   });
 }
 
-export function jointRoom(bit, routes, topology) {
-  const paired = routes.some((r) => r.port === 'merge0.out');
-  const ports = paired ? ['merge0.out', 'merge1.out'] : ['C.return', 'H.return', 'merge1.out'];
+export function jointRoom(bit, routes, topology, scope) {
+  const prefix = scope && scope !== 'direct-shared' ? scope + '/' : '';
+  const paired = routes.some((r) => r.port === prefix + 'merge0.out');
+  const ports = (paired ? ['merge0.out', 'merge1.out'] : ['C.return', 'H.return', 'merge1.out']).map(
+    (s) => prefix + s,
+  );
   const joins = ports
     .filter((p) => p.endsWith('.out'))
     .map((port) => {
@@ -130,6 +134,6 @@ export function jointRoom(bit, routes, topology) {
   topology ??= paired ? pairedTopology : jointTopology;
   if (paired ? ![pairedTopology, swappedTopology].includes(topology) : topology !== jointTopology)
     throw Error('Return banks disagree with room topology');
-  const node = jointCore(bit, topology, joins);
+  const node = jointCore(bit, topology, joins, scope);
   return withReturns(node, routes, ports, 'joint-room/bank');
 }

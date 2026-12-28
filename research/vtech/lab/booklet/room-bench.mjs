@@ -36,7 +36,7 @@ export function roomBench(host, input, semantic, layout, component) {
       send({count: 1});
     },
     reset: init,
-    speed: {values: [0.25, 1, 4, 16, 64, ...(semantic ? [] : ['max'])], value: 4},
+    speed: {values: [0.25, 1, 4, 16, 64, 'max'], value: 4},
   });
   const stage = el(body, 'div', 'simulation-stage');
   const status = el(body, 'output', 'simulation-status');
@@ -45,7 +45,8 @@ export function roomBench(host, input, semantic, layout, component) {
     flat: (on) => scene.flat(on),
     appearance: (mode) => scene.appearance(mode),
     follow(on, target) {
-      scene.watch(on ? (target ?? state.view.balls.at(-1)?.material) : null);
+      const ball = state?.view.balls.at(-1);
+      scene.watch(on ? (target ?? ball?.key ?? ball?.material) : null);
       scene.follow(on);
       if (on) updateView();
     },
@@ -80,15 +81,15 @@ export function roomBench(host, input, semantic, layout, component) {
     renderControls();
     worker.postMessage(msg);
   }
+  function fastForward() {
+    send({count: 8192});
+  }
   function schedule() {
     cancelAnimationFrame(frame);
     if (!pending && playing)
       frame = requestAnimationFrame((t) => {
         if (!playing) return;
-        if (bar.speed === 'max') {
-          send({count: 8192});
-          return;
-        }
+        if (bar.speed === 'max') return fastForward();
         credit += (last ? Math.min(100, t - last) : 16) * (semantic ? 0.004 : 0.96) * Number(bar.speed);
         last = t;
         const count = Math.min(512, Math.floor(credit));
@@ -147,6 +148,9 @@ export function roomBench(host, input, semantic, layout, component) {
         }
       }
       if (data.phase !== 'running') playing = false;
+      // At Max the next physics batch can overlap drawing the current
+      // frame. Never queue more than one, even on slow renderers.
+      if (playing && bar.speed === 'max') fastForward();
       const reading = roomReading(data, semantic);
       Object.assign(host.dataset, reading.dataset);
       status.textContent = reading.text;
@@ -156,7 +160,7 @@ export function roomBench(host, input, semantic, layout, component) {
       renderControls();
       schedule();
     };
-    send({input, semantic, layout, ports: component.inputs});
+    send({input, semantic, layout, ports: component.inputs, request: component.probe.request});
   }
   init();
   return {

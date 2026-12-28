@@ -7,7 +7,7 @@ import {clearance, triangles} from '../loop/clearance.mjs';
 import {metres} from '../shared-physics/sorter.mjs';
 import {createJointRoom} from './bank.mjs';
 
-function contactSurface(c, id, owner) {
+export function contactSurface(c, id, owner) {
   const type = c.shapeType();
   assert(type === R.ShapeType.Cuboid || type === R.ShapeType.TriMesh);
   const shape =
@@ -26,7 +26,7 @@ function contactSurface(c, id, owner) {
 // Geometry is converted to float32 by the solver. Preserve the raw
 // crossings at coincident socket planes, separately from interferences.
 // The overlap along one world axis bounds separation required on that axis.
-function classify(bodies, connections) {
+export function classify(bodies, connections) {
   const hits = [],
     seams = [];
   const byId = new Map(bodies.map((b) => [b.id, b]));

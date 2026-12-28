@@ -120,7 +120,7 @@ export function createScene(stage, board, rig, onFocus) {
   orbit.maxZoom = rig.returnExp ? 32 : 6;
   const model = new T.Group();
   scene.add(model);
-  const leaves = board.children.map(({id, kind}) => {
+  const leaves = board.children.map(({id, kind, localId = id}) => {
     // Socket frames are fixed. Motion belongs only to a shaft or tray.
     const frame = new T.Group(),
       node = new T.Group();
@@ -129,7 +129,7 @@ export function createScene(stage, board, rig, onFocus) {
     if (transform?.rotation) frame.quaternion.fromArray(transform.rotation);
     model.add(frame);
     if (kind === 'M-08') {
-      const bit = rockerDisplay(id, rig.display[id]);
+      const bit = rockerDisplay(localId, rig.display[id]);
       frame.add(bit.world);
       return {
         id,
@@ -173,7 +173,7 @@ export function createScene(stage, board, rig, onFocus) {
   // Their parent is the only conversion to this scene's 40 mm cells.
   const tracks = rig.returnExp && buildDisplay(rig.returnExp, true);
   const returns = new Map();
-  const scope = tracks ? roomSections(board, rig.routes) : null;
+  const scope = tracks ? (rig.scope ?? roomSections(board, rig.routes)) : null;
   let section = 'all';
   if (tracks) {
     tracks.world.scale.setScalar(1 / 0.04);
@@ -203,7 +203,7 @@ export function createScene(stage, board, rig, onFocus) {
     return (
       section === 'all' ||
       (section === 'core'
-        ? !scope.byName.get(scope.index.get(id)).material
+        ? (scope.core?.has(id) ?? !scope.byName.get(scope.index.get(id)).material)
         : scope.index.get(id) === section)
     );
   }
@@ -223,7 +223,10 @@ export function createScene(stage, board, rig, onFocus) {
   canvas.dataset.appearance = 'parts';
   canvas.dataset.cells = 0;
   const paths = board.id === 'X' ? observedPaths(stage) : null;
-  const balls = ['B', 'C'].map((material) => {
+  // A board can have several helpers of one material. Keep selection
+  // attached to the particular helper while it travels between leaves.
+  const slots = rig.slots ?? ['B', 'C'].map((material) => ({key: material, material}));
+  const balls = slots.map(({key, material}) => {
     const color = material === 'C' ? '#ec5728' : '#00a7c6';
     const mesh = new T.Mesh(
       new T.SphereGeometry(rig.radius, 32, 24),
@@ -241,7 +244,7 @@ export function createScene(stage, board, rig, onFocus) {
     halo.className = 'mechanism-halo';
     halo.style.color = color;
     stage.append(halo);
-    return {material, mesh, halo};
+    return {key, material, mesh, halo};
   });
   let width = 0,
     height = 0,
@@ -278,8 +281,11 @@ export function createScene(stage, board, rig, onFocus) {
   lightBounds(scene, renderer, key, home, diameter * 0.53);
   function direction() {
     if (tracks) {
+      const aspect = width / height > 1.4 ? 'landscape' : 'portrait';
+      if (flat && scope.flat) return vec(...scope.flat[aspect]);
       if (flat)
         return section === 'all' || scope.byName.get(section)?.material ? vec(1, 0, 0) : vec(0, 0, 1);
+      if (section === 'all' && scope.overview) return vec(...scope.overview[aspect]);
       // On a narrow stage separate the return runs along the diagonal.
       if (section === 'all') return vec(5, 6, -Math.min(9, (10 * height) / width));
       if (section === 'core') return vec(8, 3, 12);
@@ -416,8 +422,8 @@ export function createScene(stage, board, rig, onFocus) {
     scope,
     paths,
     section: frameSection,
-    watch(material) {
-      watching = material;
+    watch(key) {
+      watching = key;
     },
     fit: overview,
     focus: (id) => select(byId.get(id)),
@@ -477,11 +483,17 @@ export function createScene(stage, board, rig, onFocus) {
       }
       highlighted = activeIds;
       canvas.dataset.active = activeIds.join(' ');
-      for (const {material, mesh, halo} of balls) {
-        const marble = snapshot.balls.find((b) => b.material === material);
+      for (const ball of balls) {
+        const {material, mesh, halo} = ball;
+        const marble = snapshot.balls.find((b) => (b.key ?? b.material) === ball.key);
+        halo.dataset.token = marble?.id ?? '';
+        ball.present = !!marble;
         mesh.visible = !!marble;
         halo.dataset.at = marble?.at ?? '';
-        if (!marble) continue;
+        if (!marble) {
+          ball.where = null;
+          continue;
+        }
         // A semantic token sits at a leaf marker. Only the physical solver
         // supplies continuous positions. Neither path interpolates motion.
         if (marble.position) mesh.position.set(...marble.position);
@@ -493,20 +505,13 @@ export function createScene(stage, board, rig, onFocus) {
           if (snapshot.balls.some((b) => b !== marble && (b.at ?? active) === id))
             mesh.position.x += material === 'C' ? 0.3 : -0.3;
         }
-      }
-      if (scope) {
-        for (const ball of balls) {
-          const marble = snapshot.balls.find((b) => b.material === ball.material);
-          ball.present = !!marble;
-          ball.where = marble?.at
+        if (scope)
+          ball.where = marble.at
             ? {id: marble.at, section: scope.index.get(marble.at)}
-            : marble
-              ? locate(ball.mesh, ball.where)
-              : null;
-        }
+            : locate(mesh, ball.where);
       }
-      const present = scope ? balls.filter((b) => b.present) : balls.filter((b) => b.mesh.visible);
-      const target = present.find((b) => b.material === watching) ?? present.at(-1);
+      const present = balls.filter((b) => b.present);
+      const target = present.find((b) => b.key === watching) ?? present.at(-1);
       if (follow && target) {
         if (scope && section !== 'all' && target.where && target.where.section !== section)
           frameSection(target.where.section);
@@ -517,8 +522,7 @@ export function createScene(stage, board, rig, onFocus) {
         }
       }
       draw();
-      if (scope)
-        return {section, locations: Object.fromEntries(present.map((b) => [b.material, b.where]))};
+      if (scope) return {section, locations: Object.fromEntries(present.map((b) => [b.key, b.where]))};
     },
     dispose() {
       resize.disconnect();
