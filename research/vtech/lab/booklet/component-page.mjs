@@ -211,12 +211,12 @@ function semantics(host, node) {
   show(support ? 'idle' : 'single');
 }
 
-async function installedRoom(bit) {
-  const [{createPoweredRoomPhysics}, {poweredRoom}] = await Promise.all([
-    import('./shared-physics/room.mjs'),
+async function installedRoom(bit, layout) {
+  const [{installRoom}, {poweredRoom}] = await Promise.all([
+    import('./room-installation.mjs'),
     import('./library/powered.mjs'),
   ]);
-  const rig = await createPoweredRoomPhysics({bit});
+  const rig = await installRoom(bit, layout);
   try {
     return poweredRoom(bit, rig.routes);
   } finally {
@@ -224,7 +224,7 @@ async function installedRoom(bit) {
   }
 }
 
-export function bindContract(id, run, navigate, bindOptimizer) {
+export function bindContract(id, run, navigate, bindOptimizer, layout) {
   const book = document.getElementById('component-book');
   const rules = document.getElementById('component-semantics');
   const root = describe(run, id, id === 'simple-loop' ? simpleExperiment() : undefined);
@@ -250,7 +250,7 @@ export function bindContract(id, run, navigate, bindOptimizer) {
     if (!box.open || host.childElementCount) return;
     if (id === 'direct-shared' && stack[0] === root) {
       add(host, 'p', 'Reading installed parts…');
-      const installed = await (loading ??= installedRoom(run.input[0]));
+      const installed = await (loading ??= installedRoom(run.input[0], layout));
       if (book.ontoggle !== toggle || !host.isConnected) return;
       stack = [installed];
       host.replaceChildren();

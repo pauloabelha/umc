@@ -1,3 +1,5 @@
+import {observedPaths} from './observed-paths.mjs';
+import {roomSections} from '../room-sections.mjs';
 import * as T from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {buildDisplay, cells as occupiedCells} from '../part-view.mjs';
@@ -171,23 +173,56 @@ export function createScene(stage, board, rig, onFocus) {
   // Their parent is the only conversion to this scene's 40 mm cells.
   const tracks = rig.returnExp && buildDisplay(rig.returnExp, true);
   const returns = new Map();
-  let showAll = false;
+  const scope = tracks ? roomSections(board, rig.routes) : null;
+  let section = scope ? 'memory' : 'all';
   if (tracks) {
     tracks.world.scale.setScalar(1 / 0.04);
     model.add(tracks.world);
     for (const body of tracks.bodies.values()) {
       const id = body.userData.owner;
       if (!returns.has(id))
-        returns.set(id, {...tracks.byId.get(id), actual: body, materials: new Set()});
+        returns.set(id, {...tracks.byId.get(id), actual: body, frames: [], materials: new Set()});
+      returns.get(id).frames.push(body);
       collectMaterials(body, returns.get(id).materials);
     }
-    canvas.dataset.framing = 'core';
   }
   const byId = new Map([...leaves.map((l) => [l.id, l]), ...returns]);
+  // Cache world bounds of installed parts, only for the camera. The actual
+  // observations still come exclusively from the simulator's exit planes.
+  const boxes = new Map();
+  if (scope) {
+    model.updateMatrixWorld(true);
+    for (const [id, leaf] of byId) {
+      const box = new T.Box3();
+      for (const part of leaf.frames ?? [leaf.frame]) box.expandByObject(part);
+      boxes.set(id, box);
+    }
+    if (scope.index.size !== byId.size) throw Error('Missing room display parts');
+  }
+  function visible(id) {
+    return (
+      section === 'all' ||
+      (section === 'core'
+        ? !scope.byName.get(scope.index.get(id)).material
+        : scope.index.get(id) === section)
+    );
+  }
+  function applySection(name) {
+    if (name !== 'all' && name !== 'core' && !scope.byName.has(name))
+      throw Error('Unknown section ' + name);
+    section = name;
+    for (const [id, leaf] of byId)
+      for (const frame of leaf.frames ?? [leaf.frame]) frame.visible = visible(id);
+    canvas.dataset.framing = section === 'all' ? 'all' : 'core';
+    canvas.dataset.section = section;
+    canvas.dataset.shown = [...byId.keys()].filter(visible).join(' ');
+  }
+  if (scope) applySection(section);
   let highlighted = [];
   canvas.dataset.owners = [...byId.keys()].join(' ');
   canvas.dataset.appearance = 'parts';
   canvas.dataset.cells = 0;
+  const paths = board.id === 'X' ? observedPaths(stage) : null;
   const balls = ['B', 'C'].map((material) => {
     const color = material === 'C' ? '#ec5728' : '#00a7c6';
     const mesh = new T.Mesh(
@@ -215,8 +250,12 @@ export function createScene(stage, board, rig, onFocus) {
     focus = null;
   function draw() {
     if (!width || !height) return;
+    if (scope)
+      for (const ball of balls)
+        ball.mesh.visible = ball.present && (!ball.where || visible(ball.where.id));
     if (renderer.isSoftware) renderer.lastRender = 0;
     renderer.render(scene, camera);
+    paths?.project(camera, width, height);
     for (const {mesh, halo} of balls) {
       halo.hidden = !mesh.visible;
       if (!mesh.visible) continue;
@@ -239,13 +278,14 @@ export function createScene(stage, board, rig, onFocus) {
   lightBounds(scene, renderer, key, home, diameter * 0.53);
   function direction() {
     if (tracks) {
-      if (flat) return vec(1, 0.0001, 0);
-      // View from +X and +Z to keep the long H and S ramps off the barrel.
-      return showAll ? vec(10, 7, -5) : vec(12, 4, 7);
+      if (flat)
+        return section === 'all' || scope.byName.get(section)?.material ? vec(1, 0, 0) : vec(0, 0, 1);
+      if (section === 'core') return vec(8, 3, 12);
+      return vec(...(scope.byName.get(section)?.direction ?? [8, 10, 5]));
     }
     if (flat) return board.id === 'merge0' ? vec(0, 1, 0.0001) : vec(0, 0, 1);
     if (board.id === 'merge0') return vec(3, 13, 7);
-    if (board.id === 'X') return vec(-4, 9, 6);
+    if (board.id === 'X') return vec(6, 7, 11);
     if (board.id === 'B') return vec(4.5, 6, 13);
     return vec(5, 6, 12);
   }
@@ -261,9 +301,10 @@ export function createScene(stage, board, rig, onFocus) {
     const projected = new T.Box3(),
       vertex = vec(),
       toCamera = new T.Matrix4();
-    const groups = leaves.flatMap(({parts, pivot}) => [parts, pivot]);
-    if (showAll && tracks)
-      for (const body of tracks.bodies.values()) groups.push(body.getObjectByName('parts'));
+    const groups = leaves.filter((l) => visible(l.id)).flatMap(({parts, pivot}) => [parts, pivot]);
+    if (tracks)
+      for (const body of tracks.bodies.values())
+        if (body.visible) groups.push(body.getObjectByName('parts'));
     model.updateMatrixWorld(true);
     for (const group of groups)
       group?.traverse((mesh) => {
@@ -273,7 +314,7 @@ export function createScene(stage, board, rig, onFocus) {
         for (let i = 0; i < p.count; i++)
           projected.expandByPoint(vertex.fromBufferAttribute(p, i).applyMatrix4(toCamera));
       });
-    if (rig.inlet) {
+    if (rig.inlet && !tracks) {
       vertex.fromArray(rig.inlet).applyMatrix4(camera.matrixWorldInverse);
       projected.expandByPoint(vertex.addScalar(rig.radius));
       projected.expandByPoint(vertex.addScalar(-2 * rig.radius));
@@ -281,6 +322,7 @@ export function createScene(stage, board, rig, onFocus) {
     const target = projected.getCenter(vec()).applyMatrix4(camera.matrixWorld);
     camera.position.add(target.clone().sub(orbit.target));
     orbit.target.copy(target);
+    camera.updateMatrixWorld();
     const extent = projected.getSize(vec());
     const y = Math.max(2.45, extent.y, (extent.x * height) / width) * 0.595,
       x = (y * width) / height;
@@ -305,8 +347,15 @@ export function createScene(stage, board, rig, onFocus) {
     focus = leaf;
     canvas.dataset.focus = leaf?.id ?? '';
     if (leaf) {
-      shift(center(leaf.actual));
-      camera.zoom = tracks ? Math.min(orbit.maxZoom, camera.top / 4) : 1.65;
+      const box = boxes.get(leaf.id);
+      shift(box ? box.getCenter(vec()) : center(leaf.parts));
+      const size = box?.getSize(vec());
+      camera.zoom = tracks
+        ? Math.min(
+            orbit.maxZoom,
+            Math.max(1, camera.top / Math.max(2.1, Math.min(5, size.length() * 0.56))),
+          )
+        : 1.65;
       camera.updateProjectionMatrix();
       draw();
     } else fit();
@@ -333,14 +382,37 @@ export function createScene(stage, board, rig, onFocus) {
     const leaf = returns.get(object?.userData.owner) ?? leaves.find((l) => l.frame === object);
     select(leaf === focus ? null : leaf);
   });
+  function frameSection(key) {
+    if (!scope) return;
+    applySection(key);
+    focus = null;
+    canvas.dataset.focus = '';
+    fit();
+  }
+  function locate(mesh, prior) {
+    let distance = Infinity,
+      nearest;
+    for (const [id, box] of boxes) {
+      const d = box.distanceToPoint(mesh.position) - (id === prior?.id ? 0.06 : 0);
+      if (d < distance) {
+        nearest = id;
+        distance = d;
+      }
+    }
+    if (distance > 1.5) return null;
+    return {id: nearest, section: scope.index.get(nearest), near: true};
+  }
+  let watching = null;
   return {
+    scope,
+    paths,
+    section: frameSection,
+    watch(material) {
+      watching = material;
+    },
     fit: () => select(null),
     focus: (id) => select(byId.get(id)),
-    fitReturns(value = true) {
-      showAll = !!tracks && value;
-      canvas.dataset.framing = showAll ? 'all' : 'core';
-      select(null);
-    },
+
     follow(value) {
       follow = value;
     },
@@ -369,6 +441,7 @@ export function createScene(stage, board, rig, onFocus) {
           count += leaf.cubes.count ?? leaf.cubes.children.length;
         }
       }
+      if (scope) applySection(section);
       canvas.dataset.cells = blocks ? count : 0;
       canvas.dataset.appearance = mode;
       draw();
@@ -407,14 +480,36 @@ export function createScene(stage, board, rig, onFocus) {
           const id = marble.at ?? active;
           const leaf = byId.get(id);
           if (!leaf) throw Error('No geometry for semantic marker ' + id);
-          mesh.position.copy(center(leaf.actual));
+          mesh.position.copy(boxes.get(id)?.getCenter(vec()) ?? center(leaf.actual));
           if (snapshot.balls.some((b) => b !== marble && (b.at ?? active) === id))
             mesh.position.x += material === 'C' ? 0.3 : -0.3;
         }
       }
-      const target = balls.findLast((b) => b.mesh.visible);
-      if (follow && target) shift(target.mesh.position);
+      if (scope) {
+        for (const ball of balls) {
+          const marble = snapshot.balls.find((b) => b.material === ball.material);
+          ball.present = !!marble;
+          ball.where = marble?.at
+            ? {id: marble.at, section: scope.index.get(marble.at)}
+            : marble
+              ? locate(ball.mesh, ball.where)
+              : null;
+        }
+      }
+      const present = scope ? balls.filter((b) => b.present) : balls.filter((b) => b.mesh.visible);
+      const target = present.find((b) => b.material === watching) ?? present.at(-1);
+      if (follow && target) {
+        if (scope && section !== 'all' && target.where && target.where.section !== section)
+          frameSection(target.where.section);
+        shift(target.mesh.position);
+        if (scope) {
+          camera.zoom = Math.min(orbit.maxZoom, Math.max(1, camera.top / 4.3));
+          camera.updateProjectionMatrix();
+        }
+      }
       draw();
+      if (scope)
+        return {section, locations: Object.fromEntries(present.map((b) => [b.material, b.where]))};
     },
     dispose() {
       resize.disconnect();

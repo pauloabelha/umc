@@ -23,7 +23,9 @@ export function inputModel(lesson) {
       kind: 'bits',
       name: lesson.direct
         ? domain.length <= 2
-          ? 'A'
+          ? lesson.direct === 'shared'
+            ? 'D'
+            : 'A'
           : 'BA'
         : (labels[lesson.id]?.[index] ?? 'Input ' + (index + 1)),
       width: Math.max(1, Math.ceil(Math.log2(Math.max(...domain) + 1))),

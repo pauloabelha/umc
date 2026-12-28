@@ -837,3 +837,40 @@ body[data-simple-bit=true] .controlbar label:last-child {display:none}
 .support-plan {display:grid;grid-template-columns:repeat(4,24px);width:max-content;margin:18px auto;border-bottom:2px solid var(--ink)}
 .support-plan i {margin:1px;border-radius:3px}
 .support-plan span {display:grid;place-items:center;border:1px dashed var(--muted);font:13px ui-monospace,monospace}
+
+/* A camera selection affects no body in the room. */
+.powered-room .room-lens {
+  display:flex; align-items:center; justify-content:space-between; gap:2px;
+  border-top:1px solid var(--line); padding:6px 0;
+}
+.powered-room .room-lens :is(button,select) {
+  background:transparent; border-color:transparent; font-size:13px; padding:7px 8px;
+  min-width:0; border-radius:5px;
+}
+.powered-room .room-lens :is([aria-pressed=true],[data-current=true]) {
+  color:var(--green); background:#dfe9e1; font-weight:600;
+}
+.powered-room .room-choice {color:var(--muted);font-size:13px;line-height:1.45;margin:8px 0}
+.powered-room .room-live {display:flex;gap:6px;flex-wrap:wrap}
+.powered-room .room-live button {padding:5px 8px;font-size:12px;line-height:1.5;}
+.room-live button::before {content:'';display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:#049db8}
+.room-live [data-ball=C]::before {background:#eb5729}
+.powered-room .bit-stage {height:clamp(280px,42vh,470px)}
+.powered-room .m08-state {font-size:14px;line-height:1.5}
+@media(max-width:550px){
+  .powered-room .room-lens :is(button,select) {font-size:12px;padding:8px 4px}
+  .powered-room .room-lens select {max-width:85px}
+  .powered-room .bit-stage {height:clamp(264px,84vw,370px)}
+}
+#room-layout {font-size:12px;padding:8px 6px;border-radius:6px;max-width:100%}
+@media(max-width:520px){
+  :is(#physical-scope,#transport) .powered-room .bit-controls {display:grid;grid-template-columns:repeat(7,auto);gap:3px}
+  :is(#physical-scope,#transport) .powered-room .bit-controls :is(button,select) {font-size:12px; padding:9px 3px;min-width:0}
+  .powered-room .room-lens :is(button,select) {padding:9px 3px}
+  .powered-room .room-lens select {max-width:78px}
+}
+@media(max-width:379px){
+  :is(#physical-scope,#transport) .powered-room .bit-controls {grid-template-columns:repeat(4,1fr)}
+  .powered-room .room-lens {display:grid;grid-template-columns:repeat(3,1fr)}
+  .powered-room .room-lens select {max-width:none}
+}

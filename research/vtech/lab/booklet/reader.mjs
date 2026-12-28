@@ -64,6 +64,8 @@ let current,
   component = null,
   snapshot = null,
   show3d = false;
+const roomLayout = $('room-layout');
+roomLayout.onchange = () => $('input').dispatchEvent(new Event('change'));
 let timer;
 function pauseTrace() {
   clearTimeout(timer);
@@ -129,8 +131,19 @@ function openPage(id, run = null) {
   traces = run ? upperTraces(run) : {};
   cursor = 0;
   snapshot = run ? {run, bits: run.n.initial, cursor: run.n.entry, cross: null} : null;
+  roomLayout.hidden = id !== 'direct-shared';
+  if (!roomLayout.hidden) {
+    if (roomLayout.value === 'compact')
+      text(
+        'chapter-predict',
+        'Place B once. Try Blind twice, then Branch twice. Inspect the returning marble after each flip.',
+      );
+    const url = new URL(location.href);
+    url.searchParams.set('returns', roomLayout.value);
+    history.replaceState(null, '', url);
+  }
   references(id, run);
-  bindContract(id, run, navigate, bindOptimizer);
+  bindContract(id, run, navigate, bindOptimizer, roomLayout.value);
   if (run) renderInputEditor($('input-editor'), chapter, run.input, chooseInput);
   if (device) physicsView = createMechanismView(id);
   for (const key of ['source', 'isa', 'umc'])
@@ -164,7 +177,7 @@ function setLayer(next, inspect = false) {
   $('transport').hidden = !hasReturn;
   if (hasReturn && !transport)
     transport = powered
-      ? roomBench($('transport'), window.__booklet.run.input[0], true)
+      ? roomBench($('transport'), window.__booklet.run.input[0], true, roomLayout.value)
       : bench(
           $('transport'),
           current === 'simple-loop' ? 'simple-loop' : window.__booklet.chapter.direct,
@@ -288,7 +301,7 @@ function renderPhysicsScope() {
     if (isDecjz) {
       p.textContent = 'No connected physics assembly yet. The fixed semantic circuit needs these parts.';
       root.append(p);
-    } else physicsView = roomBench(root, window.__booklet.run.input[0]);
+    } else physicsView = roomBench(root, window.__booklet.run.input[0], false, roomLayout.value);
     const parts = document.createElement('div');
     parts.className = 'shared-physical-parts';
     for (const [label, id] of [

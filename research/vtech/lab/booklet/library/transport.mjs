@@ -16,6 +16,12 @@ const transport = {
 
 export function describeTransport({component}, fallback) {
   const {dimensions, dropLeaf} = component?.evidence ?? {};
+  if (component?.name === 'Beveled seam' && dimensions?.offset !== undefined)
+    return {
+      source: folder + 'compact-room/trim.mjs',
+      transition: 'Pass the marble from the 60 mm return to the 35 mm collector.',
+      limits: component.evidence.scope,
+    };
   if (dropLeaf)
     return {
       source: compact + 'drops.mjs',

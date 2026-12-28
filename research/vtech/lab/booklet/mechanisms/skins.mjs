@@ -210,27 +210,22 @@ function separator(shapes) {
   // Reuse the M-56 lab's recipe for the molded clips, ribs and stitched
   // channels. We already have the collider meshes, so avoid duplicating them.
   const {parts} = buildPartViews(shapes.map((s) => ({...s, physical: false})));
-  const gutters = [];
+  const materials = new Map();
   parts.traverse((mesh) => {
     if (!mesh.isMesh) return;
     const old = mesh.material;
-    mesh.material = plastic(old.color, {side: old.side});
-    old.dispose();
+    if (!materials.has(old)) {
+      // Keep the translucent buckles and printed rail markings when
+      // applying the booklet's clearcoat to the shared lab shell.
+      const {side, opacity, transparent, depthWrite, roughness, map} = old;
+      materials.set(old, plastic(old.color, {side, opacity, transparent, depthWrite, roughness, map}));
+      old.dispose();
+    }
+    mesh.material = materials.get(old);
     const geometry = mesh.geometry;
     mesh.geometry = withUV(geometry);
-    if (geometry !== mesh.geometry) {
-      // Keep the floor and walls distinct at the folds of each U profile.
-      mesh.geometry.computeVertexNormals();
-      const p = geometry.attributes.position;
-      for (const edge of [1, 4]) {
-        const path = [];
-        for (let i = edge; i < p.count; i += 8) path.push(new T.Vector3().fromBufferAttribute(p, i));
-        gutters.push({path, material: mesh.material});
-      }
-      geometry.dispose();
-    }
+    if (geometry !== mesh.geometry) geometry.dispose();
   });
-  for (const {path, material} of gutters) lip(parts, path, 0.038, material);
   return parts;
 }
 

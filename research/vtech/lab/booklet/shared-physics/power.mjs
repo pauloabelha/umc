@@ -1,3 +1,4 @@
+import {compactBanks} from '../compact-room/bank.mjs';
 import {makeH} from '../returns/helper-route.mjs';
 import {liftRoute, mountRoute} from '../returns/lift.mjs';
 import {installStack} from '../returns/stack.mjs';
@@ -8,6 +9,7 @@ export function installPower(
   world,
   {d, phases, m3},
   {
+    compact = false,
     dx = 0.13,
     dy = 0.14,
     offset = -0.025,
@@ -27,31 +29,35 @@ export function installPower(
     return p;
   };
   const c = lip(0, 1);
-  c[2] += 0.0125;
   const s0 = lip(1, 1);
-  s0[0] += 0.0125;
   const s1 = metres(m3.neck);
   s1[0] += 0.155;
   s1[1] += 0.1;
-  s1[2] -= 0.0125;
-  const routes = [
-    {
-      port: 'C.return',
-      exp: liftRoute(phases.records.find((r) => r.id === 'C').d.ports.left, c, {
-        id: 'C',
-        count: 13,
-        lead: cLead,
-        bend: 0.08,
-        finalBend,
-      }),
-    },
-    {port: 'S0.helper', exp: helperRoute(0, metres(d.sorters[0].ports.helper), s0, {bend})},
-    {port: 'S1.helper', exp: helperRoute(1, metres(d.sorters[1].ports.helper), s1, {bend})},
-  ];
-  routes.push({
-    port: 'H.return',
-    exp: makeH(phases.records.find((r) => r.id === 'H').d.ports.right, lip(1, -1), {lead}),
-  });
+  if (!compact) {
+    c[2] += 0.0125;
+    s0[0] += 0.0125;
+    s1[2] -= 0.0125;
+  }
+  const routes = compact
+    ? compactBanks({d, phases, metres, c, s0, s1, h: lip(1, -1)})
+    : [
+        {
+          port: 'C.return',
+          exp: liftRoute(phases.records.find((r) => r.id === 'C').d.ports.left, c, {
+            id: 'C',
+            count: 13,
+            lead: cLead,
+            bend: 0.08,
+            finalBend,
+          }),
+        },
+        {port: 'S0.helper', exp: helperRoute(0, metres(d.sorters[0].ports.helper), s0, {bend})},
+        {port: 'S1.helper', exp: helperRoute(1, metres(d.sorters[1].ports.helper), s1, {bend})},
+        {
+          port: 'H.return',
+          exp: makeH(phases.records.find((r) => r.id === 'H').d.ports.right, lip(1, -1), {lead}),
+        },
+      ];
   const motors = routes.map(({exp}) => mountRoute(world, exp, {delay, cut}));
   const drives = motors.flatMap((m) => m.drives);
   const returnExp = {

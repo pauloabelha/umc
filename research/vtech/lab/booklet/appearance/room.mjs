@@ -31,6 +31,29 @@ function fitTrim(node, faces) {
   return node;
 }
 
+// The compact schematic keeps its own pitch and spans. Use its five
+// sortProfile solids for the same rail skin. Seat the two hanging buckles
+// at the underside at each end before fitting the schematic envelope.
+function sorterTrim(polys) {
+  const strip = block(polys, 0);
+  const profile = [
+    'M-56/contact strip',
+    'M-56/mold rib',
+    'M-56/mold rib',
+    'M-56 near mounting clip',
+    'M-56 far mounting clip',
+  ].map((id, i) => {
+    const {size, center, rotation} = block(polys, 6 * i);
+    const p = center.sub(strip.center).toArray();
+    if (i >= 3) {
+      const end = new T.Vector3((Math.sign(p[0]) * strip.size[0]) / 2, -strip.size[1] / 2, 0);
+      p[1] = end.applyQuaternion(strip.rotation).y;
+    }
+    return {id, kind: 'box', size, p, rot: new T.Euler().setFromQuaternion(rotation).z};
+  });
+  return fitTrim(partSkin('M-56', null, profile), polys);
+}
+
 export function skinRecord({id, polys}, piece) {
   const group = new T.Group();
   group.name = id;
@@ -50,19 +73,14 @@ export function skinRecord({id, polys}, piece) {
     first = (roomScoopProfile.length - 1) * 3 * 6;
     group.add(fitTrim(partSkin('M-18', null, roomScoopProfile), polys.slice(0, first)));
   }
+  if (piece.stock === 'M-56') {
+    first = 5 * 6;
+    group.add(sorterTrim(polys.slice(0, first)));
+  }
   for (let i = first; i < polys.length; i += 6) {
     const {size, center, rotation} = block(polys, i);
     const {color, tag} = polys[i];
     const glass = tag?.endsWith('-cheek');
-    // sortProfile has a contact strip, two ribs, two mounts, then the
-    // T-17 lower catch. Reuse the same open clip silhouette as the M-56 lab.
-    if (piece.stock === 'M-56' && (i === 3 * 6 || i === 4 * 6)) {
-      const clip = partSkin('M-56', null, [
-        {kind: 'box', id: 'M-56 mounting clip', size, p: [0, 0, 0], color: 'yellow'},
-      ]);
-      group.add(fitTrim(clip, polys.slice(i, i + 6)));
-      continue;
-    }
     // The room's unnumbered T gate and custom level merger retain their
     // own models. A translucent cheek exposes the actual retained rocker.
     const finish = glass

@@ -22,7 +22,7 @@ const details = {
   },
   magnetic: {
     scope:
-      'The M-56 strip, T-17 catch and B-01 receiver model a manual tangent launch. The feeder and mounting clips remain open. See Shared bit for the connected approach from the barrel.',
+      'The amber rail follows the VTech illustrations. The T-17 bend and extended blue receiver are estimates. The isolated test starts the ball just beneath the rail. Shared bit tests the approach from the barrel.',
     proof: 'The room model assumes separation by material. It does not establish magnetic capture.',
   },
 };
@@ -99,6 +99,8 @@ export function createMechanismView(name) {
     return b;
   }
   const follow = toggle('Follow marble', (on) => scene.follow(on));
+  const trails = toggle('Paths', () => update());
+  press(trails, true);
   const blocks = toggle('Cubes', (on) => appearance(on ? 'cubes' : 'parts'));
   const colliders = toggle('Colliders', (on) => appearance(on ? 'colliders' : 'parts'));
   function appearance(mode) {
@@ -121,6 +123,10 @@ export function createMechanismView(name) {
     follow,
     button('Fit', () => scene.fit()),
   );
+  if (name === 'magnetic') {
+    modes.classList.add('sorter-tools');
+    modes.append(trails);
+  }
   function focus(leaf) {
     press(follow, false);
     scene.follow(false);
@@ -146,7 +152,7 @@ export function createMechanismView(name) {
   });
   const step = button('Step', () => {
     playing = false;
-    current().step();
+    advance();
     update();
   });
   const speed = el('select');
@@ -162,17 +168,31 @@ export function createMechanismView(name) {
     panel.hidden = !live;
     (live ? physical : semantic).replaceChildren(body);
     caption.textContent =
-      'B · normal, cyan. C · metal control, orange. ' +
-      (live ? 'One step advances 1/960 s.' : 'One step marks one component.') +
-      ' The gaps are free falls. Mounts and clearances are unmeasured.';
+      name === 'magnetic'
+        ? live
+          ? 'Paths show the last measured flight of each marble. B is cyan, C is orange. Mounts are unmeasured.'
+          : 'The M-56 is the magnetic rail. B drops into the T-17 bend. C reaches the blue receiver.'
+        : 'B · normal, cyan. C · metal control, orange. ' +
+          (live ? 'One step advances 1/960 s.' : 'One step marks one component.') +
+          ' The gaps are free falls. Mounts and clearances are unmeasured.';
     update();
   }
   function launch(material, inlet) {
     current().drop(material, inlet);
+    if (live && scene.paths) scene.paths.sample(rig.snapshot().balls[0], true);
     playing = true;
     credit = 0;
     last = 0;
     update();
+  }
+  // Sample every fourth 960 Hz step, even when a frame spans the
+  // entire flight. At the outlet the solver has already removed the body.
+  function advance() {
+    const state = current();
+    state.step();
+    if (!live || !scene.paths) return;
+    if (state.status !== 'running') scene.paths.sample(state.history.at(-1));
+    else if (state.tick % 4 === 0) scene.paths.sample(state.snapshot().balls[0]);
   }
   function update() {
     const state = current(),
@@ -204,6 +224,8 @@ export function createMechanismView(name) {
     }[result];
     status.textContent =
       description + '   ·   ' + (live ? (tick / 960).toFixed(3) + ' s' : tick + ' steps');
+    trails.hidden = !live;
+    scene.paths?.show(live && trails.getAttribute('aria-pressed') === 'true');
     scene.update(
       live ? rig.snapshot() : {active: net.active, balls: net.balls.map((material) => ({material}))},
     );
@@ -215,7 +237,7 @@ export function createMechanismView(name) {
       credit += ((last ? Math.min(t - last, 100) : 0) / 1000) * Number(speed.value) * (live ? 960 : 1.7);
       last = t;
       while (credit >= 1 && state.status === 'running') {
-        state.step();
+        advance();
         credit--;
       }
       update();

@@ -10,7 +10,7 @@ if [[ "${1:-}" == "--browser" ]]; then
   done
   exit
 fi
-for test in library/test.mjs library/test-tables.mjs test.mjs test-{room-geometry,rocker-net,jump-source,shared-room-physical-gate,decjz-reuse}.mjs m08/test-assembly.mjs mechanisms/test-init.mjs appearance/{test-bit,test-return,room-test}.mjs; do
+for test in library/test.mjs library/test-tables.mjs test.mjs test-{room-geometry,rocker-net,jump-source,shared-room-physical-gate,decjz-reuse}.mjs m08/test-assembly.mjs mechanisms/test-init.mjs ../m56/test-part-appearance.mjs appearance/{test-bit,test-return,room-test}.mjs; do
   echo "$test"
   node "$test"
 done
@@ -19,7 +19,10 @@ node audit/transport.mjs
 node library/test-optimizer.mjs > /dev/null
 node compact/wheel-test.mjs quick
 node compact/verify.mjs
+node compact-room/verify.mjs
+node shared-physics/stability/verify.mjs
 node library/test-powered.mjs | cmp - library/powered.jsonl
+node library/test-powered.mjs compact | cmp - compact-room/semantic.jsonl
 node returns/helper-test.mjs semantic
 node m18/test-mouth.mjs quick >/dev/null
 node merge/test-feed.mjs --quick >/dev/null
@@ -33,6 +36,7 @@ node mechanisms/test.mjs | cmp - mechanisms/receipt.jsonl
 if [[ "${1:-}" == "--full" ]]; then
   node library/test.mjs --programs
   node compact/verify.mjs --replay
+  node compact-room/verify.mjs --replay
   node library/test-optimizer.mjs --all | LC_ALL=C sort | cmp - <(gzip -dc library/optimization.jsonl.gz)
   node shared-physics/test.mjs blind >/dev/null
   node m18/test-mouth.mjs | cmp - m18/mouth.jsonl

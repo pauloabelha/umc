@@ -65,6 +65,16 @@ function profile(node) {
       : null);
   if (!spec) return null;
   const offsets = {};
+  if (spec === wheel && candidate && !dimensions?.riseLevels)
+    return {
+      id: node.id,
+      size: modelEnvelope(candidate),
+      heights: {},
+      basis:
+        'Reference wheel. The simulated rise is ' +
+        Math.round(-1000 * dimensions.drop) +
+        ' mm. Its sockets have no measured stock levels.',
+    };
   if (spec === wheel) Object.assign(offsets, {in: 0, out: wheel.rise});
   if (dimensions?.cubePitch && candidate.elevation === 'level')
     for (const port of Object.keys(candidate.ports)) offsets[port] = 0;

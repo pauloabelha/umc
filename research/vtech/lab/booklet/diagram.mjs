@@ -1,5 +1,6 @@
 // Small, stable 2D projection of the actual three-output wire table.
 // Every edge is created from the recorded destination, never a design sketch.
+import {drawShared} from './shared-diagram.mjs';
 const NS = 'http://www.w3.org/2000/svg';
 const make = (tag, attrs = {}, label) => {
   const e = document.createElementNS(NS, tag);
@@ -101,6 +102,7 @@ function drawOneBit(el, run, bits, cursor, cross) {
 export function drawDirectDiagram(el, run, bits, cursor, cross) {
   if (!run.lesson.direct || bits.length > 2) return false;
   if (run.lesson.direct === 'bit') return drawOneBit(el, run, bits, cursor, cross);
+  if (run.lesson.direct === 'shared') return drawShared(el, make, run, bits, cursor, cross);
   const ordinary = run.net.kind === 'ordinary-rockers';
   const n = bits.length,
     W = 520,

@@ -25,6 +25,12 @@ export function references(id, run) {
   }
   const [page] = chapters[id] ?? [],
     kind = run?.lesson.direct;
+  if (id === 'direct-shared') add('Shorter returns', git + lab + 'booklet/compact-room/protocol.md');
+  if (id === 'magnetic')
+    add(
+      'M-56 · manual p. 7',
+      'https://www.vtech.co.uk/assets/data/products/%7B6A28158E-9641-49D0-BC3F-A8B8A3FB8E87%7D/manuals/571603-Magnetic-Dino-full-manual-2025-UPDATE-FINAL.pdf#page=7',
+    );
   if (id === 'simple-loop') {
     add('PDF · related loop, p. 7', '/book/Universal-Marble-Computer-Fixed-Wiring.pdf#page=7');
     add('Source', git + lab + 'booklet/loop/simple.mjs');

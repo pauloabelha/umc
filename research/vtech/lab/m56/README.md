@@ -20,6 +20,7 @@ aperture, not proof of onward stock assembly compatibility.
 Sources:
 - [Manufacturer French build manual, p.4 step 3-3](https://www.marblerush.com/assets/images/mr/FRfre/items/1fb90a49-eed4-41a9-a29e-b2e127b01fd8/5yhyCIftHVBvLWC8I1IGeqLFxSmTIThxbrng3cBB.pdf)
 - [UK manufacturer manual, p.7: two mounting buckles and correct orientation](https://www.vtech.co.uk/assets/data/products/%7B6A28158E-9641-49D0-BC3F-A8B8A3FB8E87%7D/manuals/571603-Magnetic-Dino-full-manual-2025-UPDATE-FINAL.pdf#page=7)
+- [VTech AU 5716 photos, assembled and close-up](https://www.vtech.com.au/product/detail/21287/Marble_Rush_Magnetic_Dino_Adventure)
 - [Manufacturer FAQ: ordinary marbles not attracted by magnetic features](https://www.vtech-jouets.com/marblerush/dino-adventure-magnetic-set)
 
 ## Results (every failure retained)
@@ -96,15 +97,32 @@ these UI/feeder corrections add no stock-hardware qualification.
 
 ## VTech part appearance
 
-The default display now uses stock-inspired hollow supports and open P01 base
-lattice, the M56 yellow strip and end clips, and continuous blue/gray tray skins
-derived from the existing segmented centerlines. These are visual reconstructions,
-not stock CAD and not newly measured fits. The original physical shapes remain
-available through the collider toggle. No dynamics, magnetic force, ports,
-inlet pose or archived evidence changed. The existing model does not establish
-a load-bearing support/connector for every inferred route. The experimental gaps
-remain open rather than being filled with imaginary parts.
+The [shared display recipe](part-appearance.mjs) follows the two downward-facing
+buckles in the 571603 manual on page 7. The VTech AU close-up shows an amber
+transparent rail, a dark strip with gold chevrons and white magnet markings,
+and a gray curved catch. The markings are redrawn procedurally. The printed
+rib heights, buckle sections, deck slots and edge radii are visual estimates.
 
-`node test-part-appearance.mjs` verifies that the appearance layer creates no
-Rapier colliders and that the separate collider view preserves all 31 model
-boxes and their transforms. `node test-receipt.mjs` checks unchanged routing.
+The M-56 underside is registered to the frozen contact box. Both end loops
+open along the rail axis, leaving the approach and discharge visible. T-17
+uses the original bed stations, with a smooth display sweep between them.
+The blue B-01 collar occupies the first straight span. The long downstream
+bed is an inferred collector. Its length does not imply a stock block of
+that size. Only the separate laboratory fixture includes the projected
+tower and base shells. The compact room schematic fits the rail skin to
+its own envelope and has no authority over the physical layout.
+
+Switch to **Colliders** for the exact box contacts. Buckles, deck openings
+and trim do not enter the dynamics. Stock fit still needs measurements of
+the clear bore and latch depth at both ends, the feed and receiver sockets,
+the signed rail pitch, T-17 profile and the magnetic field.
+
+Run `node test-part-appearance.mjs` here. It checks all 31 original contact
+boxes and their transforms, the three matching lab and booklet leaves,
+and the distance from simulated spheres to the visible buckle triangles.
+The minimum sampled clearance in 40 mm model cells was 0.0318 for 18
+isolated launches (both materials, three local speeds, three offsets).
+For a continuous B, C, C, B sequence the minima were 0.0112 after the
+M-18 barrel and 0.0685 after M-08 for each initial bit. These are sampled
+rendering checks at the simulator step, with no claim of continuous or
+stock clearance. Run `node test-receipt.mjs` for the routing checks.

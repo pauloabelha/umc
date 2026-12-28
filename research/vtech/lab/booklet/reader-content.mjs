@@ -59,7 +59,7 @@ export const content = {
   'direct-shared': [
     '10 · Shared switch',
     'Shared bit',
-    'Branch flips one shared bit and chooses an outlet using the new pose. Blind flips that very same bit but returns to a fixed outlet. In the native model, a resident helper, barrel, phase levers and sorters preserve the pending continuation. After the merge at D the marble itself carries the distinction. The arm sorter sends C out and B back to the barrel. The C and H phase levers remember which meeting is in progress.',
+    'Branch and Blind flip the same bit. Only Branch reveals its new value. On Branch, the control marble C goes straight to D. On Blind, C joins the resident B in the barrel. Their first meeting sends B to D while C circles back. At the merge just above D, the material of the marble still identifies the request. After D flips, the sorter lets C leave by 0 or 1 and sends B back to the barrel. On the second meeting the phase levers let C take the fixed exit and return B to the tray.',
     'In either VTech view, place B once. Try Branch and then Blind.',
     'Without the material distinction, the helper and control token cannot reliably choose their separate routes.',
   ],

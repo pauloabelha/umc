@@ -22,6 +22,7 @@ const $ = (id) => document.getElementById(id),
 const query = new URLSearchParams(location.search),
   requested = query.get('lesson'),
   initialMechanism = query.get('mechanism') ?? (requested === 'simple-loop' ? requested : null);
+if (query.get('returns') === 'compact') $('room-layout').value = 'compact';
 // A second experiment on the identical DEC board, with the underflow input.
 const problem = {
   ...lessons.find((l) => l.id === 'direct-dec'),
@@ -254,7 +255,7 @@ function render() {
           ? 'Read the actual exit. The ordinary inlet cannot distinguish a repair.'
           : 'Try 00, then send a second marble.'
       : run.lesson.direct === 'shared'
-        ? 'At D, C takes the branch exit. B returns through the arm sorter to the barrel. The marble material survives the merge.'
+        ? 'Arrows show the next inlet on a continuous run. Choose either drop to make one request.'
         : run.m?.retained
           ? 'Retained image · declarations were loaded only once.'
           : '';

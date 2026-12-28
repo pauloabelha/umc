@@ -12,7 +12,7 @@ try {
     p.on('pageerror', (e) => errors.push(e.message));
     await p.goto(
       (process.env.UMC_URL ?? 'http://127.0.0.1:5210') +
-        '/research/vtech/lab/booklet/index.html?lesson=direct-shared',
+        '/research/vtech/lab/booklet/index.html?lesson=direct-shared&returns=compact',
     );
     let owners;
     for (const [layer, selector] of [
@@ -25,10 +25,37 @@ try {
       const canvas = box.locator('canvas');
       await canvas.waitFor({timeout: 60000});
       const parts = await canvas.getAttribute('data-owners');
+      assert.equal(await box.getAttribute('data-layout'), 'compact');
       assert(parts.includes('D') && parts.includes('C-lift'));
       if (owners) assert.equal(owners, parts);
       owners = parts;
+      const sections = new Set();
+      const shown = async () => (await canvas.getAttribute('data-shown')).split(' ');
+      for (const label of ['Bit', 'Barrel', 'Merges', 'C', 'S0', 'S1', 'H']) {
+        if (label.length < 3) await box.getByLabel('Powered return').selectOption(label);
+        else await button(label).click();
+        assert((await shown()).length > 0);
+        for (const id of await shown()) {
+          assert(!sections.has(id), 'Duplicate ' + id);
+          sections.add(id);
+        }
+      }
+      assert.deepEqual([...sections].sort(), parts.split(' ').sort());
+      await button('Core').click();
+      const core = await shown();
+      assert.equal(core.length, 29);
+      for (const label of ['2D', '3D', 'Colliders', 'Colliders']) {
+        await button(label).click();
+        assert.deepEqual(await shown(), core);
+      }
+      if (width === 390) {
+        await button('Cubes').click();
+        assert(+(await canvas.getAttribute('data-cells')) > 0);
+        assert.deepEqual(await shown(), core);
+        await button('Cubes').click();
+      }
       await button('All tracks').click();
+      assert.equal((await shown()).join(' '), parts);
       assert.equal(await canvas.getAttribute('data-framing'), 'all');
       await button('All tracks').click();
       await box.getByLabel('Simulation speed').selectOption(layer === 'native' ? '64' : 'max');
@@ -38,6 +65,11 @@ try {
         selector,
         {timeout: 60000},
       );
+      const tick = await box.getAttribute('data-time');
+      await box.locator('[data-ball=B]').click();
+      assert.equal(await canvas.getAttribute('data-section'), 'pair');
+      await button('Fit').click();
+      assert.equal(await box.getAttribute('data-time'), tick);
       const initial = Number(await box.getAttribute('data-word'));
       for (const [index, op] of (layer === 'native'
         ? ['Branch', 'Blind', 'Blind', 'Branch']
@@ -56,9 +88,27 @@ try {
           {timeout: 240000},
         );
         assert.equal(await box.getAttribute('data-result'), 'pass');
+        assert.equal(await box.getAttribute('data-crossing'), op === 'Branch' ? 'C' : 'B');
         const expected = initial ^ (index + 1) % 2;
         assert.equal(Number(await box.getAttribute('data-word')), expected);
         assert.equal(await box.getAttribute('data-out'), op === 'Branch' ? String(expected) : 'Lexit');
+      }
+      if (layer === 'physics' && width === 1440) {
+        // Negative control. On D=0 S,L, the control crossed its terminal,
+        // yet the resident escaped. The reader must withhold success.
+        await button('Reset').click();
+        await button('Place B').click({timeout: 60000});
+        await button('Branch').click({timeout: 60000});
+        await button('Blind').click({timeout: 60000});
+        await p.waitForFunction(
+          (sel) => document.querySelector(sel).dataset.result === 'fail',
+          selector,
+          {timeout: 180000},
+        );
+        assert.match(await box.locator('.m08-state').innerText(), /C exited but B escaped/);
+        assert.equal(await box.getAttribute('data-out'), '');
+        assert.equal(await box.getAttribute('data-drops'), '1');
+        assert((await button('Branch').isDisabled()) && (await button('Blind').isDisabled()));
       }
       await p.screenshot({path: '/tmp/shared-' + layer + '-' + width + '.png'});
     }

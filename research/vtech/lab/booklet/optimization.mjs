@@ -16,6 +16,18 @@ export function bindOptimizer(root, id) {
     if (!panel.open || box.childElementCount) return;
     const plan = planChapter(root, id);
     if (plan.protected) {
+      if (id === 'direct-shared') {
+        add('strong', 'Four returns · 58 wheels → 19');
+        add(
+          'p',
+          'Both layouts keep separate paths for C and B. The prototype raises each marble three levels per wheel. C and H use four wheels each, S0 uses six and S1 uses five.',
+        );
+        add(
+          'p',
+          'The ordered exits and the ready state agree in the semantic model. The time between arrivals changes. In physics the barrel can lose a marble.',
+        );
+        return;
+      }
       add('p', plan.protected);
       return;
     }

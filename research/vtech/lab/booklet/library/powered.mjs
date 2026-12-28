@@ -25,8 +25,12 @@ export function poweredRoom(bit, routes) {
       if (leaves.has(part.id)) throw Error('Repeated transport identity ' + part.id);
       leaves.add(part.id);
     }
-    const file =
-      port === 'H.return'
+    const short = instances.some(
+      (p) => p.component.name === 'FerryElevator' && p.component.evidence.dimensions.riseLevels === 3,
+    );
+    const file = short
+      ? 'compact-room/bank'
+      : port === 'H.return'
         ? 'returns/helper-route'
         : port === 'C.return'
           ? 'returns/lift'

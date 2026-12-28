@@ -6,7 +6,8 @@ import {skinRecord, syncCamera} from './room.mjs';
 const canvas = {width: 541, height: 412, addEventListener() {}};
 const room = new RoomAssembly3D(canvas, {}, {compactSchematic: true, complementPose: true});
 const ports = structuredClone(room.modelPorts);
-let count = 0;
+let count = 0,
+  railCount = 0;
 for (const {p, variants} of room.staticPieces) {
   for (const record of variants) {
     if (p.role.startsWith('boundary')) {
@@ -15,6 +16,17 @@ for (const {p, variants} of room.staticPieces) {
     }
     const mesh = skinRecord(record, p);
     assert.equal(mesh.name, record.id);
+    if (p.stock === 'M-56') {
+      const loops = mesh.getObjectsByProperty('name', 'Open buckle');
+      const labels = mesh.getObjectsByProperty('name', 'Direction tape');
+      assert.equal(loops.length, 2, record.id);
+      assert.equal(labels.length, 2, record.id);
+      assert.ok(loops.every((part) => part.material.transparent && part.material.opacity < 1));
+      assert.ok(labels.every((part) => part.material.map));
+      const [up, down] = loops.map((part) => part.getWorldPosition(new T.Vector3()));
+      assert.ok(down.x > up.x && down.y < up.y, record.id);
+      railCount++;
+    }
     if (p.role.includes('lever')) {
       const actual = new T.Vector3(1, 0, 0).applyQuaternion(mesh.children.at(-1).quaternion).y;
       const expected = record === variants[1] ? 0.4 : -0.4;
@@ -32,6 +44,7 @@ for (const {p, variants} of room.staticPieces) {
   }
 }
 assert.equal(count, 24);
+assert.equal(railCount, 6);
 assert.deepEqual(room.modelPorts, ports);
 assert(room.staticRuns.every((r) => !r.groups.length));
 

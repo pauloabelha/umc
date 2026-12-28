@@ -1,10 +1,13 @@
 import {createRoomSemantics} from '../shared-physics/semantic.mjs';
 import assert from 'node:assert/strict';
-import {createPoweredRoomPhysics} from '../shared-physics/room.mjs';
+import {installRoom} from '../room-installation.mjs';
+import {roomSections} from '../room-sections.mjs';
 import {poweredRoom} from './powered.mjs';
+const layout = process.argv[2] ?? 'reference';
 
 const flatten = (node) => [node, ...node.children.flatMap(flatten)];
 const covered = new Map();
+const requests = new Set();
 function run(node, state, port, token, cut) {
   const visits = [],
     exit = [],
@@ -23,15 +26,29 @@ function run(node, state, port, token, cut) {
 const trials = [];
 let wires;
 for (const bit of [0, 1]) {
-  const rig = await createPoweredRoomPhysics({bit});
+  const rig = await installRoom(bit, layout);
   try {
     const {routes} = rig;
     assert.throws(() => poweredRoom(bit, routes.slice(1)), /Missing returns/);
     assert.throws(() => poweredRoom(bit, [...routes, routes[0]]), /repeated return/);
+    const sectionInput = routes.map(({port, exp}) => ({port, parts: exp.parts}));
+    const sections = roomSections(rig.board, sectionInput);
+    assert.equal(sections.byName.size, 7);
+    assert.throws(
+      () => roomSections(rig.board, [...sectionInput, sectionInput[0]]),
+      /Invalid room section/,
+    );
     const node = poweredRoom(bit, routes);
     const tree = flatten(node),
       leaves = tree.filter((n) => !n.children.length);
     const installed = [...rig.board.children, ...rig.returnExp.parts].map((p) => p.id);
+    assert.deepEqual([...sections.index.keys()].sort(), installed.sort());
+    assert.equal(
+      leaves.filter((l) => l.kind === 'FerryElevator').length,
+      layout === 'compact' ? 19 : 58,
+    );
+    if (layout === 'compact')
+      assert.equal(leaves.filter((l) => l.source.endsWith('compact-room/trim.mjs')).length, 4);
     assert.deepEqual(leaves.map((n) => n.id).sort(), installed.sort());
     assert.throws(
       () => createRoomSemantics({...rig, returnExp: {parts: rig.returnExp.parts.slice(1)}}, bit),
@@ -57,7 +74,11 @@ for (const bit of [0, 1]) {
     for (const [i, port] of [...'LLSSLS'].entries()) {
       const token = {id: 'c' + i, material: 'C'};
       const r = run(node, state, port, token);
+      requests.add(pose + port);
       pose = 1 - pose;
+      // A new reference state is only the comparison oracle. Continue
+      // below with the actual state and the identical resident marble.
+      assert.deepEqual(r.state, poweredRoom(pose, routes).initialState());
       assert.equal(r.exit.length, 1);
       assert.equal(r.exit[0].name, port === 'S' ? String(pose) : 'Lexit');
       assert.equal(r.exit[0].t, token);
@@ -111,6 +132,7 @@ for (const bit of [0, 1]) {
     rig.dispose();
   }
 }
+assert.deepEqual(requests, new Set(['0S', '0L', '1S', '1L']));
 for (const {id} of wires) {
   const {node, state, port, token} = covered.get(id);
   assert.throws(() => run(node, state, port, token, id), /Disconnected output/);

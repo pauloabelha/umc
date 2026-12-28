@@ -1,17 +1,21 @@
 import {createRoomSemantics} from './shared-physics/semantic.mjs';
-import {createPoweredRoomPhysics} from './shared-physics/index.mjs';
+import {installRoom} from './room-installation.mjs';
 
 // Back pressure from the reader limits the worker to one outstanding batch.
 // The solver alone moves the spheres. A frame contains observations only.
 let rig;
-self.onmessage = async ({data: {bit, semantic, inlet, count = 0}}) => {
+self.onmessage = async ({data: {bit, layout, semantic, inlet, count = 0}}) => {
   try {
     let parts;
     if (bit !== undefined) {
-      const model = await createPoweredRoomPhysics({bit});
+      const model = await installRoom(bit, layout);
       rig = semantic ? createRoomSemantics(model, bit) : model;
       const {board, geometry, display, radius, transforms, returnExp} = model;
-      parts = {board, geometry, display, radius, transforms, returnExp};
+      const routes = model.routes.map(({port, exp}) => ({
+        port,
+        parts: exp.parts.map(({id, kind}) => ({id, kind})),
+      }));
+      parts = {board, geometry, display, radius, transforms, returnExp, routes};
       if (semantic) model.dispose();
     }
     if (inlet) rig.drop(inlet === 'helper' ? 'B' : 'C', inlet);

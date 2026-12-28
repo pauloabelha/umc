@@ -48,21 +48,34 @@ function rotor(spec) {
   return assembly;
 }
 
-function lift(body) {
+function lift(body, geometry) {
   if (body.visual?.kind === 'pocket-wheel') return rotor(body.visual);
   const size = body.shape.size;
   // Keep mating deck ends square. A bevel here lowers the port lip.
   const tray = shell(
-    body.id.endsWith('-floor') ? new T.BoxGeometry(...size) : new RoundedBoxGeometry(...size, 1, 0.0015),
+    body.shape.kind === 'trimesh'
+      ? geometry.clone()
+      : body.id.endsWith('-floor')
+        ? new T.BoxGeometry(...size)
+        : new RoundedBoxGeometry(...size, 1, 0.0015),
     body.color,
   );
   if (body.id.endsWith('/in-floor')) {
     // The full-size legacy display base intrudes into the bottom pocket.
     // Keep the yellow case profile, fitting it below the intake instead.
-    const [w, h, d] = size,
-      height = 0.35 * d;
-    const casing = motorBase([1.25 * w, height, d]);
-    casing.position.set(0, -(h + height) / 2, -0.18 * d);
+    // Trimmed intakes bake the deck rotation into the mesh. Their
+    // casing remains in the original wheel's local frame.
+    let casing;
+    if (body.casing) {
+      casing = motorBase(body.casing.size);
+      casing.position.fromArray(body.casing.position);
+      casing.quaternion.fromArray(body.casing.rotation);
+    } else {
+      const [w, h, d] = size,
+        height = 0.35 * d;
+      casing = motorBase([1.25 * w, height, d]);
+      casing.position.set(0, -(h + height) / 2, -0.18 * d);
+    }
     for (const piece of casing.children) {
       if (piece.geometry.type === 'RoundedBoxGeometry') {
         const {width, height, depth, radius} = piece.geometry.parameters;
@@ -183,12 +196,12 @@ function channel(body, slots) {
 export function returnSkin(part, body, geometry) {
   switch (part.kind) {
     case 'FerryElevator':
-      return body.shape.kind === 'trimesh' ? shell(geometry.clone(), body.color) : lift(body);
+      return lift(body, geometry);
     case 'Curve90':
     case 'Ramp':
       return channel(body, part.kind === 'Curve90');
     case 'Support cube':
-      return shell(new RoundedBoxGeometry(...body.shape.size, 2, .002),body.color);
+      return shell(new RoundedBoxGeometry(...body.shape.size, 2, 0.002), body.color);
     case 'Y collector':
     case 'Mounting seat':
     case 'M-08 funnel':

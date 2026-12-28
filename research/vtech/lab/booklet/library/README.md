@@ -53,10 +53,15 @@ Run the checks from the booklet directory.
 ```sh
 node library/test.mjs --programs
 node library/test-powered.mjs | cmp - library/powered.jsonl
+node library/test-powered.mjs compact | cmp - compact-room/semantic.jsonl
 node returns/helper-test.mjs semantic
 ```
 
 The powered comparison checks every installed leaf ID and cuts each wire.
+For all four combinations of inlet and starting bit it checks the full
+quiescent child state, the empty queues, the identity of the returning
+helper and the control output. The next request uses the same live state.
+The two installations may settle at different rounds.
 Its receipt records zero-based control exit and settlement rounds. See the
 [H route protocol](../returns/helper-protocol.md) for independent contact
 observations and [room protocol](../shared-physics/PROTOCOL.md) for the

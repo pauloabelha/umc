@@ -64,6 +64,26 @@ try {
         assert(cubes !== raw && cubes !== skin);
         await click('Cubes');
         assert(skin === (await sample(canvas, 'parts')), 'Switching changed the assembly');
+        if (name === 'magnetic') {
+          await host.locator('[data-part="X/strip"]').click();
+          assert.equal(await canvas.getAttribute('data-focus'), 'X/strip');
+          assert.notEqual(await sample(canvas, 'parts'), skin);
+          await click('Fit');
+          await host.getByRole('combobox', {name: 'Speed'}).selectOption('4');
+          await click('Follow marble');
+          const physical = selector === '#mechanism-physical-view';
+          for (const [i, marble] of [...'BCCB'].entries()) {
+            const branch = marble === 'B' ? ['helper', 'near'] : ['control', 'far'];
+            await click('Drop ' + marble);
+            await wait('pass');
+            assert.equal(await host.getAttribute('data-drops'), String(i + 1));
+            const result = await host.locator('output').innerText();
+            assert.ok(result.startsWith(marble + ' → ' + branch[Number(physical)]), result);
+          }
+          await click('Follow marble');
+          await click('Fit');
+          assert.equal(await canvas.getAttribute('data-owners'), owners);
+        }
         if (name === 'barrel') {
           await host.getByRole('combobox', {name: 'Speed'}).selectOption('4');
           await click('Drop C');
