@@ -1,0 +1,3 @@
+import {rippleDynamics} from './ripple.mjs';
+const p={neck:.1,hole:.22,rim:1,bottom:3.65,top:4.28,rise:2.15,forward:2.6};
+for(const op of ['inc','dec'])for(const start of [0,1,2,3])for(const [x,z] of [[0,0],[-.04,.015],[.04,-.015],[-.015,-.04],[.015,.04]]){let word=start;const s=await rippleDynamics(word,op,p);for(let i=0;i<10;i++){s.drop({x,z});for(let n=0;n<6500&&!s.ready;n++)s.step();const expected=(word+(op==='inc'?1:3))%4,e=s.events.at(-1),carry=op==='inc'?word&1:1-(word&1);const pass=s.ready&&e?.marble===i+1&&s.word===expected&&e.exit.site===carry&&e.exit.out===(carry?expected>>1:expected&1);console.log(JSON.stringify({op,start,x,z,i,word,expected,observed:s.word,ready:s.ready,pass,ticks:e?.exit.tick}));if(!pass)break;word=expected;}s.dispose();}

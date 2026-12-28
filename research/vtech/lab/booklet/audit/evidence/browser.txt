@@ -1,0 +1,137 @@
+UMC built preview · Node v24.24.0 · Chromium 158.0.8127.0
+Widths in CSS pixels. The last number before each return intervention is the pause time in steps or seconds.
+The exact pause point varies with browser scheduling.
+
+npm run test:browser
+[
+  'shared browser, recursive hierarchy, complete semantic ramp lap',
+  'both physical-topology branches, retained semantic memory and reset',
+  'four retained route-only counter laps and trace export',
+  'URL settings',
+  'CPU loop in browser, live lap readout, pause',
+  'GPU failure remains visible without fallback',
+  'mobile follow and explicit withdrawal of both unsupported demos'
+]
+390 direct-bit PASS
+390 direct-loop PASS
+390 direct-counter PASS
+390 direct-inc PASS
+390 direct-dec PASS
+390 direct-problem PASS
+390 merge PASS
+390 barrel PASS
+390 magnetic PASS
+390 direct-shared PASS
+390 direct-decjz PASS
+390 direct-bidirectional PASS
+390 direct-fixed-counter PASS
+390 bit PASS
+390 loop PASS
+390 not PASS
+390 and PASS
+390 or PASS
+390 nand PASS
+390 if PASS
+390 adder PASS
+390 jump PASS
+390 inc PASS
+390 dec PASS
+390 decjz PASS
+1440 direct-bit PASS
+1440 direct-loop PASS
+1440 direct-counter PASS
+1440 direct-inc PASS
+1440 direct-dec PASS
+1440 direct-problem PASS
+1440 merge PASS
+1440 barrel PASS
+1440 magnetic PASS
+1440 direct-shared PASS
+1440 direct-decjz PASS
+1440 direct-bidirectional PASS
+1440 direct-fixed-counter PASS
+1440 bit PASS
+1440 loop PASS
+1440 not PASS
+1440 and PASS
+1440 or PASS
+1440 nand PASS
+1440 if PASS
+1440 adder PASS
+1440 jump PASS
+1440 inc PASS
+1440 dec PASS
+1440 decjz PASS
+
+test-return-browser.mjs
+390 loop native [ '1', '0', '1', '0' ] 60 cut failed as expected
+390 loop physics [ '1', '0' ] 43.751041666666666 cut failed as expected
+390 counter native [ '10', '11', '00', '01' ] 66 cut failed as expected
+390 counter physics [ '10', '11' ] 60.55104166666667 cut failed as expected
+1440 loop native [ '1', '0', '1', '0', '1' ] 66 cut failed as expected
+1440 loop physics [ '1', '0' ] 43.751041666666666 cut failed as expected
+1440 counter native [ '10', '11', '00', '01' ] 75 cut failed as expected
+1440 counter physics [ '10', '11' ] 60.016666666666666 cut failed as expected
+
+test-physics-window.mjs
+390 merge semantics 4 drops, visible canvas, controls and retention PASS
+390 merge Rapier 4 drops, visible canvas, controls and retention PASS
+390 barrel semantics 4 drops, visible canvas, controls and retention PASS
+390 barrel Rapier 4 drops, visible canvas, controls and retention PASS
+390 magnetic semantics 4 drops, visible canvas, controls and retention PASS
+390 magnetic Rapier 4 drops, visible canvas, controls and retention PASS
+1440 merge semantics 4 drops, visible canvas, controls and retention PASS
+1440 merge Rapier 4 drops, visible canvas, controls and retention PASS
+1440 barrel semantics 4 drops, visible canvas, controls and retention PASS
+1440 barrel Rapier 4 drops, visible canvas, controls and retention PASS
+1440 magnetic semantics 4 drops, visible canvas, controls and retention PASS
+1440 magnetic Rapier 4 drops, visible canvas, controls and retention PASS
+
+Booklet controls and boundary probes. Each END line gives the process exit status.
+START -
+390 not 0 PASS · independent UMC and VTech-Net agree 1580 1 a = 0 · b = 0 · y = 1
+390 not 1 PASS · independent UMC and VTech-Net agree 780 0 a = 1 · b = 0 · y = 0
+390 direct-shared 0 PASS · independent UMC and VTech-Net agree · 12 boundaries observed 82 0 Retained pose word: 0
+390 direct-decjz 0 PASS · independent UMC and VTech-Net agree · ZERO 24 0 Retained pose word: 00
+390 direct-counter 3 PASS · independent UMC and VTech-Net agree · 12 boundaries observed 18 3 Retained pose word: 11
+390 adder 11 PASS · independent UMC and VTech-Net agree 20764 5 a = 5 · b = 0
+1440 not 0 PASS · independent UMC and VTech-Net agree 1580 1 a = 0 · b = 0 · y = 1
+1440 not 1 PASS · independent UMC and VTech-Net agree 780 0 a = 1 · b = 0 · y = 0
+1440 direct-shared 0 PASS · independent UMC and VTech-Net agree · 12 boundaries observed 82 0 Retained pose word: 0
+1440 direct-decjz 0 PASS · independent UMC and VTech-Net agree · ZERO 24 0 Retained pose word: 00
+1440 direct-counter 3 PASS · independent UMC and VTech-Net agree · 12 boundaries observed 18 3 Retained pose word: 11
+1440 adder 11 PASS · independent UMC and VTech-Net agree 20764 5 a = 5 · b = 0
+END - 0
+START -3d-
+390 PASS orbit, top, follow, contact, voxel identity, room zoom, NOT 944 2832
+1440 PASS orbit, top, follow, contact, voxel identity, room zoom, NOT 944 2832
+END -3d- 0
+START -fixed-wiring-
+390 PASS six-switch model, exact chapter links, all four story inputs
+1440 PASS six-switch model, exact chapter links, all four story inputs
+END -fixed-wiring- 0
+START -decjz-
+390 PASS five repeated DECJZ passages and source-bound physics gate
+1440 PASS five repeated DECJZ passages and source-bound physics gate
+END -decjz- 0
+START -shared-gate-
+390 PASS source-bound part inventory, wiring and physical merge navigation
+1440 PASS source-bound part inventory, wiring and physical merge navigation
+END -shared-gate- 0
+START -merge-
+390 PASS alternating physical entry, common outlet, no reset
+1440 PASS alternating physical entry, common outlet, no reset
+END -merge- 0
+START -m18-
+BARREL · mobile · two mixed pairs in both orders, no reset
+END -m18- 0
+START -m08-physics-
+390 PASS repeated actual physics and semantic drops
+1440 PASS repeated actual physics and semantic drops
+END -m08-physics- 0
+START -ripple-
+390 inc PASS 4 repeated drops
+390 dec PASS 4 repeated drops
+1440 inc PASS 4 repeated drops
+1440 dec PASS 4 repeated drops
+END -ripple- 0

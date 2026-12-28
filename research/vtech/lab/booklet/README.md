@@ -1,66 +1,55 @@
-# Canonical booklet laboratory
+# The virtual booklet
 
-The root viewer is the course's executable atlas. The current [Fixed-Wiring PDF](../../papers/umc-course/Universal-Marble-Computer-Fixed-Wiring.pdf) links to its corresponding tabs; [chapters.json](chapters.json) points to the new page numbers. The previous paired INC/DEC tab retains a pinned link to the preceding edition, since it is not the new six-switch circuit. One UI covers 20 models: nine direct examples, including the new six-switch shared counter, plus eleven programmed lessons. The [Who flips A? story](../../papers/umc-course/DECJZ.html) is a separate, explanatory two-rocker animation, not the six-switch executor. A direct construction deliberately has
-no fabricated source or assembly. A programmed lesson uses the pinned
-course's MarbleC→Marbly and Marbly→UMC-IR→VTech-Net compilers; Jump
-starts at Marbly as in the book.
+[Open the book](https://umc-rust.vercel.app/) · [PDF](../../papers/umc-course/Universal-Marble-Computer-Fixed-Wiring.pdf) · [Papers](../../../../papers/README.md) · [Chapter map](chapters.json)
 
-Only the actual OneBarrelNet and ideal switch engines advance execution.
-The viewer steps the native executor one call at a time, captures all
-actual local contact events in order, and displays every contact before
-advancing to the next call. Each call independently compares the entire
-retained store, output and cursor; completed CPU instructions also
-compare with the independent ISA. The visible value is decoded from the
-last completed boundary, never predicted from the lesson answer.
-The browser adapter implements only the two strict assertion operations
-used by the imported compilers; Node verification retains native assertions.
+There are 25 lessons. Nine direct boards start at UMC, one experiment revisits DEC at zero, three lessons isolate physical devices, and twelve programs start at MarbleC. The program and the direct circuit can compute the same function with very different machinery. The chapter selector keeps them separate.
 
-The overview is a logical switch-ID grid, NOT a physical floorplan.
-The contact microscope projects the existing conditional room route
-coordinates; markers indicate exact sampled event positions, not a
-rigid-body trajectory. Stock compatibility, support, lift implementation,
-and continuous assembly remain open. Historical geometry and manually
-preset truth-table demos remain available under the explicitly labeled
-historical link. They are not a second definition of the booklet gates.
-The separate Marbly-8 computer observatory is linked in the header. It is not the course’s bounded bit-CPU examples. Previous research/papers remain intact.
+## How to read a run
 
-Run:
+Choose the initial bits before admitting a marble. Reset or a change of input starts a new experiment. A further drop retains the live store and the returning helpers. On the programmed boards, a new request after HALT runs the body on the retained variables. For example, consumed loop fuel stays zero. Each view has its own execution boundary. Switching to the physics experiment never copies a semantic answer into a hinge.
+
+**B** is the normal marble. **C** is the control marble. When a name could be ambiguous, the trace identifies the device and the marble separately. The visible rocker pose is the complement of the stored next-arm bit. Read the register at a completed exit or lap. A ripple through two rockers can temporarily show a third word.
+
+| Crossing | Implementation and check |
+| --- | --- |
+| MarbleC → Marbly | [Source interpreter](reader-source.mjs), [compiler](../../papers/umc-course/engine/vertical-slices/compilers/marblec-to-marbly.mjs) and [ISA](../../papers/umc-course/engine/vertical-slices/engines/marbly.mjs) compare encoded stores. [Jump](forward-compiler.mjs) uses a bounded forward branch. Direct boards have no source or ISA. |
+| Marbly → UMC | [Compiler](../../papers/umc-course/engine/vertical-slices/compilers/marbly-to-umc.mjs) and [CPU](../../papers/umc-course/engine/bit-cpu.mjs) check the instruction pointer, halt flag and retained data at each completed instruction. |
+| UMC → VTech semantics | [Execution](model.mjs) compares every crossing and the whole store. [Ordinary rockers](rocker-net.mjs) traverse placed instances. [Shared rooms](audit/leaf-net.mjs) follow the named links through the barrel, levers, sorters and mergers. |
+| VTech semantics → candidate physics | [Rocker board](m08/board.mjs), [returns](loop/README.md) and [isolated devices](mechanisms/README.md) measure directed exits, pose and readiness. Physics uses gravity, contacts, joints, drives and the modeled magnetic force. Observers can reject a run. They cannot move a body. |
+
+## Circuits and evidence
+
+| Lesson | Observable result | Limit of the evidence |
+| --- | --- | --- |
+| [Bit](m08/README.md) | [180 successive admissions across 18 worlds](m08/dynamics-receipt.json) produced the expected outlet and retained pose. | Central release. The original M-08 hinge, rails and stops are estimates. |
+| [Loop and counter](loop/README.md) | One ball returns through stacked M-09 lifts. Held-out runs completed 36 and 44 laps. Removing the active return prevents a lap. | [Clearance](loop/receipts/clearance.jsonl) found 4 and 10 surface intersections. Supports, tandem plates and connector fit need physical dimensions. |
+| INC, DEC and the DECJZ problem | [400 repeated drops](receipts/umc-neck-validation.jsonl) across both operations, all starting words and five offset pairs. [Port removals](m08/ports.jsonl) break the affected routes. A second ordinary DEC from underflow changes 11 to 10. | The high-bit capture bowl has an unmeasured neck. Ordinary DEC cannot restore zero by itself. |
+| [Merge, M-18 and M-56](mechanisms/README.md) | The [isolated experiments](mechanisms/receipt.jsonl) record common outlet, mixed-pair discharge and material separation. | The downstream spiral misses arrivals, the tray can fail to rearm, and the sorter is sensitive to [arrival time](barrel-sorter-admission.md) and [lateral position](barrel-sorter-lateral-envelope.md). |
+| [Shared bit and DECJZ](audit/README.md) | At merge4 the inlet disappears. C reaches D on a Branch visit. B reaches D on a Blind visit. S0 or S1 sorts the material after D, and the phase levers remember the meeting. | Seven active sites and five mergers per room. The [room gate](receipts/umc-shared-room-physical-gate.json) remains open. |
+| Shared INC / DEC and shared INC / DECJZ | [Ideal contracts](audit/Boards.lean) and [mixed requests](audit/evidence/mixed.json) exercise the earlier four-switch board and the current six-switch board. The order of Blind and Branch entries selects the operation. | Same room obligations plus the inter-room connections, transport, support and timing. |
+| [Programs](../../papers/umc-course/lessons) | Bit, Loop, NOT, AND, OR, NAND, IF, adder, Jump, INC, DEC and DECJZ execute through the real compiled network. | The room graph is a logical drawing. A complete physical CPU needs placed and tested rooms and transport. |
+
+The [audit](audit/README.md) covers 126 inputs under three schedules and 98,304 length-12 mixed request sequences. Its cuts cover all observed board outputs and all local room routes. Unvisited general CPU edges remain outside that experiment. The [physical research log](receipts/README.md) includes earlier candidates and negative runs. The original flat receipt files at the top of this directory describe the previous reader. Current measurements live with each experiment.
+
+The printed edition remains unchanged. Three embedded links on pages 12, 14 and 57 open related older lessons. Use the chapter selector for Merge, Barrel and Shared INC / DECJZ. The four-switch example links to the earlier edition. Compiled DEC is an additional example.
+
+## Reproduce
+
+From the repository root, use Node 24, Lean 4.24.0, gzip and Chromium. Run the browser suite with the preview server running in another terminal. Set `CHROME_BIN` if using a system browser and `UMC_URL` for a different origin.
+
 ```sh
-node research/vtech/lab/booklet/test.mjs
+npm ci
+npm test
+npm run test:booklet
 npm run build
-python -m http.server 5197 --directory dist
-# in another terminal:
-CHROME_BIN=/path/to/chromium node research/vtech/lab/booklet/test-browser.mjs
+npm run preview
 ```
 
-## 3-D, top view and native leaf microscope
+```sh
+UMC_URL=http://127.0.0.1:4173 npm run test:browser
+npm run test:booklet:browser
+```
 
-The whole-circuit view is an orbitable 3-D logical schematic of the exact
-outlet relations, with a top projection of the same anchors. Select a
-room, zoom, orbit, or follow the actual control token. For the small
-direct circuits, expand the full circuit into native device sites and
-merger nodes; all 20 local links per room plus every inter-room outlet
-relation are present. Larger compiled cases use room-level LOD and
-expand the selected room. These are logical sketches, NOT placed tracks.
+[Browser observations](audit/evidence/browser.txt) record the chapter checks, interactive controls, drops and interrupted returns at 390 and 1440 pixels. The public browser command checks the [current parts lab](../../../../src/simulator/catalog.js) and all chapters. The earlier seven-instruction machine and logic demo were withdrawn before this edition. Their old assertions remain under `npm run test:browser:withdrawn` for historical builds. They fail on the current public pages.
 
-The native microscope uses the existing source component models from
-`crystal-room-3d.mjs`: only their logical visual placement is compacted,
-and every associated mouth is translated with its part. The exact
-20 native connections end at these named mouths. Unqualified transport
-is drawn as dashed logical links, never solid fictitious lifts or rails.
-Top/orbit and voxel/part modes share the same modeled-owner manifest;
-unbuilt routes never enter voxel accounting. Boundary ports are points,
-not fake components. The pose shown for a retained data/phase lever is
-the complement of the stored next-arm coordinate. The local contact
-and global cursor are observed from the same execution, including idle
-helper contacts; the camera never controls simulation.
-
-Actual stock geometry and mechanical fit remain open. Run
-`node research/vtech/lab/booklet/test-room-geometry.mjs` and
-`CHROME_BIN=... node research/vtech/lab/booklet/test-3d-browser.mjs`
-against the built preview. The separately archived model test still
-checks every declared input without rendering.
-
-The earlier Shared INC / DEC tab uses the four-switch fixed wiring of pp. 11–13 of the previous edition. The new six-switch Shared INC / DECJZ tab uses pp. 44–46 and 54 of the Fixed-Wiring edition. The input selector chooses one public request at a time; the source replay also chains INC then DEC without resetting the retained store or helper state.
-
-Run `test-fixed-wiring-browser.mjs` to verify eight six-switch requests and four story inputs at mobile and desktop widths, with current and pinned historical chapter links.
+For the slower physical grids, removals and independent validation, run `bash research/vtech/lab/booklet/check.sh --full`. [Loop's protocol](loop/PROTOCOL.md) gives the selection and validation rules. The [research archive](../../../../docs/RESEARCH-INDEX.md) and [proof registry](../../../verified-stack/README.md) distinguish the ideal theorems, software experiments and outstanding hardware obligations.

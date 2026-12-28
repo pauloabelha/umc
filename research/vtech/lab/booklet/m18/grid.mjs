@@ -1,0 +1,5 @@
+import {createM18} from './dynamics.mjs';
+const vals=process.argv.includes("--refine")?{balance:[3,3.5,4],balanceY:[-.8,-.45,-.1],tilt:[.75,1.05,1.35],lip:[.10,.20,.30],dropHeight:[.70,.82,.95]}:{balance:[2.0,2.5,3],balanceY:[-.7,-.35,0],tilt:[.85,1.15,1.45],lip:[.05,.15,.25],friction:[.10,.20,.30]};
+function* grid(entries,base={}){if(!entries.length){yield base;return;}const [[k,vs],...tail]=entries;for(const v of vs)yield*grid(tail,{...base,[k]:v});}
+async function trial(p,order){const s=await createM18(p);s.drop(order[0]);for(let i=0;i<1440;i++)s.step();const single=!s.balls[0].exit,first=s.angle;s.drop(order[1]);for(let i=0;i<2880;i++)s.step();const result={single,first,released:s.balls.filter(b=>b.exit?.correct).length,anyExit:s.balls.filter(b=>b.exit).length,reset:Math.abs(s.angle)<.05&&Math.abs(s.angularVelocity)<.15,final:s.angle};s.dispose();return result;}
+for(const p of grid(Object.entries(vals))){const a=await trial(p,['ordinary','metal']),b=await trial(p,['metal','ordinary']);const pass=[a,b].every(x=>x.single&&x.released===2&&x.reset);console.log(JSON.stringify({p,a,b,pass}));}

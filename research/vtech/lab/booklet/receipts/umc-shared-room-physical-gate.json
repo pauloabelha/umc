@@ -1,0 +1,699 @@
+{
+  "inventory": {
+    "core": 7,
+    "rockers": 3,
+    "barrels": 1,
+    "sorters": 3,
+    "merges": 5,
+    "connections": 20,
+    "logicalEdges": 15,
+    "stockFit": false,
+    "parts": [
+      {
+        "id": "B",
+        "role": "barrel",
+        "stock": "M-18",
+        "inputs": [
+          "in"
+        ],
+        "outputs": [
+          "out"
+        ],
+        "candidate": "M-18"
+      },
+      {
+        "id": "X",
+        "role": "sorter",
+        "stock": "M-56",
+        "inputs": [
+          "in"
+        ],
+        "outputs": [
+          "control",
+          "helper"
+        ],
+        "candidate": "M-56"
+      },
+      {
+        "id": "C",
+        "role": "phase lever",
+        "stock": null,
+        "inputs": [
+          "in"
+        ],
+        "outputs": [
+          "return",
+          "exit"
+        ],
+        "candidate": "M-08"
+      },
+      {
+        "id": "H",
+        "role": "phase lever",
+        "stock": null,
+        "inputs": [
+          "in"
+        ],
+        "outputs": [
+          "data",
+          "return"
+        ],
+        "candidate": "M-08"
+      },
+      {
+        "id": "D",
+        "role": "data lever",
+        "stock": null,
+        "inputs": [
+          "in"
+        ],
+        "outputs": [
+          "left",
+          "right"
+        ],
+        "candidate": "M-08"
+      },
+      {
+        "id": "S0",
+        "role": "sorter",
+        "stock": "M-56",
+        "inputs": [
+          "in"
+        ],
+        "outputs": [
+          "control",
+          "helper"
+        ],
+        "candidate": "M-56"
+      },
+      {
+        "id": "S1",
+        "role": "sorter",
+        "stock": "M-56",
+        "inputs": [
+          "in"
+        ],
+        "outputs": [
+          "control",
+          "helper"
+        ],
+        "candidate": "M-56"
+      }
+    ]
+  },
+  "reports": [
+    {
+      "line": "Branch",
+      "compilerBit": 0,
+      "pose": 1,
+      "distinctHistories": 1,
+      "firstExitStages": [
+        0
+      ],
+      "contactsToReady": [
+        2
+      ],
+      "mandatoryRoutes": 4,
+      "usedRoutes": 4,
+      "paths": [
+        {
+          "id": 9,
+          "from": "S.out",
+          "to": "merge4.left",
+          "fromRole": "boundary inlet",
+          "toRole": "merge",
+          "mandatory": true
+        },
+        {
+          "id": 11,
+          "from": "merge4.out",
+          "to": "D.in",
+          "fromRole": "merge",
+          "toRole": "data lever",
+          "mandatory": true
+        },
+        {
+          "id": 16,
+          "from": "D.left",
+          "to": "S0.in",
+          "fromRole": "data lever",
+          "toRole": "sorter",
+          "mandatory": true
+        },
+        {
+          "id": 18,
+          "from": "S0.control",
+          "to": "0.in",
+          "fromRole": "sorter",
+          "toRole": "boundary exit",
+          "mandatory": true
+        }
+      ],
+      "example": {
+        "trace": [
+          {
+            "who": "control",
+            "part": "D · data lever"
+          },
+          {
+            "who": "control",
+            "part": "S₀ · left arm sorter"
+          }
+        ],
+        "edges": [
+          9,
+          11,
+          16,
+          18
+        ],
+        "firstExit": {
+          "channel": 0,
+          "bit": 1,
+          "stage": 0,
+          "contacts": 2
+        }
+      }
+    },
+    {
+      "line": "Branch",
+      "compilerBit": 1,
+      "pose": 0,
+      "distinctHistories": 1,
+      "firstExitStages": [
+        0
+      ],
+      "contactsToReady": [
+        2
+      ],
+      "mandatoryRoutes": 4,
+      "usedRoutes": 4,
+      "paths": [
+        {
+          "id": 9,
+          "from": "S.out",
+          "to": "merge4.left",
+          "fromRole": "boundary inlet",
+          "toRole": "merge",
+          "mandatory": true
+        },
+        {
+          "id": 11,
+          "from": "merge4.out",
+          "to": "D.in",
+          "fromRole": "merge",
+          "toRole": "data lever",
+          "mandatory": true
+        },
+        {
+          "id": 17,
+          "from": "D.right",
+          "to": "S1.in",
+          "fromRole": "data lever",
+          "toRole": "sorter",
+          "mandatory": true
+        },
+        {
+          "id": 19,
+          "from": "S1.control",
+          "to": "1.in",
+          "fromRole": "sorter",
+          "toRole": "boundary exit",
+          "mandatory": true
+        }
+      ],
+      "example": {
+        "trace": [
+          {
+            "who": "control",
+            "part": "D · data lever"
+          },
+          {
+            "who": "control",
+            "part": "S₁ · right arm sorter"
+          }
+        ],
+        "edges": [
+          9,
+          11,
+          17,
+          19
+        ],
+        "firstExit": {
+          "channel": 1,
+          "bit": 0,
+          "stage": 0,
+          "contacts": 2
+        }
+      }
+    },
+    {
+      "line": "Blind",
+      "compilerBit": 0,
+      "pose": 1,
+      "distinctHistories": 90,
+      "firstExitStages": [
+        0,
+        1,
+        2
+      ],
+      "contactsToReady": [
+        12
+      ],
+      "mandatoryRoutes": 15,
+      "usedRoutes": 15,
+      "paths": [
+        {
+          "id": 0,
+          "from": "L.out",
+          "to": "merge0.left",
+          "fromRole": "boundary inlet",
+          "toRole": "merge",
+          "mandatory": true
+        },
+        {
+          "id": 1,
+          "from": "C.return",
+          "to": "merge0.right",
+          "fromRole": "phase lever",
+          "toRole": "merge",
+          "mandatory": true
+        },
+        {
+          "id": 2,
+          "from": "H.return",
+          "to": "merge1.left",
+          "fromRole": "phase lever",
+          "toRole": "merge",
+          "mandatory": true
+        },
+        {
+          "id": 3,
+          "from": "S0.helper",
+          "to": "merge1.right",
+          "fromRole": "sorter",
+          "toRole": "merge",
+          "mandatory": true
+        },
+        {
+          "id": 4,
+          "from": "merge0.out",
+          "to": "merge2.left",
+          "fromRole": "merge",
+          "toRole": "merge",
+          "mandatory": true
+        },
+        {
+          "id": 5,
+          "from": "merge1.out",
+          "to": "merge2.right",
+          "fromRole": "merge",
+          "toRole": "merge",
+          "mandatory": true
+        },
+        {
+          "id": 6,
+          "from": "merge2.out",
+          "to": "merge3.left",
+          "fromRole": "merge",
+          "toRole": "merge",
+          "mandatory": true
+        },
+        {
+          "id": 8,
+          "from": "merge3.out",
+          "to": "B.in",
+          "fromRole": "merge",
+          "toRole": "barrel",
+          "mandatory": true
+        },
+        {
+          "id": 10,
+          "from": "H.data",
+          "to": "merge4.right",
+          "fromRole": "phase lever",
+          "toRole": "merge",
+          "mandatory": true
+        },
+        {
+          "id": 11,
+          "from": "merge4.out",
+          "to": "D.in",
+          "fromRole": "merge",
+          "toRole": "data lever",
+          "mandatory": true
+        },
+        {
+          "id": 12,
+          "from": "B.out",
+          "to": "X.in",
+          "fromRole": "barrel",
+          "toRole": "sorter",
+          "mandatory": true
+        },
+        {
+          "id": 13,
+          "from": "X.control",
+          "to": "C.in",
+          "fromRole": "sorter",
+          "toRole": "phase lever",
+          "mandatory": true
+        },
+        {
+          "id": 14,
+          "from": "X.helper",
+          "to": "H.in",
+          "fromRole": "sorter",
+          "toRole": "phase lever",
+          "mandatory": true
+        },
+        {
+          "id": 15,
+          "from": "C.exit",
+          "to": "Lexit.in",
+          "fromRole": "phase lever",
+          "toRole": "boundary exit",
+          "mandatory": true
+        },
+        {
+          "id": 16,
+          "from": "D.left",
+          "to": "S0.in",
+          "fromRole": "data lever",
+          "toRole": "sorter",
+          "mandatory": true
+        }
+      ],
+      "example": {
+        "trace": [
+          {
+            "who": "both",
+            "part": "B · tipping barrel"
+          },
+          {
+            "who": "control",
+            "part": "X · material sorter"
+          },
+          {
+            "who": "control",
+            "part": "C · control phase lever"
+          },
+          {
+            "who": "helper",
+            "part": "X · material sorter"
+          },
+          {
+            "who": "helper",
+            "part": "H · helper phase lever"
+          },
+          {
+            "who": "helper",
+            "part": "D · data lever"
+          },
+          {
+            "who": "helper",
+            "part": "S₀ · left arm sorter"
+          },
+          {
+            "who": "both",
+            "part": "B · tipping barrel"
+          },
+          {
+            "who": "control",
+            "part": "X · material sorter"
+          },
+          {
+            "who": "control",
+            "part": "C · control phase lever"
+          },
+          {
+            "who": "helper",
+            "part": "X · material sorter"
+          },
+          {
+            "who": "helper",
+            "part": "H · helper phase lever"
+          }
+        ],
+        "edges": [
+          0,
+          4,
+          6,
+          8,
+          12,
+          13,
+          1,
+          4,
+          6,
+          8,
+          14,
+          10,
+          11,
+          16,
+          3,
+          5,
+          6,
+          8,
+          12,
+          13,
+          15,
+          14,
+          2,
+          5,
+          6,
+          8
+        ],
+        "firstExit": {
+          "channel": 2,
+          "bit": 1,
+          "stage": 2,
+          "contacts": 10
+        }
+      }
+    },
+    {
+      "line": "Blind",
+      "compilerBit": 1,
+      "pose": 0,
+      "distinctHistories": 90,
+      "firstExitStages": [
+        0,
+        1,
+        2
+      ],
+      "contactsToReady": [
+        12
+      ],
+      "mandatoryRoutes": 15,
+      "usedRoutes": 15,
+      "paths": [
+        {
+          "id": 0,
+          "from": "L.out",
+          "to": "merge0.left",
+          "fromRole": "boundary inlet",
+          "toRole": "merge",
+          "mandatory": true
+        },
+        {
+          "id": 1,
+          "from": "C.return",
+          "to": "merge0.right",
+          "fromRole": "phase lever",
+          "toRole": "merge",
+          "mandatory": true
+        },
+        {
+          "id": 2,
+          "from": "H.return",
+          "to": "merge1.left",
+          "fromRole": "phase lever",
+          "toRole": "merge",
+          "mandatory": true
+        },
+        {
+          "id": 4,
+          "from": "merge0.out",
+          "to": "merge2.left",
+          "fromRole": "merge",
+          "toRole": "merge",
+          "mandatory": true
+        },
+        {
+          "id": 5,
+          "from": "merge1.out",
+          "to": "merge2.right",
+          "fromRole": "merge",
+          "toRole": "merge",
+          "mandatory": true
+        },
+        {
+          "id": 6,
+          "from": "merge2.out",
+          "to": "merge3.left",
+          "fromRole": "merge",
+          "toRole": "merge",
+          "mandatory": true
+        },
+        {
+          "id": 7,
+          "from": "S1.helper",
+          "to": "merge3.right",
+          "fromRole": "sorter",
+          "toRole": "merge",
+          "mandatory": true
+        },
+        {
+          "id": 8,
+          "from": "merge3.out",
+          "to": "B.in",
+          "fromRole": "merge",
+          "toRole": "barrel",
+          "mandatory": true
+        },
+        {
+          "id": 10,
+          "from": "H.data",
+          "to": "merge4.right",
+          "fromRole": "phase lever",
+          "toRole": "merge",
+          "mandatory": true
+        },
+        {
+          "id": 11,
+          "from": "merge4.out",
+          "to": "D.in",
+          "fromRole": "merge",
+          "toRole": "data lever",
+          "mandatory": true
+        },
+        {
+          "id": 12,
+          "from": "B.out",
+          "to": "X.in",
+          "fromRole": "barrel",
+          "toRole": "sorter",
+          "mandatory": true
+        },
+        {
+          "id": 13,
+          "from": "X.control",
+          "to": "C.in",
+          "fromRole": "sorter",
+          "toRole": "phase lever",
+          "mandatory": true
+        },
+        {
+          "id": 14,
+          "from": "X.helper",
+          "to": "H.in",
+          "fromRole": "sorter",
+          "toRole": "phase lever",
+          "mandatory": true
+        },
+        {
+          "id": 15,
+          "from": "C.exit",
+          "to": "Lexit.in",
+          "fromRole": "phase lever",
+          "toRole": "boundary exit",
+          "mandatory": true
+        },
+        {
+          "id": 17,
+          "from": "D.right",
+          "to": "S1.in",
+          "fromRole": "data lever",
+          "toRole": "sorter",
+          "mandatory": true
+        }
+      ],
+      "example": {
+        "trace": [
+          {
+            "who": "both",
+            "part": "B · tipping barrel"
+          },
+          {
+            "who": "control",
+            "part": "X · material sorter"
+          },
+          {
+            "who": "control",
+            "part": "C · control phase lever"
+          },
+          {
+            "who": "helper",
+            "part": "X · material sorter"
+          },
+          {
+            "who": "helper",
+            "part": "H · helper phase lever"
+          },
+          {
+            "who": "helper",
+            "part": "D · data lever"
+          },
+          {
+            "who": "helper",
+            "part": "S₁ · right arm sorter"
+          },
+          {
+            "who": "both",
+            "part": "B · tipping barrel"
+          },
+          {
+            "who": "control",
+            "part": "X · material sorter"
+          },
+          {
+            "who": "control",
+            "part": "C · control phase lever"
+          },
+          {
+            "who": "helper",
+            "part": "X · material sorter"
+          },
+          {
+            "who": "helper",
+            "part": "H · helper phase lever"
+          }
+        ],
+        "edges": [
+          0,
+          4,
+          6,
+          8,
+          12,
+          13,
+          1,
+          4,
+          6,
+          8,
+          14,
+          10,
+          11,
+          17,
+          7,
+          8,
+          12,
+          13,
+          15,
+          14,
+          2,
+          5,
+          6,
+          8
+        ],
+        "firstExit": {
+          "channel": 2,
+          "bit": 0,
+          "stage": 2,
+          "contacts": 10
+        }
+      }
+    }
+  ],
+  "coveredRoutes": 20,
+  "logicalEdges": 15,
+  "scope": "Conditional semantic routes only. Physical components, measured port inclusion and stock transport remain unqualified."
+}

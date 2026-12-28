@@ -1,0 +1,271 @@
+import {assemblies, createSemantics} from './assembly.mjs';
+import {createPhysical} from './physical.mjs';
+import {createScene} from './scene.mjs';
+import './style.css';
+
+const $ = (id) => document.getElementById(id);
+const el = (tag, text = '', cls = '') =>
+  Object.assign(document.createElement(tag), {textContent: text, className: cls});
+const button = (name, onclick) => Object.assign(el('button', name), {onclick});
+const press = (b, value) => b.setAttribute('aria-pressed', String(value));
+const details = {
+  merge: {
+    title: 'VTech physics',
+    task: 'Send a marble from either side. Can you tell which inlet it used by looking at the outlet?',
+    scope:
+      'Two proposed T-08 approaches feed the M-03 bowl. A downward crossing ends this test. The downstream T-10 spiral still jams in broader tests.',
+    proof: 'The room model treats a merge as a wire joining a common destination.',
+  },
+  barrel: {
+    title: 'Run M-18 physics',
+    task: 'Drop one of each kind. The first waits in the tray. Together they should tip it and reach the same exit.',
+    scope:
+      'A hinged M-18 tray releases the marbles onto a candidate T-08 receiver. First retention is checked at 1.5 s and rearm 3 s after the second drop. Wider tests found escapes and failed releases.',
+    proof:
+      'The room model releases two different marbles together. The tray may discharge them at different times.',
+  },
+  magnetic: {
+    title: 'Open live 3D physics',
+    task: 'B falls to the lower catch. The magnetic strip should carry C to the far receiver. Try both paths.',
+    scope:
+      'The M-56 strip, T-17 catch and B-01 receiver model a manual tangent launch. The feeder and mounting clips remain open. A real connection from the barrel still needs a tested approach angle and spacing.',
+    proof: 'The room model assumes separation by material. It does not establish magnetic capture.',
+  },
+};
+
+function references(board, info) {
+  const box = el('details', '', 'evidence');
+  box.append(el('summary', 'Wiring and evidence'), el('p', info.scope), el('p', info.proof));
+  const wires = [
+    ...Object.entries(board.entries).map(([p, to]) => [board.id + '.' + p, to]),
+    ...board.edges.map((e) => [e.from, e.to]),
+    ...Object.entries(board.exits).map(([from, p]) => [from, board.id + '.' + p]),
+  ];
+  box.append(el('pre', wires.map((pair) => pair.join(' → ')).join('\n')));
+  const links = el('div', '', 'bar');
+  for (const [title, path] of [
+    ['Trials', 'vtech/lab/booklet/mechanisms/receipt.jsonl'],
+    [
+      'Limits',
+      'vtech/lab/booklet/' +
+        (board.id === 'X' ? 'barrel-sorter-lateral-envelope.md' : 'receipts/README.md'),
+    ],
+  ]) {
+    links.append(
+      Object.assign(el('a', title + ' ↗'), {
+        target: '_blank',
+        rel: 'noopener',
+        href: 'https://github.com/pauloabelha/umc/blob/main/research/' + path,
+      }),
+    );
+  }
+  box.append(links);
+  return box;
+}
+
+export function createMechanismView(name) {
+  const info = details[name],
+    board = assemblies[name];
+  const semantic = $('mechanism-diagram'),
+    panel = $('physical-window'),
+    physical = $('mechanism-physical-view');
+  const layers = $('mechanism-controls'),
+    badge = $('mechanism').querySelector('.badge');
+  physical.hidden = false;
+  $('mechanism-idea').textContent = info.task;
+  $('mechanism-result').hidden = true;
+  const stage = el('div', '', 'bit-stage mechanism-stage');
+  const body = el('div', '', 'mechanism-session'),
+    actions = el('div', '', 'bar'),
+    modes = el('div', '', 'bar');
+  const status = el('output'),
+    caption = el('p', '', 'caption'),
+    legend = el('div', '', 'bar');
+  const pick = el('select');
+  pick.setAttribute('aria-label', 'Marble');
+  pick.append(new Option('B · normal', 'B'), new Option('C · control', 'C'));
+  let disposed = false,
+    epoch = 0,
+    frame = 0,
+    last = 0,
+    credit = 0,
+    live = false,
+    playing = false;
+  let rig, net, scene;
+  const current = () => (live ? rig : net);
+  function toggle(label, handler) {
+    const b = button(label, () => {
+      const on = b.getAttribute('aria-pressed') !== 'true';
+      press(b, on);
+      handler(on);
+    });
+    press(b, false);
+    return b;
+  }
+  const follow = toggle('Follow marble', (on) => scene.follow(on));
+  const blocks = toggle('Cubes', (on) => scene.blocks(on));
+  const flat = button('2D', () => project(true)),
+    orbit = button('3D', () => project(false));
+  function project(isFlat) {
+    press(flat, isFlat);
+    press(orbit, !isFlat);
+    scene.flat(isFlat);
+  }
+  modes.append(
+    orbit,
+    flat,
+    blocks,
+    follow,
+    button('Fit', () => scene.fit()),
+  );
+  function focus(leaf) {
+    press(follow, false);
+    scene.follow(false);
+    for (const b of legend.children) press(b, b.dataset.part === leaf?.id);
+  }
+  for (const leaf of board.children) {
+    const b = button(leaf.kind + ' · ' + leaf.id.split('/')[1], () => scene.focus(leaf.id));
+    b.dataset.part = leaf.id;
+    legend.append(b);
+  }
+  const drops =
+    name === 'merge'
+      ? [
+          button('Drop left', () => launch(pick.value, 'left')),
+          button('Drop right', () => launch(pick.value, 'right')),
+        ]
+      : [button('Drop B', () => launch('B')), button('Drop C', () => launch('C'))];
+  if (name === 'merge') actions.append(pick);
+  const play = button('Play', () => {
+    playing = !playing;
+    last = 0;
+    update();
+  });
+  const step = button('Step', () => {
+    playing = false;
+    current().step();
+    update();
+  });
+  const speed = el('select');
+  speed.setAttribute('aria-label', 'Speed');
+  for (const n of [0.25, 0.5, 1, 2, 4]) speed.append(new Option(n + '×', n, n === 1, n === 1));
+  const reset = button('Reset', init);
+  actions.append(...drops, play, step, speed, reset);
+  body.append(actions, stage, status, modes, legend, caption, references(board, info));
+  const toSem = button('VTech semantics', () => show(false));
+  const toPhysics = button(info.title, () => show(true));
+  layers.replaceChildren(toSem, toPhysics);
+  function show(value) {
+    playing = false;
+    live = value;
+    press(toSem, !live);
+    press(toPhysics, live);
+    toSem.textContent = live ? 'Return to semantics' : 'VTech semantics';
+    badge.textContent = live ? 'Candidate physics' : 'Leaf semantics';
+    semantic.hidden = live;
+    panel.hidden = !live;
+    (live ? physical : semantic).replaceChildren(body);
+    caption.textContent =
+      'B · normal, cyan. C · metal control, orange. ' +
+      (live ? 'One step advances 1/960 s.' : 'One step marks one component.') +
+      ' The gaps are free falls. Mounts and clearances are unmeasured.';
+    update();
+  }
+  function launch(material, inlet) {
+    current().drop(material, inlet);
+    playing = true;
+    credit = 0;
+    last = 0;
+    update();
+  }
+  function update() {
+    const state = current(),
+      host = live ? physical : semantic;
+    if (!state || !scene) return;
+    const {status: result, tick, history, waiting} = state;
+    const row = history.at(-1),
+      busy = result === 'running';
+    if (!busy) playing = false;
+    const count = history.reduce((n, r) => n + Number(r.status === 'pass'), 0);
+    Object.assign(host.dataset, {result, tick, drops: count, pairs: name === 'barrel' ? count : 0});
+    const action = playing ? 'Pause' : 'Play';
+    if (play.textContent !== action) play.textContent = action;
+    play.disabled = step.disabled = !busy;
+    for (const [i, b] of drops.entries()) b.disabled = busy || result === 'fail' || waiting === 'BC'[i];
+    pick.disabled = busy;
+    const description = {
+      ready: name === 'merge' ? 'Choose either inlet' : 'Ready for B or C',
+      waiting: waiting + ' held · drop ' + (waiting === 'B' ? 'C' : 'B'),
+      running: live ? 'In motion' : state.active,
+      fail: 'Failed · ' + (row?.port ?? row?.cause ?? 'exit or readiness missing'),
+      pass:
+        (name === 'barrel' ? 'Both' : (row?.material ?? row?.balls?.join(''))) +
+        ' → ' +
+        (row?.port ?? row?.exit) +
+        ' · ' +
+        count +
+        ' complete',
+    }[result];
+    status.textContent =
+      description + '   ·   ' + (live ? (tick / 960).toFixed(3) + ' s' : tick + ' steps');
+    scene.update(
+      live ? rig.snapshot() : {active: net.active, balls: net.balls.map((material) => ({material}))},
+    );
+  }
+  function loop(t) {
+    if (disposed) return;
+    if (playing) {
+      const state = current();
+      credit += ((last ? Math.min(t - last, 100) : 0) / 1000) * Number(speed.value) * (live ? 960 : 1.7);
+      last = t;
+      while (credit >= 1 && state.status === 'running') {
+        state.step();
+        credit--;
+      }
+      update();
+    }
+    frame = requestAnimationFrame(loop);
+  }
+  async function init() {
+    const version = ++epoch;
+    playing = false;
+    scene?.dispose();
+    scene = null;
+    rig?.dispose();
+    rig = null;
+    for (const host of [semantic, physical]) host.dataset.result = 'loading';
+    for (const b of body.querySelectorAll('button')) b.disabled = true;
+    status.textContent = 'Loading components…';
+    try {
+      const candidate = await createPhysical(name);
+      if (disposed || version !== epoch) {
+        candidate.dispose();
+        return;
+      }
+      rig = candidate;
+      net = createSemantics(name);
+      scene = createScene(stage, board, rig, focus);
+      for (const b of body.querySelectorAll('button')) b.disabled = false;
+      press(blocks, false);
+      project(false);
+      update();
+    } catch (err) {
+      status.textContent = 'Unavailable · ' + err.message;
+      reset.disabled = false;
+    }
+  }
+  show(false);
+  init();
+  frame = requestAnimationFrame(loop);
+  return {
+    dispose() {
+      disposed = true;
+      cancelAnimationFrame(frame);
+      scene?.dispose();
+      rig?.dispose();
+      layers.replaceChildren();
+      semantic.replaceChildren();
+      physical.replaceChildren();
+    },
+  };
+}

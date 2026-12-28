@@ -1,7 +1,8 @@
+import {initRapier} from '../booklet/mechanisms/rapier.mjs';
 import {dipoleForce} from './dipole-field.mjs';
 import R from '@dimforge/rapier3d-compat';
 import {colors,box,channel,PITCH,RADIUS,GRAVITY,validatePorts} from './catalog.mjs';
-export async function initPhysics(){await R.init();return R;}
+export async function initPhysics(){await initRapier();return R;}
 const v=(p)=>({x:p[0]*PITCH,y:p[1]*PITCH,z:p[2]*PITCH});
 function quat(yaw=0,roll=0){const a=yaw/2,b=roll/2;return{x:Math.sin(a)*Math.sin(b),y:Math.sin(a)*Math.cos(b),z:Math.cos(a)*Math.sin(b),w:Math.cos(a)*Math.cos(b)};}
 export const DT=1/960;
@@ -108,11 +109,20 @@ export function createLab(kind,{restoringMass=3,maxTilt=1.72,outletDrop=0,broken
  add(box('test-bench floor',[0,-.15,0],[12,.12,9],'base',0,true));
  function drop(material='ordinary',speed=.35,offset=0,approachGap=0){
    if(!Number.isFinite(approachGap)||approachGap<0)throw new RangeError('approach gap must be finite and nonnegative');
-   if(balls.length>=24) return false;let pos,vel=[0,0,0];
+   let pos,vel=[0,0,0];
    if(strip){pos=strip.p(.04,-RADIUS-.012-approachGap,offset);vel=[speed*strip.e[0],speed*strip.e[1],0]}
    else if(kind==='track'){pos=[-2.8,3.45,offset]}else {pos=[-2.62,4.27,offset]}
+   return injectAtBoundary(material,pos,vel);
+ }
+ // Explicit laboratory boundary state, not a transport component.
+ // Positions are in cells; velocity is m/s and spin rad/s.
+ function injectAtBoundary(material,pos,vel,spin=[0,0,0]){
+   if(![pos,vel,spin].every(a=>Array.isArray(a)&&a.length===3&&a.every(Number.isFinite)))
+     throw new RangeError('boundary vectors must be finite triples');
+   if(!['ordinary','metal'].includes(material))throw new RangeError('unknown marble material');
+   if(balls.length>=24)return false;
    if(balls.some(b=>{const p=b.body.translation();return Math.hypot(p.x-pos[0]*PITCH,p.y-pos[1]*PITCH,p.z-pos[2]*PITCH)<2*RADIUS*PITCH}))return false;
-   const b=world.createRigidBody(R.RigidBodyDesc.dynamic().setTranslation(...Object.values(v(pos))).setLinvel(...vel).setCcdEnabled(true));let m=.002*(material==='metal'?2:1);const collider=world.createCollider(R.ColliderDesc.ball(RADIUS*PITCH).setMass(m).setFriction(ballFriction).setRestitution(.018),b);balls.push({body:b,collider,material,m,start:clock,seen:false,drop:false,far:false,nearCaught:false,out:false,escaped:false});events.push({t:clock,what:`${material} injected`});return true;
+   const b=world.createRigidBody(R.RigidBodyDesc.dynamic().setTranslation(...Object.values(v(pos))).setLinvel(...vel).setAngvel({x:spin[0],y:spin[1],z:spin[2]}).setCcdEnabled(true));let m=.002*(material==='metal'?2:1);const collider=world.createCollider(R.ColliderDesc.ball(RADIUS*PITCH).setMass(m).setFriction(ballFriction).setRestitution(.018),b);balls.push({body:b,collider,material,m,start:clock,seen:false,drop:false,far:false,nearCaught:false,out:false,escaped:false});events.push({t:clock,what:`${material} injected`});return true;
  }
  function step(){
   if(paused)return;for(const b of balls){const p=b.body.translation();if(strip){const f={x:0,y:0,z:0};if(b.material==='metal'&&field&&fieldLaw==='dipole'){const f1=dipoleForce([p.x/PITCH,p.y/PITCH,p.z/PITCH],strip,PITCH,sigma,field,b.m,GRAVITY);f.x=f1[0];f.y=f1[1];f.z=f1[2];}else if(b.material==='metal'&&field){let sig=sigma*PITCH,C=field*b.m*GRAVITY*sig/strip.spots.length;for(const q of strip.spots){let dx=q[0]*PITCH-p.x,dy=q[1]*PITCH-p.y,dz=q[2]*PITCH-p.z,weight=C*Math.exp(-(dx*dx+dy*dy+dz*dz)/(2*sig*sig))/(sig*sig);f.x+=weight*dx;f.y+=weight*dy;f.z+=weight*dz;}}b.body.resetForces(true);b.body.addForce(f,true);}}
@@ -124,5 +134,5 @@ export function createLab(kind,{restoringMass=3,maxTilt=1.72,outletDrop=0,broken
     if(!b.escaped&&(p[1]<-.6||Math.abs(p[0])>6||Math.abs(p[2])>4.5)){b.escaped=true;events.push({t:clock,what:`${b.material}: escaped test fixture`});}
   }
  }
- return {kind,world,shapes,balls,events,connections,colliderLabels,ports:validatePorts(connections),pivot,body,strip,drop,step,get time(){return clock},set field(x){field=x},get field(){return field},set sigma(x){sigma=x},set paused(v){paused=v},free(){world.free()}};
+ return {kind,world,shapes,balls,events,connections,colliderLabels,ports:validatePorts(connections),pivot,body,strip,drop,injectAtBoundary,step,get time(){return clock},set field(x){field=x},get field(){return field},set sigma(x){sigma=x},set paused(v){paused=v},free(){world.free()}};
 }

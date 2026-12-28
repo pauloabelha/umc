@@ -1,3 +1,5 @@
+**Current reading** · [Booklet](../README.md) · [FUN, FUN Student and Stack](../papers/README.md)
+
 # UMC repository map — 26 December 2026
 
 This index separates the universality and boundary-theory papers, the

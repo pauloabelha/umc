@@ -1,0 +1,1718 @@
+[
+  {
+    "board": "fixed-counter",
+    "schedule": {
+      "seed": 7,
+      "priority": "control",
+      "idle": "hold"
+    },
+    "chains": 16384,
+    "requests": 196608,
+    "reusedPending": 180224,
+    "calls": 937192,
+    "contacts": 6369168,
+    "debt": 191176,
+    "exits": {
+      "-2": 86842,
+      "-3": 11462,
+      "-4": 37690,
+      "-5": 60614
+    },
+    "example": [
+      {
+        "op": "decjz",
+        "exit": -5,
+        "value": 2,
+        "visits": 2,
+        "contacts": 12,
+        "debt": 2,
+        "bits": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "stages": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "op": "inc",
+        "exit": -2,
+        "value": 3,
+        "visits": 2,
+        "contacts": 12,
+        "debt": 4,
+        "bits": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "stages": [
+          2,
+          2,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "op": "inc",
+        "exit": -3,
+        "value": 0,
+        "visits": 8,
+        "contacts": 50,
+        "debt": 10,
+        "bits": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "stages": [
+          2,
+          2,
+          0,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "op": "decjz",
+        "exit": -4,
+        "value": 0,
+        "visits": 12,
+        "contacts": 82,
+        "debt": 12,
+        "bits": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "stages": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "op": "inc",
+        "exit": -2,
+        "value": 1,
+        "visits": 2,
+        "contacts": 14,
+        "debt": 12,
+        "bits": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "stages": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "op": "decjz",
+        "exit": -5,
+        "value": 0,
+        "visits": 2,
+        "contacts": 14,
+        "debt": 12,
+        "bits": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "stages": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "op": "decjz",
+        "exit": -4,
+        "value": 0,
+        "visits": 12,
+        "contacts": 84,
+        "debt": 12,
+        "bits": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "stages": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "op": "inc",
+        "exit": -2,
+        "value": 1,
+        "visits": 2,
+        "contacts": 14,
+        "debt": 12,
+        "bits": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "stages": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "op": "inc",
+        "exit": -2,
+        "value": 2,
+        "visits": 4,
+        "contacts": 28,
+        "debt": 12,
+        "bits": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "stages": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "op": "decjz",
+        "exit": -5,
+        "value": 1,
+        "visits": 4,
+        "contacts": 28,
+        "debt": 12,
+        "bits": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "stages": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "op": "decjz",
+        "exit": -5,
+        "value": 0,
+        "visits": 2,
+        "contacts": 14,
+        "debt": 12,
+        "bits": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "stages": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "op": "inc",
+        "exit": -2,
+        "value": 1,
+        "visits": 2,
+        "contacts": 14,
+        "debt": 12,
+        "bits": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "stages": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "board": "fixed-counter",
+    "schedule": {
+      "seed": 11,
+      "priority": "helper",
+      "idle": "drain"
+    },
+    "chains": 16384,
+    "requests": 196608,
+    "reusedPending": 0,
+    "calls": 937192,
+    "contacts": 6560344,
+    "debt": 0,
+    "exits": {
+      "-2": 86842,
+      "-3": 11462,
+      "-4": 37690,
+      "-5": 60614
+    },
+    "example": [
+      {
+        "op": "decjz",
+        "exit": -5,
+        "value": 2,
+        "visits": 2,
+        "contacts": 14,
+        "debt": 0,
+        "bits": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "stages": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "op": "inc",
+        "exit": -2,
+        "value": 3,
+        "visits": 2,
+        "contacts": 14,
+        "debt": 0,
+        "bits": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "stages": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "op": "inc",
+        "exit": -3,
+        "value": 0,
+        "visits": 8,
+        "contacts": 56,
+        "debt": 0,
+        "bits": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "stages": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "op": "decjz",
+        "exit": -4,
+        "value": 0,
+        "visits": 12,
+        "contacts": 84,
+        "debt": 0,
+        "bits": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "stages": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "op": "inc",
+        "exit": -2,
+        "value": 1,
+        "visits": 2,
+        "contacts": 14,
+        "debt": 0,
+        "bits": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "stages": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "op": "decjz",
+        "exit": -5,
+        "value": 0,
+        "visits": 2,
+        "contacts": 14,
+        "debt": 0,
+        "bits": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "stages": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "op": "decjz",
+        "exit": -4,
+        "value": 0,
+        "visits": 12,
+        "contacts": 84,
+        "debt": 0,
+        "bits": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "stages": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "op": "inc",
+        "exit": -2,
+        "value": 1,
+        "visits": 2,
+        "contacts": 14,
+        "debt": 0,
+        "bits": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "stages": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "op": "inc",
+        "exit": -2,
+        "value": 2,
+        "visits": 4,
+        "contacts": 28,
+        "debt": 0,
+        "bits": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "stages": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "op": "decjz",
+        "exit": -5,
+        "value": 1,
+        "visits": 4,
+        "contacts": 28,
+        "debt": 0,
+        "bits": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "stages": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "op": "decjz",
+        "exit": -5,
+        "value": 0,
+        "visits": 2,
+        "contacts": 14,
+        "debt": 0,
+        "bits": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "stages": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "op": "inc",
+        "exit": -2,
+        "value": 1,
+        "visits": 2,
+        "contacts": 14,
+        "debt": 0,
+        "bits": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "stages": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "board": "fixed-counter",
+    "schedule": {
+      "seed": 6517,
+      "priority": "random",
+      "idle": "random"
+    },
+    "chains": 16384,
+    "requests": 196608,
+    "reusedPending": 38252,
+    "calls": 937192,
+    "contacts": 6555899,
+    "debt": 4445,
+    "exits": {
+      "-2": 86842,
+      "-3": 11462,
+      "-4": 37690,
+      "-5": 60614
+    },
+    "example": [
+      {
+        "op": "decjz",
+        "exit": -5,
+        "value": 2,
+        "visits": 2,
+        "contacts": 14,
+        "debt": 0,
+        "bits": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "stages": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "op": "inc",
+        "exit": -2,
+        "value": 3,
+        "visits": 2,
+        "contacts": 14,
+        "debt": 0,
+        "bits": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "stages": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "op": "inc",
+        "exit": -3,
+        "value": 0,
+        "visits": 8,
+        "contacts": 54,
+        "debt": 2,
+        "bits": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "stages": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          2
+        ]
+      },
+      {
+        "op": "decjz",
+        "exit": -4,
+        "value": 0,
+        "visits": 12,
+        "contacts": 86,
+        "debt": 0,
+        "bits": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "stages": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "op": "inc",
+        "exit": -2,
+        "value": 1,
+        "visits": 2,
+        "contacts": 14,
+        "debt": 0,
+        "bits": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "stages": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "op": "decjz",
+        "exit": -5,
+        "value": 0,
+        "visits": 2,
+        "contacts": 14,
+        "debt": 0,
+        "bits": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "stages": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "op": "decjz",
+        "exit": -4,
+        "value": 0,
+        "visits": 12,
+        "contacts": 84,
+        "debt": 0,
+        "bits": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "stages": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "op": "inc",
+        "exit": -2,
+        "value": 1,
+        "visits": 2,
+        "contacts": 14,
+        "debt": 0,
+        "bits": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "stages": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "op": "inc",
+        "exit": -2,
+        "value": 2,
+        "visits": 4,
+        "contacts": 28,
+        "debt": 0,
+        "bits": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "stages": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "op": "decjz",
+        "exit": -5,
+        "value": 1,
+        "visits": 4,
+        "contacts": 27,
+        "debt": 1,
+        "bits": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "stages": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "op": "decjz",
+        "exit": -5,
+        "value": 0,
+        "visits": 2,
+        "contacts": 15,
+        "debt": 0,
+        "bits": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "stages": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "op": "inc",
+        "exit": -2,
+        "value": 1,
+        "visits": 2,
+        "contacts": 14,
+        "debt": 0,
+        "bits": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "stages": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "board": "bidirectional",
+    "schedule": {
+      "seed": 7,
+      "priority": "control",
+      "idle": "hold"
+    },
+    "chains": 16384,
+    "requests": 196608,
+    "reusedPending": 180224,
+    "calls": 589824,
+    "contacts": 3998736,
+    "debt": 130032,
+    "exits": {
+      "-2": 73728,
+      "-3": 24576,
+      "-4": 24576,
+      "-5": 73728
+    },
+    "example": [
+      {
+        "op": "dec",
+        "exit": -5,
+        "value": 2,
+        "visits": 2,
+        "contacts": 12,
+        "debt": 2,
+        "bits": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "stages": [
+          2,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "op": "inc",
+        "exit": -2,
+        "value": 3,
+        "visits": 2,
+        "contacts": 12,
+        "debt": 4,
+        "bits": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "stages": [
+          2,
+          2,
+          0,
+          0
+        ]
+      },
+      {
+        "op": "inc",
+        "exit": -3,
+        "value": 0,
+        "visits": 4,
+        "contacts": 26,
+        "debt": 6,
+        "bits": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "stages": [
+          2,
+          2,
+          0,
+          2
+        ]
+      },
+      {
+        "op": "dec",
+        "exit": -4,
+        "value": 3,
+        "visits": 4,
+        "contacts": 26,
+        "debt": 8,
+        "bits": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "stages": [
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "op": "inc",
+        "exit": -3,
+        "value": 0,
+        "visits": 4,
+        "contacts": 28,
+        "debt": 8,
+        "bits": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "stages": [
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "op": "dec",
+        "exit": -4,
+        "value": 3,
+        "visits": 4,
+        "contacts": 28,
+        "debt": 8,
+        "bits": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "stages": [
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "op": "dec",
+        "exit": -5,
+        "value": 2,
+        "visits": 2,
+        "contacts": 14,
+        "debt": 8,
+        "bits": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "stages": [
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "op": "inc",
+        "exit": -2,
+        "value": 3,
+        "visits": 2,
+        "contacts": 14,
+        "debt": 8,
+        "bits": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "stages": [
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "op": "inc",
+        "exit": -3,
+        "value": 0,
+        "visits": 4,
+        "contacts": 28,
+        "debt": 8,
+        "bits": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "stages": [
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "op": "dec",
+        "exit": -4,
+        "value": 3,
+        "visits": 4,
+        "contacts": 28,
+        "debt": 8,
+        "bits": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "stages": [
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "op": "dec",
+        "exit": -5,
+        "value": 2,
+        "visits": 2,
+        "contacts": 14,
+        "debt": 8,
+        "bits": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "stages": [
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "op": "inc",
+        "exit": -2,
+        "value": 3,
+        "visits": 2,
+        "contacts": 14,
+        "debt": 8,
+        "bits": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "stages": [
+          2,
+          2,
+          2,
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "board": "bidirectional",
+    "schedule": {
+      "seed": 11,
+      "priority": "helper",
+      "idle": "drain"
+    },
+    "chains": 16384,
+    "requests": 196608,
+    "reusedPending": 0,
+    "calls": 589824,
+    "contacts": 4128768,
+    "debt": 0,
+    "exits": {
+      "-2": 73728,
+      "-3": 24576,
+      "-4": 24576,
+      "-5": 73728
+    },
+    "example": [
+      {
+        "op": "dec",
+        "exit": -5,
+        "value": 2,
+        "visits": 2,
+        "contacts": 14,
+        "debt": 0,
+        "bits": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "stages": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "op": "inc",
+        "exit": -2,
+        "value": 3,
+        "visits": 2,
+        "contacts": 14,
+        "debt": 0,
+        "bits": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "stages": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "op": "inc",
+        "exit": -3,
+        "value": 0,
+        "visits": 4,
+        "contacts": 28,
+        "debt": 0,
+        "bits": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "stages": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "op": "dec",
+        "exit": -4,
+        "value": 3,
+        "visits": 4,
+        "contacts": 28,
+        "debt": 0,
+        "bits": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "stages": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "op": "inc",
+        "exit": -3,
+        "value": 0,
+        "visits": 4,
+        "contacts": 28,
+        "debt": 0,
+        "bits": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "stages": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "op": "dec",
+        "exit": -4,
+        "value": 3,
+        "visits": 4,
+        "contacts": 28,
+        "debt": 0,
+        "bits": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "stages": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "op": "dec",
+        "exit": -5,
+        "value": 2,
+        "visits": 2,
+        "contacts": 14,
+        "debt": 0,
+        "bits": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "stages": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "op": "inc",
+        "exit": -2,
+        "value": 3,
+        "visits": 2,
+        "contacts": 14,
+        "debt": 0,
+        "bits": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "stages": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "op": "inc",
+        "exit": -3,
+        "value": 0,
+        "visits": 4,
+        "contacts": 28,
+        "debt": 0,
+        "bits": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "stages": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "op": "dec",
+        "exit": -4,
+        "value": 3,
+        "visits": 4,
+        "contacts": 28,
+        "debt": 0,
+        "bits": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "stages": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "op": "dec",
+        "exit": -5,
+        "value": 2,
+        "visits": 2,
+        "contacts": 14,
+        "debt": 0,
+        "bits": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "stages": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "op": "inc",
+        "exit": -2,
+        "value": 3,
+        "visits": 2,
+        "contacts": 14,
+        "debt": 0,
+        "bits": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "stages": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "board": "bidirectional",
+    "schedule": {
+      "seed": 6517,
+      "priority": "random",
+      "idle": "random"
+    },
+    "chains": 16384,
+    "requests": 196608,
+    "reusedPending": 39504,
+    "calls": 589824,
+    "contacts": 4107600,
+    "debt": 21168,
+    "exits": {
+      "-2": 73728,
+      "-3": 24576,
+      "-4": 24576,
+      "-5": 73728
+    },
+    "example": [
+      {
+        "op": "dec",
+        "exit": -5,
+        "value": 2,
+        "visits": 2,
+        "contacts": 14,
+        "debt": 0,
+        "bits": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "stages": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "op": "inc",
+        "exit": -2,
+        "value": 3,
+        "visits": 2,
+        "contacts": 14,
+        "debt": 0,
+        "bits": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "stages": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "op": "inc",
+        "exit": -3,
+        "value": 0,
+        "visits": 4,
+        "contacts": 28,
+        "debt": 0,
+        "bits": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "stages": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "op": "dec",
+        "exit": -4,
+        "value": 3,
+        "visits": 4,
+        "contacts": 26,
+        "debt": 2,
+        "bits": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "stages": [
+          0,
+          0,
+          2,
+          0
+        ]
+      },
+      {
+        "op": "inc",
+        "exit": -3,
+        "value": 0,
+        "visits": 4,
+        "contacts": 30,
+        "debt": 0,
+        "bits": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "stages": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "op": "dec",
+        "exit": -4,
+        "value": 3,
+        "visits": 4,
+        "contacts": 27,
+        "debt": 1,
+        "bits": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "stages": [
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "op": "dec",
+        "exit": -5,
+        "value": 2,
+        "visits": 2,
+        "contacts": 15,
+        "debt": 0,
+        "bits": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "stages": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "op": "inc",
+        "exit": -2,
+        "value": 3,
+        "visits": 2,
+        "contacts": 14,
+        "debt": 0,
+        "bits": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "stages": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "op": "inc",
+        "exit": -3,
+        "value": 0,
+        "visits": 4,
+        "contacts": 28,
+        "debt": 0,
+        "bits": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "stages": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "op": "dec",
+        "exit": -4,
+        "value": 3,
+        "visits": 4,
+        "contacts": 26,
+        "debt": 2,
+        "bits": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "stages": [
+          0,
+          0,
+          2,
+          0
+        ]
+      },
+      {
+        "op": "dec",
+        "exit": -5,
+        "value": 2,
+        "visits": 2,
+        "contacts": 12,
+        "debt": 4,
+        "bits": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "stages": [
+          2,
+          0,
+          2,
+          0
+        ]
+      },
+      {
+        "op": "inc",
+        "exit": -2,
+        "value": 3,
+        "visits": 2,
+        "contacts": 16,
+        "debt": 2,
+        "bits": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "stages": [
+          0,
+          1,
+          1,
+          0
+        ]
+      }
+    ]
+  }
+]

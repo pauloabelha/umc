@@ -1,0 +1,212 @@
+{
+  "inventory": {
+    "rooms": 2,
+    "rockers": 6,
+    "barrels": 2,
+    "sorters": 6,
+    "merges": 10,
+    "internalRoomRoutes": 40,
+    "boardConnections": 6,
+    "interRoom": 3,
+    "terminal": 3,
+    "stockFit": false
+  },
+  "connections": [
+    {
+      "from": {
+        "site": 0,
+        "channel": 0
+      },
+      "to": {
+        "terminal": -2
+      }
+    },
+    {
+      "from": {
+        "site": 0,
+        "channel": 1
+      },
+      "to": {
+        "site": 1,
+        "entry": "Branch"
+      }
+    },
+    {
+      "from": {
+        "site": 0,
+        "channel": 2
+      },
+      "to": {
+        "site": 1,
+        "entry": "Blind"
+      }
+    },
+    {
+      "from": {
+        "site": 1,
+        "channel": 0
+      },
+      "to": {
+        "terminal": -2
+      }
+    },
+    {
+      "from": {
+        "site": 1,
+        "channel": 1
+      },
+      "to": {
+        "site": 0,
+        "entry": "Blind"
+      }
+    },
+    {
+      "from": {
+        "site": 1,
+        "channel": 2
+      },
+      "to": {
+        "terminal": -3
+      }
+    }
+  ],
+  "report": [
+    {
+      "initial": "00",
+      "trace": [
+        {
+          "part": "A",
+          "entry": "Branch",
+          "word": "01",
+          "next": 2
+        },
+        {
+          "part": "B",
+          "entry": "Branch",
+          "word": "11",
+          "next": 1
+        },
+        {
+          "part": "A",
+          "entry": "Blind",
+          "word": "10",
+          "next": 3
+        },
+        {
+          "part": "B",
+          "entry": "Blind",
+          "word": "00",
+          "next": -3
+        }
+      ],
+      "output": "ZERO",
+      "state": "00",
+      "contactDelta": 24,
+      "debt": 4
+    },
+    {
+      "initial": "01",
+      "trace": [
+        {
+          "part": "A",
+          "entry": "Branch",
+          "word": "00",
+          "next": -2
+        }
+      ],
+      "output": "DECREMENTED",
+      "state": "00",
+      "contactDelta": 2,
+      "debt": 0
+    },
+    {
+      "initial": "10",
+      "trace": [
+        {
+          "part": "A",
+          "entry": "Branch",
+          "word": "11",
+          "next": 2
+        },
+        {
+          "part": "B",
+          "entry": "Branch",
+          "word": "01",
+          "next": -2
+        }
+      ],
+      "output": "DECREMENTED",
+      "state": "01",
+      "contactDelta": 4,
+      "debt": 0
+    },
+    {
+      "initial": "11",
+      "trace": [
+        {
+          "part": "A",
+          "entry": "Branch",
+          "word": "10",
+          "next": -2
+        }
+      ],
+      "output": "DECREMENTED",
+      "state": "10",
+      "contactDelta": 2,
+      "debt": 0
+    }
+  ],
+  "runs": 5760,
+  "calls": 20160,
+  "contacts": 132901,
+  "baseCost": 133920,
+  "maxDebt": 4,
+  "observedDebts": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "brokenWireFailures": [
+    {
+      "edge": 0,
+      "detected": [
+        "01",
+        "11"
+      ]
+    },
+    {
+      "edge": 1,
+      "detected": [
+        "00",
+        "10"
+      ]
+    },
+    {
+      "edge": 2,
+      "detected": [
+        "00"
+      ]
+    },
+    {
+      "edge": 3,
+      "detected": [
+        "10"
+      ]
+    },
+    {
+      "edge": 4,
+      "detected": [
+        "00"
+      ]
+    },
+    {
+      "edge": 5,
+      "detected": [
+        "00"
+      ]
+    }
+  ],
+  "scope": "Repeated semantic admission; state and pending debt retained, not a connected physical assembly."
+}
