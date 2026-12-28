@@ -37,8 +37,9 @@ for(const p of Object.keys(lever[0].ports))if(lever[0].ports[p].position.some((v
 const ferryComponent=ferry(),mergeComponent=mergeTrack();
 const wheel=bodyModel(ferryComponent.physical('M09').bodies,{ports:ferryComponent.ports});
 const merger=bodyModel(mergeComponent.physical('merge').bodies,{ports:mergeComponent.ports});
+export const roomScoopProfile=[[-1.25,.32,.35],[-.72,.17,.43],[-.15,.02,.51],[.45,-.10,.58],[.86,-.11,.58],[1.10,.01,.50],[1.21,.16,.36]];
 function barProfile(){
- const profile=[[-1.25,.32,.35],[-.72,.17,.43],[-.15,.02,.51],[.45,-.10,.58],[.86,-.11,.58],[1.10,.01,.50],[1.21,.16,.36]],p=[];
+ const profile=roomScoopProfile,p=[];
  for(let i=0;i<profile.length-1;i++){
   const [x,y,w]=profile[i],[X,Y,W]=profile[i+1],a=Math.atan2(Y-y,X-x),L=Math.hypot(X-x,Y-y),q=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,0,1),a);
   p.push(...boxPolys([(x+X)/2,(y+Y)/2+.3,0],[L+.016,.07,w+W],'#8dc92f',q));
@@ -156,7 +157,7 @@ export class RoomAssembly3D {
   const e=this.partExtent;return Math.min(w/(e.x+e.z+14),h/(e.y+10));
  }
  changeZoom(f){this.zoom=Math.max(.35,Math.min(120,this.zoom*f));this.draw();}
- reset(){this.following=false;this.yaw=.52;this.pitch=.39;this.zoom=1;this.pan=[0,0];this.target=this.partBounds.getCenter(new THREE.Vector3());this.focused=false;this.selectedOwner=null;this.canvas.dataset.selectedOwner='';this.draw();}
+ reset({yaw=.52,pitch=.39}={}){this.following=false;this.yaw=yaw;this.pitch=pitch;this.zoom=1;this.pan=[0,0];this.target=this.partBounds.getCenter(new THREE.Vector3());this.focused=false;this.selectedOwner=null;this.canvas.dataset.selectedOwner='';this.draw();}
  hitAt(x,y){
   function inside(p){let hit=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const [a,b]=p[i],[c,d]=p[j];if((b>y)!==(d>y)&&x<(c-a)*(y-b)/(d-b)+a)hit=!hit;}return hit;}
   // Reverse paint order matches visible software-projected faces.
@@ -190,7 +191,9 @@ export class RoomAssembly3D {
   // Empty space is not a geometry instance. No solid datum plate or fake
   // support bases are added; only the existing modeled leaf/run solids.
   const manifest=[],voxelRecords=[],opacities=new Map(),voxels=!sprite,detail=this.zoom>7;let numCells=0,shared=0;
-  const add=(record,opacity=1)=>{manifest.push(record.id);opacities.set(record.id,opacity);if(voxels){if(!record.cells)record.cells=voxelizeBoxFaces(record.polys);voxelRecords.push(record);return;}for(const p of record.polys)polys.push({...p,opacity,owners:[record.id]});};
+  // Optional visual pass for the booklet. The source records still drive picking, ports and voxels.
+  const appearances=this.paintParts&&!voxels?[]:null;
+  const add=(record,opacity=1)=>{appearances?.push(record);manifest.push(record.id);opacities.set(record.id,opacity);if(voxels){if(!record.cells)record.cells=voxelizeBoxFaces(record.polys);voxelRecords.push(record);return;}for(const p of record.polys)polys.push({...p,opacity,owners:[record.id]});};
   const unbuilt=[];
   for(const run of this.staticRuns){const a=active.has(run.id),r=L.routes[run.id],near=this.compactSchematic||Math.abs(r.segments[0].from[0]-this.target.x)<12||Math.abs(r.segments.at(-1).to[0]-this.target.x)<12;
    if(!this.focused||near){for(const g of run.groups)add(g,a?1:.8);if(this.showRoutingSketch)for(const seg of run.unbuiltSegments)unbuilt.push({seg,a});}}
@@ -217,10 +220,11 @@ export class RoomAssembly3D {
 
   const visible=[];for(const p of polys){const pp=p.v.map(project);if(pp.every(v=>v[0]<-10)||pp.every(v=>v[0]>w+10)||pp.every(v=>v[1]<-10)||pp.every(v=>v[1]>h+10))continue;const depth=pp.reduce((a,v)=>a+v[2],0)/pp.length;visible.push({pp,depth,color:faceColor(p),opacity:p.opacity??1,voxel:p.voxel??false,owners:p.owners??[]});}
   visible.sort((a,b)=>a.depth-b.depth);this.pickFaces=visible;
-  for(const p of visible){c.globalAlpha=p.opacity;c.beginPath();p.pp.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.fillStyle=p.color;c.fill();if(this.selectedOwner&&p.owners.includes(this.selectedOwner)){c.strokeStyle='#FF5500';c.lineWidth=1.1;c.stroke();}else if(this.zoom>7){c.strokeStyle=p.voxel?'rgba(31,45,37,.27)':'rgba(32,45,38,.13)';c.lineWidth=p.voxel?.65:.45;c.stroke();}}
+  const shaded=appearances&&this.paintParts(c,appearances,{scale,yaw,pitch,d,labels});
+  if(!shaded)for(const p of visible){c.globalAlpha=p.opacity;c.beginPath();p.pp.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.fillStyle=p.color;c.fill();if(this.selectedOwner&&p.owners.includes(this.selectedOwner)){c.strokeStyle='#FF5500';c.lineWidth=1.1;c.stroke();}else if(this.zoom>7){c.strokeStyle=p.voxel?'rgba(31,45,37,.27)':'rgba(32,45,38,.13)';c.lineWidth=p.voxel?.65:.45;c.stroke();}}
   c.globalAlpha=1;c.font=11*d+'px system-ui';c.textAlign='center';
   for(const p of labels){const [x,y]=p.p;if(x>=0&&x<=w&&y>=0&&y<=h){c.fillStyle='#253f34';c.fillText(p.text,x,y-4);}if(p.control||p.helper){for(const [i,on] of [p.control,p.helper].entries())if(on){const hx=p.marble[0]+(p.control&&p.helper?(i?1:-1)*5*d:0),hy=p.marble[1],g=c.createRadialGradient(hx,hy,2*d,hx,hy,18*d),rgb=i?'0,200,255':'255,85,0';g.addColorStop(0,'rgba('+rgb+',.55)');g.addColorStop(.35,'rgba('+rgb+',.23)');g.addColorStop(1,'rgba('+rgb+',0)');c.fillStyle=g;c.fillRect(hx-18*d,hy-18*d,36*d,36*d);c.beginPath();c.arc(hx,hy,5*d,0,Math.PI*2);c.fillStyle=i?'#00C8FF':'#FF5500';c.fill();c.strokeStyle='white';c.lineWidth=1;c.stroke();}}}
-  c.textAlign='left';c.fillStyle='#253f34';c.font='bold '+13*d+'px system-ui';c.fillText('Room #'+site+' · '+(this.topMode?'Top · ':'3D · ')+(sprite?(this.compactSchematic?'Native part schematic':'Unplaced part models'):'Part voxels'),12*d,19*d);c.font=11*d+'px system-ui';c.fillText(this.following?'Following control marble · pinch to zoom':'Tap part to center · drag orbit · pinch to zoom',12*d,35*d);c.fillText((this.focused?'Focused portion · ':'')+(this.showRoutingSketch?(this.compactSchematic?'Dashed lines: exact logical connections · not tracks':'Dashed lines: unbuilt routing'):'Unplaced parts only · L0 routing open'),12*d,h-10*d);const probe=visible.slice().reverse().find(f=>f.owners.some(id=>id.startsWith('piece/'))&&f.pp.every(([x,y])=>x>8&&x<w-8&&y>45&&y<h-12)&&Math.abs(f.pp.reduce((a,p,i)=>{const q=f.pp[(i+1)%f.pp.length];return a+p[0]*q[1]-q[0]*p[1];},0))>6);
+  c.textAlign='left';c.fillStyle='#253f34';c.font='bold '+13*d+'px system-ui';c.fillText('Room #'+site+' · '+(this.topMode?'Top · ':'3D · ')+(sprite?(this.compactSchematic?'Native part schematic':'Unplaced part models'):'Part voxels'),12*d,19*d);c.font=11*d+'px system-ui';c.fillText(this.following?'Following control marble · pinch to zoom':'Tap part to center · drag orbit · pinch to zoom',12*d,35*d);c.fillText((this.focused?'Focused portion · ':'')+(this.showRoutingSketch?(this.paintParts?'Dashed lines show logical links':this.compactSchematic?'Dashed lines: exact logical connections · not tracks':'Dashed lines: unbuilt routing'):'Unplaced parts only · L0 routing open'),12*d,h-10*d);const probe=visible.slice().reverse().find(f=>f.owners.some(id=>id.startsWith('piece/'))&&f.pp.every(([x,y])=>x>8&&x<w-8&&y>45&&y<h-12)&&Math.abs(f.pp.reduce((a,p,i)=>{const q=f.pp[(i+1)%f.pp.length];return a+p[0]*q[1]-q[0]*p[1];},0))>6);
   if(probe){const x=probe.pp.reduce((a,p)=>a+p[0],0)/probe.pp.length,y=probe.pp.reduce((a,p)=>a+p[1],0)/probe.pp.length,hit=this.hitAt(x,y);if(hit)canvas.dataset.pickProbe=JSON.stringify({x:x/w,y:y/h,owner:hit.owners[0]});}
   canvas.dataset.camera=JSON.stringify({yaw:this.yaw,pitch:this.pitch,zoom:this.zoom,focused:this.focused,top:this.topMode,following:this.following,target:this.target.toArray()});
   const controlPoint=this.controlMouth(state);canvas.dataset.controlPosition=JSON.stringify({site,id:controlPoint?.id,world:controlPoint?.point,screen:controlPoint?project(V(controlPoint.point)).slice(0,2):null,viewport:[w,h]});

@@ -28,6 +28,25 @@ No ornamental supports are added. The M-56 lab's test floor lies outside the
 component inventory and is omitted from the drawing. No stock snap or support
 assembly has been established.
 
+## Inspect a part
+
+**Parts** is the default view. Select **Colliders** to see the actual contact
+surfaces or **Cubes** to sample them. Select the same button again to return
+to the molded shell. Every view uses the same part IDs and poses. A switch
+of appearance never advances the simulation.
+
+The [shells](skins.mjs) use the [lab plastic finish](../appearance/plastic.mjs).
+The octagonal M-03 rim and two slotted red T-08 ramps follow the
+[5036 guide, PDF page 2](../../../../../references/vtech/5036_FR_Adventure-Set-S100_Guide-de-Construction.pdf#page=2).
+The ramp colliders have a continuous bed. The [5194 inventory](../../part-sprites/SOURCES.md)
+shows the green M-18 scoop and yellow pivot. Only the scoop follows the
+rigid body's rotation. The yellow hinge cheeks are an estimate at its fixed
+axis. The [M-56 shell builder](../../m56/part-appearance.mjs) draws the
+existing strip, ribs, end clips and two receiver profiles from the [5716
+candidate](../../m56/README.md). The fixture's support towers and test bench
+are outside the lesson. Slots, rolled edges and clips are visual details.
+The lab tests leave their stock dimensions and contact behavior open.
+
 ## Evidence and repeatability
 
 Read [the fixed protocol](PROTOCOL.md) and [raw records](receipt.jsonl).
@@ -60,4 +79,5 @@ npm run build
 python3 -m http.server 5210 --directory dist
 # In another terminal with the same working directory
 CHROME_BIN=/path/to/chromium node research/vtech/lab/booklet/test-physics-window.mjs
+UMC_URL=http://127.0.0.1:5210 CHROME_BIN=/path/to/chromium node research/vtech/lab/booklet/mechanisms/test-skins-browser.mjs
 ```

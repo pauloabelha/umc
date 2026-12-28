@@ -1,9 +1,13 @@
-// Read-only, SI units. Both display modes use the solver's body transforms.
+// Read-only, SI units. All display modes use the solver's body transforms.
 // The lattice samples triangle intersections, never the bounding volume.
 import * as T from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {SoftwareRenderer} from '../software-renderer.mjs';
+import {lightStudio, lightBounds, plastic, withUV} from './appearance/plastic.mjs';
+import {bitSkin} from './appearance/bit.mjs';
+import {returnSkin} from './appearance/return.mjs';
+import {u} from './m08/assembly.mjs';
 
 const vec = (a) => new T.Vector3(...a);
 function surface(shape) {
@@ -52,31 +56,9 @@ export function cells(geom, pitch) {
   }
   return [...keys.values()];
 }
-export function partView(host, exp, {loop = false} = {}) {
-  const stage = document.createElement('div'),
-    bar = document.createElement('div'),
-    info = document.createElement('span');
-  stage.className = 'bit-stage m08-stage';
-  bar.className = 'viewbar part-bar';
-  info.className = 'caption';
-  host.append(stage, bar, info);
-  let renderer;
-  try {
-    renderer = new T.WebGLRenderer({antialias: true, preserveDrawingBuffer: true});
-  } catch {
-    renderer = new SoftwareRenderer();
-  }
-  const canvas = renderer.domElement;
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.6));
-  stage.append(canvas);
-  canvas.setAttribute('aria-label', 'Orbitable assembly · select any component to focus');
-  const scene = new T.Scene(),
-    world = new T.Group(),
-    camera = new T.OrthographicCamera(-1, 1, 1, -1, 0.001, 20);
-  scene.background = new T.Color(0xf6f5ee);
-  const key = new T.DirectionalLight(0xfff7e3, 2.05);
-  key.position.set(1.1, 2.5, 1.4);
-  scene.add(world, key, new T.HemisphereLight(0xffffff, 0xcebea4, 2.12));
+// One transform per body. Only its visible child changes on a view switch.
+export function buildDisplay(exp, loop = false) {
+  const world = new T.Group();
   const bodies = new Map(),
     byId = new Map(exp.parts.map((p) => [p.id, p]));
   for (const b of exp.bodies) {
@@ -97,17 +79,84 @@ export function partView(host, exp, {loop = false} = {}) {
     group.userData.owner = b.owner;
     group.position.fromArray(b.position);
     group.quaternion.fromArray(b.rotation);
-    group.add(mesh);
+    const part = byId.get(b.owner);
+    const skin = bitSkin(part, b, exp.entry) ?? returnSkin(part, b, mesh.geometry);
+    if (!skin) throw Error('No part view for ' + part.kind);
+    mesh.name = 'colliders';
+    skin.name = 'parts';
+    skin.traverse((o) => {
+      if (!o.isMesh) return;
+      o.geometry = withUV(o.geometry, u);
+      o.castShadow = o.receiveShadow = true;
+    });
+    group.add(mesh, skin);
     world.add(group);
     bodies.set(b.id, group);
   }
-  const box = new T.Box3().setFromObject(world, true),
-    center = box.getCenter(new T.Vector3());
+
+  function show(mode, inside = false) {
+    let count = 0;
+    for (const group of bodies.values()) {
+      const [part] = group.children;
+      const enclosed = group.name.includes('/cheek') || group.name.endsWith('/bowl');
+      group.visible = !(inside && enclosed);
+      if (mode === 'cubes' && group.children.length === 2) {
+        const pitch = loop ? 0.009 : 0.005,
+          samples = cells(part.geometry, pitch);
+        const cubes = new T.InstancedMesh(
+          new T.BoxGeometry(...Array(3).fill(0.92 * pitch)),
+          new T.MeshStandardMaterial({color: part.material.color}),
+          samples.length,
+        );
+        samples.forEach((point, i) => cubes.setMatrixAt(i, new T.Matrix4().makeTranslation(point)));
+        cubes.name = 'cubes';
+        group.add(cubes);
+      }
+      for (const child of group.children) {
+        child.visible = child.name === mode;
+        if (child.visible && child.isInstancedMesh) count += child.count;
+      }
+    }
+    return count;
+  }
+  show('parts');
+  return {world, bodies, byId, show};
+}
+
+export function partView(host, exp, {loop = false} = {}) {
+  const stage = document.createElement('div'),
+    bar = document.createElement('div'),
+    info = document.createElement('span');
+  stage.className = 'bit-stage m08-stage';
+  bar.className = 'viewbar part-bar';
+  info.className = 'caption';
+  host.append(stage, bar, info);
+  let renderer;
+  try {
+    renderer = new T.WebGLRenderer({antialias: true, preserveDrawingBuffer: true});
+  } catch {
+    renderer = new SoftwareRenderer();
+  }
+  const canvas = renderer.domElement;
+  renderer.setPixelRatio(Math.min(Math.max(devicePixelRatio, 1.25), 1.8));
+  stage.append(canvas);
+  canvas.setAttribute('aria-label', 'Orbitable assembly · select any component to focus');
+  const scene = new T.Scene(),
+    camera = new T.OrthographicCamera(-1, 1, 1, -1, 0.001, 20);
+  scene.background = new T.Color(0xf6f5ee);
+  const key = lightStudio(scene, renderer);
+  const {world, bodies, byId, show} = buildDisplay(exp, loop);
+  scene.add(world);
+  const box = new T.Box3().setFromObject(world, true);
+  box.expandByPoint(vec(exp.entry).add(new T.Vector3(0, 0.014, 0)));
+  const center = box.getCenter(new T.Vector3());
   const radius = box.getSize(new T.Vector3()).length() * 0.53;
+  lightBounds(scene, renderer, key, center, radius);
   const ball = new T.Mesh(
     new T.SphereGeometry(0.0108, 32, 20),
-    new T.MeshStandardMaterial({color: 0x0493a8, roughness: 0.24}),
+    plastic(0x029bb4, {roughness: 0.18, clearcoat: 0.65}),
   );
+  ball.castShadow = true;
   const halo = new T.Mesh(
     new T.RingGeometry(0.0145, 0.017, 48),
     new T.MeshBasicMaterial({
@@ -126,7 +175,8 @@ export function partView(host, exp, {loop = false} = {}) {
   orbit.maxZoom = 10;
   orbit.enableDamping = false;
   let follow = false,
-    blocks = false,
+    mode = 'parts',
+    inside = false,
     top = false,
     disposed = false,
     scheduled;
@@ -155,17 +205,41 @@ export function partView(host, exp, {loop = false} = {}) {
     orbit.update();
     draw();
   }
+  // Frame the projected surfaces rather than the empty corners of the
+  // assembly's bounding box. Preserve the user's zoom while running.
+  let framed = true;
   function fit() {
+    framed = true;
     orbit.target.copy(center);
     camera.position
       .copy(center)
       .add(
-        (top ? vec([0, 1, 0.0001]) : loop ? vec([0.77, 0.91, -1.05]) : vec([0.54, 0.68, 1.28]))
+        (top ? vec([0, 1, 0.0001]) : loop ? vec([0.77, 0.91, -1.05]) : vec([0.72, 0.85, 1.47]))
           .normalize()
           .multiplyScalar(2.6),
       );
-    camera.zoom = loop ? 1.14 : 1;
     camera.lookAt(center);
+    const inverse = new T.Matrix4().makeRotationFromQuaternion(camera.quaternion.clone().invert());
+    const matrix = new T.Matrix4(),
+      extent = new T.Box3(),
+      v = new T.Vector3();
+    world.updateMatrixWorld(true);
+    for (const group of bodies.values()) {
+      group.getObjectByName('parts').traverse((o) => {
+        if (!o.isMesh) return;
+        matrix.multiplyMatrices(inverse, o.matrixWorld);
+        const p = o.geometry.getAttribute('position');
+        for (let i = 0; i < p.count; i++)
+          extent.expandByPoint(v.fromBufferAttribute(p, i).applyMatrix4(matrix));
+      });
+    }
+    extent.expandByPoint(vec(exp.entry).applyMatrix4(inverse));
+    const size = extent.getSize(v);
+    camera.zoom =
+      0.84 * Math.min((camera.right - camera.left) / size.x, (camera.top - camera.bottom) / size.y);
+    const target = extent.getCenter(new T.Vector3()).applyQuaternion(camera.quaternion);
+    camera.position.add(target.clone().sub(center));
+    orbit.target.copy(target);
     camera.updateProjectionMatrix();
     orbit.update();
     draw();
@@ -180,6 +254,7 @@ export function partView(host, exp, {loop = false} = {}) {
     camera.bottom = -half;
     camera.left = (-half * w) / h;
     camera.right = (half * w) / h;
+    if (framed && !follow) return fit();
     camera.updateProjectionMatrix();
     draw();
   }
@@ -198,41 +273,23 @@ export function partView(host, exp, {loop = false} = {}) {
   }
   const orbit3d = button('3D', () => projection(false)),
     overhead = button('2D', () => projection(true));
-  if (!loop) {
-    const inside = button('Inside', () => {
-      const on = inside.getAttribute('aria-pressed') !== 'true';
-      inside.setAttribute('aria-pressed', String(on));
-      for (const [id, g] of bodies) if (id.includes('/cheek') || id.endsWith('/bowl')) g.visible = !on;
-      draw();
-    });
-  }
-  const lattice = button('Cubes', () => {
-    blocks = !blocks;
-    lattice.setAttribute('aria-pressed', String(blocks));
-    let count = 0;
-    for (const group of bodies.values()) {
-      const [part] = group.children;
-      if (blocks && group.children.length === 1) {
-        const pitch = loop ? 0.009 : 0.005,
-          samples = cells(part.geometry, pitch);
-        const cubes = new T.InstancedMesh(
-          new T.BoxGeometry(...Array(3).fill(0.92 * pitch)),
-          part.material,
-          samples.length,
-        );
-        samples.forEach((point, i) => cubes.setMatrixAt(i, new T.Matrix4().makeTranslation(point)));
-        group.add(cubes);
-      }
-      const cubes = group.children[1];
-      part.visible = !blocks;
-      if (cubes) {
-        cubes.visible = blocks;
-        count += cubes.count;
-      }
-    }
-    canvas.dataset.cells = count;
-    draw();
+  const insideButton = button('Inside', () => {
+    inside = !inside;
+    display('parts');
   });
+  const colliders = button('Colliders', () => display(mode === 'colliders' ? 'parts' : 'colliders'));
+  const lattice = button('Cubes', () => display(mode === 'cubes' ? 'parts' : 'cubes'));
+  function display(next) {
+    mode = next;
+    if (mode !== 'parts') inside = false;
+    canvas.dataset.appearance = inside ? 'inside' : mode;
+    canvas.dataset.cells = show(mode, inside);
+    insideButton.setAttribute('aria-pressed', String(inside));
+    lattice.setAttribute('aria-pressed', String(mode === 'cubes'));
+    colliders.setAttribute('aria-pressed', String(mode === 'colliders'));
+    draw();
+  }
+  display('parts');
   // Canvas fallback does not implement instancing.
   if (renderer.isSoftware) lattice.hidden = true;
   const followButton = button('Follow marble', () => setFollow(!follow));
@@ -240,6 +297,7 @@ export function partView(host, exp, {loop = false} = {}) {
     setFollow(false);
     fit();
     info.textContent = '';
+    delete canvas.dataset.focus;
   });
   const owners = [...byId.keys()];
   canvas.dataset.owners = owners.join(' ');
@@ -255,23 +313,34 @@ export function partView(host, exp, {loop = false} = {}) {
       new T.Vector2((2 * (e.clientX - r.left)) / r.width - 1, 1 - (2 * (e.clientY - r.top)) / r.height),
       camera,
     );
-    const hit = ray.intersectObject(world).find((x) => x.object.visible);
+    // Three's recursive raycast also visits hidden meshes. Restrict it
+    // to the current skin, including the meshes inside nested housings.
+    const visible = [];
+    world.traverseVisible((o) => {
+      if (o.isMesh) visible.push(o);
+    });
+    const [hit] = ray.intersectObjects(visible, false);
     if (!hit) return;
-    const owner = hit.object.parent.userData.owner,
+    let group = hit.object;
+    while (group.parent !== world) group = group.parent;
+    const owner = group.userData.owner,
       part = byId.get(owner);
     setFollow(false);
-    camera.zoom = loop ? 2.4 : 1.65;
+    camera.zoom = Math.max(camera.zoom, loop ? 2.65 : 1.94);
     camera.updateProjectionMatrix();
     track(hit.point);
     info.textContent = owner + ' · ' + part.kind + ' · ' + Object.keys(part.ports).join(' / ');
     canvas.dataset.focus = owner;
   });
-  orbit.addEventListener('start', () => setFollow(false));
+  orbit.addEventListener('start', () => {
+    framed = false;
+    setFollow(false);
+  });
   orbit.addEventListener('change', draw);
   const observer = new ResizeObserver(resize);
   observer.observe(stage);
-  projection(false);
   resize();
+  projection(false);
   return {
     update({position, mechanisms = []}) {
       for (const body of mechanisms) {

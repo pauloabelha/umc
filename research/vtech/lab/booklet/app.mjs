@@ -2,7 +2,7 @@ import chapters from './chapters.json';
 
 import {lessons, newRun, room} from './model.mjs';
 import {CircuitView} from './circuit-view.mjs';
-import {RoomAssembly3D} from '../crystal-room-3d.mjs';
+import {BookletRoom} from './appearance/room.mjs';
 import {roomStart, parked} from '../../papers/umc-course/engine/one-barrel-net.mjs';
 const $ = (id) => document.getElementById(id),
   names = {
@@ -267,7 +267,7 @@ function drawMicroscope() {
   const site = focus ?? active;
 
   if (!room3d) {
-    room3d = new RoomAssembly3D($('room3d'), $('room-info'), {
+    room3d = new BookletRoom($('room3d'), $('room-info'), {
       complementPose: true,
       compactSchematic: true,
     });
@@ -285,6 +285,7 @@ function drawMicroscope() {
       ? roomStart(run.net.cursor & 1, displayBits[site], displayStages[site])
       : {...parked(displayBits[site], displayStages[site]), control: null};
   if (event?.idle) state.control = null;
+  room3d.raw = roomMode === 'geometry';
   room3d.update(site, state, event ?? null, roomMode !== 'voxels', roomMode === 'top');
 }
 function setRoomMode(mode) {
@@ -293,6 +294,7 @@ function setRoomMode(mode) {
   $('room-info').hidden = false;
   for (const [id, m] of [
     ['room-orbit', 'parts'],
+    ['room-geometry', 'geometry'],
     ['room-blocks', 'voxels'],
     ['room-top', 'top'],
   ])
@@ -502,6 +504,7 @@ $('overview').onclick = () => {
   render();
 };
 $('room-orbit').onclick = () => setRoomMode('parts');
+$('room-geometry').onclick = () => setRoomMode('geometry');
 $('room-blocks').onclick = () => setRoomMode('voxels');
 $('room-top').onclick = () => setRoomMode('top');
 $('room-follow').onclick = () => {

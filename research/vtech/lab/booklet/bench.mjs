@@ -12,6 +12,11 @@ function element(parent, tag, text, cls) {
 function wiring(host, exp) {
   const details = element(host, 'details', '', 'bench-links');
   element(details, 'summary', 'Parts and connections');
+  element(
+    details, 'p',
+    'The exterior follows the kit guides and photos. Inside exposes the rocker. Colliders shows the surfaces used for contact. Dimensions are estimates.',
+    'caption',
+  );
   const from = (p) => p.component + '.' + p.port;
   element(
     details,

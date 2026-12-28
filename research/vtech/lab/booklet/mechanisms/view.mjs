@@ -42,6 +42,12 @@ function references(board, info) {
     ...Object.entries(board.exits).map(([from, p]) => [from, board.id + '.' + p]),
   ];
   box.append(el('pre', wires.map((pair) => pair.join(' → ')).join('\n')));
+  box.append(
+    el(
+      'p',
+      'The shells follow the inventory illustrations. Choose Colliders to see contact surfaces or Cubes to see their lattice cells. Tap the same button again to restore the shells.',
+    ),
+  );
   const links = el('div', '', 'bar');
   for (const [title, path] of [
     ['Trials', 'vtech/lab/booklet/mechanisms/receipt.jsonl'],
@@ -103,7 +109,13 @@ export function createMechanismView(name) {
     return b;
   }
   const follow = toggle('Follow marble', (on) => scene.follow(on));
-  const blocks = toggle('Cubes', (on) => scene.blocks(on));
+  const blocks = toggle('Cubes', (on) => appearance(on ? 'cubes' : 'parts'));
+  const colliders = toggle('Colliders', (on) => appearance(on ? 'colliders' : 'parts'));
+  function appearance(mode) {
+    press(blocks, mode === 'cubes');
+    press(colliders, mode === 'colliders');
+    scene.appearance(mode);
+  }
   const flat = button('2D', () => project(true)),
     orbit = button('3D', () => project(false));
   function project(isFlat) {
@@ -114,6 +126,7 @@ export function createMechanismView(name) {
   modes.append(
     orbit,
     flat,
+    colliders,
     blocks,
     follow,
     button('Fit', () => scene.fit()),
@@ -246,7 +259,7 @@ export function createMechanismView(name) {
       net = createSemantics(name);
       scene = createScene(stage, board, rig, focus);
       for (const b of body.querySelectorAll('button')) b.disabled = false;
-      press(blocks, false);
+      appearance('parts');
       project(false);
       update();
     } catch (err) {

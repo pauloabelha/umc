@@ -22,6 +22,10 @@ The piece IDs, named mouths, poses and transforms come from one [Circuit](../../
 
 Loop has 22 leaf instances and 23 wires. Its left and right branches each use three lifts, two seams, three bends, a ramp and a straight. The counter has 44 leaf instances and 46 wires. The low branch adds a lead bend and a cross track. Each high branch uses five lifts with four seams. Each arm has its own return, so no additional merger is assumed. The named `left` and `right` paths refer to the last rocker in the carry chain. A single return feeds the next visit. No new drop or rocker initialization occurs between laps.
 
+## Inspect the return
+
+Both VTech views use the [same wheel and track shells](../appearance/return.mjs). Each blue wheel follows its own axle. The eight pockets and markings come from the [wheel model](../../../../../src/simulator/wheel-model.js) and [reference photographs](../../../../../references/vtech/images/SOURCES.md). Track colors and outlines follow the [XL100E inventory](../../../../../references/vtech/ultimate-xl100e-build.pdf#page=2). The lower motor cases were shortened to clear adjacent trays. Casework, slots and trim are visual estimates. **Colliders** shows the actual contact geometry, including continuous running beds and the provisional seams. **Cut return** removes the long ramp on each branch from the assembly and all three renderings.
+
 ## Checks and evidence
 
 [Booklet.loop_lap, loop_reuse, loop_cut and counter_lap](../audit/Boards.lean) cover ideal wiring. [The test](test.mjs) compares each observed lever outlet and complete retained store against the direct UMC execution, then every semantic leaf crossing against the solver's measured crossing sequence. The port audit follows every rocker arm through stateless components to the next rocker, compares the projected wires with UMC and rejects all 69 disconnected variants. The direct circuits have no MarbleC or Marbly program. The analog model has finite experimental coverage only.

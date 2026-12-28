@@ -17,6 +17,12 @@ Choose the initial bits before admitting a marble. Reset or a change of input st
 | UMC → VTech semantics | [Execution](model.mjs) compares every crossing and the whole store. [Ordinary rockers](rocker-net.mjs) traverse placed instances. [Shared rooms](audit/leaf-net.mjs) follow the named links through the barrel, levers, sorters and mergers. |
 | VTech semantics → candidate physics | [Rocker board](m08/board.mjs), [returns](loop/README.md) and [isolated devices](mechanisms/README.md) measure directed exits, pose and readiness. Physics uses gravity, contacts, joints, drives and the modeled magnetic force. Observers can reject a run. They cannot move a body. |
 
+## Inspect the parts
+
+Both VTech views open with the kit exterior. The [M-08](m08/README.md), [return](loop/README.md) and [isolated devices](mechanisms/README.md) share the lab’s [molded plastic finish](appearance/plastic.mjs). Select **Inside** to expose a rocker. **Colliders** shows the surfaces used for contact. **Cubes** samples those surfaces. Select the active control again to restore the exterior. All three views follow the same named bodies. The printed details and shell dimensions are estimates from manuals and photographs.
+
+In shared and compiled lessons, the [room microscope](appearance/room.mjs) fits the M-18 scoop and M-56 clips to the existing compact model. The T gates and level mergers retain their own shapes. **Geometry** shows the source solids, also used when WebGL is unavailable. The 20 dashed links in a room are logical connections. Their physical routes remain open.
+
 ## Circuits and evidence
 
 | Lesson | Observable result | Limit of the evidence |

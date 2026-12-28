@@ -2,7 +2,7 @@
 // Units in the view are 40 mm cells. Solver inputs stay in their native units.
 import {assemblies, materials, checkInput} from './assembly.mjs';
 import {createMerge} from '../merge/dynamics.mjs';
-import {createM18} from '../m18/dynamics.mjs';
+import {createM18,trayProfile} from '../m18/dynamics.mjs';
 import {createLab, initPhysics} from '../../m56/physics.mjs';
 import {PITCH,RADIUS,colors} from '../../m56/catalog.mjs';
 import {observedPort} from '../../m56/trial-receipt.mjs';
@@ -44,7 +44,7 @@ async function makeBarrel(cut) {
   }));
   let first=0, count=0;
   return {
-    geometry,radius:.25,
+    geometry,radius:.25,display:{'B/tray':trayProfile(sim.p)},
     drop(m){if (!count) first=sim.balls.length; count++; sim.drop(materials[m])},
     step(elapsed) {
       sim.step();
@@ -81,12 +81,16 @@ async function makeSorter(cut,fieldOff) {
   // end-plane observer, the launch and the external force law intact.
   if (cut) for (const [handle,label] of lab.colliderLabels)
     if (owner(label)===omitted) lab.world.removeCollider(lab.world.getCollider(handle),true);
-  const geometry = lab.shapes.filter(s=>s.physical && owner(s.id) && owner(s.id)!==omitted)
+  // Keep the actual modeled strip, molded ribs and end clips. The standalone
+  // fixture's support towers and test bench are outside this room component.
+  const display = Object.groupBy(lab.shapes.filter(s=>s.kind==='box' && owner(s.id) &&
+    owner(s.id)!==omitted && (s.physical || owner(s.id)==='X/strip')),s=>owner(s.id));
+  const geometry = Object.values(display).flat().filter(s=>s.physical)
     .map(s=>({id:owner(s.id),color:colors[s.color],position:s.p,size:s.size,
       yaw:s.rotation?.[0]??0,roll:s.rotation?.[1]??s.rot??0}));
   let previous;
   return {
-    geometry,radius:RADIUS,
+    geometry,display,radius:RADIUS,
     drop(m) {
       if (!lab.drop(materials[m],p.speed)) throw Error('Inlet refused');
       previous=position(lab.balls[0].body);
@@ -121,7 +125,7 @@ export async function createPhysical(name, {cut=null,fieldOff=false}={}) {
   const history=[];
   let status='ready',tick=0,started=0,waiting=null,material,inlet;
   return {
-    geometry:rig.geometry,radius:rig.radius,history,snapshot:rig.snapshot,dispose:rig.dispose,
+    geometry:rig.geometry,display:rig.display,radius:rig.radius,history,snapshot:rig.snapshot,dispose:rig.dispose,
     get tick(){return tick},get status(){return status},get waiting(){return waiting},
     drop(m,i='in') {
       if (status==='running'||status==='fail') throw Error('Not ready');

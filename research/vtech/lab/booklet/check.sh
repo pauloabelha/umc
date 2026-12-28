@@ -4,13 +4,13 @@ set -euo pipefail
 cd "$(dirname "$0")"
 if [[ "${1:-}" == "--browser" ]]; then
   export UMC_URL="${UMC_URL:-http://127.0.0.1:4173}"
-  for test in test-browser.mjs test-*-browser.mjs test-physics-window.mjs; do
+  for test in test-browser.mjs test-*-browser.mjs test-physics-window.mjs mechanisms/test-skins-browser.mjs appearance/{room,test-views}-browser.mjs; do
     echo "$test"
     node "$test"
   done
   exit
 fi
-for test in test.mjs test-{room-geometry,rocker-net,jump-source,shared-room-physical-gate,decjz-reuse}.mjs m08/test-assembly.mjs mechanisms/test-init.mjs; do
+for test in test.mjs test-{room-geometry,rocker-net,jump-source,shared-room-physical-gate,decjz-reuse}.mjs m08/test-assembly.mjs mechanisms/test-init.mjs appearance/{test-bit,test-return,room-test}.mjs; do
   echo "$test"
   node "$test"
 done
