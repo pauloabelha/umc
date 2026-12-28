@@ -8,7 +8,7 @@
   </head>
   <body>
     <header class="mast">
-      <a class="brand" href="?lesson=direct-bit">
+      <a class="brand" href="?">
         <i class="mark"></i>
         <span>
           UNIVERSAL MARBLE
@@ -81,19 +81,7 @@
                 <p id="upper-progress"></p>
               </div>
             </div>
-            <div class="bar playback">
-              <button id="upper-play">Play</button>
-              <button id="upper-step">Step</button>
-              <button id="upper-reset">Reset</button>
-              <button id="upper-run">Run to end</button>
-              <label>
-                <select aria-label="Speed" id="upper-speed">
-                  <option value="1">1×</option>
-                  <option value="2">2×</option>
-                  <option value="5">5×</option>
-                </select>
-              </label>
-            </div>
+            <div id="upper-controls"></div>
             <details class="observations">
               <summary>Run details</summary>
               <ol id="upper-log"></ol>
@@ -103,7 +91,7 @@
           <button id="inspect-room" hidden>Inspect fixed wiring</button>
           <section data-surface id="lower-window">
             <div id="native-view" hidden>
-              <button id="view-circuit">Circuit</button><button id="view-room">Inside switch</button>
+              <button id="view-circuit">Circuit</button><button id="view-room">Inside</button>
             </div>
             <section id="visuals">
               <section id="graph-section">
@@ -124,7 +112,7 @@
                         <button id="orbit" aria-pressed="true">3D circuit</button>
                         <button id="top" aria-pressed="false">Top view</button>
                         <button id="native-lattice" aria-pressed="false">Native leaves</button>
-                        <button id="follow" aria-pressed="false">Follow marble</button>
+                        <button id="follow" aria-pressed="false">Follow</button>
                         <button id="zoom-in" aria-label="Zoom in">+</button>
                         <button id="zoom-out" aria-label="Zoom out">−</button>
                         <button id="overview">Fit</button>
@@ -158,24 +146,7 @@
                 </details>
               </section>
             </section>
-            <div class="bar controlbar playback">
-              <button id="run">Play</button>
-              <button id="step">Step</button>
-              <button id="cross">Cross</button>
-              <button id="reset">Reset</button>
-              <button id="finish">Finish</button>
-              <button id="again" hidden>Drop marble</button>
-              <span id="requests"></span>
-              <label>
-                <select aria-label="Speed in contacts per second" id="speed">
-                  <option value="1">1/s</option>
-                  <option value="5">5/s</option>
-                  <option selected value="20">20/s</option>
-                  <option value="60">60/s</option>
-                  <option value="240">240/s</option>
-                </select>
-              </label>
-            </div>
+            <div id="lower-controls"></div>
             <div class="numbers">
               <div>
                 <small>Value</small>

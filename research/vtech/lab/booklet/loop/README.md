@@ -32,7 +32,7 @@ One-Bit Loop has 22 leaf instances and 23 wires. Its left and right branches eac
 
 ## Inspect the return
 
-Both VTech views use the [same wheel and track shells](../appearance/return.mjs). Each blue wheel follows its own axle. The eight pockets and markings come from the [wheel model](../../../../../src/simulator/wheel-model.js) and [reference photographs](../../../../../references/vtech/images/SOURCES.md). Track colors and outlines follow the [XL100E inventory](../../../../../references/vtech/ultimate-xl100e-build.pdf#page=2). The lower motor cases were shortened to clear adjacent trays. Casework, slots and trim are visual estimates. **Colliders** shows the actual contact geometry, including continuous running beds and the provisional seams. **Cut return** removes the long ramp on each branch from the assembly and all three renderings.
+Both VTech views use the [same wheel and track shells](../appearance/return.mjs). Each blue wheel follows its own axle. The eight pockets and markings come from the [wheel model](../../../../../src/simulator/wheel-model.js) and [reference photographs](../../../../../references/vtech/images/SOURCES.md). Track colors and outlines follow the [XL100E inventory](../../../../../references/vtech/ultimate-xl100e-build.pdf#page=2). The lower motor cases were shortened to clear adjacent trays. Casework, slots and trim are visual estimates. **Colliders** shows the actual contact geometry, including continuous running beds and the provisional seams. **Disconnect** removes the long ramp on each branch from the assembly and all three renderings.
 
 ## Checks and evidence
 

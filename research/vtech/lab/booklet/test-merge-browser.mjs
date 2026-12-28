@@ -20,7 +20,8 @@ try {
       () => document.querySelector('#mechanism-physical-view').dataset.result === 'ready',
     );
     for (let i = 1; i <= 6; i++) {
-      await scope.getByRole('button', {name: i % 2 ? 'Drop left' : 'Drop right'}).click();
+      await scope.locator('[data-field=inlet]').selectOption(i % 2 ? 'left' : 'right');
+      await scope.getByRole('button', {name: 'Run', exact: true}).click();
       await p.waitForFunction(
         (i) =>
           document.querySelector('#mechanism-physical-view').dataset.drops === String(i) ||

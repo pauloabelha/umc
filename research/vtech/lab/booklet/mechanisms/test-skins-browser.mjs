@@ -70,26 +70,29 @@ try {
           assert.equal(await canvas.getAttribute('data-focus'), 'X/strip');
           assert.notEqual(await sample(canvas, 'parts'), skin);
           await click('Fit');
-          await host.getByRole('combobox', {name: 'Speed'}).selectOption('4');
-          await click('Follow marble');
+          await host.getByRole('combobox', {name: 'Simulation speed'}).selectOption('4');
+          await click('Follow');
           await viewTools(host, false);
           const physical = selector === '#mechanism-physical-view';
           for (const [i, marble] of [...'BCCB'].entries()) {
             const branch = marble === 'B' ? ['helper', 'near'] : ['control', 'far'];
-            await click('Drop ' + marble);
+            await host.locator('[data-field=material]').selectOption(marble);
+            await click('Run');
             await wait('pass');
             assert.equal(await host.getAttribute('data-drops'), String(i + 1));
             const result = await host.locator('output').innerText();
             assert.ok(result.startsWith(marble + ' → ' + branch[Number(physical)]), result);
           }
           await viewTools(host);
-          await click('Follow marble');
+          await click('Follow');
           await click('Fit');
           assert.equal(await canvas.getAttribute('data-owners'), owners);
         }
         if (name === 'barrel') {
-          await host.getByRole('combobox', {name: 'Speed'}).selectOption('4');
-          await click('Drop C');
+          await host.getByRole('combobox', {name: 'Simulation speed'}).selectOption('4');
+          const material = host.locator('[data-field=material]');
+          await material.selectOption('C');
+          await click('Run');
           await wait('waiting');
           const tick = await host.getAttribute('data-tick');
           const held = await sample(canvas, 'parts');
@@ -97,7 +100,8 @@ try {
           await click('Colliders');
           assert(held === (await sample(canvas, 'parts')));
           assert.equal(await host.getAttribute('data-tick'), tick);
-          await click('Drop B');
+          assert.equal(await material.inputValue(), 'B');
+          await click('Run');
           await wait('pass');
           assert.equal(await host.getAttribute('data-pairs'), '1');
         }

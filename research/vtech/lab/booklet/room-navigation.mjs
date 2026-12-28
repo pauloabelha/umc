@@ -4,7 +4,7 @@ export function roomNavigation(frame, scene, onView) {
   const bar = document.createElement('nav'),
     caption = document.createElement('p');
   bar.className = 'room-lens';
-  bar.setAttribute('aria-label', 'Shared bit cutaway');
+  bar.setAttribute('aria-label', 'Component sections');
   caption.className = 'room-choice';
   frame.querySelector('.view-options').prepend(bar, caption);
   const buttons = new Map();
@@ -16,23 +16,14 @@ export function roomNavigation(frame, scene, onView) {
     parent.append(b);
     return b;
   }
-  const {byName} = scene.scope;
+  const {byName, entry, shortNames, coreNote} = scene.scope;
   const select = document.createElement('select');
   select.setAttribute('aria-label', 'Powered return');
   select.append(new Option('Returns', ''));
   const live = document.createElement('div');
   live.className = 'room-live';
-  const markers = {};
-  const shortName = (id) =>
-    ({
-      'B/tray': 'tray',
-      'B/receiver': 'barrel outlet',
-      D: 'shared bit',
-      C: 'control lever',
-      H: 'helper lever',
-    })[id] ?? id;
-  let last,
-    selected = 'memory';
+  const markers = new Map();
+  let last, selected;
   function show(key) {
     const info = byName.get(key);
     for (const [id, button] of buttons) button.setAttribute('aria-pressed', String(key === id));
@@ -40,7 +31,7 @@ export function roomNavigation(frame, scene, onView) {
     select.dataset.current = String(!!select.value);
     caption.textContent =
       key === 'core'
-        ? 'The lower rocker stores the bit. Two upper rockers count meetings in the barrel. Choose All tracks to see the returns.'
+        ? coreNote
         : (info?.note ?? 'Complete installation. Select a part to see it up close.');
     selected = key;
   }
@@ -61,32 +52,31 @@ export function roomNavigation(frame, scene, onView) {
         add(bar, name, () => go(key)),
       );
   }
-  select.onchange = () => go(select.value || 'memory');
+  select.onchange = () => go(select.value || entry);
   bar.append(select);
   buttons.set(
     'all',
-    add(bar, 'All tracks', () => go(selected === 'all' ? 'memory' : 'all')),
+    add(bar, 'All tracks', () => go(selected === 'all' ? entry : 'all')),
   );
   frame.after(live);
-  for (const m of ['B', 'C']) {
-    const b = add(live, m, () => {
-      if (!last?.locations[m]) return;
-      onView(m);
-    });
-    b.hidden = true;
-    b.dataset.ball = m;
-    markers[m] = b;
-  }
-  show('memory');
+  show(entry);
   return {
     update(result) {
       last = result;
       if (selected !== last.section) show(last.section);
-      for (const [m, b] of Object.entries(markers)) {
+      for (const m of Object.keys(last.locations)) {
+        if (markers.has(m)) continue;
+        const button = add(live, m, () => {
+          if (last.locations[m]) onView(m);
+        });
+        button.dataset.ball = m;
+        markers.set(m, button);
+      }
+      for (const [m, b] of markers) {
         const loc = last.locations[m];
         b.hidden = !loc;
         if (!loc) continue;
-        b.textContent = m + (loc.near ? ' near ' : ' · ') + shortName(loc.id);
+        b.textContent = m + (loc.near ? ' near ' : ' · ') + (shortNames[loc.id] ?? loc.id);
         b.title = 'Follow ' + m + ' near ' + loc.id;
       }
     },
@@ -98,7 +88,6 @@ export function roomNavigation(frame, scene, onView) {
       caption.textContent =
         leaf.id + ' · ' + leaf.kind + ' · ' + (byName.get(scene.scope.index.get(leaf.id))?.name ?? '');
     },
-    choose: go,
     dispose() {
       bar.remove();
       caption.remove();

@@ -1,0 +1,121 @@
+// A session offers actions and finite choices. Only its owner knows how to
+// admit a request, advance time or decide when another request is legal.
+export function portFields({inputs, inputTypes, inletLabels, typeLabels}) {
+  if (!inputs.length) return [];
+  const options = (values, labels) => values.map((value) => ({value, label: labels?.[value] ?? value}));
+  const types = [...new Set(inputs.flatMap((port) => inputTypes[port]))];
+  return [
+    {id: 'inlet', label: 'Inlet', options: options(inputs, inletLabels)},
+    {id: 'material', label: 'Type', options: options(types, typeLabels)},
+  ];
+}
+
+const primary = {running: 'pause', paused: 'resume', prepare: 'prepare'};
+const names = {
+  run: 'Run',
+  prepare: 'Prepare',
+  pause: 'Pause',
+  resume: 'Resume',
+  step: 'Step',
+  reset: 'Reset',
+};
+
+export function playback(host, model) {
+  const {fields = [], extra = [], speed, ids = {}} = model;
+  host.replaceChildren();
+  host.classList.add('playback', 'bar');
+  const add = (tag, parent = host) => {
+    const el = document.createElement(tag);
+    parent.append(el);
+    return el;
+  };
+  const choices = add('div');
+  choices.className = 'playback-fields';
+  const selectors = new Map();
+  for (const field of fields) {
+    const label = add('label', choices);
+    label.textContent = field.label;
+    label.hidden = field.options.length === 1;
+    const select = add('select', label);
+    select.dataset.field = field.id;
+    select.setAttribute('aria-label', field.label);
+    for (const {value, label} of field.options)
+      select.append(new Option(label, value, false, value === field.value));
+    if (field.change) select.onchange = () => field.change(select.value);
+    selectors.set(field.id, select);
+  }
+  choices.hidden = fields.every((field) => field.options.length === 1);
+  const values = () => Object.fromEntries([...selectors].map(([id, s]) => [id, s.value]));
+  function button(id, invoke) {
+    const b = add('button');
+    b.type = 'button';
+    if (ids[id]) b.id = ids[id];
+    b.dataset.action = id;
+    b.textContent = names[id] ?? '';
+    b.onclick = () => invoke(values());
+    return b;
+  }
+  let action;
+  const main = button('run', (v) => model[action](v));
+  main.className = 'primary';
+  const step = model.step && button('step', model.step);
+  const reset = model.reset && button('reset', model.reset);
+  const others = extra.map((item) => [item, button(item.id, item.invoke)]);
+  let rate;
+  if (speed) {
+    rate = add('select');
+    rate.setAttribute('aria-label', 'Simulation speed');
+    if (ids.speed) rate.id = ids.speed;
+    for (const n of speed.values)
+      rate.append(
+        new Option(speed.format?.(n) ?? (n === 'max' ? 'Max' : n + '×'), n, false, n === speed.value),
+      );
+  }
+
+  // Keep focus and the user's selection across frames. A new admission
+  // constraint may invalidate a choice, but must never submit its replacement.
+  function update({
+    phase = 'ready',
+    canRun = true,
+    canStep = true,
+    fields: limits = {},
+    extra: changes = {},
+  } = {}) {
+    const locked = phase === 'loading' || phase === 'failed';
+    const editable = phase === 'ready' || phase === 'complete';
+    let valid = true;
+    for (const [id, s] of selectors) {
+      const {disabled = !editable, allowed} = limits[id] ?? {};
+      s.disabled = locked || disabled;
+      for (const opt of s.options) {
+        const excluded = !!allowed && !allowed.includes(opt.value);
+        if (opt.disabled !== excluded) opt.disabled = excluded;
+      }
+      if (s.selectedOptions[0]?.disabled || s.selectedIndex === -1)
+        s.selectedIndex = [...s.options].findIndex((o) => !o.disabled);
+      if (s.selectedIndex === -1) valid = false;
+    }
+    action = primary[phase] ?? 'run';
+    if (main.dataset.action !== action) main.dataset.action = action;
+    if (main.textContent !== names[action]) main.textContent = names[action];
+    main.disabled = locked || !model[action] || !canRun || (action === 'run' && !valid);
+    if (step) step.disabled = locked || !canStep || (editable && !valid);
+    if (reset) reset.disabled = phase === 'loading';
+    for (const [item, b] of others) {
+      const {label = item.label, disabled = locked, hidden = false} = changes[item.id] ?? {};
+      if (b.textContent !== label) b.textContent = label;
+      b.hidden = hidden;
+      b.disabled = phase === 'loading' || disabled;
+    }
+  }
+  update();
+  return {
+    update,
+    get values() {
+      return values();
+    },
+    get speed() {
+      return rate?.value;
+    },
+  };
+}

@@ -1,52 +1,49 @@
+import {playback, portFields} from './controls.mjs';
+import {installationNote, roomReading} from './room-observations.mjs';
 import {stageWithTools, observations} from './player.mjs';
 import {roomNavigation} from './room-navigation.mjs';
 import {createScene} from './mechanisms/scene.mjs';
 
-export function roomBench(host, bit, semantic, layout) {
+export function roomBench(host, input, semantic, layout, component) {
   function el(parent, tag, cls = '', text = '') {
     const node = Object.assign(document.createElement(tag), {className: cls, textContent: text});
     parent.append(node);
     return node;
   }
   let scene, worker, frame, playing, pending, state, last, credit, navigation;
-  const body = el(host, 'section', 'powered-room');
-  const controls = el(body, 'div', 'bit-controls');
+  const body = el(host, 'section', 'simulation-session');
+  const controls = el(body, 'div');
   function button(parent, label, onclick) {
     const b = el(parent, 'button', '', label);
     b.onclick = onclick;
     return b;
   }
-  const drops = ['Place B', 'Branch', 'Blind'].map((s, i) =>
-    button(controls, s, () => {
-      if (navigation.selected !== 'all') {
-        navigation.choose(i === 1 ? 'memory' : 'feed');
-        watch(i === 0 ? 'B' : 'C', false);
-      }
-      send({inlet: ['helper', 'S', 'L'][i]});
-      drops.forEach((b) => (b.disabled = true));
-      playing = true;
-      last = credit = 0;
-    }),
-  );
-  const play = button(controls, 'Play', () => {
-    playing = !playing;
+  function resume() {
+    playing = true;
     last = credit = 0;
     renderControls();
     schedule();
+  }
+  function start(message) {
+    playing = true;
+    last = credit = 0;
+    send(message);
+  }
+  const bar = playback(controls, {
+    fields: portFields(component).filter(({id}) => id === 'inlet'),
+    prepare: () => start({prepare: true}),
+    run: ({inlet}) => start({inlet}),
+    pause,
+    resume,
+    step() {
+      pause();
+      send({count: 1});
+    },
+    reset: init,
+    speed: {values: [0.25, 1, 4, 16, 64, ...(semantic ? [] : ['max'])], value: 4},
   });
-  const step = button(controls, 'Step', () => {
-    pause();
-    send({count: 1});
-    renderControls();
-  });
-  const speed = el(controls, 'select');
-  speed.setAttribute('aria-label', 'Simulation speed');
-  for (const n of [0.25, 1, 4, 16, 64]) speed.append(new Option(n + '×', n, n === 4, n === 4));
-  if (!semantic) speed.append(new Option('Max', 'max'));
-  button(controls, 'Reset', init);
-  controls.append(speed);
-  const stage = el(body, 'div', 'bit-stage');
-  const status = el(body, 'output', 'm08-state');
+  const stage = el(body, 'div', 'simulation-stage');
+  const status = el(body, 'output', 'simulation-status');
   const modes = el(body, 'div', 'part-bar');
   function toggle(label, fn) {
     const b = button(modes, label, () => {
@@ -83,8 +80,8 @@ export function roomBench(host, bit, semantic, layout) {
     scene.follow(!!material);
     if (material && refresh) updateView();
   }
-  const follow = toggle('Follow marble', (on) => {
-    watch(on ? (state.view.balls.at(-1)?.material ?? 'C') : null);
+  const follow = toggle('Follow', (on) => {
+    watch(on ? state.view.balls.at(-1)?.material : null);
     if (!on) scene.fit();
   });
   button(modes, 'Fit', () => scene.fit());
@@ -111,6 +108,7 @@ export function roomBench(host, bit, semantic, layout) {
   }
   function send(msg) {
     pending = true;
+    renderControls();
     worker.postMessage(msg);
   }
   function schedule() {
@@ -118,12 +116,11 @@ export function roomBench(host, bit, semantic, layout) {
     if (!pending && playing)
       frame = requestAnimationFrame((t) => {
         if (!playing) return;
-        if (speed.value === 'max') {
+        if (bar.speed === 'max') {
           send({count: 8192});
           return;
         }
-        credit +=
-          (last ? Math.min(100, t - last) : 16) * (semantic ? 0.004 : 0.96) * Number(speed.value);
+        credit += (last ? Math.min(100, t - last) : 16) * (semantic ? 0.004 : 0.96) * Number(bar.speed);
         last = t;
         const count = Math.min(512, Math.floor(credit));
         credit -= count;
@@ -132,16 +129,18 @@ export function roomBench(host, bit, semantic, layout) {
       });
   }
   function renderControls() {
-    const live = state?.status === 'running';
-    play.disabled = !live;
-    step.disabled = !live || pending;
-    play.textContent = playing ? 'Pause' : 'Play';
-    for (const [i, b] of drops.entries()) {
-      b.disabled =
-        pending || !(i === 0 ? state?.status === 'ready' : ['waiting', 'pass'].includes(state?.status));
+    let phase = worker ? 'loading' : 'failed';
+    if (state) {
+      phase = state.phase;
+      if (pending || phase === 'running') phase = playing ? 'running' : 'paused';
     }
+    bar.update({
+      phase,
+      canStep: state?.phase === 'running' && !pending,
+      fields: {inlet: {allowed: phase === 'ready' ? state.allowed : undefined}},
+    });
     for (const b of modes.children) b.disabled = !scene;
-    for (const b of drops) b.classList.toggle('primary', !b.disabled);
+    follow.disabled = !state?.view.balls.length;
   }
   function fail(error) {
     clear();
@@ -152,7 +151,7 @@ export function roomBench(host, bit, semantic, layout) {
   function init() {
     clear();
     log.textContent = '';
-    status.textContent = 'Preparing powered returns…';
+    status.textContent = 'Preparing simulation…';
     Object.assign(host.dataset, {layout, result: 'loading', drops: 0});
     const instance = (worker = new Worker(new URL('./room-worker.mjs', import.meta.url), {
       type: 'module',
@@ -165,17 +164,9 @@ export function roomBench(host, bit, semantic, layout) {
       if (data.error) return fail(data.error);
       pending = false;
       state = data;
-      const {parts, view, status: result, latest, tick, events, completed} = data;
+      const {parts, view} = data;
       if (parts) {
-        const lifts = parts.returnExp.parts.filter((p) => p.kind === 'FerryElevator').length;
-        caption.textContent =
-          lifts +
-          ' powered wheels · ' +
-          (semantic
-            ? 'Each marker identifies the contacted part. B must return before the next request.'
-            : layout === 'compact'
-              ? 'Three-level lifts and custom adapters. From 0, Branch then Blind loses B at the barrel.'
-              : 'Experimental 40 mm extension at merge3. Repeated Blind can fail. Wait for B to return.');
+        caption.textContent = installationNote(parts, semantic, layout);
         try {
           scene = createScene(stage, parts.board, parts, (leaf) => {
             navigation?.focus(leaf);
@@ -189,38 +180,13 @@ export function roomBench(host, bit, semantic, layout) {
           return fail(err.message);
         }
       }
-      if (result !== 'running') playing = false;
-      const crossing = events.find((e) => e.port === 'D.left' || e.port === 'D.right');
-      Object.assign(host.dataset, {
-        crossing: crossing?.material ?? '',
-        result,
-        drops: completed,
-        word: view.word,
-        time: semantic ? tick : tick / 960,
-        out: result === 'pass' ? latest.exit : '',
-      });
-      const label = {
-        ready: 'Place B in the barrel',
-        waiting: 'B held · choose a request',
-        pass: 'Exit ' + latest?.exit + ' · B held',
-        running: events.at(-1)?.port ?? 'In motion',
-        fail:
-          latest?.cause === 'escaped' &&
-          latest.balls.some((b) => b.terminal === 'C.exit') &&
-          !latest.held
-            ? 'Failed · C exited but B escaped'
-            : 'Failed · ' + latest?.cause + (events.length ? ' after ' + events.at(-1).port : ''),
-      }[result];
-      status.textContent =
-        (crossing ? crossing.material + ' crossed D · ' : '') +
-        'D = ' +
-        view.word +
-        ' · ' +
-        label +
-        ' · ' +
-        (semantic ? tick + ' rounds' : (tick / 960).toFixed(2) + ' s');
-      log.textContent = events.map((e) => e.tick + '  ' + e.material + '  ' + e.port).join('\n');
-      if (result !== 'running' && follow.getAttribute('aria-pressed') === 'true') {
+      if (data.phase !== 'running') playing = false;
+      if (data.admitted && navigation.selected !== 'all') watch(view.balls.at(-1)?.material, false);
+      const reading = roomReading(data, semantic);
+      Object.assign(host.dataset, reading.dataset);
+      status.textContent = reading.text;
+      log.textContent = reading.log;
+      if (data.phase !== 'running' && follow.getAttribute('aria-pressed') === 'true') {
         watch(null);
         scene.fit();
       }
@@ -228,8 +194,7 @@ export function roomBench(host, bit, semantic, layout) {
       renderControls();
       schedule();
     };
-    send({bit, semantic, layout});
-    renderControls();
+    send({input, semantic, layout, ports: component.inputs});
   }
   init();
   return {

@@ -197,6 +197,14 @@ export function newRun(lesson, input, schedule = {seed: 7, priority: 'control', 
     }
     return {events, crossing: a, observed: {...observed}, done};
   }
+  const register =
+    lesson.direct === 'bidirectional' ? paired : lesson.direct === 'fixed-counter' ? six : null;
+  function enterRegister(request) {
+    if (!Object.hasOwn(register.entries, request)) throw Error('Invalid register request');
+    net.balance();
+    operation = request;
+    ideal.cursor = previousEntry = net.cursor = register.entries[operation];
+  }
   // A new request selects an inlet. Neither the stored poses nor any
   // outstanding helper motion is overwritten on the way back in.
   function admit(request = operation) {
@@ -211,13 +219,9 @@ export function newRun(lesson, input, schedule = {seed: 7, priority: 'control', 
     if (repeating(kind)) {
       if (kind !== 'shared' && net.cursor !== n.entry) throw Error('Return has not reached the inlet');
       stopAt += 12;
-    } else if (kind === 'bidirectional' || kind === 'fixed-counter') {
-      const board = kind === 'bidirectional' ? paired : six;
-      if (!Object.hasOwn(board.entries, request) || !Object.values(board.exits).includes(net.cursor))
-        throw Error('Invalid register request');
-      net.balance();
-      operation = request;
-      net.cursor = board.entries[operation];
+    } else if (register) {
+      if (!Object.values(register.exits).includes(net.cursor)) throw Error('Not at a register exit');
+      enterRegister(request);
     } else net.admit();
     ideal.cursor = previousEntry = net.cursor;
     observed = {...observed, halt: false};
@@ -234,6 +238,14 @@ export function newRun(lesson, input, schedule = {seed: 7, priority: 'control', 
     net,
     step,
     admit,
+    // The same request is used by Run, Step and Finish. Only the first
+    // request can choose the starting entry without a prior exit.
+    begin(inlet) {
+      if (net.calls && !done) throw Error('Request still in flight');
+      if (lesson.direct === 'shared') this.selectInlet(inlet);
+      else if (done) admit(inlet);
+      else if (register) enterRegister(inlet);
+    },
     selectInlet(line) {
       if (lesson.direct !== 'shared' || ![0, 1].includes(line) || ideal.cursor !== net.cursor)
         throw Error('No such inlet');

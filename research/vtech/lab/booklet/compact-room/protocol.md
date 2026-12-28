@@ -1,6 +1,6 @@
 # Shared bit · four shorter returns
 
-Choose the 19-wheel installation. Set D to either value. Place B in the helper mouth (h), then release C successively at L, L, S, S. Predict which tunnel the helper takes. L uses B to flip D and returns C through the same exit both times. S sends C through D and reveals its new value. Both phase rockers should finish at 1, B back in the tray. A new C is admitted only after the room settles. Remove H-lift1 and C still exits, but B falls and the next call is blocked.
+Choose the 19-wheel installation. Set D to either value. Choose **Prepare** to put B in the helper mouth (h). Use **Inlet** and **Run** to release C successively at L, L, S, S. Predict which tunnel the helper takes. L uses B to flip D and returns C through the same exit both times. S sends C through D and reveals its new value. Both phase rockers should finish at 1, B back in the tray. A new C is admitted only after the room settles. Remove H-lift1 and C still exits, but B falls and the next call is blocked.
 
 [Wiring](bank.mjs) · [Component contracts](../library/powered.mjs) · [Contacts](trim.mjs) · [Observer](../shared-physics/room.mjs) · [Semantic receipts](semantic.jsonl) · [Rapier receipts](physics.jsonl.gz)
 

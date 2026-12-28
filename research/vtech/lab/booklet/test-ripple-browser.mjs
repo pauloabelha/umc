@@ -17,7 +17,7 @@ try {
           op,
       );
       const scope = p.locator('#physical-scope'),
-        drop = scope.getByRole('button', {name: 'Drop marble'});
+        drop = scope.getByRole('button', {name: 'Run', exact: true});
       await drop.waitFor();
       await p.waitForFunction(
         () => document.querySelector('#physical-scope').dataset.result === 'ready',

@@ -91,7 +91,7 @@ function structure(host, stack, select, navigate, info) {
   row('Geometry', node.geometry);
   for (const [label, text] of info.facts ?? []) row(label, text);
   row('Limits', node.limits);
-  info.mount?.(host, node);
+  info.mount?.(host);
   if (!node.children.length) return;
 
   add(host, 'h3', 'Components · ' + node.children.length);
@@ -147,12 +147,9 @@ function semantics(host, node, info, example, runs) {
   add(bar, 'h3', 'Transition function');
   const sample = add(host, 'div', '', 'case-study');
   const row = ports(host, node);
-  if (!support) row('Marbles', 'B · normal, C · control. Every port accepts both.');
-  if (info.control)
-    row(
-      'Protocol',
-      'Only one C at a time may request an operation. Each room keeps a B helper. External B and simultaneous arrivals are probes outside this protocol.',
-    );
+  if (!support)
+    row('Types', info.types ?? [...new Set(Object.values(node.inputTypes).flat())].join(', '));
+  row('Protocol', info.protocol);
   row('State', node.state);
   row('Transition', node.transition || (support ? 'An empty round leaves the support unchanged.' : ''));
   row('Ready', info.readiness);
@@ -171,7 +168,7 @@ function semantics(host, node, info, example, runs) {
     if (info.horizon) note.push(info.horizon);
     if (cases.some((r) => r.lap)) note.push('↺ marks the first return to the intake.');
     if (mode === 'together') {
-      note.push('+ groups marbles by port.');
+      note.push('+ groups arrivals by port.');
       if (cases.some((r) => r.schedule)) note.push('→ specifies contact order.');
     }
     note.push('∅ means empty.');
@@ -183,7 +180,7 @@ function semantics(host, node, info, example, runs) {
     let index;
     const body = table(
       target,
-      ['Inlet', 'Marble', 'Before', 'Outlet', 'Emitted', 'Retained', 'Rounds'],
+      ['Inlet', 'Type', 'Before', 'Outlet', 'Emitted', 'Retained', 'Rounds'],
       cases.map(displayCase),
       choose,
     );
@@ -206,7 +203,7 @@ function semantics(host, node, info, example, runs) {
       }
     }
     const valid = (r) =>
-      !r.error && (!info.control || r.arrivals.every((a) => a.token.material === 'C'));
+      !r.error && (!info.requestType || r.arrivals.every((a) => a.token.material === info.requestType));
     const matches = (r) =>
       valid(r) &&
       (!example.material || r.arrivals.some((a) => a.token.material === example.material)) &&

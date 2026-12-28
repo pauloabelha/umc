@@ -1,6 +1,6 @@
 # One wheel after the join
 
-Open **One-Bit Loop**. Select **B** or **C**, then drop once. The retained pose alternates on successive returns. Change the initial bit to exchange the first and second exits. **Cut return** removes the descending rail in both views. The two simulations start from the same installation. In the contact model a lost ball can roll freely until escape or timeout.
+Open **One-Bit Loop**. Select **B** or **C**, then choose **Run** once. The retained pose alternates on successive returns. Change the initial bit to exchange the first and second exits. **Disconnect** removes the descending rail in both views. The two simulations start from the same installation. In the contact model a lost ball can roll freely until escape or timeout.
 
 The old [reference installation](../loop/README.md) puts three short powered wheels on each arm. The new [candidate](assembly.mjs) joins the arms at the same height, then uses a single larger wheel. Sharing and lift height are separate changes. Three of the old wheels each gained 60 mm. The new wheel gains 180 mm. Merely merging the two arms would still leave three old wheels.
 

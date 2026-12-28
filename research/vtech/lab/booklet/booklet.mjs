@@ -1,13 +1,17 @@
+import {typeLabels} from './library/materials.mjs';
 // The book chooses examples and supplies backends. It never edits a component's wiring.
 import {content, mechanismText} from './reader-content.mjs';
 import {describe} from './library/index.mjs';
 import {VTechBuilder} from './library/physical-plan.mjs';
 import {simpleExperiment} from './loop/simple.mjs';
+import {boardRun, boardProjection} from './board-run.mjs';
 import {bench, ordinaryView} from './bench.mjs';
 import {createMechanismView} from './mechanisms/view.mjs';
 import {roomBench} from './room-bench.mjs';
 import {layersFor, explainPhysics} from './availability.mjs';
-import {annotations} from './component-info.mjs';
+import {references} from './references.mjs';
+import {drawDirectDiagram} from './diagram.mjs';
+import {annotations, optimization} from './component-info.mjs';
 import {upperTraces} from './reader-model.mjs';
 
 const layout = {
@@ -21,11 +25,8 @@ const layout = {
 };
 const load = {
   id: 'load-material',
-  label: 'Marble',
-  options: [
-    ['B', 'B · normal'],
-    ['C', 'C · control'],
-  ],
+  label: 'Type',
+  options: Object.entries(typeLabels),
 };
 const lessons = [
   ['direct-bit', 'Bit'],
@@ -79,14 +80,12 @@ async function installedRoom(bit, layout) {
 function circuit(run) {
   const placed = run.net.kind === 'ordinary-rockers';
   const small = !!run.lesson.direct && run.n.initial.length <= 2;
-  const alone = placed && run.net.assembly.parts.length === 1;
   return {
     host: 'lower-window',
     badge: placed ? 'M-08' : 'Switch model',
-    small,
     microscope: !placed,
-    cross: alone ? 'Drop marble' : null,
-    stock: placed ? (host) => ordinaryView(host, run.net.assembly) : null,
+    diagram: small ? (host, ...args) => drawDirectDiagram(host, run, ...args) : null,
+    stock: placed ? (host) => ordinaryView(host, boardProjection(run.net.assembly)) : null,
     note: placed
       ? 'Each rocker retains one bit. A step marks one outlet.'
       : 'Inspect each switch contact and pending helper. UMC independently checks completed crossings.',
@@ -104,11 +103,11 @@ const isa = {
 };
 
 // Both modes of an isolated device share one camera and distinct live states.
-function device(id, physical) {
+function device(id, physical, component) {
   return {
     host: 'mechanism',
     key: 'device',
-    mount: (host) => createMechanismView(id, host),
+    mount: (host) => createMechanismView(id, host, component),
     activate: (view) => view.show(physical),
   };
 }
@@ -119,10 +118,10 @@ function session(mount, physical = false) {
   };
 }
 
-export function lessonFor(entry, run, option) {
+export function lessonFor(entry, run, option, root) {
   const {id} = entry;
   const assembly = entry.option === load ? simpleExperiment() : run?.net.assembly;
-  const component = describe(run, id, assembly);
+  const component = root ?? describe(run, id, assembly);
   const builder = new VTechBuilder(component);
   const traces = run ? upperTraces(run) : {};
   const available = layersFor(id, run, traces);
@@ -148,7 +147,7 @@ export function lessonFor(entry, run, option) {
   };
   if (assembly) {
     const kind = run?.lesson.direct ?? id;
-    const start = (host, mode) => bench(host, kind, input, mode, {builder, assembly});
+    const start = (host, mode) => bench(host, boardRun(kind, input, mode, {builder, assembly}));
     if (!component.outputs.length)
       native = {
         ...session((host) => start(host, 'semantic')),
@@ -157,7 +156,7 @@ export function lessonFor(entry, run, option) {
       };
     physics = session((host) => start(host, 'physics'), true);
   } else if (entry.option === layout) {
-    const start = (host, semantic) => roomBench(host, input, semantic, option);
+    const start = (host, semantic) => roomBench(host, input, semantic, option, component);
     native = {
       ...session((host) => start(host, true)),
       badge: 'Port by port',
@@ -168,11 +167,11 @@ export function lessonFor(entry, run, option) {
     resolve = () => installedRoom(input, option);
   } else if (entry.standalone) {
     native = {
-      ...device(id, false),
+      ...device(id, false, component),
       badge: 'Leaf transitions',
       note: 'A step executes a local component transition.',
     };
-    physics = device(id, true);
+    physics = device(id, true, component);
   }
   layers.native = native;
   if (physics)
@@ -197,8 +196,10 @@ export function lessonFor(entry, run, option) {
     failure,
     prompt:
       entry.option === layout && option === 'compact'
-        ? 'Place B once. Which requests bring it back to the barrel?'
+        ? 'Which requests bring the same helper back to the barrel?'
         : prompt,
+    references: references(id, run),
+    optimization: () => optimization(component, id),
     inspection: {resolve, describe: annotations, example},
     start: layers.source
       ? 'source'

@@ -27,8 +27,11 @@ try {
             [selector, key, val],
           );
         await wait('result', 'ready');
-        if (kind === 'loop' && width === 1440) {
-          await button('B · normal').click();
+        const selectable = kind === 'loop' || layer === 'native';
+        const choice = host.getByLabel('Type', {exact: true});
+        assert.equal(await choice.isVisible(), selectable);
+        if (selectable && width === 1440) {
+          await choice.selectOption('C');
           await wait('material', 'C');
           await wait('result', 'ready');
         }
@@ -75,17 +78,18 @@ try {
         assert(await canvas.getAttribute('data-focus'), 'Part was not focused');
         await viewTools(host);
         await button('Fit').click();
-        await button('Follow marble').click();
+        await button('Follow').click();
         await viewTools(host, false);
         await button('Step').click();
         await wait('result', 'paused');
+        if (selectable) assert(await choice.isDisabled());
         const before = Number(await host.getAttribute('data-time'));
         assert(before > 0);
-        await host.locator('select').selectOption('32');
+        await host.getByLabel('Simulation speed').selectOption('32');
         if (width === 390 && kind === 'loop' && layer === 'native') {
           // Regress a mobile stall when the first RAF timestamp preceded
           // the click. Later frames run on the real browser clock.
-          await button('Play').evaluate((button) => {
+          await button('Resume').evaluate((button) => {
             const original = window.requestAnimationFrame;
             const earlier = performance.now() - 5;
             window.requestAnimationFrame = (fn) => original.call(window, () => fn(earlier));
@@ -95,7 +99,7 @@ try {
               window.requestAnimationFrame = original;
             }
           });
-        } else await button('Play').click();
+        } else await button('Resume').click();
         await p.waitForFunction(
           (s) =>
             +document.querySelector(s).dataset.laps >= 2 ||
@@ -114,15 +118,21 @@ try {
             (parseInt(words[i - 1], 2) + 1) % (kind === 'loop' ? 2 : 4),
           );
         assert(words.length >= 2);
-        await button('Cut return').click();
+        await button('Disconnect').click();
         await wait('result', 'ready');
-        await button('Drop marble').click();
+        await button('Run').click();
         await wait('result', 'fail');
         assert.equal(await host.getAttribute('data-laps'), '0');
-        await button('Restore return').click();
+        assert(await button('Run').isDisabled());
+        assert(await button('Step').isDisabled());
+        await button('Reconnect').click();
         await wait('result', 'ready');
         await button('Reset').click();
         await wait('result', 'ready');
+        if (selectable) {
+          assert(await choice.isEnabled());
+          assert.equal(await choice.inputValue(), width === 1440 ? 'C' : 'B');
+        }
         assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
         console.log(width, kind, layer, words, stopped, 'cut failed as expected');
       }

@@ -35,7 +35,8 @@ try {
       ['Branch', 1],
     ]) {
       const calls = await p.evaluate(() => window.__booklet.run.net.calls);
-      await click(p.locator('#requests'), 'Drop · ' + label);
+      await p.locator('#lower-controls [data-field=inlet]').selectOption(label === 'Branch' ? 'S' : 'L');
+      await click(p.locator('#lower-controls'), 'Run');
       await p.waitForFunction(
         (n) => window.__booklet.run.net.calls === n + 1 && !window.__booklet.queued,
         calls,
@@ -64,7 +65,7 @@ try {
         assert.equal(await host.getAttribute('data-word'), '1');
         if (layout === 'compact') {
           await host.getByLabel('Simulation speed').selectOption('0.25');
-          await click(host, 'Place B');
+          await click(host, 'Prepare');
           await click(host, 'Pause');
           await host.locator('button:enabled').filter({hasText: 'Step'}).waitFor();
           const time = () => host.getAttribute('data-time').then(Number);
@@ -89,7 +90,8 @@ try {
     const paths = host.locator('.observed-paths');
     assert.equal(await paths.locator('polyline').count(), 0);
     for (const m of ['B', 'C']) {
-      await click(host, 'Drop ' + m);
+      await host.locator('[data-field=material]').selectOption(m);
+      await click(host, 'Run');
       await host
         .locator('output')
         .filter({hasText: m + ' →'})

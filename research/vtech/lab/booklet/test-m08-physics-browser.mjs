@@ -16,7 +16,7 @@ try {
         '/research/vtech/lab/booklet/index.html?lesson=direct-bit',
     );
     const scope = p.locator('#physical-scope');
-    const drop = scope.getByRole('button', {name: 'Drop marble'});
+    const drop = scope.getByRole('button', {name: 'Run', exact: true});
     await drop.waitFor();
     await p.waitForFunction(() => document.querySelector('#physical-scope').dataset.result === 'ready');
     assert.equal(await p.locator('#mode-badge').textContent(), 'Candidate physics');

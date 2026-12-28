@@ -4,6 +4,7 @@ import {bitModule} from '../m08/assembly.mjs';
 import {device} from './device.mjs';
 
 const topology = elaborateRoom();
+const entryLines = Object.freeze({S: 0, L: 1});
 const source = 'research/vtech/papers/umc-course/engine/room-topology.mjs';
 const rocker = bitModule(0);
 
@@ -48,7 +49,9 @@ export function roomNode(id, pose, stage = 0, template = topology, label = null)
     id,
     kind: 'Shared bit',
     label,
-    inputs: ['S', 'L'],
+    inputs: Object.keys(entryLines),
+    entryLines,
+    inletLabels: {S: 'S · Branch', L: 'L · Blind'},
     outputs: ['0', '1', 'Lexit'],
     lessonId: 'direct-shared',
     source,

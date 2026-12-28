@@ -34,12 +34,12 @@ function ports(host, side, names, events = []) {
   }
 }
 
-function state(core, record) {
+function state(core, record, types) {
   const {before, after, error, lap, pending = []} = record;
   if (before !== '–') {
     const values = part(core, 'state');
     const value = (v) => {
-      if (v === 'B' || v === 'C') marble(values, {material: v});
+      if (types.includes(v)) marble(values, {material: v});
       else part(values, v.length > 3 ? 'word' : 'value', v);
     };
     value(before);
@@ -66,7 +66,7 @@ export function componentFigure(node, record) {
   ports(layout, 'in', node.inputs, record?.arrivals);
   const core = part(layout, 'core');
   part(core, 'kind', node.kind ?? node.id);
-  if (record) state(core, record);
+  if (record) state(core, record, Object.values(node.inputTypes).flat());
   if (!node.outputs.length && !record?.lap) {
     part(core, 'note', node.inputs.length ? 'No outlets' : 'No external ports');
   }

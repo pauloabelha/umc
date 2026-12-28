@@ -52,5 +52,18 @@ export function roomSections(board, routes) {
     );
   }
   for (const n of board.children) if (!index.has(n.id)) throw Error('Unassigned room part ' + n.id);
-  return {index, byName};
+  return {
+    index,
+    byName,
+    entry: 'memory',
+    coreNote:
+      'The lower rocker stores the bit. Two upper rockers count meetings in the barrel. Choose All tracks to see the returns.',
+    shortNames: {
+      'B/tray': 'tray',
+      'B/receiver': 'barrel outlet',
+      D: 'shared bit',
+      C: 'control lever',
+      H: 'helper lever',
+    },
+  };
 }

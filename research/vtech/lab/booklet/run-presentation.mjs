@@ -1,4 +1,5 @@
 // Read-only descriptions. All simulation steps and admissions stay in the controller.
+import {describe} from './library/index.mjs';
 import {lessons, room} from './model.mjs';
 import {decodedState} from './reader-model.mjs';
 import {roomStart, parked} from '../../papers/umc-course/engine/one-barrel-net.mjs';
@@ -92,14 +93,12 @@ export function presentRun(run) {
   const selectable = direct === 'shared';
   const repeating = selectable || direct === 'loop' || direct === 'counter';
   const bits = width(lesson);
-  const requests = selectable
-    ? inlets.map((label, inlet) => ({label: 'Drop · ' + label, inlet}))
-    : Object.keys(register?.entries ?? {}).map((operation) => ({
-        label: 'Drop · ' + operation.toUpperCase(),
-        operation,
-      }));
-
+  const component = describe(run);
   return {
+    component,
+    // Translate stable port ids at the engine boundary only.
+    inlet: run.input[1] ?? component.inputs[0],
+    request: (port) => component.entryLines?.[port] ?? port,
     direct: Boolean(direct),
     construction: direct ? 'direct' : 'compiled',
     hasRooms,
@@ -114,21 +113,15 @@ export function presentRun(run) {
         ? 'This direct UMC circuit has no compiler source. Every branch is a wire, and the observed bit belongs to a real model component.'
         : 'The source is compiled through the adjacent compilers. Values are decoded only at completed instruction boundaries.'),
     admitted: run.m ? 'Restarted at PC 0 with retained data.' : 'New marble · retained state',
-    repeatable: !requests.length && direct !== 'bit',
-    repeatLabel: run.m ? 'Repeat with retained data' : repeating ? 'Continue' : 'Drop marble',
-    requests(complete, idle) {
-      return (selectable ? idle : complete) ? requests : [];
-    },
     get routeKey() {
       if (id === 'direct-problem') {
         if (run.done && net.cursor === ZERO_OR_WRAP)
-          return 'Underflow leaves 11. Drop again through the only inlet.';
+          return 'Underflow leaves 11. Run again through the only inlet.';
         return run.laps > 1
           ? 'Read the actual exit. The ordinary inlet cannot distinguish a repair.'
           : 'Try 00, then send a second marble.';
       }
-      if (selectable)
-        return 'Arrows show the next inlet on a continuous run. Choose either drop to make one request.';
+      if (selectable) return 'Choose an inlet for each request. Arrows show the next connection.';
       return run.m?.retained ? 'Retained image · declarations were loaded only once.' : '';
     },
     boundary({data}) {
@@ -167,7 +160,8 @@ export function presentRun(run) {
     },
     get result() {
       const pass = 'PASS · UMC and VTech semantics agree';
-      if (repeating) return pass + ' · ' + run.laps + ' boundaries observed';
+      if (repeating)
+        return pass + ' · ' + run.laps + (run.laps === 1 ? ' boundary' : ' boundaries') + ' observed';
       let suffix = exits[direct]?.[net.cursor];
       if (register) {
         const name = Object.keys(register.exits).find((key) => register.exits[key] === net.cursor);
@@ -176,4 +170,38 @@ export function presentRun(run) {
       return suffix ? pass + ' · ' + suffix : pass;
     },
   };
+}
+
+const labels = {
+  bit: ['A'],
+  loop: ['Laps'],
+  not: ['A'],
+  and: ['A', 'B'],
+  or: ['A', 'B'],
+  nand: ['A', 'B'],
+  if: ['A'],
+  adder: ['A', 'B'],
+  jump: ['X'],
+  inc: ['N'],
+  dec: ['N'],
+  decjz: ['N'],
+};
+export function inputModel(lesson) {
+  return lesson.inputs[0].flatMap((value, index) => {
+    const domain = [...new Set(lesson.inputs.map((a) => a[index]))];
+    if (typeof value === 'string') return [];
+    return {
+      index,
+      bitNames: lesson.direct && domain.length > 2 ? ['A', 'B'] : null,
+      name: lesson.direct
+        ? domain.length <= 2
+          ? lesson.direct === 'shared'
+            ? 'D'
+            : 'A'
+          : 'BA'
+        : (labels[lesson.id]?.[index] ?? 'Input ' + (index + 1)),
+      width: Math.max(1, Math.ceil(Math.log2(Math.max(...domain) + 1))),
+      domain,
+    };
+  });
 }

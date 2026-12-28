@@ -1,3 +1,4 @@
+import {playback, portFields} from './controls.mjs';
 import {newRun} from './model.mjs';
 import {initialChapter, chapterFor, inputChoices, presentRun} from './run-presentation.mjs';
 import {CircuitView} from './circuit-view.mjs';
@@ -19,7 +20,9 @@ let room3d = null,
   lastCross = null,
   displayStages,
   liveRooms = new Map();
-let fast = false,
+let controls,
+  inside = false,
+  fast = false,
   generation = 0;
 let selected = initialChapter(requested),
   run,
@@ -76,6 +79,8 @@ function reset() {
   const input = selected.inputs[+$('input').value];
   run = newRun(selected, input, schedule());
   presentation = presentRun(run);
+  controls = circuitControls(controls?.speed);
+
   $('visuals').dataset.direct = String(presentation.direct);
   displayBits = run.n.initial.slice();
   displayStages = new Uint8Array(displayBits.length);
@@ -110,15 +115,16 @@ function detail() {
 }
 function render() {
   const complete = run.done && !queue.length;
-  $('again').hidden = !complete || !presentation.repeatable;
-  $('again').textContent = presentation.repeatLabel;
-  $('requests').replaceChildren();
-  for (const request of presentation.requests(complete, !queue.length && !playing)) {
-    const b = document.createElement('button');
-    b.textContent = request.label;
-    b.onclick = () => launch(request.operation, request.inlet);
-    $('requests').append(b);
-  }
+  const phase = playing || fast ? 'running' : complete ? 'complete' : run.net.calls ? 'paused' : 'ready';
+  controls.update({
+    phase,
+    canRun: !fast,
+    canStep: !fast,
+    extra: {
+      contact: {hidden: !inside, disabled: fast},
+      finish: {hidden: complete, disabled: fast},
+    },
+  });
   $('route-key').textContent = presentation.routeKey;
 
   window.dispatchEvent(
@@ -133,13 +139,7 @@ function render() {
   if (presentation.hasRooms && !$('lower-window').hidden && !$('room-section').hidden) drawMicroscope();
   $('calls').textContent = calls;
   $('contacts').textContent = shown;
-  const action = !$('again').hidden || $('requests').childElementCount > 0;
-  $('run').hidden = action && !playing;
-  $('finish').hidden = complete;
   $('status').hidden = !complete && !$('status').textContent.startsWith('FAIL');
-  $('run').textContent = playing ? 'Pause' : 'Play';
-  $('run').disabled = fast || (run.done && !queue.length);
-  $('finish').disabled = fast || (run.done && !queue.length);
 }
 function drawMicroscope() {
   if (!presentation.hasRooms) return;
@@ -181,24 +181,62 @@ function setRoomMode(mode) {
   if (room3d) room3d.enabled = true;
   drawMicroscope();
 }
-function admit(request) {
-  run.admit(request);
+// All ways of advancing use the same admission path. A partially
+// displayed crossing belongs to the current request, even at a terminal.
+function begin({inlet}) {
+  if (queue.length || (!run.done && run.net.calls)) return;
+  const repeat = run.done;
+  run.begin(presentation.request(inlet));
   displayCursor = run.net.cursor;
   controlSite = active = displayCursor >> 1;
-  $('status').textContent = presentation.admitted;
-  window.dispatchEvent(new CustomEvent('booklet-admitted'));
+  if (repeat) {
+    $('status').textContent = presentation.admitted;
+    window.dispatchEvent(new CustomEvent('booklet-admitted'));
+  }
 }
-function launch(op, inlet) {
-  safe(() => {
-    if (inlet != null) {
-      run.selectInlet(inlet);
-      displayCursor = inlet;
-    } else if (run.done && !queue.length) admit(op);
-    playing = true;
-    last = performance.now();
+
+function circuitControls(rate) {
+  const fields = portFields(presentation.component).filter((field) => field.id === 'inlet');
+  for (const field of fields) field.value = presentation.inlet;
+  const play = (values) =>
+    safe(() => {
+      begin(values);
+      playing = true;
+      last = performance.now();
+    });
+  const advance = (values, whole) =>
+    safe(() => {
+      playing = false;
+      begin(values);
+      next();
+      if (whole) while (queue.length) next();
+    });
+  return playback($('lower-controls'), {
+    ids: {run: 'run', step: 'cross', reset: 'reset', contact: 'step', finish: 'finish', speed: 'speed'},
+    fields,
+    run: play,
+    resume: play,
+    pause: () =>
+      safe(() => {
+        playing = false;
+      }),
+    step: (values) => advance(values, true),
+    reset: () => safe(reset),
+    speed: {values: [1, 5, 20, 60, 240], value: Number(rate ?? 20), format: (n) => n + '/s'},
+    extra: [
+      {id: 'contact', label: 'One contact', invoke: (values) => advance(values, false)},
+      {
+        id: 'finish',
+        label: 'Finish',
+        invoke: (values) =>
+          safe(() => {
+            begin(values);
+            finish();
+          }),
+      },
+    ],
   });
 }
-$('again').onclick = () => launch();
 function next() {
   if (!queue.length) {
     if (run.done) {
@@ -246,11 +284,12 @@ function safe(fn) {
     render();
   } catch (e) {
     playing = false;
+    fast = false;
     $('status').textContent = 'FAIL: ' + e.message;
     render();
   }
 }
-$('finish').onclick = () => {
+function finish() {
   if (fast) return;
   playing = false;
   fast = true;
@@ -268,29 +307,12 @@ $('finish').onclick = () => {
     });
   };
   batch();
-};
-$('run').onclick = () =>
-  safe(() => {
-    playing = !playing;
-  });
-$('step').onclick = () =>
-  safe(() => {
-    playing = false;
-    next();
-  });
-$('cross').onclick = () =>
-  safe(() => {
-    playing = false;
-    if (run.done && !queue.length) admit();
-    next();
-    while (queue.length) next();
-  });
-$('reset').onclick = () => safe(reset);
+}
 $('input').onchange = $('schedule').onchange = () => safe(reset);
 function frame(t) {
   requestAnimationFrame(frame);
-  if (playing && t - last >= 1000 / +$('speed').value) {
-    const count = Math.min(20, Math.max(1, Math.floor(((t - last) * +$('speed').value) / 1000)));
+  if (playing && t - last >= 1000 / +controls.speed) {
+    const count = Math.min(20, Math.max(1, Math.floor(((t - last) * +controls.speed) / 1000)));
     last = t;
     safe(() => {
       for (let i = 0; i < count && playing; i++) {
@@ -357,10 +379,11 @@ window.__booklet = {
     select(chapterFor(id));
   },
   pause() {
+    const active = playing || fast;
     playing = false;
     fast = false;
     generation++;
-    $('run').textContent = 'Play';
+    if (active) render();
   },
   get chapter() {
     return selected;
@@ -368,7 +391,11 @@ window.__booklet = {
   get construction() {
     return presentation.construction;
   },
-  refresh() {
+  get component() {
+    return presentation.component;
+  },
+  refresh(contactMode = inside) {
+    inside = contactMode;
     render();
   },
   get run() {

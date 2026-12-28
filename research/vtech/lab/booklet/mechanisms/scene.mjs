@@ -174,7 +174,7 @@ export function createScene(stage, board, rig, onFocus) {
   const tracks = rig.returnExp && buildDisplay(rig.returnExp, true);
   const returns = new Map();
   const scope = tracks ? roomSections(board, rig.routes) : null;
-  let section = scope ? 'memory' : 'all';
+  let section = scope?.entry ?? 'all';
   if (tracks) {
     tracks.world.scale.setScalar(1 / 0.04);
     model.add(tracks.world);

@@ -24,11 +24,15 @@ This example assumes a port named `in` and two legal requests. A step is one rou
 
 [The builder](library/physical-plan.mjs) follows declared connections through nested port aliases. `new VTechBuilder(component).semantic()` opens an independent session. Its physical plan lists the original placed parts, their connections, public sockets and missing placements. `.physics()` builds a Rapier world for a complete placement. The caller supplies the initial physical marble and observes its trajectory. The [optimizer](library/optimize.mjs) is a separate analysis. The builder never reroutes a wire.
 
-The [browser test](test-generic-browser.mjs) gives the inspector an unfamiliar three-state wheel and a nested assembly. The [physical test](test-physical-plan.mjs) wraps every part of a closed loop in three nested components and checks that the same nine parts still complete a lap.
+The [browser test](test-generic-browser.mjs) gives the inspector an unfamiliar three-state wheel and a nested assembly. It also exercises the controls with three new inlets and three new type names. The [physical test](test-physical-plan.mjs) wraps every part of a closed loop in three nested components and checks that the same nine parts still complete a lap.
 
 ## How to read a run
 
-Choose the initial bits before admitting a marble. Reset or a change of input starts a new experiment. A further drop retains the live store and the returning helpers. On the programmed boards, a new request after HALT runs the body on the retained variables. For example, consumed loop fuel stays zero. Each view has its own execution boundary. Switching to the physics experiment never copies a semantic answer into a hinge.
+Choose the initial state above the model. Editing it starts a new experiment. Below the model, **Inlet** and **Type** apply to the next request. Changing the inlet between requests preserves the live store and returning helpers. Choose **Run** to start, **Pause** to stop the clock and **Resume** to continue. **Reset** starts over.
+
+[One control bar](controls.mjs) renders the actions and choices offered by each session. A single choice stays implicit. Inlet IDs and type names come from the component. The backend determines which requests are legal now. A change in readiness can narrow the choices without submitting a request. A running session locks its inputs. In the UMC view, **Run**, **Step** and **Finish** share one admission path, including when a crossing is only partly displayed.
+
+On the programmed boards, a new request after HALT runs the body on the retained variables. For example, consumed loop fuel stays zero. Each view has its own execution boundary. Switching to the physics experiment never copies a semantic answer into a hinge.
 
 **B** is the normal marble. **C** is the control marble. When a name could be ambiguous, the trace identifies the device and the marble separately. The visible rocker pose is the complement of the stored next-arm bit. Read the register at a completed exit or lap. A ripple through two rockers can temporarily show a third word.
 
@@ -47,7 +51,7 @@ Both VTech views open with the kit exterior. The [M-08](m08/README.md), [return]
 
 On Magnetic sorter, inspect the amber **M-56** rail separately from the silver **T-17** bend and the blue **B-01** receiver. After dropping both marbles in physics, **Paths** compares their sampled positions. Changing the camera projects the same samples again. Reset clears the samples. The [clearance tests](../m56/README.md) check modeled flights against the display buckles.
 
-On Shared bit, choose the [58-wheel reference](shared-physics/PROTOCOL.md) or the [19-wheel prototype](compact-room/protocol.md). Changing installation starts a new experiment. Select **Place B** once, then **Blind** twice followed by **Branch** twice. **Bit**, **Barrel**, **Merges** and the four return views isolate parts of the same installation. **Core** shows all 29 central parts. **All tracks** restores the full view. Tap a marble label to follow it. In physics the camera uses proximity, while **Observed contacts** reports actual plane crossings. In semantics the label identifies the last contacted leaf. **Max** advances the solver as fast as the worker allows.
+On Shared bit, choose the [58-wheel reference](shared-physics/PROTOCOL.md) or the [19-wheel prototype](compact-room/protocol.md). Changing installation starts a new experiment. Choose **Prepare** to load the resident B once. Select **L · Blind** and choose **Run** twice, waiting for the return each time. Repeat with **S · Branch**. **Bit**, **Barrel**, **Merges** and the four return views isolate parts of the same installation. **Core** shows all 29 central parts. **All tracks** restores the full view. Tap a marble label to follow it. In physics the camera uses proximity, while **Observed contacts** reports actual plane crossings. In semantics the label identifies the last contacted leaf. **Max** advances the solver as fast as the worker allows.
 
 To reproduce a failure, select 19 wheels, start at 0 and try **Branch** followed by **Blind**. C crosses its exit but the returning B escapes. The observer rejects the operation. Compare the [passive receiver tests](shared-physics/stability/PROTOCOL.md).
 

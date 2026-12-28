@@ -1,9 +1,9 @@
+import {playback} from './controls.mjs';
+import {inputModel} from './run-presentation.mjs';
 import {catalog, lessonFor} from './booklet.mjs';
 import {bindOptimizer} from './optimization.mjs';
 import {bindContract} from './component-page.mjs';
-import {references} from './references.mjs';
 import {renderInputEditor, editInput} from './input-editor.mjs';
-import {drawDirectDiagram} from './diagram.mjs';
 import {upperTraces, decodedState} from './reader-model.mjs';
 
 const $ = (id) => document.getElementById(id);
@@ -20,7 +20,6 @@ let lesson, mode, active, snapshot, stockView, show3d, traces, cursors, timer;
 function pauseTrace() {
   clearTimeout(timer);
   timer = null;
-  text('upper-play', 'Play');
 }
 function pause() {
   pauseTrace();
@@ -38,7 +37,8 @@ function chooseInput(index) {
 }
 function configure(entry, run) {
   document.querySelector('.input-panel').hidden = !run;
-  if (run) renderInputEditor($('input-editor'), run.lesson, run.input, chooseInput);
+  if (run)
+    renderInputEditor($('input-editor'), inputModel(run.lesson), run.lesson, run.input, chooseInput);
   const host = $('lesson-option');
   host.replaceChildren();
   const spec = entry.option;
@@ -75,7 +75,7 @@ function openPage(id, run = null) {
   const entry = catalog.get(id);
   if (!run) history.replaceState(null, '', '?' + entry.query + '=' + encodeURIComponent(id));
   const same = lesson?.id === id;
-  lesson = lessonFor(entry, run, configure(entry, run));
+  lesson = lessonFor(entry, run, configure(entry, run), run && controller.component);
   const {component, inspection, title, kicker, idea, prompt, failure, available} = lesson;
   const i = sequence.indexOf(id);
   $('prev-lesson').disabled = i === 0;
@@ -88,8 +88,14 @@ function openPage(id, run = null) {
   text('full-explanation', idea);
   text('chapter-predict', prompt);
   text('chapter-failure', failure);
-  references(id, run);
-  bindOptimizer(component, id);
+  $('references').replaceChildren(
+    ...lesson.references.map(({label, href, chapter}) => {
+      const link = document.createElement('a');
+      if (chapter) link.id = 'chapter';
+      return Object.assign(link, {textContent: label, href, target: '_blank', rel: 'noopener'});
+    }),
+  );
+  bindOptimizer(lesson.optimization);
   bindContract(component, {...inspection, navigate});
   show3d = false;
   snapshot = run ? {run, bits: run.n.initial, cursor: run.n.entry, cross: null} : null;
@@ -169,14 +175,10 @@ function showCircuit() {
   const inside = mode === 'native' && active.microscope;
   $('native-view').hidden = !inside;
   chooseLens(false);
-  $('cross').textContent = active.cross ?? (inside ? 'Cross' : 'Step');
-  $('cross').title = 'Advance by one UMC crossing';
-  $('step').title = 'Advance by one native contact';
-  $('step').hidden = !inside;
   $('schedule').closest('label').hidden = !inside;
   $('source').closest('details').hidden = !traces.source;
   $('asm').closest('details').hidden = !traces.isa;
-  controller.refresh();
+  controller.refresh(inside);
 }
 function chooseLens(inside) {
   $('room-section').hidden = !inside;
@@ -198,20 +200,20 @@ function clearStockView() {
 }
 function syncDiagram() {
   if (!snapshot || active?.host !== 'lower-window') return;
-  const {run, bits, cursor, cross} = snapshot;
+  const {bits, cursor, cross} = snapshot;
   const stock = !!active.stock;
   if (stock) {
     $('stock-view').hidden = false;
     stockView ??= active.stock($('stock-view'));
     stockView.update(bits, cursor, cross);
   } else clearStockView();
-  const diagram = mode === 'umc' && active.small && !show3d;
+  const diagram = mode === 'umc' && active.diagram && !show3d;
   $('direct-diagram').hidden = !diagram;
-  $('show-schematic').hidden = mode !== 'umc' || !active.small || !active.microscope;
+  $('show-schematic').hidden = mode !== 'umc' || !active.diagram || !active.microscope;
   $('graph-controls').hidden = diagram || stock;
   $('show-schematic').setAttribute('aria-pressed', String(show3d));
   text('show-schematic', show3d ? '2D wiring' : '3D wiring');
-  if (diagram) drawDirectDiagram($('direct-diagram'), run, bits, cursor, cross);
+  if (diagram) active.diagram($('direct-diagram'), bits, cursor, cross);
 }
 $('direct-diagram').addEventListener('edit-diagram-input', (e) => {
   const {input, lesson: chapter} = lesson.run;
@@ -268,9 +270,14 @@ function renderUpper() {
       (rows.length - 1) +
       ' executed events',
   );
-  if (cursor === rows.length - 1) pauseTrace();
-  $('upper-play').disabled = $('upper-step').disabled = cursor === rows.length - 1;
-  $('upper-run').disabled = cursor === rows.length - 1;
+  const complete = cursor === rows.length - 1;
+  if (complete) pauseTrace();
+  timeline.update({
+    phase: complete ? 'complete' : timer ? 'running' : cursor ? 'paused' : 'ready',
+    canRun: !complete,
+    canStep: !complete,
+    extra: {finish: {disabled: complete}},
+  });
   $('upper-log').replaceChildren(
     ...rows.slice(0, cursor + 1).map((e, i) => {
       const li = document.createElement('li');
@@ -288,31 +295,52 @@ function renderUpper() {
 for (const button of $('layer-switch').querySelectorAll('button'))
   button.onclick = () => setLayer(button.dataset.layer);
 function playTrace() {
-  $('upper-play').textContent = 'Pause';
+  timeline.update({phase: 'running'});
   timer = setTimeout(
     () => {
       cursors[mode]++;
       renderUpper();
       if (timer) playTrace();
     },
-    1000 / Number($('upper-speed').value),
+    1000 / Number(timeline.speed),
   );
 }
-$('upper-play').onclick = () => (timer ? pauseTrace() : playTrace());
-$('upper-step').onclick = () => {
-  pauseTrace();
-  cursors[mode]++;
-  renderUpper();
-};
-$('upper-reset').onclick = () => {
-  pauseTrace();
-  cursors[mode] = 0;
-  renderUpper();
-};
-$('upper-run').onclick = () => {
-  cursors[mode] = (mode === 'source' ? traces.source : traces.isa).length - 1;
-  renderUpper();
-};
+const timeline = playback($('upper-controls'), {
+  ids: {
+    run: 'upper-play',
+    step: 'upper-step',
+    reset: 'upper-reset',
+    finish: 'upper-run',
+    speed: 'upper-speed',
+  },
+  run: playTrace,
+  resume: playTrace,
+  pause() {
+    pauseTrace();
+    renderUpper();
+  },
+  step() {
+    pauseTrace();
+    cursors[mode]++;
+    renderUpper();
+  },
+  reset() {
+    pauseTrace();
+    cursors[mode] = 0;
+    renderUpper();
+  },
+  speed: {values: [1, 2, 5], value: 1},
+  extra: [
+    {
+      id: 'finish',
+      label: 'Finish',
+      invoke() {
+        cursors[mode] = traces[mode].length - 1;
+        renderUpper();
+      },
+    },
+  ],
+});
 $('prev-lesson').onclick = () => navigate(sequence[sequence.indexOf(lesson.id) - 1]);
 $('next-lesson').onclick = () => navigate(sequence[sequence.indexOf(lesson.id) + 1]);
 const groups = new Map();

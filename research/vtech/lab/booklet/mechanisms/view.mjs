@@ -1,5 +1,7 @@
 import {stageWithTools, observations} from '../player.mjs';
-import {assemblies, createSemantics} from './assembly.mjs';
+import {playback, portFields} from '../controls.mjs';
+import {admittedTypes, assemblies, createSemantics} from './assembly.mjs';
+import {notes, reading} from './observations.mjs';
 import {createPhysical} from './physical.mjs';
 import {createScene} from './scene.mjs';
 import './style.css';
@@ -8,25 +10,6 @@ const el = (tag, text = '', cls = '') =>
   Object.assign(document.createElement(tag), {textContent: text, className: cls});
 const button = (name, onclick) => Object.assign(el('button', name), {onclick});
 const press = (b, value) => b.setAttribute('aria-pressed', String(value));
-const details = {
-  merge: {
-    scope:
-      'Two proposed T-08 approaches feed the M-03 bowl. A downward crossing ends this test. The downstream T-10 spiral still jams in broader tests.',
-    proof: 'The room model treats a merge as a wire joining a common destination.',
-  },
-  barrel: {
-    scope:
-      'A hinged M-18 tray releases the marbles onto a candidate T-08 receiver. First retention is checked at 1.5 s and rearm 3 s after the second drop. Wider tests found escapes and failed releases.',
-    proof:
-      'The room model releases two different marbles together. The tray may discharge them at different times.',
-  },
-  magnetic: {
-    scope:
-      'The amber rail follows the VTech illustrations. The T-17 bend and extended blue receiver are estimates. The isolated test starts the ball just beneath the rail. Shared bit tests the approach from the barrel.',
-    proof: 'The room model assumes separation by material. It does not establish magnetic capture.',
-  },
-};
-
 function references(board, info) {
   const box = el('details', '', 'evidence');
   box.append(el('summary', 'Wiring and evidence'), el('p', info.scope), el('p', info.proof));
@@ -36,20 +19,11 @@ function references(board, info) {
     ...Object.entries(board.exits).map(([from, p]) => [from, board.id + '.' + p]),
   ];
   box.append(el('pre', wires.map((pair) => pair.join(' → ')).join('\n')));
-  box.append(
-    el(
-      'p',
-      'The shells follow the inventory illustrations. Choose Colliders to see contact surfaces or Cubes to see their lattice cells. Tap the same button again to restore the shells.',
-    ),
-  );
+  box.append(el('p', info.appearance));
   const links = el('div', '', 'bar');
   for (const [title, path] of [
     ['Trials', 'vtech/lab/booklet/mechanisms/receipt.jsonl'],
-    [
-      'Limits',
-      'vtech/lab/booklet/' +
-        (board.id === 'X' ? 'barrel-sorter-lateral-envelope.md' : 'receipts/README.md'),
-    ],
+    ['Limits', 'vtech/lab/booklet/' + info.limits],
   ]) {
     links.append(
       Object.assign(el('a', title + ' ↗'), {
@@ -64,8 +38,8 @@ function references(board, info) {
   return box;
 }
 
-export function createMechanismView(name, host) {
-  const info = details[name],
+export function createMechanismView(name, host, component) {
+  const info = notes(name),
     board = assemblies[name];
   const semantic = el('div'),
     panel = el('div'),
@@ -75,16 +49,13 @@ export function createMechanismView(name, host) {
   physical.id = 'mechanism-physical-view';
   panel.append(physical);
   host.replaceChildren(semantic, panel);
-  const stage = el('div', '', 'bit-stage mechanism-stage');
-  const body = el('div', '', 'mechanism-session'),
-    actions = el('div', '', 'bar playback'),
+  const stage = el('div', '', 'simulation-stage mechanism-stage');
+  const body = el('div', '', 'simulation-session'),
+    actions = el('div'),
     modes = el('div', '', 'bar');
-  const status = el('output'),
+  const status = el('output', '', 'simulation-status'),
     caption = el('p', '', 'caption'),
     legend = el('div', '', 'bar');
-  const pick = el('select');
-  pick.setAttribute('aria-label', 'Marble');
-  pick.append(new Option('B · normal', 'B'), new Option('C · control', 'C'));
   let disposed = false,
     epoch = 0,
     frame = 0,
@@ -103,7 +74,7 @@ export function createMechanismView(name, host) {
     press(b, false);
     return b;
   }
-  const follow = toggle('Follow marble', (on) => scene.follow(on));
+  const follow = toggle('Follow', (on) => scene.follow(on));
   const trails = toggle('Paths', () => update());
   press(trails, true);
   const blocks = toggle('Cubes', (on) => appearance(on ? 'cubes' : 'parts'));
@@ -127,11 +98,8 @@ export function createMechanismView(name, host) {
     blocks,
     follow,
     button('Fit', () => scene.fit()),
+    trails,
   );
-  if (name === 'magnetic') {
-    modes.classList.add('sorter-tools');
-    modes.append(trails);
-  }
   function focus(leaf) {
     press(follow, false);
     scene.follow(false);
@@ -142,30 +110,29 @@ export function createMechanismView(name, host) {
     b.dataset.part = leaf.id;
     legend.append(b);
   }
-  const drops =
-    name === 'merge'
-      ? [
-          button('Drop left', () => launch(pick.value, 'left')),
-          button('Drop right', () => launch(pick.value, 'right')),
-        ]
-      : [button('Drop B', () => launch('B')), button('Drop C', () => launch('C'))];
-  if (name === 'merge') actions.append(pick);
-  const play = button('Play', () => {
-    playing = !playing;
+  function setPlaying(value) {
+    playing = value;
     last = 0;
     update();
+  }
+  const bar = playback(actions, {
+    fields: portFields(component),
+    run: ({material, inlet}) => {
+      current().drop(material, inlet);
+      if (live) scene.paths?.sample(rig.snapshot().balls[0], true);
+      credit = 0;
+      setPlaying(true);
+    },
+    pause: () => setPlaying(false),
+    resume: () => setPlaying(true),
+    step: () => {
+      playing = false;
+      advance();
+      update();
+    },
+    reset: init,
+    speed: {values: [0.25, 0.5, 1, 2, 4], value: 1},
   });
-  const step = button('Step', () => {
-    playing = false;
-    advance();
-    update();
-  });
-  const speed = el('select');
-  speed.setAttribute('aria-label', 'Speed');
-  for (const n of [0.25, 0.5, 1, 2, 4]) speed.append(new Option(n + '×', n, n === 1, n === 1));
-  const reset = button('Reset', init);
-  for (const button of drops) button.className = 'primary';
-  actions.append(...drops, play, step, reset, speed);
   body.append(
     stageWithTools(stage, modes, legend),
     actions,
@@ -178,22 +145,7 @@ export function createMechanismView(name, host) {
     semantic.hidden = live;
     panel.hidden = !live;
     (live ? physical : semantic).replaceChildren(body);
-    caption.textContent =
-      name === 'magnetic'
-        ? live
-          ? 'Paths show the last measured flight of each marble. B is cyan, C is orange. Mounts are unmeasured.'
-          : 'The M-56 is the magnetic rail. B drops into the T-17 bend. C reaches the blue receiver.'
-        : 'B · normal, cyan. C · metal control, orange. ' +
-          (live ? 'One step advances 1/960 s.' : 'One step marks one component.') +
-          ' The gaps are free falls. Mounts and clearances are unmeasured.';
-    update();
-  }
-  function launch(material, inlet) {
-    current().drop(material, inlet);
-    if (live && scene.paths) scene.paths.sample(rig.snapshot().balls[0], true);
-    playing = true;
-    credit = 0;
-    last = 0;
+    caption.textContent = live ? info.physical : info.semantic;
     update();
   }
   // Sample every fourth 960 Hz step, even when a frame spans the
@@ -209,33 +161,17 @@ export function createMechanismView(name, host) {
     const state = current(),
       host = live ? physical : semantic;
     if (!state || !scene) return;
-    const {status: result, tick, history, waiting} = state;
-    const row = history.at(-1),
-      busy = result === 'running';
+    const busy = state.status === 'running';
     if (!busy) playing = false;
-    const count = history.reduce((n, r) => n + Number(r.status === 'pass'), 0);
-    Object.assign(host.dataset, {result, tick, drops: count, pairs: name === 'barrel' ? count : 0});
-    const action = playing ? 'Pause' : 'Play';
-    if (play.textContent !== action) play.textContent = action;
-    play.disabled = step.disabled = !busy;
-    for (const [i, b] of drops.entries()) b.disabled = busy || result === 'fail' || waiting === 'BC'[i];
-    pick.disabled = busy;
-    const description = {
-      ready: name === 'merge' ? 'Choose either inlet' : 'Ready for B or C',
-      waiting: waiting + ' held · drop ' + (waiting === 'B' ? 'C' : 'B'),
-      running: live ? 'In motion' : state.active,
-      fail: 'Failed · ' + (row?.port ?? row?.cause ?? 'exit or readiness missing'),
-      pass:
-        (name === 'barrel' ? 'Both' : (row?.material ?? row?.balls?.join(''))) +
-        ' → ' +
-        (row?.port ?? row?.exit) +
-        ' · ' +
-        count +
-        ' complete',
-    }[result];
-    status.textContent =
-      description + '   ·   ' + (live ? (tick / 960).toFixed(3) + ' s' : tick + ' steps');
-    trails.hidden = !live;
+    const {dataset, text} = reading(state, live);
+    Object.assign(host.dataset, dataset);
+    status.textContent = text;
+    bar.update({
+      phase: busy ? (playing ? 'running' : 'paused') : state.status === 'fail' ? 'failed' : 'ready',
+      canStep: busy,
+      fields: {material: {allowed: admittedTypes(state.waiting)}},
+    });
+    trails.hidden = !live || !scene.paths;
     scene.paths?.show(live && trails.getAttribute('aria-pressed') === 'true');
     scene.update(
       live ? rig.snapshot() : {active: net.active, balls: net.balls.map((material) => ({material}))},
@@ -245,7 +181,7 @@ export function createMechanismView(name, host) {
     if (disposed) return;
     if (playing) {
       const state = current();
-      credit += ((last ? Math.min(t - last, 100) : 0) / 1000) * Number(speed.value) * (live ? 960 : 1.7);
+      credit += ((last ? Math.min(t - last, 100) : 0) / 1000) * Number(bar.speed) * (live ? 960 : 1.7);
       last = t;
       while (credit >= 1 && state.status === 'running') {
         advance();
@@ -263,7 +199,8 @@ export function createMechanismView(name, host) {
     rig?.dispose();
     rig = null;
     for (const host of [semantic, physical]) host.dataset.result = 'loading';
-    for (const b of body.querySelectorAll('button')) b.disabled = true;
+    bar.update({phase: 'loading'});
+    for (const b of [...modes.children, ...legend.children]) b.disabled = true;
     status.textContent = 'Loading components…';
     try {
       const candidate = await createPhysical(name);
@@ -274,13 +211,14 @@ export function createMechanismView(name, host) {
       rig = candidate;
       net = createSemantics(name);
       scene = createScene(stage, board, rig, focus);
-      for (const b of body.querySelectorAll('button')) b.disabled = false;
+      for (const b of [...modes.children, ...legend.children]) b.disabled = false;
       appearance('parts');
       project(false);
       update();
     } catch (err) {
       status.textContent = 'Unavailable · ' + err.message;
-      reset.disabled = false;
+      for (const host of [semantic, physical]) host.dataset.result = 'fail';
+      bar.update({phase: 'failed'});
     }
   }
   show(false);
@@ -288,10 +226,7 @@ export function createMechanismView(name, host) {
   frame = requestAnimationFrame(loop);
   return {
     show,
-    pause() {
-      playing = false;
-      update();
-    },
+    pause: () => setPlaying(false),
     dispose() {
       disposed = true;
       cancelAnimationFrame(frame);

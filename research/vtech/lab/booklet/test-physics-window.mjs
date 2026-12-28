@@ -49,6 +49,11 @@ try {
         if (live) await page.locator('[data-layer=physics]').click();
         const byName = (name) => host.getByRole('button', {name, exact: true});
         await result(page, sel, 'ready');
+        assert.deepEqual(await host.locator('.playback button').allTextContents(), [
+          'Run',
+          'Step',
+          'Reset',
+        ]);
         const canvas = host.locator('canvas');
         await canvas.waitFor();
         await verifyCanvas(canvas);
@@ -62,32 +67,47 @@ try {
         await host.locator('[data-part]').first().click();
         assert.equal(await host.locator('[data-part][aria-pressed=true]').count(), 1);
         await byName('Fit').click();
-        await byName('Follow marble').click();
+        await byName('Follow').click();
         await viewTools(host, false);
-        await host.getByRole('combobox', {name: 'Speed'}).selectOption('0.25');
-        const first = id === 'merge' ? 'Drop left' : 'Drop B',
-          second = id === 'merge' ? 'Drop right' : 'Drop C';
+        await host.getByRole('combobox', {name: 'Simulation speed'}).selectOption('0.25');
+        const material = host.locator('[data-field=material]');
+        const inlet = host.locator('[data-field=inlet]');
+        assert.equal(await inlet.isVisible(), id === 'merge');
+        if (id === 'merge') await inlet.selectOption('left');
+        await material.selectOption('B');
         // Trigger adjacent UI events in one browser task so a fast headless
         // clock cannot complete the short trajectory between driver calls.
-        assert(await byName(first).isVisible());
-        await byName(first).evaluate((b) => {
+        assert(await byName('Run').isVisible());
+        await byName('Run').evaluate((b) => {
           b.click();
-          const pause = [...b.parentElement.querySelectorAll('button')].find(
-            (b) => b.textContent === 'Pause',
-          );
+          const pause = b.closest('.playback').querySelector('[data-action=pause]');
           if (!pause || pause.disabled) throw Error('Pause unavailable');
           pause.click();
         });
+        assert(await material.isDisabled());
+        if (id === 'merge') assert(await inlet.isDisabled());
         const tick = Number(await host.getAttribute('data-tick'));
         await byName('Step').click();
         assert.equal(Number(await host.getAttribute('data-tick')), tick + 1);
-        await host.getByRole('combobox', {name: 'Speed'}).selectOption('4');
-        if ((await host.getAttribute('data-result')) === 'running') await byName('Play').click();
+        await host.getByRole('combobox', {name: 'Simulation speed'}).selectOption('4');
+        if ((await host.getAttribute('data-result')) === 'running') await byName('Resume').click();
         await result(page, sel, id === 'barrel' ? 'waiting' : 'pass');
-        for (const [i, label] of [second, second, first].entries()) {
-          if (id === 'merge')
-            await host.getByRole('combobox', {name: 'Marble'}).selectOption(i === 2 ? 'B' : 'C');
-          await byName(label).click();
+        if (id === 'barrel') {
+          const heldAt = await host.getAttribute('data-tick');
+          await page.locator(live ? '[data-layer=native]' : '[data-layer=physics]').click();
+          const other = page.locator(diagrams[Number(!live)]);
+          await other.locator('[data-field=material]').selectOption('B');
+          await page.locator(live ? '[data-layer=physics]' : '[data-layer=native]').click();
+          assert.equal(await host.getAttribute('data-result'), 'waiting');
+          assert.equal(await host.getAttribute('data-tick'), heldAt);
+        }
+        for (const [i, type] of ['C', 'C', 'B'].entries()) {
+          if (id === 'merge') await inlet.selectOption(i === 2 ? 'left' : 'right');
+          if (id === 'barrel' && i !== 1) {
+            assert.equal(await material.inputValue(), type);
+            assert.equal(await material.locator('option:not(:checked):disabled').count(), 1);
+          } else await material.selectOption(type);
+          await byName('Run').click();
           await result(page, sel, id === 'barrel' && i === 1 ? 'waiting' : 'pass');
         }
         assert.equal(await host.getAttribute('data-drops'), id === 'barrel' ? '2' : '4');

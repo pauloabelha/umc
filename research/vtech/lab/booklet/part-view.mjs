@@ -96,12 +96,12 @@ export function buildDisplay(exp, loop = false) {
     bodies.set(b.id, group);
   }
 
+  const enclosure = (group) => group.name.includes('/cheek') || group.name.endsWith('/bowl');
   function show(mode, inside = false) {
     let count = 0;
     for (const group of bodies.values()) {
       const [part] = group.children;
-      const enclosed = group.name.includes('/cheek') || group.name.endsWith('/bowl');
-      group.visible = !(inside && enclosed);
+      group.visible = !(inside && enclosure(group));
       if (mode === 'cubes' && group.children.length === 2) {
         const unit = byId.get(group.userData.owner).kind === 'Support cube';
         const pitch = unit ? 0.06 : loop ? 0.009 : 0.005,
@@ -123,14 +123,14 @@ export function buildDisplay(exp, loop = false) {
     return count;
   }
   show('parts');
-  return {world, bodies, byId, show};
+  return {world, bodies, byId, show, canOpen: world.children.some(enclosure)};
 }
 
-export function partView(host, exp, {loop = false} = {}) {
+export function partView(host, exp, {loop = false, color = 0x029bb4} = {}) {
   const stage = document.createElement('div'),
     bar = document.createElement('div'),
     info = document.createElement('span');
-  stage.className = 'bit-stage m08-stage';
+  stage.className = 'simulation-stage';
   bar.className = 'viewbar part-bar';
   info.className = 'caption';
   const frame = stageWithTools(stage, bar);
@@ -149,7 +149,7 @@ export function partView(host, exp, {loop = false} = {}) {
     camera = new T.OrthographicCamera(-1, 1, 1, -1, 0.001, 20);
   scene.background = new T.Color(0xf6f5ee);
   const key = lightStudio(scene, renderer);
-  const {world, bodies, byId, show} = buildDisplay(exp, loop);
+  const {world, bodies, byId, show, canOpen} = buildDisplay(exp, loop);
   scene.add(world);
   const box = new T.Box3().setFromObject(world, true);
   box.expandByPoint(vec(exp.entry).add(new T.Vector3(0, 0.014, 0)));
@@ -158,7 +158,7 @@ export function partView(host, exp, {loop = false} = {}) {
   lightBounds(scene, renderer, key, center, radius);
   const ball = new T.Mesh(
     new T.SphereGeometry(exp.radius ?? 0.0108, 32, 20),
-    plastic(exp.material === 'C' ? 0xde5728 : 0x029bb4, {roughness: 0.18, clearcoat: 0.65}),
+    plastic(color, {roughness: 0.18, clearcoat: 0.65}),
   );
   ball.castShadow = true;
   const halo = new T.Mesh(
@@ -288,7 +288,7 @@ export function partView(host, exp, {loop = false} = {}) {
     inside = !inside;
     display('parts');
   });
-  insideButton.hidden = !exp.parts.some((p) => p.kind === 'M-08 Bit');
+  insideButton.hidden = !canOpen;
   const colliders = button('Colliders', () => display(mode === 'colliders' ? 'parts' : 'colliders'));
   const lattice = button('Cubes', () => display(mode === 'cubes' ? 'parts' : 'cubes'));
   function display(next) {
@@ -304,7 +304,7 @@ export function partView(host, exp, {loop = false} = {}) {
   display('parts');
   // Canvas fallback does not implement instancing.
   if (renderer.isSoftware) lattice.hidden = true;
-  const followButton = button('Follow marble', () => setFollow(!follow));
+  const followButton = button('Follow', () => setFollow(!follow));
   button('Fit', () => {
     setFollow(false);
     fit();

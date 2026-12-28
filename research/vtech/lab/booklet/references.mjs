@@ -12,17 +12,8 @@ const wires = {
   shared: 'library/powered.mjs',
 };
 export function references(id, run) {
-  const nav = document.getElementById('references');
-  nav.replaceChildren();
-  function add(label, href) {
-    const a = document.createElement('a');
-    a.textContent = label;
-    a.href = href;
-    a.target = '_blank';
-    a.rel = 'noopener';
-    if (label.startsWith('PDF')) a.id = 'chapter';
-    nav.append(a);
-  }
+  const links = [];
+  const add = (label, href) => links.push({label, href, chapter: label.startsWith('PDF')});
   const [page] = chapters[id] ?? [],
     kind = run?.lesson.direct;
   if (id === 'direct-shared') add('Shorter returns', git + lab + 'booklet/compact-room/protocol.md');
@@ -41,7 +32,7 @@ export function references(id, run) {
     add('Source', git + lab + 'booklet/loop/simple.mjs');
     add('Wiring', git + 'src/simulator/catalog.js');
     add('Evidence', git + lab + 'booklet/loop/simple.jsonl');
-    return;
+    return links;
   }
   if (page)
     add(
@@ -92,4 +83,5 @@ export function references(id, run) {
     'direct-shared': 'shared-physics/PROTOCOL.md',
   };
   add('Evidence', git + lab + 'booklet/' + (evidence[id] ?? 'README.md'));
+  return links;
 }

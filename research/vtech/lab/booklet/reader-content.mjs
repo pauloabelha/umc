@@ -60,7 +60,7 @@ export const content = {
     '10 · Shared memory',
     'Shared bit',
     'Branch and Blind flip the same bit D. At the merge above D, the material of the marble identifies the request. On Branch, the control marble C flips D and leaves by 0 or 1. On Blind, C meets the normal marble B in the barrel. B flips D while C circles back. A sorter returns B for a second meeting. The levers now send C to the fixed exit and B back to the tray.',
-    'In VTech, place B once. Which marble reaches D on Blind?',
+    'The helper starts in the barrel. Which marble reaches D on Blind?',
     'If B misses the tray, the next Blind request has no helper, even if C reached its exit.',
   ],
   'direct-bidirectional': [
@@ -174,7 +174,7 @@ export const mechanismText = {
     '08 · Timing',
     'Barrel',
     'The M-18 tray holds the first marble until the second tips it. The combined weight of a normal marble B and a control marble C releases both. Wait for the tray to swing back before sending the next pair.',
-    'Drop B, then C. Which marble waits if you reverse the order?',
+    'Try B, then C. Which marble waits if you reverse the order?',
     'The proof covers one B and one C. Two marbles of the same type may behave differently.',
   ],
   magnetic: [

@@ -1,0 +1,10 @@
+.room-live button[data-ball='B'] {
+  color: #006677;
+}
+.room-live button[data-ball='C'] {
+  color: #a33b19;
+}
+.cf-marble[data-material='C'] {
+  color: #542207;
+  background: #ff9358;
+}

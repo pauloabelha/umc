@@ -1,3 +1,4 @@
+import {typeLabels} from './materials.mjs';
 import {leaf, compose} from '../../../../../src/assembly.js';
 import {instance} from '../mechanisms/assembly.mjs';
 import {deviceOutlet} from '../mechanisms/contracts.mjs';
@@ -73,6 +74,7 @@ export function device(name, id, held = [], resident = false) {
     outputs = Object.values(exits);
   return compose({
     id: board.id,
+    typeLabels,
     kind,
     inputs,
     outputs,

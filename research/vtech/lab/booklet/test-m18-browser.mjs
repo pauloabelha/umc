@@ -18,13 +18,19 @@ try {
   await p.waitForFunction(
     () => document.querySelector('#mechanism-physical-view').dataset.result === 'ready',
   );
+  const material = scope.locator('[data-field=material]');
+  const run = scope.getByRole('button', {name: 'Run', exact: true});
   for (let pair = 1; pair <= 2; pair++) {
-    await scope.getByRole('button', {name: pair === 1 ? 'Drop B' : 'Drop C'}).click();
+    await material.selectOption(pair === 1 ? 'B' : 'C');
+    await run.click();
     await p.waitForFunction(
       () => document.querySelector('#mechanism-physical-view').dataset.result === 'waiting',
+      null,
       {timeout: 20000},
     );
-    await scope.getByRole('button', {name: pair === 1 ? 'Drop C' : 'Drop B'}).click();
+    assert.equal(await material.inputValue(), pair === 1 ? 'C' : 'B');
+    assert.equal(await material.locator('option:not(:checked):disabled').count(), 1);
+    await run.click();
     await p.waitForFunction(
       () => ['pass', 'fail'].includes(document.querySelector('#mechanism-physical-view').dataset.result),
       null,

@@ -62,12 +62,19 @@ try {
       await button('All tracks').click();
       await viewTools(box, false);
       await box.getByLabel('Simulation speed').selectOption(layer === 'native' ? '64' : 'max');
-      await button('Place B').click();
+      const inlet = box.locator('[data-field="inlet"]');
+      const ports = await inlet.locator('option').evaluateAll((options) => options.map((o) => o.value));
+      assert.deepEqual(ports, ['S', 'L']);
+      assert(await inlet.isDisabled());
+      assert.equal(await box.locator('[data-field="material"]').count(), 0);
+      await button('Prepare').click();
       await p.waitForFunction(
         (sel) => document.querySelector(sel).dataset.result === 'waiting',
         selector,
         {timeout: 60000},
       );
+      assert(await inlet.isEnabled());
+      assert.equal(await button('Prepare').count(), 0);
       const tick = await box.getAttribute('data-time');
       await box.locator('[data-ball=B]').click();
       assert.equal(await canvas.getAttribute('data-section'), 'pair');
@@ -83,7 +90,10 @@ try {
           : ['Branch', 'Branch']
       ).entries()) {
         console.log(width, layer, index, op);
-        await button(op).click();
+        const port = op === 'Branch' ? 'S' : 'L';
+        await inlet.selectOption(port);
+        assert.equal(await box.getAttribute('data-drops'), String(index));
+        await button('Run').click();
         await p.waitForFunction(
           ([sel, n]) => {
             const d = document.querySelector(sel).dataset;
@@ -93,6 +103,8 @@ try {
           {timeout: 240000},
         );
         assert.equal(await box.getAttribute('data-result'), 'pass');
+        assert.equal(await inlet.inputValue(), port);
+        assert(await inlet.isEnabled());
         assert.equal(await box.getAttribute('data-crossing'), op === 'Branch' ? 'C' : 'B');
         const expected = initial ^ (index + 1) % 2;
         assert.equal(Number(await box.getAttribute('data-word')), expected);
@@ -102,18 +114,21 @@ try {
         // Negative control. On D=0 S,L, the control crossed its terminal,
         // yet the resident escaped. The reader must withhold success.
         await button('Reset').click();
-        await button('Place B').click({timeout: 60000});
-        await button('Branch').click({timeout: 60000});
-        await button('Blind').click({timeout: 60000});
+        await button('Prepare').click({timeout: 60000});
+        for (const port of ['S', 'L']) {
+          await inlet.selectOption(port, {timeout: 60000});
+          await button('Run').click({timeout: 60000});
+        }
         await p.waitForFunction(
           (sel) => document.querySelector(sel).dataset.result === 'fail',
           selector,
           {timeout: 180000},
         );
-        assert.match(await box.locator('.m08-state').innerText(), /C exited but B escaped/);
+        assert.match(await box.locator('.simulation-status').innerText(), /C exited but B escaped/);
         assert.equal(await box.getAttribute('data-out'), '');
         assert.equal(await box.getAttribute('data-drops'), '1');
-        assert((await button('Branch').isDisabled()) && (await button('Blind').isDisabled()));
+        assert(await button('Run').isDisabled());
+        assert(await inlet.isDisabled());
       }
       await p.screenshot({path: '/tmp/shared-' + layer + '-' + width + '.png'});
     }

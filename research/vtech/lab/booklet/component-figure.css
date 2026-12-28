@@ -118,10 +118,6 @@
   font-size: 12px;
   font-weight: 750;
 }
-.cf-marble[data-material='C'] {
-  color: #542207;
-  background: #ff9358;
-}
 .cf-word {
   font-size: 14px;
 }
@@ -183,16 +179,6 @@
 }
 #component-function tr[tabindex]:focus-visible {
   outline-offset: -2px;
-}
-.component-run .bar {
-  justify-content: center;
-}
-.component-run button[data-action='run'] {
-  background: var(--green);
-  color: white;
-}
-#component-function .component-run .bar {
-  margin: 10px auto;
 }
 .component-run output {
   margin: 8px auto 18px;

@@ -31,10 +31,14 @@ export const assemblies = {
 };
 
 export const materials = {B:'ordinary',C:'metal'};
+// Expose the same admission rule to callers before they submit a request.
+export function admittedTypes(waiting) {
+  return Object.keys(materials).filter(type => type !== waiting);
+}
 export function checkInput(board, material, inlet, waiting) {
   if (!Object.hasOwn(materials,material) || !Object.hasOwn(board.entries,inlet))
     throw Error('Illegal marble or inlet');
-  if (waiting === material) throw Error('Expected the other material');
+  if (!admittedTypes(waiting).includes(material)) throw Error('Expected the other material');
 }
 
 // Instantiate a fixture at a room site by renaming its sockets. The leaves

@@ -1,3 +1,4 @@
+import {typeLabels} from './materials.mjs';
 import {describeTransport} from './transport.mjs';
 export {initialState, step, startAt} from '../../../../../src/assembly.js';
 import {compose} from '../../../../../src/assembly.js';
@@ -26,6 +27,7 @@ function rockerBoard(run, id, exp) {
     transition,
     lessonId: id,
     source,
+    typeLabels,
     single: key === 'bit',
     entries: loop ? {drop: 'funnel.drop'} : {in: 'A.in'},
     state: ['loop', 'bit'].includes(key)
@@ -42,6 +44,7 @@ function rockerBoard(run, id, exp) {
       if (!instance.component) return {source};
       if (instance.component.name === 'M-08 Bit')
         return {
+          typeLabels,
           initial: run.net.poses[instance.id === 'A' ? 0 : 1],
           state: 'One retained pose, 0 or 1.',
           transition: '0 → 1 via right. 1 → 0 via left.',
@@ -109,6 +112,7 @@ function network(run, id) {
     lessonId: id,
     seedChildren,
     inputs: Object.keys(entries),
+    inletLabels: Object.fromEntries(Object.keys(entries).map((k) => [k, k.toUpperCase()])),
     outputs: Object.keys(exits),
     state: register
       ? 'Paired copies of each digit agree at a completed request.'

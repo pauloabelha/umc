@@ -43,7 +43,19 @@ try {
       const stage = scope.locator(':is(canvas, #direct-diagram svg, .upper-grid):visible');
       await stage.first().waitFor();
       assert.equal(await stage.count(), 1, id + ' has a single stage');
-      assert.equal(await scope.locator('.playback:visible,.bit-controls:visible').count(), 1, id);
+      const controls = scope.locator('.playback:visible');
+      assert.equal(await controls.count(), 1, id);
+      assert.equal(await controls.locator('.primary').count(), 1, id);
+      assert.equal(await controls.locator('button:not([data-action])').count(), 0, id);
+      assert.deepEqual(
+        await controls.locator('[data-action=step],[data-action=reset]').allTextContents(),
+        ['Step', 'Reset'],
+      );
+      assert.equal(await controls.getByLabel('Simulation speed').count(), 1, id);
+      assert.doesNotMatch(
+        (await controls.locator('button').allTextContents()).join(' '),
+        /\b(Drop|Place|Blind|Branch|INC|DECJZ|marble)\b/i,
+      );
       assert.equal(await scope.locator('[data-layer][aria-pressed=true]:visible').count(), 1, id);
       assert.equal(await scope.locator('.view-options:visible').count(), 0, id);
       assert.equal(await p.locator('#lesson-close details[open]').count(), 0, id);
@@ -74,7 +86,7 @@ try {
       if (id === 'direct-bit') {
         assert.match(await p.locator('#component-contract').innerText(), /4 × 3 × 3/);
         await p.getByText('Try a support stack').click();
-        await p.getByLabel('Raise Bit').selectOption('3');
+        await p.getByLabel('Elevation').selectOption('3');
         assert.equal(await p.locator('.support-plan i').count(), 6);
         await p.getByLabel('Support cube').selectOption('B-02');
         assert.equal(await p.locator('.support-plan i[title^="B-02"]').count(), 6);
@@ -99,14 +111,14 @@ try {
           await box.getByRole('button', {name: 'Step', exact: true}).click();
           assert.equal(await box.getAttribute('data-result'), 'paused');
           await box.getByRole('button', {name: 'Reset', exact: true}).click();
-          const start = () => box.getByRole('button', {name: 'Drop marble'}).click();
+          const start = () => box.getByRole('button', {name: 'Run', exact: true}).click();
           await box.getByLabel('Simulation speed').selectOption('32');
           await start();
           await box.locator('canvas').first().waitFor();
           await p.waitForFunction((el) => Number(el.dataset.laps) >= 2, await box.elementHandle());
           await box.getByRole('button', {name: 'Pause', exact: true}).click();
           assert.equal(await box.getAttribute('data-result'), 'paused');
-          await box.getByRole('button', {name: 'Cut return'}).click();
+          await box.getByRole('button', {name: 'Disconnect'}).click();
           await start();
           await p.waitForFunction((el) => el.dataset.result === 'fail', await box.elementHandle());
           assert.equal(await box.getAttribute('data-laps'), '0');
@@ -126,7 +138,7 @@ try {
               await p.locator('#upper-play').click();
               await p.waitForFunction(() => document.querySelectorAll('#upper-log li').length > 1);
               await p.locator('#upper-play').click();
-              assert.equal(await p.locator('#upper-play').innerText(), 'Play');
+              assert.equal(await p.locator('#upper-play').innerText(), 'Resume');
               await p.locator('#upper-reset').click();
               assert.equal(await p.locator('#upper-log li').count(), 1);
             }
@@ -175,10 +187,10 @@ try {
           await layer('umc');
           await finish();
           const calls = await p.evaluate(() => window.__booklet.run.net.calls);
-          const req = p.locator('#requests button').first();
+          const inlet = p.locator('#lower-controls [data-field=inlet]:visible');
+          if (await inlet.count()) await inlet.selectOption('inc');
           await p.selectOption('#speed', '240');
-          if (await req.count()) await req.click();
-          else await p.locator('#again').click();
+          await p.locator('#run').click();
           await p.waitForFunction(
             (prev) =>
               window.__booklet.run.net.calls > prev &&
