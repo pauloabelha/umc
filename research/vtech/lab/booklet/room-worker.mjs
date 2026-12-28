@@ -37,7 +37,6 @@ self.onmessage = async ({data: {input: bit, layout, semantic, ports, prepare, in
       parts,
       phase,
       allowed,
-      admitted: !!prepare || inlet !== undefined,
       tick,
       status,
       view: rig.snapshot(),

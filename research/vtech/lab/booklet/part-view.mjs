@@ -1,3 +1,4 @@
+import {cameraTools} from './camera-tools.mjs';
 import {stageWithTools} from './player.mjs';
 // Read-only, SI units. All display modes use the solver's body transforms.
 // The lattice samples triangle intersections, never the bounding volume.
@@ -193,6 +194,7 @@ export function partView(host, exp, {loop = false, color = 0x029bb4} = {}) {
         halo.scale.setScalar(
           Math.max(1, (10 * (camera.top - camera.bottom)) / stage.clientHeight / camera.zoom / 0.017),
         );
+        if (+canvas.dataset.zoom !== camera.zoom) canvas.dataset.zoom = camera.zoom;
         renderer.render(scene, camera);
       });
   }
@@ -280,6 +282,8 @@ export function partView(host, exp, {loop = false, color = 0x029bb4} = {}) {
     overhead.setAttribute('aria-pressed', String(top));
     orbit3d.setAttribute('aria-pressed', String(!top));
     setFollow(false);
+    info.textContent = '';
+    delete canvas.dataset.focus;
     fit();
   }
   const orbit3d = button('3D', () => projection(false)),
@@ -305,50 +309,44 @@ export function partView(host, exp, {loop = false, color = 0x029bb4} = {}) {
   // Canvas fallback does not implement instancing.
   if (renderer.isSoftware) lattice.hidden = true;
   const followButton = button('Follow', () => setFollow(!follow));
-  button('Fit', () => {
-    setFollow(false);
-    fit();
-    info.textContent = '';
-    delete canvas.dataset.focus;
+  canvas.dataset.owners = [...byId.keys()].join(' ');
+  cameraTools(orbit, {
+    draw,
+    fit: () => projection(top),
+    manual() {
+      framed = false;
+      setFollow(false);
+    },
+    pick(e) {
+      const r = canvas.getBoundingClientRect(),
+        ray = new T.Raycaster();
+      ray.setFromCamera(
+        new T.Vector2(
+          (2 * (e.clientX - r.left)) / r.width - 1,
+          1 - (2 * (e.clientY - r.top)) / r.height,
+        ),
+        camera,
+      );
+      // Three's recursive raycast also visits hidden meshes. Restrict it
+      // to the current skin, including the meshes inside nested housings.
+      const visible = [];
+      world.traverseVisible((o) => {
+        if (o.isMesh) visible.push(o);
+      });
+      const [hit] = ray.intersectObjects(visible, false);
+      if (!hit) return;
+      let group = hit.object;
+      while (group.parent !== world) group = group.parent;
+      const owner = group.userData.owner,
+        part = byId.get(owner);
+      setFollow(false);
+      camera.zoom = Math.max(camera.zoom, loop ? 2.65 : 1.94);
+      camera.updateProjectionMatrix();
+      track(hit.point);
+      info.textContent = owner + ' · ' + part.kind + ' · ' + Object.keys(part.ports).join(' / ');
+      canvas.dataset.focus = owner;
+    },
   });
-  const owners = [...byId.keys()];
-  canvas.dataset.owners = owners.join(' ');
-  let start;
-  canvas.addEventListener('pointerdown', (e) => {
-    start = [e.clientX, e.clientY];
-  });
-  canvas.addEventListener('pointerup', (e) => {
-    if (!start || Math.hypot(e.clientX - start[0], e.clientY - start[1]) > 5) return;
-    const r = canvas.getBoundingClientRect(),
-      ray = new T.Raycaster();
-    ray.setFromCamera(
-      new T.Vector2((2 * (e.clientX - r.left)) / r.width - 1, 1 - (2 * (e.clientY - r.top)) / r.height),
-      camera,
-    );
-    // Three's recursive raycast also visits hidden meshes. Restrict it
-    // to the current skin, including the meshes inside nested housings.
-    const visible = [];
-    world.traverseVisible((o) => {
-      if (o.isMesh) visible.push(o);
-    });
-    const [hit] = ray.intersectObjects(visible, false);
-    if (!hit) return;
-    let group = hit.object;
-    while (group.parent !== world) group = group.parent;
-    const owner = group.userData.owner,
-      part = byId.get(owner);
-    setFollow(false);
-    camera.zoom = Math.max(camera.zoom, loop ? 2.65 : 1.94);
-    camera.updateProjectionMatrix();
-    track(hit.point);
-    info.textContent = owner + ' · ' + part.kind + ' · ' + Object.keys(part.ports).join(' / ');
-    canvas.dataset.focus = owner;
-  });
-  orbit.addEventListener('start', () => {
-    framed = false;
-    setFollow(false);
-  });
-  orbit.addEventListener('change', draw);
   const observer = new ResizeObserver(resize);
   observer.observe(stage);
   resize();

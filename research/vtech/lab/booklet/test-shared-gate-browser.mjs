@@ -60,6 +60,13 @@ try {
       assert.equal((await shown()).join(' '), parts);
       assert.equal(await canvas.getAttribute('data-framing'), 'all');
       await button('All tracks').click();
+      assert.equal(await canvas.getAttribute('data-section'), 'all');
+      await button('Bit').click();
+      await viewTools(box, false);
+      await button('Fit').click();
+      assert.equal((await shown()).join(' '), parts);
+      await viewTools(box);
+      assert.equal(await button('All tracks').getAttribute('aria-pressed'), 'true');
       await viewTools(box, false);
       await box.getByLabel('Simulation speed').selectOption(layer === 'native' ? '64' : 'max');
       const inlet = box.locator('[data-field="inlet"]');
@@ -76,11 +83,13 @@ try {
       assert(await inlet.isEnabled());
       assert.equal(await button('Prepare').count(), 0);
       const tick = await box.getAttribute('data-time');
+      assert.equal(await canvas.getAttribute('data-section'), 'all');
+      assert.equal(await canvas.getAttribute('data-zoom'), '1');
       await box.locator('[data-ball=B]').click();
-      assert.equal(await canvas.getAttribute('data-section'), 'pair');
-      await viewTools(box);
+      assert(+(await canvas.getAttribute('data-zoom')) > 1);
+      assert.equal((await shown()).join(' '), parts);
       await button('Fit').click();
-      await viewTools(box, false);
+      assert.equal(await canvas.getAttribute('data-zoom'), '1');
       assert.equal(await box.getAttribute('data-time'), tick);
       const initial = Number(await box.getAttribute('data-word'));
       for (const [index, op] of (layer === 'native'
@@ -103,6 +112,8 @@ try {
           {timeout: 240000},
         );
         assert.equal(await box.getAttribute('data-result'), 'pass');
+        assert.equal((await shown()).join(' '), parts);
+        assert.equal(await canvas.getAttribute('data-zoom'), '1');
         assert.equal(await inlet.inputValue(), port);
         assert(await inlet.isEnabled());
         assert.equal(await box.getAttribute('data-crossing'), op === 'Branch' ? 'C' : 'B');

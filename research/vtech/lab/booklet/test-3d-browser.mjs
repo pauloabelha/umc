@@ -98,6 +98,10 @@ try {
     assert.equal((await data()).displayed, 1);
     await cameraTool('#top');
     await view('room');
+    const room = await p.locator('#room3d').evaluate((c) => JSON.parse(c.dataset.camera));
+    assert.equal(room.zoom, 1);
+    assert(!room.following && !room.focused && !room.top);
+    assert.equal(await p.locator('#room-follow').getAttribute('aria-pressed'), 'false');
     await cameraTool('#room-top');
     await p.locator('#finish').click();
     await p.waitForFunction(() => window.__booklet.run.done && !window.__booklet.queued);
@@ -112,9 +116,52 @@ try {
     assert(end.status.startsWith('PASS'), JSON.stringify(end));
     assert.equal(end.value, '1');
     assert.equal(end.contacts, end.actual);
+    // Track actual painted text bounds. The four exits extend beyond the room grid.
+    const net = p.locator('#net');
+    await net.evaluate((canvas) => {
+      const ctx = canvas.getContext('2d');
+      const {fillRect, fillText} = ctx;
+      ctx.fillRect = function (x, y, w, h) {
+        if (w === canvas.width && h === canvas.height) canvas.exits = [];
+        fillRect.apply(this, arguments);
+      };
+      ctx.fillText = function (text, x, y) {
+        if (text.startsWith('exit ')) {
+          const m = this.measureText(text);
+          const inset = Math.min(x - m.actualBoundingBoxLeft, canvas.width - x - m.actualBoundingBoxRight,
+            y - m.actualBoundingBoxAscent, canvas.height - y - m.actualBoundingBoxDescent);
+          canvas.exits.push({text, inset});
+        }
+        fillText.apply(this, arguments);
+      };
+    });
+    const checkFrame = async (projection) => {
+      const {camera, mode} = await data();
+      assert.equal(mode, projection);
+      assert.equal(camera.zoom, 1);
+      assert.equal(camera.follow, false);
+      const exits = await net.evaluate((canvas) => canvas.exits);
+      assert.equal(exits.length, 4);
+      assert(exits.every(({inset}) => inset > 0), JSON.stringify(exits));
+    };
+    for (const id of ['direct-fixed-counter', 'direct-bidirectional']) {
+      await p.selectOption('#chapter-picker', id);
+      await p.locator('[data-layer=umc]').click();
+      await net.waitFor();
+      await checkFrame('3d');
+      await cameraTool('#zoom-in');
+      assert((await data()).camera.zoom > 1);
+      await cameraTool('#overview');
+      await checkFrame('3d');
+      await cameraTool('#top');
+      await checkFrame('top');
+      await cameraTool('#follow');
+      await cameraTool('#overview');
+      await checkFrame('top');
+    }
     assert.equal(errors.length, 0, errors.join(';'));
     assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
-    console.log(width, 'PASS orbit, top, follow, contact, voxel identity, room zoom, NOT', d.n, d.edges);
+    console.log(width, 'PASS orbit, top, follow, contact, voxel identity, room zoom, four-exit framing, NOT', d.n, d.edges);
     await p.close();
   }
 } finally {

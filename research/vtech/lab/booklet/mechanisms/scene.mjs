@@ -1,3 +1,4 @@
+import {cameraTools} from '../camera-tools.mjs';
 import {observedPaths} from './observed-paths.mjs';
 import {roomSections} from '../room-sections.mjs';
 import * as T from 'three';
@@ -115,7 +116,6 @@ export function createScene(stage, board, rig, onFocus) {
   scene.background = new T.Color('#f5f4ee');
   const key = lightStudio(scene, renderer);
   const orbit = new OrbitControls(camera, canvas);
-  orbit.enablePan = false;
   orbit.minZoom = 0.6;
   orbit.maxZoom = rig.returnExp ? 32 : 6;
   const model = new T.Group();
@@ -174,7 +174,7 @@ export function createScene(stage, board, rig, onFocus) {
   const tracks = rig.returnExp && buildDisplay(rig.returnExp, true);
   const returns = new Map();
   const scope = tracks ? roomSections(board, rig.routes) : null;
-  let section = scope?.entry ?? 'all';
+  let section = 'all';
   if (tracks) {
     tracks.world.scale.setScalar(1 / 0.04);
     model.add(tracks.world);
@@ -254,6 +254,7 @@ export function createScene(stage, board, rig, onFocus) {
       for (const ball of balls)
         ball.mesh.visible = ball.present && (!ball.where || visible(ball.where.id));
     if (renderer.isSoftware) renderer.lastRender = 0;
+    if (+canvas.dataset.zoom !== camera.zoom) canvas.dataset.zoom = camera.zoom;
     renderer.render(scene, camera);
     paths?.project(camera, width, height);
     for (const {mesh, halo} of balls) {
@@ -269,7 +270,6 @@ export function createScene(stage, board, rig, onFocus) {
       });
     }
   }
-  orbit.addEventListener('change', draw);
   const bounds = new T.Box3().setFromObject(model),
     home = bounds.getCenter(vec());
   const diameter = bounds.getSize(vec()).length();
@@ -280,6 +280,8 @@ export function createScene(stage, board, rig, onFocus) {
     if (tracks) {
       if (flat)
         return section === 'all' || scope.byName.get(section)?.material ? vec(1, 0, 0) : vec(0, 0, 1);
+      // On a narrow stage separate the return runs along the diagonal.
+      if (section === 'all') return vec(5, 6, -Math.min(9, (10 * height) / width));
       if (section === 'core') return vec(8, 3, 12);
       return vec(...(scope.byName.get(section)?.direction ?? [8, 10, 5]));
     }
@@ -359,28 +361,35 @@ export function createScene(stage, board, rig, onFocus) {
       camera.updateProjectionMatrix();
       draw();
     } else fit();
-    onFocus(leaf);
+    onFocus(leaf, section);
   }
-  let down;
-  canvas.addEventListener('pointerdown', (e) => {
-    down = [e.clientX, e.clientY];
-  });
-  canvas.addEventListener('pointerup', (e) => {
-    if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 5) return;
-    const r = canvas.getBoundingClientRect(),
-      ray = new T.Raycaster();
-    ray.setFromCamera(
-      {x: (2 * (e.clientX - r.left)) / r.width - 1, y: 1 - (2 * (e.clientY - r.top)) / r.height},
-      camera,
-    );
-    const visible = [];
-    model.traverseVisible((mesh) => {
-      if (mesh.isMesh) visible.push(mesh);
-    });
-    let object = ray.intersectObjects(visible, false)[0]?.object;
-    while (object && object.parent !== model && object.parent !== tracks?.world) object = object.parent;
-    const leaf = returns.get(object?.userData.owner) ?? leaves.find((l) => l.frame === object);
-    select(leaf === focus ? null : leaf);
+  function overview() {
+    if (scope) applySection('all');
+    select(null);
+  }
+  const removeTools = cameraTools(orbit, {
+    fit: overview,
+    draw,
+    manual: () => {
+      if (follow) onFocus(focus, section);
+    },
+    pick(e) {
+      const r = canvas.getBoundingClientRect(),
+        ray = new T.Raycaster();
+      ray.setFromCamera(
+        {x: (2 * (e.clientX - r.left)) / r.width - 1, y: 1 - (2 * (e.clientY - r.top)) / r.height},
+        camera,
+      );
+      const visible = [];
+      model.traverseVisible((mesh) => {
+        if (mesh.isMesh) visible.push(mesh);
+      });
+      let object = ray.intersectObjects(visible, false)[0]?.object;
+      while (object && object.parent !== model && object.parent !== tracks?.world)
+        object = object.parent;
+      const leaf = returns.get(object?.userData.owner) ?? leaves.find((l) => l.frame === object);
+      select(leaf === focus ? null : leaf);
+    },
   });
   function frameSection(key) {
     if (!scope) return;
@@ -410,7 +419,7 @@ export function createScene(stage, board, rig, onFocus) {
     watch(material) {
       watching = material;
     },
-    fit: () => select(null),
+    fit: overview,
     focus: (id) => select(byId.get(id)),
 
     follow(value) {
@@ -513,6 +522,7 @@ export function createScene(stage, board, rig, onFocus) {
     },
     dispose() {
       resize.disconnect();
+      removeTools();
       orbit.dispose();
       scene.traverse((n) => {
         n.geometry?.dispose();

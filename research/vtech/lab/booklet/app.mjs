@@ -89,6 +89,9 @@ function reset() {
   displayCursor = run.n.entry;
   controlSite = active = run.n.entry >> 1;
   circuitView.data = null;
+  setProjection(false);
+  selectRoomMode('parts');
+  resetRoomCamera();
   circuitView.setNetwork(run.n);
   $('native-lattice').disabled = !presentation.expandable;
   circuitView.setNative(presentation.expanded);
@@ -167,10 +170,12 @@ function drawMicroscope() {
   room3d.raw = roomMode === 'geometry';
   room3d.update(site, state, event ?? null, roomMode !== 'voxels', roomMode === 'top');
 }
-function setRoomMode(mode) {
+function resetRoomCamera() {
+  room3d?.reset();
+  $('room-follow').setAttribute('aria-pressed', 'false');
+}
+function selectRoomMode(mode) {
   roomMode = mode;
-  $('room3d').hidden = false;
-  $('room-info').hidden = false;
   for (const [id, m] of [
     ['room-orbit', 'parts'],
     ['room-geometry', 'geometry'],
@@ -178,6 +183,11 @@ function setRoomMode(mode) {
     ['room-top', 'top'],
   ])
     $(id).setAttribute('aria-pressed', String(m === mode));
+}
+function setRoomMode(mode) {
+  selectRoomMode(mode);
+  $('room3d').hidden = false;
+  $('room-info').hidden = false;
   if (room3d) room3d.enabled = true;
   drawMicroscope();
 }
@@ -323,16 +333,13 @@ function frame(t) {
   }
 }
 requestAnimationFrame(frame);
-$('orbit').onclick = () => {
-  circuitView.setTop(false);
-  $('orbit').setAttribute('aria-pressed', 'true');
-  $('top').setAttribute('aria-pressed', 'false');
-};
-$('top').onclick = () => {
-  circuitView.setTop(true);
-  $('top').setAttribute('aria-pressed', 'true');
-  $('orbit').setAttribute('aria-pressed', 'false');
-};
+function setProjection(top) {
+  circuitView.setTop(top);
+  $('orbit').setAttribute('aria-pressed', String(!top));
+  $('top').setAttribute('aria-pressed', String(top));
+}
+$('orbit').onclick = () => setProjection(false);
+$('top').onclick = () => setProjection(true);
 $('native-lattice').onclick = () => {
   circuitView.setNative(!circuitView.expanded);
   $('native-lattice').setAttribute('aria-pressed', String(circuitView.expanded));
@@ -348,7 +355,7 @@ $('zoom-out').onclick = () => circuitView.changeZoom(1 / 1.4);
 $('overview').onclick = () => {
   focus = null;
   circuitView.reset();
-  if (room3d) room3d.reset();
+  resetRoomCamera();
   render();
 };
 $('room-orbit').onclick = () => setRoomMode('parts');
@@ -362,9 +369,7 @@ $('room-follow').onclick = () => {
 $('room-focus').onclick = () => {
   room3d.focus();
 };
-$('room-reset').onclick = () => {
-  if (room3d) room3d.reset();
-};
+$('room-reset').onclick = resetRoomCamera;
 $('room-in').onclick = () => {
   if (room3d) room3d.changeZoom(1.4);
 };

@@ -55,7 +55,6 @@ export function roomSections(board, routes) {
   return {
     index,
     byName,
-    entry: 'memory',
     coreNote:
       'The lower rocker stores the bit. Two upper rockers count meetings in the barrel. Choose All tracks to see the returns.',
     shortNames: {

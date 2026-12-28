@@ -1,7 +1,8 @@
 Recursive booklet • built site • Node 24.24.0 • Chromium 158.0.8127.0
 390 and 1440 CSS pixels, SwiftShader. Browser timing can vary.
 Output grouped by script. The chapter walkthrough also checks a broken return.
-The chapter and circuit walks were repeated after singularizing the status text.
+The camera checks record the visible part count, coloured pixel count,
+outer margin in canvas pixels and the owner picked by touch or click.
 The 52 live inspector observations are recorded in live-browser.txt.
 
 npm run test:browser
@@ -82,8 +83,8 @@ test-browser.mjs
 1440 direct-counter 3 PASS · UMC and VTech semantics agree · 12 boundaries observed 18 3 Retained pose word: 11
 1440 adder 11 PASS · UMC and VTech semantics agree 20764 5 a = 5 · b = 0
 test-3d-browser.mjs
-390 PASS orbit, top, follow, contact, voxel identity, room zoom, NOT 944 2832
-1440 PASS orbit, top, follow, contact, voxel identity, room zoom, NOT 944 2832
+390 PASS orbit, top, follow, contact, voxel identity, room zoom, four-exit framing, NOT 944 2832
+1440 PASS orbit, top, follow, contact, voxel identity, room zoom, four-exit framing, NOT 944 2832
 test-decjz-browser.mjs
 390 PASS five repeated DECJZ passages and source-bound physics gate
 1440 PASS five repeated DECJZ passages and source-bound physics gate
@@ -104,7 +105,7 @@ test-merge-browser.mjs
 test-return-browser.mjs
 390 loop native [ '1', '0', '1', '0', '1' ] 69 cut failed as expected
 390 loop physics [ '1', '0' ] 50.416666666666664 cut failed as expected
-390 counter native [ '10', '11', '00', '01' ] 73 cut failed as expected
+390 counter native [ '10', '11', '00', '01' ] 65 cut failed as expected
 390 counter physics [ '10', '11' ] 60.016666666666666 cut failed as expected
 1440 loop native [ '1', '0', '1', '0', '1' ] 69 cut failed as expected
 1440 loop physics [ '1', '0' ] 50.416666666666664 cut failed as expected
@@ -116,8 +117,16 @@ test-ripple-browser.mjs
 1440 inc PASS 4 repeated drops
 1440 dec PASS 4 repeated drops
 test-route-views-browser.mjs
-390 PASS shared UMC repeated drops, installation selection, measured M-56 paths and reset
-1440 PASS shared UMC repeated drops, installation selection, measured M-56 paths and reset
+390 reference native { count: 167, pixels: 13317, margin: 28, focus: 'S0-turn4' }
+390 reference physics { count: 167, pixels: 13317, margin: 28, focus: 'S0-turn4' }
+390 compact native { count: 83, pixels: 22394, margin: 28, focus: 'S0-turn3' }
+390 compact physics { count: 83, pixels: 22394, margin: 28, focus: 'S0-turn3' }
+390 PASS whole installations, zoom, preserved cutaways, shared UMC drops, M-56 paths and reset
+1440 reference native { count: 167, pixels: 23508, margin: 31, focus: 'S0-turn4' }
+1440 reference physics { count: 167, pixels: 23508, margin: 31, focus: 'S0-turn4' }
+1440 compact native { count: 83, pixels: 43847, margin: 31, focus: 'merge3/left' }
+1440 compact physics { count: 83, pixels: 43847, margin: 31, focus: 'merge3/left' }
+1440 PASS whole installations, zoom, preserved cutaways, shared UMC drops, M-56 paths and reset
 test-shared-gate-browser.mjs
 390 native 0 Branch
 390 native 1 Blind

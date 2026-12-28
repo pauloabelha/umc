@@ -16,7 +16,7 @@ export function roomNavigation(frame, scene, onView) {
     parent.append(b);
     return b;
   }
-  const {byName, entry, shortNames, coreNote} = scene.scope;
+  const {byName, shortNames, coreNote} = scene.scope;
   const select = document.createElement('select');
   select.setAttribute('aria-label', 'Powered return');
   select.append(new Option('Returns', ''));
@@ -52,14 +52,14 @@ export function roomNavigation(frame, scene, onView) {
         add(bar, name, () => go(key)),
       );
   }
-  select.onchange = () => go(select.value || entry);
+  select.onchange = () => go(select.value || 'all');
   bar.append(select);
   buttons.set(
     'all',
-    add(bar, 'All tracks', () => go(selected === 'all' ? entry : 'all')),
+    add(bar, 'All tracks', () => go('all')),
   );
   frame.after(live);
-  show(entry);
+  show('all');
   return {
     update(result) {
       last = result;
@@ -80,11 +80,8 @@ export function roomNavigation(frame, scene, onView) {
         b.title = 'Follow ' + m + ' near ' + loc.id;
       }
     },
-    get selected() {
-      return selected;
-    },
-    focus(leaf) {
-      if (!leaf) return show(selected);
+    focus(leaf, section) {
+      if (!leaf) return show(section);
       caption.textContent =
         leaf.id + ' · ' + leaf.kind + ' · ' + (byName.get(scene.scope.index.get(leaf.id))?.name ?? '');
     },

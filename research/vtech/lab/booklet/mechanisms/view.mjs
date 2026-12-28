@@ -91,15 +91,7 @@ export function createMechanismView(name, host, component) {
     press(orbit, !isFlat);
     scene.flat(isFlat);
   }
-  modes.append(
-    orbit,
-    flat,
-    colliders,
-    blocks,
-    follow,
-    button('Fit', () => scene.fit()),
-    trails,
-  );
+  modes.append(orbit, flat, colliders, blocks, follow, trails);
   function focus(leaf) {
     press(follow, false);
     scene.follow(false);

@@ -362,6 +362,39 @@ canvas {
 #direct-diagram [role='button']:focus-visible {
   outline-offset: -1px;
 }
+/* Keep controls clear of every projected track, including on narrow screens.
+   The renderer measures the inner area with clientHeight. */
+.simulation-stage {
+  border-top: 50px solid transparent;
+  height: calc(var(--stage) + 34px);
+  background: #f5f4ee;
+}
+.camera-tools {
+  z-index: 1;
+  position: absolute;
+  top: 8px;
+  left: 10px;
+  display: flex;
+  background: #fffffff0;
+  border: 1px solid #1b38361f;
+  border-radius: 7px;
+  color: var(--green);
+}
+.camera-tools button {
+  min-width: 38px;
+  padding: 0 10px;
+  border: 0;
+  background: transparent;
+  font-size: 19px;
+}
+.camera-tools button:last-child {
+  font-size: 13px;
+  border-left: 1px solid var(--line);
+  border-radius: 0 6px 6px 0;
+}
+.camera-tools button:is(:hover, :active) {
+  background: #1645370d;
+}
 .view-tools summary,
 #show-schematic {
   position: absolute;
@@ -869,6 +902,10 @@ footer {
   output,
   .lap-strip {
     font-size: 12px;
+  }
+  .camera-tools {
+    top: 6px;
+    left: 7px;
   }
   .view-tools summary,
   #show-schematic {

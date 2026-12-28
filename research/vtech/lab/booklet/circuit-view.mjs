@@ -5,6 +5,26 @@ import {canonicalRoomPosition} from '../../papers/umc-course/engine/room-topolog
 const faces=[[0,1,3,2],[4,5,7,6],[0,1,5,4],[2,3,7,6],[0,2,6,4],[1,3,7,5]];
 const shade=['#bdc8c0','#e8ede7','#cad5cd','#aab8af','#d7dfd7','#b8c5bc'];
 const v=(x,y,z)=>[x,y,z];
+// Frame the complete wiring, including terminals and self-return bends.
+// Project that envelope at the current angle and reserve screen space for labels.
+function graphFrame(points, radius, height) {
+  let left = Infinity, right = -Infinity, near = Infinity, far = -Infinity;
+  for (const [x, , z] of points) {
+    left = Math.min(left, x);
+    right = Math.max(right, x);
+    near = Math.min(near, z);
+    far = Math.max(far, z);
+  }
+  const dx = right - left + 2 * radius, dz = far - near + 2 * radius;
+  return {
+    center: v((left + right) / 2, height / 2, (near + far) / 2),
+    fit(w, h, dpr, co, si, cp, sp) {
+      const width = Math.abs(co) * dx + Math.abs(si) * dz;
+      const depth = Math.abs(si) * dx + Math.abs(co) * dz;
+      return Math.min((w - 60 * dpr) / width, (h - 84 * dpr) / (cp * height + sp * depth));
+    },
+  };
+}
 export class CircuitView {
  constructor(canvas,onPick){
   this.canvas=canvas;this.onPick=onPick;this.top=false;this.follow=false;this.yaw=-.42;this.pitch=.65;this.zoom=1;this.pan=[0,0];this.pointers=new Map();this.pick=[];
@@ -21,11 +41,18 @@ export class CircuitView {
   this.points=Array.from({length:count},(_,i)=>v((i%this.cols)*2,0,Math.floor(i/this.cols)*2));
   const terminals=[...new Set(n.wire.filter(x=>x<0))];this.exits=new Map(terminals.map((t,i)=>[t,v((i+1)*2,0,this.rows*2+1)]));
   this.edges=Array.from(n.wire,(dst,index)=>({site:Math.floor(index/3),out:index%3,dst}));
-  this.macroCenter=v((this.cols-1),0,this.rows-1);this.center=this.macroCenter;this.nativeGraph=count<=2?nativeLattice(n):null;this.expanded=false;this.selected=null;this.reset();
+  const anchors = [...this.points, ...this.exits.values()];
+  for (const edge of this.edges)
+    if (edge.dst >= 0 && (edge.dst >> 1) === edge.site) anchors.push(...this.edgePoints(edge));
+  this.macroFrame = graphFrame(anchors, .48, .95);
+  this.nativeGraph = count <= 2 ? nativeLattice(n) : null;
+  this.nativeFrame = this.nativeGraph && graphFrame(this.nativeGraph.nodes.map(node => node.point), .34, .7);
+  this.setNative(false);
  }
- reset(){this.target=this.center?.slice()??v(0,0,0);this.zoom=1;this.pan=[0,0];this.follow=false;this.yaw=-.42;this.pitch=.65;this.draw();}
+ edgePoints(e){const p=this.points[e.site],q=e.dst<0?this.exits.get(e.dst):this.points[e.dst>>1],a=v(p[0]+.48,p[1]+.24,p[2]+(e.out-1)*.32),b=v(q[0]-.48,q[1]+.24,q[2]+(e.dst>=0?(e.dst&1? .22:-.22):0));return e.dst>=0&&(e.dst>>1)===e.site?[a,v(p[0]+1,p[1]+.24,p[2]+1+e.out*.38),v(p[0]-1,p[1]+.24,p[2]+1+e.out*.38),b]:[a,b]}
+ reset(){this.selected=null;this.target=this.frame?.center.slice()??v(0,0,0);this.zoom=1;this.pan=[0,0];this.follow=false;this.yaw=-.42;this.pitch=.65;this.draw();}
  changeZoom(f){this.zoom=Math.max(.5,Math.min(60,this.zoom*f));this.draw();}
- setNative(on){this.expanded=Boolean(on&&this.nativeGraph);this.center=this.expanded?v((this.n.initial.length-1)*6+3,0,7):this.macroCenter;this.reset();}
+ setNative(on){this.expanded=Boolean(on&&this.nativeGraph);this.frame=this.expanded?this.nativeFrame:this.macroFrame;this.reset();}
  controlPoint(id){if(!this.expanded)return this.points[id];const e=this.data?.event,p=this.data?.inContact&&e?.site===id&&!e.idle?canonicalRoomPosition(e.room.control,'control'):(this.data?.cursor&1?'L':'S');return this.nativeGraph.byId.get(id+'/'+p)?.point??this.nativeGraph.byId.get(id+'/D')?.point;}
  setTop(on){this.top=on;this.draw();}
  setFollow(on){this.follow=on;if(on&&this.data?.control!=null)this.target=this.controlPoint(this.data.control)?.slice()??this.target;if(on)this.zoom=Math.max(this.zoom,Math.min(20,Math.max(2,this.cols/4)));this.draw();}
@@ -34,13 +61,12 @@ export class CircuitView {
  resize(){const r=this.canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio,1.5),w=Math.max(240,Math.round(r.width*d)),h=Math.max(220,Math.round(r.height*d));if(this.canvas.width!==w||this.canvas.height!==h){this.canvas.width=w;this.canvas.height=h;}return d;}
  draw(){
   if(!this.n||!this.data)return;if(this.expanded){this.drawNative();return;}const dpr=this.resize(),c=this.canvas,g=c.getContext('2d'),w=c.width,h=c.height,D=this.data,n=this.points.length;
-  const yaw=this.top?0:this.yaw,pitch=this.top?Math.PI/2:this.pitch,co=Math.cos(yaw),si=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch),fit=Math.min((w-42)/(2*(this.cols+this.rows)+2),(h-42)/(2*(this.rows+this.cols)+2)),scale=fit*this.zoom*(this.top?1.7:1);
+  const yaw=this.top?0:this.yaw,pitch=this.top?Math.PI/2:this.pitch,co=Math.cos(yaw),si=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch),scale=this.zoom*this.frame.fit(w,h,dpr,co,si,cp,sp);
   const project=([X,Y,Z])=>{const x=X-this.target[0],y=Y-this.target[1],z=Z-this.target[2],a=co*x-si*z,b=si*x+co*z;return [w/2+a*scale+this.pan[0],h/2-(cp*y-sp*b)*scale+this.pan[1],sp*y+cp*b]};
   g.fillStyle='#f4f3ef';g.fillRect(0,0,w,h);g.lineCap='round';
   // All wires use the actual indexed outlet/destination. Drawn lines are
   // an abstract relation, never an invented rail, lift, or contact path.
-  const edgePoints=e=>{const p=this.points[e.site],q=e.dst<0?this.exits.get(e.dst):this.points[e.dst>>1],a=v(p[0]+.48,p[1]+.24,p[2]+(e.out-1)*.32),b=v(q[0]-.48,q[1]+.24,q[2]+(e.dst>=0?(e.dst&1? .22:-.22):0));return e.dst>=0&&(e.dst>>1)===e.site?[a,v(p[0]+1,p[1]+.24,p[2]+1+e.out*.38),v(p[0]-1,p[1]+.24,p[2]+1+e.out*.38),b]:[a,b]};
-  const drawEdge=(e,active)=>{const pp=edgePoints(e).map(project),A=pp.at(-2),B=pp.at(-1);g.beginPath();pp.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.strokeStyle=active?'#ff5500':'#aab8ae';g.lineWidth=active?3:Math.max(.5,Math.min(1.3,scale/5));g.globalAlpha=active?1:n>100?.12:.65;g.stroke();if(active){const x=B[0]-A[0],y=B[1]-A[1],l=Math.hypot(x,y);if(l>7){const ux=x/l,uy=y/l;g.fillStyle='#ff5500';g.beginPath();g.moveTo(B[0],B[1]);g.lineTo(B[0]-9*ux+4*uy,B[1]-9*uy-4*ux);g.lineTo(B[0]-9*ux-4*uy,B[1]-9*uy+4*ux);g.fill();}}g.globalAlpha=1;};
+  const drawEdge=(e,active)=>{const pp=this.edgePoints(e).map(project),A=pp.at(-2),B=pp.at(-1);g.beginPath();pp.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.strokeStyle=active?'#ff5500':'#aab8ae';g.lineWidth=active?3:Math.max(.5,Math.min(1.3,scale/5));g.globalAlpha=active?1:n>100?.12:.65;g.stroke();if(active){const x=B[0]-A[0],y=B[1]-A[1],l=Math.hypot(x,y);if(l>7){const ux=x/l,uy=y/l;g.fillStyle='#ff5500';g.beginPath();g.moveTo(B[0],B[1]);g.lineTo(B[0]-9*ux+4*uy,B[1]-9*uy-4*ux);g.lineTo(B[0]-9*ux-4*uy,B[1]-9*uy+4*ux);g.fill();}}g.globalAlpha=1;};
   for(const e of this.edges)drawEdge(e,false);
   if(D.cross){const e=this.edges[3*D.cross.site+D.cross.out];if(e)drawEdge(e,true);}
   const polys=[];this.pick=[];
@@ -48,7 +74,19 @@ export class CircuitView {
   for(let i=0;i<n;i++)add(this.points[i],i,D.bits[i]);for(const [id,p] of this.exits)add(p,id,0);
   polys.sort((a,b)=>a.z-b.z);
   for(const p of polys){g.beginPath();p.pp.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fillStyle=p.color;g.fill();if(p.id===this.selected||p.id===D.control){g.strokeStyle=p.id===D.control?'#ff5500':'#345a78';g.lineWidth=1.5;g.stroke();}}
-  if(scale>12){g.fillStyle='#34483f';g.font=11*dpr+'px system-ui';g.textAlign='center';for(const p of this.pick)g.fillText(String(p.id),p.x,p.y+scale*.65);for(const [id,p] of this.exits){const [x,y]=project(p);g.fillText('exit '+id,x,y+14);}g.textAlign='left';}
+  if (scale > 12) {
+    g.fillStyle = '#34483f';
+    g.font = 11 * dpr + 'px system-ui';
+    g.textAlign = 'center';
+    const below = .48 * scale * sp * (Math.abs(co) + Math.abs(si)) + 11 * dpr;
+    const label = (text, point) => {
+      const [x, y] = project(point);
+      g.fillText(text, x, y + below);
+    };
+    this.points.forEach((point, id) => label(String(id), point));
+    for (const [id, point] of this.exits) label('exit ' + id, point);
+    g.textAlign = 'left';
+  }
   // Halo is a locator for the actual control token, not a physical trajectory.
   const marker=(id,color)=>{if(id==null||!this.points[id])return;const [x,y]=project([this.points[id][0],.95,this.points[id][2]]),r=Math.max(5,Math.min(10,scale*.22)),gradient=g.createRadialGradient(x,y,r*.25,x,y,r*3);gradient.addColorStop(0,color+'bb');gradient.addColorStop(1,color+'00');g.fillStyle=gradient;g.fillRect(x-r*3,y-r*3,r*6,r*6);g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fillStyle=color;g.fill();g.strokeStyle='#fff';g.stroke();};
   marker(D.control,'#ff5500');if(D.event?.who==='helper'||D.event?.who==='both')marker(D.event.site,'#00a9bd');
@@ -58,7 +96,7 @@ export class CircuitView {
  }
  drawNative(){
   const dpr=this.resize(),c=this.canvas,g=c.getContext('2d'),w=c.width,h=c.height,D=this.data,G=this.nativeGraph;
-  const yaw=this.top?0:this.yaw,pitch=this.top?Math.PI/2:this.pitch,co=Math.cos(yaw),si=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch),scale=this.zoom*Math.min((w-62)/(this.n.initial.length*12+6),(h-60)/20);
+  const yaw=this.top?0:this.yaw,pitch=this.top?Math.PI/2:this.pitch,co=Math.cos(yaw),si=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch),scale=this.zoom*this.frame.fit(w,h,dpr,co,si,cp,sp);
   const P=([X,Y,Z])=>{const x=X-this.target[0],y=Y-this.target[1],z=Z-this.target[2],a=co*x-si*z,b=si*x+co*z;return [w/2+a*scale+this.pan[0],h/2-(cp*y-sp*b)*scale+this.pan[1],sp*y+cp*b]};
   g.fillStyle='#f4f3ef';g.fillRect(0,0,w,h);
   for(const e of G.links){const A=P(G.byId.get(e.from).point),B=P(G.byId.get(e.to).point),on=e.local?D.event?.site===e.site&&D.event.routeIds.includes(e.route):D.cross?.site===e.site&&D.cross.out===e.out;

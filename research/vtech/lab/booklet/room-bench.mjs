@@ -74,17 +74,16 @@ export function roomBench(host, input, semantic, layout, component) {
   function updateView() {
     if (state && scene) navigation?.update(scene.update(state.view));
   }
-  function watch(material, refresh = true) {
+  function watch(material) {
     press(follow, !!material);
     scene.watch(material);
     scene.follow(!!material);
-    if (material && refresh) updateView();
+    if (material) updateView();
   }
   const follow = toggle('Follow', (on) => {
     watch(on ? state.view.balls.at(-1)?.material : null);
     if (!on) scene.fit();
   });
-  button(modes, 'Fit', () => scene.fit());
   const caption = el(body, 'p', 'caption');
   const trace = el(body, 'details', 'bench-links');
   el(trace, 'summary', '', 'Observed contacts');
@@ -164,12 +163,12 @@ export function roomBench(host, input, semantic, layout, component) {
       if (data.error) return fail(data.error);
       pending = false;
       state = data;
-      const {parts, view} = data;
+      const {parts} = data;
       if (parts) {
         caption.textContent = installationNote(parts, semantic, layout);
         try {
-          scene = createScene(stage, parts.board, parts, (leaf) => {
-            navigation?.focus(leaf);
+          scene = createScene(stage, parts.board, parts, (leaf, section) => {
+            navigation?.focus(leaf, section);
             press(follow, false);
             scene.follow(false);
           });
@@ -181,7 +180,6 @@ export function roomBench(host, input, semantic, layout, component) {
         }
       }
       if (data.phase !== 'running') playing = false;
-      if (data.admitted && navigation.selected !== 'all') watch(view.balls.at(-1)?.material, false);
       const reading = roomReading(data, semantic);
       Object.assign(host.dataset, reading.dataset);
       status.textContent = reading.text;
