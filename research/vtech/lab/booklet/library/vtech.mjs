@@ -8,6 +8,10 @@ import {checkLevels} from '../../../../../src/height.js';
 const collector = m03CollectorModel();
 const cubes = ['B-01', 'B-02', 'B-03', 'B-05'];
 const bit = {
+  mount: bitMount,
+  mountName: 'M-08',
+  mountNote:
+    'Proposed side view. The outline reserves space. Two mounting columns follow B6 and B8 in step 3-21. Check the feet and overhang on the kit. This changes the construction plan only.',
   size: [4, 3, 3],
   basis: 'Specified envelope. Measure both outlet centres, the intake, feet and clearance.',
   proposedDrop: proposedFall,
@@ -23,6 +27,10 @@ const profiles = {
   FerryElevator: wheel,
   'M-03': {basis: 'Measure bowl rim, outlet and bottom mount.'},
   'M-08 funnel': {basis: 'Measure the rim, neck and overlap with the rocker.'},
+  'Passive Y': {
+    basis:
+      'Custom two-inlet fixture. The guide, connector and supports have no verified stock equivalents.',
+  },
   'Y collector': {basis: 'Level two-arm guide. No matching stock junction has been verified.'},
   'Support cube': {basis: 'One colored block per level. Check the stud and socket spacing.'},
   'Mounting seat': {basis: 'Proposed fixture below one level. Check foot contact and clearance.'},

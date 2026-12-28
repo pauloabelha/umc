@@ -202,6 +202,7 @@ export function returnSkin(part, body, geometry) {
       return channel(body, part.kind === 'Curve90');
     case 'Support cube':
       return shell(new RoundedBoxGeometry(...body.shape.size, 2, 0.002), body.color);
+    case 'Passive Y':
     case 'Y collector':
     case 'Mounting seat':
     case 'M-08 funnel':

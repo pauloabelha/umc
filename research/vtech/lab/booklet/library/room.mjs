@@ -19,6 +19,7 @@ function lever(part, id, pose) {
     gravity: 'fall',
     inputs: part.inputs,
     outputs: part.outputs,
+    probe: {binary: true},
     initial: pose,
     state: 'One retained pose, 0 or 1.',
     transition: '0 → 1 via ' + right + '. 1 → 0 via ' + left + '.',
@@ -39,6 +40,11 @@ function lever(part, id, pose) {
   });
 }
 
+export const requestProtocol = Object.freeze({
+  request: 'C',
+  protocol:
+    'Only one C at a time may request an operation. Each room keeps a B helper. External B and simultaneous arrivals are probes outside this protocol.',
+});
 export function roomNode(id, pose, stage = 0, template = topology, label = null) {
   const prefix = id === 'direct-shared' ? '' : id + '/';
   const helper = {id: 'helper@' + id, material: 'B'};
@@ -51,6 +57,11 @@ export function roomNode(id, pose, stage = 0, template = topology, label = null)
     label,
     inputs: Object.keys(entryLines),
     entryLines,
+    probe: {
+      ...requestProtocol,
+      digits: [[prefix + 'D']],
+      readiness: 'B is back in the barrel and both phase levers have returned to 1.',
+    },
     inletLabels: {S: 'S · Branch', L: 'L · Blind'},
     outputs: ['0', '1', 'Lexit'],
     lessonId: 'direct-shared',

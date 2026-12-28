@@ -27,12 +27,19 @@ export function expectedCrossings(...outputs) {
 export const boundaryExit = (port) =>
   canonical.routes.find((edge) => edge.from === port)?.to.split('.')[0];
 
-export function experiment(id, names) {
+export function experiment(id, names, topology = canonical, banks = []) {
   const children = [],
     edges = [],
     ports = new Map();
   for (const name of names) {
-    const piece = canonical.pieces.find((p) => p.id === name);
+    const piece = topology.pieces.find((p) => p.id === name);
+    // A passive join is already in the transport inventory. Its input and
+    // output are real sockets, with no hidden left/right feed or bowl.
+    if (banks.some((r) => r.join?.id === name)) {
+      for (const port of [...piece.inputs, ...piece.outputs])
+        ports.set(name + '.' + port, name + '.' + port);
+      continue;
+    }
     const module =
       piece.role === 'barrel'
         ? instance('barrel', name)
@@ -54,10 +61,17 @@ export function experiment(id, names) {
   }
   const entries = {},
     exits = {};
-  for (const wire of canonical.routes) {
+  for (const wire of topology.routes) {
     const from = ports.get(wire.from),
       to = ports.get(wire.to);
-    if (from && to) edges.push({from, to, route: wire.id});
+    const bank = banks.find((b) => b.port === wire.from);
+    if (bank) {
+      const {parts, connections} = bank.exp;
+      const endpoint = (e) => e.component + '.' + e.port;
+      edges.push({from, to: parts[0].id + '.in', route: wire.id});
+      for (const link of connections) edges.push({from: endpoint(link.from), to: endpoint(link.to)});
+      edges.push({from: parts.at(-1).id + '.out', to});
+    } else if (from && to) edges.push({from, to, route: wire.id});
     else if (to) entries[wire.to.split('.')[1]] = to;
     else if (from) exits[from] = wire.from;
   }

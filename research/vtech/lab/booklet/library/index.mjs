@@ -5,7 +5,7 @@ import {compose} from '../../../../../src/assembly.js';
 import * as paired from '../../../papers/umc-course/primitives/bidirectional-two-bit.mjs';
 import * as fixed from '../../../papers/umc-course/primitives/fixed-wiring-six.mjs';
 import {device} from './device.mjs';
-import {roomNode} from './room.mjs';
+import {roomNode, requestProtocol} from './room.mjs';
 
 const folder = 'research/vtech/lab/booklet/';
 const ordinary = {
@@ -29,6 +29,13 @@ function rockerBoard(run, id, exp) {
     source,
     typeLabels,
     single: key === 'bit',
+    probe: loop
+      ? {
+          laps: exp.circuit.connections
+            .filter(({to}) => to.component === 'funnel')
+            .map(({to}) => to.component + '.' + to.port),
+        }
+      : undefined,
     entries: loop ? {drop: 'funnel.drop'} : {in: 'A.in'},
     state: ['loop', 'bit'].includes(key)
       ? 'One retained rocker pose.'
@@ -45,6 +52,7 @@ function rockerBoard(run, id, exp) {
       if (instance.component.name === 'M-08 Bit')
         return {
           typeLabels,
+          probe: {binary: true},
           initial: run.net.poses[instance.id === 'A' ? 0 : 1],
           state: 'One retained pose, 0 or 1.',
           transition: '0 → 1 via right. 1 → 0 via left.',
@@ -111,6 +119,21 @@ function network(run, id) {
     kind: lesson.title ?? 'Program · ' + id.toUpperCase(),
     lessonId: id,
     seedChildren,
+    // Each inner array names the copies of one public digit, low first.
+    // Work bits and phase levers stay at their initial values.
+    probe: {
+      ...requestProtocol,
+      ...(lesson.direct
+        ? {
+            digits: register
+              ? [
+                  ['R0/D', 'R1/D'],
+                  ['R2/D', 'R3/D'],
+                ]
+              : [['R0/D'], ['R1/D']],
+          }
+        : {rounds: 1}),
+    },
     inputs: Object.keys(entries),
     inletLabels: Object.fromEntries(Object.keys(entries).map((k) => [k, k.toUpperCase()])),
     outputs: Object.keys(exits),
@@ -152,6 +175,7 @@ export function describe(run, lessonId = run.lesson.id, assembly = run?.net?.ass
     return assembly.circuit.contract({
       id: lessonId,
       kind: 'Simple Loop',
+      probe: {load: 'elevator.in', laps: ['elevator.in']},
       entries: {},
       exits: {},
       source: 'src/simulator/catalog.js',

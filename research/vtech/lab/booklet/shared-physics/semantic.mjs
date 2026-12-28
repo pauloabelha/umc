@@ -3,9 +3,8 @@ import {modelGeometry} from '../m08/dynamics.mjs';
 
 // Discrete markers belong to the last contacted leaf. The rig supplies its
 // installed parts, setup mouth and initial transforms. No dynamics are stepped.
-export function createRoomSemantics(rig, bit) {
-  const node = poweredRoom(bit, rig.routes),
-    initial = rig.snapshot();
+export function createRoomSemantics(rig, bit, node = poweredRoom(bit, rig.routes)) {
+  const initial = rig.snapshot();
   const {board} = rig;
   const installed = new Set([...board.children, ...rig.returnExp.parts].map((p) => p.id));
   function verify(part) {

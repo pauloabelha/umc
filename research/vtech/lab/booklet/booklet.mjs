@@ -1,3 +1,4 @@
+import {jointCore, swappedTopology} from './joint-room/contract.mjs';
 import {typeLabels} from './library/materials.mjs';
 // The book chooses examples and supplies backends. It never edits a component's wiring.
 import {content, mechanismText} from './reader-content.mjs';
@@ -18,10 +19,14 @@ const layout = {
   id: 'room-layout',
   query: 'returns',
   label: 'Return layout. Changing resets the simulation',
-  prompt: {compact: 'Which requests bring the same helper back to the barrel?'},
+  prompt: {
+    compact: 'Which requests bring the same helper back to the barrel?',
+    shared: 'Which two returns can use the same wheels at different times?',
+  },
   options: [
-    ['reference', '58 wheels'],
+    ['shared', '8 · shared'],
     ['compact', '19 · prototype'],
+    ['reference', '58 · reference'],
   ],
 };
 const load = {
@@ -68,13 +73,10 @@ for (const [id, copy] of Object.entries(content))
     });
 
 async function installedRoom(bit, layout) {
-  const [{installRoom}, {poweredRoom}] = await Promise.all([
-    import('./room-installation.mjs'),
-    import('./library/powered.mjs'),
-  ]);
+  const {installRoom, installedComponent, returnReport} = await import('./room-installation.mjs');
   const rig = await installRoom(bit, layout);
   try {
-    return poweredRoom(bit, rig.routes);
+    return {node: installedComponent(bit, rig), report: returnReport(rig)};
   } finally {
     rig.dispose();
   }
@@ -146,15 +148,26 @@ function placed({id, component, input, run, assembly, graph}) {
 }
 
 function powered({input, option, component, graph}) {
+  let installation;
+  const inspect = () => (installation ??= installedRoom(input, option));
   const start = (host, semantic) => roomBench(host, input, semantic, option, component);
   return {
     native: {
       ...session((host) => start(host, true)),
-      inspect: graph,
+      inspect:
+        option === 'shared'
+          ? {
+              ...graph,
+              label: 'Inspect original wiring',
+              note: 'The original wiring has four returns. Open Structure to inspect the shared returns.',
+            }
+          : graph,
       note: 'Blind uses the returns. Branch goes straight to D. Both retain the same B.',
     },
     physics: session((host) => start(host, false), true),
-    resolve: () => installedRoom(input, option),
+    resolve: async () => (await inspect()).node,
+    report: async () => (await inspect()).report,
+    inventory: option === 'shared' ? () => jointCore(input, swappedTopology) : undefined,
   };
 }
 
@@ -170,6 +183,8 @@ export function lessonFor(entry, run, option, root) {
     native = graph,
     physics,
     resolve,
+    inventory,
+    report,
   } = adapter?.({id, component, run, input, option, assembly, graph}) ?? {};
   const layers = {};
   if (traces.source) layers.source = source;
@@ -217,10 +232,11 @@ export function lessonFor(entry, run, option, root) {
     idea,
     failure,
     prompt: entry.option?.prompt?.[option] ?? prompt,
-    references: references(id, run),
-    optimization: () => optimization(component, id),
+    references: references(id, run, option),
+    optimization: report ?? (() => optimization(component, id)),
     inspection: {resolve, describe: annotations, example},
     start: layers.source ? 'source' : physics ? 'physics' : 'native',
-    evidence: () => (evidence ??= explainPhysics(component, available.physics === 'candidate')),
+    evidence: () =>
+      (evidence ??= explainPhysics(inventory?.() ?? component, available.physics === 'candidate')),
   };
 }

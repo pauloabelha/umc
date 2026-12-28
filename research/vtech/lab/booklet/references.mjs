@@ -11,12 +11,15 @@ const wires = {
   counter: 'loop/assembly.mjs',
   shared: 'library/powered.mjs',
 };
-export function references(id, run) {
+export function references(id, run, option) {
+  const shared = id === 'direct-shared' && option === 'shared';
   const links = [];
   const add = (label, href) => links.push({label, href, chapter: label.startsWith('PDF')});
   const [page] = chapters[id] ?? [],
     kind = run?.lesson.direct;
-  if (id === 'direct-shared') add('Shorter returns', git + lab + 'booklet/compact-room/protocol.md');
+  if (shared) add('Shared returns', git + lab + 'booklet/joint-room/bank.mjs');
+  else if (id === 'direct-shared')
+    add('Shorter returns', git + lab + 'booklet/compact-room/protocol.md');
   if (id === 'magnetic') {
     add(
       'M-56 paths · 571600 p. 3',
@@ -64,15 +67,19 @@ export function references(id, run) {
       (files[id]
         ? lab + 'booklet/mechanisms/assembly.mjs'
         : wires[kind]
-          ? lab + 'booklet/' + wires[kind]
+          ? lab + 'booklet/' + (shared ? 'joint-room/contract.mjs' : wires[kind])
           : kind
             ? src
             : course + 'engine/vertical-slices/compilers/marbly-to-umc.mjs'),
   );
   add(
-    kind ? 'Board proof' : 'Room proof',
+    shared ? 'Return proof' : kind ? 'Board proof' : 'Room proof',
     git +
-      (kind ? lab + 'booklet/audit/Boards.lean' : 'research/shared-toggle/universality/OneBarrel.lean'),
+      (shared
+        ? lab + 'booklet/joint-room/SharedReturns.lean'
+        : kind
+          ? lab + 'booklet/audit/Boards.lean'
+          : 'research/shared-toggle/universality/OneBarrel.lean'),
   );
   const evidence = {
     barrel: 'm18/README.md',
@@ -80,7 +87,7 @@ export function references(id, run) {
     'direct-bit': 'm08/README.md',
     'direct-loop': 'compact/README.md',
     'direct-counter': 'loop/README.md',
-    'direct-shared': 'shared-physics/PROTOCOL.md',
+    'direct-shared': shared ? 'joint-room/README.md' : 'shared-physics/PROTOCOL.md',
   };
   add('Evidence', git + lab + 'booklet/' + (evidence[id] ?? 'README.md'));
   return links;

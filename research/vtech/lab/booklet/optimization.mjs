@@ -9,9 +9,19 @@ export function bindOptimizer(inspect) {
     box.append(el);
     return el;
   }
-  panel.ontoggle = () => {
+  panel.ontoggle = async () => {
     if (!panel.open || box.childElementCount) return;
-    const {title, notes, routes = [], href} = inspect();
+    const pending = add('span', 'Reading wiring…');
+    let report;
+    try {
+      report = await inspect();
+    } catch {
+      if (pending.isConnected) pending.textContent = 'The wiring could not be loaded.';
+      return;
+    }
+    if (!pending.isConnected) return;
+    pending.remove();
+    const {title, notes, routes = [], href} = report;
     if (title) add('strong', title);
     for (const text of notes) add('p', text);
     for (const route of routes.slice(0, 5)) add('div', route);

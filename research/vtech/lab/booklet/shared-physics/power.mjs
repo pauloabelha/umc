@@ -58,6 +58,10 @@ export function installPower(
           exp: makeH(phases.records.find((r) => r.id === 'H').d.ports.right, lip(1, -1), {lead}),
         },
       ];
+  return mountBanks(world, stack, routes, {delay, cut});
+}
+
+export function mountBanks(world, stack, routes, {delay = 0, cut = null}) {
   const motors = routes.map(({exp}) => mountRoute(world, exp, {delay, cut}));
   const drives = motors.flatMap((m) => m.drives);
   const returnExp = {

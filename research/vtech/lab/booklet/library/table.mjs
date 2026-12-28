@@ -6,14 +6,6 @@ function states(s) {
   return [s, ...children(s).flatMap(states)];
 }
 const marbles = ['B', 'C'];
-export function controlOnly(node) {
-  return (
-    node.kind === 'Shared bit' ||
-    isProgram(node) ||
-    ['direct-fixed-counter', 'direct-bidirectional', 'direct-decjz'].includes(node.id)
-  );
-}
-
 // Only a rocker declares a binary domain. For an unfamiliar component
 // observe its supplied state, including retained values in nested leaves.
 function readState(s) {
@@ -36,59 +28,59 @@ export function pendingSockets(state) {
   return states(state).flatMap((c) => Object.entries(c.pending ?? {}));
 }
 
-function rockerState(node, s) {
-  if (!s.children) return node.kind === 'M-08 Bit' || (s.value == null && !s.held.length);
-  return node.children.every((c) => !s.children[c.id] || rockerState(c, s.children[c.id]));
+// An observer can enumerate declared states. It never supplies transitions.
+// Independent binary leaves compose by default. A composite may instead
+// expose a subset or repeated copies of the same public bit.
+function digits(node) {
+  if (node.probe?.digits) return node.probe.digits;
+  if (node.probe?.binary) return [[node.id]];
+  return node.children.flatMap(digits);
 }
-
 function variations(node) {
-  const tray = ['Barrel', 'M-18'].includes(node.kind);
-  const shared = node.kind === 'Shared bit';
-  const paired = ['direct-fixed-counter', 'direct-bidirectional'].includes(node.id);
-  const register = paired || node.id === 'direct-decjz';
-  const bits = (s) =>
-    states(s).filter((c) =>
-      register
-        ? c.id.endsWith('/D')
-        : Number.isInteger(c.value) && (!shared || c.id.split('/').at(-1) === 'D'),
-    );
-  const result = [];
-  const initial = node.initialState();
-  if (tray) {
-    const find = (s) => (node.kind === 'M-18' ? s : states(s).find((c) => c.id.endsWith('/tray')));
-    for (const held of [null, ...marbles]) {
+  const materials = node.probe?.request ? [node.probe.request] : marbles;
+  const store = node.probe?.store;
+  if (store) {
+    const find = (s) => states(s).find((c) => c.id === store);
+    return [null, ...marbles].map((held) => {
       const s = node.initialState();
       find(s).held = held ? [{material: held, id: 'prior'}] : [];
-      result.push({s, read: (q) => find(q).held[0]?.material ?? 'empty', materials: marbles});
-    }
-  } else if (!register && !shared && (!bits(initial).length || !rockerState(node, initial))) {
-    result.push({read: readState, materials: marbles});
-  } else {
-    const n = register ? 2 : bits(initial).length;
-    for (let value = 0; value < 2 ** n; value++) {
-      const s = node.initialState();
-      bits(s).forEach((b, i) => (b.value = (value >> (paired ? i >> 1 : i)) & 1));
-      const read = (q) =>
-        bits(q)
-          .filter((_, i) => !paired || i === 0 || i === 2)
-          .map((b) => b.value)
-          .reverse()
-          .join('') || '–';
-      result.push({s, read, materials: controlOnly(node) ? ['C'] : marbles});
-    }
+      return {s, read: (q) => find(q).held[0]?.material ?? 'empty', materials};
+    });
   }
-  return result;
+  const groups = digits(node);
+  if (!groups.length) return [{read: readState, materials}];
+  const project = (s) => {
+    const fields = new Map(states(s).map((c) => [c.id, c]));
+    return groups.map((group) =>
+      group.map((id) => {
+        const field = fields.get(id);
+        if (!field || ![0, 1].includes(field.value)) throw Error('Missing binary state ' + id);
+        return field;
+      }),
+    );
+  };
+  const read = (s) =>
+    project(s)
+      .map(([first]) => first.value)
+      .reverse()
+      .join('');
+  return Array.from({length: 2 ** groups.length}, (_, value) => {
+    const s = node.initialState();
+    project(s).forEach((bits, i) => {
+      for (const bit of bits) bit.value = (value >> i) & 1;
+    });
+    return {s, read, materials};
+  });
 }
 
-// The register has a C-only request protocol. Its physical sockets, like
-// those of every other component, still admit both materials.
+// Large programs expose a single round from the loaded state.
 export function isProgram(node) {
-  return node.lessonId && node.outputs.includes('halt') && node.outputs.includes('fault');
+  return node.probe?.rounds === 1;
 }
 
 function requests(node, mode, materials) {
   if (mode === 'idle') return [[]];
-  if (node.lessonId === 'simple-loop') return marbles.map((m) => [['elevator.in', m]]);
+  if (node.probe?.load) return marbles.map((m) => [[node.probe.load, m]]);
   if (!node.inputs.length) return [[]];
   if (mode !== 'together') return node.inputs.flatMap((port) => materials.map((m) => [[port, m]]));
   // One optional marble per inlet. For a single inlet also exercise
@@ -108,7 +100,7 @@ function requests(node, mode, materials) {
 }
 
 function observe(node, {s = node.initialState(), read}, arrivals, schedule) {
-  const simple = node.lessonId === 'simple-loop';
+  const load = node.probe?.load;
   const row = {before: read(s), arrivals, schedule, exits: [], rounds: 0};
   // Keep the existing serialized case format. Status belongs to the last
   // completed round, even when the next contact is rejected.
@@ -116,11 +108,11 @@ function observe(node, {s = node.initialState(), read}, arrivals, schedule) {
   const group = {};
   for (const {port, token} of arrivals) (group[port] ??= []).push(token);
   const session = node.session(
-    simple && arrivals.length ? startAt(node, arrivals[0].port, arrivals[0].token) : s,
+    load && arrivals.length ? startAt(node, arrivals[0].port, arrivals[0].token) : s,
   );
   try {
     while (row.rounds < 512) {
-      const r = session.step(row.rounds || simple ? {} : group, {schedule});
+      const r = session.step(row.rounds || load ? {} : group, {schedule});
       row.rounds++;
       row.status = r.status;
       const state = r.state;
@@ -128,11 +120,7 @@ function observe(node, {s = node.initialState(), read}, arrivals, schedule) {
       // Keep earlier emissions even if a subsequent round fails.
       for (const [port, tokens] of Object.entries(r.outputs))
         for (const token of tokens) row.exits.push({port, token});
-      row.lap =
-        !node.outputs.length &&
-        r.paths.some((p) =>
-          simple ? p.to === 'elevator.in' : p.to.startsWith('funnel.') && p.to !== 'funnel.drop',
-        );
+      row.lap = !!node.probe?.laps && r.paths.some((p) => node.probe.laps.includes(p.to));
       // Stop a compiled program after its first real round. At this boundary
       // and on a lap, marbles still occupy sockets inside the assembly.
       if (r.ready || row.lap || isProgram(node)) {
@@ -155,7 +143,9 @@ function observe(node, {s = node.initialState(), read}, arrivals, schedule) {
 // until display. No view writes to a state owned by the running lesson.
 export function transitionCases(node, mode = 'single') {
   const rows = [];
-  const seeds = isProgram(node) ? [{s: node.initialState(), read: () => 'loaded'}] : variations(node);
+  const seeds = isProgram(node)
+    ? [{s: node.initialState(), read: () => 'loaded', materials: [node.probe.request]}]
+    : variations(node);
   for (const seed of seeds)
     for (const entries of requests(node, mode, mode === 'protocol' ? seed.materials : marbles)) {
       const arrivals = entries.map(([port, material], i) => ({

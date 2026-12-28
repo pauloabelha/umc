@@ -111,3 +111,25 @@ as material. Missing footprints or sockets prevent construction approval.
 The latter does not move the bodies in a running experiment. The fixed
 supports in the continuous solver still need complete discrete mounting
 plans before a physical build can be claimed.
+
+## Inspecting a component
+
+The [transition table](table.mjs) uses the component's optional `probe`
+declaration. The observer needs no catalogue entry. A binary leaf declares
+`binary`. A composite inherits its children's bits or names the copies of
+each public digit in `digits`, least significant first. A single marble
+store names its owning leaf with `store`. Undeclared state stays at its
+supplied initial value. No field supplies an outcome.
+
+A `request` selects the material for the usual operation. The table still
+tests both B and C at each inlet, including empty and simultaneous cases.
+A closed component can name an internal loading socket and the sockets
+that complete a lap. Large programs use a one-round observation from their
+loaded state. The same interpreter steps every case.
+
+In **Semantics → Live**, set a material or ∅ for each inlet. **Step**
+advances one round. **Run** continues through at most 512 rounds. Expand
+**Leaf contacts** on a composite to see the latest action's first 128
+contacts, including round, socket, marble identity and any emissions.
+Each inspector owns an independent session. Resetting it leaves the main
+simulation unchanged.

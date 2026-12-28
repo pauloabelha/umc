@@ -20,6 +20,12 @@ node library/test-optimizer.mjs > /dev/null
 node compact/wheel-test.mjs quick
 node compact/verify.mjs
 node compact-room/verify.mjs
+node joint-room/test-plan.mjs
+node joint-room/test-contract.mjs > /dev/null
+node joint-room/audit.mjs
+node joint-room/confluence-test.mjs quick > /dev/null
+node joint-room/relay-test.mjs quick swapped > /dev/null
+node joint-room/verify.mjs
 node shared-physics/stability/verify.mjs
 node library/test-powered.mjs | cmp - library/powered.jsonl
 node library/test-powered.mjs compact | cmp - compact-room/semantic.jsonl
@@ -37,6 +43,9 @@ if [[ "${1:-}" == "--full" ]]; then
   node library/test.mjs --programs
   node compact/verify.mjs --replay
   node compact-room/verify.mjs --replay
+  node joint-room/verify.mjs --replay
+  node joint-room/screen.mjs | cmp - joint-room/screen.jsonl
+  node joint-room/confluence-test.mjs all | cmp - joint-room/confluence.jsonl
   node library/test-optimizer.mjs --all | LC_ALL=C sort | cmp - <(gzip -dc library/optimization.jsonl.gz)
   node shared-physics/test.mjs blind >/dev/null
   node m18/test-mouth.mjs | cmp - m18/mouth.jsonl

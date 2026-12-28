@@ -1,5 +1,5 @@
 import {createRoomSemantics} from './shared-physics/semantic.mjs';
-import {installRoom} from './room-installation.mjs';
+import {installedComponent, installRoom} from './room-installation.mjs';
 
 // Back pressure from the reader limits the worker to one outstanding batch.
 // The solver alone moves the spheres. A frame contains observations only.
@@ -10,12 +10,18 @@ self.onmessage = async ({data: {input: bit, layout, semantic, ports, prepare, in
     if (bit !== undefined) {
       inputs = ports;
       const model = await installRoom(bit, layout);
-      rig = semantic ? createRoomSemantics(model, bit) : model;
+      rig = semantic ? createRoomSemantics(model, bit, installedComponent(bit, model)) : model;
       const {board, geometry, display, radius, transforms, returnExp} = model;
-      const routes = model.routes.map(({port, exp}) => ({
-        port,
-        parts: exp.parts.map(({id, kind}) => ({id, kind})),
-      }));
+      const routes = model.routes.map(({port, join, exp}) => {
+        const parts = exp.parts.map(({id, kind}) => ({id, kind}));
+        if (!join) return {port, parts};
+        // The passive guide belongs to the return it feeds. Its two
+        // presenting outlets come from the installed wiring.
+        const sources = model.topology.routes
+          .filter(({to}) => to.startsWith(join.id + '.'))
+          .map(({from}) => from);
+        return {port, sources, parts: [{id: join.id, kind: join.component.name}, ...parts]};
+      });
       parts = {board, geometry, display, radius, transforms, returnExp, routes};
       if (semantic) model.dispose();
     }

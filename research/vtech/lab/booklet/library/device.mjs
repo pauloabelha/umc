@@ -84,6 +84,7 @@ export function device(name, id, held = [], resident = false) {
     limits,
     source,
     lessonId: name,
+    probe: name === 'barrel' ? {store: board.children.find((c) => c.kind === 'M-18').id} : undefined,
     build() {
       const wires = [
         ...inputs.map((k) => ({from: board.id + '.' + k, to: entries[k]})),
@@ -108,6 +109,7 @@ export function device(name, id, held = [], resident = false) {
           gravity: ['M-18', 'T-08', 'M-03'].includes(kind) ? 'fall' : 'open',
           state: tray ? state : 'None',
           held: tray ? held : [],
+          probe: tray ? {store: id} : undefined,
           resident: tray && resident,
           // The mixed pair is symmetric. Three simultaneous arrivals
           // require an explicit order to establish who stays behind.

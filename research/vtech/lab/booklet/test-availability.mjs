@@ -45,8 +45,22 @@ for (const [id, entry] of catalog) {
         'direct-bit': sharedRoomInventory.rockers,
         barrel: sharedRoomInventory.barrels,
         magnetic: sharedRoomInventory.sorters,
-        merge: sharedRoomInventory.merges,
+        merge: sharedRoomInventory.merges - 2,
       });
+      assert.match(info.note, /2 custom Y guides/);
+      const report = await page.optimization();
+      assert.equal(report.title, '8 powered wheels · 2 returns');
+      assert.deepEqual(
+        report.routes.map((s) => s.split(' → ').slice(1)),
+        [
+          ['3 wheels', 'merge3.right'],
+          ['5 wheels', 'merge2.right'],
+        ],
+      );
+      for (const layout of ['compact', 'reference']) {
+        const prior = lessonFor(entry, run, layout).evidence();
+        assert.equal(prior.parts.find((p) => p.target === 'merge').count, sharedRoomInventory.merges);
+      }
     } else if (id === 'direct-decjz') {
       // The second copy must not be expanded to inspect identical wiring.
       const [first, second, join] = page.component.children;

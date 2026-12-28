@@ -5,8 +5,8 @@ import {git} from './references.mjs';
 import {typeLabels} from './library/materials.mjs';
 import {startAt} from '../../../../src/assembly.js';
 import {mountView} from './mount-view.mjs';
-import {isProgram, controlOnly} from './library/table.mjs';
-import {vtech, stockLevels, bitMount} from './library/vtech.mjs';
+import {isProgram} from './library/table.mjs';
+import {vtech, stockLevels} from './library/vtech.mjs';
 
 export function annotations(node) {
   const spec = vtech.profile(node);
@@ -44,50 +44,34 @@ export function annotations(node) {
     facts.push(['Mounting', 'One colored 1 × 1 × 1 cube per raised level under each mounting point.']);
   return {
     facts,
-    mount:
-      node.kind === 'M-08 Bit'
-        ? (host) =>
-            mountView(host, {
-              size: spec.size,
-              name: 'M-08',
-              mounts: vtech.cubes,
-              color: vtech.color,
-              note: 'Proposed side view. The outline reserves space. Two mounting columns follow B6 and B8 in step 3-21. Check the feet and overhang on the kit. This changes the construction plan only.',
-              evaluate: (levels, kind) => bitMount(node, levels, kind),
-            })
-        : null,
-    load: node.lessonId === 'simple-loop' ? 'Initial load' : null,
-    seed:
-      node.lessonId === 'simple-loop'
-        ? (material = 'B') => startAt(node, 'elevator.in', {id: 'wheel', material})
-        : null,
+    mount: spec?.mount
+      ? (host) =>
+          mountView(host, {
+            size: spec.size,
+            name: spec.mountName,
+            mounts: vtech.cubes,
+            color: vtech.color,
+            note: spec.mountNote,
+            evaluate: (levels, kind) => spec.mount(node, levels, kind),
+          })
+      : null,
+    load: node.probe?.load ? 'Initial load' : null,
+    seed: node.probe?.load
+      ? (material = 'B') => startAt(node, node.probe.load, {id: 'load', material})
+      : null,
     horizon: isProgram(node)
       ? 'One round from the loaded program. A pending socket retains its marble.'
       : '',
     types: Object.values(typeLabels).join(', '),
-    requestType: controlOnly(node) ? 'C' : undefined,
-    protocol: controlOnly(node)
-      ? 'Only one C at a time may request an operation. Each room keeps a B helper. External B and simultaneous arrivals are probes outside this protocol.'
-      : null,
-    readiness:
-      node.kind === 'Shared bit'
-        ? 'B is back in the barrel and both phase levers have returned to 1.'
-        : null,
+    requestType: node.probe?.request,
+    protocol: node.probe?.protocol,
+    readiness: node.probe?.readiness,
   };
 }
 
 export function optimization(root, id) {
   const plan = planChapter(root, id);
-  if (plan.protected)
-    return id === 'direct-shared'
-      ? {
-          title: 'Four returns · 58 wheels → 19',
-          notes: [
-            'Both layouts keep separate paths for C and B. The prototype raises each marble three levels per wheel. C and H use four wheels each, S0 uses six and S1 uses five.',
-            'The ordered exits and the ready state agree in the semantic model. The time between arrivals changes. In physics the barrel can lose a marble.',
-          ],
-        }
-      : {notes: [plan.protected]};
+  if (plan.protected) return {notes: [plan.protected]};
   const {after, removed, added, before, planned} = plan;
   const note =
     {

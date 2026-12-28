@@ -17,7 +17,6 @@ export const sections = {
     name: 'Merges',
     direction: [10, 5, 9],
     parts: ['merge0', 'merge1', 'merge2', 'merge3'],
-    note: 'Four junctions feed the barrel. Blind enters at merge0. The resident B starts at merge3.',
   },
 };
 
@@ -34,16 +33,23 @@ export function roomSections(board, routes) {
   }
   for (const [key, info] of Object.entries(sections)) {
     const ids = board.children.filter((p) => info.parts.includes(p.id.split('/')[0])).map((p) => p.id);
-    add(key, info, ids);
+    if (key === 'feed') {
+      const inlet = (name) => board.entries[name].split('/')[0];
+      const note =
+        'Blind enters at ' + inlet('L') + '. The resident B starts at ' + inlet('helper') + '.';
+      add(key, {...info, note}, ids);
+    } else add(key, info, ids);
   }
-  for (const {port, parts} of routes) {
+  for (const {port, parts, sources = [port]} of routes) {
     const wheels = parts.filter((p) => p.kind === 'FerryElevator');
     const key = port.split('.')[0];
-    const material = key === 'C' ? 'C' : 'B';
+    const names = sources.map((s) => s.split('.')[0]);
+    const material = [...new Set(names.map((name) => (name === 'C' ? 'C' : 'B')))].join(' then ');
+    const label = names.join(' + ');
     add(
       key,
       {
-        name: key + ' return',
+        name: label + ' return',
         direction: [10, 6, -4],
         material,
         note: port + ' · ' + wheels.length + ' powered wheels lift ' + material + ' to the barrel feed.',

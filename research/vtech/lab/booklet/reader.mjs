@@ -162,7 +162,7 @@ function setLayer(next, inspectWiring = false) {
       if (active.inspect) {
         const link = document.createElement('button');
         link.id = 'inspect-room';
-        link.textContent = 'Inspect fixed wiring';
+        link.textContent = active.inspect.label ?? 'Inspect fixed wiring';
         link.onclick = inspect;
         host.querySelector('.view-options').append(link);
       }

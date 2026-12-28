@@ -15,9 +15,14 @@ const wheel = trimInlet(cubeWheel({pitch, trim: true}));
 
 // Follow the path from the real discharge. The two wider S banks
 // need a 180 mm lateral separation in addition to their initial offset.
-function bank(id, from, to) {
-  const counts = {C: 4, H: 4, S0: 6, S1: 5},
-    bend = id === 'C' ? 0.1 : 0.12;
+export function bank(
+  id,
+  from,
+  to,
+  {count = {C: 4, H: 4, S0: 6, S1: 5}[id], descent, lead, west = false, radius} = {},
+) {
+  if (!(Number.isSafeInteger(count) && count > 0)) throw Error('Missing bank size');
+  const bend = radius ?? (id === 'C' ? 0.1 : 0.12);
   const instances = [],
     connections = [];
   const isS = id.startsWith('S'),
@@ -42,20 +47,23 @@ function bank(id, from, to) {
       addPart(key, key === 'lead' && isS ? trimCatch(track) : track);
     } else if (length < -1e-9) throw Error('Short ' + id + '.' + key + ' ' + length);
   }
-  straight('lead', id === 'S1' ? 0.36 : 0.42);
+  straight('lead', lead ?? (id === 'S1' ? 0.36 : 0.42));
   if (id === 'H') turn(0, 1, 0.09);
   if (first) {
     turn('a', -1, dog);
     turn('b', 1, dog);
   }
-  if (isS) addPart('drop0', dropTrack(first ? 'T-08' : 'T-15', pitch));
-  for (let i = 1; i <= counts[id]; i++) addPart('lift' + i, wheel);
-  if (isS) {
-    turn(1, 1);
+  const drop = descent ?? (isS ? (first ? 'T-08' : 'T-15') : null);
+  if (drop) addPart('drop0', dropTrack(drop, pitch));
+  for (let i = 1; i <= count; i++) addPart('lift' + i, wheel);
+  if (isS || id === 'P') {
+    // The paired phase bank approaches from the other end of the board.
+    const sign = isS ? 1 : -1;
+    turn(1, sign);
     if (first) straight('lane', 2 * dog);
-    turn(2, 1);
-    straight('back', to[2] - position[2] - (first ? 2 : 1) * bend - (first ? seam : shift));
-    turn(3, 1);
+    turn(2, sign);
+    straight('back', sign * (to[2] - position[2]) - (first ? 2 : 1) * bend - (first ? seam : shift));
+    turn(3, sign);
     straight('cross', position[0] - to[0] - (first ? bend + shift : seam));
     if (first) turn(4, -1);
   } else if (id === 'C') {
@@ -68,13 +76,18 @@ function bank(id, from, to) {
   } else {
     turn(1, -1);
     turn(2, -1);
-    straight('back', to[0] - position[0] - bend - shift);
+    straight('back', west ? to[0] - position[0] + seam : to[0] - position[0] - bend - shift);
     turn(3, -1);
-    straight('tail', position[2] - to[2] - seam);
+    straight('tail', position[2] - to[2] - (west ? bend + shift : seam));
+    if (west) turn(4, -1);
   }
   addPart(
     'collar',
-    collar({length: seam, drop: Math.max(0, position[1] - to[1]), offset: id === 'S1' ? -shift : shift}),
+    collar({
+      length: seam,
+      drop: Math.max(0, position[1] - to[1]),
+      offset: isS && !first ? -shift : shift,
+    }),
   );
   const delta = position.map((v, i) => v - to[i]);
   if (Math.hypot(...delta) > 1e-9) throw Error('Misaligned ' + id + ' ' + delta);

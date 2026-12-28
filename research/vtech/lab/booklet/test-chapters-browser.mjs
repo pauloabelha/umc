@@ -93,7 +93,12 @@ try {
         assert.equal(await p.locator('.support-plan i[title^="B-02"]').count(), 6);
       }
       if (id === 'direct-shared') {
-        assert.equal(await p.locator('#room-layout').inputValue(), 'reference');
+        assert.equal(await p.locator('#room-layout').inputValue(), 'shared');
+        await p.locator('[data-child=merge0-out]').click();
+        await p.locator('[data-child=P-lift3]').click();
+        assert.match(await p.locator('#component-contract').innerText(), /\+3 levels/);
+        await p.selectOption('#room-layout', 'reference');
+        await p.locator('#component-book summary').first().click();
         await p.locator('[data-child=C-return]').click();
         await p.locator('[data-child=C-lift1]').click();
         assert.match(await p.locator('#component-contract').innerText(), /rise is 60 mm/);

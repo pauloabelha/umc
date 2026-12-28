@@ -92,3 +92,26 @@ for (const row of [first, second]) {
   assert.deepEqual([tokenAt('right'), tokenAt('left')], row.schedule);
 }
 console.log('Transition records · retained state, status, partial exits and token identity PASS');
+
+// Labels and lesson IDs are presentation. Only the declared observation
+// domain can turn a retained value into a table of both binary poses.
+const toggle = (id, kind, probe) =>
+  leaf({
+    id,
+    kind,
+    probe,
+    inputs: ['go'],
+    outputs: ['done'],
+    initial: 0,
+    receive: ({token, value}) => ({value: 1 - value, held: [], emitted: [token], output: 'done'}),
+  });
+const renamed = toggle('foreign', 'Unregistered', {binary: true});
+assert.deepEqual(
+  transitionRows(renamed).map((r) => r[3]),
+  ['1', '1', '0', '0'],
+);
+assert.equal(transitionRows(toggle('direct-shared', 'M-08 Bit')).length, 2);
+assert.deepEqual(
+  transitionRows(toggle('one', 'X', {binary: true, request: 'C'})).map((r) => r[1]),
+  ['go · C', 'go · C'],
+);

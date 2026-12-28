@@ -9,10 +9,13 @@ import {roomNode} from './room.mjs';
 const returns = roomEdges.filter((w) => w.to === 'B.in' && w.from !== 'L.out').map((w) => w.from);
 export function poweredRoom(bit, routes) {
   if (bit !== 0 && bit !== 1) throw Error('Expected a rocker pose');
-  const room = roomNode('direct-shared', bit);
+  return withReturns(roomNode('direct-shared', bit), routes, returns);
+}
+
+export function withReturns(room, routes, ports, routeFile) {
   const children = room.children.slice(),
     wires = room.wires.slice(),
-    missing = new Set(returns);
+    missing = new Set(ports);
   const leaves = new Set();
   for (const {port, exp} of routes) {
     if (!missing.delete(port)) throw Error('Unknown or repeated return ' + port);
@@ -35,7 +38,7 @@ export function poweredRoom(bit, routes) {
         : port === 'C.return'
           ? 'returns/lift'
           : 'shared-physics/helper';
-    const source = 'research/vtech/lab/booklet/' + file + '.mjs';
+    const source = 'research/vtech/lab/booklet/' + (routeFile ?? file) + '.mjs';
     children.push(
       exp.circuit.contract({
         id,
@@ -61,12 +64,14 @@ export function poweredRoom(bit, routes) {
     inputs,
     outputs,
     lessonId,
+    probe: room.probe,
+    inletLabels: room.inletLabels,
     source,
     state,
     transition,
     children,
     wires,
-    geometry: geometry + ' Four returns add ' + leaves.size + ' transport parts.',
+    geometry: geometry + ' ' + ports.length + ' returns add ' + leaves.size + ' transport parts.',
     limits:
       'The routing is executable. Check physical receipts separately for contact failures, waiting time and rearming.',
   });

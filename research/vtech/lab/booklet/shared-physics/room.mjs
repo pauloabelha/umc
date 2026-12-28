@@ -66,21 +66,14 @@ export async function createRoomPhysics({
   const transforms = Object.assign({}, ...components.map((c) => c.transforms));
   const ids = new Set(geometry.map((s) => s.id));
   const spec = transport?.stack
-    ? experiment('powered', [
-        'merge0',
-        'merge1',
-        'merge2',
-        'merge3',
-        'B',
-        'X',
-        'C',
-        'H',
-        'merge4',
-        'D',
-        'S0',
-        'S1',
-      ])
+    ? experiment(
+        'powered',
+        ['merge0', 'merge1', 'merge2', 'merge3', 'B', 'X', 'C', 'H', 'merge4', 'D', 'S0', 'S1'],
+        transport.topology,
+        transport.topology ? transport.routes : [],
+      )
     : template;
+  const crossings = transport?.crossings ?? expectedCrossings;
   const board = {
     ...spec,
     children: spec.children.filter((c) => ids.has(c.id)),
@@ -212,10 +205,10 @@ export async function createRoomPhysics({
       sorter = 'S' + (1 - old);
     const cPass =
       observed('C') ===
-      expectedCrossings('L.out', 'B.out', 'X.control', 'C.return', 'B.out', 'X.control', 'C.exit');
+      crossings('L.out', 'B.out', 'X.control', 'C.return', 'B.out', 'X.control', 'C.exit');
     const bPass =
       observed('B') ===
-      expectedCrossings(
+      crossings(
         'B.out',
         'X.helper',
         'H.data',
@@ -235,7 +228,7 @@ export async function createRoomPhysics({
         : preload
           ? observed('B') === 'merge3.out' && word === old
           : observed('B') === '' &&
-            observed('C') === expectedCrossings('S.out', dOut, sorter + '.control') &&
+            observed('C') === crossings('S.out', dOut, sorter + '.control') &&
             word !== old);
     const stop = balls.map((ball) => ball.terminal).filter(Boolean);
     const cause = pass
@@ -282,6 +275,8 @@ export async function createRoomPhysics({
   }
   return {
     board,
+    topology: transport?.topology,
+    plan: transport?.plan,
     returnExp: transport?.returnExp,
     routes: transport?.routes,
     geometry,

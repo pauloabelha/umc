@@ -55,7 +55,7 @@ const experiments = new Map(
     'direct-shared': {
       label: 'shared bit',
       room: true,
-      note: 'B waits in the barrel. Each request sends C. Longer sequences can lose B.',
+      note: 'B waits in the barrel. Each request sends C.',
     },
   }),
 );
@@ -101,7 +101,12 @@ export function explainPhysics(component, candidate) {
   let note, reason;
   if (candidate) {
     note = spec?.note ?? (component.limits || 'Stock geometry remains unverified.');
-    if (spec?.room) note += ' ' + connections + ' actual semantic connections.';
+    if (spec?.room) {
+      const guides = component.children.filter((child) => child.kind === 'Passive Y').length;
+      note += guides
+        ? ' This layout uses ' + guides + ' custom Y guides and ' + connections + ' core connections.'
+        : ' Longer sequences can lose B. ' + connections + ' actual semantic connections.';
+    }
   } else {
     reason =
       rooms > 1
