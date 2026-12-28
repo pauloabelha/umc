@@ -80,7 +80,8 @@ export function buildDisplay(exp, loop = false) {
     group.position.fromArray(b.position);
     group.quaternion.fromArray(b.rotation);
     const part = byId.get(b.owner);
-    const skin = bitSkin(part, b, exp.entry) ?? returnSkin(part, b, mesh.geometry);
+    const skin =
+      (b.id.endsWith('/rim') ? null : bitSkin(part, b, exp.entry)) ?? returnSkin(part, b, mesh.geometry);
     if (!skin) throw Error('No part view for ' + part.kind);
     mesh.name = 'colliders';
     skin.name = 'parts';
@@ -101,8 +102,9 @@ export function buildDisplay(exp, loop = false) {
       const enclosed = group.name.includes('/cheek') || group.name.endsWith('/bowl');
       group.visible = !(inside && enclosed);
       if (mode === 'cubes' && group.children.length === 2) {
-        const pitch = loop ? 0.009 : 0.005,
-          samples = cells(part.geometry, pitch);
+        const unit = byId.get(group.userData.owner).kind === 'Support cube';
+        const pitch = unit ? 0.06 : loop ? 0.009 : 0.005,
+          samples = unit ? [new T.Vector3()] : cells(part.geometry, pitch);
         const cubes = new T.InstancedMesh(
           new T.BoxGeometry(...Array(3).fill(0.92 * pitch)),
           new T.MeshStandardMaterial({color: part.material.color}),
@@ -154,7 +156,7 @@ export function partView(host, exp, {loop = false} = {}) {
   lightBounds(scene, renderer, key, center, radius);
   const ball = new T.Mesh(
     new T.SphereGeometry(exp.radius ?? 0.0108, 32, 20),
-    plastic(exp.material === "C" ? 0xde5728 : 0x029bb4, {roughness: 0.18, clearcoat: 0.65}),
+    plastic(exp.material === 'C' ? 0xde5728 : 0x029bb4, {roughness: 0.18, clearcoat: 0.65}),
   );
   ball.castShadow = true;
   const halo = new T.Mesh(
@@ -214,7 +216,14 @@ export function partView(host, exp, {loop = false} = {}) {
     camera.position
       .copy(center)
       .add(
-        (top ? vec([0, 1, 0.0001]) : loop ? vec([0.77, 0.91, -1.05]) : vec([0.72, 0.85, 1.47]))
+        (top
+          ? vec([0, 1, 0.0001])
+          : exp.supports
+            ? vec([-1.25, 1.05, -0.86])
+            : loop
+              ? vec([0.77, 0.91, -1.05])
+              : vec([0.72, 0.85, 1.47])
+        )
           .normalize()
           .multiplyScalar(2.6),
       );
@@ -277,7 +286,7 @@ export function partView(host, exp, {loop = false} = {}) {
     inside = !inside;
     display('parts');
   });
-  insideButton.hidden = !exp.parts.some(p=>p.kind==='M-08 Bit');
+  insideButton.hidden = !exp.parts.some((p) => p.kind === 'M-08 Bit');
   const colliders = button('Colliders', () => display(mode === 'colliders' ? 'parts' : 'colliders'));
   const lattice = button('Cubes', () => display(mode === 'cubes' ? 'parts' : 'cubes'));
   function display(next) {

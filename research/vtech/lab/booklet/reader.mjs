@@ -1,3 +1,4 @@
+import {bindOptimizer} from './optimization.mjs';
 import {bindContract} from './component-page.mjs';
 import {roomBench} from './room-bench.mjs';
 import {decjzInventory} from './decjz-contract.mjs';
@@ -129,7 +130,7 @@ function openPage(id, run = null) {
   cursor = 0;
   snapshot = run ? {run, bits: run.n.initial, cursor: run.n.entry, cross: null} : null;
   references(id, run);
-  bindContract(id, run, navigate);
+  bindContract(id, run, navigate, bindOptimizer);
   if (run) renderInputEditor($('input-editor'), chapter, run.input, chooseInput);
   if (device) physicsView = createMechanismView(id);
   for (const key of ['source', 'isa', 'umc'])
@@ -244,7 +245,7 @@ function setLayer(next, inspect = false) {
       native: powered
         ? 'Blind uses the powered returns. Branch goes straight to D. Both retain the same B.'
         : hasReturn
-          ? 'Follow one B marble through the rocker, the powered lifts and the return tracks. Time is measured in discrete steps.'
+          ? 'Follow one B marble through the rocker and the powered return. Time is measured in discrete steps.'
           : ordinary
             ? 'One rocker per bit. One inlet, two exits. No helper or shared-switch protocol. Each marker is a discrete contact.'
             : 'Shared-switch contacts and pending helper state. The UMC crossing is independently checked.',
@@ -252,7 +253,7 @@ function setLayer(next, inspect = false) {
         current === 'direct-counter'
           ? 'One marble climbs three lifts on the short branch or five after a carry. The high rocker and the returns share one gravity simulation.'
           : current === 'direct-loop'
-            ? 'The rocker and all six wheels share a single gravity and contact simulation. The seams and funnel are experimental.'
+            ? 'The two arms meet before a single powered wheel. Gravity carries the marble back over a one-level drop. The Y guide, rim, supports and wheel are experimental.'
             : ordinary && window.__booklet.chapter.id === 'direct-bit'
               ? 'Rapier rigid-body model, unmeasured M-08 geometry. Gravity and collisions determine each outlet and retained hinge pose.'
               : ['direct-inc', 'direct-dec'].includes(window.__booklet.chapter.id) && ordinary

@@ -183,10 +183,15 @@ function channel(body, slots) {
 export function returnSkin(part, body, geometry) {
   switch (part.kind) {
     case 'FerryElevator':
-      return lift(body);
+      return body.shape.kind === 'trimesh' ? shell(geometry.clone(), body.color) : lift(body);
     case 'Curve90':
     case 'Ramp':
       return channel(body, part.kind === 'Curve90');
+    case 'Support cube':
+      return shell(new RoundedBoxGeometry(...body.shape.size, 2, .002),body.color);
+    case 'Y collector':
+    case 'Mounting seat':
+    case 'M-08 funnel':
     case 'Beveled seam':
       return shell(geometry.clone(), body.color);
     case 'StraightTrack':

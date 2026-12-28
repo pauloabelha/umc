@@ -10,11 +10,15 @@ if [[ "${1:-}" == "--browser" ]]; then
   done
   exit
 fi
-for test in library/test.mjs test.mjs test-{room-geometry,rocker-net,jump-source,shared-room-physical-gate,decjz-reuse}.mjs m08/test-assembly.mjs mechanisms/test-init.mjs appearance/{test-bit,test-return,room-test}.mjs; do
+for test in library/test.mjs library/test-tables.mjs test.mjs test-{room-geometry,rocker-net,jump-source,shared-room-physical-gate,decjz-reuse}.mjs m08/test-assembly.mjs mechanisms/test-init.mjs appearance/{test-bit,test-return,room-test}.mjs; do
   echo "$test"
   node "$test"
 done
 bash audit/verify.sh
+node audit/transport.mjs
+node library/test-optimizer.mjs > /dev/null
+node compact/wheel-test.mjs quick
+node compact/verify.mjs
 node library/test-powered.mjs | cmp - library/powered.jsonl
 node returns/helper-test.mjs semantic
 node m18/test-mouth.mjs quick >/dev/null
@@ -28,6 +32,8 @@ node m08/test-ports.mjs | cmp - m08/ports.jsonl
 node mechanisms/test.mjs | cmp - mechanisms/receipt.jsonl
 if [[ "${1:-}" == "--full" ]]; then
   node library/test.mjs --programs
+  node compact/verify.mjs --replay
+  node library/test-optimizer.mjs --all | LC_ALL=C sort | cmp - <(gzip -dc library/optimization.jsonl.gz)
   node shared-physics/test.mjs blind >/dev/null
   node m18/test-mouth.mjs | cmp - m18/mouth.jsonl
   node merge/test-feed.mjs | cmp - merge/receipt.jsonl

@@ -1,3 +1,4 @@
+import {optimizedLoop} from './library/optimize.mjs';
 import {board} from './m08/board.mjs';
 import {makeLoop} from './loop/assembly.mjs';
 import {relaunch} from './audit/relaunch.mjs';
@@ -128,7 +129,9 @@ export function newRun(lesson, input, schedule = {seed: 7, priority: 'control', 
   const placed = !ordinary
     ? null
     : ['counter', 'loop'].includes(lesson.direct)
-      ? makeLoop({bit: input[0], counter: lesson.direct === 'counter'})
+      ? lesson.direct === 'loop'
+        ? optimizedLoop({bit: input[0]})
+        : makeLoop({bit: input[0], counter: true})
       : board(lesson.direct, input[0]);
   const net = ordinary
     ? new RockerNet(compileRockerNet(n), placed)

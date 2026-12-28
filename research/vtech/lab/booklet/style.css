@@ -800,19 +800,39 @@ body[data-simple-bit=true] .controlbar label:last-child {display:none}
 #mechanism {order:3;}
 .powered-room .bit-stage {position:relative}
 .powered-room {margin-bottom:1rem}
-#component-book {margin:1.2rem 0 .6rem}
-#component-contract {font-size:14px;line-height:1.55;overflow-wrap:anywhere}
-#component-contract dl {display:grid;grid-template-columns:minmax(5.6rem,18%) minmax(0,1fr);gap:.35rem}
-#component-contract dd {margin:0}
-#component-contract dt {font-weight:600;color:var(--muted)}
-#component-contract button {padding:6px 9px;font-size:13px}
-#component-contract .bar {margin:12px 0}
-#component-contract .scroll {overflow:auto;max-height:22rem}
-#component-contract table {border-collapse:collapse;width:100%;font:13px/1.45 ui-monospace,monospace}
-#component-contract td,#component-contract th {border-bottom:1px solid var(--line);text-align:left;padding:6px 5px;white-space:nowrap}
-#component-contract .links {display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
-#component-contract .caption {margin:8px 0;}
-
+#component-panels {margin:1.2rem 0 .6rem}
+#component-panels > details {padding:0}
+#component-panels > details > summary {padding:14px 0;font-size:15px}
+#component-panels > details > summary span {float:right;color:var(--muted);font-weight:450;font-size:13px;max-width:60%;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+#component-panels > details > div {font-size:14px;line-height:1.55;overflow-wrap:anywhere;padding-bottom:14px}
+#component-panels dl {display:grid;grid-template-columns:minmax(5.6rem,17%) minmax(0,1fr);gap:.45rem;margin:4px 0 12px}
+#component-panels dd {margin:0}
+#component-panels dt {font-weight:600;color:var(--muted)}
+#component-panels button {padding:7px 10px;font-size:13px}
+#component-panels h3 {margin:0;font-size:14px;font-weight:650}
+#component-panels .bar {margin:0 0 12px}
+#component-panels .bar a, #component-function .bar h3 {margin-right:auto}
+#component-contract nav a {margin:0 0 0 auto;font-size:13px}
+#component-panels .scroll {overflow:auto;max-height:22rem;margin:8px 0 12px}
+#component-panels table {border-collapse:collapse;width:100%;font:13px/1.45 ui-monospace,monospace}
+#component-panels td,#component-panels th {border-bottom:1px solid var(--line);text-align:left;padding:7px 6px}
+#component-panels th {position:sticky;top:0;background:var(--soft);font:600 12px/1.5 system-ui,sans-serif;color:var(--green)}
+#component-contract .links {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:6px;margin:8px 0 14px}
+#component-contract .links button {display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left}
+#component-contract .links small {flex-shrink:0;color:var(--muted)}
+#component-panels .caption {margin:8px 0}
+#component-function tr td:nth-child(4) {border-left:1px solid var(--line)}
+#component-function td[data-field=Retained] {white-space:pre-line}
+@media (max-width:600px) {
+  #component-function h3 {width:100%}
+  #component-function table, #component-function tbody {display:block}
+  #component-function thead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  #component-function tr {display:grid;grid-template-columns:1.2fr 1fr 1fr .7fr;align-items:start;border-top:1px solid var(--line);padding:5px 0}
+  #component-function tr td,#component-function tr td:nth-child(4) {border:0;padding:4px 5px}
+  #component-function td::before {display:block;content:attr(data-field);font:500 11px/1.5 system-ui,sans-serif;color:var(--muted)}
+  #component-function td:last-child {grid-column:4;grid-row:1/3;align-self:center;text-align:center}
+  #component-contract .links button,#component-function .bar button {min-height:42px}
+}
 #inspect-room {order:3;align-self:flex-start}
 .support-plan {display:grid;grid-template-columns:repeat(4,24px);width:max-content;margin:18px auto;border-bottom:2px solid var(--ink)}
 .support-plan i {margin:1px;border-radius:3px}

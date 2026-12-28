@@ -44,14 +44,16 @@ export async function createLoop(options = {}) {
   const {bit = 0, mode = 'physics', hz = 960, counter = false} = options;
   if (!['semantic', 'physics'].includes(mode)) throw Error('Unknown Loop layer');
   if (options.disconnect && mode === 'physics') throw Error('Break a physical part with cut');
-  const exp = makeLoop(options),
+  const exp = (options.make ?? makeLoop)(options),
     c = exp.circuit,
     events = [],
-    token = {id: 'B'};
+    token = {id: options.material ?? 'B', material: options.material ?? 'B'};
   const sim = mode === 'physics' ? await physics(exp, options) : null;
   const crossing = observe(c),
     dynamic = exp.bodies.filter((b) => b.motion === 'dynamic');
-  const necks = new Map(exp.parts.filter((p) => p.kind === 'M-08 funnel').map((p) => [p.id, p.ports.out]));
+  const necks = new Map(
+    exp.parts.filter((p) => p.kind === 'M-08 funnel').map((p) => [p.id, p.ports.out]),
+  );
   let entry = null,
     active = 'funnel',
     input = 'drop',
@@ -105,7 +107,7 @@ export async function createLoop(options = {}) {
           d.ready &&
           d.component === (j ? 'B' : 'A') &&
           ((d.bit >> j) & 1) === Number(d.output === 'right') &&
-          ((pose >> j) & 1) === ((d.bit >> j) & 1)
+          ((pose >> j) & 1) === ((d.bit >> j) & 1),
       );
       if (
         !exits ||

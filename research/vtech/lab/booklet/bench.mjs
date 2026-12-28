@@ -1,3 +1,4 @@
+import {optimizedLoop} from './library/optimize.mjs';
 import {createSimple} from './loop/simple.mjs';
 import {partView} from './part-view.mjs';
 import {passage} from './m08/board.mjs';
@@ -106,6 +107,14 @@ export function bench(host, kind, bit, mode = 'physics') {
         load();
       })
     : null;
+  let material = 'B';
+  const change =
+    kind === 'loop'
+      ? button('B · normal', () => {
+          material = material === 'B' ? 'C' : 'B';
+          load();
+        })
+      : null;
   const mount = element(host, 'div', '');
   const state = element(host, 'output', '', 'm08-state');
   const line = element(host, 'p', '', 'caption bench-caption');
@@ -126,6 +135,7 @@ export function bench(host, kind, bit, mode = 'physics') {
   function start() {
     if (!loop && run.snapshot().status === 'ready') run.drop();
     started = true;
+    if (change) change.disabled = true;
   }
   function pause() {
     playing = false;
@@ -236,28 +246,44 @@ export function bench(host, kind, bit, mode = 'physics') {
     play.disabled = single.disabled = true;
     host.dataset.result = 'loading';
     state.textContent = 'Preparing parts…';
+    if (change) {
+      change.textContent = material === 'B' ? 'B · normal' : 'C · control';
+      change.title = 'Change the marble and reset this run';
+      change.disabled = started;
+      host.dataset.material = material;
+    }
     if (toggle) toggle.textContent = cut ? 'Restore return' : 'Cut return';
     try {
       const next = simple
         ? await createSimple({mode, cut, material: bit})
         : loop
-          ? await createLoop({bit, mode, cut, counter})
+          ? await createLoop({
+              bit,
+              mode,
+              cut,
+              counter,
+              ...(!counter && {make: optimizedLoop, material, mass: material === 'B' ? 0.002 : 0.004}),
+            })
           : await passage(kind, bit);
       if (version !== epoch) {
         next.dispose();
         return;
       }
       run = next;
-      view = partView(mount, run.exp, {loop});
+      view = partView(mount, change ? {...run.exp, material} : run.exp, {loop});
       wiring(mount, run.exp);
       line.textContent = simple
         ? 'Closed circuit · the same marble crosses the lift inlet on each lap.'
         : loop
           ? physical
-            ? 'Candidate · ' +
-              (counter ? 'thirteen' : 'six') +
-              ' powered lifts. Stock fit open. Some mating surfaces overlap.'
-            : 'One B marble. Step through each named outlet. A lap ends at the funnel neck.'
+            ? counter
+              ? 'Candidate · thirteen powered lifts. Stock fit open. Some mating surfaces overlap.'
+              : 'One shared wheel · ' +
+                (material === 'B' ? '2' : '4') +
+                ' g marble. The Y guide, rim, mounts and wheel are experimental.'
+            : 'One ' +
+              material +
+              ' marble. Step through each named outlet. A lap ends at the funnel neck.'
           : 'B · normal marble. Gravity and contact determine the exit. Hinge and receiver dimensions are estimates.';
       draw();
     } catch (e) {

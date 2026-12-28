@@ -39,7 +39,7 @@ export function boxes(children) {
   }
   return {vertices, indices};
 }
-export async function physics(exp, {hz = 960, x = 0, z = 0, delay = 0} = {}) {
+export async function physics(exp, {hz = 960, x = 0, z = 0, delay = 0, mass = 0.005, friction = 0.15} = {}) {
   await initRapier();
   const world = new R.World({x: 0, y: -9.81, z: 0});
   world.timestep = 1 / hz;
@@ -92,8 +92,8 @@ export async function physics(exp, {hz = 960, x = 0, z = 0, delay = 0} = {}) {
   );
   world.createCollider(
     R.ColliderDesc.ball(g.radius * u)
-      .setMass(0.005)
-      .setFriction(0.15)
+      .setMass(mass)
+      .setFriction(friction)
       .setRestitution(0),
     ball
   );

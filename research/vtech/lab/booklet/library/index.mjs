@@ -18,7 +18,8 @@ function rockerBoard(run, id, exp) {
   const key = run.lesson.direct,
     [kind, transition] = ordinary[key],
     loop = !!exp.parts.find((p) => p.id === 'funnel');
-  const source = folder + (loop ? 'loop/assembly.mjs' : 'm08/board.mjs');
+  const source =
+    folder + (key === 'loop' ? 'compact/assembly.mjs' : loop ? 'loop/assembly.mjs' : 'm08/board.mjs');
   return exp.circuit.contract({
     id,
     kind,
@@ -27,11 +28,16 @@ function rockerBoard(run, id, exp) {
     source,
     single: key === 'bit',
     entries: loop ? {drop: 'funnel.drop'} : {in: 'A.in'},
-    state: key === 'loop' ? 'One retained rocker pose.' : 'A is the low bit, B the high bit.',
+    state: ['loop', 'bit'].includes(key)
+      ? 'One retained rocker pose.'
+      : 'A is the low bit, B the high bit.',
     geometry: 'The same placed parts and sockets as the contact model.',
-    limits: loop
-      ? 'Lift clearances and stacked connectors are unmeasured.'
-      : 'Hinge friction and capture apertures remain unmeasured.',
+    limits:
+      key === 'loop'
+        ? 'The level Y, raised rim, supports and eight-pocket wheel are candidate parts.'
+        : loop
+          ? 'Lift clearances and stacked connectors are unmeasured.'
+          : 'Hinge friction and capture apertures remain unmeasured.',
     enrich(instance) {
       if (!instance.component) return {source};
       if (instance.component.name === 'M-08 Bit')

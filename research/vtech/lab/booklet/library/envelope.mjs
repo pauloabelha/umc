@@ -4,8 +4,17 @@ import {Box3, Matrix4, Quaternion, Vector3} from 'three';
 import {PITCH} from '../../catalog.mjs';
 
 const bounds = new WeakMap();
+// Older experiments use the catalogue default. A compact assembly carries
+// its own scale on each immutable component, including its mounting pieces.
+export function modelPitch(component) {
+  const pitch = component.evidence?.dimensions?.cubePitch ?? PITCH;
+  if (!Number.isFinite(pitch) || pitch <= 0) throw Error('Invalid cube pitch');
+  return pitch;
+}
+
 export function modelEnvelope(component) {
   if (bounds.has(component)) return bounds.get(component);
+  const pitch = modelPitch(component);
   const box = new Box3();
   function extend({position, rotation, shape, drive}, parent) {
     const m = new Matrix4().makeRotationFromQuaternion(new Quaternion(...(rotation ?? [0, 0, 0, 1])));
@@ -38,7 +47,7 @@ export function modelEnvelope(component) {
   const size = box
     .getSize(new Vector3())
     .toArray()
-    .map((x) => Math.max(1, Math.ceil(x / PITCH - 1e-9)));
+    .map((x) => Math.max(1, Math.ceil(x / pitch - 1e-9)));
   bounds.set(component, size);
   return size;
 }

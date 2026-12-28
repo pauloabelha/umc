@@ -6,6 +6,14 @@ function states(s) {
   return [s, ...children(s).flatMap(states)];
 }
 const marbles = ['B', 'C'];
+export function controlOnly(node) {
+  return (
+    node.kind === 'Shared bit' ||
+    isProgram(node) ||
+    ['direct-fixed-counter', 'direct-bidirectional', 'direct-decjz'].includes(node.id)
+  );
+}
+
 function variations(node) {
   const tray = ['Barrel', 'M-18'].includes(node.kind);
   const shared = node.kind === 'Shared bit';
@@ -20,7 +28,7 @@ function variations(node) {
   const result = [];
   const initial = node.initialState();
   if (tray) {
-    const find = (s) => states(s).find((c) => c.id.endsWith('/tray'));
+    const find = (s) => (node.kind === 'M-18' ? s : states(s).find((c) => c.id.endsWith('/tray')));
     for (const held of [null, ...marbles]) {
       const s = node.initialState();
       find(s).held = held ? [{material: held, id: 'prior'}] : [];
@@ -37,56 +45,116 @@ function variations(node) {
           .map((b) => b.value)
           .reverse()
           .join('') || '–';
-      result.push({s, read, materials: register || shared ? ['C'] : marbles});
+      result.push({s, read, materials: controlOnly(node) ? ['C'] : marbles});
     }
   }
   return result;
 }
-export function transitionRows(node) {
-  const simple = node.lessonId === 'simple-loop';
-  if (
+
+// The register has a C-only request protocol. Its physical sockets, like
+// those of every other component, still admit both materials.
+export function isProgram(node) {
+  return (
     node.lessonId &&
     !node.lessonId.startsWith('direct-') &&
     !['barrel', 'merge', 'magnetic', 'simple-loop'].includes(node.lessonId)
-  )
-    return [];
-  const rows = [];
-  for (const {s, read, materials} of variations(node))
-    for (const input of simple ? ['elevator.in'] : node.inputs)
-      for (const m of materials) {
-        const token = {id: 'visitor', material: m};
-        let state = simple ? startAt(node, input, token) : s;
-        const exits = [];
-        let ready = false,
-          lap = false,
-          ticks = 0;
-        const before = read(s);
-        try {
-          for (; ticks < 512 && !ready && !lap; ) {
-            const r = node.step(ticks || simple ? {} : {[input]: [token]}, state);
-            ticks++;
-            for (const [name, tokens] of Object.entries(r.outputs))
-              for (const marble of tokens) exits.push(name + ' · ' + marble.material);
-            state = r.state;
-            ready = r.ready;
-            lap =
-              !node.outputs.length &&
-              r.paths.some((p) =>
-                simple ? p.to === 'elevator.in' : p.to.startsWith('funnel.') && !p.to.endsWith('.drop'),
-              );
-          }
-          if (!ready && !lap) throw Error('No boundary reached at ' + node.id);
-          rows.push([
-            before,
-            input + ' · ' + m,
-            lap ? '↺ ' + m : exits.join(' + ') || 'held',
-            read(state),
-            ticks,
-          ]);
-        } catch (err) {
-          if (!/mixed pair/.test(err.message)) throw err;
-          rows.push([before, input + ' · ' + m, 'outside protocol', '–', '–']);
-        }
+  );
+}
+
+function requests(node, mode, materials) {
+  if (mode === 'idle') return [[]];
+  if (node.lessonId === 'simple-loop') return marbles.map((m) => [['elevator.in', m]]);
+  if (!node.inputs.length) return [[]];
+  if (mode !== 'together') return node.inputs.flatMap((port) => materials.map((m) => [[port, m]]));
+  // One optional marble per inlet. For a single inlet also exercise
+  // the smallest nontrivial collections, using a distinct ID per marble.
+  if (node.inputs.length === 1) {
+    const [p] = node.inputs;
+    return [
+      ['B', 'B'],
+      ['B', 'C'],
+      ['C', 'C'],
+    ].map((pair) => pair.map((m) => [p, m]));
+  }
+  let rows = [[]];
+  for (const port of node.inputs)
+    rows = rows.flatMap((r) => [r, ...marbles.map((m) => [...r, [port, m]])]);
+  return rows.filter((r) => r.length > 1);
+}
+
+function observe(node, {s, read}, arrivals, schedule) {
+  const simple = node.lessonId === 'simple-loop';
+  const row = {before: read(s), arrivals, schedule, exits: [], rounds: 0};
+  const group = {};
+  for (const {port, token} of arrivals) (group[port] ??= []).push(token);
+  let state = simple && arrivals.length ? startAt(node, arrivals[0].port, arrivals[0].token) : s;
+  try {
+    while (row.rounds < 512) {
+      const r = node.step(row.rounds || simple ? {} : group, state, {schedule});
+      row.rounds++;
+      state = r.state;
+      for (const [port, tokens] of Object.entries(r.outputs))
+        for (const token of tokens) row.exits.push({port, token});
+      row.lap =
+        !node.outputs.length &&
+        r.paths.some((p) =>
+          simple ? p.to === 'elevator.in' : p.to.startsWith('funnel.') && p.to !== 'funnel.drop',
+        );
+      // Stop a compiled program after its first real round. At this boundary
+      // and on a lap, marbles still occupy sockets inside the assembly.
+      if (r.ready || row.lap || isProgram(node)) {
+        row.after = read(state);
+        if (!r.ready) row.pending = states(state).flatMap((c) => Object.entries(c.pending ?? {}));
+        return row;
       }
+    }
+    row.error = 'Still running';
+  } catch (err) {
+    if (/mixed pair/.test(err.message)) row.error = 'Mixed pair required';
+    else if (/arrival schedule/.test(err.message)) row.error = 'Order required';
+    else throw err;
+  }
+  return row;
+}
+
+// Keep port names, token identities and the contact schedule separate
+// until display. No view writes to a state owned by the running lesson.
+export function transitionCases(node, mode = 'single') {
+  const rows = [];
+  const seeds = isProgram(node) ? [{s: node.initialState(), read: () => 'loaded'}] : variations(node);
+  for (const seed of seeds)
+    for (const entries of requests(node, mode, mode === 'protocol' ? seed.materials : marbles)) {
+      const arrivals = entries.map(([port, material], i) => ({
+        port,
+        token: {id: 'visitor' + i, material},
+      }));
+      const row = observe(node, seed, arrivals);
+      rows.push(row);
+      if (row.error === 'Order required' && arrivals.length === 2) {
+        const [a, b] = arrivals.map((v) => v.token.id);
+        for (const order of [
+          [a, b],
+          [b, a],
+        ])
+          rows.push(observe(node, seed, arrivals, order));
+      }
+    }
   return rows;
+}
+
+// Original five-column projection for serialized booklet receipts.
+export function transitionRows(node) {
+  if (isProgram(node)) return [];
+  const socket = ({port, token}) => port + ' · ' + token.material;
+  return transitionCases(node, 'protocol').map((row) => [
+    row.before,
+    row.arrivals.length ? socket(row.arrivals[0]) : '∅',
+    row.error
+      ? 'outside protocol'
+      : row.lap
+        ? '↺ ' + row.arrivals[0].token.material
+        : row.exits.map(socket).join(' + ') || (row.arrivals.length ? 'held' : '∅'),
+    row.after ?? '–',
+    row.error ? '–' : row.rounds,
+  ]);
 }

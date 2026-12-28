@@ -17,7 +17,7 @@ export const content = {
   'direct-loop': [
     '02b · Feedback',
     'One-Bit Loop',
-    'Both exits bring one marble back to the same rocker. Each return triggers another flip. One bit alternates between 0 and 1. The logical loop needs a powered return in a real assembly.',
+    'Both exits bring one marble back to the same rocker. Each return triggers another flip. One bit alternates between 0 and 1. Join the two branches first and they can share one lift.',
     'Count returns at the funnel. Then cut the return and drop again.',
     'Remove the return: the marble performs exactly one flip instead of a sequence.',
   ],

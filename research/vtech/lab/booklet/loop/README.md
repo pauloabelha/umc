@@ -6,7 +6,9 @@
 
 [Loop](simple.mjs) has no Bit and no external sockets. A single B or C starts at the wheel intake. After the lift it traverses four turns, three straights and one descending ramp before crossing the intake again. One circuit takes nine semantic rounds. The contact model measures the moving sphere independently. See [the cuts](test-simple.mjs) and [measured crossings](simple.jsonl). Removing the return prevents a first lap. Blocking any single joint on the second lap preserves the entire first lap. The physical obstruction follows a fixed timer.
 
-## One-Bit Loop and counter
+## Reference One-Bit Loop and counter
+
+The [one-wheel candidate](../compact/README.md) now runs in One-Bit Loop. The following six-wheel assembly remains available as a reproducible reference. The counter is unchanged.
 
 Start One-Bit Loop at 1. The first marble tips A to the left. It passes three driven wheels and follows a ramp back to the funnel. At the neck, read 0. The next visit tips the same arm right. Cut the return and the arm still moves once, but no lap finishes. There is only one B (normal) marble. No C (control) marble is needed.
 

@@ -7,7 +7,7 @@ const files = {merge: 'merge/dynamics.mjs', barrel: 'm18/dynamics.mjs', magnetic
 const wires = {
   inc: 'm08/board.mjs',
   dec: 'm08/board.mjs',
-  loop: 'loop/assembly.mjs',
+  loop: 'compact/assembly.mjs',
   bit: 'm08/assembly.mjs',
   counter: 'loop/assembly.mjs',
   shared: 'library/powered.mjs',
@@ -73,7 +73,7 @@ export function references(id, run) {
     barrel: 'm18/README.md',
     merge: 'merge/PROTOCOL.md',
     'direct-bit': 'm08/README.md',
-    'direct-loop': 'loop/README.md',
+    'direct-loop': 'compact/README.md',
     'direct-counter': 'loop/README.md',
     'direct-shared': 'shared-physics/PROTOCOL.md',
   };

@@ -5,7 +5,7 @@ import {Vector3, Quaternion, Box3, Ray, Triangle} from 'three';
 import {makeLoop} from './assembly.mjs';
 import {boxes} from './dynamics.mjs';
 
-function triangles(body) {
+export function triangles(body) {
   const {position, shape, rotation} = body;
   const s =
     shape.kind === 'trimesh'
@@ -69,5 +69,6 @@ export function clearance(exp) {
     }
   return hits;
 }
-for (const counter of [false, true])
-  console.log(JSON.stringify({counter, hits: clearance(makeLoop({counter}))}));
+if (process.argv[1]?.endsWith('/loop/clearance.mjs'))
+  for (const counter of [false, true])
+    console.log(JSON.stringify({counter, hits: clearance(makeLoop({counter}))}));

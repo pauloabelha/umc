@@ -8,7 +8,7 @@ The 57-page *Fixed Wiring Edition* and the interactive lessons share a [chapter 
 
 The program chapters follow **MarbleC → Marbly → UMC → VTech semantics → VTech physics**. Direct circuits start at their UMC wiring. Each physics view identifies its tested extent and any missing parts.
 
-Each lesson has a **Component** section. Open it to inspect the [recursive component library](research/vtech/lab/booklet/library/README.md), trace a named connection or run a transition table. The Bit lesson includes a construction plan with a colored unit cube for each level under each mounting point.
+Open **Structure** in any lesson to explore the [recursive component library](research/vtech/lab/booklet/library/README.md). **Semantics** shows the transition table for the selected part. **Wiring optimization** explains the [one-wheel return](research/vtech/lab/booklet/compact/README.md) and the limits of sharing a path. The Bit lesson includes a construction plan with a colored unit cube for each level under each mounting point.
 
 ## Papers
 

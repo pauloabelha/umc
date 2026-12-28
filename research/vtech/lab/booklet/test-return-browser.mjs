@@ -26,10 +26,24 @@ try {
             [selector, key, val],
           );
         await wait('result', 'ready');
+        if (kind === 'loop' && width === 1440) {
+          await button('B · normal').click();
+          await wait('material', 'C');
+          await wait('result', 'ready');
+        }
         await canvas.waitFor();
         assert(await canvas.isVisible());
         const owners = await canvas.getAttribute('data-owners');
-        assert.equal(owners.split(' ').length, kind === 'counter' ? 44 : 22);
+        assert.equal(owners.split(' ').length, kind === 'counter' ? 44 : 59);
+        if (kind === 'loop') {
+          const ids = owners.split(' ');
+          assert.deepEqual(
+            ids.filter((id) => id.includes('lift')),
+            ['lift'],
+          );
+          assert.equal(ids.filter((id) => id.startsWith('support-')).length, 38);
+          assert(ids.includes('merge') && ids.includes('back') && ids.includes('A'));
+        }
         await button('2D').click();
         await button('Cubes').click();
         assert(Number(await canvas.getAttribute('data-cells')) > 20);
@@ -70,8 +84,11 @@ try {
             const original = window.requestAnimationFrame;
             const earlier = performance.now() - 5;
             window.requestAnimationFrame = (fn) => original.call(window, () => fn(earlier));
-            try { button.click(); }
-            finally { window.requestAnimationFrame = original; }
+            try {
+              button.click();
+            } finally {
+              window.requestAnimationFrame = original;
+            }
           });
         } else await button('Play').click();
         await p.waitForFunction(

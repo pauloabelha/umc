@@ -1,4 +1,5 @@
-import {modelEnvelope} from './envelope.mjs';
+import {modelEnvelope, modelPitch} from './envelope.mjs';
+import {drops, wheelRise, proposedFall} from '../compact/drops.mjs';
 import {m03CollectorModel} from '../../m03-t10-model.mjs';
 import {construction, pillars} from '../../../../../src/construction.js';
 import {STOCK, colors} from '../../catalog.mjs';
@@ -9,26 +10,54 @@ const cubes = ['B-01', 'B-02', 'B-03', 'B-05'];
 const bit = {
   size: [4, 3, 3],
   basis: 'Specified envelope. Measure both outlet centres, the intake, feet and clearance.',
-  proposedDrop: 2,
+  proposedDrop: proposedFall,
   inletFace: 'up',
 };
 const wheel = {
-  rise: 3,
+  rise: wheelRise,
   basis:
-    '5423 Ultimate Set, steps 1-1 to 1-3. Five levels at discharge and two at intake. Verify wheel clearance.',
+    '5423 Ultimate Set, steps 2-2, 2-7 and 2-10. Five levels at discharge and two at intake. Verify wheel clearance.',
 };
 const profiles = {
   'M-08 Bit': bit,
   FerryElevator: wheel,
   'M-03': {basis: 'Measure bowl rim, outlet and bottom mount.'},
   'M-08 funnel': {basis: 'Measure the rim, neck and overlap with the rocker.'},
+  'Y collector': {basis: 'Level two-arm guide. No matching stock junction has been verified.'},
+  'Support cube': {basis: 'One colored block per level. Check the stud and socket spacing.'},
+  'Mounting seat': {basis: 'Proposed fixture below one level. Check foot contact and clearance.'},
   'Beveled seam': {basis: 'Experimental seam. No stock connector identified.'},
   StraightTrack: {basis: 'Match track length and tongue pitch to the installed span.'},
   Ramp: {basis: 'Measure rise and run for this slope.'},
   Curve90: {basis: 'Match this bend radius to a stock turn.'},
 };
+// The drop catalogue gives the route in width, depth, height. A mounted
+// channel can extend farther, so reserve its simulated shell separately.
+function dropProfile(node, candidate, drop) {
+  const [width, depth, height] = drop.envelope;
+  const route = drop.envelope.join(' × ');
+  const shell = candidate
+    ? `Grid includes the simulated walls at ${modelPitch(candidate) * 1000} mm pitch. `
+    : '';
+  return {
+    id: node.id,
+    partId: drop.id,
+    heights: {in: drop.fall, out: 0},
+    size: candidate ? modelEnvelope(candidate) : [width, height, depth],
+    basis: `${drop.id} · ${drop.source}. Route ${route} (width × depth × height) with a fall of ${drop.fall}. ${shell}Measure the shell and clips.`,
+  };
+}
+
 function profile(node) {
   const stock = STOCK[node.kind];
+  const candidate = node.kind === 'M-03' ? collector : node.placement?.component;
+  const {dropLeaf, dimensions} = candidate?.evidence ?? {};
+  // Keep one nominal span for each part, including unplaced device
+  // graphs. An installed collider can require a larger reservation.
+  const dropId = dropLeaf ?? node.kind;
+  const drop = drops.find((d) => d.id === dropId);
+  if (drop) return dropProfile(node, candidate, drop);
+  if (dropLeaf) throw Error('Unknown drop ' + dropLeaf);
   const spec =
     profiles[node.kind] ??
     (stock
@@ -37,22 +66,22 @@ function profile(node) {
   if (!spec) return null;
   const offsets = {};
   if (spec === wheel) Object.assign(offsets, {in: 0, out: wheel.rise});
+  if (dimensions?.cubePitch && candidate.elevation === 'level')
+    for (const port of Object.keys(candidate.ports)) offsets[port] = 0;
   // A requested envelope does not establish a drop. Keep -2 a hypothesis.
   if (stock)
     for (const [key, p] of stock.ports) {
       const alias = node.kind === 'M-56' ? ({out: 'control', drop: 'helper'}[key] ?? key) : key;
       offsets[alias] = p[1];
     }
-  const candidate = node.kind === 'M-03' ? collector : node.placement?.component;
   if (!spec.size && candidate)
     return {
       ...spec,
       id: node.id,
+      ...(dimensions?.partId ? {partId: dimensions.partId} : {}),
       heights: offsets,
       size: modelEnvelope(candidate),
-      basis:
-        spec.basis +
-        ' Grid reservation from simulated surfaces at the provisional 40 mm pitch. Stock dimensions open.',
+      basis: `${dimensions?.partId ? dimensions.partId + ' · ' : ''}${spec.basis} Simulated surfaces at a provisional ${modelPitch(candidate) * 1000} mm pitch. Stock dimensions open.`,
     };
   return {...spec, id: node.id, heights: offsets};
 }

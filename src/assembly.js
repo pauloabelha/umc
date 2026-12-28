@@ -294,3 +294,15 @@ export function startAt(node, socket, token) {
   if (!launch(node, state)) throw Error('Unknown launch socket ' + socket);
   return state;
 }
+
+// An ideal wiring can retain the exact transition of an installed part
+// without inheriting the old socket coordinates. Never mutate its instance.
+export function unplace(node, id = node.id) {
+  const plan = plans.get(node);
+  if (!plan) throw Error('Unknown assembly');
+  if (!plan.receive && id !== node.id) throw Error('Cannot rename an opaque board');
+  if (!node.frames && !node.placement && id === node.id) return node;
+  const copy = Object.freeze({...node, id: name(id), frames: undefined, placement: undefined, heights: {}});
+  plans.set(copy, plan);
+  return copy;
+}
