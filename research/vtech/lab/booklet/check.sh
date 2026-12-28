@@ -10,7 +10,7 @@ if [[ "${1:-}" == "--browser" ]]; then
   done
   exit
 fi
-for test in library/test.mjs library/test-tables.mjs test.mjs test-{room-geometry,rocker-net,jump-source,shared-room-physical-gate,decjz-reuse}.mjs m08/test-assembly.mjs mechanisms/test-init.mjs ../m56/test-part-appearance.mjs appearance/{test-bit,test-return,room-test}.mjs; do
+for test in test-availability.mjs test-transition-records.mjs test-physical-plan.mjs library/test.mjs library/test-tables.mjs test.mjs test-{room-geometry,rocker-net,jump-source,shared-room-physical-gate,decjz-reuse}.mjs m08/test-assembly.mjs mechanisms/test-init.mjs ../m56/test-part-appearance.mjs appearance/{test-bit,test-return,room-test}.mjs; do
   echo "$test"
   node "$test"
 done

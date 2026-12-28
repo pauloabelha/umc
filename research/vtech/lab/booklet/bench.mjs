@@ -1,4 +1,5 @@
-import {optimizedLoop} from './library/optimize.mjs';
+import {observations} from './player.mjs';
+import {makeCompact} from './compact/assembly.mjs';
 import {createSimple} from './loop/simple.mjs';
 import {partView} from './part-view.mjs';
 import {passage} from './m08/board.mjs';
@@ -12,7 +13,8 @@ function element(parent, tag, text, cls) {
   return e;
 }
 function wiring(host, exp) {
-  const details = element(host, 'details', '', 'bench-links');
+  host.querySelector('.wiring')?.remove();
+  const details = element(host, 'details', '', 'bench-links wiring');
   element(details, 'summary', 'Parts and connections');
   if (exp.parts.some((p) => p.kind === 'M-08 Bit'))
     element(
@@ -34,8 +36,8 @@ export function ordinaryView(host, exp) {
   host.replaceChildren();
   const view = partView(host, exp);
   const state = element(host, 'output', '', 'm08-state');
-  element(host, 'p', 'B · normal marble. Each step marks an outlet.', 'caption');
-  wiring(host, exp);
+  const evidence = document.getElementById('stock-evidence');
+  wiring(evidence, exp);
   return {
     update(bits, cursor, cross) {
       view.update(exp.observation(bits, cross));
@@ -57,6 +59,7 @@ export function ordinaryView(host, exp) {
     },
     dispose() {
       view.dispose();
+      evidence.replaceChildren();
       host.replaceChildren();
     },
   };
@@ -64,7 +67,7 @@ export function ordinaryView(host, exp) {
 
 // Pausing and changing perspective preserve the same world, including
 // motor phase. Only the explicit reset, input edits and rewiring start over.
-export function bench(host, kind, bit, mode = 'physics') {
+export function bench(host, kind, bit, mode, {builder, assembly}) {
   const simple = kind === 'simple-loop',
     counter = kind === 'counter',
     loop = simple || kind === 'loop' || counter,
@@ -116,12 +119,15 @@ export function bench(host, kind, bit, mode = 'physics') {
         })
       : null;
   const mount = element(host, 'div', '');
+  mount.after(controls);
   const state = element(host, 'output', '', 'm08-state');
   const line = element(host, 'p', '', 'caption bench-caption');
   const laps = element(host, 'div', '', 'lap-strip');
   const history = element(host, 'details', '', 'bench-links');
   element(history, 'summary', 'Observed crossings');
   const trace = element(history, 'pre', '');
+  const details = observations(line, history);
+  host.append(details);
   let run,
     view,
     cut = false,
@@ -255,23 +261,32 @@ export function bench(host, kind, bit, mode = 'physics') {
     if (toggle) toggle.textContent = cut ? 'Restore return' : 'Cut return';
     try {
       const next = simple
-        ? await createSimple({mode, cut, material: bit})
+        ? await createSimple({mode, cut, material: bit, base: assembly, builder})
         : loop
           ? await createLoop({
               bit,
               mode,
               cut,
               counter,
-              ...(!counter && {make: optimizedLoop, material, mass: material === 'B' ? 0.002 : 0.004}),
+              make: cut ? (counter ? undefined : makeCompact) : () => assembly,
+              ...(!counter && {material, mass: material === 'B' ? 0.002 : 0.004}),
             })
-          : await passage(kind, bit);
+          : await passage(kind, bit, assembly);
       if (version !== epoch) {
         next.dispose();
         return;
       }
+      if (!cut) {
+        try {
+          builder.check(next.exp);
+        } catch (error) {
+          next.dispose();
+          throw error;
+        }
+      }
       run = next;
       view = partView(mount, change ? {...run.exp, material} : run.exp, {loop});
-      wiring(mount, run.exp);
+      wiring(details, run.exp);
       line.textContent = simple
         ? 'Closed circuit · the same marble crosses the lift inlet on each lap.'
         : loop

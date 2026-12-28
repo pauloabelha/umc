@@ -1,13 +1,12 @@
 // Read-only cameras. A cutaway hides other subassemblies, never their
 // contacts. Tapping a marble selects its actual position in the same world.
-export function roomNavigation(stage, scene, onView) {
+export function roomNavigation(frame, scene, onView) {
   const bar = document.createElement('nav'),
     caption = document.createElement('p');
   bar.className = 'room-lens';
   bar.setAttribute('aria-label', 'Shared bit cutaway');
   caption.className = 'room-choice';
-  stage.before(bar);
-  stage.after(caption);
+  frame.querySelector('.view-options').prepend(bar, caption);
   const buttons = new Map();
   function add(parent, text, fn) {
     const b = document.createElement('button');
@@ -68,7 +67,7 @@ export function roomNavigation(stage, scene, onView) {
     'all',
     add(bar, 'All tracks', () => go(selected === 'all' ? 'memory' : 'all')),
   );
-  caption.after(live);
+  frame.after(live);
   for (const m of ['B', 'C']) {
     const b = add(live, m, () => {
       if (!last?.locations[m]) return;

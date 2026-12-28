@@ -38,6 +38,21 @@ try {
     }
     const select = (id) => p.selectOption('#chapter-picker', id);
     const layer = (name) => p.locator('[data-layer=' + name + ']').click();
+    async function checkReader(id) {
+      const scope = p.locator('#circuit-window');
+      const stage = scope.locator(':is(canvas, #direct-diagram svg, .upper-grid):visible');
+      await stage.first().waitFor();
+      assert.equal(await stage.count(), 1, id + ' has a single stage');
+      assert.equal(await scope.locator('.playback:visible,.bit-controls:visible').count(), 1, id);
+      assert.equal(await scope.locator('[data-layer][aria-pressed=true]:visible').count(), 1, id);
+      assert.equal(await scope.locator('.view-options:visible').count(), 0, id);
+      assert.equal(await p.locator('#lesson-close details[open]').count(), 0, id);
+      assert.equal(await p.locator('#references #chapter').count(), 1, id);
+      assert.equal(await p.locator('#component-panels > details > summary:visible').count(), 3, id);
+      assert.equal(await scope.locator('.observations > summary:visible').count(), 1, id);
+      const bounds = await stage.boundingBox();
+      assert(bounds.width >= 300 && bounds.height >= 245, id + ' stage size');
+    }
     const finish = async () => {
       await p.locator('#finish').click();
       await p.waitForFunction(() => window.__booklet.run.done && !window.__booklet.queued);
@@ -45,6 +60,15 @@ try {
     };
     for (const id of chapters) {
       await select(id);
+      await checkReader(id);
+      const physics = p.locator('[data-layer=physics]');
+      const direct = id.startsWith('direct-');
+      const device = ['merge', 'barrel', 'magnetic'].includes(id);
+      const open = direct
+        ? ['direct-decjz', 'direct-fixed-counter', 'direct-bidirectional'].includes(id)
+        : !device && id !== 'simple-loop';
+      assert.equal(await physics.getAttribute('data-availability'), open ? 'open' : 'candidate', id);
+      assert.equal(await p.locator('#physics-status').textContent(), open ? 'Open' : '', id);
       await p.locator('#component-book summary').first().click();
       await p.locator('#component-contract dl').first().waitFor();
       if (id === 'direct-bit') {
@@ -87,14 +111,14 @@ try {
           await p.waitForFunction((el) => el.dataset.result === 'fail', await box.elementHandle());
           assert.equal(await box.getAttribute('data-laps'), '0');
         }
-      } else if (['merge', 'barrel', 'magnetic'].includes(id)) {
+      } else if (device) {
         await p.locator('#mechanism-diagram canvas').waitFor();
       } else {
-        const direct = id.startsWith('direct-');
         assert.equal(await p.locator('[data-layer=source]').isHidden(), direct);
         assert.equal(await p.locator('[data-layer=isa]').isHidden(), direct);
         assert((await p.locator('[data-input-bit]').count()) > 0);
         if (!direct) {
+          assert.equal(await p.locator('body').getAttribute('data-execution-layer'), 'source');
           for (const upper of ['source', 'isa']) {
             await layer(upper);
             if (id === 'loop') {
@@ -107,6 +131,12 @@ try {
               assert.equal(await p.locator('#upper-log li').count(), 1);
             }
             await p.locator('#upper-step').click();
+            if (id === 'loop') {
+              const progress = await p.locator('#upper-progress').innerText();
+              await layer('umc');
+              await layer(upper);
+              assert.equal(await p.locator('#upper-progress').innerText(), progress);
+            }
             if (await p.locator('#upper-run').isEnabled()) await p.locator('#upper-run').click();
             assert((await p.locator('#upper-log li').count()) > 1);
           }
@@ -118,13 +148,29 @@ try {
         const room = await p.evaluate(() => window.__booklet.run.net.kind !== 'ordinary-rockers');
         if (id === 'direct-shared') await p.locator('#transport canvas').waitFor();
         else if (room) {
+          await p.locator('#net').waitFor();
+          assert(await p.locator('#room3d').isHidden());
+          await p.locator('#view-room').click();
           await p.locator('#room3d').waitFor();
+          assert(await p.locator('#net').isHidden());
+          await p.locator('#view-circuit').click();
           await p.locator('#net').waitFor();
         } else await p.locator('#circuit-window canvas:visible').first().waitFor();
+        const beforeNotes = await p.evaluate(() => window.__booklet.displayedContacts);
         await layer('physics');
-        if (room && id !== 'direct-shared')
+        if (room && id !== 'direct-shared') {
           assert.match(await p.locator('#physical-scope').innerText(), /open|No connected/);
-        else await p.locator('#physical-scope canvas').waitFor();
+          assert.equal(await physics.getAttribute('aria-expanded'), 'true');
+          assert.equal(await p.locator('#physical-scope canvas').count(), 0);
+          assert.equal(await p.locator('body').getAttribute('data-execution-layer'), 'native');
+          assert(await p.locator('#net').isVisible());
+          if (id === 'direct-decjz') await p.locator('#close-gap').click();
+          else await layer('physics');
+          assert.equal(await p.evaluate(() => window.__booklet.displayedContacts), beforeNotes);
+          assert.equal(await p.evaluate(() => window.__booklet.run.net.calls), 1);
+          assert.equal(await physics.getAttribute('aria-expanded'), 'false');
+          assert(await p.locator('#physics-note').isHidden());
+        } else await p.locator('#physical-scope canvas').waitFor();
         if (['direct-problem', 'direct-fixed-counter', 'direct-bidirectional', 'not'].includes(id)) {
           await layer('umc');
           await finish();

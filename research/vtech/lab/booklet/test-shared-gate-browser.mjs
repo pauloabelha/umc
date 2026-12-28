@@ -1,5 +1,6 @@
 import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
+import {setPanel, viewTools} from './browser-tools.mjs';
 const b = await chromium.launch({
   executablePath: process.env.CHROME_BIN,
   headless: true,
@@ -29,6 +30,7 @@ try {
       assert(parts.includes('D') && parts.includes('C-lift'));
       if (owners) assert.equal(owners, parts);
       owners = parts;
+      await viewTools(box);
       const sections = new Set();
       const shown = async () => (await canvas.getAttribute('data-shown')).split(' ');
       for (const label of ['Bit', 'Barrel', 'Merges', 'C', 'S0', 'S1', 'H']) {
@@ -58,6 +60,7 @@ try {
       assert.equal((await shown()).join(' '), parts);
       assert.equal(await canvas.getAttribute('data-framing'), 'all');
       await button('All tracks').click();
+      await viewTools(box, false);
       await box.getByLabel('Simulation speed').selectOption(layer === 'native' ? '64' : 'max');
       await button('Place B').click();
       await p.waitForFunction(
@@ -68,7 +71,9 @@ try {
       const tick = await box.getAttribute('data-time');
       await box.locator('[data-ball=B]').click();
       assert.equal(await canvas.getAttribute('data-section'), 'pair');
+      await viewTools(box);
       await button('Fit').click();
+      await viewTools(box, false);
       assert.equal(await box.getAttribute('data-time'), tick);
       const initial = Number(await box.getAttribute('data-word'));
       for (const [index, op] of (layer === 'native'
@@ -113,12 +118,14 @@ try {
       await p.screenshot({path: '/tmp/shared-' + layer + '-' + width + '.png'});
     }
     const scope = p.locator('#physical-scope');
+    await setPanel(scope, 'details.installed');
     for (const label of ['3 × M-08 rocker', '1 × M-18 barrel', '3 × M-56 sorter', '5 × merge'])
       assert(await scope.getByRole('button', {name: label, exact: true}).isVisible());
     assert.match(await scope.innerText(), /20 actual semantic connections/);
     await scope.getByRole('button', {name: 'Inspect fixed wiring'}).click();
     assert.equal(await p.locator('body').getAttribute('data-execution-layer'), 'native');
     await p.locator('[data-layer=physics]').click();
+    await setPanel(scope, 'details.installed');
     await scope.getByRole('button', {name: '5 × merge'}).click();
     assert(await p.locator('#mechanism').isVisible());
     await p.getByRole('button', {name: 'VTech physics'}).click();

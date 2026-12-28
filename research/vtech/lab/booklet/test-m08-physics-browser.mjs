@@ -1,5 +1,6 @@
 import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
+import {viewTools} from './browser-tools.mjs';
 const browser = await chromium.launch({
   executablePath: process.env.CHROME_BIN,
   headless: true,
@@ -17,8 +18,9 @@ try {
     const scope = p.locator('#physical-scope');
     const drop = scope.getByRole('button', {name: 'Drop marble'});
     await drop.waitFor();
-    await p.waitForFunction(() => !document.querySelector('#physical-scope button').disabled);
-    assert.equal(await p.locator('#mode-badge').textContent(), 'M-08 · physics model');
+    await p.waitForFunction(() => document.querySelector('#physical-scope').dataset.result === 'ready');
+    assert.equal(await p.locator('#mode-badge').textContent(), 'Candidate physics');
+    assert.match(await p.locator('#model-scope').textContent(), /M-08 rocker/);
     for (let i = 1; i <= 5; i++) {
       await drop.click();
       await p.waitForFunction(
@@ -32,18 +34,20 @@ try {
     }
     // Changing the initial state explicitly creates a fresh physical test.
     await p.locator('[data-input-bit="0:0"]').click();
-    await p.waitForFunction(() => !document.querySelector('#physical-scope button').disabled);
+    await p.waitForFunction(() => document.querySelector('#physical-scope').dataset.result === 'ready');
     assert.equal(await scope.getAttribute('data-pose'), '1');
     await drop.click();
     await p.waitForFunction(() => document.querySelector('#physical-scope').dataset.drops === '1');
     assert.equal(await scope.getAttribute('data-pose'), '0');
     if (width === 390) {
+      await viewTools(scope);
       await scope.getByRole('button', {name: 'Inside'}).click();
+      await viewTools(scope, false);
       await p.waitForTimeout(350);
       await p.screenshot({path: '/tmp/m08-physics-mobile.png', fullPage: true});
     }
     await p.locator('[data-layer=native]').click();
-    const n = p.locator('#m08-view');
+    const n = p.locator('#stock-view');
     await n.locator('canvas').waitFor();
     for (let i = 1; i <= 8; i++) {
       await p.locator('#cross').click();

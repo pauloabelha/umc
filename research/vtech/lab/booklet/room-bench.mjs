@@ -1,3 +1,4 @@
+import {stageWithTools, observations} from './player.mjs';
 import {roomNavigation} from './room-navigation.mjs';
 import {createScene} from './mechanisms/scene.mjs';
 
@@ -43,6 +44,7 @@ export function roomBench(host, bit, semantic, layout) {
   for (const n of [0.25, 1, 4, 16, 64]) speed.append(new Option(n + '×', n, n === 4, n === 4));
   if (!semantic) speed.append(new Option('Max', 'max'));
   button(controls, 'Reset', init);
+  controls.append(speed);
   const stage = el(body, 'div', 'bit-stage');
   const status = el(body, 'output', 'm08-state');
   const modes = el(body, 'div', 'part-bar');
@@ -90,6 +92,9 @@ export function roomBench(host, bit, semantic, layout) {
   const trace = el(body, 'details', 'bench-links');
   el(trace, 'summary', '', 'Observed contacts');
   const log = el(trace, 'pre');
+  const camera = stageWithTools(stage, modes);
+  body.prepend(camera);
+  body.append(observations(caption, trace));
   function pause() {
     playing = false;
     cancelAnimationFrame(frame);
@@ -177,7 +182,7 @@ export function roomBench(host, bit, semantic, layout) {
             press(follow, false);
             scene.follow(false);
           });
-          navigation = roomNavigation(stage, scene, watch);
+          navigation = roomNavigation(camera, scene, watch);
           for (const b of [follow, cubes, colliders]) press(b, false);
           project(false);
         } catch (err) {

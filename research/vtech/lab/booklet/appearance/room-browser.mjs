@@ -1,5 +1,6 @@
 import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
+import {viewTools} from '../browser-tools.mjs';
 
 const base = process.env.UMC_URL ?? 'http://127.0.0.1:4173';
 const browser = await chromium.launch({
@@ -25,6 +26,7 @@ try {
     await page.goto(base + '/research/vtech/lab/booklet/index.html?lesson=direct-shared');
     await page.locator('[data-layer=native]').click();
     await page.locator('#inspect-room').click();
+    await page.locator('#view-room').click();
     const canvas = page.locator('#room3d');
     await canvas.scrollIntoViewIfNeeded();
     const sample = () =>
@@ -46,6 +48,7 @@ try {
     const focused = await sample();
     assert.equal(focused.selectedOwner, point.owner);
     assert(focused.chromatic > 1000);
+    await viewTools(page);
     await page.locator('#room-geometry').click();
     const geometry = await sample();
     assert.equal(geometry.appearance, 'geometry');
@@ -65,6 +68,7 @@ try {
     }
     await page.locator('#room-reset').click();
     await page.locator('#room-orbit').click();
+    await viewTools(page, false);
     await page.locator('#step').click();
     assert((await sample()).calls > start.calls);
     assert.deepEqual(errors, []);

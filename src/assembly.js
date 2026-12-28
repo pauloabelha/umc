@@ -43,6 +43,9 @@ function contract({id, kind, inputs, outputs, ...meta}) {
     outputs,
     inputTypes: types(inputs),
     outputTypes: types(outputs),
+    session(state) {
+      return session(this, state);
+    },
     initialState() {
       return initialState(this);
     },
@@ -270,6 +273,47 @@ export function step(node, arrivals = {}, state = initialState(node), {schedule 
   return {...result, ready, status, events: ctx.events, paths: ctx.paths};
 }
 
+// One session owns the retained state, never the component definition.
+// Run admits the collection once. Further rounds only advance what is
+// already in the component. A bound pauses feedback with its state intact.
+function session(component, initial = component.initialState()) {
+  let state = initial;
+  function advance(arrivals = {}, options) {
+    const result = component.step(arrivals, state, options);
+    state = result.state;
+    return result;
+  }
+  return {
+    get state() {
+      return state;
+    },
+    step: advance,
+    run(arrivals = {}, {limit = 512, ...options} = {}) {
+      if (!Number.isSafeInteger(limit) || limit <= 0) throw Error('Expected a positive round limit');
+      const outputs = outlets(component),
+        events = [],
+        paths = [];
+      let result,
+        rounds = 0;
+      do {
+        try {
+          result = advance(rounds === 0 ? arrivals : {}, options);
+        } catch (error) {
+          // An unsuccessful contact cannot erase earlier completed rounds.
+          if (rounds && error instanceof Error)
+            error.completed = {...result, outputs, events, paths, rounds};
+          throw error;
+        }
+        rounds++;
+        for (const port of component.outputs) outputs[port].push(...result.outputs[port]);
+        events.push(...result.events);
+        paths.push(...result.paths);
+      } while (!result.ready && rounds < limit);
+      return {...result, outputs, events, paths, rounds};
+    },
+  };
+}
+
 // Seed an empty closed circuit at an actual inlet. The caller supplies a
 // marble once, before the first round. No route or later call can re-seed it.
 export function startAt(node, socket, token) {
@@ -302,7 +346,13 @@ export function unplace(node, id = node.id) {
   if (!plan) throw Error('Unknown assembly');
   if (!plan.receive && id !== node.id) throw Error('Cannot rename an opaque board');
   if (!node.frames && !node.placement && id === node.id) return node;
-  const copy = Object.freeze({...node, id: name(id), frames: undefined, placement: undefined, heights: {}});
+  const copy = Object.freeze({
+    ...node,
+    id: name(id),
+    frames: undefined,
+    placement: undefined,
+    heights: {},
+  });
   plans.set(copy, plan);
   return copy;
 }

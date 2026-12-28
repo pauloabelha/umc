@@ -14,7 +14,15 @@ try {
       (process.env.UMC_URL ?? 'http://127.0.0.1:5197') + '/research/vtech/lab/booklet/index.html',
     );
     await page.waitForFunction(() => window.__booklet);
-    assert.equal(await page.locator('#tabs button[data-id],#direct-tabs button[data-id]').count(), 23);
+    const picker = page.locator('#chapter-picker');
+    assert(await picker.isVisible());
+    assert.equal(await picker.locator('option').count(), 26);
+    const circuits = await picker
+      .locator('option')
+      .evaluateAll(
+        (items) => items.filter((item) => !['merge', 'barrel', 'magnetic'].includes(item.value)).length,
+      );
+    assert.equal(circuits, 23);
     for (const [id, input] of [
       ['not', 0],
       ['not', 1],

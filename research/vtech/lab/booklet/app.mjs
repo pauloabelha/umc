@@ -1,36 +1,11 @@
-import chapters from './chapters.json';
-
-import {lessons, newRun, room} from './model.mjs';
+import {newRun} from './model.mjs';
+import {initialChapter, chapterFor, inputChoices, presentRun} from './run-presentation.mjs';
 import {CircuitView} from './circuit-view.mjs';
 import {BookletRoom} from './appearance/room.mjs';
-import {roomStart, parked} from '../../papers/umc-course/engine/one-barrel-net.mjs';
-const $ = (id) => document.getElementById(id),
-  names = {
-    bit: 'Bit',
-    loop: 'Loop',
-    not: 'NOT',
-    and: 'AND',
-    or: 'OR',
-    nand: 'NAND',
-    if: 'IF',
-    adder: '2-bit adder',
-    jump: 'Jump',
-    inc: 'INC · compiled',
-    dec: 'DEC · compiled',
-    decjz: 'DECJZ · compiled',
-  };
+const $ = (id) => document.getElementById(id);
 const query = new URLSearchParams(location.search),
   requested = query.get('lesson'),
-  initialMechanism = query.get('mechanism') ?? (requested === 'simple-loop' ? requested : null);
-if (query.get('returns') === 'compact') $('room-layout').value = 'compact';
-// A second experiment on the identical DEC board, with the underflow input.
-const problem = {
-  ...lessons.find((l) => l.id === 'direct-dec'),
-  id: 'direct-problem',
-  title: 'The DECJZ problem',
-  example: [0],
-};
-const chaptersInBook = [...lessons, problem];
+  initialMechanism = query.get('mechanism') ?? requested;
 const circuitView = new CircuitView($('net'), (id) => {
   focus = id;
   circuitView.focus(id);
@@ -44,12 +19,11 @@ let room3d = null,
   lastCross = null,
   displayStages,
   liveRooms = new Map();
-let construction = 'direct',
-  fast = false,
+let fast = false,
   generation = 0;
-let selected =
-    chaptersInBook.find((x) => x.id === requested) ?? lessons.find((x) => x.id === 'direct-bit'),
+let selected = initialChapter(requested),
   run,
+  presentation,
   queue = [],
   batch,
   playing = false,
@@ -72,43 +46,22 @@ function schedule() {
 }
 function select(l) {
   selected = l;
-  construction = l.direct ? 'direct' : 'compiled';
-  $('visuals').dataset.direct = String(Boolean(l.direct));
   history.replaceState(null, '', '?lesson=' + encodeURIComponent(l.id));
-  for (const b of document.querySelectorAll('#tabs button,#direct-tabs button'))
-    b.setAttribute('aria-pressed', String(b.dataset.id === l.id));
   $('input').replaceChildren(
-    ...l.inputs.map((a, i) => {
+    ...inputChoices(l).map(({index, label, selected}) => {
       const o = document.createElement('option');
-      o.value = i;
-      o.textContent = ['bidirectional', 'fixed-counter'].includes(l.direct)
-        ? a[1].toUpperCase() + ' from ' + a[0].toString(2).padStart(2, '0')
-        : a.join(', ');
-      o.selected = JSON.stringify(a) === JSON.stringify(l.example);
+      o.value = index;
+      o.textContent = label;
+      o.selected = selected;
       return o;
     }),
   );
   reset();
 }
 function boundary(b) {
-  const variables = run.m?.variables ?? {};
-  const decoded = Object.fromEntries(
-    Object.entries(variables).map(([k, v]) => [k, Math.floor(b.data / 2 ** v.offset) % 2 ** v.width]),
-  );
-  $('value').textContent = decoded.y ?? (selected.id === 'adder' ? decoded.a : b.data);
-  $('variables').textContent =
-    Object.entries(decoded)
-      .map(([k, v]) => k + ' = ' + v)
-      .join(' · ') ||
-    'Retained pose word: ' +
-      b.data
-        .toString(2)
-        .padStart(
-          ['counter', 'inc', 'dec', 'decjz', 'bidirectional', 'fixed-counter'].includes(selected.direct)
-            ? 2
-            : 1,
-          '0',
-        );
+  const {value, variables} = presentation.boundary(b);
+  $('value').textContent = value;
+  $('variables').textContent = variables;
 }
 function reset() {
   generation++;
@@ -122,7 +75,8 @@ function reset() {
   calls = 0;
   const input = selected.inputs[+$('input').value];
   run = newRun(selected, input, schedule());
-  $('visuals').dataset.direct = String(Boolean(run.lesson.direct));
+  presentation = presentRun(run);
+  $('visuals').dataset.direct = String(presentation.direct);
   displayBits = run.n.initial.slice();
   displayStages = new Uint8Array(displayBits.length);
   liveRooms.clear();
@@ -131,154 +85,64 @@ function reset() {
   controlSite = active = run.n.entry >> 1;
   circuitView.data = null;
   circuitView.setNetwork(run.n);
-  $('native-lattice').disabled = run.n.initial.length > 2;
-  circuitView.setNative(Boolean(run.lesson.direct) && run.net.kind !== 'ordinary-rockers');
+  $('native-lattice').disabled = !presentation.expandable;
+  circuitView.setNative(presentation.expanded);
   $('native-lattice').setAttribute('aria-pressed', String(circuitView.expanded));
-  $('title').textContent = run.lesson.title ?? names[selected.id];
-  const pages = chapters[selected.id] ?? [],
-    previous = selected.direct === 'bidirectional';
-  const book = previous
-    ? '88c81a97f7b8c075efe974e75f62ae7df6c8f24c/research/vtech/papers/umc-course/Universal-Marble-Computer-Interactive.pdf'
-    : 'main/research/vtech/papers/umc-course/Universal-Marble-Computer-Fixed-Wiring.pdf';
-  $('chapter').hidden = !pages.length;
-  $('chapter').href = 'https://github.com/pauloabelha/umc/blob/' + book + '#page=' + pages[0];
-  $('chapter').textContent =
-    (previous ? 'Previous booklet' : 'Fixed-Wiring booklet') +
-    ' · ' +
-    (pages.length === 1 ? 'p. ' + pages[0] : 'pp. ' + pages.join(', ')) +
-    ' ↗';
-  $('source-link').href =
-    'https://github.com/pauloabelha/umc/blob/main/research/vtech/' +
-    (selected.direct
-      ? selected.direct === 'fixed-counter'
-        ? 'papers/umc-course/primitives/fixed-wiring-six.mjs'
-        : selected.direct === 'bidirectional'
-          ? 'papers/umc-course/primitives/bidirectional-two-bit.mjs'
-          : ['counter', 'inc', 'dec', 'decjz'].includes(selected.direct)
-            ? 'papers/umc-course/primitives/two-bit.mjs'
-            : 'lab/booklet/model.mjs'
-      : 'papers/umc-course/lessons/' + (selected.id === 'jump' ? 'jump-source' : selected.id) + '.mjs');
-  $('source-link').textContent = ['dec', 'jump'].includes(selected.id)
-    ? 'Source listing ↓'
-    : 'Circuit source ↗';
-  if (['dec', 'jump'].includes(selected.id)) {
-    $('source-link').href = '#source';
-    $('source-link').target = '_self';
-    $('source-link').onclick = () => {
-      $('source').closest('details').open = true;
-    };
-  } else {
-    $('source-link').target = '_blank';
-    $('source-link').onclick = null;
-  }
-  $('source').textContent =
-    run.m?.source ?? 'Direct component wiring; no MarbleC source for this construction.';
-  $('asm').textContent = run.m?.assembly ?? 'Direct UMC component; no Marbly instruction asserted.';
+  $('title').textContent = presentation.title;
+  $('source').textContent = presentation.source;
+  $('asm').textContent = presentation.assembly;
   $('log').replaceChildren();
   $('status').textContent = 'Ready';
   boundary(run.observed);
-  $('explanation').textContent =
-    selected.id === 'not'
-      ? 'A stays unchanged. The program tests A; only when A is zero does the marble execute the instruction that flips Y, initially zero. The Y value is decoded only at a completed instruction boundary.'
-      : selected.direct === 'fixed-counter'
-        ? 'PDF pages 47–49 and 57 · six switches, three paired bits. Both operations use exactly the printed fixed wiring. The third bit is cleared at every public exit. The selected exit is observed from the marble path.'
-        : selected.direct === 'bidirectional'
-          ? 'Two switches per bit, one fixed wire table. Select INC or DEC and an initial word. Each individual request executes the same four-switch component; the booklet’s chained replay preserves both bits and pending helpers.'
-          : run.lesson.direct
-            ? 'This direct UMC circuit has no compiler source. Every branch is a wire, and the observed bit belongs to a real model component.'
-            : 'The source is compiled through the actual adjacent compilers; values are decoded only at completed instruction boundaries.';
+  $('explanation').textContent = presentation.explanation;
   $('checkpoint').textContent = 'Initial state';
   window.dispatchEvent(
-    new CustomEvent('booklet-reset', {detail: {run, chapter: selected, construction}}),
+    new CustomEvent('booklet-reset', {
+      detail: {run, chapter: selected, construction: presentation.construction},
+    }),
   );
   render();
-}
-for (const l of chaptersInBook) {
-  const b = document.createElement('button');
-  b.textContent = l.title ?? names[l.id];
-  b.dataset.id = l.id;
-  b.onclick = () => select(l);
-  $(l.direct ? 'direct-tabs' : 'tabs').append(b);
 }
 function detail() {
   const i = focus ?? active;
   if (i == null) return;
-  const out = Array.from(run.n.wire.slice(3 * i, 3 * i + 3)).map((x) =>
-    x < 0 ? 'exit ' + x : 'room ' + (x >> 1) + ' ' + (x & 1 ? 'Blind' : 'Branch'),
-  );
-  $('detail').textContent =
-    'Room ' +
-    i +
-    ' · ' +
-    (run.u.hardware?.names?.[i] ?? run.u.names?.[i] ?? 'direct component') +
-    ' · pose=' +
-    (1 - displayBits[i]) +
-    ' · outlets: ' +
-    out.join(' | ');
+  $('detail').textContent = presentation.detail(i, displayBits);
 }
 function render() {
   const complete = run.done && !queue.length;
-  $('again').hidden = !complete || ['fixed-counter', 'bidirectional', 'bit'].includes(run.lesson.direct);
-  $('again').textContent = run.m
-    ? 'Repeat with retained data'
-    : ['loop', 'counter', 'shared'].includes(run.lesson.direct)
-      ? 'Continue'
-      : 'Drop marble';
+  $('again').hidden = !complete || !presentation.repeatable;
+  $('again').textContent = presentation.repeatLabel;
   $('requests').replaceChildren();
-  if (run.lesson.direct === 'shared' && !queue.length && !playing) {
-    for (const [line, label] of ['Branch', 'Blind'].entries()) {
-      const b = document.createElement('button');
-      b.textContent = 'Drop · ' + label;
-      b.onclick = () =>
-        safe(() => {
-          run.selectInlet(line);
-          displayCursor = line;
-          playing = true;
-          last = performance.now();
-        });
-      $('requests').append(b);
-    }
+  for (const request of presentation.requests(complete, !queue.length && !playing)) {
+    const b = document.createElement('button');
+    b.textContent = request.label;
+    b.onclick = () => launch(request.operation, request.inlet);
+    $('requests').append(b);
   }
-  if (complete && ['bidirectional', 'fixed-counter'].includes(run.lesson.direct)) {
-    for (const op of ['inc', run.lesson.direct === 'bidirectional' ? 'dec' : 'decjz']) {
-      const b = document.createElement('button');
-      b.textContent = 'Drop · ' + op.toUpperCase();
-      b.onclick = () => launch(op);
-      $('requests').append(b);
-    }
-  }
-  $('route-key').textContent =
-    selected.id === 'direct-problem'
-      ? run.done && run.net.cursor === -3
-        ? 'Underflow leaves 11. Drop again through the only inlet.'
-        : run.laps > 1
-          ? 'Read the actual exit. The ordinary inlet cannot distinguish a repair.'
-          : 'Try 00, then send a second marble.'
-      : run.lesson.direct === 'shared'
-        ? 'Arrows show the next inlet on a continuous run. Choose either drop to make one request.'
-        : run.m?.retained
-          ? 'Retained image · declarations were loaded only once.'
-          : '';
+  $('route-key').textContent = presentation.routeKey;
 
   window.dispatchEvent(
     new CustomEvent('booklet-render', {
       detail: {run, bits: displayBits, cursor: displayCursor, cross: lastCross},
     }),
   );
-  if (!$('lower-window').hidden && !$('graph-controls').hidden)
+  if (!$('lower-window').hidden && !$('graph-section').hidden && !$('graph-controls').hidden)
     circuitView.update(displayBits, controlSite, lastEvent, lastCross, displayCursor, queue.length > 0);
   $('follow').setAttribute('aria-pressed', String(circuitView.follow));
-  if (!$('lower-window').hidden && !$('graph-controls').hidden) detail();
-  if (run.net.kind !== 'ordinary-rockers' && !$('lower-window').hidden && !$('room-section').hidden)
-    drawMicroscope();
+  if (!$('lower-window').hidden && !$('graph-section').hidden && !$('graph-controls').hidden) detail();
+  if (presentation.hasRooms && !$('lower-window').hidden && !$('room-section').hidden) drawMicroscope();
   $('calls').textContent = calls;
   $('contacts').textContent = shown;
-  $('run').textContent = playing ? 'Pause' : 'Run';
+  const action = !$('again').hidden || $('requests').childElementCount > 0;
+  $('run').hidden = action && !playing;
+  $('finish').hidden = complete;
+  $('status').hidden = !complete && !$('status').textContent.startsWith('FAIL');
+  $('run').textContent = playing ? 'Pause' : 'Play';
   $('run').disabled = fast || (run.done && !queue.length);
   $('finish').disabled = fast || (run.done && !queue.length);
 }
 function drawMicroscope() {
-  if (run.net.kind === 'ordinary-rockers') return;
+  if (!presentation.hasRooms) return;
   const site = focus ?? active;
 
   if (!room3d) {
@@ -294,12 +158,12 @@ function drawMicroscope() {
     };
   }
   const event = lastEvent?.site === site ? lastEvent : liveRooms.get(site);
-  let state = event
-    ? {...event.room}
-    : site === controlSite && controlSite !== null
-      ? roomStart(run.net.cursor & 1, displayBits[site], displayStages[site])
-      : {...parked(displayBits[site], displayStages[site]), control: null};
-  if (event?.idle) state.control = null;
+  const state = presentation.roomState(
+    event,
+    site === controlSite && controlSite !== null,
+    displayBits[site],
+    displayStages[site],
+  );
   room3d.raw = roomMode === 'geometry';
   room3d.update(site, state, event ?? null, roomMode !== 'voxels', roomMode === 'top');
 }
@@ -321,14 +185,15 @@ function admit(request) {
   run.admit(request);
   displayCursor = run.net.cursor;
   controlSite = active = displayCursor >> 1;
-  $('status').textContent = run.m
-    ? 'Restarted at PC 0 with retained data.'
-    : 'New marble · retained state';
+  $('status').textContent = presentation.admitted;
   window.dispatchEvent(new CustomEvent('booklet-admitted'));
 }
-function launch(op) {
+function launch(op, inlet) {
   safe(() => {
-    if (run.done && !queue.length) admit(op);
+    if (inlet != null) {
+      run.selectInlet(inlet);
+      displayCursor = inlet;
+    } else if (run.done && !queue.length) admit(op);
     playing = true;
     last = performance.now();
   });
@@ -350,47 +215,17 @@ function next() {
   if (circuitView.follow) focus = null;
   if (!e.idle) controlSite = e.site;
   shown++;
-  displayBits[e.site] = e.kind === 'rocker' ? e.bit : e.room.bit;
-  if (e.kind === 'rocker') {
-    log('B · ' + e.path.join(' → ') + ' · ' + e.oldPose + ' → ' + e.newPose);
-  } else {
-    $('contact').textContent =
-      'Room ' +
-      e.site +
-      ' · ' +
-      e.part +
-      ' · ' +
-      e.marble +
-      ' · ' +
-      e.who +
-      (e.idle ? ' · pending helper return' : '');
-    $('route').textContent =
-      'Exact local routes: ' +
-      [...e.ingressIds, ...e.routeIds]
-        .map((i) => room.routes[i].from + ' → ' + room.routes[i].to)
-        .join(' / ');
-    log('Contact ' + shown + ' · ' + e.part + ' · room ' + e.site);
+  const event = presentation.contact(e, shown);
+  displayBits[e.site] = event.bit;
+  if (event.contact) {
+    $('contact').textContent = event.contact;
+    $('route').textContent = event.route;
   }
+  log(event.log);
   if (!queue.length) {
     calls++;
     const a = batch.crossing;
-    log(
-      'Crossing ' +
-        calls +
-        ' · ' +
-        (run.net.kind === 'ordinary-rockers' ? 'seesaw ' : 'room ') +
-        a.site +
-        ' ' +
-        a.entrance +
-        ' pose:' +
-        (1 - a.old) +
-        '→' +
-        (1 - a.bit) +
-        ' · exit ' +
-        a.out +
-        ' → ' +
-        a.next,
-    );
+    log(presentation.crossing(a, calls));
     displayBits = run.net.bits.slice();
     displayStages = run.net.stages.slice();
     liveRooms.clear();
@@ -398,34 +233,10 @@ function next() {
     displayCursor = a.next;
     controlSite = a.next >= 0 ? a.next >> 1 : null;
     boundary(batch.observed);
-    $('checkpoint').textContent =
-      'Last completed instruction/loop boundary · ' +
-      (batch.observed.pc == null ? '' : 'PC ' + batch.observed.pc + ' · ') +
-      'contacts + debt = ' +
-      run.net.contacts +
-      ' + ' +
-      run.net.debt +
-      ' = ' +
-      run.net.baseCost;
+    $('checkpoint').textContent = presentation.checkpoint(batch.observed);
     if (batch.done) {
       playing = false;
-      $('status').textContent = 'PASS · independent UMC and VTech-Net agree';
-      if (run.lesson.direct === 'dec' && run.net.cursor === -3)
-        $('status').textContent += ' · UNDERFLOW';
-      if (run.lesson.direct === 'inc' && run.net.cursor === -3) $('status').textContent += ' · OVERFLOW';
-      if (run.lesson.direct === 'decjz')
-        $('status').textContent += ' · ' + (run.net.cursor === -3 ? 'ZERO' : 'DECREMENTED');
-      if (run.lesson.direct === 'fixed-counter' || run.lesson.direct === 'bidirectional')
-        $('status').textContent +=
-          ' · ' +
-          {
-            '-2': 'INCREMENTED',
-            '-3': 'OVERFLOW',
-            '-4': run.lesson.direct === 'bidirectional' ? 'UNDERFLOW' : 'ZERO',
-            '-5': 'DECREMENTED',
-          }[run.net.cursor];
-      if (['counter', 'loop', 'shared'].includes(run.lesson.direct))
-        $('status').textContent += ' · ' + run.laps + ' boundaries observed';
+      $('status').textContent = presentation.result;
     }
   } else $('status').textContent = 'Following native contacts';
 }
@@ -541,17 +352,21 @@ $('room-out').onclick = () => {
 select(selected);
 window.__booklet = {
   initialMechanism,
+  initialParameters: query,
+  selectChapter(id) {
+    select(chapterFor(id));
+  },
   pause() {
     playing = false;
     fast = false;
     generation++;
-    $('run').textContent = 'Run';
+    $('run').textContent = 'Play';
   },
   get chapter() {
     return selected;
   },
   get construction() {
-    return construction;
+    return presentation.construction;
   },
   refresh() {
     render();

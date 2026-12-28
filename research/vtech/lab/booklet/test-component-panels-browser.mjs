@@ -125,6 +125,31 @@ try {
         await mode('together');
         assert((await rows()).length > 0, id);
       }
+      await semantics.locator('[data-action=live]').click();
+      const experiment = semantics.locator('.component-run');
+      const command = (name) => experiment.locator('[data-action=' + name + ']').click();
+      const state = () => experiment.locator('.cf-core').textContent();
+      const initial = await state();
+      await command('run');
+      const result = await experiment.locator('output').innerText();
+      assert.match(result, /^(waiting|pass|ready|running) · \d+ rounds?$/, id);
+      console.log(width, id, result);
+      if (id === 'direct-bit') {
+        assert.match(await state(), /0→1/);
+        await command('run');
+        assert.match(await state(), /1→0/);
+      } else if (id === 'direct-decjz') {
+        const zero = experiment.locator('[data-port=zero] [data-material=C]');
+        assert.equal(await zero.count(), 1);
+        await command('run');
+        assert.equal(await zero.count(), 1);
+      } else if (id === 'barrel') {
+        await experiment.locator('select').selectOption('C');
+        await command('run');
+        assert.equal(await experiment.locator('.cf-out [data-token]').count(), 2);
+      }
+      await command('reset');
+      assert.equal(await state(), initial);
       await toggle(optimizer);
       await optimizer.locator('p').first().waitFor();
       assert.equal(await page.locator('#component-panels > details[open]').count(), 3, id);

@@ -1,5 +1,6 @@
 import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
+import {viewTools} from './browser-tools.mjs';
 const base = process.env.UMC_URL ?? 'http://127.0.0.1:5210';
 const b = await chromium.launch({
   executablePath: process.env.CHROME_BIN,
@@ -44,12 +45,14 @@ try {
           assert.equal(ids.filter((id) => id.startsWith('support-')).length, 38);
           assert(ids.includes('merge') && ids.includes('back') && ids.includes('A'));
         }
+        await viewTools(host);
         await button('2D').click();
         await button('Cubes').click();
         assert(Number(await canvas.getAttribute('data-cells')) > 20);
         assert.equal(await canvas.getAttribute('data-owners'), owners);
         await button('Cubes').click();
         await button('3D').click();
+        await viewTools(host, false);
         await p.waitForTimeout(200);
         const point = await canvas.evaluate((c) => {
           const temp = document.createElement('canvas'),
@@ -70,8 +73,10 @@ try {
         assert(point, 'Blank canvas');
         await canvas.click({position: point});
         assert(await canvas.getAttribute('data-focus'), 'Part was not focused');
+        await viewTools(host);
         await button('Fit').click();
         await button('Follow marble').click();
+        await viewTools(host, false);
         await button('Step').click();
         await wait('result', 'paused');
         const before = Number(await host.getAttribute('data-time'));

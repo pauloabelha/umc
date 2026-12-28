@@ -1,5 +1,6 @@
 import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
+import {viewTools} from '../browser-tools.mjs';
 
 const base = process.env.UMC_URL ?? 'http://127.0.0.1:4173';
 const browser = await chromium.launch({
@@ -49,7 +50,7 @@ try {
             ? '#physical-scope'
             : ['loop', 'counter'].includes(name)
               ? '#transport'
-              : '#m08-view',
+              : '#stock-view',
         );
         const canvas = host.locator('canvas');
         await canvas.waitFor();
@@ -62,6 +63,7 @@ try {
         assert.equal(ids, owners);
         const parts = await frame(canvas, 'parts');
         const seen = new Set([parts]);
+        await viewTools(host);
         for (const label of ['Inside', 'Colliders', 'Cubes']) {
           await button(label).click();
           seen.add(await frame(canvas, label.toLowerCase()));
@@ -69,6 +71,7 @@ try {
         }
         assert.equal(seen.size, 4, name + ' views must be visually distinct');
         await button('Cubes').click();
+        await viewTools(host, false);
         assert.equal(await frame(canvas, 'parts'), parts, 'Return to the same camera and pose');
         assert.deepEqual(await state(), initial);
         assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));

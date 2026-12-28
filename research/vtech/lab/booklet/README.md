@@ -4,6 +4,28 @@
 
 There are 26 lessons. A closed Loop starts at transport, nine direct boards start at UMC, one experiment revisits DEC at zero, three lessons isolate physical devices, and twelve programs start at MarbleC. The program and the direct circuit can compute the same function with very different machinery. The chapter selector keeps them separate.
 
+## One page for every lesson
+
+Choose a chapter from Contents. The first sentence describes what to try. Below the model, the playback row controls the active layer. View opens the camera tools on 3D stages. Run details contains the trace. Structure and Semantics inspect the same selected component. Each page also has wiring optimization, an explanation and sources.
+
+[Layer availability](availability.mjs) follows the running interpreters and the connected experiments. All 26 lessons have VTech semantics. The 12 programs also have MarbleC and Marbly. The 22 boards and programs have a UMC view. Eleven lessons can run candidate physics, including the underflow demonstration on DEC. The other 15 show **Open**. Selecting it pauses the current view and lists the missing assembly without replacing the circuit or advancing it. In particular, the physical DEC demonstration cannot perform the DECJZ repair.
+
+## A component owns its wiring
+
+A [Component](../../../../src/assembly.js) declares named inlets, outlets and state. A leaf defines local contact. A composite supplies children and wires. Selecting a child in **Structure** makes **Semantics** inspect that same child. Choose a row to see its arrivals, state and exits, or select **Live** to run that node independently. Each inlet accepts ∅, B or C. A request protocol can further constrain legal combinations.
+
+```js
+const session = component.session();
+const first = session.run({in: [{id: 'one', material: 'B'}]});
+const second = session.run({in: [{id: 'two', material: 'C'}]});
+```
+
+This example assumes a port named `in` and two legal requests. A step is one round. A run admits its input once, gathers emitted marbles and stops at readiness or a round limit (512 by default). A circulating marble stays in flight at the limit. Continue with `session.run({})`. The session retains child state and occupied inlets. A held marble can be waiting while its component is ready for another arrival.
+
+[The builder](library/physical-plan.mjs) follows declared connections through nested port aliases. `new VTechBuilder(component).semantic()` opens an independent session. Its physical plan lists the original placed parts, their connections, public sockets and missing placements. `.physics()` builds a Rapier world for a complete placement. The caller supplies the initial physical marble and observes its trajectory. The [optimizer](library/optimize.mjs) is a separate analysis. The builder never reroutes a wire.
+
+The [browser test](test-generic-browser.mjs) gives the inspector an unfamiliar three-state wheel and a nested assembly. The [physical test](test-physical-plan.mjs) wraps every part of a closed loop in three nested components and checks that the same nine parts still complete a lap.
+
 ## How to read a run
 
 Choose the initial bits before admitting a marble. Reset or a change of input starts a new experiment. A further drop retains the live store and the returning helpers. On the programmed boards, a new request after HALT runs the body on the retained variables. For example, consumed loop fuel stays zero. Each view has its own execution boundary. Switching to the physics experiment never copies a semantic answer into a hinge.
@@ -68,6 +90,8 @@ npm run preview
 UMC_URL=http://127.0.0.1:4173 npm run test:browser
 npm run test:booklet:browser
 ```
+
+[Live session observations](library/live-browser.txt) record one bounded semantic run per chapter on each screen size. Reproduce them by running `node test-component-panels-browser.mjs` from this directory against the built site. A running status means the component still has work or feedback in flight.
 
 [Browser observations](library/browser.txt) record the chapter checks, interactive controls, drops and interrupted returns at 390 and 1440 pixels. The public browser command checks the [current parts lab](../../../../src/simulator/catalog.js) and all chapters. The earlier seven-instruction machine and logic demo were withdrawn before this edition. Their old assertions remain under `npm run test:browser:withdrawn` for historical builds. They fail on the current public pages.
 

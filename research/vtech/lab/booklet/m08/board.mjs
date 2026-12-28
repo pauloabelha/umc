@@ -11,7 +11,9 @@ export function board(kind, word) {
   const single = kind === 'bit',
     {offsets, carry} = single ? {offsets: [[0, 0, 0]]} : placement(kind);
   const bits = offsets.map((pos, i) =>
-    bitModule((word >> i) & 1, i ? undefined : g.entry[1]).instantiate(i ? 'B' : 'A', {position: metres(pos)})
+    bitModule((word >> i) & 1, i ? undefined : g.entry[1]).instantiate(i ? 'B' : 'A', {
+      position: metres(pos),
+    }),
   );
   const leaves = [...bits],
     connections = [],
@@ -25,7 +27,10 @@ export function board(kind, word) {
   const circuit = new Circuit(leaves, {connections, composition: new Composition(kind, groups)});
   const exp = describeParts(circuit);
   const mechanisms = (angles) =>
-    angles.map((a, i) => ({id: bits[i].id + '/rocker', rotation: [0, 0, Math.sin(a / 2), Math.cos(a / 2)]}));
+    angles.map((a, i) => ({
+      id: bits[i].id + '/rocker',
+      rotation: [0, 0, Math.sin(a / 2), Math.cos(a / 2)],
+    }));
   const entry = exp.parts[0].ports.in;
   function observation(q, cross) {
     const position = cross ? exp.parts[cross.site].ports[cross.out ? 'right' : 'left'] : entry;
@@ -34,9 +39,8 @@ export function board(kind, word) {
   return {...exp, observation, mechanisms, entry};
 }
 
-export async function passage(kind, initial) {
-  const single = kind === 'bit',
-    exp = board(kind, initial);
+export async function passage(kind, initial, exp = board(kind, initial)) {
+  const single = kind === 'bit';
   const sim = single ? await m08Dynamics(initial) : await rippleDynamics(initial, kind);
   const word = () => (single ? sim.pose : sim.word);
   let started = 0,

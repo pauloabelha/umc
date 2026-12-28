@@ -1,5 +1,4 @@
 import chapters from './chapters.json' with {type: 'json'};
-import {sharedRoomInventory} from './shared-room-contract.mjs';
 export const git = 'https://github.com/pauloabelha/umc/blob/feature/recursive-component-algebra/';
 const lab = 'research/vtech/lab/',
   course = 'research/vtech/papers/umc-course/';
@@ -21,16 +20,22 @@ export function references(id, run) {
     a.href = href;
     a.target = '_blank';
     a.rel = 'noopener';
+    if (label.startsWith('PDF')) a.id = 'chapter';
     nav.append(a);
   }
   const [page] = chapters[id] ?? [],
     kind = run?.lesson.direct;
   if (id === 'direct-shared') add('Shorter returns', git + lab + 'booklet/compact-room/protocol.md');
-  if (id === 'magnetic')
+  if (id === 'magnetic') {
     add(
-      'M-56 · manual p. 7',
+      'M-56 paths · 571600 p. 3',
+      'https://www.vtechkids.com/assets/data/products/%7B177B35F1-9A16-8112-E063-0A7104678112%7D/manuals/571600_Constuction_Plans.pdf#page=3',
+    );
+    add(
+      'M-56 mounting · 571603 p. 7',
       'https://www.vtech.co.uk/assets/data/products/%7B6A28158E-9641-49D0-BC3F-A8B8A3FB8E87%7D/manuals/571603-Magnetic-Dino-full-manual-2025-UPDATE-FINAL.pdf#page=7',
     );
+  }
   if (id === 'simple-loop') {
     add('PDF · related loop, p. 7', '/book/Universal-Marble-Computer-Fixed-Wiring.pdf#page=7');
     add('Source', git + lab + 'booklet/loop/simple.mjs');
@@ -42,7 +47,10 @@ export function references(id, run) {
     add(
       'PDF · ' + page,
       id === 'direct-bidirectional'
-        ? document.getElementById('chapter').href
+        ? 'https://github.com/pauloabelha/umc/blob/88c81a97f7b8c075efe974e75f62ae7df6c8f24c/' +
+            course +
+            'Universal-Marble-Computer-Interactive.pdf#page=' +
+            page
         : '/book/Universal-Marble-Computer-Fixed-Wiring.pdf#page=' + page,
     );
   if (id === 'dec')
@@ -84,32 +92,4 @@ export function references(id, run) {
     'direct-shared': 'shared-physics/PROTOCOL.md',
   };
   add('Evidence', git + lab + 'booklet/' + (evidence[id] ?? 'README.md'));
-}
-export function physicalGap(root, run, navigate, inspect) {
-  const count = run.n.initial.length,
-    i = sharedRoomInventory;
-  const p = document.createElement('p');
-  p.textContent =
-    'Assembly open. This wiring needs ' +
-    count +
-    ' shared switches, ' +
-    count * i.barrels +
-    ' tipping barrels and ' +
-    count * i.sorters +
-    ' sorters. Track placement between rooms and reliable returns inside each room still need verification.';
-  root.append(p);
-  const links = document.createElement('div');
-  links.className = 'shared-physical-parts';
-  root.append(links);
-  for (const [label, fn] of [
-    ['Inspect wiring', inspect],
-    ['Shared bit', () => navigate('direct-shared')],
-    ['Barrel', () => navigate('barrel')],
-    ['Sorter', () => navigate('magnetic')],
-  ]) {
-    const b = document.createElement('button');
-    b.textContent = label;
-    b.onclick = fn;
-    links.append(b);
-  }
 }

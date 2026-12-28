@@ -1,5 +1,6 @@
 import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
+import {viewTools} from './browser-tools.mjs';
 
 const base = process.env.UMC_URL ?? 'http://127.0.0.1:5210';
 const browser = await chromium.launch({
@@ -51,6 +52,7 @@ try {
         const canvas = host.locator('canvas');
         await canvas.waitFor();
         await verifyCanvas(canvas);
+        await viewTools(host);
         await byName('2D').click();
         await byName('Cubes').click();
         await verifyCanvas(canvas);
@@ -61,6 +63,7 @@ try {
         assert.equal(await host.locator('[data-part][aria-pressed=true]').count(), 1);
         await byName('Fit').click();
         await byName('Follow marble').click();
+        await viewTools(host, false);
         await host.getByRole('combobox', {name: 'Speed'}).selectOption('0.25');
         const first = id === 'merge' ? 'Drop left' : 'Drop B',
           second = id === 'merge' ? 'Drop right' : 'Drop C';

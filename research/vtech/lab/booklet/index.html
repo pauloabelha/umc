@@ -18,7 +18,7 @@
       </a>
       <nav class="library">
         <a href="/book/Universal-Marble-Computer-Fixed-Wiring.pdf" target="_blank" rel="noopener">
-          Booklet PDF ↗
+          Booklet PDF
         </a>
         <details>
           <summary>Papers</summary>
@@ -33,242 +33,209 @@
       </nav>
     </header>
     <main class="book">
-      <aside class="contents">
-        <details id="contents-menu">
-          <summary>Contents</summary>
-          <div class="contents-inner">
-            <p class="eyebrow">CONTENTS</p>
-            <div class="chapter-navigation">
-              <p class="group">I. THE MACHINE</p>
-              <nav id="direct-tabs" aria-label="Direct FUN circuits"></nav>
-              <div class="mechanism-nav">
-                <button data-mechanism="merge">Merge</button>
-                <button data-mechanism="barrel">Barrel</button>
-                <button data-mechanism="magnetic">Magnetic sorter</button>
-              </div>
-              <p class="group">II. PROGRAMS</p>
-              <nav id="tabs" aria-label="Programmed circuits"></nav>
-            </div>
-            <div class="sidebar-end">
-              <a href="../../papers/umc-course/DECJZ.html">The lost path ↗</a>
-              <a href="../crystal.html">Marbly-8 computer ↗</a>
-            </div>
-          </div>
-        </details>
-      </aside>
+      <select id="input" aria-label="Preset" hidden></select>
       <article class="chapter">
-        <label class="chapter-picker">
-          Chapter
-          <select id="chapter-picker"></select>
-        </label>
+        <nav class="chapter-index" aria-label="Chapters">
+          <p id="chapter-kicker" class="eyebrow"></p>
+          <button id="prev-lesson" aria-label="Previous chapter">‹</button>
+          <label class="chapter-picker"
+            >Contents
+            <select id="chapter-picker" aria-label="Chapter"></select
+          ></label>
+          <button id="next-lesson" aria-label="Next chapter">›</button>
+        </nav>
         <div id="reading">
-          <p id="chapter-kicker" class="eyebrow">01 · MEMORY</p>
-          <h1 id="chapter-title">One-bit counter</h1>
+          <h1 id="chapter-title"></h1>
           <p id="chapter-idea" class="lead"></p>
-          <p id="chapter-predict" class="exercise"></p>
         </div>
-        <section id="circuit-window" class="window">
-          <div class="window-top">
-            <span class="window-dot"></span>
-            <span>SIMULATION</span>
-            <span id="mode-badge" class="badge">Conditional semantics</span>
-          </div>
-          <div class="window-body">
-            <div class="bar inputbar">
-              <div class="input-panel">
-                <span class="eyebrow">INPUT</span>
-                <div id="input-editor" aria-label="Edit the initial bit state"></div>
-                <select id="room-layout" aria-label="Return layout. Changing resets the simulation" hidden>
-                  <option value="reference">58 wheels · reference</option>
-                  <option value="compact">19 wheels · prototype</option>
-                </select>
-                <label class="select-fallback">
-                  Preset
-                  <select id="input"></select>
-                </label>
-              </div>
-              <label id="load-loop" hidden>Marble <select id="load-material"><option value="B">B · normal</option><option value="C">C · control</option></select></label>
-              <a id="chapter" target="_blank" rel="noopener">Read this chapter ↗</a>
-              <a id="source-link" target="_blank" rel="noopener">Circuit source ↗</a>
+        <section id="circuit-window" aria-label="Simulator">
+          <nav id="layer-switch" aria-label="Execution layer">
+            <button data-layer="source">MarbleC</button>
+            <button data-layer="isa">Marbly</button>
+            <button data-layer="umc">UMC</button>
+            <button data-layer="native" aria-label="VTech semantic"><span>VTech </span>semantic</button>
+            <button data-layer="physics" aria-label="VTech physics">
+              <span>VTech </span>physics<small id="physics-status"></small>
+            </button>
+          </nav>
+          <div class="inputbar">
+            <div class="input-panel">
+              <span class="eyebrow">INPUT</span>
+              <div id="input-editor" aria-label="Edit the initial bit state"></div>
             </div>
-            <nav id="layer-switch" class="layer-switch" aria-label="Execution layer">
-              <button data-layer="source">MarbleC</button>
-              <button data-layer="isa">Marbly</button>
-              <button data-layer="umc">UMC</button>
-              <button data-layer="native">VTech semantic</button>
-              <button data-layer="physics">VTech physics</button>
-            </nav>
-            <details id="engineering">
-              <summary>Details</summary>
-              <p id="layer-note" class="caption"></p>
-              <div id="source-links"><a href="https://github.com/pauloabelha/umc">Repository ↗</a></div>
+            <div id="lesson-option" hidden></div>
+            <span id="mode-badge"></span>
+          </div>
+          <section data-surface id="physics-note" hidden>
+            <button id="close-gap" hidden aria-label="Close assembly notes">×</button>
+            <div id="physical-scope"></div>
+          </section>
+          <section data-surface id="mechanism" hidden></section>
+          <section data-surface id="upper-window" hidden>
+            <div class="upper-grid">
+              <pre id="upper-code"></pre>
+              <div>
+                <p class="eyebrow">CURRENT STATE</p>
+                <div id="upper-state" class="big-state"></div>
+                <p id="upper-event"></p>
+                <p id="upper-progress"></p>
+              </div>
+            </div>
+            <div class="bar playback">
+              <button id="upper-play">Play</button>
+              <button id="upper-step">Step</button>
+              <button id="upper-reset">Reset</button>
+              <button id="upper-run">Run to end</button>
+              <label>
+                <select aria-label="Speed" id="upper-speed">
+                  <option value="1">1×</option>
+                  <option value="2">2×</option>
+                  <option value="5">5×</option>
+                </select>
+              </label>
+            </div>
+            <details class="observations">
+              <summary>Run details</summary>
+              <ol id="upper-log"></ol>
             </details>
-            <section id="mechanism" hidden>
-              <div id="mechanism-diagram"></div>
-              <div id="physical-window" hidden><div id="mechanism-physical-view"></div></div>
-            </section>
-            <section id="upper-window" hidden>
-              <div class="bar">
-                <button id="upper-play">Play</button>
-                <button id="upper-step">Step</button>
-                <button id="upper-reset">Reset</button>
-                <button id="upper-run">Run to end</button>
-                <label>
-                  Speed
-                  <select id="upper-speed">
-                    <option value="1">1×</option>
-                    <option value="2">2×</option>
-                    <option value="5">5×</option>
-                  </select>
-                </label>
-              </div>
-              <div class="upper-grid">
-                <pre id="upper-code"></pre>
-                <div>
-                  <p class="eyebrow">CURRENT STATE</p>
-                  <div id="upper-state" class="big-state"></div>
-                  <p id="upper-event"></p>
-                  <p id="upper-progress"></p>
+          </section>
+          <section data-surface id="transport" hidden></section>
+          <button id="inspect-room" hidden>Inspect fixed wiring</button>
+          <section data-surface id="lower-window">
+            <div id="native-view" hidden>
+              <button id="view-circuit">Circuit</button><button id="view-room">Inside switch</button>
+            </div>
+            <section id="visuals">
+              <section id="graph-section">
+                <div id="direct-diagram" hidden></div>
+                <div id="stock-view" hidden></div>
+                <button id="show-schematic" hidden aria-pressed="false">Inspect 3D wiring ↗</button>
+                <div id="graph-controls" class="stage-wrap">
+                  <canvas
+                    id="net"
+                    width="800"
+                    height="500"
+                    aria-label="Orbitable logical UMC circuit"
+                  ></canvas>
+                  <details class="view-tools">
+                    <summary>View</summary>
+                    <div class="view-options">
+                      <div class="viewbar">
+                        <button id="orbit" aria-pressed="true">3D circuit</button>
+                        <button id="top" aria-pressed="false">Top view</button>
+                        <button id="native-lattice" aria-pressed="false">Native leaves</button>
+                        <button id="follow" aria-pressed="false">Follow marble</button>
+                        <button id="zoom-in" aria-label="Zoom in">+</button>
+                        <button id="zoom-out" aria-label="Zoom out">−</button>
+                        <button id="overview">Fit</button>
+                      </div>
+                    </div>
+                  </details>
                 </div>
-              </div>
-              <details open>
-                <summary>Execution trace</summary>
-                <ol id="upper-log"></ol>
-              </details>
+              </section>
+              <section id="room-section" class="stage-wrap">
+                <canvas
+                  id="room3d"
+                  width="800"
+                  height="460"
+                  aria-label="Orbitable native model"
+                ></canvas>
+                <details class="view-tools">
+                  <summary>View</summary>
+                  <div class="view-options">
+                    <div class="viewbar">
+                      <button id="room-orbit" aria-pressed="true">3D parts</button>
+                      <button id="room-geometry" aria-pressed="false">Geometry</button>
+                      <button id="room-blocks" aria-pressed="false">Voxel parts</button>
+                      <button id="room-top" aria-pressed="false">Top routes</button>
+                      <button id="room-follow" aria-pressed="false">Follow</button>
+                      <button id="room-focus">Focus</button>
+                      <button id="room-reset">Fit</button>
+                      <button id="room-in">+</button>
+                      <button id="room-out">−</button>
+                    </div>
+                  </div>
+                </details>
+              </section>
             </section>
-            <section id="physics-note" hidden><div id="physical-scope"></div></section>
-            <section id="transport" hidden></section>
-            <button id="inspect-room" hidden>Inspect fixed wiring</button>
-            <section id="lower-window">
-              <div class="bar controlbar">
-                <button id="run">Run</button>
-                <button id="step">Next contact</button>
-                <button id="cross">Next crossing</button>
-                <button id="reset">Reset</button>
-                <button id="finish">Finish</button>
-                <button id="again" hidden>Drop marble</button>
-                <span id="requests"></span>
-                <label>
-                  Speed
-                  <select id="speed">
-                    <option>1</option>
-                    <option>5</option>
-                    <option selected>20</option>
-                    <option>60</option>
-                    <option>240</option>
-                  </select>
-                </label>
-                <label>
-                  Schedule
-                  <select id="schedule">
-                    <option value="hold">Control first</option>
-                    <option value="drain">Helper first</option>
-                    <option value="random">Random</option>
-                  </select>
-                </label>
+            <div class="bar controlbar playback">
+              <button id="run">Play</button>
+              <button id="step">Step</button>
+              <button id="cross">Cross</button>
+              <button id="reset">Reset</button>
+              <button id="finish">Finish</button>
+              <button id="again" hidden>Drop marble</button>
+              <span id="requests"></span>
+              <label>
+                <select aria-label="Speed in contacts per second" id="speed">
+                  <option value="1">1/s</option>
+                  <option value="5">5/s</option>
+                  <option selected value="20">20/s</option>
+                  <option value="60">60/s</option>
+                  <option value="240">240/s</option>
+                </select>
+              </label>
+            </div>
+            <div class="numbers">
+              <div>
+                <small>Value</small>
+                <strong id="value">–</strong>
               </div>
+              <div>
+                <small>Crossings</small>
+                <strong id="calls">0</strong>
+              </div>
+              <div>
+                <small>Contacts</small>
+                <strong id="contacts">0</strong>
+              </div>
+            </div>
+            <div id="status" role="status"></div>
+            <details class="observations evidence">
+              <summary>Run details</summary>
+
+              <div id="stock-evidence"></div>
+              <label>
+                Schedule
+                <select id="schedule">
+                  <option value="hold">Control first</option>
+                  <option value="drain">Helper first</option>
+                  <option value="random">Random</option>
+                </select>
+              </label>
               <div class="session-head">
                 <div>
                   <p class="eyebrow">OBSERVED BOUNDARY</p>
                   <h2 id="title"></h2>
                   <p id="variables"></p>
                 </div>
-                <div class="numbers">
-                  <div>
-                    <small>Value</small>
-                    <strong id="value">–</strong>
-                  </div>
-                  <div>
-                    <small>Crossings</small>
-                    <strong id="calls">0</strong>
-                  </div>
-                  <div>
-                    <small>Contacts</small>
-                    <strong id="contacts">0</strong>
-                  </div>
-                </div>
               </div>
               <div id="route-key" class="caption"></div>
-              <div id="status" role="status"></div>
-              <section id="visuals">
-                <section id="graph-section">
-                  <div id="direct-diagram" hidden></div>
-                  <div id="m08-view" hidden></div>
-                  <button id="show-schematic" hidden aria-pressed="false">Inspect 3D wiring ↗</button>
-                  <div id="graph-controls">
-                    <div class="figure-head">
-                      <p class="eyebrow">UMC · EXACT WIRING / LOGICAL PLACEMENT</p>
-                      <p class="legend">
-                        <i></i>
-                        control token
-                      </p>
-                    </div>
-                    <div class="viewbar">
-                      <button id="orbit" aria-pressed="true">3D circuit</button>
-                      <button id="top" aria-pressed="false">Top view</button>
-                      <button id="native-lattice" aria-pressed="false">Native leaves</button>
-                      <button id="follow" aria-pressed="false">Follow marble</button>
-                      <button id="zoom-in" aria-label="Zoom in">+</button>
-                      <button id="zoom-out" aria-label="Zoom out">−</button>
-                      <button id="overview">Fit</button>
-                    </div>
-                    <canvas
-                      id="net"
-                      width="800"
-                      height="500"
-                      aria-label="Orbitable logical UMC circuit"
-                    ></canvas>
-                    <p id="detail" class="caption"></p>
-                  </div>
-                </section>
-                <section id="room-section">
-                  <div class="figure-head">
-                    <p class="eyebrow">VTECH-NET · NATIVE CONTACT MICROSCOPE</p>
-                    <span class="caption">Logical model · not stock placement</span>
-                  </div>
-                  <div class="viewbar">
-                    <button id="room-orbit" aria-pressed="true">3D parts</button>
-                    <button id="room-geometry" aria-pressed="false">Geometry</button>
-                    <button id="room-blocks" aria-pressed="false">Voxel parts</button>
-                    <button id="room-top" aria-pressed="false">Top routes</button>
-                    <button id="room-follow" aria-pressed="false">Follow</button>
-                    <button id="room-focus">Focus</button>
-                    <button id="room-reset">Fit</button>
-                    <button id="room-in">+</button>
-                    <button id="room-out">−</button>
-                  </div>
-                  <canvas
-                    id="room3d"
-                    width="800"
-                    height="460"
-                    aria-label="Orbitable native model"
-                  ></canvas>
-                  <p id="room-info" class="caption"></p>
-                  <p id="contact" class="caption"></p>
-                  <p id="route" class="caption"></p>
-                </section>
-              </section>
-              <details class="evidence">
-                <summary>Trace &amp; implementation</summary>
-                <p id="checkpoint"></p>
-                <details>
-                  <summary>Actual crossings and contacts</summary>
-                  <ol id="log"></ol>
-                </details>
-                <details>
-                  <summary>MarbleC listing</summary>
-                  <pre id="source"></pre>
-                </details>
-                <details>
-                  <summary>Marbly listing</summary>
-                  <pre id="asm"></pre>
-                </details>
-                <p id="explanation" class="caption"></p>
+
+              <p id="detail" class="caption"></p>
+
+              <p id="room-info" class="caption"></p>
+              <p id="contact" class="caption"></p>
+              <p id="route" class="caption"></p>
+              <p id="checkpoint"></p>
+              <details>
+                <summary>Actual crossings and contacts</summary>
+                <ol id="log"></ol>
               </details>
-            </section>
-          </div>
+              <details>
+                <summary>MarbleC listing</summary>
+                <pre id="source"></pre>
+              </details>
+              <details>
+                <summary>Marbly listing</summary>
+                <pre id="asm"></pre>
+              </details>
+              <p id="explanation" class="caption"></p>
+            </details>
+          </section>
         </section>
         <div id="lesson-close">
+          <p id="chapter-predict" class="exercise"></p>
           <div id="component-panels">
             <details id="component-book">
               <summary>Structure <span></span></summary>
@@ -283,16 +250,21 @@
               <div></div>
             </details>
           </div>
-          <nav id="references" aria-label="Lesson sources"></nav>
           <details class="explain">
             <summary>Explanation</summary>
             <p id="full-explanation"></p>
             <p id="chapter-failure"></p>
           </details>
-          <div class="next-prev">
-            <button id="prev-lesson">← Previous</button>
-            <button id="next-lesson">Next chapter →</button>
-          </div>
+          <details id="engineering">
+            <summary>Sources &amp; evidence</summary>
+            <p id="layer-note" class="caption"></p>
+            <div id="model-scope"></div>
+            <nav id="references" aria-label="Lesson sources"></nav>
+            <div id="source-links">
+              <a href="../../papers/umc-course/DECJZ.html">The lost path ↗</a>
+              <a href="../crystal.html">Marbly-8 computer ↗</a>
+            </div>
+          </details>
         </div>
         <footer>
           <a href="https://github.com/pauloabelha/umc">Repository ↗</a>

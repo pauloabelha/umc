@@ -1,5 +1,6 @@
 import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
+import {viewTools} from './browser-tools.mjs';
 const browser = await chromium.launch({
   executablePath: process.env.CHROME_BIN,
   headless: true,
@@ -17,6 +18,14 @@ try {
     await p.waitForFunction(() => window.__booklet);
     await p.locator('[data-layer=native]').click();
     await p.locator('#inspect-room').click();
+    const view = async (name) => {
+      await p.locator('#view-' + name).click();
+      await p.locator(name === 'room' ? '#room3d' : '#net').waitFor();
+    };
+    const cameraTool = async (selector) => {
+      await viewTools(p);
+      await p.locator(selector).click();
+    };
     const data = () =>
       p.evaluate(() => ({
         mode: document.querySelector('#net').dataset.view,
@@ -28,11 +37,14 @@ try {
         calls: window.__booklet.run.net.calls,
         displayed: window.__booklet.displayedContacts,
       }));
+    await p.locator('#net').waitFor();
+    await view('room');
     const start = await data();
     assert.equal(start.mode, '3d');
     assert.equal(start.n, 1);
     assert.equal(start.edges, 3);
     assert(start.parts.includes('piece/D'));
+    await view('circuit');
     // Orbit via the actual canvas gesture.
     await p.locator('#net').scrollIntoViewIfNeeded();
     const c = await p.locator('#net').boundingBox();
@@ -41,34 +53,40 @@ try {
     await p.mouse.move(c.x + c.width / 2 + 50, c.y + c.height / 2 + 15, {steps: 4});
     await p.mouse.up();
     assert.notEqual((await data()).camera.yaw, start.camera.yaw);
-    await p.locator('#follow').click();
+    await cameraTool('#follow');
     assert((await data()).camera.follow);
     await p.locator('#step').click();
     assert.equal((await data()).displayed, 1);
     // The 3D model, its voxelization and top view are actual displays, not
     // alternative execution engines. Merely switch views while paused.
+    await view('room');
     const a = await data();
-    await p.locator('#room-blocks').click();
+    await cameraTool('#room-blocks');
     const b = await data();
     assert.equal(b.calls, a.calls);
     assert.equal(b.displayed, a.displayed);
     assert.equal(b.parts, a.parts);
     assert(+b.voxels > 0);
-    await p.locator('#top').click();
+    await view('circuit');
+    await cameraTool('#top');
     assert.equal((await data()).mode, 'top');
-    await p.locator('#room-top').click();
+    await view('room');
+    await cameraTool('#room-top');
     await p.locator('#cross').click();
     assert((await data()).displayed > 1);
-    await p.locator('#orbit').click();
-    await p.locator('#room-orbit').click();
-    await p.locator('#room-follow').click();
+    await view('circuit');
+    await cameraTool('#orbit');
+    await view('room');
+    await cameraTool('#room-orbit');
+    await cameraTool('#room-follow');
     const state = await p.evaluate(() => JSON.parse(document.querySelector('#room3d').dataset.camera));
     assert(state.following);
-    await p.locator('#room-in').click();
+    await cameraTool('#room-in');
     const zoom = await p.evaluate(
       () => JSON.parse(document.querySelector('#room3d').dataset.camera).zoom,
     );
     assert(zoom >= state.zoom);
+    await viewTools(p, false);
     await p.screenshot({path: '/tmp/umc-booklet-3d-' + width + '.png', fullPage: true});
     // Direct and compiled models share the same 3-D graph renderer.
     await p.selectOption('#chapter-picker', 'not');
@@ -78,8 +96,9 @@ try {
     assert.equal(d.edges, 3 * d.n);
     await p.locator('#step').click();
     assert.equal((await data()).displayed, 1);
-    await p.locator('#top').click();
-    await p.locator('#room-top').click();
+    await cameraTool('#top');
+    await view('room');
+    await cameraTool('#room-top');
     await p.locator('#finish').click();
     await p.waitForFunction(() => window.__booklet.run.done && !window.__booklet.queued);
     const end = await p.evaluate(() => {

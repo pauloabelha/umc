@@ -14,6 +14,33 @@ export function controlOnly(node) {
   );
 }
 
+// Only a rocker declares a binary domain. For an unfamiliar component
+// observe its supplied state, including retained values in nested leaves.
+function readState(s) {
+  const fields = states(s).filter((c) => c.value != null || c.held?.length);
+  const values = fields.map(({id, value, held}) => {
+    const parts = held.map((t) => t.material);
+    if (value != null) parts.unshift(typeof value === 'object' ? JSON.stringify(value) : String(value));
+    return (fields.length > 1 ? id + ' = ' : '') + parts.join(' + ');
+  });
+  return values.join(', ') || '–';
+}
+
+export function stateReader(node) {
+  if (isProgram(node))
+    return (nodeState) => states(nodeState).filter((s) => s.value != null).length + ' stored values';
+  return variations(node)[0]?.read ?? readState;
+}
+
+export function pendingSockets(state) {
+  return states(state).flatMap((c) => Object.entries(c.pending ?? {}));
+}
+
+function rockerState(node, s) {
+  if (!s.children) return node.kind === 'M-08 Bit' || (s.value == null && !s.held.length);
+  return node.children.every((c) => !s.children[c.id] || rockerState(c, s.children[c.id]));
+}
+
 function variations(node) {
   const tray = ['Barrel', 'M-18'].includes(node.kind);
   const shared = node.kind === 'Shared bit';
@@ -34,6 +61,8 @@ function variations(node) {
       find(s).held = held ? [{material: held, id: 'prior'}] : [];
       result.push({s, read: (q) => find(q).held[0]?.material ?? 'empty', materials: marbles});
     }
+  } else if (!register && !shared && (!bits(initial).length || !rockerState(node, initial))) {
+    result.push({read: readState, materials: marbles});
   } else {
     const n = register ? 2 : bits(initial).length;
     for (let value = 0; value < 2 ** n; value++) {
@@ -54,11 +83,7 @@ function variations(node) {
 // The register has a C-only request protocol. Its physical sockets, like
 // those of every other component, still admit both materials.
 export function isProgram(node) {
-  return (
-    node.lessonId &&
-    !node.lessonId.startsWith('direct-') &&
-    !['barrel', 'merge', 'magnetic', 'simple-loop'].includes(node.lessonId)
-  );
+  return node.lessonId && node.outputs.includes('halt') && node.outputs.includes('fault');
 }
 
 function requests(node, mode, materials) {
@@ -82,17 +107,25 @@ function requests(node, mode, materials) {
   return rows.filter((r) => r.length > 1);
 }
 
-function observe(node, {s, read}, arrivals, schedule) {
+function observe(node, {s = node.initialState(), read}, arrivals, schedule) {
   const simple = node.lessonId === 'simple-loop';
   const row = {before: read(s), arrivals, schedule, exits: [], rounds: 0};
+  // Keep the existing serialized case format. Status belongs to the last
+  // completed round, even when the next contact is rejected.
+  Object.defineProperty(row, 'status', {value: null, writable: true});
   const group = {};
   for (const {port, token} of arrivals) (group[port] ??= []).push(token);
-  let state = simple && arrivals.length ? startAt(node, arrivals[0].port, arrivals[0].token) : s;
+  const session = node.session(
+    simple && arrivals.length ? startAt(node, arrivals[0].port, arrivals[0].token) : s,
+  );
   try {
     while (row.rounds < 512) {
-      const r = node.step(row.rounds || simple ? {} : group, state, {schedule});
+      const r = session.step(row.rounds || simple ? {} : group, {schedule});
       row.rounds++;
-      state = r.state;
+      row.status = r.status;
+      const state = r.state;
+      // Outlet collections are grouped by port, not chronological contacts.
+      // Keep earlier emissions even if a subsequent round fails.
       for (const [port, tokens] of Object.entries(r.outputs))
         for (const token of tokens) row.exits.push({port, token});
       row.lap =
@@ -104,7 +137,7 @@ function observe(node, {s, read}, arrivals, schedule) {
       // and on a lap, marbles still occupy sockets inside the assembly.
       if (r.ready || row.lap || isProgram(node)) {
         row.after = read(state);
-        if (!r.ready) row.pending = states(state).flatMap((c) => Object.entries(c.pending ?? {}));
+        if (!r.ready) row.pending = pendingSockets(state);
         return row;
       }
     }
@@ -113,6 +146,7 @@ function observe(node, {s, read}, arrivals, schedule) {
     if (/mixed pair/.test(err.message)) row.error = 'Mixed pair required';
     else if (/arrival schedule/.test(err.message)) row.error = 'Order required';
     else throw err;
+    Object.defineProperty(row, 'failure', {value: {round: row.rounds + 1, message: err.message}});
   }
   return row;
 }

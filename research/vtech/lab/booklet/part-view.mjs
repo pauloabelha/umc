@@ -1,3 +1,4 @@
+import {stageWithTools} from './player.mjs';
 // Read-only, SI units. All display modes use the solver's body transforms.
 // The lattice samples triangle intersections, never the bounding volume.
 import * as T from 'three';
@@ -132,7 +133,8 @@ export function partView(host, exp, {loop = false} = {}) {
   stage.className = 'bit-stage m08-stage';
   bar.className = 'viewbar part-bar';
   info.className = 'caption';
-  host.append(stage, bar, info);
+  const frame = stageWithTools(stage, bar);
+  host.append(frame, info);
   let renderer;
   try {
     renderer = new T.WebGLRenderer({antialias: true, preserveDrawingBuffer: true});
@@ -378,8 +380,7 @@ export function partView(host, exp, {loop = false} = {}) {
         if (o.isInstancedMesh) o.dispose();
       });
       renderer.dispose?.();
-      stage.remove();
-      bar.remove();
+      frame.remove();
       info.remove();
     },
   };

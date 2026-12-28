@@ -1,9 +1,9 @@
+import {stageWithTools, observations} from '../player.mjs';
 import {assemblies, createSemantics} from './assembly.mjs';
 import {createPhysical} from './physical.mjs';
 import {createScene} from './scene.mjs';
 import './style.css';
 
-const $ = (id) => document.getElementById(id);
 const el = (tag, text = '', cls = '') =>
   Object.assign(document.createElement(tag), {textContent: text, className: cls});
 const button = (name, onclick) => Object.assign(el('button', name), {onclick});
@@ -64,15 +64,20 @@ function references(board, info) {
   return box;
 }
 
-export function createMechanismView(name) {
+export function createMechanismView(name, host) {
   const info = details[name],
     board = assemblies[name];
-  const semantic = $('mechanism-diagram'),
-    panel = $('physical-window'),
-    physical = $('mechanism-physical-view');
+  const semantic = el('div'),
+    panel = el('div'),
+    physical = el('div');
+  semantic.id = 'mechanism-diagram';
+  panel.id = 'physical-window';
+  physical.id = 'mechanism-physical-view';
+  panel.append(physical);
+  host.replaceChildren(semantic, panel);
   const stage = el('div', '', 'bit-stage mechanism-stage');
   const body = el('div', '', 'mechanism-session'),
-    actions = el('div', '', 'bar'),
+    actions = el('div', '', 'bar playback'),
     modes = el('div', '', 'bar');
   const status = el('output'),
     caption = el('p', '', 'caption'),
@@ -159,8 +164,14 @@ export function createMechanismView(name) {
   speed.setAttribute('aria-label', 'Speed');
   for (const n of [0.25, 0.5, 1, 2, 4]) speed.append(new Option(n + '×', n, n === 1, n === 1));
   const reset = button('Reset', init);
-  actions.append(...drops, play, step, speed, reset);
-  body.append(actions, stage, status, modes, legend, caption, references(board, info));
+  for (const button of drops) button.className = 'primary';
+  actions.append(...drops, play, step, reset, speed);
+  body.append(
+    stageWithTools(stage, modes, legend),
+    actions,
+    status,
+    observations(caption, references(board, info)),
+  );
   function show(value) {
     playing = false;
     live = value;

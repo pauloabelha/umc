@@ -1,5 +1,6 @@
 import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
+import {viewTools} from './browser-tools.mjs';
 
 const base = process.env.UMC_URL ?? 'http://127.0.0.1:4173';
 const browser = await chromium.launch({
@@ -99,9 +100,11 @@ try {
     }
     const tick = await host.getAttribute('data-tick');
     const before = await paths.locator('polyline').first().getAttribute('points');
+    await viewTools(host);
     await click(host, '2D');
     assert.notEqual(await paths.locator('polyline').first().getAttribute('points'), before);
     await click(host, 'Paths');
+    await viewTools(host, false);
     assert(await paths.isHidden());
     assert.equal(await host.getAttribute('data-tick'), tick);
     await layer('native');

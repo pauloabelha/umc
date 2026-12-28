@@ -1,9 +1,7 @@
-import {mountView} from './mount-view.mjs';
-import {describe} from './library/index.mjs';
-import {simpleExperiment} from './loop/simple.mjs';
+import {componentRun} from './component-run.mjs';
+import {componentFigure} from './component-figure.mjs';
+import {transitionCases} from './library/table.mjs';
 import {git} from './references.mjs';
-import {transitionCases, isProgram, controlOnly} from './library/table.mjs';
-import {vtech, stockLevels} from './library/vtech.mjs';
 
 function add(parent, tag, text = '', cls = '') {
   const n = Object.assign(document.createElement(tag), {textContent: text, className: cls});
@@ -15,16 +13,27 @@ function action(parent, name, fn) {
   b.onclick = fn;
   return b;
 }
-function table(parent, keys, rows) {
+function table(parent, keys, rows, select) {
   if (!rows.length) return;
   const tab = add(add(parent, 'div', '', 'scroll'), 'table');
   const header = add(add(tab, 'thead'), 'tr');
   const body = add(tab, 'tbody');
   keys.forEach((k) => add(header, 'th', k));
-  for (const row of rows) {
+  for (const [index, row] of rows.entries()) {
     const tr = add(body, 'tr');
+    if (select) {
+      tr.tabIndex = 0;
+      tr.onclick = () => select(index);
+      tr.onkeydown = (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          tr.click();
+        }
+      };
+    }
     row.forEach((x, i) => (add(tr, 'td', x).dataset.field = keys[i]));
   }
+  return body;
 }
 function page(parent, list, render) {
   let offset = 0;
@@ -60,7 +69,7 @@ function ports(host, node) {
   return row;
 }
 
-function structure(host, stack, select, id, navigate) {
+function structure(host, stack, select, navigate, info) {
   const node = stack.at(-1);
   const path = add(host, 'nav', '', 'bar');
   path.setAttribute('aria-label', 'Component path');
@@ -68,7 +77,7 @@ function structure(host, stack, select, id, navigate) {
     if (part !== node) action(path, part.id + ' ›', () => select(stack.slice(0, i + 1)));
     else add(path, 'strong', part.id + ' · ' + part.kind);
   }
-  if (node.lessonId && node.lessonId !== id)
+  if (navigate && node.lessonId && node.lessonId !== stack[0].lessonId)
     action(path, 'Open lesson ↗', () => navigate(node.lessonId));
   if (node.source)
     Object.assign(add(path, 'a', 'Definition ↗'), {
@@ -80,36 +89,9 @@ function structure(host, stack, select, id, navigate) {
   const row = ports(host, node);
   row('Role', node.label);
   row('Geometry', node.geometry);
-  const spec = vtech.profile(node);
-  if (spec) {
-    const size = spec.size;
-    row(
-      'Grid',
-      size
-        ? [size[0], size[2], size[1]].join(' × ') + ' cubes · width × depth × height'
-        : 'Envelope open',
-    );
-    if (spec.inletFace === 'up') row('Feed', 'Downward outlet in the cell directly above the inlet.');
-    if (spec.proposedDrop)
-      row('Drop', '−' + spec.proposedDrop + ' levels proposed. Measure port centres before wiring.');
-    if (spec.rise) row('Lift', '+' + spec.rise + ' levels');
-    row('Basis', spec.basis);
-  }
-  if (node.wires.length && !isProgram(node)) {
-    const levels = stockLevels(node);
-    row(
-      'Grid wiring',
-      levels.status === 'open'
-        ? levels.open.length + ' unresolved height connections.'
-        : levels.status === 'inconsistent'
-          ? 'Height conflict'
-          : 'Relative levels balance.',
-    );
-  }
-  if (node.inputs.length || node.outputs.length)
-    row('Mounting', 'One colored 1 × 1 × 1 cube per raised level under each mounting point.');
+  for (const [label, text] of info.facts ?? []) row(label, text);
   row('Limits', node.limits);
-  if (node.kind === 'M-08 Bit') mountView(host, node);
+  info.mount?.(host, node);
   if (!node.children.length) return;
 
   add(host, 'h3', 'Components · ' + node.children.length);
@@ -151,116 +133,132 @@ function displayCase({before, arrivals, exits, schedule, error, after, rounds, l
     port(ordered),
     ordered.map(name).join(schedule ? ' → ' : ' + ') || '∅',
     before,
-    error || port(exits),
-    error ? '–' : exits.map(name).join(' + ') || '∅',
+    error ? (exits.length ? port(exits) + ' · ' : '') + error : port(exits),
+    exits.map(name).join(' + ') || (error ? '–' : '∅'),
     occupied.join('\n') || '–',
     error ? '–' : (lap ? '↺ ' : '') + rounds,
   ];
 }
 
-function semantics(host, node) {
+function semantics(host, node, info, example, runs) {
+  const load = info.load;
+  const support = !load && !node.inputs.length && !node.outputs.length;
+  const bar = add(host, 'div', '', 'bar');
+  add(bar, 'h3', 'Transition function');
+  const sample = add(host, 'div', '', 'case-study');
   const row = ports(host, node);
-  const simple = node.lessonId === 'simple-loop';
-  const support = !simple && !node.inputs.length && !node.outputs.length;
   if (!support) row('Marbles', 'B · normal, C · control. Every port accepts both.');
-  if (controlOnly(node))
+  if (info.control)
     row(
       'Protocol',
       'Only one C at a time may request an operation. Each room keeps a B helper. External B and simultaneous arrivals are probes outside this protocol.',
     );
   row('State', node.state);
-  row('Transition', support ? 'An empty round leaves the support unchanged.' : node.transition);
-  if (node.kind === 'Shared bit')
-    row('Ready', 'B is back in the barrel and both phase levers have returned to 1.');
-  const bar = add(host, 'div', '', 'bar');
-  add(bar, 'h3', 'Transition function');
+  row('Transition', node.transition || (support ? 'An empty round leaves the support unchanged.' : ''));
+  row('Ready', info.readiness);
   const target = add(host, 'div');
   function show(mode) {
     for (const b of bar.querySelectorAll('button'))
-      b.setAttribute('aria-pressed', String(b.dataset.mode === mode));
+      b.setAttribute('aria-pressed', String((b.dataset.mode ?? b.dataset.action) === mode));
     target.replaceChildren();
+    if (mode === 'live') {
+      if (!runs.has(node)) runs.set(node, componentRun(node, info, example));
+      sample.replaceChildren(runs.get(node));
+      return;
+    }
     const cases = transitionCases(node, mode);
     const note = [];
-    if (simple && mode === 'single') note.push('One marble starts at the wheel.');
-    if (isProgram(node))
-      note.push('First round from the loaded program. The retained state shows occupied sockets.');
+    if (info.horizon) note.push(info.horizon);
     if (cases.some((r) => r.lap)) note.push('↺ marks the first return to the intake.');
     if (mode === 'together') {
-      note.push('+ means simultaneous arrival.');
+      note.push('+ groups marbles by port.');
       if (cases.some((r) => r.schedule)) note.push('→ specifies contact order.');
     }
     note.push('∅ means empty.');
     add(target, 'p', note.join(' '), 'caption');
-    table(
+    if (!cases.length) {
+      sample.replaceChildren(componentFigure(node));
+      return;
+    }
+    let index;
+    const body = table(
       target,
       ['Inlet', 'Marble', 'Before', 'Outlet', 'Emitted', 'Retained', 'Rounds'],
       cases.map(displayCase),
+      choose,
     );
+    function choose(i) {
+      index = (i + cases.length) % cases.length;
+      for (const r of body.rows) r.removeAttribute('aria-current');
+      body.rows[index].setAttribute('aria-current', 'true');
+      const record = cases[index];
+      sample.replaceChildren(componentFigure(node, record));
+      if (cases.length > 1) {
+        const controls = add(sample, 'div', '', 'case-picker');
+        for (const advance of [-1, 1]) {
+          const b = action(controls, advance < 0 ? '‹' : '›', () => {
+            choose(index + advance);
+            sample.querySelectorAll('button')[advance < 0 ? 0 : 1].focus({preventScroll: true});
+          });
+          b.setAttribute('aria-label', advance < 0 ? 'Previous transition' : 'Next transition');
+          if (advance < 0) add(controls, 'span', index + 1 + ' / ' + cases.length);
+        }
+      }
+    }
+    const valid = (r) =>
+      !r.error && (!info.control || r.arrivals.every((a) => a.token.material === 'C'));
+    const matches = (r) =>
+      valid(r) &&
+      (!example.material || r.arrivals.some((a) => a.token.material === example.material)) &&
+      (example.word == null || parseInt(r.before, 2) === example.word) &&
+      (!example.inlet || r.arrivals.some((a) => a.port === example.inlet));
+    const selected = cases.findIndex(matches);
+    choose(selected === -1 ? Math.max(0, cases.findIndex(valid)) : selected);
   }
-  if (simple) {
-    action(bar, 'Load wheel', () => show('single')).dataset.mode = 'single';
-    action(bar, 'Empty', () => show('idle')).dataset.mode = 'idle';
-  } else if (node.inputs.length) {
-    for (const [mode, label] of [
-      ['single', 'Single'],
-      ['together', 'Simultaneous'],
-      ['idle', 'Empty'],
-    ])
-      action(bar, label, () => show(mode)).dataset.mode = mode;
+  if (load || node.inputs.length) {
+    const modes = [['single', load || 'Single']];
+    if (!load) modes.push(['together', 'Simultaneous']);
+    modes.push(['idle', 'Empty']);
+    for (const [mode, label] of modes) action(bar, label, () => show(mode)).dataset.mode = mode;
   }
+  if (!support) action(bar, 'Live', () => show('live')).dataset.action = 'live';
   show(support ? 'idle' : 'single');
 }
 
-async function installedRoom(bit, layout) {
-  const [{installRoom}, {poweredRoom}] = await Promise.all([
-    import('./room-installation.mjs'),
-    import('./library/powered.mjs'),
-  ]);
-  const rig = await installRoom(bit, layout);
-  try {
-    return poweredRoom(bit, rig.routes);
-  } finally {
-    rig.dispose();
-  }
-}
-
-export function bindContract(id, run, navigate, bindOptimizer, layout) {
+// The same two panels inspect a whole installation or any of its children.
+// A kit can contribute measurements, but drawing a component needs no kit.
+export function bindContract(root, {navigate, resolve, describe = () => ({}), example = {}} = {}) {
   const book = document.getElementById('component-book');
   const rules = document.getElementById('component-semantics');
-  const root = describe(run, id, id === 'simple-loop' ? simpleExperiment() : undefined);
-  bindOptimizer?.(root, id);
+  const runs = new WeakMap();
   let stack = [root],
     loading;
-
   function select(next) {
     stack = next;
     const node = stack.at(-1);
-    book.querySelector('summary span').textContent =
-      isProgram(node) || node.children.length ? 'Composite' : 'Leaf';
+    book.querySelector('summary span').textContent = node.children.length ? 'Composite' : 'Leaf';
     rules.querySelector('summary span').textContent = node.id + ' · ' + node.kind;
     for (const box of [book, rules]) {
       box.lastElementChild.replaceChildren();
       if (box.open) render(box);
     }
-    if (book.open) book.querySelector('summary').focus();
+    if (book.open) book.querySelector('summary').focus({preventScroll: true});
   }
-
   async function render(box) {
     const host = box.lastElementChild;
     if (!box.open || host.childElementCount) return;
-    if (id === 'direct-shared' && stack[0] === root) {
+    if (resolve && stack[0] === root) {
       add(host, 'p', 'Reading installed parts…');
-      const installed = await (loading ??= installedRoom(run.input[0], layout));
+      const installed = await (loading ??= resolve());
       if (book.ontoggle !== toggle || !host.isConnected) return;
-      stack = [installed];
+      if (stack[0] === root) stack = [installed];
       host.replaceChildren();
     }
     const node = stack.at(-1);
     host.dataset.node = node.id;
-    if (box === book) structure(host, stack, select, id, navigate);
-    else semantics(host, node);
+    if (box === book) structure(host, stack, select, navigate, describe(node));
+    else semantics(host, node, describe(node), stack.length === 1 ? example : {}, runs);
   }
-
   function toggle(event) {
     render(event.currentTarget);
   }

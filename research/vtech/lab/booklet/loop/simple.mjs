@@ -51,10 +51,15 @@ function testStop(circuit, {component, port}) {
   return new Circuit([...circuit.instances, fixture], {connections: circuit.connections});
 }
 
-export async function createSimple({mode = 'physics', cut = false, material = 'B'} = {}) {
+export async function createSimple({
+  mode = 'physics',
+  cut = false,
+  material = 'B',
+  base = simpleExperiment(),
+  builder,
+} = {}) {
   if (!['semantic', 'physics'].includes(mode) || !['B', 'C'].includes(material))
     throw Error('Invalid run');
-  const base = simpleExperiment();
   const {marble, observe} = base;
   const physics = mode === 'physics';
   const {instances, connections} = base.circuit;
@@ -74,13 +79,17 @@ export async function createSimple({mode = 'physics', cut = false, material = 'B
   const exp = {...describeParts(circuit), entry: marble.position, radius: marble.radius, material};
   const drives = exp.bodies.filter((b) => b.drive);
   const events = [];
-  const world = physics ? await physicalWorld(circuit, {timestep: 1 / 960}) : null;
+  const world = !physics
+    ? null
+    : builder && !cut
+      ? await builder.physics({timestep: 1 / 960})
+      : await physicalWorld(circuit, {timestep: 1 / 960});
   world?.addMarble({...marble, mass: material === 'B' ? marble.mass : 2 * marble.mass});
   const node = physics
     ? null
     : cut === true
       ? circuit.contract({id: 'simple-loop'})
-      : describe(null, 'simple-loop', base);
+      : (builder?.component ?? describe(null, 'simple-loop', base));
   let state = physics ? null : startAt(node, 'elevator.in', {id: marble.id, material});
   let ticks = 0,
     laps = 0,

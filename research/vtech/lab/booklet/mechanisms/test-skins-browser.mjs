@@ -1,5 +1,6 @@
 import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
+import {viewTools} from '../browser-tools.mjs';
 
 // Look at the delivered canvas, including when the selected view is
 // switched underneath a retained marble. No renderer or solver bindings.
@@ -35,8 +36,7 @@ try {
       await p.selectOption('#chapter-picker', name);
       let identity;
       for (const selector of ['#mechanism-diagram', '#mechanism-physical-view']) {
-        if (selector === '#mechanism-physical-view')
-          await p.locator('[data-layer=physics]').click();
+        if (selector === '#mechanism-physical-view') await p.locator('[data-layer=physics]').click();
         const host = p.locator(selector);
         const click = (label) => host.getByRole('button', {name: label, exact: true}).click();
         const wait = (result) =>
@@ -55,6 +55,7 @@ try {
         const skin = await sample(canvas, 'parts');
         if (identity) assert(identity === skin, 'Different initial assembly');
         identity = skin;
+        await viewTools(host);
         await click('Colliders');
         const raw = await sample(canvas, 'colliders');
         assert(skin !== raw, 'Missing display shell');
@@ -71,6 +72,7 @@ try {
           await click('Fit');
           await host.getByRole('combobox', {name: 'Speed'}).selectOption('4');
           await click('Follow marble');
+          await viewTools(host, false);
           const physical = selector === '#mechanism-physical-view';
           for (const [i, marble] of [...'BCCB'].entries()) {
             const branch = marble === 'B' ? ['helper', 'near'] : ['control', 'far'];
@@ -80,6 +82,7 @@ try {
             const result = await host.locator('output').innerText();
             assert.ok(result.startsWith(marble + ' → ' + branch[Number(physical)]), result);
           }
+          await viewTools(host);
           await click('Follow marble');
           await click('Fit');
           assert.equal(await canvas.getAttribute('data-owners'), owners);
@@ -98,6 +101,7 @@ try {
           await wait('pass');
           assert.equal(await host.getAttribute('data-pairs'), '1');
         }
+        await viewTools(host, false);
         assert.deepEqual(errors, []);
         console.log(width, name, selector, 'parts, colliders, cubes, retained state PASS');
       }
