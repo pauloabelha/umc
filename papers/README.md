@@ -4,9 +4,9 @@
 
 ## FUN
 
-[Universal Computation in a Marble Run · Two Meetings at a Barrel](../prior-art/marble-rush-fun-edition/FUN.pdf) · 19 pages
+[Universal Computation in a Marble Run · Two Meetings at a Barrel](../prior-art/marble-rush-fun-edition/FUN.pdf) · 20 pages
 
-The research manuscript derives a shared switch and states the conditions for universality. [Source and build](../prior-art/marble-rush-fun-edition/README.md) · [Lean construction](../research/shared-toggle/one-barrel/README.md)
+The paper tests what fixed routing can do and builds a shared switch for an extensible machine. [Order experiment and proofs](../research/shared-toggle/discrepancy/README.md) · [Source and build](../prior-art/marble-rush-fun-edition/README.md) · [Lean construction](../research/shared-toggle/one-barrel/README.md)
 
 ## FUN Student
 

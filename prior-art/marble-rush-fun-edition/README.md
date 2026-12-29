@@ -69,3 +69,22 @@ The [minimal universality audit](../../research/shared-toggle/universality/MINIM
 separates the direct compiler from the fixed interpreter, and checks exact
 raw native terminal states independently of decoding. The mathematical
 model and the paper's conditional physical scope remain unchanged.
+
+## Two orders of the same requests (29 December 2026)
+
+The [20-page manuscript](FUN.pdf) compares two orders that restore the bit
+and give every part the same visit count. Pages 2–3 bound how much the
+outputs can differ. Page 6 traces the control and helper through the same
+fork. Appendix A gives the search and quadratic length bounds.
+
+The [proof guide](../../research/shared-toggle/discrepancy/README.md)
+replaces the source table in the text. It includes the exact Lean statements,
+commands, test coverage and a link to the [prior-art assessment](../../research/shared-toggle/discrepancy/PRIOR-ART.md).
+The bounded-discrepancy formula is supporting material. The original
+universality and direct-read assumptions are unchanged.
+
+Built from the checked-in figures and template with three pdfLaTeX passes
+(TeX Live 2025/dev). All 20 pages rendered, with no overfull boxes or
+unresolved references. The optional fontawesome5 package was absent.
+The anonymous PDF remains a research draft. The commercial components
+still require physical validation.

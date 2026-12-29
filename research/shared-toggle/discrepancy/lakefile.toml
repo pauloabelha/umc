@@ -1,0 +1,12 @@
+name = "MarbleDiscrepancy"
+defaultTargets = ["DiscrepancyTests"]
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "Inventory"
+srcDir = "../universality"
+roots = ["Balance"]
+
+[[lean_lib]]
+name = "DiscrepancyTests"
+roots = ["Discrepancy", "Routing", "Mechanics", "Walk", "Short", "Cerny"]

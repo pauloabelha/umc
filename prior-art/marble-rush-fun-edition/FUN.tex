@@ -18,7 +18,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Can a marble run be programmed rather than merely made to count? We prove Turing universality for an idealised model inspired by VTech Marble Rush. A conservation argument first rules out reusable increment/decrement counters with a positive-overflow output in bounded-inventory networks whose departure destinations are predetermined, even with arbitrary waiting at single-spout barrels. By distinguishing two types of marble, we realise a known two-entrance switch: either entrance flips the same bit, but only one reports its old value. On a blind flip, two meetings at a barrel ensure that a resident helper completes the write before the control marble leaves, independently of relative arrival times. The switch is immediately reusable and uses three alternating levers, three stateless sorters and one barrel. We prove that the three sorters and two auxiliary phase levers are separately necessary in the specified one-barrel direct-read architecture. Composing these switches on an extensible tape yields a compiler for binary Turing machines and a fixed universal interpreter. Lean verifies the discrete constructions, including halting and output correspondence. Whether the unmodified commercial parts satisfy the assumed component laws remains an experimental question.
+An alternating fork stores a bit. A marble takes the exit indicated by the bit and flips it. Can a second track flip the same bit without revealing its value? Run the two requests in opposite orders. Both restore the bit, yet the first track must report opposite answers. We show that in a conservative network with predetermined departure lists, reordering requests can change an exit count by at most the stock left inside the run with fewer arrivals there. Repeating the experiment rules out every such network with bounded stock, however long its parts can wait. We build the switch in an idealised model inspired by VTech Marble Rush using two types of marble. A resident helper changes the bit, and two meetings at a barrel ensure that the change precedes the control marble's exit under every allowed contact order. Three material sorters and two auxiliary levers are separately necessary in our one-barrel direct-read architecture. Our construction attains both bounds. On an extensible tape these switches support a compiler for binary Turing machines and a fixed universal interpreter. Lean verifies the discrete simulation, including halting and output. The commercial parts still require experimental qualification.
 \end{abstract}
 \section{A counter is not yet a computer}
 A marble falls through an alternating fork in a track. It tips the fork and leaves along one of two branches. The fork retains its new position, so the next marble takes the other branch. This is enough to store one bit. Connect several such forks to propagate carries, and a powered return lift lets successive marbles increment a binary counter.
@@ -27,43 +27,52 @@ Our starting point is VTech Marble Rush, a construction kit with ramps, lifts, t
 
 Whitney's mechanical counter~\cite{whitney} combines a two-ball tipping trap and an alternating paddle, with a delay path to separate the released balls. Counting in both directions exposes the difficulty. Let a lever's state $b$ denote the \emph{next} exit, left $0$ and right $1$. A visit reports $b$ and stores $1-b$. Thus a row of such levers implements increment: proceed to the next digit precisely when the old digit was $1$. Decrement must instead proceed precisely when the old digit was $0$. Increment and decrement must both change the low bit, yet their continuations differ. If we simply merge their approach tracks, the marble's position no longer identifies the request.
 
-The difficulty is therefore one of shared access to stored state. First we prove that adding more components of the original kinds cannot solve it. Then we introduce a material distinction: either the travelling control marble or a resident helper can visit the data lever. On a request that does not read the old bit, a tipping barrel makes the control wait until the helper has changed it. Two meetings at this barrel give a local component with the desired interface.
+Here is a way to test any proposed solution without examining its wiring. Start at zero. Subtract one and then add one, with wraparound. The addition overflows. Reverse the requests and it does not. Both experiments leave the counter at zero. Repeat each pair a hundred times and the difference grows to a hundred, although the counter has forgotten which order it saw. Where can that difference come from?
 
 \paragraph*{Contributions.}
-Our negative result concerns networks with independent departure sequences, not all marble machines. Two-material switching has precedent: van Laarhoven's Factorio construction in Ani et al.~\cite[\S5.4, Figs.~41--42]{ani} keeps separate stored bits synchronised by a travelling pair. Our construction instead uses one data lever and a resident helper; the barrel enforces the order of events without bounding relative travel times. Under the discrete component laws specified below, we obtain:
-\begin{enumerate}
-\item an inventory bound that rules out a reusable increment/decrement interface, even if single-spout barrels delay departures arbitrarily;
-\item a concrete local replacement for the two-entrance toggle switch with through-toggle line studied by Ani et al. \cite{ani}, with one control marble, resident helpers and no relative timing assumptions beyond reliable delivery;
-\item a structural lower bound on each component type: three sorters and two phase levers are separately necessary in the specified direct-read architecture, independently of wiring and number of releases;
-\item a direct compiler and a fixed universal interpreter, with reusable component boundaries, explicit finite-capacity exits and output decoding.
-\end{enumerate}
-More precisely, the direct compiler uses $20n+1$ shared switches per square for an $n$-state binary tape machine. A fixed interpreter based on Minsky's seven-state, four-symbol transition table uses 1666 shared switches per square. This construction is not optimised for size. Its initial store encodes the program and input; its retained tape encodes the answer. Every finite execution prefix fits a finite extension, whose capacity exit is distinct from halting. The mathematical construction uses an idealised model of the parts; commercial realisation remains an experimental question. In particular, the manufacturer's documentation does not establish a magnetic sorter with the two continuing outlets our model requires.
+Compare two runs with the same supplies. Each extra marble at an exit must be accounted for by a difference in the inventories left inside or by a departure whose destination changes. This rules out the counter above for independent alternating forks and single-spout barrels. For a strongly connected table of $n$ states, Appendix~\ref{app:short} finds a decisive pair of experiments in polynomial time. Fewer than $3n^2$ requests per run suffice, and even two buttons can require $n^2$.
 
-\section{What independent departure lists cannot do}
-We model a device as a finite set of component sites connected to external entrances and terminal exits. Each departure carries one marble to its assigned destination. At a site $v$ there is a sequence $d_v(1),d_v(2),\ldots$ of destinations, determined before the first arrival. A site may hold an arriving marble, delay its release or release several marbles together. The hypothesis is not that departures occur at fixed times, only that departure number $j$ has destination $d_v(j)$. Transit can be treated as another one-outlet site. Fixed tracks, independent alternating switches and single-spout barrels that conserve their marble loads all fit this model.
+We then build the shared switch of Ani et al.~\cite{ani} from a single data lever, a resident helper and two meetings at a barrel. In the Factorio construction~\cite[Section~5.4]{ani} a pair travels together. Here the two marbles take turns visiting the same lever. We prove that three sorters and two auxiliary levers are separately necessary in our one-barrel direct-read architecture. The seven-site construction attains both bounds, permits immediate reuse and works under every allowed contact order.
 
-Consider two finite experiments with identical initial inventories and departure lists. Supply the same number of marbles at each external entrance, possibly in different orders. Let $H$ be the total number of marbles remaining inside the second experiment. Count all marbles, including resident helpers and marbles in transit. Terminal outputs are discarded from the device and counted, whether physically collected or simply observed.
-\begin{lemma}[Inventory bound]\label{lem:inventory}
-At each terminal, the first experiment produces at most $H$ more arrivals than the second.
+With these switches a direct compiler uses $20n+1$ shared switches per square for an $n$-state binary tape machine. A fixed interpreter based on Minsky's seven-state, four-symbol transition table uses 1666 shared switches per square. This construction is not optimised for size. Its initial store encodes the program and input, and its retained tape encodes the answer. Every finite execution prefix fits a finite extension, whose capacity exit is distinct from halting. The mathematical construction uses an idealised model of the parts. In particular, the manufacturer's documentation does not establish a magnetic sorter with the two continuing outlets our model requires.
+
+\section{Can waiting replace a switch?}
+At each site, number the marbles as they leave. An ordinary fork sends successive departures left, right, left, right. A single-spout barrel may hold several marbles and release them together, but every departure has the same destination. In either case we could write down the list of destinations before the experiment began. Call such lists \emph{fixed}. They can be arbitrary and need not be periodic.
+
+Each site conserves marbles. Each departure delivers one marble to one destination. Compare two runs on the same finite set of sites with identical starting inventories and equal supplies at each entrance. Count marbles in transit by treating tracks as sites. Collect and count arrivals at terminal exits. We can stop the comparison at any two snapshots, even with marbles still moving.
+
+Allow the lists to differ for the moment. At each site compare the first departure of one run with the first of the other, the second with the second, and so on until either list ends. Let $C$ count pairs with different destinations, summed over all sites. Fixed lists give $C=0$. Write $h_i(v)$ for the number left at site $v$ in run $i$, and $z^+=\max(z,0)$.
+
+\begin{lemma}[Counting changed destinations]\label{lem:inventory}
+If $X$ is the sum of the positive excesses of run 1 over run 2 at the exits, then
+\[
+  X\ \le\ C+\sum_v\bigl(h_2(v)-h_1(v)\bigr)^+ .
+\]
+In particular, with fixed lists the excess cannot exceed the inventory remaining in run 2. With fixed lists and identical final inventories at each site, every exit count agrees.
 \end{lemma}
 \begin{proof}
-Write $z^+=\max(z,0)$. At site $v$ let $D_v$ be the difference in departure counts (first minus second) and $I_v$ the difference in internal arrival counts. Let $D=\sum_v D_v^+$ and $I=\sum_v I_v^+$. At a fixed terminal let $X$ be the positive part of its arrival difference.
+Let $D$ and $I$ sum the positive excesses of departures and internal arrivals respectively, taking the positive part at each site. Paired departures to the same destination cancel. Each changed pair or extra departure can add at most one excess arrival, so $X+I\le C+D$.
 
-Compare the lists of departures at every site. Their common prefix cancels, because it has identical destinations. Every positive excess departure can contribute to at most one positive excess arrival, internal or terminal. Negative excesses may cancel positive ones, but cannot increase their total. Hence $X+I\le D$.
-
-Let $h_v^{(i)}$ count the marbles retained at site $v$ after experiment $i$. Conservation at each site gives $D_v=I_v+h_v^{(2)}-h_v^{(1)}$, since initial inventory and external supply agree. Hence $D_v^+\le I_v^++h_v^{(2)}$. Summing yields $D\le I+H$. The two inequalities imply $X\le H$.
+At each site the departure difference equals the internal arrival difference plus $h_2(v)-h_1(v)$, by conservation. Taking positive parts and summing gives $D\le I+\sum_v(h_2(v)-h_1(v))^+$. Cancel $I$. This is why sending a marble around a loop any number of times cannot defeat the bound.
 \end{proof}
 
-This argument accommodates feedback, arbitrary destination lists and arbitrary release timing. It does not rely on acyclicity or on a bound on the number of contacts. It is a conservation counterpart of the familiar exchange property of abelian networks \cite{bond}, where changing the order of enabled processing does not change a terminating outcome.
+\paragraph*{Which differences can accumulate?}
+A device that reports the preceding request can give different counts for two orders. Only the last request remains unreported. Its discrepancy at any exit is at most one. In the counter experiment even the final states agree, yet the discrepancy grows without bound.
 
-\begin{theorem}[Counter obstruction]\label{thm:obstruction}
-No finite device of the preceding kind with a uniform bound on its retained inventory implements a counter on $\{0,\ldots,K\}$, $K\ge1$, that accepts an increment or decrement request at distinct entrances, wraps modulo $K+1$, and reports exactly one arrival at a designated terminal if and only if the request positively overflows (zero such arrivals otherwise). Each completed request supplies exactly one marble at its corresponding entrance; terminal outputs are collected and any reinjection is a new request.
+\begin{theorem}[Returning to the same state]\label{thm:obstruction}
+Fix a start state and one exit of a finite, strongly connected deterministic machine. Each request is allowed in every state and contributes a nonnegative integer count at the exit. Compare words containing the same number of each request. Either their count difference is determined entirely by their two final states, or two such words return to the start with different counts. In the latter case, after $r$ repetitions, every conservative implementation retaining at most $H$ marbles must have $C\ge r-H$, with one marble supplied at the corresponding entrance per request.
 \end{theorem}
 \begin{proof}
-Start at zero and compare $r$ repetitions of decrement followed by increment with $r$ repetitions in the opposite order. Every pair restores zero. In the first experiment each increment wraps from $K$ to zero; in the second none does. The external counts are equal and the output excess is $r$. Choose $r$ greater than the inventory bound and apply Lemma~\ref{lem:inventory}.
+Suppose all returning pairs agree. Take two comparisons $(u,v)$ and $(x,y)$, each ending at states $(p,q)$. Choose paths $P,Q$ back to the start from $p,q$ respectively. Now compare
+\[
+                   u\,P\,y\,Q \qquad\text{and}\qquad x\,P\,v\,Q .
+\]
+Both return home and use the same requests with the same multiplicities. The two return paths contribute equally on each side. Cancelling them gives $G(u)-G(v)=G(x)-G(y)$, where $G$ counts arrivals. There are only finitely many endpoint pairs.
+
+Otherwise, repeat the two disagreeing returning words, putting the higher count first. The difference grows by at least one per repetition. Lemma~\ref{lem:inventory} gives the claim even if the implementation has hidden state that differs after the two words.
 \end{proof}
 
-The theorem excludes this counter interface; it does not classify the computational power of all independent-switch networks. A model that distinguishes arrival direction or material, or uses coupled state, need not satisfy the departure-list hypothesis. We next use material.
+Thus no bounded-stock device with fixed lists can implement the opening counter on $\{0,\ldots,K\}$, $K\ge1$, with wraparound and a designated exit reporting exactly the positive overflows. Waiting longer cannot help. The obstruction concerns this interface. It leaves open other ways to organise a computer.
 
 \section{Two ways to use one bit}\label{sec:shared-switch}
 Define a shared switch with retained bit $b$, entrances $\Sop,\Top$, and three exits $0,1,t$:
@@ -72,7 +81,7 @@ Define a shared switch with retained bit $b$, entrances $\Sop,\Top$, and three e
 \]
 The first coordinate is the exit, the second the new bit. Sense and through both flip the \emph{same} retained bit; only sense reports its old value. This is a known gadget \cite[Fig.~3(e)]{ani}. Our task is to build this interface around an ordinary single-entrance data lever.
 
-Start with bit zero. Sensing and then toggling produces exits $0,t$; toggling and then sensing produces $t,1$. Both pairs restore zero. Repeating the pairs generates an arbitrarily large difference in arrivals at exit $0$, despite equal input counts. By Lemma~\ref{lem:inventory}, no bounded-inventory network with independent departure lists can realise this reusable switch.
+Start at zero. The words $\Sop\Top$ and $\Top\Sop$ both restore the bit. Their exits are $0,t$ and $t,1$. This is the counter experiment in its smallest form. With bounded stock, repeating it forces changes in the destinations of corresponding departures. Which sites can do so?
 
 \subsection{A material distinction}
 Give the control marble and a resident helper distinct materials. On $\Sop$ the control visits the data lever; on $\Top$ the helper visits it instead. Place a material sorter on each outlet of the data lever. A control marble continues to the corresponding sense exit, while a helper returns to the barrel. This is precisely where the independent departure-list assumption fails: even the first arrival at the sorter can go to a different destination depending on the marble's material.
@@ -125,6 +134,17 @@ On sense, the control traverses $D$ and the selected sorter. Any earlier outstan
 
 On through, the control enters $B$. The barrel waits if the earlier helper has not reached home. Reaching home restores $H=0$. The first release thus starts from the specified ready phase. The control takes $C$'s zero route and the helper takes $H$'s zero route. They cannot meet again at $B$ until both have returned; the helper's only route passes through $D$ once. The second release sends the control along $C$'s one route, restoring $C$, and the helper along $H$'s one route. At the first exit its remaining stage is $X,H$ or $B$. All enabled paths are finite under the delivery law, and none introduces an additional data-lever contact. The exit and restored boundary condition follow.
 \end{proof}
+
+\paragraph*{Repeat the experiment.}
+Start at zero with the helper home. Run each order and let the last helper return finish. In both experiments the barrel tips twice, $X$ sees four visits, each lever turns twice, and each arm sorter sees one marble. Every component ends as it began. Even a separate visit counter on every part would give identical readings.
+\[
+\begin{array}{c|cc|c}
+\text{Requests} & \text{Marble at }L & \text{Marble at }R & \text{Sense exit}\\ \hline
+\Sop\Top & \text{control} & \text{helper} & 0\\
+\Top\Sop & \text{helper} & \text{control} & 1
+\end{array}
+\]
+The data lever sends the first visitor left and the second right in both cases. What changes is \emph{who takes each branch}. The arm sorters turn that distinction into a choice of exit. The barrel makes it safe to ask again immediately.
 
 \paragraph*{Exact accounting.}
 With the helper initially and finally home, sense uses two events and through twelve: two discharges, two visits to $X$ by each marble, two turns of $C$, two of $H$, and one each of $D$ and its arm sorter. Let the potential $d$ equal $2,1,0$ when the old outstanding helper is at $X,H,B$ respectively. For a call with room-local first-exit cost $n$ (excluding unrelated rooms),
@@ -320,31 +340,17 @@ For the admissible inventory of one control marble and one helper, the barrel fo
 Frank's asynchronous ballistic reversible computing \cite{frank} replaces precisely timed particle collisions with serial interactions between pulses and stored state; he identifies a universal basis of small reversible devices. We share its motivation for avoiding relative arrival-time assumptions but use irreversible, directed contact laws and explicitly powered transport. Our theorem does not imply physical reversibility or an energy-efficiency claim. The ideal geometric Pinball Wizard construction \cite{pinball} is another instance of physical-style universal computation, using two stacks rather than these retained-lever contracts.
 
 \paragraph*{Limitations of independent routing.}
-The fixed departure lists of Section~2 belong to the family of abelian networks \cite{bond} and alternating-switch reachability (ARRIVAL) \cite{arrival}. The inventory obstruction uses a related order-insensitivity property to answer a different question: can paired counter calls return different numbers of overflow events although the total supplied inventory is identical? This statement is independent of the complexity of deciding a switching walk. The bound allows arbitrary buffering and single-spout waiting. Its hypothesis ceases to hold when a stateless sorter can distinguish materials. Divilbiss's 1968 patent \cite[Figs.~1--2]{divilbiss} uses a counterweighted receptacle that holds one ball and discharges two, one to discard and one to carry. Its subtraction procedure supplies complemented operands and a correction, rather than an independent decrement entrance accepting one request marble. Whitney's \emph{Marbinary Counter} \cite{whitney}, which uses a two-ball tipping trap and a paddle to propagate carry, provides a concrete example of familiar ingredients that don't by themselves solve shared memory.
+Fixed departure lists are the stacks used by Friedrich and Levine~\cite[Section~3]{stacks}. Alternating stacks occur in ARRIVAL~\cite{arrival}. In abelian networks the order of legal processing leaves completed outcomes unchanged~\cite{bond}. Lemma~\ref{lem:inventory} compares two possibly unfinished runs, allows arbitrary waiting and charges explicitly for disagreements between their lists. Divilbiss's 1968 patent \cite[Figs.~1--2]{divilbiss} uses a counterweighted receptacle that holds one ball and discharges two, one to discard and one to carry. Its subtraction procedure supplies complemented operands and a correction, rather than an independent decrement entrance accepting one request marble. Whitney's \emph{Marbinary Counter} \cite{whitney}, which uses a two-ball tipping trap and a paddle to propagate carry, provides a concrete example of familiar ingredients that don't by themselves solve shared memory.
 
 \paragraph*{Scope of the contribution.}
-The local contribution is a reusable realisation of a known shared-bit gadget, together with matching component-wise lower bounds in the specified direct-read architecture. The verified compiler and fixed interpreter establish that this modest local substitution suffices for unbounded computation. A targeted search has not identified an earlier universality construction for VTech Marble Rush itself; this does not establish priority. In particular, the mathematical result is conditional on component laws not yet qualified for the unmodified commercial kit.
+The local contribution is a reusable realisation of a known shared-bit gadget, together with matching component-wise lower bounds in the specified direct-read architecture. The verified compiler and fixed interpreter establish that this modest local substitution suffices for unbounded computation. The mathematical result remains conditional on component laws yet to be qualified for the unmodified commercial kit.
 
 \section{Reproducibility and limitations}
-The source in \texttt{research/shared-toggle/} of the UMC artifact \cite{umc} uses Lean 4.24.0. The table identifies the Lean declarations corresponding to the main steps of the argument.
-\begin{table}[ht]
-\centering\small
-\begin{tabular}{p{.30\linewidth}p{.58\linewidth}}\toprule
-Mathematical step & Lean source and declaration\\\midrule
-Inventory and counter & \texttt{Balance.lean}: \texttt{SingleSpout.excess}; \texttt{one-barrel/Counter.lean}: \texttt{no\_counter}, \texttt{count}\\
-Control phase necessity & \texttt{ControlPhase.lean}: \texttt{controlLeverNecessary}\\
-Independent phase necessity & \texttt{OnePhaseRoutes.lean}:\newline\texttt{arbitrarySortersAnyPhaseImpossible}; \texttt{OnePhaseReplay.lean}: \texttt{paired}\\
-Room local and reuse & \texttt{OneBarrel.lean}: \texttt{meetings}, \texttt{reuse\_cost}\\
-Network boundary & \texttt{OneBarrelNetwork.lean}: \texttt{project}, \texttt{agreement}\\
-Direct compiler & \texttt{Flag.lean}: \texttt{ask\_ok}; \texttt{Dispatch.lean}: \texttt{call\_exact}; \texttt{Design.lean}: \texttt{instruction\_exact}; \texttt{Direct.lean}: \texttt{Direct.universal}\\
-Fixed interpreter & \texttt{CockeMachine.lean}: \texttt{macro\_step}; \texttt{Interpret.lean}: \texttt{interpret}; \texttt{Full.lean}: \texttt{Seven.universal}\\
-Finite strip/output & \texttt{OneBarrelCapacity.lean}: \texttt{capacity}, \texttt{terminal}; \texttt{UniversalRead.lean}: \texttt{readUniversal\_ok}\\
-Batch construction & \texttt{Load.lean}: \texttt{three\_loads}; \texttt{SelectorFlow.lean}: \texttt{exact\_orders}, \texttt{selection\_last}; \texttt{OneBarrelBatch.lean}: \texttt{Group.direct}, \texttt{Group.universal}\\\bottomrule
-\end{tabular}
-\end{table}
-The archived clean-build receipt audits 268 declarations; the one-barrel counter supplement checks five more. The later one-barrel check also compiles the sorter and phase obstruction proofs, including both initial phase labels, with only standard Lean axioms. The local meeting theorem uses no axioms; the universality statements use only standard Lean logical axioms. An independent replay rerun for this edition and the archived Lean exports agree on 560 single-helper first-exit histories from twelve starts and enumerate 442,981,040 four-call histories by dynamic programming. An expanded search for batches of size one to twelve covers 336,414 states and 1,116,142 edges. In every tested size a premature release with one helper too few permits an incorrect through exit. These are discrete consistency and fault checks, not empirical timing tests.
+The Lean 4.24.0 proofs in the artifact~\cite{umc} use only standard axioms. Lean checks both length bounds in Appendix~\ref{app:short} independently of the search code. A guide in the \texttt{discrepancy} directory links the arguments to their proofs. The Python search agreed with an independent test on all 57,124 strongly connected binary tables with up to three states and binary exit counts, counting each choice of start separately.
 
-Global minimality outside the specified direct-read architecture, the cost of an actual snap-connected layout, and the stock-kit claim are open. The exact theorem concerns deterministic ideal transitions and asynchronous reliable contacts, without a hidden scheduler selecting outputs. Its conclusion is strong enough to separate the research questions: the missing commercial behaviour is now a finite set of specified local laws and a physical transport invariant, rather than an unexplained universal instruction device.
+An independent replay agrees with the Lean export on all 560 single-helper histories up to first exit from twelve starts. For the two orders above, testing both starting bits gives 630 histories with immediate reuse and the final return completed. Every one gives the predicted visits and exits. Dynamic programming counts 442,981,040 four-call histories. An expanded search for batches of size one to twelve covers 336,414 states and 1,116,142 edges. In every tested size a premature release with one helper too few permits an incorrect through exit. These are discrete consistency and fault checks.
+
+Global minimality, the cost of a snap-connected layout and the stock-kit question remain open. What the construction isolates is a division of labour. The lever remembers a bit. The sorters preserve the distinction between the two ways of using it. The second meeting guarantees that the bit has changed before the caller can ask again. These local properties are enough to program the extensible machine without rewiring it.
 
 \begin{thebibliography}{10}
 \bibitem{libbey} M. A. Libbey. Educational device for teaching binary computation. US patent 3,006,082, 1961. \href{https://patents.google.com/patent/US3006082A/en}{Patent and figures.}
@@ -354,6 +360,7 @@ Global minimality outside the specified direct-read architecture, the cost of an
 \bibitem{pitt} L. Pitt. Turing Tumble is Turing-Complete. \emph{Theoretical Computer Science} 948, 113734, 2023. \url{https://doi.org/10.1016/j.tcs.2023.113734}
 \bibitem{ani} H. Ani, E. D. Demaine, D. Hendrickson and J. Lynch. Trains, Games, and Complexity: 0/1/2-Player Motion Planning through Input/Output Gadgets. \emph{Theoretical Computer Science} 969, 113945, 2023. \url{https://erikdemaine.org/papers/GadgetsIO_TCS/}
 \bibitem{pinball} R. U. Adejoh, A. Jakoby, S. Mohanty and C. Schindelhauer. How Pinball Wizards Simulate a Turing Machine. \emph{FSTTCS}, 4:1--4:18, 2025. \url{https://doi.org/10.4230/LIPIcs.FSTTCS.2025.4}
+\bibitem{stacks} T. Friedrich and L. Levine. Fast Simulation of Large-Scale Growth Models. \emph{Random Structures \& Algorithms} 42, 185--213, 2013. \url{https://arxiv.org/abs/1006.1003}
 \bibitem{bond} B. Bond and L. Levine. Abelian Networks I. Foundations and Examples. \emph{SIAM Journal on Discrete Mathematics} 30, 856--874, 2016. \url{https://arxiv.org/abs/1309.3445}
 \bibitem{arrival} J. Dohrau, B. Gärtner, M. Kohler, J. Matoušek and E. Welzl. ARRIVAL: A zero-player graph game in NP $\cap$ coNP. In \emph{A Journey Through Discrete Mathematics}, 367--374, 2017. \url{https://arxiv.org/abs/1605.03546}
 \bibitem{cocke} J. Cocke and M. Minsky. Universality of Tag Systems with $P=2$. \emph{Journal of the ACM} 11, 15--20, 1964.
@@ -372,9 +379,40 @@ Global minimality outside the specified direct-read architecture, the cost of an
 \bibitem{brownian} J. Lee, F. Peper, S. D. Cotofana, M. Naruse, M. Ohtsu, T. Kawazoe, Y. Takahashi, T. Shimokawa, L. B. Kish and T. Kubota. Brownian Circuits: Designs. \emph{International Journal of Unconventional Computing} 12, 341--362, 2016. \url{https://www.oldcitypublishing.com/wp-content/uploads/2016/11/IJUCv12n5-6p341-362Lee.pdf}
 \bibitem{brownianfund} F. Peper, J. Lee, J. Carmona, J. Cortadella and K. Morita. Brownian Circuits: Fundamentals. \emph{ACM Journal on Emerging Technologies in Computing Systems} 9(1), article 3, 2013. \url{https://doi.org/10.1145/2422094.2422097}
 \bibitem{frank} M. P. Frank. Asynchronous Ballistic Reversible Computing. \emph{ICRC}, 2017. \url{https://doi.org/10.1109/ICRC.2017.8123659}
+\bibitem{cerny} J. \v{C}ern\'y. Pozn\'amka k homog\'ennym experimentom s kone\v{c}n\'ymi automatmi. \emph{Matematicko-fyzik\'alny \v{c}asopis} 14, 208--216, 1964. \url{https://dml.cz/dmlcz/126647}
+\bibitem{geometric} M.-P. B\'eal, J.-M. Champarnaud, J.-P. Dubernard, H. Jeanne and S. Lombardy. Decidability of geometricity of regular languages. \emph{DLT}, 2012. \href{https://igm.univ-mlv.fr/~beal/Recherche/Publications/geometriqueDLT2012.pdf}{Full text.}
+\bibitem{hk} M. Almeida, N. Moreira and R. Reis. Testing the Equivalence of Regular Languages. \emph{EPTCS} 3, 47--57, 2009. \url{https://arxiv.org/abs/0907.5058}
 \bibitem{umc} Companion implementation and Lean formalisation, 2026. Identifying repository location withheld in this review draft.
 \bibitem{vtechbarrel} VTech. Tip \& Swirl 5296, \href{https://www.vtechtoys.com/assets/images/default/brands/marblerush/529600_web_manual_build-1_level-1.pdf}{level 1 build guide, p.~4 (M-18)}; \href{https://www.vtechtoys.com/marblerush/tip-and-swirl-set-challenges}{gravity challenge}.
 \bibitem{vtechzip} VTech. Magnetic Dino set 5716, \href{https://www.marblerush.com/assets/images/mr/FRfre/items/1fb90a49-eed4-41a9-a29e-b2e127b01fd8/5yhyCIftHVBvLWC8I1IGeqLFxSmTIThxbrng3cBB.pdf}{configuration 6 build guide}, pp. 13, 15. Manufacturer product page: \url{https://www.vtechkids.com/product/detail/21109}
 \bibitem{vtechfaq} VTech. Dino Adventures Magnetic Set, manufacturer FAQ. \url{https://www.vtech-jouets.com/marblerush/dino-adventure-magnetic-set}
 \end{thebibliography}
+
+\clearpage
+\appendix
+\section{How long must we try?}\label{app:short}
+
+For the shared switch two requests suffice. A larger table can hide the effect much longer. Both words start at a designated state $s$.
+
+\begin{theorem}\label{thm:short}
+For an $n$-state table as in Theorem~\ref{thm:obstruction}, with finitely many request types, one can find in polynomial time either two returning words with identical request counts and unequal exit counts, or two words attaining the largest finite difference for identical request counts. Each word has length at most $n(3n-1)$. In the returning case $n^2$ can be necessary even for two request types and a single observed exit.
+\end{theorem}
+\begin{proof}
+Call two words with identical request counts anagrams. Draw an edge $p\to q$ for a pair of anagrams ending at $p,q$. Give it the signed difference of their exit counts. Reversing an edge exchanges the words and negates the difference.
+
+\emph{Joining experiments.} Suppose one pair $(x,y)$ ends at $p,q$ and another $(u,v)$ at $q,r$. Choose a shortest return $R$ from $q$ to $s$. The words
+\[
+                         u\,R\,x\qquad\text{and}\qquad y\,R\,v
+\]
+are anagrams ending at $p,r$. Their difference is the sum of the edge weights. Thus a path gives an experiment. On a cycle one last common return gives two words ending at $s$.
+
+\emph{Finding the edges.} For every state take a shortest word reaching it and append each pair of distinct letters in both orders. Queue these pairs. Maintain a forest on the states. Take pairs from the queue until it is empty. If a pair joins different trees, keep its edge and queue its extensions by each common next letter. Otherwise compare its weight with the signed sum on the unique tree path between its endpoints. A disagreement gives a cycle of nonzero weight, hence a returning pair as above.
+
+If all checks pass, each adjacent swap gives a tree path of the correct weight. Indeed, the common prefix contributes equally and can be replaced by our shortest prefix. Every tree edge has had each one-letter extension checked. Extending a whole path therefore works too, since the extra contributions at intermediate states cancel. Induction handles every common suffix. Any permutation is a sequence of adjacent swaps, so the differences telescope again. The largest difference is therefore the largest path sum within a tree, attained by joining the experiments along that path. For zero use the empty words.
+
+At most $n-1$ edges enter the forest. With $k$ request types we inspect at most $n\binom{k}{2}+(n-1)k$ pairs. A queued comparison starts with at most $n+1$ letters and gains at most $n-1$ more. A simple path or cycle uses at most $n$ edges, each costing at most $2n$ letters and a return of at most $n-1$.
+
+\emph{A wheel that needs a long test.} On \v{C}ern\'y's automaton~\cite[Section~3]{cerny} with $n\ge2$, request $a$ advances one step modulo $n$. Request $b$ acts only at $n-1$, where it returns to zero and scores one. Start at zero. On a returning word the number of $a$'s plus the score is divisible by $n$. Thus unequal scores on returning anagrams differ by at least $n$. Each point needs $n-1$ advances and a $b$. Length $n^2$ suffices with $(a^{n-1}b)^n$ and $b^n a^{n(n-1)}$.
+\end{proof}
+The endpoint question occurs in geometricity tests~\cite{geometric}. The forest follows the equivalence algorithm of Hopcroft and Karp~\cite{hk}. Joining the recorded experiments turns their signed differences into actual request words.
 \end{document}
