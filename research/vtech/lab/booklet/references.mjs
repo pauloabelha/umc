@@ -16,8 +16,17 @@ export function references(id, run, option) {
   const shared = id === 'direct-shared' && option === 'shared';
   const links = [];
   const add = (label, href) => links.push({label, href, chapter: label.startsWith('PDF')});
-  const [page] = chapters[id] ?? [],
+  const relay = id === 'direct-shared' && option === 'relay';
+  const page = chapters[id]?.at(relay ? -1 : 0),
     kind = run?.lesson.direct;
+  if (relay) {
+    add('PDF · ' + page, '/book/Universal-Marble-Computer-Fixed-Wiring.pdf#page=' + page);
+    add('Source', git + lab + 'booklet/relay/semantic.mjs');
+    add('Wiring', git + lab + 'booklet/relay/wiring.mjs');
+    add('Room proof', git + 'research/shared-toggle/universality/Relay.lean');
+    add('Evidence', git + lab + 'booklet/relay/README.md');
+    return links;
+  }
   if (id === 'direct-decjz') add('Physics', git + lab + 'booklet/connected/board.mjs');
   if (shared) add('Shared returns', git + lab + 'booklet/joint-room/bank.mjs');
   else if (id === 'direct-shared')

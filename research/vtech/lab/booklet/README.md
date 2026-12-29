@@ -10,6 +10,8 @@ Choose a chapter from Contents. Components start in candidate physics when avail
 
 [Layer availability](availability.mjs) follows the running interpreters and the connected experiments. All 26 lessons have VTech semantics. The 12 programs also have MarbleC and Marbly. The 22 boards and programs have a UMC view. Twelve lessons can run candidate physics, including the underflow demonstration on DEC. The other 14 mark physics **Unbuilt**. Selecting it pauses the current run and shows only the [component interface](physics-panel.mjs), the missing handoffs and links to independent child experiments. Switch back to continue the paused run. Opening a child starts a separate lesson. The DECJZ board includes an extra merge in addition to the ten inside its two shared bits. In particular, the physical DEC demonstration cannot perform the DECJZ repair.
 
+In Shared bit, choose **2 barrels** for the [UMC view](https://umc-rust.vercel.app/research/vtech/lab/booklet/index.html?lesson=direct-shared&layer=umc&returns=relay). Try Blind with each marble moving first. Switch to VTech semantics to see the four merges. For the original [one-barrel view](https://umc-rust.vercel.app/research/vtech/lab/booklet/index.html?lesson=direct-shared&layer=umc&returns=shared&inside=1), choose **Follow both marbles** in UMC. Each view retains its own run.
+
 ## A component owns its wiring
 
 A [Component](../../../../src/assembly.js) declares named inlets, outlets and state. A leaf defines local contact. A composite supplies children and wires. Selecting a child in **Structure** makes **Semantics** inspect that same child. Choose a row to see its arrivals, state and exits, or select **Live** to run that node independently. Each inlet accepts ∅, B or C. A request protocol can further constrain legal combinations.
@@ -83,7 +85,7 @@ In the other multi-room and compiled lessons, choose **View → Inside**. The [r
 
 The [component checks](library/test.mjs) exercise nested material transitions and repeated requests. The [powered semantic check](library/test-powered.mjs) cuts all 209 reference wires and 125 prototype wires one at a time. The [audit](audit/README.md) covers 126 inputs under three schedules and 98,304 length-12 mixed request sequences. Its cuts cover all observed board outputs and all local room routes. Unvisited general CPU edges remain outside that experiment. The [physical research log](receipts/README.md) includes earlier candidates and negative runs. The original flat receipt files at the top of this directory describe the previous reader. Current measurements live with each experiment.
 
-The [60-page edition](../../papers/umc-course/editions/2026-12-28/README.md) and all 26 lessons share [one page map](chapters.json). Look for the Shared Bit on pages 18–20, two-bit DECJZ on pages 21–22, and the signed release experiment on page 60. The simulator opens the first listed page for each lesson.
+The [61-page edition](../../papers/umc-course/editions/2026-12-28/README.md) and all 26 lessons share [one page map](chapters.json). Look for the Shared Bit on pages 18–20, two-bit DECJZ on pages 21–22, and the signed release experiment on page 60. The simulator opens the first listed page for each lesson, except that the [two-barrel variant](relay/README.md) opens its own diagram on page 61.
 
 ## Reproduce
 

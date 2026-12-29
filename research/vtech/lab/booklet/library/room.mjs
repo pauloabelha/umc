@@ -10,7 +10,7 @@ const rocker = bitModule(0);
 
 // A phase lever names the two physical outlets for what they feed. Its
 // retained value here is the pose, the complement of the Lean next arm.
-function lever(part, id, pose) {
+export function lever(part, id, pose) {
   const [left, right] = part.outputs;
   return leaf({
     id,

@@ -36,7 +36,7 @@ def contents(c):
     for heading,items in [
         ('01   /   Build a machine',[(4,'Parts & connections','What can a component remember?'),(6,'Bit & Loop','Follow one marble around a return.'),(8,'Count, add & subtract','See which wire changes INC into DEC.'),(11,'The empty machine','Find the decision a merge erases.'),(13,'The barrel','Make a request wait for a repair.'),(15,'The magnetic sorter','Let the marble carry the distinction.'),(18,'Shared Bit','Use two entrances to change one rocker.'),(21,'Two-bit DECJZ','Handle zero and leave the board reusable.')]),
         ('02   /   Write a program',[(24,'Bit & bounded loop','Read MarbleC beside the compiled code.'),(28,'NOT, AND, OR & NAND','Change the answer and preserve the inputs.'),(36,'IF & addition','Take one branch. Move units between banks.'),(41,'Jump, INC & DECJZ','Follow an instruction to its successor.'),(47,'A shared counter','Put a ticket back on the same board.')]),
-        ('03   /   Check the construction',[(50,'Universality','Find the assumption that lets memory grow.'),(52,'The five views','Check the same computation at each scale.'),(55,'Answers & sources','Check a prediction or inspect a proof.'),(57,'Wiring tables','Compare six switches with four.'),(59,'Two experiments','Run DEC in code, then test a physical repair.')])]:
+        ('03   /   Check the construction',[(50,'Universality','Find the assumption that lets memory grow.'),(52,'The five views','Check the same computation at each scale.'),(55,'Answers & sources','Check a prediction or inspect a proof.'),(57,'Wiring tables','Compare six switches with four.'),(59,'Two experiments','Run DEC in code, then test a physical repair.'),(61,'Two-barrel Shared Bit','Can we remove both phase rockers?')])]:
         t(M,y+14,heading,13.6,'Bold',pine)
         y+=24
         for n,a,b in items:
@@ -288,7 +288,7 @@ def repair():
          para('<b>Branch</b> tells the outside world the new value. <b>Blind</b> always sends C out the same way. B visits the selected arm in private and returns home. No one switches a track between calls.'),
          para('For a physical repeat, wait for the helper to settle and both phase rockers to return to 1. Leave D exactly where the last operation put it.',size=11.5,leading=16.5),
          task=('Try both jobs','Start D at 1. Enter S and then L. Which two exits does C take, and what is the final value of D?',55),
-         more=[('Inside the room',23),('Return bank',SOURCE+'joint-room/README.md')])
+         more=[('Inside the room',23),('Two barrels',61),('Return bank',SOURCE+'joint-room/README.md')])
     page(21,'The complete circuit   /   Two-bit DECJZ','Give each bit its own helper',
          'Connect two Shared Bits. A is the low bit, B the high bit. There are three marbles in play during a request. Each room keeps its own ordinary helper. One control marble travels between them.',
          figure('direct-decjz','Two rooms in one simulation. The model uses 27 powered wheels, eight in each room and eleven between them. A smaller arrangement may be possible.',166),
@@ -326,7 +326,7 @@ def repair():
          para('Seven active parts do the work. Five passive merges join the incoming tracks at D and the barrel. In the ideal model, a Branch takes two active contacts. A full Blind trip takes twelve across the two marbles.'),
          para('Control may leave before the last two contacts. The semantic model records the unfinished trip so that the next request inherits it.',size=11.4,leading=16.5),
          task=('Break a connection','Disconnect the return from S0. Which starting value makes a Blind visit fail? Use the row for D.',55),
-         more=[('Source wiring',ROOM),('Route cuts',SOURCE+'audit/README.md'),('Start programming',24)])
+         more=[('Wiring',ROOM),('Cuts',SOURCE+'audit/README.md'),('Two barrels',61),('Programs',24)])
 
 
 def board_map():

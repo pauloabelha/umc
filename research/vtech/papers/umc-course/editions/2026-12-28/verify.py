@@ -14,7 +14,7 @@ BOOK = COURSE / 'Universal-Marble-Computer-Fixed-Wiring.pdf'
 LAB = 'research/vtech/lab/booklet/'
 CHAPTERS = json.loads((REPO / LAB / 'chapters.json').read_text())
 HOST = 'umc-rust.vercel.app'
-PAGES = 60
+PAGES = 61
 
 
 def check(condition, message):
@@ -75,6 +75,10 @@ def check_page(page, shelf, dist):
         if link['kind'] == pdf.LINK_URI:
             lesson = check_url(link['uri'], shelf, dist)
             if lesson:
+                if n == 61:
+                    params = parse_qs(urlsplit(link['uri']).query)
+                    check(params == {'lesson': ['direct-shared'], 'layer': ['umc'], 'returns': ['relay']},
+                          'the two-barrel lesson needs its own UMC link')
                 lessons.add(lesson)
             continue
         # ReportLab /Fit links can be read as one-based named pages by MuPDF.
@@ -88,9 +92,13 @@ def check_page(page, shelf, dist):
     if n == 1:
         check(2 in destinations or 3 in destinations, "missing start link")
     elif n == 3:
-        check(len(set(destinations)) == 18, 'incomplete contents')
+        check(len(set(destinations)) == 19 and 61 in destinations, 'incomplete contents')
     else:
         check(3 in destinations, 'missing contents link')
+    if n in (20, 23):
+        check(61 in destinations, 'missing two-barrel comparison')
+    if n == 61:
+        check(61 in CHAPTERS['direct-shared'], 'missing two-barrel chapter entry')
     required = {key for key, pages in CHAPTERS.items() if n in pages}
     check(required <= lessons, f'missing lesson links {required - lessons}')
     return len(links)
@@ -108,7 +116,7 @@ def verify(dist=False):
         check((REPO / 'dist' / path).read_bytes() == BOOK.read_bytes(), 'stale PDF in dist')
     with pdf.open(BOOK) as book:
         toc = book.get_toc()
-        check(len(book) == len(toc) == PAGES, 'expected 60 pages and 60 bookmarks')
+        check(len(book) == len(toc) == PAGES, f'expected {PAGES} pages and {PAGES} bookmarks')
         check(len(CHAPTERS) == 26 and all(p and set(p) <= set(range(1, PAGES+1))
                                          for p in CHAPTERS.values()), 'bad chapter map')
         links = 0

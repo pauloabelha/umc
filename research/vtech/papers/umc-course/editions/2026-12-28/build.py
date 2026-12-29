@@ -7,6 +7,7 @@ from circuits import first, repair, evidence
 from layout import HERE, PDF, start
 from programs import programs, decrement
 from reference import reference
+from relay import relay
 
 
 def build():
@@ -19,6 +20,7 @@ def build():
     reference(data)
     decrement(data)
     evidence()
+    relay()
     book.save()
     PDF.write_bytes(buffer.getvalue())
     print(f'Built {PDF.name} ({PDF.stat().st_size:,} bytes)')

@@ -28,6 +28,7 @@ function pause() {
   for (const session of sessions.values()) session.pause?.();
 }
 let requestedLayer = controller.initialParameters.get('layer');
+let startInside = controller.initialParameters.get('inside') === '1';
 function navigate(id, layer) {
   requestedLayer = layer;
   if (catalog.get(id).standalone) openPage(id);
@@ -61,6 +62,7 @@ function configure(entry, run) {
   }
   select.onchange = () => {
     options.set(spec.id, select.value);
+    requestedLayer = spec.start?.[select.value];
     if (run) $('input').dispatchEvent(new Event('change'));
     else openPage(entry.id);
   };
@@ -81,6 +83,7 @@ function openPage(id, run = null) {
   const entry = catalog.get(id);
   if (!run) history.replaceState(null, '', '?' + entry.query + '=' + encodeURIComponent(id));
   const same = lesson?.id === id;
+  const inside = startInside || (same && active && active === lesson.layers[mode]?.inside);
   lesson = lessonFor(entry, run, configure(entry, run), run && controller.component);
   const {component, inspection, title, kicker, idea, prompt, failure, available} = lesson;
   const i = sequence.indexOf(id);
@@ -121,7 +124,9 @@ function openPage(id, run = null) {
   if (!open) $('model-scope').append(physicalInfo());
   const first = requestedLayer ?? (same && mode);
   requestedLayer = null;
-  setLayer(Object.hasOwn(lesson.layers, first) ? first : lesson.start);
+  const next = Object.hasOwn(lesson.layers, first) ? first : lesson.start;
+  setLayer(next, inside && !!lesson.layers[next].inside);
+  startInside = false;
 }
 function physicalInfo() {
   return physicsPanel(lesson, {
@@ -140,7 +145,8 @@ function setLayer(next, inspectWiring = false) {
   pause();
   mode = next;
   const layer = lesson.layers[mode];
-  active = inspectWiring && layer.inspect ? layer.inspect : layer;
+  active = inspectWiring ? layer.inside ?? layer.inspect ?? layer : layer;
+  $('inspect-flow').hidden = !active.inside;
   const host = $(active.host);
   document.body.dataset.executionLayer = active.missing ? 'none' : mode;
   for (const b of layers) b.setAttribute('aria-pressed', String(b.dataset.layer === mode));
@@ -150,6 +156,8 @@ function setLayer(next, inspectWiring = false) {
   text('layer-note', active.note);
   const url = new URL(location.href);
   url.searchParams.set('layer', mode);
+  if (active === layer.inside) url.searchParams.set('inside', '1');
+  else url.searchParams.delete('inside');
   history.replaceState(null, '', url);
   if (active.host !== 'lower-window') clearStockView();
   if (active.missing) {
@@ -158,7 +166,7 @@ function setLayer(next, inspectWiring = false) {
   } else if (active.mount) {
     const key = active.key ?? mode;
     if (!sessions.has(key)) {
-      sessions.set(key, active.mount(host));
+      sessions.set(key, active.mount(host, () => setLayer(next)));
       if (active.inspect) {
         const link = document.createElement('button');
         link.id = 'inspect-room';
@@ -171,6 +179,7 @@ function setLayer(next, inspectWiring = false) {
   } else if (active.host === 'upper-window') renderUpper();
   else showCircuit();
 }
+$('inspect-flow').onclick = () => setLayer(mode, true);
 function showCircuit() {
   const inside = mode === 'native' && active.microscope;
   $('native-view').hidden = !inside;

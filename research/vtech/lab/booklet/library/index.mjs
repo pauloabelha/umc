@@ -68,7 +68,7 @@ function rockerBoard(run, id, exp) {
 
 // Resolve the many-to-one junctions implicit in UMC addresses. They are
 // logical uses of the Merge assembly. No stock placement is inferred here.
-function join(children, links) {
+export function join(children, links) {
   const incoming = new Map(),
     wires = [];
   for (const [from, to] of links) {

@@ -1,3 +1,5 @@
+import {makeRelay} from './relay/model.mjs';
+import {mountRoom} from './relay/view.mjs';
 import {boardCore} from './connected/contract.mjs';
 import {jointCore, swappedTopology} from './joint-room/contract.mjs';
 import {typeLabels} from './library/materials.mjs';
@@ -19,13 +21,15 @@ import {upperTraces} from './reader-model.mjs';
 const layout = {
   id: 'room-layout',
   query: 'returns',
-  label: 'Return layout. Changing resets the simulation',
+  label: 'Shared bit design. Changing resets the simulation',
+  start: {relay: 'umc'},
   prompt: {
     compact: 'Which requests bring the same helper back to the barrel?',
     shared: 'Which two returns can use the same wheels at different times?',
   },
   options: [
     ['shared', '8 · shared'],
+    ['relay', '2 barrels'],
     ['compact', '19 · prototype'],
     ['reference', '58 · reference'],
   ],
@@ -146,13 +150,39 @@ function connected(context) {
   });
 }
 
+function roomMap(component, mode) {
+  return {
+    host: mode === 'kit' ? 'transport' : 'inside-window',
+    key: 'map-' + mode,
+    mount: (host, back) => mountRoom(host, component, mode, mode === 'single' ? back : null),
+    badge: mode === 'single' ? 'Separate run from input D' : 'Two meetings',
+    note:
+      mode === 'kit'
+        ? 'Each step runs a round of kit contacts. Y marks a merge. Open Run details for the individual leaves.'
+        : 'Step one contact at a time. A lone marble in a barrel waits. Change the order to see who waits first.',
+  };
+}
+const relay = {
+  build: (run) => makeRelay(run.input[0]),
+  adapter: ({component}) => ({umc: roomMap(component, 'relay'), native: roomMap(component, 'kit')}),
+  copy: [
+    '10 · Shared memory',
+    'Shared bit · Two barrels',
+    'Barrel 2 releases C only after B flips D. On Blind, X1 separates the pair. C goes to Barrel 2. B flips D and reaches Barrel 2 through S0 or S1. X2 sends C out at 2 and B home. On Branch, C flips D and exits at the new value. Each meeting has its own barrel, so neither marble needs a phase rocker.',
+    'Step through Blind. Try B first, then C first. When can the second barrel tip?',
+    'If a helper misses Barrel 2, C cannot leave. If it misses Barrel 1 on the way back, the next Blind cannot start.',
+  ],
+};
+catalog.get('direct-shared').variants = {relay};
+
 function powered(context) {
   const shared = context.option === 'shared';
-  return roomSessions(context, {
+  const installation = roomSessions(context, {
     layout: context.option,
     inventory: shared ? () => jointCore(context.input, swappedTopology) : undefined,
     note: 'Blind uses the returns. Branch goes straight to D. Both retain the same B.',
   });
+  return {...installation, inside: roomMap(context.component, 'single')};
 }
 
 function roomSessions({input, component, graph}, {layout, inventory, note}) {
@@ -184,13 +214,16 @@ function roomSessions({input, component, graph}, {layout, inventory, note}) {
 export function lessonFor(entry, run, option, root) {
   const {id} = entry;
   const assembly = entry.assembly?.() ?? run?.net.assembly;
-  const component = root ?? describe(run, id, assembly);
+  const variant = entry.variants?.[option];
+  const component = variant?.build(run) ?? root ?? describe(run, id, assembly);
   const traces = run ? upperTraces(run) : {};
   const graph = run && circuit(run);
   const input = run?.input[0] ?? option;
-  const adapter = entry.adapter ?? (assembly ? placed : null);
+  const adapter = variant?.adapter ?? entry.adapter ?? (assembly ? placed : null);
   const {
     native = graph,
+    umc,
+    inside,
     physics,
     resolve,
     inventory,
@@ -200,7 +233,8 @@ export function lessonFor(entry, run, option, root) {
   if (traces.source) layers.source = source;
   if (traces.isa) layers.isa = isa;
   if (graph)
-    layers.umc = {
+    layers.umc = umc ?? {
+      inside,
       ...graph,
       stock: null,
       badge: 'Wiring',
@@ -223,7 +257,7 @@ export function lessonFor(entry, run, option, root) {
       missing: true,
       note: 'No connected physics assembly is available for this component.',
     };
-  const [kicker, title, idea, prompt, failure] = entry.copy;
+  const [kicker, title, idea, prompt, failure] = variant?.copy ?? entry.copy;
   const example = {
     word: run?.input[0],
     inlet: run?.input[1],
@@ -245,7 +279,7 @@ export function lessonFor(entry, run, option, root) {
     references: references(id, run, option),
     optimization: report ?? (() => optimization(component, id)),
     inspection: {resolve, describe: annotations, example},
-    start: layers.source ? 'source' : physics ? 'physics' : 'native',
+    start: entry.option?.start?.[option] ?? (layers.source ? 'source' : physics ? 'physics' : 'native'),
     evidence: () =>
       (evidence ??= explainPhysics(inventory?.() ?? component, available.physics === 'candidate')),
   };

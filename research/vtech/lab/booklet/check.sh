@@ -14,6 +14,8 @@ for test in test-availability.mjs test-transition-records.mjs test-physical-plan
   echo "$test"
   node "$test"
 done
+node relay/test.mjs
+node relay/check-lean.mjs
 bash audit/verify.sh
 node audit/transport.mjs
 node library/test-optimizer.mjs > /dev/null

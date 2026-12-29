@@ -1,3 +1,4 @@
+@import './relay/style.css';
 @import "./mechanisms/style.css";
 @import './library/materials.css';
 /* One column for the book and one frame for the lesson. */

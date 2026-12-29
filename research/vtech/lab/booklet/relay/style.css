@@ -1,0 +1,126 @@
+.room-map {
+  --helper: #087689;
+  --control: #c2481b;
+  --pair: #215749;
+}
+.room-map svg {
+  display: block;
+  width: 100%;
+  height: clamp(286px, 77vw, 424px);
+  background: var(--soft);
+  border-radius: 10px;
+}
+.room-map .wire,
+.room-map .bridge {
+  stroke: currentColor;
+  stroke-linejoin: round;
+  fill: none;
+  stroke-width: 3;
+}
+.room-map .bridge {
+  stroke: var(--soft);
+  stroke-width: 7;
+}
+.room-map .wire.idle {
+  stroke-width: 1.8;
+}
+.room-map .idle {
+  color: #849992;
+}
+.room-map .B {
+  color: var(--helper);
+}
+.room-map .C {
+  color: var(--control);
+}
+.room-map .pair {
+  color: var(--pair);
+}
+.room-map .arrow,
+.room-map circle {
+  fill: currentColor;
+}
+.room-map rect {
+  fill: #fefefa;
+  stroke: #79938b;
+}
+.room-map text {
+  fill: var(--ink);
+  text-anchor: middle;
+  font-size: 15px;
+  font-weight: 600;
+}
+.room-map .sort text,
+.room-map .lever text {
+  font-family: var(--mono);
+}
+.room-map .lever rect {
+  fill: var(--green);
+}
+.room-map .lever text,
+.room-map .beads text {
+  fill: white;
+}
+.room-map .bowl rect {
+  fill: #f7e7c2;
+  stroke: #cfb678;
+}
+.room-map .terminal rect {
+  stroke: none;
+  fill: #e2ebe5;
+}
+.room-map .selected rect {
+  stroke: var(--control);
+  stroke-width: 1.8;
+  fill: #ffede4;
+}
+.room-map .beads text {
+  font-size: 13px;
+  font-weight: 700;
+}
+.room-map .join text {
+  font-size: 12px;
+}
+.room-map output {
+  display: block;
+  padding: 12px 0;
+  min-height: 3em;
+  font-size: 14px;
+}
+.room-map ol {
+  font: 13px/1.8 var(--mono);
+  padding: 0;
+  list-style-type: none;
+}
+.room-key {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 10px 0;
+  font-size: 13px;
+}
+.room-key span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.room-key strong {
+  margin-left: auto;
+  color: var(--green);
+}
+.room-map .back-to-interface,
+#inspect-flow {
+  padding: 6px 10px;
+  font-size: 13px;
+  margin: 6px 0;
+}
+@media (max-width: 520px) {
+  .room-map text {
+    font-size: 16px;
+  }
+  .room-key {
+    gap: 6px;
+    font-size: 12px;
+  }
+}
