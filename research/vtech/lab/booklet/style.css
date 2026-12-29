@@ -378,11 +378,65 @@ canvas {
 #direct-diagram svg {
   padding: 15px 4px;
 }
-#direct-diagram [role='button'] {
+:is(#direct-diagram, #loop-wiring) [role='button'] {
   cursor: pointer;
 }
-#direct-diagram [role='button']:focus-visible {
+:is(#direct-diagram, #loop-wiring) [role='button']:focus-visible {
   outline-offset: -1px;
+}
+/* The first experiment compares the actual assembly with its wiring.
+   On small screens the controls stay next to the model they operate. */
+@media (min-width: 800px) {
+  #circuit-window:has(#loop-map:not([hidden])) {
+    display: grid;
+    grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
+    column-gap: 24px;
+  }
+  #circuit-window:has(#loop-map:not([hidden])) :is(#layer-switch, .inputbar) {
+    grid-column: 1 / -1;
+  }
+}
+#loop-observation {
+  margin: 12px auto 0;
+  width: min(100%, 540px);
+  text-align: center;
+}
+#loop-wiring svg {
+  display: block;
+  width: 100%;
+  max-height: 250px;
+}
+#loop-observation table {
+  width: 100%;
+  border-collapse: collapse;
+  font: 14px/1.4 var(--mono);
+}
+#loop-observation caption {
+  font: 600 14px/1.4 system-ui, sans-serif;
+  padding-bottom: 8px;
+}
+#loop-observation :is(th, td) {
+  border-bottom: 1px solid var(--line);
+  padding: 4px;
+}
+#loop-observation th {
+  color: var(--green);
+  font: 600 13px/1.4 system-ui, sans-serif;
+}
+#loop-observation thead tr:first-child {
+  border-top: 1px solid var(--green);
+  background: var(--soft);
+}
+#loop-observation colgroup + colgroup {
+  border-left: 1px solid var(--line);
+}
+#loop-observation .caption {
+  margin: 8px auto;
+  font-size: 13px;
+}
+#loop-insight {
+  margin: 0 auto 24px;
+  max-width: 70ch;
 }
 /* Keep controls clear of every projected track, including on narrow screens.
    The renderer measures the inner area with clientHeight. */

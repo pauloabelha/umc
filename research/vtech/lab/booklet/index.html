@@ -198,9 +198,50 @@
               <p id="explanation" class="caption"></p>
             </details>
           </section>
+          <aside id="loop-observation" hidden>
+            <div id="loop-map">
+              <h2 class="eyebrow">UMC · Starting position</h2>
+              <div id="loop-wiring"></div>
+            </div>
+            <table>
+              <caption>Four visits to rocker A · connected loop</caption>
+              <colgroup span="1"></colgroup>
+              <colgroup span="1"></colgroup>
+              <colgroup span="2"></colgroup>
+              <thead>
+                <tr>
+                  <th scope="colgroup">Inlets</th>
+                  <th scope="colgroup">State</th>
+                  <th scope="colgroup" colspan="2">Outlets</th>
+                </tr>
+                <tr>
+                  <th scope="col">in</th>
+                  <th scope="col">A · before → after</th>
+                  <th scope="col">left</th>
+                  <th scope="col">right</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+              <tfoot aria-label="The two rows repeat">
+                <tr><td>⋮</td><td>⋮</td><td>⋮</td><td>⋮</td></tr>
+              </tfoot>
+            </table>
+            <p class="caption">
+              A is 0 when the left end is down and 1 when the right end is down.
+              <span id="loop-key"></span>
+            </p>
+          </aside>
         </section>
         <div id="lesson-close">
           <p id="chapter-predict" class="exercise"></p>
+          <p id="loop-insight" hidden>
+            If A began at 0, it shows 1 after an odd number of laps and 0 after an even number.
+            This is parity. At the instant just before each visit, if you know which end is down,
+            you can predict the next exit and which end will stay down. Two states describe
+            an endless run. We have a <strong>finite-state machine</strong>.
+            Open Structure to see its components. The Wheel lifts the marble, the tracks
+            bring it back, and the Bit remembers the last visit.
+          </p>
           <div id="component-panels">
             <details id="component-book">
               <summary>Structure <span></span></summary>

@@ -1,6 +1,6 @@
 # Two barrels, one Shared Bit
 
-[Run the two-barrel circuit](https://umc-rust.vercel.app/research/vtech/lab/booklet/index.html?lesson=direct-shared&layer=umc&returns=relay) · [Compare one barrel](https://umc-rust.vercel.app/research/vtech/lab/booklet/index.html?lesson=direct-shared&layer=umc&returns=shared&inside=1) · [Booklet p. 61](https://umc-rust.vercel.app/book/Universal-Marble-Computer-Fixed-Wiring.pdf#page=61)
+[Run the two-barrel circuit](https://umc-rust.vercel.app/research/vtech/lab/booklet/index.html?lesson=direct-shared&layer=umc&returns=relay) · [Compare one barrel](https://umc-rust.vercel.app/research/vtech/lab/booklet/index.html?lesson=direct-shared&layer=umc&returns=shared&inside=1) · [Booklet p. 22](https://umc-rust.vercel.app/book/Universal-Marble-Computer-Fixed-Wiring.pdf#page=22)
 
 Start with **Blind** and **C first**. After two steps, C is in Barrel 2 and B has yet to flip D. Try **B first**. Now B reaches the second barrel first. Whichever marble arrives alone has to wait. A second meeting at a different place lets us dispense with both phase rockers. The extra barrel and sorter bring the total back to seven active parts.
 

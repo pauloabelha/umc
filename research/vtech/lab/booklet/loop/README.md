@@ -1,6 +1,6 @@
 # From Bit to a circulating marble
 
-[Booklet, pp. 7–8](../../../papers/umc-course/Universal-Marble-Computer-Fixed-Wiring.pdf#page=7) · [Wiring](assembly.mjs) · [Leaf interpreter and observers](index.mjs) · [Rigid bodies](dynamics.mjs) · [Ideal proofs](../audit/Boards.lean) · [Protocol](PROTOCOL.md)
+[Booklet, pp. 1–7](../../../papers/umc-course/Universal-Marble-Computer-Fixed-Wiring.pdf#page=1) · [Wiring](assembly.mjs) · [Leaf interpreter and observers](index.mjs) · [Rigid bodies](dynamics.mjs) · [Ideal proofs](../audit/Boards.lean) · [Protocol](PROTOCOL.md)
 
 ## Loop
 

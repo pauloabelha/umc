@@ -40,9 +40,9 @@ const load = {
   options: Object.entries(typeLabels),
 };
 const lessons = [
+  ['direct-loop', 'One-Bit Loop'],
   ['direct-bit', 'Bit'],
   ['simple-loop', 'Loop', load, placed, simpleExperiment],
-  ['direct-loop', 'One-Bit Loop'],
   ['direct-counter', 'Two-bit counter'],
   ['direct-inc', 'INC'],
   ['direct-dec', 'DEC'],

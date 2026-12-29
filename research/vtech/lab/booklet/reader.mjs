@@ -178,7 +178,36 @@ function setLayer(next, inspectWiring = false) {
     active.activate?.(sessions.get(key));
   } else if (active.host === 'upper-window') renderUpper();
   else showCircuit();
+  const opening = lesson.id === 'direct-loop';
+  $('loop-observation').hidden = $('loop-insight').hidden = !opening;
+  $('loop-map').hidden = !opening || mode === 'umc';
+  if (opening) {
+    const {run, layers} = lesson;
+    if (mode !== 'umc') layers.umc.diagram($('loop-wiring'), run.n.initial, run.n.entry, null);
+    showVisits(host.querySelector('select[data-field=material]')?.value ?? 'B');
+  }
 }
+
+// Predict the intact circuit from its initial pose, independently of the
+// animation, its clock, and any cuts applied in the bench experiment.
+function showVisits(material) {
+  const marble = {id: 'traveller', material};
+  const {events} = lesson.component.session().run({drop: [marble]}, {limit: 64});
+  const visits = events.filter((e) => e.id === 'A');
+  const tbody = $('loop-observation').querySelector('tbody');
+  tbody.replaceChildren();
+  for (const e of visits.slice(0, 4)) {
+    const row = tbody.insertRow();
+    row.insertCell().textContent = e.token.material;
+    row.insertCell().textContent = e.before.value + ' → ' + e.after.value;
+    for (const side of ['left', 'right'])
+      row.insertCell().textContent = e.output === side ? e.emitted[0].material : '∅';
+  }
+  text('loop-key', material + ' is the same marble each time. ∅ means no marble.');
+}
+$('circuit-window').addEventListener('change', (e) => {
+  if (lesson.id === 'direct-loop' && e.target.dataset.field === 'material') showVisits(e.target.value);
+});
 $('inspect-flow').onclick = () => setLayer(mode, true);
 function showCircuit() {
   const inside = mode === 'native' && active.microscope;
@@ -229,7 +258,7 @@ function syncDiagram() {
   text('show-schematic', show3d ? '2D wiring' : '3D wiring');
   if (diagram) active.diagram($('direct-diagram'), bits, cursor, cross);
 }
-$('direct-diagram').addEventListener('edit-diagram-input', (e) => {
+$('circuit-window').addEventListener('edit-diagram-input', (e) => {
   const {input, lesson: chapter} = lesson.run;
   chooseInput(editInput(chapter, input, 0, input[0] ^ (1 << e.detail)));
 });

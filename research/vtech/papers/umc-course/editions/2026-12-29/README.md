@@ -1,0 +1,43 @@
+# The Fixed Wiring Edition · 29 December 2026
+
+[Open the PDF](https://umc-rust.vercel.app/book/Universal-Marble-Computer-Fixed-Wiring.pdf) · [Virtual booklet](https://umc-rust.vercel.app/) · [Editorial record](EDITORIAL.md) · [Previous PDF](https://github.com/pauloabelha/umc/blob/4abacd66342141f2e424cad7db5fbe5e43b92794/research/vtech/papers/umc-course/Universal-Marble-Computer-Fixed-Wiring.pdf)
+
+The 12 chapters begin with a running one-bit loop. By Chapter 11 the reader can tell which of two programs ran by inspecting the tape. Both programs start on the same track with the same data and halt in the same state over the same bit. Pages 45–51 show how to find the difference.
+
+## Rebuild the PDF and lesson map
+
+Use Node 24 and Python 3.12 with ReportLab 4.4.10 and PyMuPDF 1.26.6. Set `INTER_DIR` to the directory with Inter_400Regular.ttf and Inter_700Bold.ttf. Set `DEJAVU_DIR` to the directory with DejaVuSerif (regular, bold and italic) and DejaVuSansMono (regular and bold). See [layout.py](layout.py) for defaults. From the repository root run
+
+```sh
+edition=research/vtech/papers/umc-course/editions/2026-12-29
+npm ci
+python3 -B "$edition/build.py"
+npm run build
+python3 -B "$edition/verify.py" --dist
+(cd "$edition/../.." && sha256sum -c FIXED-WIRING-SHA256SUMS)
+```
+
+[build.py](build.py) writes the course PDF and [chapters.json](../../../../lab/booklet/chapters.json) together. [verify.py](verify.py) checks bookmarks, page numbers, index destinations, exercise and answer links, glyphs, layout, lesson targets and the deployed file tree in `dist`. Supply `--previous path/to/earlier.pdf` to check that earlier external links survive. Third-party URLs receive a syntax check only.
+
+The build uses stable metadata, the [opening plate](art/README.md) and the [previous edition’s plates](../2026-12-28/views/). Font or renderer changes can affect the digest. Inspect the rendered pages before updating the checksums after an intentional revision.
+
+## Check the two writers
+
+[writers.py](writers.py) draws the two tape histories and the sixty common cells. [WritersCheck.lean](WritersCheck.lean) checks both program lengths, the exact common data, the encoded outputs and the decoded tuples against the [verified examples](../../../../../shared-toggle/universality/Examples.lean). Run with the repository’s Lean toolchain from the repository root.
+
+```sh
+check="$PWD/research/vtech/papers/umc-course/editions/2026-12-29/WritersCheck.lean"
+(
+  cd research/shared-toggle/universality
+  lake build Examples Writers UniversalRead Full &&
+  lake env lean -DwarningAsError=true "$check"
+)
+```
+
+The example concerns the ideal interpreter. The two inscription lengths alone do not bound the space a run needs.
+
+## Check the circuits
+
+- [opening.mjs](opening.mjs) and [programs.mjs](programs.mjs) execute the examples used by the book. [traces.py](traces.py) lays out the program traces and [records.py](records.py) builds the wiring tables.
+- [The schedule test](../../../../lab/booklet/relay/test.mjs) checks the costs on pages 21–23. It records how many contacts the helper still owes at the control exit, then follows the circuit back to readiness. Run `node research/vtech/lab/booklet/relay/test.mjs` from the repository root.
+- [relay.py](relay.py) draws the [two-barrel circuit](../../../../lab/booklet/relay/wiring.mjs). [circuits.py](circuits.py) checks the DECJZ wiring and uses the [wheel experiment](../../../../lab/booklet/discharge/README.md) for the simulated paths on page 26.

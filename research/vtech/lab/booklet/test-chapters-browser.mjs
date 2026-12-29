@@ -21,6 +21,32 @@ try {
       .locator('#chapter-picker option')
       .evaluateAll((os) => os.map((x) => x.value));
     assert.equal(new Set(chapters).size, 26);
+    assert.deepEqual(chapters.slice(0, 5), [
+      'direct-loop', 'direct-bit', 'simple-loop', 'direct-counter', 'direct-inc',
+    ]);
+    assert.equal(await p.inputValue('#chapter-picker'), 'direct-loop');
+    assert(await p.locator('#prev-lesson').isDisabled());
+    const model = await p.locator('#physical-scope canvas').boundingBox();
+    const schematic = await p.locator('#loop-wiring svg').boundingBox();
+    assert(width === 390
+      ? model.y + model.height <= schematic.y
+      : model.x + model.width <= schematic.x);
+    const visits = () => p.locator('#loop-observation tbody tr')
+      .evaluateAll((rows) => rows.map((r) => Array.from(r.cells, (c) => c.textContent)));
+    const right = ['B', '0 → 1', '∅', 'B'];
+    const left = ['B', '1 → 0', 'B', '∅'];
+    assert.deepEqual(await visits(), [right, left, right, left]);
+    await p.locator('#loop-wiring [data-diagram-bit]').click();
+    assert.deepEqual(await visits(), [left, right, left, right]);
+    assert.equal(await p.evaluate(() => window.__booklet.run.net.calls), 0);
+    await p.locator('#physical-scope select[data-field=material]').selectOption('C');
+    assert.deepEqual((await visits())[0], ['C', '1 → 0', 'C', '∅']);
+    await p.locator('#next-lesson').click();
+    assert.equal(await p.inputValue('#chapter-picker'), 'direct-bit');
+    assert(await p.locator('#loop-observation').isHidden());
+    await p.locator('#prev-lesson').click();
+    assert.equal(await p.inputValue('#chapter-picker'), 'direct-loop');
+    assert.deepEqual(await visits(), [right, left, right, left]);
     assert.deepEqual([...chapters].sort(), Object.keys(chapterPages).sort());
     if (width === 390) {
       const files = await p
@@ -104,6 +130,7 @@ try {
       assert.equal(await p.locator('#physics-status').textContent(), open ? 'Unbuilt' : '', id);
       await p.locator('#component-book summary').first().click();
       await p.locator('#component-contract dl').first().waitFor();
+      assert.equal(await p.locator('#loop-observation').isVisible(), id === 'direct-loop');
       if (id === 'direct-bit') {
         assert.match(await p.locator('#component-contract').innerText(), /4 × 3 × 3/);
         await p.getByText('Try a support stack').click();
@@ -180,6 +207,10 @@ try {
           }
         }
         await layer('umc');
+        if (id === 'direct-loop') {
+          assert(await p.locator('#loop-map').isHidden());
+          assert(await p.locator('#loop-observation table').isVisible());
+        }
         await p.locator('#cross').click();
         assert.equal(await p.evaluate(() => window.__booklet.run.net.calls), 1);
         await layer('native');

@@ -16,7 +16,7 @@ chapters.set('direct-problem', {
   example: [0],
 });
 export function initialChapter(id) {
-  return chapters.get(id) ?? chapters.get('direct-bit');
+  return chapters.get(id) ?? chapters.get('direct-loop');
 }
 export function chapterFor(id) {
   const chapter = chapters.get(id);
@@ -41,7 +41,7 @@ const titles = {
 const explanations = {
   not: 'A stays unchanged. The program tests A and flips Y only when A is zero. Y starts at zero and is decoded at a completed instruction boundary.',
   'direct-fixed-counter':
-    'PDF pages 47–49 and 57 · six switches, three paired bits. Both operations use exactly the printed fixed wiring. The third bit is cleared at every public exit. The selected exit is observed from the marble path.',
+    'Chapter 9 and Appendix C · six switches, three paired bits. Both operations use exactly the printed fixed wiring. The third bit is cleared at every public exit. The selected exit is observed from the marble path.',
   'direct-bidirectional':
     'Two switches per bit, one fixed wire table. Select INC or DEC and an initial word. Each request uses the same four switches and preserves both bits and pending helpers between requests.',
 };

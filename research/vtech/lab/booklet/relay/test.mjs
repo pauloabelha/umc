@@ -111,13 +111,16 @@ for (const single of [false, true]) {
   const cost = single ? 12 : 8;
   const home = single ? 'B' : 'B1';
   for (const start of [0, 1]) {
+    const helperContactsLeft = new Set();
     for (let mask = 0; mask < 2 ** cost; mask++) {
       const room = roomSession(start, {single});
+      let firstExit;
       let flips = 0;
       for (let tick = 0; tick < cost; tick++) {
         const result = room.step(tick ? undefined : 'L', (mask >> tick) & 1 ? 'B' : 'C');
         if (result.contact === 'D') flips++;
         if (result.exit) {
+          firstExit ??= tick + 1;
           assert.equal(result.exit, 'Lexit');
           assert.equal(flips, 1);
           assert.equal(result.pose, 1 - start);
@@ -128,8 +131,10 @@ for (const single of [false, true]) {
       assert.equal(final.exit, 'Lexit');
       assert.equal(final.marbles.B, home);
       assert.deepEqual(final.bits, roomSession(1 - start, {single}).snapshot().bits);
+      helperContactsLeft.add(cost - firstExit);
       schedules++;
     }
+    assert.deepEqual(helperContactsLeft, new Set(single ? [0, 1, 2] : [0, 1]));
 
     // Admit immediately at the first exit, even if B is still on the return.
     // A new Blind must wait for that very same helper. A Branch can pass it.

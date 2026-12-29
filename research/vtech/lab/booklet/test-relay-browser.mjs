@@ -1,3 +1,4 @@
+import chapters from './chapters.json' with {type: 'json'};
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 
@@ -37,7 +38,7 @@ try {
     await page.goto(url);
     await stage.waitFor();
     assert.equal(await stage.locator('[data-wire]').count(), 14);
-    assert.equal(await page.locator('#chapter').textContent(), 'PDF · 61');
+    assert.equal(await page.locator('#chapter').textContent(), 'PDF · ' + chapters['direct-shared'].at(-1));
     assert((await stage.locator('svg').boundingBox()).height > 280);
     await check(0, 0, '', true, 'B1', null);
     await steps(2);
@@ -91,7 +92,7 @@ try {
     await page.locator('#room-layout').selectOption('shared');
     await page.locator('#inspect-flow').click();
     assert.equal(await stage.locator('[data-wire]').count(), 15);
-    assert.equal(await page.locator('#chapter').textContent(), 'PDF · 18');
+    assert.equal(await page.locator('#chapter').textContent(), 'PDF · ' + chapters['direct-shared'][0]);
     await page.locator('#input-editor .input-bit').click();
     await check(0, 1, '', true, 'B', null);
     await finish();

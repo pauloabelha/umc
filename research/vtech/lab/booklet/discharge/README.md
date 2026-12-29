@@ -72,7 +72,7 @@ From 01, issue two requests with the same release on both. The table gives the s
 | Centred | Extra S0.helper | Pass | Pass |
 | +1 mm | Extra merge3.out | Pass | Pass |
 
-On the revised assembly 16/18 requests passed. At +1 mm C crossed R0/merge3.out twice, at ticks 54146 and 54415. Both failed requests returned the expected Zero and word 00. The control implementation passed 17/18 and jammed at −1 mm with −0.25 s. This is a regression in correct complete paths, despite the wheel fix. The booklet presents this profile as an experimental simulation. Page 60 includes both failed paths.
+On the revised assembly 16/18 requests passed. At +1 mm C crossed R0/merge3.out twice, at ticks 54146 and 54415. Both failed requests returned the expected Zero and word 00. The control implementation passed 17/18 and jammed at −1 mm with −0.25 s. This is a regression in correct complete paths, despite the wheel fix. The booklet presents this profile as an experimental simulation. Page 26 includes both failed paths.
 
 ## Reproduction
 
