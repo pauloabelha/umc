@@ -33,14 +33,14 @@ try {
       : model.x + model.width <= schematic.x);
     const visits = () => p.locator('#loop-observation tbody tr')
       .evaluateAll((rows) => rows.map((r) => Array.from(r.cells, (c) => c.textContent)));
-    const right = ['B', '0 → 1', '∅', 'B'];
-    const left = ['B', '1 → 0', 'B', '∅'];
+    const right = ['B', '0 → 1', '∅', 'B', '0'];
+    const left = ['B', '1 → 0', 'B', '∅', '1'];
     assert.deepEqual(await visits(), [right, left, right, left]);
     await p.locator('#loop-wiring [data-diagram-bit]').click();
     assert.deepEqual(await visits(), [left, right, left, right]);
     assert.equal(await p.evaluate(() => window.__booklet.run.net.calls), 0);
     await p.locator('#physical-scope select[data-field=material]').selectOption('C');
-    assert.deepEqual((await visits())[0], ['C', '1 → 0', 'C', '∅']);
+    assert.deepEqual((await visits())[0], ['C', '1 → 0', 'C', '∅', '1']);
     await p.locator('#next-lesson').click();
     assert.equal(await p.inputValue('#chapter-picker'), 'direct-bit');
     assert(await p.locator('#loop-observation').isHidden());

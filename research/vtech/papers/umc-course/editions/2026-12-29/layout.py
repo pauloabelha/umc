@@ -165,17 +165,20 @@ def duo(items,h=180):
     return h,paint
 
 def semantics(inlets, states, outlets, rows, *, repeat=False, rh=25, weights=None,
-              highlight=(), number=False):
+              highlight=(), number=False, digits=None):
     """One column per port or retained variable. Present changes in one cell."""
     groups = [('Inlets', inlets), ('State', states), ('Outlets', outlets)]
     labels = inlets + states + outlets
     gutters = 35 if number else 0
+    margin = 54 if digits is not None else 0
+    if digits is not None and len(digits) != len(rows):
+        raise ValueError('One output digit required per visit')
     weights = weights or [1]*len(inlets) + [1.32]*len(states) + [1]*len(outlets)
     if len(weights) != len(labels) or any(len(row) != len(labels) for row in rows):
         raise ValueError('One semantic column required per port or state variable')
     ends = [gutters]
     for w in weights:
-        ends.append(ends[-1] + w*(A-gutters)/sum(weights))
+        ends.append(ends[-1] + w*(A-gutters-margin)/sum(weights))
     h = 47 + rh*len(rows) + (20 if repeat else 0)
 
     def paint(x, y):
@@ -189,6 +192,14 @@ def semantics(inlets, states, outlets, rows, *, repeat=False, rh=25, weights=Non
             p += len(cols)
         if number:
             text(x+gutters/2, y+40, 'Visit', 10, 'Bold', gray, 'mid')
+        if digits is not None:
+            u=x+A-margin
+            rect(u,y,margin,24,rust)
+            rect(u,y+24,margin,23,peach)
+            text(u+margin/2,y+16,'Output',11,'Bold',white,'mid')
+            text(u+margin/2,y+40,'Digit',10.8,'Bold',rust,'mid')
+            if repeat:
+                for d in (6,10,14): dot(u+margin/2,y+h-d,1,gray)
         for i, label in enumerate(labels):
             u, v = x+ends[i], x+ends[i+1]
             text((u+v)/2, y+40, label, 10.8, 'Bold', pine, 'mid', v-u-6)
@@ -199,6 +210,8 @@ def semantics(inlets, states, outlets, rows, *, repeat=False, rh=25, weights=Non
             top = y+47+j*rh
             if j in highlight: rect(x+gutters, top, A-gutters, rh, peach)
             if number: text(x+gutters/2, top+rh/2+3.7, j+1, 10.5, 'Code', gray, 'mid')
+            if digits is not None:
+                text(x+A-margin/2,top+rh/2+4,digits[j],11.7,'Code',rust,'mid')
             for i, value in enumerate(row):
                 u, v = x+ends[i], x+ends[i+1]
                 state = len(inlets) <= i < len(inlets)+len(states)

@@ -7,6 +7,7 @@ from html import escape
 import re
 import layout as L
 from layout import *
+from opening import cover
 
 TOP, BASE = 65, 773
 DEPTH = BASE-TOP
@@ -76,7 +77,6 @@ class Book:
             if n>1: rule(u,y,u+MEASURE,y,line,.8)
             t=label.upper()
             text(u,y+19,t,10.2,'Bold',rust)
-            if n==1: text(u+MEASURE,y+19,'PAULO ABELHA     /     FIXED WIRING EDITION',9.2,'Bold',pine,'right')
             text(u-1,y+55,title,29,'Bold',ink,limit=MEASURE)
         self.add((61,paint),34,'chapter')
 
@@ -163,13 +163,15 @@ class Book:
         pages=self.paginate()
         buf=BytesIO()
         c=start(buf)
-        contents=len(pages)+1
+        first=2   # The cover occupies physical page 1.
+        contents=len(pages)+first
         index=contents+1
+        cover(c,first,contents)
         pageof={}
         terms=defaultdict(set)
         lessons=defaultdict(list)
         relay_page=None
-        for num,(i,j,_) in enumerate(pages,1):
+        for num,(i,j,_) in enumerate(pages,first):
             for b in self.blocks[i:j]:
                 for key in b.anchors: pageof[key]=num
                 for term in b.terms: terms[term].add(num)
@@ -186,7 +188,7 @@ class Book:
             text(M,810,section,10,'Bold',pine,limit=207)
             text(W-M,810,f'{n:02}',11,'Code',ink,'right')
 
-        for num,(i,j,h) in enumerate(pages,1):
+        for num,(i,j,h) in enumerate(pages,first):
             items=self.blocks[i:j]
             k=items[-1].chapter
             tag,title=self.sections[k]
@@ -274,4 +276,4 @@ class Book:
         (LAB/'chapters.json').write_text(mapping)
         print('Pages',n,'exercises',len(self.questions),'index',len(terms),'lessons',len(lessons))
         print('Starts', {key:pageof[key] for key in self.sections})
-        print('Open space',[(j,round(DEPTH-h)) for j,(_,_,h) in enumerate(pages,1) if DEPTH-h>138])
+        print('Open space',[(j,round(DEPTH-h)) for j,(_,_,h) in enumerate(pages,first) if DEPTH-h>138])

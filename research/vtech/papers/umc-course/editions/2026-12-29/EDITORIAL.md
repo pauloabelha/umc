@@ -8,7 +8,7 @@ The terms on each line enter in reading order. The numbered chapters develop the
 
 | Chapter | Question and resolution | Vocabulary in order |
 | --- | --- | --- |
-| 1. The one-bit loop | How many laps? Two visits undo each other. Find exactly what survives, then take the rocker away. | lap, rocker, inlet, outlet, state, parity, bit, finite-state machine, Component, Wheel, Bit, track, return |
+| 1. The one-bit loop | The circuit writes an alternating sequence of zeros and ones. Which part of the output history can be recovered from the rocker? | output string, rocker, state, inlet, outlet, lap, parity, bit, finite-state machine, Component, Wheel, Bit, track, return |
 | 2. The two-bit loop | Let a second rocker count pairs. Observe only at returns. Four possible records still forget the quotient. | low bit A, high bit B, word BA, binary, wraparound, modulo, invariant |
 | 3. Increment | Cut the returns and let the exit distinguish a completed request from a wrap. | request, INC, carry, Overflow, cost |
 | 4. Decrement | Reverse which digit propagates a change. Show where a missing unit goes. | DEC, borrow, Underflow |
@@ -27,7 +27,7 @@ A = Parts and geometry. B = Program traces. C = Wiring tables. D = Answers. E = 
 
 | Old page | New location and treatment |
 | --- | --- |
-| 01 | 1, book title integrated with the running experiment. Original view retained in 1. |
+| 01 | Illustrated cover with links to Chapter 1, the contents and the interactive model. |
 | 02 | 5, last ticket. Two-ticket question in 5 and D. |
 | 03 | Linked contents and alphabetical index. |
 | 04 | 1 and A, lift and track dimensions. |

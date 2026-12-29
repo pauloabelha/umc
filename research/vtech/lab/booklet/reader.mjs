@@ -202,6 +202,7 @@ function showVisits(material) {
     row.insertCell().textContent = e.before.value + ' → ' + e.after.value;
     for (const side of ['left', 'right'])
       row.insertCell().textContent = e.output === side ? e.emitted[0].material : '∅';
+    row.insertCell().textContent = e.output === 'right' ? '0' : '1';
   }
   text('loop-key', material + ' is the same marble each time. ∅ means no marble.');
 }

@@ -8,56 +8,64 @@ from relay import relay_map, relay_examples
 
 def first(b, data):
     b.chapter('loop','The one-bit loop')
-    b.p('There it goes again. The marble drops through the green funnel, takes the right fork and rides the wheel back up. It has been going round since before you came in. <b>How many laps has it made?</b>')
     b.block((254,pair))
     b.lesson('direct-loop')
-    b.ix('Loop','Rocker','Inlet and outlet','State')
-    b.p('Under the funnel a little bar A rocks on a pivot. Its position, or <b>state</b>, is 0 with the left end down and 1 with the right end down. The marble B arrives at the top opening, the inlet, tips A and leaves on the newly lowered side. Each row shows one visit. The unused outlet is marked <font name="Mono">∅</font>.')
+    b.ix('Loop','Output string')
+    b.p('The marble run circuit above can run a program that writes the string <font name="Code">01010101…</font>')
+    b.p('Let a turn to the right write 0 and a turn to the left write 1. The sequence of turns is the output of the program. To keep a copy of the string, we would need a separate recorder.')
+    b.ix('Rocker','Inlet and outlet','State')
+    b.p('The bar A below the funnel is a rocker. In <b>state</b> 0 its left end is down. In state 1 its right end is down. Marble B tips the raised end down and leaves on that side. Each visit therefore writes the old state and reverses it. The symbol <font name="Mono">∅</font> marks the unused outlet.')
+    # Decode the observed outlet independently of the rocker state.
+    output = [int(arm == 0) for _,_,_,arm in data['loop']]
+    assert output == [a for _,a,_,_ in data['loop']] == [0,1,0,1]
+    assert all(after == 1 - a for _,a,after,_ in data['loop'])
     b.block(semantics(['in'],['A  (before → after)'],['Left','Right'],
         [[m,f'{a} → {d}',m if not arm else '∅',m if arm else '∅'] for m,a,d,arm in data['loop']],
-        repeat=True,rh=24,number=True,weights=[1,1.75,1,1]))
+        repeat=True,rh=23,number=True,weights=[1,1.75,1,1],digits=output))
     b.ix('Lap')
-    b.p('Follow the first row back to the drawing. In the model a motor turns the wheel and gives the marble back the height it lost on the way down. In the Universal Marble Computer (UMC) drawing we have left out the wheel and all the bends. What matters here is where the two paths lead. From the inlet round to that same inlet is one lap.')
-    b.p('Suppose the record began with A at 0. The first visit leaves the right end down, so the next visit sends the marble left. At the third visit the bar and the marble are just as they were at the first. We could copy the first two rows as often as we pleased. The dots save us an infinite amount of writing.')
-    b.p('Now suppose you missed the beginning. All I tell you is that A started at 0. Look as the marble comes back to the inlet, just before it touches A. You see 1. One lap would do it. So would three, or five, or a hundred and one. If I leave you watching for another hour, will you be able to tell which it was?')
-    b.ix('Parity','Bit')
-    b.p('Try beginning two laps later. Everything you will see at the fork is identical, however patiently you watch. What you <i>can</i> tell me is whether the count is odd or even. That property is called <b>parity</b>. A memory that can distinguish just two possibilities stores one <b>bit</b> of information. Without the starting position even the parity of the elapsed count would be in doubt.')
-    b.p('Now turn the question round. How much of the past do you need in order to predict the next turn? Knowing which end is down settles it. Knowing only that the marble has arrived leaves two possible answers. One bit is enough, and we can see why we need it.')
+    b.p('Both outlets lead to a motorised wheel. It lifts the marble back to the inlet, completing one lap. The Universal Marble Computer (UMC) diagram shows how the return paths implement repetition. As long as each return succeeds, the circuit writes A, replaces A by 1 − A and repeats the operation.')
+    b.p('How many laps has the marble completed? Suppose A started at 0 and we find it at 1 as the marble returns. One lap would have produced <font name="Code">0</font>. Three laps would have produced <font name="Code">010</font>. Both leave A at 1.')
+    b.p('Can subsequent turns distinguish these two runs? In each case the marble is at the same inlet with A at 1. Its next turn must be left, writing 1 and restoring A to 0. The two runs agree again. The same argument applies at every later return.')
+    b.ix('Parity')
+    b.p('Each pair of laps restores the starting position. An odd number of laps reverses it. The rocker therefore records the <b>parity</b> of the lap count, provided we know its initial position.')
+    b.ix('Bit')
+    b.p('Two possible states store one <b>bit</b> of information. That one bit suffices to determine the next digit of a string of unlimited length.')
     b.block((126,states))
     b.ix('Finite-state machine')
-    b.p('Each circle shows a state of A. Follow one arrow for each visit. A device whose next state and response are determined by its present state and input, with only finitely many states to choose from, is a <b>finite-state machine</b>. Our two circles describe the turns of the marble. To predict the time of its arrival we would have to know considerably more.')
+    b.p('Each circle represents a state. Each arrow specifies the digit emitted and the next state for one arrival. This is a <b>finite-state machine</b>. It has finitely many states, and its present state and input determine its output and next state.')
     b.ix('Invariant')
     b.note('Invariant and proof  /  Counting at the inlet',
-           'An invariant is a statement that remains true each time we reach a specified point. After n complete laps, A equals its starting value for even n and the other value for odd n. This holds at zero. One more lap reverses both the parity and the rocker, preserving the statement. The argument assumes that each turn leads back to the inlet.')
-    b.h('Take the machine apart')
+           'An invariant is a statement that holds at each return. After n laps the rocker is in its initial state if n is even and in the other state if n is odd. This holds at n = 0. Each lap reverses both the state and the parity of n, so it preserves the relation. Both paths must return the marble to the inlet.')
+    b.h('Where is the bit stored?')
     b.ix('Rocker')
-    b.p('The marble moves, the wheel moves and the rocker moves. Which of them remembers the last turn? Catch the marble on its way back and substitute another just like it. The alternation continues. Now let the original marble return, but secretly tip the rocker once while it is away. You will see the same turn twice.')
+    b.p('Replacing the marble with an identical one between visits leaves the output unchanged. Tipping the rocker once by hand between visits makes the next digit repeat the previous one.')
     b.ix('Component','Wheel','Tracks')
-    b.p('We can describe a part by what can enter it, what it retains and what it sends out. We call such a part a <b>Component</b>. The Wheel takes a marble from a lower track to a higher one. The Bit is the rocker we just tested. The tracks lead a marble from one part to the next. A whole connected group can itself be a Component if we say which openings are accessible from outside.')
+    b.p('A <b>Component</b> is described by its inlets, outlets, retained state and response to an arrival. The Wheel raises the marble. The Bit is the rocker. Tracks connect the two. To treat a group of parts as one Component, specify its external openings and the state it retains.')
     b.ix('Wire')
     b.note('Definition  /  An ideal rule',
-           'For each allowed arrival and present state, specify the next state and what leaves by each outlet. This is a rule for an ideal Component. It assumes the motion succeeds. A wire joining an outlet to an inlet means that what leaves the first arrives at the second. The table for A records these events without saying how long they take.')
+           'For each state and allowed arrival, specify the next state and what leaves each outlet. A wire delivers a marble from one outlet to a specified inlet. The rule assumes successful delivery and leaves the travel time unspecified.')
     b.ix('Bit')
-    b.block(beside('direct-bit','Lift the Bit out. Its left and right outlets are now ends of the journey. With the left end down, the approaching marble tips the right end down and leaves on the right. The next marble finds the bar where the first one left it.'))
+    b.block(beside('direct-bit','Disconnect the return paths and put a cup under each outlet. With the left end down, the first marble goes into the right cup. It leaves the right end down, so a second marble goes into the left cup.',134))
     b.lesson('direct-bit')
     b.block((115,poses))
-    b.p('We shall also use marbles with a metal core, marked C. An ordinary marble is marked B. Either kind tips the bar once. An empty inlet leaves the bar alone. The table records the rule for an isolated Bit, one arrival at a time.')
+    b.p('An ordinary marble B and a metal-cored marble C each tip the rocker once. With no arrival, the rocker retains its state.')
     assert [(r[0],r[1]) for r in data['bit']]==[(0,1),(1,0)]
     b.block(table(['Old pose','Arrival','New pose','Exit'],[['0   left down','B or C','1   right down','Right'],
         ['1   right down','B or C','0   left down','Left'],['Either','None','Unchanged','None']],[1.2,.8,1.1,.7],rh=25))
     b.ix('Return path','Loop without a bit')
-    b.p('Do the opposite experiment. Keep a return path and leave the Bit out. Four turns, three straight tracks and a ramp bring the marble back to the wheel. You can still tell where it is on the track. Each time it passes the wheel intake, though, you find exactly the same record of earlier laps. There is none.')
+    b.p('Now remove the Bit and keep the return path. Four bends, three straight tracks and a ramp lead back to the wheel. Compare successive arrivals at the wheel intake. In this model the wheel lifts each marble in the same way. No part of the loop changes its response from one lap to the next.')
     b.ix('Loop without a bit')
     b.block(duo([('simple-loop','Loop without a bit',RUN+'simple-loop'),('direct-loop','One-bit loop',RUN+'direct-loop')],189))
     b.lesson('simple-loop')
-    b.p('In the one-bit construction the two arms join before the wheel. That is why one wheel can serve both. The marble has lost its choice of routes by the time it gets there, but the rocker still points to the side it took. Read the two rows below as two separate starts, with no adjustment during a run.')
+    b.p('In the one-bit loop the two arms join before the wheel. A marble arriving at the wheel has the same route ahead of it in either case, but the rocker retains its position. Starting A at 0 gives the string <font name="Code">01010101…</font> and starting it at 1 gives <font name="Code">10101010…</font>. The program is fixed by the wiring. Changing the initial state changes the output.')
+    b.p('Each row gives A at successive arrivals. Read a column to find the digit that the next visit will write.')
     b.block(table(['Lap','0','1','2','3','4'],[[f'Start at {rows[0][1]}',rows[0][1],*[v[2] for v in rows]]
          for rows in [data['loop'],data['reverse']]],[2,1,1,1,1,1],rh=25,mono=[1,2,3,4,5]))
-    b.p('Take out the ramp. The first turn still looks perfect. Only when the marble fails to reappear do we notice what was missing from our first account. A turn is an event at the Bit. A lap requires the return as well.')
-    b.exercise(1,'Begin at 1. Which two exits come first? Begin at 0 instead. Which exit comes on visit 101?',
+    b.p('Removing the ramp exposes an assumption in the count. The marble can tip the rocker once and yet fail to complete a lap. A visit counts as a lap only when the marble returns to the inlet.')
+    b.exercise(1,'Start at 1. Which exits do the first two visits use? If the rocker starts at 0 instead, which exit does visit 101 use?',
        'From 1 the first visit leaves 0 and goes left. The second restores 1 and goes right. From 0, fifty pairs restore the original position, so visit 101 tips right.')
-    b.exercise(2,'One wire is cut just beyond the left fork. Can a single successful lap certify the loop?',
-       'No. Start at 0 and the first lap uses the intact right arm. The second visit tips left, but no second lap finishes. Observe the same marble crossing the inlet again from both possible starting positions to test both arms.')
+    b.exercise(2,'Suppose the return from the left fork is broken. Can the marble still complete one lap? How would you test both arms?',
+       'Yes. Starting at 0, the first turn is right and the marble returns. The second turn is left and the marble fails to return. Starting one trial in each state tests the two return paths separately.')
     b.sources([('Rocker trials',SOURCE+'m08/README.md'),('Return path',SOURCE+'compact/README.md'),
         ('Loop proof',BOARDS),('Transport proof',SOURCE+'audit/Transport.lean')])
 
@@ -65,21 +73,21 @@ def first(b, data):
 def two(b,data):
     b.chapter('two','The two-bit loop')
     b.ix('Loop','Counter')
-    b.p('Suppose we want to distinguish the first lap from the third. Put a second rocker below the first and send every marble through both. Start them together. After one lap they both show 1. After two they both show 0. We have bought a second rocker and gained nothing.')
-    b.p('The second rocker ought to count <i>pairs</i> of laps. How can we tell it when a pair is complete? The first rocker already tells us. Starting from 0 it sends every second visit out on the left. Lead only that arm to the second rocker. Return the right arm directly, and return both arms of the second rocker to the first.')
-    b.block(beside('direct-counter','Call the first rocker A and the second B. Here B labels a rocker, not the travelling marble. A changes on every lap. B changes only when A goes from 1 to 0. All three ways home end at A.',187))
+    b.p('A second rocker can distinguish one lap from three if it changes position once in every pair of laps. If the marble passes through both on every lap, starting them at 0 gives the sequence 00, 11, 00, 11. Only two of the four possible states occur.')
+    b.p('The first rocker already separates odd from even visits. Starting at 0 it sends the marble right on odd visits and left on even ones. Connect its left outlet to the second rocker. Return its right outlet directly to the inlet. Both outlets of the second rocker also return there. The second rocker now counts <i>pairs</i> of laps.')
+    b.block(beside('direct-counter','Label the rockers A and B in order of arrival. In this diagram B denotes the second rocker. A changes on every lap. B changes only when A goes from 1 to 0. After one lap B is still 0. After three it is 1.',187))
     b.lesson('direct-counter')
     b.ix('Binary notation','Word BA')
-    b.p('A tells us whether a lap is left unpaired. B tells us whether the number of completed pairs is odd. Write their positions as a <b>word</b>, BA, with B on the left. Count two for B and one for A. This way of writing numbers with zeros and ones is called binary notation. We call A the low bit and B the high bit.')
+    b.p('Starting from 00, A records whether a lap is left unpaired. B records whether the number of completed pairs is odd. Write the two digits as a <b>word</b> BA. A is the low bit, worth one unit, and B the high bit, worth two. The value in binary notation is therefore 2B + A.')
     b.block(seq([f'{n:02b}' for n in [0]+[r[1] for r in data['counter']]],['Start','Lap 1','Lap 2','Lap 3','Lap 4']))
-    b.p('Watch the second lap very closely. We start at 01. The instant A tips, the word becomes 00. If you happened to look then, you might think the machine had lost your first lap. But the marble is on the way to B. The pair is still to be recorded. Only after B tips and the marble returns may we read 10.')
-    b.h('What did the fourth lap erase?')
+    b.p('The second lap begins at 01. When A tips, the word becomes 00. At that instant the marble is on the path to B. At the beginning of the run the word was also 00, but the marble was at A. Only after B tips and the marble returns to A is the new count, 10, available at the same point in the circuit.')
+    b.h('The fourth return')
     b.ix('Wraparound','Modulo four')
-    b.p('The fourth lap clears A and then B. The pair of pairs would need a third rocker. In its absence we have returned to 00, an effect called <b>wraparound</b>. Six laps and ten laps both leave the word 10. On division by four they leave the same remainder, two. The board counts <b>modulo four</b>.')
-    b.p('The two histories have more in common than the same display. At the instant of return the marble is at the same inlet and every part that can affect a future turn is in the same state. If we put a bell on every exit now, the two performances will agree note for note. We could have counted the bells from the beginning, of course. We would have supplied the missing memory ourselves.')
+    b.p('On the fourth lap A changes from 1 to 0, sending the marble to B. B also changes from 1 to 0. The transition from 11 to 00 is called <b>wraparound</b>. A third bit would be needed to represent four as 100.')
+    b.p('Every four laps restore the initial word and return the marble to the same inlet. Six laps and ten laps therefore leave the same word as two laps, namely 10. More generally, write the lap count as 4q + r, where r is 0, 1, 2 or 3. The q complete groups of four leave the board unchanged. Its value is the remainder r. The board counts <b>modulo four</b>.')
     b.ix('Invariant')
     b.note('Invariant  /  Exactly four records',
-       'Start at 00. At return n the word represents the remainder of n on division by four. The four transitions in the diagram prove the induction step, including the wrap. All four words occur. Fewer than four states would force two different remainders to share an answer.')
+       'At each return the value 2B + A equals the lap count modulo four. The four transitions above preserve this equality, including the transition from 3 to 0. All four remainders occur. A counter with fewer than four states at the inlet would have to give the same reading for at least two of them.')
     b.exercise(2,'Can two different initial words produce the same sequence of turns at A alone? What other observation separates them?',
         'Yes. From 00 and 10, A starts at 0 and alternates identically. Watch B when A next tips left. From 00 the first visit to B tips right, from 10 it tips left. The two high bits are now distinguishable.')
     b.sources([('Counter assembly',SOURCE+'loop/assembly.mjs'),('Counter geometry',SOURCE+'loop/README.md')])
@@ -87,126 +95,129 @@ def two(b,data):
 
 def arithmetic(b,data):
     b.chapter('inc','Increment')
-    b.p('You want to count people entering a room. The two-bit loop is a very poor doorman. By the time the second person arrives it may have counted the first one several times.')
-    b.p('Cut all the tracks that used to bring the marble back to A. Let each person drop one marble. It travels exactly the route that one lap used to take, until we catch it on a cut track. The next person supplies the next marble. Nobody touches either rocker.')
+    b.p('A counter for admissions to a room must advance once per person. In a closed loop the count would continue to advance between admissions.')
+    b.p('Cut the three return paths to A. Each person releases one marble at A. Collect it at the exit before admitting the next person. The rockers retain their positions between admissions.')
     b.ix('Requests','Increment (INC)','INC')
-    b.block(beside('direct-inc','A request begins when a marble enters A. It ends at an exit. The operation of adding one is called <b>increment</b>, or INC. Begin at 01 and follow the left outlet of A into B. The word goes through 00 before finishing at 10.',180))
+    b.block(beside('direct-inc','One <b>request</b> lasts from entry at A to an exit. The operation of adding one is called <b>increment</b>, or INC. Starting at 01, A tips from 1 to 0. Its left outlet leads to B, which tips from 0 to 1. The final word is 10.',180))
     b.lesson('direct-inc')
     b.ix('Carry')
-    b.p('Why the left outlet? If A was 0, flipping it adds one and we can stop. If A was 1, flipping it <i>subtracts</i> one. To come out one ahead, we must add two. That unpaid two is the carry. The marble on its way to B is how the machine delivers it.')
+    b.p('When A changes from 0 to 1, the value increases by one. When A changes from 1 to 0, the value decreases by one. The required correction is two units, the weight of B. This transfer to the next digit is a <b>carry</b>.')
     b.ix('Overflow')
-    b.p('Keep the track from B’s left arm separate. It is used only when both digits clear, so we can hear the missing four fall into a different cup. Call that cup <b>Overflow</b>. The other two ends can share the Normal cup.')
+    b.p('If B is already 1, the carry clears it. Only 11 can send a marble to the left outlet of B. That outlet therefore identifies <b>Overflow</b>. The other two outlets can share the Normal cup.')
     b.block(borrow('Overflow',0))
-    b.p('Catch a marble at Overflow and you can tell me more than the new word 00 tells you by itself. If we started at 00, somebody just completed a group of four. It might be the fourth person or the eighth. Once you empty the cup and forget which one it was, the old ambiguity returns.')
+    b.p('Starting at 00, each fourth admission sends one marble to Overflow. The word alone cannot distinguish four admissions from eight. The accumulated marbles in the Overflow cup can.')
     b.note('Cost  /  Counting visits',
        'Count one visit each time a rocker is tipped. INC costs one visit when A starts at 0, two when it starts at 1. In a longer chain each low 1 clears and passes the carry on. The first 0 ends the chain. A word made entirely of ones uses every rocker and overflows.')
-    b.exercise(2,'How could you distinguish eight admissions from four with this board, without watching the digits?',
-        'Start at 00, keep the Overflow cup separate and do not empty it. One marble reaches it for every four admissions. Two marbles there mean eight completed admissions if the choice is four or eight. The cup itself is extra storage.')
+    b.exercise(2,'Start at 00 with an empty Overflow cup. Later the word is 10 and the cup holds three marbles. How many admissions have there been?',
+        'Each marble in the initially empty Overflow cup accounts for four admissions. The word 10 represents two more. If the cup has kept every overflow, the total is 3 × 4 + 2 = 14.')
     b.sources([('Carry and borrow',SOURCE+'m08/board.mjs')])
     b.chapter('dec','Decrement')
     b.ix('Decrement (DEC)','DEC')
-    b.p('Somebody leaves the room. Could we run the marble backwards? At the common cup we would immediately have to choose which of two paths to take. There is a much simpler way to subtract one, or <b>decrement</b> the count.')
+    b.p('A departure requires the counter to subtract one. This operation is called <b>decrement</b>, or DEC. If A starts at 1, tipping it to 0 subtracts one and the operation is complete.')
     b.ix('Borrow')
-    b.p('Start at 10. The first rocker has no unit to give us. We tip it anyway. The display goes up to 11, an increase of one when we wanted a decrease of one. We now owe a decrease of two. Lower B from 1 to 0 and the word becomes 01. We have borrowed a pair and put one of its units back.')
-    b.block(beside('direct-dec','This time the <i>right</i> outlet of A feeds B. A new 1 means a borrow. A new 0 means we found a unit to remove and are finished. The two rockers obey exactly the same local rule as before.',178))
+    b.p('Starting at 10, tipping A increases the value from two to three. We must now subtract two. Tipping B from 1 to 0 gives 01. This is the familiar <b>borrow</b> in subtraction. We split a pair into two units, remove one and retain the other.')
+    b.block(beside('direct-dec','The <i>right</i> outlet of A carries the borrow to B. A marble takes that outlet precisely when A changes from 0 to 1. The local rule for either rocker is the same as in INC. The connection between them has changed.',178))
     b.lesson('direct-dec')
     b.ix('Underflow')
-    b.p('At B the right outlet now means that the borrow has run off the end of the word. Give it a separate cup called <b>Underflow</b>. Read the first row slowly. Both local actions were lawful.')
+    b.p('A borrow arriving at B can itself require a borrow. This happens when B is 0. There is no higher digit, so we reserve the right outlet of B for <b>Underflow</b>.')
     b.block(borrow('Underflow',1))
     for key in ['inc','dec']:
         for n,after,out in data[key]:
             assert after==(n+(1 if key=='inc' else -1))%4 and out==int(n==(3 if key=='inc' else 0))
-    b.p('We asked for one less than zero and got three. On a dial with four marks, moving one place backwards from zero really does land on three. For the number of people in a room, the very same result is absurd. The choice of what a counter ought to do at the end of its range belongs to the problem we give it.')
+    b.p('The first row shows what happens at zero. A changes 00 to 01, and B changes 01 to 11. The result is correct for subtraction modulo four, since −1 and 3 differ by four. For an occupancy counter the same transition would record three people in an empty room. The Underflow exit identifies the error, but the digits have already changed.')
     b.note('Proof  /  The borrow',
-        'Let k count the zeros at the low end of the word. At the first 1, removing a unit of weight 2<super>k</super> and setting the k lower digits adds back 2<super>k</super> − 1. The net change is −1. With no such 1, all the digits become 1 and the final borrow is still outstanding.')
-    b.exercise(1,'Start at 00. Ask the unmodified DEC board twice. Where does each marble land?',
+        'Suppose the word ends in k zeros and has a 1 to their left. Clearing that 1 subtracts 2<super>k</super>. Setting all k lower bits adds 2<super>k</super> − 1, the sum of their weights. The net change is −1. If every bit was 0, all become 1 and the borrow reaches Underflow.')
+    b.exercise(1,'Apply DEC twice, starting at 00. Give the exit and final word for each request.',
         'The first marble changes 00 to 01 to 11 and reaches Underflow. The second finds A at 1, clears it and stops at Normal with 10. The first result became the second input.')
 
 
 def empty(b):
     b.chapter('empty','The empty machine')
     b.ix('Last ticket')
-    b.p('There is one ticket left. You press the button. As soon as the machine is ready again I press it. What should the display say after each of us? Zero, both times. Yet only one of us is going to the concert.')
-    b.p('If we attach the ticket dispenser to the Normal cup of DEC, you get the ticket and I get none. That seems quite satisfactory until a third customer comes along. My marble has left 11 on the board. The third customer will get a ticket that never existed.')
+    b.p('A two-bit counter can record how many tickets remain in a machine that holds up to three. Suppose there is one ticket left and two customers make successive requests. The display should read zero after each request. Only the first request should release a ticket.')
+    b.p('Connect the Normal exit of DEC to the dispenser. The first request changes 01 to 00 and releases the last ticket. The second follows the Underflow track and releases nothing, but it changes 00 to 11. A third request would now follow the Normal track, as if three tickets remained.')
     b.ix('Zero exit','DECJZ')
-    b.p('We must keep two promises at once. A successful request takes one ticket and sends the marble out through <b>Decremented</b>. A request that finds the machine empty leaves the count at zero and takes a different exit, <b>Zero</b>. We can use the second track to lead to a different operation. This is why the instruction is called <b>decrement or jump if zero</b>, abbreviated DECJZ.')
+    b.p('The machine must report whether a ticket was available <i>before</i> the request. For a positive count it subtracts one and takes the <b>Decremented</b> exit. At zero it leaves the count unchanged and takes the <b>Zero</b> exit. That track can lead to another operation. The choice of a different continuation at zero gives the instruction its name, <b>decrement or jump if zero</b> (DECJZ).')
     b.block(table(['Start BA','After plain DEC','Required BA','Required exit'],[
         ['00','11','00','Zero'],['01','00','00','Decremented'],
         ['10','01','01','Decremented'],['11','10','10','Decremented']],
         [1,1.45,1.3,1.6],rh=27,highlight=[0,1],mono=[0,1,2]))
     b.lesson('direct-problem')
-    b.h('Send the marble back')
-    b.p('Only one row is wrong. Better still, the marble that finds the wrong answer has a track all to itself. Every time it reaches Underflow we know the word is 11. All we have to do is tip each rocker once more. Let us send that marble back to A.')
+    b.h('Returning the marble to A')
+    b.p('Only the first row requires a correction. The Underflow track identifies that row exactly. The marble reaches it after changing both digits from 0 to 1. A second visit to each rocker would restore 00. Consider connecting Underflow to the inlet of A.')
     b.block(seq(['00','01','11','10'],['Start empty','A tips','Underflow at B','Back to A'],83))
-    b.p('A tips left and the marble falls into the cup marked Decremented. We still owe a visit to B. Perhaps we were foolish to let the left arm of A end at that cup. Let us connect it to B instead.')
-    b.p('Before we move the track, put three real tickets into the machine and try to sell one. This customer also arrives at A with the word 11. The left arm must now end at the cup. Sending it on to B would sell one ticket and erase all three.')
+    b.p('The returning marble clears A, leaving 10. It takes the left arm to Decremented. Both the count and the exit are wrong. To complete the repair, that arm would have to lead to B.')
+    b.p('Now consider a fresh request with three tickets available. The marble enters A with the same word 11 and leaves by the same left arm. Here 10 is the correct result. A further visit to B would clear the high bit and reduce the count from three to zero in a single sale.')
     b.ix('Merge')
-    b.block(beside('merge','To lead a fresh request and a returning marble to the same opening, we need a junction. This <b>Merge</b> accepts either inlet and delivers the same marble at its single outlet. Once the marble leaves, the ideal junction retains no record of which way it came.',155))
+    b.block(beside('merge','The two tracks meet at a junction called a <b>Merge</b>. For a single arrival at either inlet, the same marble leaves by the common outlet. The junction stores no record of the inlet used.',155))
     b.lesson('merge')
     b.block(table(['How we arrived','BA at A','After A','Where to go now'],[
          ['Fresh request','11','10','Finish here'],['Repair after underflow','11','10','Continue to B']],
          [1.65,.8,.85,1.4],rh=30,mono=[1,2],highlight=[1]))
-    b.p('Cover the first column with your hand. The two rows are now the same right up to the point where they demand different answers. You have just done to the table what the Merge did to the machine.')
+    b.p('The first column distinguishes the requests, but the junction has removed precisely that information. After the join, the position of the marble and both stored digits are identical in the two cases.')
     b.ix('Fixed wiring')
-    b.p('We could promise to move the track only when we see an underflow. But then <i>we</i> would be remembering what happened. In a machine with <b>fixed wiring</b> every outlet has its destination before the first marble is released. Moving a rocker is allowed by its rule. Moving its track is our intervention.')
-    b.h('Try the other end first')
-    b.p('Why start the repair at A? Start it at B instead. The word is 11. B tips to 0, leaves 01 and sends the marble to Decremented. To see why we cannot simply redirect that outlet either, subtract one from 10 in the ordinary way. A tips right, leaving 11, and hands the marble to B. There we are again, at the same opening with the same word, this time obliged to stop after B.')
+    b.p('With <b>fixed wiring</b>, each outlet has one permanent destination. A rocker can change which outlet the marble takes. Redirecting the track by hand after an underflow would require an operator to remember which request was in progress.')
+    b.h('Returning the marble to B')
+    b.p('A return to B encounters the same obstruction. The repair starts at 11. Clearing B leaves 01, so the marble must continue to A. Compare an ordinary subtraction from 10. The first visit sets A, leaving 11, and sends the marble to B. Clearing B again leaves 01. This time the subtraction is complete, and the marble must go directly to Decremented.')
     b.ix('Merge')
     b.note('Proof  /  What the merge loses',
-        'Assume one traveller of a fixed kind, the same inlet, identical retained state, and parts that cannot observe time or the incoming lane, and a deterministic rule, meaning one possible result for each allowed input and state. Equal situations give the same next outlet and state. Repeating the argument gives the same entire continuation. The two requests above require different continuations. This rules out these merged returns under those assumptions. It places no lower bound on all possible subtraction circuits.')
-    b.p('Think of the marble in the first row as carrying a question, “Which arm did I take?” In the other row we want to give an order, “Tip this rocker and let me continue, whichever arm went down.” The trouble is that after the join we cannot tell which job the marble is doing.')
-    b.p('There is something a junction need never take away from a marble. A marble that went in with a piece of metal inside it comes out with the metal still there. We could let a second, ordinary marble do the tipping, while the first waits. But if it is to announce that the repair is finished, what can make it wait <i>long enough</i>?')
-    b.exercise(1,'Begin with two tickets. What must the machine report on three requests, including the last two words?',
+        'Assume one marble of a fixed kind. Each part determines its next state and outlet from its present state and the inlet used. It cannot observe the time or the path before that inlet. If two runs have the same stored states and the marble enters the same inlet, the next state and outlet agree. Fixed wiring then gives the same next inlet. Repeating this argument forces the entire continuation to agree. This rules out both proposed returns. A circuit that retains another distinction can escape the argument.')
+    b.p('An ordinary subtraction must flip A and choose a path according to its new value. The repair must flip A and continue to B by a fixed path. In the proposed arrangement the rocker has no way to identify which of these two operations was requested.')
+    b.p('A Merge preserves the material of the marble. Suppose a metal-cored marble carries each request. For subtraction it tips A itself. For repair it waits while an ordinary plastic marble tips A. A device that separates the two materials after A could route them differently. The metal-cored marble must then wait until the plastic one has completed the flip.')
+    b.exercise(1,'Starting with two tickets, give the exit and final word for each of three successive requests. Which requests leave the same word?',
         'From 10, the first sale leaves 01 and the second 00. Both take Decremented. The third takes Zero and still leaves 00. The last two words agree but their exits differ.')
-    b.exercise(3,'Suppose a fork can distinguish two incoming lanes even after they enter the same housing. Does the argument with the covered column apply?',
-        'Only if the lanes have really become indistinguishable before the choice. If their positions determine the outgoing path, lane is part of the input. The two rows differ in a column we suppressed, and the equal-situation premise fails. Whether real lanes stay separate is a further mechanical question.')
+    b.exercise(3,'Suppose a fork can distinguish two incoming lanes inside a common housing. Does the argument for identical continuations still apply?',
+        'If the choice of lane affects the outgoing path, the two lanes act as distinct inlets. The argument requires the same inlet and the same stored state. It applies only after the lanes have merged in a way that removes this distinction.')
     b.sources([('Illustrated repair',ROOT+'research/vtech/papers/umc-course/DECJZ.html'),('Local rules',ROLES)])
 
 
 def waiting(b):
     b.chapter('barrel','Waiting')
-    b.p('Give the metal-core marble a very long track. While it rolls down the track, an ordinary marble can tip the rocker and get back. How long should we make the track?')
-    b.p('Time the trip. Add a generous margin. Now imagine the ordinary marble arriving just too late to catch a pocket of the wheel. It has to wait for the next one. If we lengthen the other track again we have to ask the same question about the next delay. We would need a bound on how late the ordinary marble could be.')
-    b.p('What would you do if you were standing there yourself? You would hold the metal marble until you saw the other one come back. That gives us a much more useful specification for a piece of machinery.')
+    b.p('A longer track can delay the metal-cored marble while the plastic marble travels to the rocker. To guarantee a correct repair, the delay must exceed the time needed to reach and tip the rocker.')
+    b.p('In the ideal model each trip may take any positive finite time, independently of the other trip. For any proposed detour, fix a time T for the metal-cored marble to traverse it. A delay longer than T before the plastic marble reaches the rocker is still allowed. The metal-cored marble would leave too early.')
+    b.p('A delay would suffice if we knew an upper bound on the time to complete the flip and a strictly larger lower bound on the duration of the detour. Measuring two typical travel times establishes neither bound. A marble arriving just after a pocket of the lifting wheel passes may have to wait for the next one.')
+    b.p('A different arrangement can enforce the order of the two events even when neither travel time is known. Hold the first marble until the other one returns along a track that passes through the rocker.')
     b.ix('Barrel M-18','M-18','Helper marble B','Control marble C')
-    b.block(beside('barrel','Let the ordinary marble B be the <b>helper</b>. The metal-core marble C carries the request, so we call it the <b>control</b> marble. The hinged tray in the M-18 barrel is to hold either one alone and to tip when they meet.',175))
+    b.block(beside('barrel','The ordinary marble B is the <b>helper</b>. The metal-cored marble C carries the request and is called the <b>control</b> marble. We model the M-18 barrel as a hinged tray that holds either marble alone and tips under the combined load.',175))
     b.lesson('barrel')
-    b.p('Put B in the tray. No marble comes out. Send C down the same opening. Under the rule we want, the load tips the tray and both leave by a common track. If C had arrived first we would get the same pair. The order in which the two roll out is a different matter. We have made no promise about it.')
+    b.p('If B arrives first, the tray holds it until C arrives. If C arrives first, the tray holds C until B arrives. The tray then releases both onto a common track. The rule specifies which marbles leave, while allowing either one to leave first.')
     b.block(table(['Tray before','Arrival','Out','Tray after'],[
              ['Empty','B','None','Holds B'],['Empty','C','None','Holds C'],
              ['Holds B','C','B and C','Empty'],['Holds C','B','B and C','Empty']],
              [1.2,1,1,1.25],rh=25,mono=[1],highlight=[2]))
     b.ix('Mixed pair')
     b.note('Rule  /  One of each',
-           'Only the four cases shown are specified. We use one B and one C. The two-marble rule says nothing about BB or CC. Before reuse the tray must return to its holding position and the way out must clear. These are assumptions to test on a mechanism.')
+           'The circuit contains one B and one C. The rule need only cover the four cases shown. It makes no prediction for two marbles of the same kind. A physical tray must also clear its outlet and return to its holding position before reuse.')
+    b.p('A hinged tray responds to load. It has no independent means of checking that the two marbles are of different kinds. In a simulation of the M-18, two ordinary marbles remained in the tray and two metal-cored marbles discharged it. The circuit must therefore ensure that no second control marble enters while the first is still present.')
+    b.p('Even with the correct pair, tipping the tray need not discharge both marbles. In the simulated sequence BC, BC, CB, the first two pairs passed through a tapered tray. Both marbles of the third pair wedged at the narrow end with the tray fully tipped. A wider outlet let the pair pass. The ideal rule requires both marbles to leave, so a test must observe both crossings.')
     b.ix('Two meetings')
-    b.h('Why we need two meetings')
-    b.p('There is a small catch. At the first meeting we have merely let the helper out. It has done no work yet. If we let the control marble leave for the next job as well, it could arrive there before the rocker moved.')
+    b.h('Why the marbles meet twice')
+    b.p('Initially B rests in the tray. The arrival of C releases B to begin the repair. At that instant the rocker is still unchanged. If C could leave the circuit at this release, it could do so before B reached the rocker.')
     b.ix('Data rocker D')
-    b.p('Call the rocker that holds our number D, for data. Lead C back to the barrel. Give B a route through D, then bring it back to the same barrel. Below, each row follows one marble. The horizontal distances say nothing about which one arrives first.')
+    b.p('Let D denote the rocker that stores the data bit. After the first release, route C back to the barrel and B through D. Connect both outlets of D to the barrel. Each row of the diagram gives the order of events for one marble. The two rows need not advance at the same rate.')
     b.block(visits([('C',['Barrel','Short route','Barrel']),('B',['Barrel','Flip D','Barrel'])],55))
-    b.p('If C is first it must wait. If B is first it has already tipped D. In either case the second release certifies that the work has been done. We can now let C out by a fixed exit, which we number 2, and return B to its starting place.')
+    b.p('If C arrives first, the tray holds it until B returns. If B arrives first, the flip has already occurred and B waits for C. In either case the second release follows the flip. At that release C may proceed to exit 2. B must return to the tray without visiting D again.')
     b.block(visits([('C',['Barrel','Exit 2','Next job']),('B',['Barrel','Home route','Barrel'])],55))
     b.note('Proof  /  What a release guarantees',
-           'After the first release there is just one helper. Its only path back passes through D. A second release requires that helper to be back. Thus the flip precedes any authorised departure of C. This proves the order of the events if they occur. A stuck helper can prevent the second release altogether.')
-    b.p('We have taken two liberties in these drawings. We have drawn different paths for marbles that roll out of the same tray. Worse, we have drawn different paths for the same marble on its two trips. How much of this can we manage with a magnet?')
-    b.h('Which marble came out?')
-    b.p('A rocker below the tray would alternate. Suppose we arrange for the first exit to lead to D. That works when B comes out first. Interchange the order of departure and C goes to D. The rocker has answered “Which came first?” We needed it to answer “Which is B?”')
+           'There is only one B. Between releases every route available to B crosses D exactly once. The second release requires B to have completed such a route. Hence exactly one flip precedes the departure of C, provided the indicated paths are followed. If B jams, the second release may never occur. The order of events alone does not guarantee completion.')
+    b.p('The two diagrams specify the required routes. A single outlet from the tray must still serve both marbles on both releases. The routing therefore has to distinguish the two marbles and the two stages of the operation.')
+    b.h('Separating the marbles by material')
+    b.p('An alternating rocker below the barrel would send the first marble towards D and the second back to the tray. That assignment is correct if B leaves first. If C leaves first, both routes are wrong.')
     b.block(visits([('B',['Normal','Merge','Sorter','Near']),('C',['Control','Merge','Sorter','Far'])],57))
     b.ix('Magnetic sorter','Sorter')
-    b.p('An ordinary marble rolls away under the near end of a magnetic strip. The metal core in C lets the strip carry it farther before it falls. This is the rule for a <b>magnetic sorter</b>. Label this one X. We can now put both travellers on the same stretch of track and separate them again.')
+    b.p('A <b>magnetic sorter</b> X uses a property that survives the join. The plastic marble B falls away at the near end of a magnetic strip. Attraction to the metal core of C keeps it against the strip long enough to reach the far outlet. The ideal rule assigns an outlet by material alone.')
     b.ix('Material')
     b.block(table(['Arrival at X','Material','Outlet','State kept'],[
              ['B','Ordinary plastic','Helper','None'],['C','Metal core','Control','None']],
              [1,1.45,1,1],rh=29,mono=[0]))
-    b.p('We have to decide which material will do which job <i>before</i> the paths meet. If we send identical marbles down both paths, a magnet beyond the join will tell us nothing about their origin.')
+    b.p('For this use of the sorter, each role must correspond to a different material before the tracks meet. With identical marbles both arrivals would take the same outlet, irrespective of their routes to the join.')
     b.ix('M-56')
     b.block(figure('magnetic','The proposed M-56 arrangement. B falls into a lower track. C travels under the strip to the far receiver.',185))
     b.lesson('magnetic')
     b.ix('Simulation')
-    b.p('So far we have described the exits we want. To see how much that leaves out, look at a mechanical simulation. Here a computer follows the moving bodies under gravity, magnetic attraction and collisions. It records which openings the marbles actually cross. It can lose a marble.')
+    b.p('A mechanical simulation tests whether a particular geometry produces the specified exits. It computes the motion under gravity, magnetic attraction and collisions. The test records which openings each marble actually crosses.')
     b.block(seq(['0.00 s','0.50 s','0.63 s','0.88 s'],['B enters','C enters','B is past near','C is past far'],74))
-    b.p('These are four samples from one simulated run. At the second sample C has entered while B is still in the apparatus. A lip that slows B can affect C. Testing each object alone misses precisely that possibility.')
+    b.p('In this run C entered the sorter before B had passed the near outlet. A delay at that outlet could affect both marbles. A trial that starts each marble in an empty apparatus cannot reveal this interaction.')
     b.block(table(['What varied','Passed','What was counted'],[
              ['Eight factors, three settings each','2,845 / 6,561','Settings sorting both'],
              ['Neighbours of the chosen setting','477 / 486','Launches'],
@@ -214,64 +225,66 @@ def waiting(b):
              ['All four-marble orders','320 / 320','Marbles'],
              ['Long runs, tighter entry range','238 / 240','Marbles']],
              [2.3,1.22,1.52],rh=26,highlight=[4],mono=[1]))
-    b.p('In an earlier set of long runs, 236 of 240 marbles crossed the right opening. The four that failed all passed when tried alone. An earlier B could lodge at the lip, get knocked free by its successor and spoil the successor’s passage. Starting over removed the obstruction we needed to see. The last row uses a narrower range, wider spacing and fresh random choices. Two metal marbles reached the end of the strip but missed the required crossing. Several things changed together, so the two counts cannot tell us which change helped.')
-    b.exercise(1,'Send C, B, B, C through a working sorter. Predict the exits. What did switching off the field do in the model?',
-        'With the field on the sequence is far, near, near, far. Without attraction C loses the means of crossing the gap. In the field-off trials both kinds took the ordinary route. A rocker set to alternate cannot give two successive near exits.')
-    b.exercise(2,'Suppose the helper wedges just before D. What should happen to C? Would an arbitrarily long detour do as well?',
-        'C must stay at the second meeting point because no B can arrive. Any finite delay that eventually releases C can release it without the flip. Waiting for the actual return preserves order even in a run that never finishes.')
+    b.p('In an earlier series, 236 of 240 marbles reached the required outlet. All four failures disappeared when the marbles were tested separately. In one failure mode B lodged at the lip. The next arrival dislodged B and missed its own outlet. Resetting the apparatus removed the obstruction. The last row of the table uses a narrower range of entry conditions, wider spacing and new random samples. Two metal-cored marbles reached the end of the strip but missed the required crossing. Because several conditions changed together, the difference between 236 and 238 cannot be attributed to any one change.')
+    b.exercise(1,'Predict the exits for C, B, B, C. Could an alternating rocker reproduce this sequence? What would removing the magnetic field change?',
+        'The exits are far, near, near, far. An alternating rocker cannot produce successive near exits. Without magnetic attraction C loses the means of crossing the gap. In the field-off trials both kinds took the near route.')
+    b.exercise(2,'Suppose B jams just before D. Where does C stop? Would replacing the second meeting with a long detour preserve the same guarantee?',
+        'C remains in the tray because B cannot return. A detour of any finite duration would eventually let C leave without a flip. The second meeting prevents that error even when the request never finishes.')
     b.sources([('Barrel trials',SOURCE+'m18/README.md'),('Sorter experiments',SORTER+'README.md'),('Sampled run',SORTER+'replay-trace.json')])
 
 
 def shared(b):
     b.chapter('shared','One bit, two entrances')
-    b.p('Set the two control marbles from our drawings side by side. Of course we cannot. It is the very same C on both trips. It has the same metal core, and X will send it down exactly the same track. We still owe an explanation of how C ever gets out.')
-    b.p('The two occasions must alternate. We know a piece of apparatus that keeps precisely that much history. Put a rocker on the C path just after X. Start it at 1. The first visit tips it to 0 and leads C back to the barrel. The second tips it to 1 and sends C out at exit 2.')
+    b.p('A single barrel and two alternating rockers can route the same pair of marbles differently on successive releases. The sorter X already separates the marbles by material. Its control outlet carries C twice, first on the way back to the barrel and then on the way to exit 2.')
+    b.p('The required destinations alternate. Place a rocker on the control outlet of X and start it at 1. The first visit tips it to 0 and returns C to the barrel. The next visit restores 1 and sends C to exit 2. A third visit would again return C to the barrel, as the next request requires.')
     b.ix('Phase rockers')
-    b.p('Can we use that rocker for B as well? If both marbles pass through it once per release, the second undoes the first flip. Even the choice of which one sees 0 would depend on their order. Give B its own rocker H, also starting at 1. Each rocker now counts visits by just one traveller. We call them <b>phase rockers</b> because they distinguish the two stages of a job.')
+    b.p('B also needs alternating routes. If both marbles passed through a single rocker once per release, their two visits would restore its initial position after <i>each</i> release. Even with B always first, B would take the same route both times. Instead, give B a separate rocker H, initially at 1. These <b>phase rockers</b> each record the visits of one marble.')
     b.block(visits([('C',['Barrel','X','C rocker','Return or exit']),('B',['Barrel','X','H rocker','D or home'])],55))
-    b.p('The drawing calls the control rocker C too. In the next table the digits belong to the rockers. Position 0 on H sends B through D. Position 1 leads it home without another flip of D.')
+    b.p('New C and New H give the positions of the control and helper rockers after the visit. H at 0 directs B through D. H at 1 returns B to the tray directly.')
     b.block(table(['Release','New C','Control goes to','New H','Helper goes to'],[
              ['First','0','Barrel','0','D, then barrel'],['Second','1','Exit 2','1','Barrel directly']],
              [1,.75,1.5,.75,1.55],rh=29,mono=[1,3],highlight=[0]))
-    b.p('Suppose B gets a splendid start and reaches the barrel again before C has even reached its rocker. It cannot get another visit to H until C is back too. The barrel forces the two separate counts to agree at their next meeting.')
-    b.h('Let the same rocker answer two questions')
-    b.p('We have made a rather elaborate machine for tipping D once. The reason for all this trouble is that we also want to be able to tip D the old way. Give C a second way into the machine, straight to D. That path and the helper’s path must join. This is exactly where our ticket machine came to grief.')
-    b.p('Put a sorter under <i>each</i> arm of D. The one on the left is S0 and the one on the right S1. If C tips D, the sorter lets it leave through the corresponding arm, 0 or 1. If B tips D, either sorter returns it to the barrel. Think back to the column we covered with a finger. On a fresh request at 11 it is C that tips A and leaves by 0. In the repair it is B that tips A and returns to the barrel. We have put the missing column back into the machine.')
+    b.p('The two rockers can disagree temporarily. For example, B can get back to the tray before C reaches its rocker. B cannot reach H again until the tray releases both marbles. By then C has also passed its rocker. Thus each rocker changes exactly once between the two releases.')
+    b.h('Two ways to change the same bit')
+    b.p('The repair now flips D once and sends C to a fixed exit. An ordinary subtraction must also flip D, but its exit must report the new value. For this operation, lead C directly to D. The direct track and the track from H now share the inlet of D.')
+    b.p('The material of the marble identifies the operation after the join. Place a sorter S0 on the left arm of D and another, S1, on the right. S0 sends C to exit 0 and S1 sends C to exit 1. Both sorters send B back to the barrel. Thus when D starts at 1, either marble clears D and reaches S0. Only C can leave by exit 0.')
+    b.p('If D starts at 0, either marble sets D to 1 and reaches S1. C must leave by exit 1 to signal the new value, while B must return to the barrel. Sorting on S0 alone would leave these two routes indistinguishable.')
     b.ix('Branch','Blind')
-    b.p('Call the direct inlet <b>Branch</b>, marked S. It reports the new position. Call the inlet through the barrel <b>Blind</b>, marked L. It always leads C to exit 2. The arm of H that sends the helper to D is marked H.data.')
+    b.p('The direct inlet S is called <b>Branch</b> because the new value of D selects the exit. The inlet L leading to the barrel is called <b>Blind</b>. On this route C always leaves by exit 2, whichever value D takes. H.data denotes the path from the helper rocker to D.')
     b.block(visits([('C',['S','Join','D','S0 or S1','0 or 1']),('B',['H.data','Join','D','S0 or S1','Barrel'])],50))
     b.ix('Shared Bit','Room','Public exit')
-    b.p('Both entrances change exactly the same stored bit. Enclose the apparatus in one room. Only the two entrances and three exits are accessible from outside. We call these openings public. We can now use this whole Component as a switch. We call it a <b>Shared Bit</b>.')
+    b.p('The two inlets act on a single stored digit D. Enclose the parts in a room with two public inlets, S and L, and three public exits, 0, 1 and 2. A request enters and leaves as C. B stays in the room. This arrangement is called a <b>Shared Bit</b>.')
     b.ix('Shared Bit','Branch','Blind')
     b.block(table(['Inlet','Old D','Who flips D','New D','Where C leaves'],[
              ['S   Branch','0','C','1','1   Right'],['S   Branch','1','C','0','0   Left'],
              ['L   Blind','0','B','1','2   Fixed'],['L   Blind','1','B','0','2   Fixed']],
              [1.2,.75,1.25,.8,1.45],rh=26,mono=[1,2,3],highlight=[2,3]))
     b.lesson('direct-shared')
-    b.block(figure('direct-shared','One proposed room in the mechanical simulation. Eight wheels lift the travellers. One ordinary helper stays assigned to this room.',201))
+    b.block(figure('direct-shared','A simulated one-barrel room. Eight powered wheels return the marbles to the required heights. The room retains its own helper.',201))
     b.ix('Contact','Readiness','Public exit')
-    b.p('How soon could we use the room again? In the '+b.ref('room-trace','record of one repair')+', a contact means one action of an active device. The helper reaches D at step 5 and tips it at step 6. Control leaves at step 10. B is at X, still waiting to be sorted. Suppose X sorts B just before C leaves. Then only H remains. If B also passes H before C leaves, the helper is already home at the public exit.')
+    b.p('A <b>contact</b> is one action of an active part. In the '+b.ref('room-trace','record of one repair')+', B reaches D at step 5 and tips it at step 6. C leaves at step 10. At that instant B still has to pass X and H. In another order of events, X could have sorted B before C left, leaving only H. If B also passed H, it would already be home.')
     b.note('Invariant and cost  /  One barrel',
-        'At full readiness B is home, both phase rockers show 1 and only D may have changed. Counting from readiness back to readiness, Branch takes two contacts and Blind takes twelve. When C leaves on Blind, B may still need two contacts, one or none. The model carries any unfinished work into the next call. In a physical trial we wait for the helper and mechanisms to settle.')
-    b.h('A different place for the second meeting')
+        'At full readiness B is in the tray and both phase rockers show 1. Only D may have changed. From readiness to readiness, Branch takes two contacts, at D and one sorter. Blind takes twelve. Two releases, four visits to X, four to the phase rockers, one to D and one to S0 or S1 account for all twelve. At the public exit B may still require zero, one or two of these contacts. The ideal model retains this unfinished return. Physical trials wait for the mechanisms to settle.')
+    b.p('If the next request starts as C leaves, Branch can proceed because B’s return bypasses D. Blind must wait for the same B to reach the tray.')
+    b.h('A separate barrel for each meeting')
     b.ix('Two-barrel design')
-    b.p('We used two rockers to tell us which meeting was taking place. Why hold both meetings in the same barrel? Put a second barrel B2 beyond the first, B1. When a pair comes out of B1 there is no longer any question which meeting it was.')
-    b.p('Start B in B1. Enter at L. The first sorter X1 sends C to B2 and B through D. Both arms under D send the helper to B2. Cover the lower right corner of the drawing until you are sure both travellers can reach it. Whichever one you trace first has to wait there.')
+    b.p('The phase rockers distinguish two releases from the same outlet. A second barrel makes that distinction by location. The first release always occurs at B1 and the second at B2. Each outlet can therefore have its own fixed pair of routes.')
+    b.p('Initially B waits in B1. C enters at L and releases the pair. X1 sends C directly to B2 and B through D. The helper outlets of S0 and S1 both lead to B2. Whichever marble reaches B2 first must wait for the other.')
     edges,results=relay_examples()
     b.ix('Two-barrel design')
     b.block(relay_map(edges))
     b.lesson('direct-shared&layer=umc&returns=relay')
-    b.p('When B2 tips, X2 sends C out through 2 and B back to B1. On a Branch request C goes straight through D and out, as before. The barrel that released the pair now supplies the information formerly stored in the two phase rockers.')
+    b.p('The release at B2 requires B to have passed through D. X2 sends C to exit 2 and B home to B1. On a Branch request C visits D directly and leaves through S0 or S1, without disturbing B. The four outcomes can now be compared with those of the one-barrel room.')
     rows=[]
     for inlet,old,who,new,exit_id in results:
         assert (new,who,exit_id)==(1-old,'C' if inlet=='S' else 'B',str(new) if inlet=='S' else 'Lexit')
         rows.append(['S   Branch' if inlet=='S' else 'L   Blind',old,who,new,'2' if exit_id=='Lexit' else exit_id])
     b.block(table(['Inlet','Old D','Who flips D','New D','Exit of C'],rows,[1.2,.75,1.25,.8,1.45],rh=23,highlight=[2,3],mono=[1,2,3,4]))
-    b.p('The four results agree. We have traded two phase rockers for a barrel and a sorter, keeping seven active parts. Count the contacts on Blind. Two releases, two trips through X1, two through X2, one flip at D and one visit to S0 or S1 make eight. The shorter count tells us nothing about travel time. The second tray and its tracks still need physical tests.')
-    b.exercise(1,'Start D at 1 and ask for S followed by L. Repeat in the opposite order from the same starting pose. Which observation distinguishes the runs?',
-        'S then L gives exits 0 and 2. L then S gives 2 and 1. Both flip D twice, leaving it at 1. The exits distinguish the runs. The final position alone cannot.')
-    b.exercise(2,'In the one-barrel room the return from S0 is broken. Which initial D makes Blind fail, and what prevents C from getting out?',
-        'Begin at 1. B tips D left to 0 and reaches S0. With no return the second pair cannot form. C can reach the tray but cannot leave at 2. Reversing the order after the first release makes no difference.')
+    b.p('The two circuits agree on every row. Replacing two phase rockers with a barrel and sorter leaves seven active parts. Blind now takes eight contacts from readiness to readiness. There are two releases, two visits to each of X1 and X2, one to D and one to S0 or S1. The contact count gives no bound on travel time. The two-barrel design still requires physical tests.')
+    b.exercise(1,'Start with D at 1 and apply S followed by L. Repeat from the same initial position in the reverse order. Which observation distinguishes the two runs?',
+        'S then L gives exits 0 and 2. L then S gives 2 and 1. The Branch exit distinguishes them. The final position is 1 in both cases because each run flips D twice.')
+    b.exercise(2,'In the one-barrel room the return from S0 is broken. For which initial D does Blind fail? Why can C no longer reach exit 2?',
+        'Begin at 1. B tips D to 0 and reaches S0. The broken track prevents B from returning for the second release. C can reach the tray but cannot leave at exit 2, regardless of the order in which B and C left the first time.')
     b.sources([('One-barrel wiring',ROOM),('Return paths',SOURCE+'joint-room/README.md'),
                ('Two-barrel wiring',SOURCE+'relay/wiring.mjs'),('Contact orders',SOURCE+'relay/test.mjs'),('Relay proof',GIT+'research/shared-toggle/universality/Relay.lean')])
 
@@ -279,84 +292,85 @@ def shared(b):
 def guard(b):
     b.chapter('decjz','Decrement or jump if zero')
     b.ix('DECJZ')
-    b.p('Put three tickets in the machine and stop the marble just above A. Put no tickets in a second machine and let its marble run until the borrow has passed B. Both displays read 11. Previously we had nowhere to send the second marble except to a place the first could also reach on an ordinary subtraction.')
-    b.p('Replace each rocker by one Shared Bit. Either design gives us the same exits and the same change of bit. We use the one-barrel rooms for the simulation. The first marble is at the Branch inlet of A, which we write A.S. Lead the second to the Blind inlet A.L. The displays still agree. The locations of the two marbles now tell us everything we need to know.')
-    b.p('Use the upper path in the drawing for an ordinary subtraction. A new 0 finishes it. A new 1 carries the borrow to B.S, where a new 0 also finishes it. The two successful paths can join because we want exactly the same thing from then on.')
+    b.p('Two Shared Bits connected by fixed tracks can perform DECJZ. Starting with 11, a sale clears A and ends at 10. Starting with 00, the ordinary subtraction first produces 11. The machine must then clear A and continue to B to restore 00. The distinction between the two visits to A is the inlet used.')
+    b.p('A fresh request enters the Branch inlet A.S. The return from underflow enters the Blind inlet A.L. These inlets change the same digit but have distinct exits. Either room design implements this rule. The mechanical simulation uses the one-barrel design.')
+    b.p('At A.S a new 0 ends the subtraction. A new 1 sends the borrow to B.S. A new 0 there also ends the subtraction. These two 0 exits can join at Decremented because both require the same continuation.')
+    b.p('For example, a sale from 10 changes A to 1 and B to 0. The control marble follows A.S and B.S, then reaches Decremented with 01 stored. It never enters the repair track.')
     b.ix('Zero exit','DECJZ')
     b.block(board_map())
     b.lesson('direct-decjz')
-    b.p('A new 1 at B means both digits had been zero. The lower path visits A.L and then B.L. A’s helper clears A. When C emerges at 2, that flip has already happened. B’s helper clears B. Only then does C get to the Zero exit. We have built the repair using fixed tracks.')
+    b.p('The only route to exit 1 of B requires both rockers to have changed from 0 to 1. The word began at 00 and is now 11. Connect exit 1 of B to A.L. The helper in A clears the low bit, leaving 10. Only after that flip can C take exit 2 of A to B.L. The helper in B clears the high bit. Exit 2 of B now leads to Zero.')
     b.block(seq(['00','01','11','10','00'],['Start','C at A','C at B','A’s helper','B’s helper'],82,2))
     b.ix('Room')
-    b.p('Here B in the word BA names the high room. Inside <i>each</i> room there is an ordinary marble of type B. The rooms keep different helpers. One control marble travels between them, so there are three marbles involved in the complete request.')
+    b.p('B in the word BA denotes the high room. The label B inside either room denotes its ordinary helper marble. The two helpers are distinct. Only the control marble C moves between rooms.')
     b.note('Proof and cost  /  Four possible words',
-       'If A starts at 1, one Branch clears it and reports Decremented. This covers 01 and 11. From 10, Branch at A sets it and Branch at B clears it, leaving 01. From 00 the four visits above restore 00 and report Zero. The costs are one, two or four Shared Bit visits. The ideal switch rule makes the next request depend on the word just produced.')
-    b.h('When is the machine ready?')
-    b.p('Start with two tickets and ask four times. Requests three and four should make exactly the same trip. Replacing a helper or setting a rocker by hand between them would destroy the point of asking twice.')
+       'From 01 and 11, A.S alone clears A and reports Decremented, leaving 00 and 10 respectively. From 10, A.S sets A and B.S clears B, leaving 01 at Decremented. From 00, two Branch visits and two Blind visits restore 00 and report Zero. These four cases exhaust the inputs and require one, two or four Shared Bit visits.')
+    b.h('Readiness for the next request')
+    b.p('Start with two tickets and make four requests without resetting any part. The third and fourth requests should follow the same route. The fourth tests whether the first repair left the machine able to repeat it.')
     b.block(table(['Request','Start','Control visits','Exit','End'],[
         ['1','10','A.S   B.S','Decremented','01'],['2','01','A.S','Decremented','00'],
         ['3','00','A.S   B.S   A.L   B.L','Zero','00'],['4','00','A.S   B.S   A.L   B.L','Zero','00']],
         [.9,.7,2.3,1.5,.65],rh=27,mono=[1,2,4],highlight=[2]))
-    b.block(figure('direct-decjz','Two one-barrel rooms in one simulated assembly. Eight powered wheels in each room and eleven between them give 27. The count belongs to this particular layout.',187))
+    b.block(figure('direct-decjz','This simulated assembly uses two one-barrel rooms. Eight powered wheels in each room and eleven between them give 27 wheels in this layout.',187))
     times,grid=releases()
     b.ix('Simulation tick','Readiness')
-    b.p('Freeze the simulation at the instant C leaves by Zero. The high helper has yet to cross the last junction on its way home. These three times are measured from admission in the first empty run. A tick is one step of the simulator’s clock, here 1/960 of a second.')
+    b.p('In the first simulated request from 00, C crossed Zero while the high room’s helper was still returning. The three times below are measured from admission. One simulation tick is 1/960 of a second.')
     b.block(seq(times,['C exits at Zero','Last helper at collector','Ready for another drop'],77))
-    b.p('The same two helpers completed eight empty requests in a longer run. The eighth finished ready at tick 1,364,245, including preparation. The ordinary series across the four starting words passed all 14 requests. That establishes what happened on those runs. Move the release very slightly and the picture changes.')
-    b.h('The right answer by the wrong route')
+    b.p('In a longer run the same two helpers completed eight consecutive requests from 00. The machine was ready again at tick 1,364,245, including preparation. All 14 requests in the series covering the four initial words passed. Those runs used particular release conditions.')
+    b.h('Detecting an incorrect path')
     b.ix('False successes','Release timing')
-    b.p('Set the count to 01. Ask twice. Repeat that experiment at nine combinations of release position and drive timing. Each first request sold the last ticket. On every second request the final word was 00 and C came out at Zero. By those two tests the machine worked perfectly.')
+    b.p('Starting from 01, the simulator ran two requests at each of nine combinations of release position and drive timing. The first request always sold the last ticket. Every second request ended at Zero with the word 00. The table compares the paths taken on the second requests with the prescribed sequence of openings.')
     b.block(grid)
-    b.p('The table asks a third question about those second requests. <i>Which openings did C cross on the way?</i> At the −0.25 s drive offset, the wheels were a quarter-second behind. With the drop centred, C crossed S0.helper, an opening meant for the ordinary helper. At +1 mm with the same drive offset, C crossed the junction outlet merge3.out twice in succession before the first release. It passed once more before the second. We expected two crossings and got three. Both faults occurred inside the low room. Neither showed up in the answer.')
-    b.p('The earlier wheel jammed at −1 mm at this same drive offset. A change to the wheel cleared the jam. Yet across these eighteen requests the old arrangement gave 17 correct paths and the revised one gave 16. Removing a connection or lift prevented success in all 37 further probes. Such tests can tell us that a particular connection matters. They cannot tell us that we have found all the ways the assembly might fail.')
-    b.exercise(2,'Assume C has reached Zero but the high helper has not yet reached home. Which conclusions about the word, the route and a new request are justified?',
-        'In the ideal circuit Zero implies the repaired word 00. A physical observation of Zero alone certifies only that crossing. Read the word, compare each traveller’s ports and check readiness separately. Waiting lets the outstanding return finish if it can. It cannot undo a wrong crossing.')
+    b.p('At a drive offset of −0.25 s the wheels were a quarter of a second behind. With the drop centred, C crossed S0.helper, an opening reserved for the helper. With the drop shifted by +1 mm, C crossed the junction outlet merge3.out twice in succession before the first release and once before the second. The intended route crosses it once before each release. Both departures from the prescribed route occurred in the low room. A test confined to the final word and exit would have accepted both.')
+    b.p('At the same drive offset, the earlier wheel jammed at −1 mm. The revised wheel cleared that jam, but the number of correct paths across the eighteen requests fell from 17 to 16. In 37 further trials, removing a connection or lift prevented success in every case. These tests establish that the removed parts mattered on the tested routes. They cannot exclude other failures.')
+    b.exercise(2,'C has reached Zero while the high helper is still returning. What follows about the word, the route and readiness for a new request?',
+        'In the ideal circuit Zero implies the repaired word 00. On a physical board the observed crossing alone establishes neither the word nor the path. Check the digits and the sequence of ports separately. The helper must still return before the room is fully ready.')
     b.sources([('DECJZ connections',SOURCE+'connected/contract.mjs'),('Failed and successful paths',LABS)])
 
 
 def register(b):
     b.chapter('register','The shared counter')
     b.ix('Shared counter')
-    b.p('A customer returns a ticket. We can build a machine that adds one and a machine that sells one. But if they each have their own count, returning a ticket to one of them will never make it available at the other.')
-    b.p('Let both operations start at the same A and see what happens when there are two tickets. After A tips, both operations have the same problem we met at the Merge.')
+    b.p('Six Shared Bits can store a two-bit count and perform both INC and DECJZ. This allows a ticket machine to accept returns as well as sell tickets. Both operations must update the same word so that a returned ticket becomes available for the next sale.')
+    b.p('Consider the word 10. If both operations enter the Branch inlet of A, both change the low digit to 1 and take the same exit. Their required continuations differ.')
     b.block(table(['Request','Before','After A','What has to happen next?'],[
-         ('INC','10','11','Stop. We have three.'),('DECJZ','10','11','Visit B. We need one.')],
+         ('INC','10','11','Stop at 11.'),('DECJZ','10','11','Clear B to reach 01.')],
          [1.1,.84,.84,2.7],rh=27,mono=[1,2]))
-    b.p('Could we send one operation through Blind? It would get its own exit, but then it would have no way to decide whether to visit B. What if we gave each operation a different last switch, so each had its own two exits? We would have two copies of a digit. How could we keep them in agreement?')
+    b.p('Assigning one operation to Blind would give it a separate exit, but that exit would reveal nothing about the new digit. Both operations need to distinguish the two possible results. We can provide two sets of Branch exits by storing two copies of each digit, provided every update changes both copies.')
     b.ix('Pairs of switches','Paths P and Q')
-    b.p('Let U and V be two Shared Bits holding copies of A. For the plus path P, change V silently through Blind and then ask U through Branch. For the minus path Q, change U silently and let V answer. The figures below read UV, two copies of <i>one</i> digit.')
+    b.p('Let U and V hold equal copies of A. The increment path P visits V through Blind, then U through Branch. The decrement path Q visits U through Blind, then V through Branch. The figure shows UV, two copies of <i>one</i> digit.')
     b.block((148,pairs))
-    b.p('Start both at 0. Both become 1, but U’s right arm ends the increment and V’s right arm sends the borrow on to B. We may wire them differently because they are physically different arms. In the middle of either operation the two copies disagree. Nothing else is allowed to read the pair then.')
+    b.p('From UV = 00 both paths produce 11. On P the marble leaves U by exit 1 and finishes the increment. On Q it leaves V by exit 1 and carries the borrow to B. The two exits have independent tracks. No other request may read the pair between visits, when its copies disagree.')
     b.ix('Four switches')
-    b.p('Give B a pair too. With four Shared Bits we can already add and subtract on the very same counter if we allow both operations to wrap. On the '+b.ref('four-wires','four-switch board')+', subtracting from 00 leaves 11 and reports Underflow. The next subtraction produces 10. That is still the wrong behaviour at the ticket office.')
+    b.p('With a second pair for B, the '+b.ref('four-wires','four-switch board')+' supports addition and subtraction modulo four. Subtracting from 00 still leaves 11 at Underflow. Another subtraction would leave 10, although the machine had no tickets to sell.')
     b.lesson('direct-bidirectional')
-    b.h('Borrow the incrementer')
-    b.p('After underflow the count is 11. We already have an operation that clears both digits from there. Use INC. Its Overflow exit will tell us when the repair is complete. Or will it?')
-    b.block(table(['Request','Through INC','Exit we owe'],[
+    b.h('Using increment to repair underflow')
+    b.p('Adding one to 11 restores 00. Routing Underflow to INC therefore repairs the word, but the resulting exit is also used by an ordinary increment from 11.')
+    b.block(table(['Request','Through INC','Required exit'],[
          ('Add to 11','11 → 10 → 00','Overflow'),('Repair after DECJZ at 00','11 → 10 → 00','Zero')],
          [1.65,1.17,1],rh=30,mono=[1]))
     b.ix('Repair flag R')
-    b.p('Before the two paths join, leave a mark. Use one more pair R as a flag. Start it at 0. Send the final borrow through R.P to set it to 1 on the way to INC. A genuine addition starts at INC directly, with R still clear.')
-    b.p('When the increment overflows, go through R.Q. If R is now 0 it must have been 1. We were repairing, the mark has already been erased, and we can go to Zero. If R is now 1 it must have been 0. We owe the customer an Overflow, but we have also just set a spurious repair mark.')
+    b.p('Add a third pair R as a <b>repair flag</b>, initially 0. Before the paths join, route the final borrow through R.P. This sets R to 1 and leads to INC. An ordinary increment starts at INC with R still 0.')
+    b.p('Route the final carry from INC through R.Q. A new 0 means R was 1. The repair is complete, the flag is clear and this exit leads to Zero. A new 1 means R was 0. The operation was an ordinary increment, but reading the flag has just set it.')
     b.block(table(['Journey','Entry','R before','R after','Destination'],[
         ('Repair','R.P',0,1,'Add one via A.P'),('Repair','R.Q',1,0,'Zero'),
         ('Addition','R.Q',0,1,'Clear R via R.P'),('Addition','R.P',1,0,'Overflow')],
         [1,.75,.92,.8,1.71],rh=27,mono=[1,2,3],highlight=[0,1]))
-    b.p('Go back through R.P. It now reports 0. That arm was free because the original repair entered R.P with R clear and used its other arm. We can wire this one straight to Overflow. There is no instruction anywhere to reset the flag from outside.')
+    b.p('To clear the flag, connect the 1 exit of R.Q to R.P. This time R.P changes 1 to 0. Its 0 exit is available because the repair uses its 1 exit. Connect the 0 exit to Overflow. Both exceptional paths now restore the flag.')
     b.ix('Six switches')
     b.block(register_table())
     b.lesson('direct-fixed-counter')
-    b.p('Read A.P as “visit pair A by path P”. The column is chosen by the new common value of the pair. In the following two runs each group of digits shows BA, a space, then R. First ask an empty machine to sell a ticket.')
+    b.p('A.P denotes entry to pair A by path P. The new value shared by the two copies selects the column for that path. In each trace the first two digits give BA and the last gives R. An empty sale follows the six pair visits below.')
     b.block(seq(['00 0','01 0','11 0','11 1','10 1','00 1','00 0'],['Start','A.Q','B.Q','R.P','A.P','B.P','R.Q'],76,3))
-    b.p('Now add a ticket to three. The first visit to R is on the way out, and an extra visit is needed to remove the mark.')
+    b.p('An increment from 11 reaches R for the first time after clearing both digits. The last visit restores the flag.')
     b.block(seq(['11 0','10 0','00 0','00 1','00 0'],['Start','A.P','B.P','R.Q','R.P'],76,3))
     b.ix('Store')
     b.note('Invariant and proof  /  Repeated calls',
-       'The store assigns a value to each named switch. At each completed call all three pairs agree internally and R is clear. A pair always flips both copies. Ordinary successes skip R. The two exceptional paths above restore it. These cases prove one call correct and return the complete store required for the next call. Induction therefore covers any finite sequence of requests on this two-bit board.')
+       'The store assigns a value to each switch. Assume initially that the two copies in each pair agree and R is clear. Each pair visit flips both copies, preserving agreement. Increments without overflow and sales from positive counts skip R. The two exceptional paths restore R to 0. Thus every request produces the required word and exit and restores the conditions for the next request. Induction covers any finite sequence of requests.')
     b.ix('Six switches')
     b.note('Cost  /  Six against four',
-       'Each pair visit takes two Shared Bit visits. On the '+b.ref('six-wires','six-switch board')+' an empty sale costs twelve visits, an increment from 11 costs eight. Four switches suffice for the wrapping operations just described. The comparison does not prove that six is the smallest possible guarded design.')
-    b.exercise(1,'Follow P and Q from UV = 11 in the low pair. Then start the six-switch counter at BA = 11 and ask for INC, DECJZ, INC.',
+       'Each pair visit takes two Shared Bit visits. On the '+b.ref('six-wires','six-switch board')+' an empty sale takes twelve switch visits and an increment from 11 takes eight. Four switches suffice for the wrapping operations. These counts do not establish a minimum for the guarded counter.')
+    b.exercise(1,'Trace P and Q separately from UV = 11 in the low pair. Then start the six-switch counter at BA = 11 and apply INC, DECJZ, INC.',
         'Both paths leave UV = 00. P reports 0 through U and carries to B. Q reports 0 through V and stops. The three requests give Overflow with 00, Zero with 00 and Incremented with 01. R is clear at all three exits.')
-    b.exercise(3,'Omit the last R.P on a genuine overflow. Give an observable failure even if the first answer is correct.',
-        'Start at 11 and increment. The word becomes 00 and the exit says Overflow, but R is now 1. Ask for DECJZ. The final borrow sets R to 0 through R.P, whose 0 arm goes to Overflow. The repair never runs. The word is 11 instead of 00.')
+    b.exercise(3,'Omit the final R.P on an ordinary overflow. Construct a sequence in which the first answer is correct and the next one fails.',
+        'Start at 11 and increment. The result is 00 at Overflow, but R remains 1. Apply DECJZ. The final borrow enters R.P and clears R. Its 0 exit leads to Overflow, bypassing the repair. The word remains 11 instead of 00.')

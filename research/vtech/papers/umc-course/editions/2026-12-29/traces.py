@@ -115,9 +115,9 @@ def sample(b, key, run):
         assert steps[2]['next'] == 0 and [s['pc'] for s in steps[-2:]] == [3, 4]
         middle = steps[3:-2]
         cost = sum(s['visits'] for s in middle)
-        b.p(f"Check the {label.lower()} count. The first trip takes three instructions. Set those aside, "
-            f"and set aside the final test and HALT. The {len(middle)} instructions "
-            f"in between account for {cost:,} visits.")
+        b.p(f"The first iteration takes three instructions. The last two instructions are "
+            f"the test at I3 and HALT at I4. The {len(middle)} instructions between these "
+            f"two groups account for {cost:,} switch visits.")
     v = run['dataVisit']
     if v:
         assert v['entrance'] == 'S' and v['old'] == v['out'] and v['bit'] == 1 - v['old']
@@ -155,34 +155,36 @@ def first_visits(b, run):
             for i, e in enumerate(events, 1)]
     b.h('What happens before x changes?')
     b.lesson('bit')
-    b.p('Read down the site column. The first eight visits go to just four different switches. '
-        'Sites 24 to 27 read one bit of the operation code for I0. Each switch flips twice. '
-        'You can check that each finishes with the very same q it had at the start.')
+    b.p('The first eight visits read one bit of the operation code for I0. '
+        'Each of the four switches at sites 24 through 27 changes twice. '
+        'For example, site 25 changes from 1 to 0 on visit 1 and from 0 to 1 on visit 6. '
+        'The same comparison at each site verifies that the read restores all four bits.')
     b.block(table(['Visit', 'Site', 'Inlet', 'Old q', 'New q', 'Arm', 'Next cursor'], rows,
                   [.82, .8, .85, .92, 1, .87, 1.55], rh=25, mono=range(7), highlight=[0, 1]))
-    b.p('A cursor locates a switch entrance. It differs from a data address such as 0 for x and an instruction label such as I0. Divide 48 by two. The quotient gives '
-        'site 24 and the remainder, zero, selects S. On visit 5 we come back to site 24 '
-        'through L. The value we left there on visit 2 is waiting for us.')
+    b.p('A cursor identifies a switch entrance. A data address such as 0 identifies a bit, '
+        'and an instruction label such as I0 identifies an operation. Divide cursor 48 by two. '
+        'The quotient 24 gives the site and the remainder 0 selects S. '
+        'Cursor 49 returns to site 24 through L on visit 5, where q is still 0 from visit 2.')
     address = events[-1]['next']
     site, port = divmod(address, 2)
     assert (site, port) == (114, 1)
-    b.p(f'<b>Predict visit 9.</b> The last cursor is {address} = 2 × {site} + {port}. '
-        f'The remainder 1 takes us to the Blind inlet L at site {site}. '
-        'We can predict the outlet, arm 2, without knowing the old bit. '
-        'To predict the new bit we still need the old one.')
+    b.p(f'The cursor after visit 8 is {address} = 2 × {site} + {port}. '
+        f'The remainder 1 selects the Blind inlet L at site {site} for visit 9. '
+        'This determines the outlet, arm 2, for either initial value of q. '
+        'The new value is 1 − q, so predicting it requires the former value.')
     v = run['dataVisit']
     dest, inlet = divmod(v['next'], 2)
     assert (v['visit'], dest, inlet, v['old']) == (50, 61, 1, 0)
-    b.p(f"The first Branch on a data bit comes at visit {v['visit']}. The rocker tips "
-        f"from 1 to 0, so q changes from 0 to 1. Cursor {v['next']} takes us to site "
-        f"{dest} through L. After {run['steps'][0]['visits']} visits the machine can finally "
-        f"enter I1. Executing HALT brings the total to {run['visits']}.")
+    b.p(f"The first Branch visit to a data switch occurs at visit {v['visit']}. The rocker tips "
+        f"from 1 to 0, so q changes from 0 to 1. Cursor {v['next']} selects L at site "
+        f"{dest}. The processor enters I1 after {run['steps'][0]['visits']} visits. "
+        f"Executing HALT brings the total to {run['visits']}.")
     b.sources([('Local rule', AUDIT + 'Boards.lean'), ('Trace generator', GENERATOR)])
 
 
 def jump(b):
-    b.p('Look for flip(x) on both sides of the listing. The author wrote the line. '
-        'Could the marble get there?')
+    b.p('The source contains flip(x), but the preceding jump always transfers control '
+        'to the label after it. No execution can reach the flip.')
     b.block(seq(['x = 1', 'goto', 'done', 'x = 1'], ['Start', 'Jump', 'Label', 'Halt'], 86))
     b.block(table(['Source line', 'Reached?', 'Why?'], [
         ('goto done;', 'Yes', 'First action after setting up x'),
@@ -190,83 +192,83 @@ def jump(b):
         ('done:', 'Yes', 'Names the target of the jump'),
         ('halt();', 'Yes', 'Ends this run')], [1, 1, 2.25], mono=[0], highlight=[1], rh=27))
     b.p('This version of MarbleC accepts jumps to later labels at the outermost level. '
-        'The compiler follows reachable paths. It drops the unreachable flip and gives '
-        'the destination named done the label I1. The jump itself survives.')
-    b.p('Seeing x = 1 at the end would also fit a story in which two flips cancelled. '
-        'Check the operands. Neither surviving instruction addresses x. Try starting at 0. '
-        'The route stays the same and x stays at 0.')
+        'The compiler follows the reachable paths. It omits the unreachable flip, '
+        'assigns I1 to the instruction at done and emits the jump to I1.')
+    b.p('Observing x = 1 at the end cannot distinguish zero flips from two. '
+        'The listing resolves the ambiguity. Neither instruction addresses x, '
+        'so the same route preserves x for either initial value.')
 
 
 def increment(b):
-    b.p('Watch the number shrink while the machine adds one. To make room for a four, '
-        'the marble first clears a one and a two.')
+    b.p('To increment 0011, the program clears the bits of weight 1 and 2 before setting '
+        'the bit of weight 4. The net change is −1 − 2 + 4 = 1.')
     b.block(seq(['0011', '0010', '0000', '0100'],
                 ['Start', 'Flip bit 0', 'Flip bit 1', 'Flip bit 2'], 89))
     b.block(table(['Start', 'Addresses flipped', 'Final', 'Value'], [
         ('0000', '0', '0001', 1), ('0011', '0, 1, 2', '0100', 4),
         ('0111', '0, 1, 2, 3', '1000', 8), ('1111', '0, 1, 2, 3', '0000', 0)],
         [1, 1.8, 1, 1], mono=[0, 1, 2, 3], highlight=[3]))
-    b.p('Each TGL sends the carry onward if it saw an old 1. In the run from 3, '
-        'I3 finds an old 0, flips it and stops the carry. If we reach I4, both exits '
-        'go to I1. There is no fifth place for a carry, so 15 plus one wraps to 0.')
+    b.p('An old 1 propagates the carry. Starting at 3, I3 encounters the first 0, '
+        'sets it and ends the carry. At I4 both arms lead to I1. For 1111 the carry '
+        'therefore leaves the four-bit word at 0000.')
 
 
 def decrement(b):
-    b.p('Which destination of TGL has to change to make the borrow travel through zeros? '
-        'Start at zero and follow the first destination on each line. Each old 0 turns '
-        'into a 1. The four-bit word wraps to 15.')
+    b.p('For a decrement, an old 0 propagates the borrow. The first destination of '
+        'each TGL leads to the next digit until I3. Starting from 0000, all four '
+        'digits change to 1. The result is 15.')
     b.block(seq(['0000', '0001', '0011', '0111', '1111'],
-                ['Try zero', 'After I0', 'After I1', 'After I2', 'After I3'], 74))
-    b.p('Now start at 3, as in the listing. The lowest bit is already 1. '
-        'I0 clears it and sends us straight to I4 with 2 left. '
-        'Where could we put a test to prevent the wrap we just saw?')
+                ['Start', 'After I0', 'After I1', 'After I2', 'After I3'], 74))
+    b.p('In the listing n starts at 3. Its lowest bit is 1, so I0 clears it and '
+        'branches directly to I4. The result is 2. A separate test before the first '
+        'toggle can exclude the wraparound at zero.')
 
 
 def guarded(b):
-    b.p('Ask for a ticket from an empty machine. At what point does each design '
-        'discover that the answer must be no?')
+    b.p('A request at zero must preserve the count. The direct board detects '
+        'underflow after attempting DEC. The program tests for zero first.')
     b.block(readout([
         ('Direct board', 'Try DEC. On underflow the two-bit count has become 11. Flip both digits back before leaving by Zero.'),
         ('Program', 'Inspect the four bits of n. If they are all zero, flip the flag z. Otherwise subtract one from n.')], 60))
     b.block(table(['Initial n', 'Tested addresses', 'Final n', 'Final z'], [
         (0, '0, 1, 2, 3', 0, 1), (1, '0', 0, 0), (2, '0, 1', 1, 0), (8, '0, 1, 2, 3', 7, 0)],
         [1, 1.75, 1, 1], highlight=[0, 1], mono=[0, 1, 2, 3]))
-    b.p('Each row begins with z = 0. The first two finish with n = 0. '
-        'A single 1 sends us to I6 to subtract. Four zeros lead to I4, which flips '
-        'z at address 4. Both paths eventually lead to HALT. The direct board '
-        'reports the difference by its exit.')
-    b.p('Try two empty requests without clearing z. The first flips it to 1 and the '
-        'second flips it back to 0. Neither runs the subtraction. To detect an empty '
-        'request on a reused machine, watch for a <b>change</b> in z.')
+    b.p('Every row starts at z = 0. A single 1 among the digits of n selects I6, '
+        'the start of the decrement. Four zeros select I4, which flips z at address 4. '
+        'For n = 0 and n = 1 the final count is the same. The flag distinguishes '
+        'the outcomes, as the two exits do on the direct board.')
+    b.p('On two consecutive requests at zero, z changes from 0 to 1 and back to 0. '
+        'Neither request decrements n. On a reused machine the test for Zero is a '
+        '<b>change</b> in z between entry and exit.')
 
 
 def traces(b, data):
     b.chapter('traces', 'Program traces')
-    b.p('Pick a line in the right half of a listing. Can you find it in the table below? '
-        'The bold Marbly instructions ran on the input at left. A line may occur several '
-        'times in the table. Each row gives the data after that instruction and counts '
-        'the ideal UMC switch visits it took.')
-    b.p('A switch stores q, the complement of the rocker’s pose. Both inlets flip q. '
+    b.p('Each listing gives the MarbleC source on the left and the compiled Marbly '
+        'instructions on the right. Bold type identifies the instructions executed '
+        'for this input. Each row of the trace gives the data after one instruction '
+        'and the number of ideal UMC switch visits it required.')
+    b.p('A switch stores q, the complement of the rocker’s position. Both inlets flip q. '
         'Branch (S) takes the arm numbered by the old q. Blind (L) always takes arm 2. '
-        'At the device level each switch has seven active devices. We count their '
-        'actions as contacts. In these runs C has priority and inactive helpers wait. Some helpers may still be on their way home at HALT. '
-        'Neither count measures elapsed time.')
+        'In the one-barrel model each switch has seven active devices. One action by a device '
+        'counts as one contact. These traces give priority to C and hold idle helpers. '
+        'Some helpers may still be returning at HALT. Neither count measures elapsed time.')
     b.sources([('Instruction rules', ISA), ('Room wiring', ENGINE + 'room-topology.mjs'),
                ('Trace generator', GENERATOR)])
 
     titles = {
-        'bit': 'Bit  /  A flip with a witness',
-        'loop': 'Loop  /  One last test',
-        'not': 'NOT  /  Where the answer goes',
+        'bit': 'Bit  /  Changing one address',
+        'loop': 'Loop  /  Testing the final zero',
+        'not': 'NOT  /  Initialising the output',
         'and': 'AND  /  A test that changes no data',
-        'or': 'OR  /  The question we skipped',
+        'or': 'OR  /  A test omitted',
         'nand': 'NAND  /  Same tests, different destinations',
         'if': 'IF  /  Where the paths meet',
-        'adder': 'Addition  /  From two pockets to two words',
-        'jump': 'Jump  /  Where did the flip go?',
+        'adder': 'Addition  /  Between two transfers',
+        'jump': 'Jump  /  Unreachable code',
         'inc': 'INC  /  Three flips to add one',
         'dec': 'DEC  /  How far does a borrow travel?',
-        'decjz': 'DECJZ  /  Four questions before zero',
+        'decjz': 'DECJZ  /  Four tests for zero',
     }
     assert set(data) == set(titles)
     for key, title in titles.items():
@@ -276,51 +278,51 @@ def traces(b, data):
         b.h(title)
         b.lesson(key)
         if key == 'bit':
-            b.p('Address 0 holds x. Address 1 holds a bit called frame, initially 1. '
-                'I0 flips x and goes to I1 either way. Keep an eye on frame. '
-                'Any change there would expose a write outside x.')
+            b.p('Address 0 holds x. Address 1 holds frame, initially 1. '
+                'I0 flips x and transfers control to I1 for either starting value. '
+                'Both rows should therefore show frame = 1.')
         elif key == 'loop':
-            b.p('I0 through I3 ask whether any bit of laps is 1. Each yes leads to I5, '
-                'which flips x at address 4. I6 starts the subtraction. Look for the last '
-                'trip back to I0. This time the machine must ask all four questions.')
+            b.p('Instructions I0 through I3 test successive bits of laps. Any 1 selects '
+                'I5, which flips x at address 4. I6 begins the subtraction. At the final '
+                'return to I0 all four tests are required to establish that laps = 0.')
         elif key == 'not':
-            b.p('Begin with y = 0. I0 tests a at address 0. If a is 0, I1 flips y '
-                'at address 2. Otherwise y stays put. We leave b at address 1 unused '
-                'so that all four gates can share the same arrangement of bits.')
+            b.p('Start at y = 0. I0 tests a at address 0. If a = 0, I1 flips y at '
+                'address 2. If a = 1, y remains 0. Address 1 is reserved for b, so '
+                'the four gates use the same arrangement of bits.')
             b.block(decisions(run))
             b.block(gate_table(key, run))
-            b.p('Follow the orange path for a = 0. Now enter again without clearing y. '
-                'The very same path gives the opposite answer. A second flip undoes '
-                'the first. A fresh answer requires a fresh zero or a way to overwrite y.')
+            b.p('For a = 0 the orange path flips y to 1. Re-entering with the same data '
+                'flips y back to 0. To compute NOT on each run the circuit must initialise y '
+                'to zero or overwrite it with the required result.')
         elif key == 'and':
-            b.p('The input is a = 1, b = 0. At I0 the first bit sends us to I2. '
-                'The second sends us to I1. No data bit has changed at HALT. '
-                'Try a = 0 instead. I0 leads straight to I1, even if b = 1.')
+            b.p('With a = 1 and b = 0, I0 branches to I2 and I2 branches to I1. '
+                'Both tests preserve the data. If a = 0, I0 leads directly to I1 '
+                'regardless of b, so only one test is executed.')
         elif key == 'or':
-            b.p('Keep a = 1 and b = 0. I0 sends us straight to I3 to flip y, then '
-                'to I2. Even with both inputs at 1, the machine flips y just once.')
-            b.p(f"Which run costs more? OR skips a test, yet uses {run['visits']:,} "
-                f"UMC visits against {data['and']['visits']:,} for AND. "
-                'Compare what the two programs do in the middle row.')
+            b.p('With a = 1 and b = 0, I0 branches to I3 to flip y, then I3 leads to I2. '
+                'As b is never tested on this path, setting b to 1 would give the same result.')
+            b.p(f"OR uses {run['visits']:,} visits and AND uses {data['and']['visits']:,}. "
+                'The difference is in the second instruction. The toggle costs 154 visits '
+                'and the test it replaces costs 136.')
         elif key == 'nand':
-            b.p('Take the decision tree for AND and exchange the two possible actions '
-                'at its leaves. Every path that left y alone now flips it. Every path '
-                'that flipped y now leaves it alone. Again we begin with y = 0.')
+            b.p('NAND uses the same tests as AND. Exchanging the two actions at the '
+                'leaves of the decision tree complements each output, '
+                'provided y starts at 0.')
             b.block(decisions(run))
             b.block(gate_table(key, run))
-            b.p('On the orange path a = 1 takes us to I3. Then b = 0 takes us to I1, '
-                'which flips y. The compiler needs no extra NOT instruction. '
-                'Tie the two inputs together. The first and last rows give NOT. '
-                'Apply that trick to the answer of a NAND and you recover AND.')
+            b.p('On the orange path a = 1 selects I3. Then b = 0 selects I1, which '
+                'flips y. No separate NOT is required. If both inputs are tied to a '
+                'single bit, only the first and last rows can occur. The resulting '
+                'function is NOT. Applying it to the output of another NAND gives AND.')
         elif key == 'if':
-            b.p('From I0 we can ring the left bell at I1 or the right bell at I3. '
-                'Trace the route with a = 1. Both paths end at I2, but by then the '
-                'chosen bit has flipped. A second trip with the same input flips it back.')
+            b.p('At I0, a = 0 selects I1 to flip left and a = 1 selects I3 to flip right. '
+                'The paths join at I2 after the selected bit has changed. A second run '
+                'with the same input reverses the change.')
         elif key == 'adder':
-            b.p('Bits 4 to 7 hold b. I5 begins a borrow from b and I9 starts a carry '
-                'into a. At the first return to I0, the first transfer is complete. '
-                'Follow the next transfer. Which intermediate row would give the '
-                'most surprising total if you stopped too soon?')
+            b.p('Addresses 4 to 7 hold b. The second transfer starts at a = 3, b = 2. '
+                'I5 and I6 change b from 2 through 3 to 1. I9, I10 and I11 change a '
+                'from 3 through 2 and 0 to 4. At the next entry to I0 the sum is '
+                '5 again. Within that transfer it ranged from 1 to 6.')
         elif key == 'jump':
             jump(b)
         elif key == 'inc':
@@ -333,5 +335,5 @@ def traces(b, data):
         if key == 'bit':
             first_visits(b, run)
         elif key == 'loop':
-            b.p('Start again at I0 without reloading the data. All four tests now see 0. '
-                'The machine leaves laps at 0 and x at 1.')
+            b.p('Re-entering at I0 with the final data produces four zero tests followed '
+                'by HALT. The variables retain their values, laps = 0 and x = 1.')

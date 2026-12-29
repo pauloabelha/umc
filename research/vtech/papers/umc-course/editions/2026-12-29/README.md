@@ -2,7 +2,7 @@
 
 [Open the PDF](https://umc-rust.vercel.app/book/Universal-Marble-Computer-Fixed-Wiring.pdf) · [Virtual booklet](https://umc-rust.vercel.app/) · [Editorial record](EDITORIAL.md) · [Previous PDF](https://github.com/pauloabelha/umc/blob/4abacd66342141f2e424cad7db5fbe5e43b92794/research/vtech/papers/umc-course/Universal-Marble-Computer-Fixed-Wiring.pdf)
 
-The 12 chapters begin with a running one-bit loop. By Chapter 11 the reader can tell which of two programs ran by inspecting the tape. Both programs start on the same track with the same data and halt in the same state over the same bit. Pages 45–51 show how to find the difference.
+The illustrated cover links to Chapter 1, the contents and the simulator. The first chapter derives the output `01010101…` from the successive turns of one marble and shows why its rocker retains only the parity of the lap count. By Chapter 11 the reader can tell which of two programs ran by inspecting the tape. Both programs start on the same track with the same data and halt in the same state over the same bit. Pages 45–51 show how to find the difference.
 
 ## Rebuild the PDF and lesson map
 

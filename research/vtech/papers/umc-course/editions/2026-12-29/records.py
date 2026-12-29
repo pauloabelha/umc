@@ -237,31 +237,22 @@ def wires(b):
     b.ix('Shared Bit', 'Blind', 'Contact')
     b.h('When does the low bit change?')
     b.lesson('direct-shared')
-    b.p('After underflow the word reads 11. Enter A through Blind. Give C priority. Read each row '
-        'after the contact. The last three digits give the poses of the control rocker C, '
-        'the helper rocker H and the data rocker D.')
+    b.p('The repair of 11 begins with a Blind request at A. In this run the control marble C advances whenever possible. Each row gives the state after one contact. The last column records the positions of the control rocker C, the helper rocker H and the data rocker D.')
     trace, ports = room_tables()
     b.block(trace)
-    b.p('Cover row 6. In row 5 the helper has reached D. Has the count changed? '
-        'Look at the last digit. It is still 1. Uncover row 6. Only when the helper '
-        'tips D does the count fall to 10. The helper takes the left arm to sorter S0. '
-        'At step 10 control leaves for the high bit. The helper still owes two contacts '
-        'on its way home, at X and H.')
+    b.p('At step 5 the helper has reached D, but D still reads 1. The contact at step 6 changes D to 0 and the word to 10. The helper then returns by way of S0. At step 10 the control marble leaves for the high bit. Two contacts remain in this room. X sorts the helper and H directs it back to the barrel.')
     b.sources([('Room wiring', ROOM), ('Order tests', AUDIT + 'README.md')])
 
     b.h('Two paths through the same rocker')
     b.ix('Merge', 'Sorter', 'Branch', 'Blind')
-    b.p('Find the join marked merge4. On a Branch, C reaches it from S. On a Blind '
-        'visit the helper B reaches it from H.data. Both take the same track to D. '
-        'Follow either marble to S0 or S1. What does the sorter do with each one?')
+    b.p('The join merge4 accepts C from S on a Branch request and B from H.data on a Blind request. Both marbles reach D by the same track. S0 and S1 separate them again. Each sorter sends C to the corresponding public exit and B to the barrel.')
     b.block(_paths([('C', ['S', 'merge4', 'D', 'S0 or S1', '0 or 1']),
                     ('B', ['H.data', 'merge4', 'D', 'S0 or S1', 'Barrel'])]))
     b.block(ports)
     b.p('Seven active parts appear here. Five passive joins feed D and the barrel. '
         'Count each switch or sorter visit once. Count the barrel once per release. '
         'A Branch takes two contacts. A complete Blind trip takes twelve across both marbles.')
-    b.p('Cut the return from S0. Try Blind with D at 1. The helper tips D to 0. '
-        'Where can it go now? Without that return the two marbles can never meet a second time.')
+    b.p('Removing the return from S0 leaves a specific failure. In a Blind request starting at 1, B clears D and reaches S0. The stored value is correct, but B cannot rejoin C at the barrel. C never reaches exit 2.')
     b.sources([('Wiring', ROOM), ('Cuts', AUDIT + 'README.md'),
                ('Two barrels', SOURCE + 'relay/README.md')])
 
@@ -274,11 +265,8 @@ def wires(b):
         'Read A.V.L as the Blind inlet of switch V in pair A. On S, choose the column '
         'for the new pose. On L, take the last column. Each visit flips just one switch.')
     b.block(six)
-    b.p('Try INC from 01. The last column takes us from A.V.L to A.U.S. Now both low '
-        'copies read 0. The first S column sends us to B.V.L and the last column to B.U.S. '
-        'Both high copies now read 1. We leave at Incremented with 10.')
-    b.p('Read the high pair, then the low pair. Each uses the order UV. '
-        'Notice how each pair disagrees for exactly one step.')
+    b.p('For INC from 01, A.V.L clears V and A.U.S clears U. The new 0 at A.U selects B.V.L. This visit sets V in the high pair and B.U.S sets U. The new 1 at B.U selects Incremented. The final word is 10.')
+    b.p('The diagram gives the high pair first and the low pair second, each in the order UV. The copies disagree between the first and second visits to a pair.')
     b.block(seq(['00 11', '00 10', '00 00', '01 00', '11 00'],
                 ['Start', 'A.V.L', 'A.U.S', 'B.V.L', 'B.U.S'], 77))
     b.p('DECJZ at 00 makes six visits to pairs, two switches per visit. When it finishes, '
@@ -288,21 +276,20 @@ def wires(b):
 
     b.anchor('four-wires')
     b.ix('Four switches', 'Underflow')
-    b.h('Four Shared Bits and a different promise')
+    b.h('Subtraction with four Shared Bits')
     b.lesson('direct-bidirectional')
     entries, _, four = wiring('bidirectional-two-bit')
     b.p('Remove the repair pair and allow subtraction to wrap around. Enter ' + entries + '. '
         'Here P and M name the two copies of each digit. Start them equal. '
-        'Blind flips the copy that will stay silent. Branch flips the one that chooses the next track.')
+        'The Blind exit is fixed. The new value of the copy visited through Branch determines the next track.')
     b.block(four)
     b.p('Subtract from 00. First A.P flips. Then A.M flips and takes arm 1 into B.P.L. '
         'After B.M takes arm 1 the word reads 11. The marble leaves at Underflow.')
     b.block(seq(['00', '01', '11', '00'], ['Start', 'Low pair', 'Underflow', 'Now INC'], 77))
-    b.p('Both copies agree. The machine is ready. But how many tickets does it offer? '
-        'Try two withdrawals from 00 on each machine. Watch the second customer.')
+    b.p('The copies now agree, but they represent three. A second withdrawal from an initially empty machine distinguishes this circuit from the six-switch counter.')
     b.block(table(['Board', 'First exit', 'Word', 'Second exit', 'Word'], [
         ['Four switches', 'Underflow', '11', 'Decremented', '10'],
         ['Six switches', 'Zero', '00', 'Zero', '00']],
         [1.35, 1.25, .65, 1.4, .65], rh=27, mono=[2, 4], highlight=[1]))
-    b.p('Both machines warned the first customer. Only one still knows the drawer is empty.')
+    b.p('The four-switch circuit permits the second withdrawal. The six-switch circuit restores zero before accepting it.')
     b.sources([('Four switches', PRIMITIVES + 'bidirectional-two-bit.mjs'), ('Lean proof', PROOF)])

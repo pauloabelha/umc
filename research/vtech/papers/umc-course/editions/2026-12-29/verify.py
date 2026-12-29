@@ -90,7 +90,9 @@ def destination(book, link):
 
 
 def outline(book):
-    toc = book.get_toc(simple=False)
+    front, *toc = book.get_toc(simple=False)
+    check(front[:3] == [1, 'Universal Marble Computer', 1] and destination(book, front[3]) == 1,
+          'missing cover bookmark')
     check([row[1] for row in toc[-2:]] == ['Contents', 'Index'], 'missing back matter')
     contents, index = toc[-2][2], toc[-1][2]
     check(index == contents + 1, 'index must immediately follow contents')
@@ -113,7 +115,7 @@ def outline(book):
         label = ('CHAPTER ' if tag.isdigit() else 'APPENDIX ') + tag
         check(heading and heading[0] == label and compact(heading[-1]) == name,
               f'bookmark {title!r} does not match printed heading on page {n}')
-    check(starts.get('1 The one-bit loop', (None,))[0] == 1, 'wrong opening chapter')
+    check(starts.get('1 The one-bit loop', (None,))[0] == 2, 'wrong opening chapter')
     return starts, contents, index
 
 
@@ -191,6 +193,39 @@ def inspect_book(book, shelf, dist=False):
             check_type(page, body)
             text = body.extractText()
             check_language(text)
+            if n == 1:
+                for phrase in ['Universal Marble Computer', 'PAULO ABELHA', 'FIXED WIRING EDITION',
+                               'From one bit to a universal machine']:
+                    check(phrase in compact(text), f'missing cover text {phrase!r}')
+                check(page.get_images() and 'CHAPTER 1' not in text, 'missing illustrated cover')
+                actions = []
+                for link in page.get_links():
+                    count += 1
+                    box = link['from']
+                    check(page.rect.contains(box) and not box.is_empty, 'bad cover link bounds')
+                    if link['kind'] == pdf.LINK_URI:
+                        target = link['uri']
+                        check_url(target, shelf, dist)
+                        uris.add(target)
+                    else:
+                        target = destination(book, link)
+                    actions.append((compact(body.extractTextbox(box)), target))
+                check(actions == [('Chapter 1 →', starts['1 The one-bit loop'][0]),
+                                  ('Contents', contents), ('Open the simulator ↗', f'https://{HOST}/')],
+                      f'incorrect cover links {actions}')
+                continue
+            if n == starts['1 The one-bit loop'][0]:
+                lead = page.search_for('The marble run circuit above')
+                plates = page.get_image_info()
+                check(lead and plates and max(image['bbox'][3] for image in plates) < lead[0].y0,
+                      'the circuit must appear above the opening explanation')
+                check('writes the string 01010101…' in compact(text),
+                      'missing output of the one-bit loop')
+                column = page.search_for('Digit')
+                check(len(column) == 1, 'missing output column')
+                col = column[0]
+                digits = body.extractTextbox(pdf.Rect(col.x0, col.y1, col.x1, 784))
+                check(compact(digits) == '0 1 0 1', 'incorrect opening output')
             check(body.extractTextbox(pdf.Rect(525, 797, 560, 824)).strip() == f'{n:02}', 'wrong folio')
             footer = section(n, 775).replace(' ', ' / ', 1) if n < contents else (
                 'Contents' if n == contents else 'Index')
@@ -247,7 +282,7 @@ def inspect_book(book, shelf, dist=False):
           'duplicate or out-of-order index terms')
     check(INDEX_DEFINITIONS.issubset(terms), f'missing index terms: {INDEX_DEFINITIONS.difference(terms)}')
     check_exercises(questions, answers)
-    print(f'Checked {len(book)} pages, {len(starts)+2} bookmarks, {count} links, '
+    print(f'Checked {len(book)} pages, {len(book.get_toc())} bookmarks, {count} links, '
           f'{len(terms)} index entries and {len(questions)} exercises.')
     return starts, lessons, relay, uris
 

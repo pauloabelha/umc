@@ -6,25 +6,25 @@ from foundations import MINSKY,U
 
 def parts(b):
     b.chapter('parts','Parts and geometry')
-    b.p('Imagine covering the wheel and the return tracks with a box. Draw one line across the track just after the two arms join and another where the marble re-enters the funnel. Can we forget what is inside the box?')
+    b.p('The circuit diagram represents the wheel, tracks and ramp of the one-bit loop by a single wire from the join to the funnel.')
     b.block((91,chain))
-    b.p('For one traveller at a time we may replace this stretch by an arrow if every admitted marble eventually reaches the promised inlet, unchanged, and the trip leaves no information that can affect a later turn. We have hidden the duration. An arrow is of no use to us if we want to know whether the marble will overshoot the bowl.')
+    b.p('For one marble at a time, the wire preserves the sequence of turns if the same marble always reaches the funnel in finite time and the trip leaves no state affecting a later turn. Predicting the arrival speed requires a more detailed model.')
     b.ix('Component','Wire')
-    b.p('A part we treat as indivisible is called a leaf. It supplies a local rule. A composite Component consists of smaller parts and wires connecting them. Each wire takes one outlet to one inlet. A join that accepts two routes needs a Merge. A round is one update of the connected parts in the discrete model.')
+    b.p('A <b>leaf</b> is a part described by a local rule. A composite Component consists of parts and wires. Each wire connects one outlet to one inlet. Two routes can join at a Merge. One update of the connected parts is a round.')
     b.block(table(['Local rule','What to record'],[
           ['Arrivals','For each inlet, list the marbles arriving this round.'],
           ['State','Record poses, held marbles and unfinished trips.'],
           ['Transition','Use the arrivals and state to find emissions and next state.'],
           ['Readiness','Say when another request can enter.']],[1,3.8],rh=29))
     b.ix('Readiness')
-    b.p('Every inlet can receive an ordinary B or a metal-core C in the device vocabulary. A particular use can restrict the permitted order and combinations. An empty list records no arrival. A barrel holding B can be ready for C while its outlet is empty. Readiness must therefore be specified for the request in question.')
+    b.p('Each inlet accepts a specified sequence of ordinary marbles B and metal-cored marbles C. An empty list records no arrival. Readiness depends on the request. For example, a barrel holding B is ready for C even though its outlet is empty.')
     b.ix('Track dimensions','Wheel','Mounting cubes')
     b.h('How high must the wheel lift?')
-    b.p('Use one cube as a unit. Read the three dimensions as width along the rail, depth and height. Count the free span between mounting cubes. Add a coloured 1 × 1 × 1 support under a mounting point to raise it one level. The reservations below come from assembly grids. They leave wall thickness, joints and approach speed to check.')
+    b.p('The grid measures the free span between mounting cubes along the track, across it and vertically. A 1 × 1 × 1 support raises a mounting point one level. Wall thickness, joints and approach speed require separate checks.')
     b.block(table(['Track','Reserved span','Drop in levels'],[['T-06','1 × 1 × 1','0'],['T-07','2 × 1 × 1','0'],
         ['T-08','1 × 1 × 2','1'],['T-15','3 × 1 × 3','2']],[1,1.5,1],rh=25,mono=[1]))
-    b.p('In the one-bit model the fall from the funnel lip to a rocker outlet is two levels. The T-08 on the return costs another level. A wheel that lifts two levels leaves the marble one level below the hole. The model uses a custom three-level wheel and a level join. The original short wheel gains one level. The assumed cube pitch is 60 mm. The proposed M-08 envelope is 4 × 3 × 3 cubes.')
-    b.p('The two-bit loop shown in Chapter 2 has 13 short wheels. A plan with two taller lifts balances the heights, but turns, clearances and the handoff between parts still have to fit. Some surfaces in the present counter model intersect. Rigid bodies fixed in a simulator can overlap in ways that solid pieces on the table cannot.')
+    b.p('The one-bit loop drops two levels from the funnel lip to a rocker outlet and one more at the T-08. Its custom wheel restores all three levels. The join is level. A standard short wheel lifts one level. At a cube pitch of 60 mm, the proposed M-08 occupies 4 × 3 × 3 cubes.')
+    b.p('The two-bit loop in Chapter 2 uses 13 short wheels. Two taller lifts could balance the same drop. Either design must allow for turns, clearances and transfers. Some fixed surfaces in the simulation intersect, which prevents assembly with solid parts.')
     b.h('Two transfers that need measurement')
     b.ix('M-18','Barrel M-18')
     b.p('The M-18 model uses gravity and a counterweight to turn its tray. The receiver is a descending T-08. Measure the tipping load, dwell of a lone marble and the return of the tray before relying on a second release.')
@@ -42,7 +42,7 @@ def sources(b):
         ('Neil Bickford','https://nbickford.wordpress.com/2014/03/25/images-from-marble-runs-and-turing-machines/',
          '<i>Images from “Marble Runs and Turing Machines”</i> (2014). The drawings separate the route of a marble from the parts that retain a record of its journey.'),
         ('Lenny Pitt','https://arxiv.org/abs/2110.09343',
-         '<i>Turing Tumble is Turing-Complete</i> (preprint 2021, published 2023). A different set of mechanical parts supports a simulation. Compare what counts as storage in each machine.'),
+         '<i>Turing Tumble is Turing-Complete</i> (preprint 2021, published 2023). Coupled parts share state in this construction. Chapter 7 describes how a second marble can change a shared bit.'),
         ('Ani and colleagues','https://erikdemaine.org/papers/GadgetsIO_TCS/',
          '<i>Trains, Games, and Complexity</i> (2023). Their framework makes the permitted local transitions part of the problem.'),
         ('Marvin Minsky',MINSKY,

@@ -22,6 +22,10 @@ async function visits(start) {
     rows.push([e.marble, e.oldPose, e.newPose, e.out]);
   }
   assert.deepEqual(rows.slice(2), rows.slice(0, -2));
+  // Output is an observation of the chosen arm. Right writes 0 and left writes 1.
+  const digits = rows.map(([, , , arm]) => 1 - arm);
+  assert.deepEqual(digits, rows.map(([, old]) => old));
+  assert.equal(digits.slice(0, 8).join(''), start ? '10101010' : '01010101');
   // One flip survives the removal. A return does not.
   const cut = await createLoop({mode: 'semantic', make: makeCompact, cut: true, bit: start});
   const end = cut.step(32);

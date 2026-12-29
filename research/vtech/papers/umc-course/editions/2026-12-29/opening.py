@@ -8,6 +8,30 @@ BOARDS = SOURCE+'audit/Boards.lean'
 COMPACT = SOURCE+'compact/README.md'
 
 
+def cover(c,first,contents):
+    """Keep the original title treatment and direct links in the continuous edition."""
+    c.bookmarkPage('p1')
+    c.addOutlineEntry('Universal Marble Computer','p1')
+    rect(0,0,W,H,sand)
+    logo(M+7,46)
+    t(M+28,49,'PAULO ABELHA',10.5,'Bold',pine)
+    t(W-M,49,'FIXED WIRING EDITION     /     2026',10,'Bold',pine,'right')
+    rule(M,70,W-M,70,ink)
+    for i,s in enumerate(['Universal','Marble','Computer']):
+        t(M-4,153+74*i,s,78,'Bold')
+    dot(M+width('Computer','Bold',78)+10,294,9,orange)
+    photo('direct-loop',M+106,318,A-106,348)
+    rule(M,697,W-M,697,ink)
+    t(M,744,'From one bit to a universal machine',23,'Bold')
+    t(M,802,'Chapter 1   →',11,'Bold',rust)
+    link(M,780,100,36,first)
+    t(W/2,802,'Contents',11,'Bold',pine,'mid')
+    link(W/2-44,780,88,36,contents)
+    t(W-M,802,'Open the simulator   ↗',11,'Bold',pine,'right')
+    link(W-M-149,780,149,36,ROOT)
+    c.showPage()
+
+
 def path(points, colour=teal, weight=2):
     p = L.c.beginPath()
     p.moveTo(points[0][0], H-points[0][1])
@@ -55,7 +79,7 @@ def schematic(u,v):
 
 def states(x,y):
     a,b,v = x+106,x+A-106,y+63
-    for start,end,sign,label in [(a,b,-1,'Marble leaves on the right'), (b,a,1,'Marble leaves on the left')]:
+    for start,end,sign,label in [(a,b,-1,'Right turn writes 0'), (b,a,1,'Left turn writes 1')]:
         d = -sign
         path([(start+25*d,v+13*sign),(start+66*d,v+51*sign,end-66*d,v+51*sign,end-25*d,v+13*sign)],teal,2)
         arrow(end-35*d,v+21*sign,end-24*d,v+12*sign,teal,2)
@@ -86,7 +110,7 @@ def pair(x,y):
     link(x,y,268,237,RUN+'direct-loop&layer=physics')
     link(sep+6,y,A-278,237,RUN+'direct-loop&layer=umc')
     t(x,y+249,'Model with a custom wheel and join.',10.2,'Text',gray)
-    t(sep+16,y+249,'Red follows the first turn.',10.2,'Text',gray)
+    t(sep+16,y+249,'Red marks the first lap.',10.2,'Text',gray)
 
 
 def beside(name,s,height=164,frac=.48):

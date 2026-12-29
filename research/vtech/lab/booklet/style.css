@@ -430,6 +430,10 @@ canvas {
 #loop-observation colgroup + colgroup {
   border-left: 1px solid var(--line);
 }
+#loop-observation :is(th, td):last-child {
+  color: #a33f22;
+  font-weight: 700;
+}
 #loop-observation .caption {
   margin: 8px auto;
   font-size: 13px;

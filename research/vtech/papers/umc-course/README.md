@@ -2,7 +2,7 @@
 
 **[Read the 85-page book](https://umc-rust.vercel.app/book/Universal-Marble-Computer-Fixed-Wiring.pdf)** · [Repository PDF](Universal-Marble-Computer-Fixed-Wiring.pdf) · [Virtual booklet](https://umc-rust.vercel.app/) · [Source and build](editions/2026-12-29/README.md)
 
-A marble is already going round a loop. How much can you learn about its past from the position of one rocker? Pages 1–13 follow that question through counting, increment, decrement and a machine that must give out the last ticket exactly once.
+A single marble can write the string `01010101…` by taking alternate forks. Pages 2–13 show what the rocker retains, how a second rocker counts pairs of laps, and why a counter that can subtract one needs a separate path when it reaches zero.
 
 Pages 14–26 explain how the second meeting at a barrel lets one track change a bit used by another. Compare the one-barrel circuit on pages 19–21 with the [two-barrel circuit on page 22](https://umc-rust.vercel.app/book/Universal-Marble-Computer-Fixed-Wiring.pdf#page=22). Run the [two-barrel Shared Bit](https://umc-rust.vercel.app/research/vtech/lab/booklet/index.html?lesson=direct-shared&layer=umc&returns=relay) or inspect its [Lean model](../../../shared-toggle/universality/Relay.lean). The [illustrated DECJZ story](https://umc-rust.vercel.app/research/vtech/papers/umc-course/DECJZ.html) follows the repair. Page 26 shows how two wrong paths through the [simulated board](../../lab/booklet/discharge/README.md) produced the expected exit and word.
 

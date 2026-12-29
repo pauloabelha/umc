@@ -3,9 +3,9 @@ export const content = {
   'direct-loop': [
     '01 · Feedback',
     'One-Bit Loop',
-    'How many laps has the marble made? Press Run and watch the two exits. Each time the marble arrives it tips the rocker and leaves by the end it has just lowered. The two tracks meet again before the wheel. Try Disconnect. The rocker can still tip once. Will the marble ever get a second turn?',
-    'Start at 0. Which way will the marble go on its 101st visit?',
-    'Take the visits in pairs. Each pair leaves the rocker as you found it. After fifty pairs the next visit is just like the first. With the left end down to begin with, the marble tips the right end down and leaves on the right.',
+    'The one-bit loop can write the string 01010101… with a single marble. Start at 0 and press Run. The marble takes the right fork, then the left. Each turn writes one digit. Disconnecting the return path prevents the next visit.',
+    'What does the loop write on visit 101 if A starts at 0? What changes if A starts at 1?',
+    'After fifty pairs of visits the rocker is back in its initial position. Visit 101 therefore writes the first digit again. A start at 0 gives 0 on the right. A start at 1 gives 1 on the left.',
   ],
   'direct-bit': [
     '02a · Memory',
