@@ -1,5 +1,6 @@
 import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
+import chapters from './chapters.json' with {type: 'json'};
 const browser = await chromium.launch({
   executablePath: process.env.CHROME_BIN,
   headless: true,
@@ -13,11 +14,13 @@ try {
     page.on('pageerror', (e) => errors.push(e.message));
     await page.goto(root + '/research/vtech/lab/booklet/index.html?lesson=direct-fixed-counter');
     await page.waitForFunction(() => window.__booklet);
-    assert(
-      (await page.locator('#chapter').getAttribute('href')).endsWith(
-        'Universal-Marble-Computer-Fixed-Wiring.pdf#page=47',
-      ),
-    );
+    const checkChapter = async (id) => {
+      assert.equal(
+        await page.locator('#chapter').getAttribute('href'),
+        '/book/Universal-Marble-Computer-Fixed-Wiring.pdf#page=' + chapters[id][0],
+      );
+    };
+    await checkChapter('direct-fixed-counter');
     for (let i = 0; i < 8; i++) {
       await page.locator('#input').evaluate((node, i) => {
         node.value = i;
@@ -52,10 +55,10 @@ try {
         ][n][i % 2],
       );
     }
-    await page.selectOption('#chapter-picker', 'direct-bidirectional');
-    assert((await page.locator('#chapter').getAttribute('href')).includes('88c81a97'));
-    await page.selectOption('#chapter-picker', 'not');
-    assert((await page.locator('#chapter').getAttribute('href')).endsWith('Fixed-Wiring.pdf#page=28'));
+    for (const id of ['direct-bidirectional', 'not', 'dec', 'simple-loop']) {
+      await page.selectOption('#chapter-picker', id);
+      await checkChapter(id);
+    }
     await page.goto(root + '/research/vtech/papers/umc-course/DECJZ.html');
     for (let n = 0; n < 4; n++) {
       await page.locator('.words button').nth(n).click();

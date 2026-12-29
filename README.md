@@ -4,7 +4,7 @@ Follow a marble from one rocker to a programmable computer.
 
 **[Read the booklet · PDF](research/vtech/papers/umc-course/Universal-Marble-Computer-Fixed-Wiring.pdf)**　·　**[Open the virtual booklet](https://umc-rust.vercel.app/)**　·　**[Papers](papers/README.md)**
 
-The 57-page *Fixed Wiring Edition* and the interactive lessons share a [chapter map](research/vtech/lab/booklet/chapters.json). Start with [Bit](https://umc-rust.vercel.app/research/vtech/lab/booklet/index.html?lesson=direct-bit), then compare the nine-part closed Loop with [One-Bit Loop](https://umc-rust.vercel.app/research/vtech/lab/booklet/index.html?lesson=direct-loop). Change the starting bit, follow a marble, then try a broken return.
+The [60-page *Fixed Wiring Edition*](https://umc-rust.vercel.app/book/Universal-Marble-Computer-Fixed-Wiring.pdf) and the interactive lessons share a [chapter map](research/vtech/lab/booklet/chapters.json). Start with [Bit](https://umc-rust.vercel.app/research/vtech/lab/booklet/index.html?lesson=direct-bit), then compare the nine-part closed Loop with [One-Bit Loop](https://umc-rust.vercel.app/research/vtech/lab/booklet/index.html?lesson=direct-loop). Change the starting bit, follow a marble, then try a broken return.
 
 The program chapters follow **MarbleC → Marbly → UMC → VTech semantics → VTech physics**. Direct circuits start at their UMC wiring. Each physics view identifies its tested extent and any missing parts.
 

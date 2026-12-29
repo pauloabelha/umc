@@ -83,7 +83,7 @@ In the other multi-room and compiled lessons, choose **View → Inside**. The [r
 
 The [component checks](library/test.mjs) exercise nested material transitions and repeated requests. The [powered semantic check](library/test-powered.mjs) cuts all 209 reference wires and 125 prototype wires one at a time. The [audit](audit/README.md) covers 126 inputs under three schedules and 98,304 length-12 mixed request sequences. Its cuts cover all observed board outputs and all local room routes. Unvisited general CPU edges remain outside that experiment. The [physical research log](receipts/README.md) includes earlier candidates and negative runs. The original flat receipt files at the top of this directory describe the previous reader. Current measurements live with each experiment.
 
-The printed edition remains unchanged. Three embedded links on pages 12, 14 and 57 open related older lessons. Use the chapter selector for Merge, Barrel and Shared INC / DECJZ. The four-switch example links to the earlier edition. Compiled DEC is an additional example.
+The [60-page edition](../../papers/umc-course/editions/2026-12-28/README.md) and all 26 lessons share [one page map](chapters.json). Look for the Shared Bit on pages 18–20, two-bit DECJZ on pages 21–22, and the signed release experiment on page 60. The simulator opens the first listed page for each lesson.
 
 ## Reproduce
 

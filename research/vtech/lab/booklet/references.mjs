@@ -32,25 +32,13 @@ export function references(id, run, option) {
       'https://www.vtech.co.uk/assets/data/products/%7B6A28158E-9641-49D0-BC3F-A8B8A3FB8E87%7D/manuals/571603-Magnetic-Dino-full-manual-2025-UPDATE-FINAL.pdf#page=7',
     );
   }
+  if (page) add('PDF · ' + page, '/book/Universal-Marble-Computer-Fixed-Wiring.pdf#page=' + page);
   if (id === 'simple-loop') {
-    add('PDF · related loop, p. 7', '/book/Universal-Marble-Computer-Fixed-Wiring.pdf#page=7');
     add('Source', git + lab + 'booklet/loop/simple.mjs');
     add('Wiring', git + 'src/simulator/catalog.js');
     add('Evidence', git + lab + 'booklet/loop/simple.jsonl');
     return links;
   }
-  if (page)
-    add(
-      'PDF · ' + page,
-      id === 'direct-bidirectional'
-        ? 'https://github.com/pauloabelha/umc/blob/88c81a97f7b8c075efe974e75f62ae7df6c8f24c/' +
-            course +
-            'Universal-Marble-Computer-Interactive.pdf#page=' +
-            page
-        : '/book/Universal-Marble-Computer-Fixed-Wiring.pdf#page=' + page,
-    );
-  if (id === 'dec')
-    add('PDF · related DEC, p. 10', '/book/Universal-Marble-Computer-Fixed-Wiring.pdf#page=10');
   const src = files[id]
     ? lab + 'booklet/' + files[id]
     : kind
@@ -89,7 +77,7 @@ export function references(id, run, option) {
     'direct-bit': 'm08/README.md',
     'direct-loop': 'compact/README.md',
     'direct-counter': 'loop/README.md',
-    'direct-decjz': 'connected/README.md',
+    'direct-decjz': 'discharge/README.md',
     'direct-shared': shared ? 'joint-room/README.md' : 'shared-physics/PROTOCOL.md',
   };
   add('Evidence', git + lab + 'booklet/' + (evidence[id] ?? 'README.md'));

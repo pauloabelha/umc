@@ -16,7 +16,8 @@
   ],
   "direct-decjz": [
     21,
-    22
+    22,
+    60
   ],
   "direct-shared": [
     18,
@@ -70,9 +71,7 @@
     46
   ],
   "direct-bidirectional": [
-    11,
-    12,
-    13
+    58
   ],
   "direct-fixed-counter": [
     47,
@@ -80,7 +79,9 @@
     49,
     57
   ],
-  "dec": [],
+  "dec": [
+    59
+  ],
   "direct-problem": [
     11
   ],
@@ -95,5 +96,8 @@
     15,
     16,
     17
+  ],
+  "simple-loop": [
+    7
   ]
 }

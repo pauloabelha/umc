@@ -1,23 +1,14 @@
-# Current main booklet: Universal Marble Computer — Fixed-Wiring edition
+# Universal Marble Computer · Fixed Wiring Edition
 
-**[Main PDF (57 pages)](Universal-Marble-Computer-Fixed-Wiring.pdf) · [Who flips A?](https://umc-rust.vercel.app/research/vtech/papers/umc-course/DECJZ.html) · [Six-switch register](https://umc-rust.vercel.app/research/vtech/lab/booklet/index.html?lesson=direct-fixed-counter) · [Complete laboratory](https://umc-rust.vercel.app/).**
+**[Read the 60-page book](https://umc-rust.vercel.app/book/Universal-Marble-Computer-Fixed-Wiring.pdf)** · [Repository PDF](Universal-Marble-Computer-Fixed-Wiring.pdf) · [Virtual booklet](https://umc-rust.vercel.app/) · [Source and build](editions/2026-12-28/README.md)
 
-This is the user-selected Fixed-Wiring edition, with the expanded merge on page 12 and the new illustrated barrel and M56 separator progression on pages 13 and 14A–C. The physical model and complete test evidence are at [M56 lab](../../lab/m56/README.md). Pages 10–19
-teach the lost-continuation problem before introducing the shared switch.
-Pages 44–46 and 54 develop the six-switch shared INC/DECJZ register. Both
-operations use one fixed board, with separate incremented, overflow,
-decremented, and zero exits. The older four-switch *modular* register and
-the recent four-switch guarded/unflagged-INC design have different public
-interfaces; they are not interchangeable.
+Start with a machine that has one ticket left. Pages 4–10 introduce the Bit, two different loops, the counter, INC and DEC. Pages 11–23 follow the empty request through the Merge, M-18 barrel, M-56 sorter, Shared Bit and two-bit DECJZ. The [illustrated story](https://umc-rust.vercel.app/research/vtech/papers/umc-course/DECJZ.html) is a discrete explanation of the repair.
 
-The supplied PDF and self-contained DECJZ story were originally imported byte-for-byte in [27890d6](https://github.com/pauloabelha/umc/blob/27890d6e3c4d069d3ebee76f9ec1ca83877fbac8/research/vtech/papers/umc-course/Universal-Marble-Computer-Fixed-Wiring.pdf). The prior revision replaced only page 12. The current revision adds the barrel and M56 lessons, with its source in [editions/2026-12-27-m56](editions/2026-12-27-m56/README.md). Other substantive pages remain rendered-identical; navigation is remapped. Current hashes are in [FIXED-WIRING-SHA256SUMS](FIXED-WIRING-SHA256SUMS).
-The story is a pedagogical discrete animation for pages 11–19, not a
-physical simulation or the six-switch board itself. The original editable
-layout source was not supplied; the earlier `build.py` and source ZIP still
-reproduce the previous 54-page edition, not this imported document.
-That edition and its chapter-linked PDF are retained unchanged.
+Pages 24–46 and 59 pair MarbleC with compiler output and worked runs. Pages 47–49 and 57 show the [six-switch counter](https://umc-rust.vercel.app/research/vtech/lab/booklet/index.html?lesson=direct-fixed-counter). Compare the wrapping four-switch interface on page 58. Pages 50–56 cover universality, verification, answers and further reading. The last page examines two wrong paths through the [candidate physics simulation](../../lab/booklet/discharge/README.md) that still produced the expected exit and word.
 
-The six-switch netlist is separately transcribed from page 54 in
+The [chapter map](../../lab/booklet/chapters.json) uses physical PDF page numbers. The book has one bookmark per page. The [2026-12-27 edition](editions/2026-12-27-m56/README.md) and [original import](https://github.com/pauloabelha/umc/blob/27890d6e3c4d069d3ebee76f9ec1ca83877fbac8/research/vtech/papers/umc-course/Universal-Marble-Computer-Fixed-Wiring.pdf) remain in history. The top-level build.py and ZIP belong to the previous 54-page course.
+
+The six-switch table on page 57 comes from
 [`primitives/fixed-wiring-six.mjs`](primitives/fixed-wiring-six.mjs).
 An independent replay verifies all 196,608 operations (16,384 sequences
 of twelve calls), 937,192 ideal crossings, and every public boundary.
@@ -25,11 +16,12 @@ The existing conditional native engine verifies eight requests across
 102 schedules (816 runs; 3,672 crossings, 25,188 contacts + 516 debt).
 The atlas renders that same six-switch netlist with its actual exit labels.
 The native replay cases are independent calls, not chained after terminal
-exits. No claim of Lean certification for this new six-switch fixture,
-real stock fit, or physical reliability is made. Four-switch research is
+exits. The [ideal Lean proof](../../lab/booklet/audit/Boards.lean) covers repeated requests.
+Stock fit and physical reliability remain open. Four-switch research is
 [separately indexed on VTech](https://github.com/pauloabelha/umc/blob/80987478cddaf481a304f57b4d182b9812868ffd/research/vtech/layout-proof/evidence/guarded-decjz-2026-12-26/README.md).
 
-Reproduce the new circuit check:
+Run these checks from the course directory.
+
 ```sh
 node primitives/test-fixed-wiring-six.mjs
 sha256sum -c FIXED-WIRING-SHA256SUMS

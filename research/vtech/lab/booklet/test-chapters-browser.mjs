@@ -3,6 +3,7 @@ import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
 import {library} from '../../../../vite.config.js';
 import {readFileSync} from 'node:fs';
+import chapterPages from './chapters.json' with {type: 'json'};
 
 const base = process.env.UMC_URL ?? 'http://127.0.0.1:5173';
 const browser = await chromium.launch({
@@ -20,6 +21,7 @@ try {
       .locator('#chapter-picker option')
       .evaluateAll((os) => os.map((x) => x.value));
     assert.equal(new Set(chapters).size, 26);
+    assert.deepEqual([...chapters].sort(), Object.keys(chapterPages).sort());
     if (width === 390) {
       const files = await p
         .locator('.library a[href^="/book/"]')
@@ -60,7 +62,25 @@ try {
       assert.equal(await scope.locator('[data-layer][aria-pressed=true]:visible').count(), 1, id);
       assert.equal(await scope.locator('.view-options:visible').count(), 0, id);
       assert.equal(await p.locator('#lesson-close details[open]').count(), 0, id);
-      assert.equal(await p.locator('#references #chapter').count(), 1, id);
+      const chapter = p.locator('#references #chapter');
+      const [page] = chapterPages[id];
+      assert(Number.isInteger(page) && page > 0, id);
+      assert.equal(await chapter.count(), 1, id);
+      assert.equal(await chapter.textContent(), 'PDF · ' + page, id);
+      assert.equal(
+        await chapter.getAttribute('href'),
+        '/book/Universal-Marble-Computer-Fixed-Wiring.pdf#page=' + page,
+        id,
+      );
+      if (id === 'direct-decjz') {
+        const sources = p.locator('#engineering > summary');
+        await sources.click();
+        assert.equal(
+          await p.locator('#references').getByRole('link', {name: 'Evidence'}).getAttribute('href'),
+          'https://github.com/pauloabelha/umc/blob/main/research/vtech/lab/booklet/discharge/README.md',
+        );
+        await sources.click();
+      }
       assert.equal(await p.locator('#component-panels > details > summary:visible').count(), 3, id);
       assert.equal(await scope.locator('.observations > summary:visible').count(), 1, id);
       const bounds = await stage.boundingBox();
