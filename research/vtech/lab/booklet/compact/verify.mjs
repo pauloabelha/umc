@@ -196,7 +196,11 @@ for (const [i, row] of rows.entries()) {
   }
   const nominal = row.options.width === 0.018 && row.options.wall === 0.04;
   if (process.argv.includes('--replay') || (nominal && !process.argv.includes('--quick'))) {
-    assert.deepEqual(await trial(row.options), row);
+    // The archived search predates the inlet relief. Replay its original
+    // hardware exactly, and check the installed wheel on the nominal pair.
+    const options = {...row.options, wheel: {clearance: null}};
+    assert.deepEqual(await trial(options), {...row, options});
+    if (nominal) checkTrace(await trial(row.options));
     replays++;
   }
 }

@@ -26,6 +26,7 @@ export const createPoweredRoomPhysics = (options = {}) =>
       options.feed ??
       barrelFeed({
         x: -0.004,
+        throat: options.power?.throat ?? undefined,
         y: options.power?.neckHeight ?? 0.072,
         leftExtension: options.power?.leftExtension ?? 0.04,
         cut: options.cut?.startsWith('merge3/') ? options.cut.split('/')[1].split('.')[0] : null,

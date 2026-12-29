@@ -10,6 +10,7 @@ export function cubeWheel({
   tilt = 0.18,
   friction = 0.18,
   trim = false,
+  clearance,
 } = {}) {
   if (
     ![pitch, ratio, tilt, friction].every(Number.isFinite) ||
@@ -24,6 +25,7 @@ export function cubeWheel({
   )
     throw Error('Outside the wheel design range');
   return ferry({
+    clearance,
     geometry: {
       cubePitch: pitch,
       rise: wheelRise * pitch,

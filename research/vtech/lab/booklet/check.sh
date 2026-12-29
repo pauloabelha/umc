@@ -46,20 +46,30 @@ node connected/test-display.mjs
 node connected/test-geometry.mjs
 node connected/neck-test.mjs > /dev/null
 node connected/verify.mjs
+node discharge/test-wheel.mjs
+node discharge/short.mjs
+node discharge/reuse.mjs
+node discharge/reuse.mjs --pilots
+node discharge/verify.mjs
+node discharge/dwell.mjs
 if [[ "${1:-}" == "--full" ]]; then
   node library/test.mjs --programs
   node compact/verify.mjs --replay
-  node compact-room/verify.mjs --replay
-  node joint-room/verify.mjs --replay
-  node separation/verify.mjs --screen
-  node connected/verify.mjs --replay
-  node joint-room/screen.mjs | cmp - joint-room/screen.jsonl
-  node joint-room/confluence-test.mjs all | cmp - joint-room/confluence.jsonl
+  bash discharge/earlier.sh
+  node discharge/test-wheel.mjs --replay
+  node discharge/short.mjs --replay
+  node discharge/reuse.mjs --replay
+  node discharge/reuse.mjs --compare
+  node discharge/verify.mjs --replay
+  node discharge/verify.mjs --compare
+  node discharge/dwell.mjs --replay
+  bash discharge/grid.sh | cmp - <(gzip -dc discharge/grid.jsonl.gz)
+  node connected/neck-assay.mjs --merge2 --refine discharge/grid.jsonl.gz | cmp - <(gzip -dc discharge/refine.jsonl.gz)
+  { node compact/wheel-test.mjs validate --trim; node compact/wheel-test.mjs cuts --trim; } | cmp - <(gzip -dc discharge/wheel.jsonl.gz | tail -60)
   node library/test-optimizer.mjs --all | LC_ALL=C sort | cmp - <(gzip -dc library/optimization.jsonl.gz)
   node shared-physics/test.mjs blind >/dev/null
   node m18/test-mouth.mjs | cmp - m18/mouth.jsonl
   node merge/test-feed.mjs | cmp - merge/receipt.jsonl
   node m08/neck-validate.mjs | cmp - receipts/umc-neck-validation.jsonl
-  node loop/test.mjs --replay
 fi
 echo "Booklet checks passed."

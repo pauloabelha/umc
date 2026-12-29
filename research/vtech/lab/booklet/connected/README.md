@@ -2,6 +2,8 @@
 
 [Open the experiment](https://umc-rust.vercel.app/research/vtech/lab/booklet/index.html?lesson=direct-decjz&layer=physics) · [Wiring](contract.mjs) · [Measurements](physics.jsonl.gz) · [Ideal proof](../audit/README.md)
 
+The [current wheel and collector measurements](../discharge/README.md) supersede the physics timings and stress results on this page. The original profile and its failures remain available for comparison.
+
 Choose **00**, **Prepare**, then **Run**. Try **Max**. Follow C as the low bit flips and then the high bit flips. The register briefly reads 11. Watch each helper restore its own bit. The Zero outlet fires before the second helper is home. Wait for **Ready** and repeat without preparing again.
 
 ## What survives the merge
@@ -22,7 +24,7 @@ The [builder](../library/physical-plan.mjs) takes the existing lesson component.
 
 Each wheel gains 180 mm in this [three-level design](../compact/wheel.mjs). A passive ramp and bevel spend the excess head. The two rooms each contain [eight return wheels](../joint-room/README.md), making **27 powered wheels**. This count applies to the installed sockets. Other placements could need fewer wheels.
 
-## Results
+## Results before the guide revision
 
 The [semantic session](semantic.mjs) retained the two Bs across eight requests from each starting word. All 32 calls passed. [Independent cuts](test-contract.mjs) exercised 200 reachable wires of the installed register. Six additional wires on the other helper branch were exercised in the installed room in isolation. [Raw semantic events](semantic.jsonl.gz) include identities and round numbers.
 
@@ -64,8 +66,8 @@ node test-geometry.mjs
 node neck-test.mjs
 node verify.mjs
 node trial.mjs '{"word":3,"count":5}'
-node verify.mjs --replay series
-node verify.mjs --replay
+bash ../discharge/earlier.sh connected/verify.mjs --replay series
+bash ../discharge/earlier.sh connected/verify.mjs --replay
 ```
 
 The last two commands integrate the entire trajectory again. The full campaign takes substantially longer than checking the receipts. [Each row](campaign.mjs) specifies the setup. Position and linear velocity are in SI units. Spin is in radians per second. The offset parameter is in 40 mm cells and delay is in seconds. The two [isolated neck studies](neck-assay.jsonl.gz) use measured inlet conditions in fresh worlds. Run `node neck-assay.mjs neck-assay.jsonl.gz` and repeat with `--merge2` to check the effect of retaining the sending lip. These fixtures are separate from the live simulator.

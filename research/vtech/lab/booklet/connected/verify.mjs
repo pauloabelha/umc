@@ -92,7 +92,9 @@ assert.deepEqual(stats.endurance, {worlds: 1, completed: 1, passed: 4, calls: 4}
 // A fast live solver check is part of the normal suite. The long runs
 // are archived, so a compositor or observer change can be checked too.
 const series = (word) => records.find((r) => r.stage === 'series' && r.opts.word === word).history;
-const live = await trial({word: 1});
+// This archived series used the untapered collector. The new guide and
+// taper are exercised by the discharge study.
+const live = await trial({word: 1, throat: null});
 assert.deepEqual(JSON.parse(JSON.stringify(live.history)), series(1).slice(0, 2));
 const zero = series(0)[1];
 for (const event of zero.events) {

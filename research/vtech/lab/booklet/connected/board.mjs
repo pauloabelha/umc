@@ -1,4 +1,3 @@
-import {separatorProfile} from '../joint-room/bank.mjs';
 import {compareTrace} from './comparison.mjs';
 import {initPhysics, DT} from '../../m56/physics.mjs';
 import {VTechBuilder} from '../library/physical-plan.mjs';
@@ -31,8 +30,8 @@ async function install(component, options) {
   try {
     const rooms = [];
     const settings = {
-      throat: options.throat ?? undefined,
-      barrel: {...separatorProfile, ...options.barrel},
+      throat: options.throat,
+      barrel: options.barrel,
       cut: options.cut,
       delay: options.delay,
     };

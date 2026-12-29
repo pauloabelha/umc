@@ -18,9 +18,9 @@ function flushEnd({shape,rotation,position},reach) {
 
 // Eight-pocket continuously driven rotor. Dimensions/contact geometry are estimates.
 // Visual references: archived VTech Ultimate manual p.6 and images/wheel-closeup.jpg.
-export function ferry({expectedDuration=5,geometry}={}) {
+export function ferry({expectedDuration=5,geometry,clearance=geometry?.cubePitch ? .010 : null}={}) {
   const {tilt=-.18,ringRadius=.055,rise=.06,reach=.18,intake=.075,friction=.002}=geometry??{};
-  const pocketRadius=.016,outerRadius=geometry?ringRadius+.022:.077,period=8;
+  const depth=.038,pocketRadius=.016,outerRadius=geometry?ringRadius+.022:.077,period=8;
   const baseRotation=multiply(yawRotation(-Math.PI/2),[Math.sin(tilt/2),0,0,Math.cos(tilt/2)]);
   const orient=p=>{
     const [x,y,z]=p,c=Math.cos(tilt),s=Math.sin(tilt);
@@ -43,7 +43,7 @@ export function ferry({expectedDuration=5,geometry}={}) {
     for(let i=0;i<16;i++) {
       const a=2*Math.PI*i/16;
       children.push({position:[center[0]+(pocketRadius+.002)*Math.cos(a),center[1]+(pocketRadius+.002)*Math.sin(a),0],
-        rotation:[0,0,Math.sin(a/2),Math.cos(a/2)],shape:{kind:'box',size:[.004,2*(pocketRadius+.002)*Math.tan(Math.PI/16)+.0005,.038]}});
+        rotation:[0,0,Math.sin(a/2),Math.cos(a/2)],shape:{kind:'box',size:[.004,2*(pocketRadius+.002)*Math.tan(Math.PI/16)+.0005,depth]}});
     }
   }
   // Close the gap between adjacent pockets on larger discs. Each
@@ -53,11 +53,11 @@ export function ferry({expectedDuration=5,geometry}={}) {
   const rim=geometry?outerRadius-.002:.075;
   for(let i=0;i<8;i++) {
     const a=i*Math.PI/4+Math.PI/8;
-    children.push({position:[spoke/2*Math.cos(a),spoke/2*Math.sin(a),0],rotation:[0,0,Math.sin(a/2),Math.cos(a/2)],shape:{kind:'box',size:[spoke,span,.038]}});
+    children.push({position:[spoke/2*Math.cos(a),spoke/2*Math.sin(a),0],rotation:[0,0,Math.sin(a/2),Math.cos(a/2)],shape:{kind:'box',size:[spoke,span,depth]}});
   }
   for(let i=0;i<48;i++) {
     const a=2*Math.PI*i/48;
-    children.push({position:[rim*Math.cos(a),rim*Math.sin(a),0],rotation:[0,0,Math.sin(a/2),Math.cos(a/2)],shape:{kind:'box',size:[.004,2*rim*Math.tan(Math.PI/48)+.0003,.038]}});
+    children.push({position:[rim*Math.cos(a),rim*Math.sin(a),0],rotation:[0,0,Math.sin(a/2),Math.cos(a/2)],shape:{kind:'box',size:[.004,2*rim*Math.tan(Math.PI/48)+.0003,depth]}});
   }
   const fixed=[];
   const box=(id,position,size,rotation=[0,0,0,1],color='#086bc1')=>fixed.push({id,position:world(position),rotation:multiply(baseRotation,rotation),motion:'fixed',shape:{kind:'box',size},friction:id.startsWith('in-')?friction:.25,restitution:0,color});
@@ -69,13 +69,30 @@ export function ferry({expectedDuration=5,geometry}={}) {
     box('retainer',[0,(high+low)/2,-.024],[2*outerRadius,high-low,.008],[0,0,0,1],'#f6bf26');
     const length=intake-.021, z=(intake+.021)/2;
     box('in-floor',[0,-ringRadius-pocketRadius-.004,z],[.076,.008,length]);
-    for(const side of [-1,1])box('in-wall'+side,[side*.023,-ringRadius-pocketRadius+.018,z],
-      [.004,.044,Math.hypot(length,.018)],yawRotation(side*Math.atan2(.018,length)));
   } else {
     box('retainer',[0,-.028,-.024],[.16,.092,.008],[0,0,0,1],'#f6bf26');
-    // Lower feed chute approaches through the front face.
     box('in-floor',[0,-.075,.0375],[.076,.008,.075]);
-    for(const side of [-1,1])box(`in-wall${side}`,[side*.026,-.053,.045],[.004,.044,Math.hypot(.06,.02)],yawRotation(side*Math.atan2(.02,.06)));
+  }
+
+  // The pockets travel toward -X at the intake. End that guide early
+  // to give a partly seated ball room to move with the rim.
+  // Clearance is the axial gap to the nearest corner, including yaw.
+  // null reconstructs the unrelieved guide for archived experiments.
+  const tip=geometry ? .021 : .015, taper=geometry ? .018 : .020;
+  const run=intake-tip, angle=Math.atan2(taper,run);
+  const halfWall=.002, trim=clearance===null ? 0 : depth/2+clearance+halfWall*Math.sin(angle)-tip;
+  if(clearance!==null && (!Number.isFinite(clearance) || clearance<.003 || clearance>=.0216 || trim>=run))
+    throw Error('Invalid wheel inlet clearance');
+  for(const side of [-1,1]) {
+    const center=[side*(geometry ? .023 : .026),geometry ? -ringRadius-pocketRadius+.018 : -.053,(intake+tip)/2];
+    const size=[2*halfWall,.044,Math.hypot(run,taper)];
+    box('in-wall'+side,center,size,yawRotation(side*angle));
+    if(side===-1 && trim) {
+      // Shift by half the cut along the guide to leave the mating end fixed.
+      const wall=fixed.at(-1), delta=orient([-.5*trim*Math.tan(angle),0,.5*trim]);
+      wall.position=wall.position.map((v,i)=>v+delta[i]);
+      wall.shape.size[2]-=trim/Math.cos(angle);
+    }
   }
   // Broad rear catch tray, tapering to one standard-width outlet.
   const start=geometry?-.028:-.024;
@@ -87,7 +104,8 @@ export function ferry({expectedDuration=5,geometry}={}) {
     const wall=fixed.at(-1);
     if(geometry?.trim)wall.shape=flushEnd(wall,reach);
   }
-  const dimensions={length:out[0],drop:-out[1],width:.06,wallHeight:.06};
+  const dimensions={length:out[0],drop:-out[1],width:.06,wallHeight:.06,
+    inletClearance:clearance ?? tip-depth/2-halfWall*Math.sin(angle)};
   if(geometry?.cubePitch!==undefined) {
     const cubePitch=geometry.cubePitch;
     if(!Number.isFinite(cubePitch)||cubePitch<=0||rise!==3*cubePitch||reach!==5*cubePitch)
@@ -104,7 +122,7 @@ export function ferry({expectedDuration=5,geometry}={}) {
       const position=world([0,0,0]);
       const rotor={id:`${id}/rotor`,motion:'kinematic',position,rotation:baseRotation,shape:{kind:'compound',children},
         drive:{kind:'rotation',position,rotation:baseRotation,angularSpeed:-2*Math.PI/period},
-        friction,restitution:0,color:'#076cc0',visual:{kind:'pocket-wheel',radius:outerRadius,pocketRadius,ringRadius,depth:.038}};
+        friction,restitution:0,color:'#076cc0',visual:{kind:'pocket-wheel',radius:outerRadius,pocketRadius,ringRadius,depth}};
       // The enlarged rotor leaves the housing beneath the feed chute.
       const d=intake-.021,h=.35*d;
       const motor=geometry

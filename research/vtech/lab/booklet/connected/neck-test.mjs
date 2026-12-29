@@ -105,7 +105,7 @@ function check(world, {id, station: {b, m3}, offset}, throat) {
   };
 }
 for (const throat of [
-  ...[15, 16, 17, 18, 19, 20].map((n) => n / 1000),
+  ...[15, 16, 17, 18, 19, 19.5, 20, 20.5, 21].map((n) => n / 1000),
   ...[13, 14, 15, 16].map((n) => ({bore: n / 1000})),
 ]) {
   const rig = await buildBoard(0, {

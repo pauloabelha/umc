@@ -7,7 +7,7 @@ import {stack as compact} from '../compact-room/index.mjs';
 import {metres} from '../shared-physics/sorter.mjs';
 import {mountBanks} from '../shared-physics/power.mjs';
 import {createRoomPhysics} from '../shared-physics/room.mjs';
-import {barrelFeed} from '../m18/feed.mjs';
+import {barrelFeed, returnThroat} from '../m18/feed.mjs';
 import {installStack} from '../returns/stack.mjs';
 import {confluence} from './confluence.mjs';
 import * as layouts from './contract.mjs';
@@ -181,6 +181,18 @@ function selectedPlan(parts) {
   return best;
 }
 export const separatorProfile = Object.freeze({rim: 0.4, balance: 2.6});
-export function createSharedRoom(bit) {
-  return createJointRoom({...center, bit, barrel: separatorProfile, optimize: true});
+// One physical profile for a loose room and every installed copy. The
+// lower collector at (−10, +66) mm narrows across the tray only.
+// A null throat replays the earlier collector without a taper.
+export function createSharedRoom(bit, {world, cut, delay, barrel, throat = returnThroat} = {}) {
+  return createJointRoom({
+    ...center,
+    bit,
+    world,
+    cut,
+    delay,
+    optimize: true,
+    barrel: {...separatorProfile, ...barrel},
+    throat: throat ?? undefined,
+  });
 }

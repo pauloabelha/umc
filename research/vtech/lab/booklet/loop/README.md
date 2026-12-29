@@ -8,7 +8,7 @@
 
 ## Reference One-Bit Loop and counter
 
-The [one-wheel candidate](../compact/README.md) now runs in One-Bit Loop. The following six-wheel assembly remains available as a reproducible reference. The counter is unchanged.
+The [one-wheel candidate](../compact/README.md) now runs in One-Bit Loop. The following six-wheel assembly remains available as a reproducible reference. The counter keeps the original short wheel. See the [short-wheel and counter tests](../discharge/README.md) for the rejected inlet revision.
 
 Start One-Bit Loop at 1. The first marble tips A to the left. It passes three driven wheels and follows a ramp back to the funnel. At the neck, read 0. The next visit tips the same arm right. Cut the return and the arm still moves once, but no lap finishes. There is only one B (normal) marble. No C (control) marble is needed.
 

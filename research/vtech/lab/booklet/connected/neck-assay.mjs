@@ -16,6 +16,7 @@ import {installStack} from '../returns/stack.mjs';
 import {swappedTopology} from '../joint-room/contract.mjs';
 import {separatorProfile, center} from '../joint-room/bank.mjs';
 
+const refine = process.argv.includes('--refine');
 const keepMerge = process.argv.includes('--merge2');
 const scope = keepMerge
   ? 'isolated merge2 outlet → merge3 → barrel → X'
@@ -28,8 +29,9 @@ function samples(files) {
     const lines = String(file.endsWith('.gz') ? gunzipSync(data) : data).trim();
     if (!lines) throw Error('Empty trial ' + file);
     for (const line of lines.split('\n')) {
-      const {history, opts, incomplete = [], sample} = JSON.parse(line);
+      const {history, opts, incomplete = [], sample, cause} = JSON.parse(line);
       if (sample) {
+        if (refine && !cause) continue;
         unique.set(JSON.stringify(sample), sample);
         continue;
       }
@@ -48,10 +50,10 @@ function samples(files) {
   return [...unique.values()];
 }
 
-function assay(sample, throat) {
+function assay(sample, throat, profile) {
   const world = createWorld();
   try {
-    const barrel = buildBarrel(world, separatorProfile);
+    const barrel = buildBarrel(world, profile);
     const feed = barrelFeed({x: -0.01, y: 0.066, leftExtension: 0.04, throat})(world, barrel);
     // A sphere may still touch the sending lip after its centre crosses
     // the outlet plane. Use precisely the mounted merge2 in the second arm.
@@ -136,15 +138,33 @@ function assay(sample, throat) {
   }
 }
 await initPhysics();
-const inlets = samples(process.argv.slice(2).filter((s) => s !== '--merge2'));
-for (const throat of [undefined, 0.016, ...[0.013, 0.014, 0.015, 0.016].map((bore) => ({bore}))]) {
+const taper = refine || process.argv.includes('--taper');
+if (taper && !keepMerge) throw Error('The taper study includes the sending lip');
+const args = process.argv.slice(2);
+const setting = args.find((s) => s.startsWith('--balance='));
+const balance = setting ? Number(setting.slice(10)) : separatorProfile.balance;
+if (![2.5, 2.6, 2.7].includes(balance)) throw Error('Outside the balance study');
+const fixture = {...separatorProfile, balance};
+const inlets = samples(
+  args.filter((s) => s !== '--merge2' && s !== '--taper' && s !== '--refine' && s !== setting),
+);
+const profiles = taper
+  ? (refine ? [18.75, 19.25, 20.25, 20.75] : [18.5, 19, 19.5, 20, 20.5, 21]).map((mm) => mm / 1000)
+  : [undefined, 0.016, ...[0.013, 0.014, 0.015, 0.016].map((bore) => ({bore}))];
+for (const throat of profiles) {
   const profile =
-    throat === undefined ? 'original' : throat.bore ? 'bore' + throat.bore * 1000 : 'transverse16';
+    throat === undefined
+      ? 'original'
+      : throat.bore
+        ? 'bore' + throat.bore * 1000
+        : 'transverse' + throat * 1000;
   let pass = 0;
   for (const sample of inlets) {
-    const result = assay(sample, throat);
+    const result = assay(sample, throat, fixture);
     if (!result.cause) pass++;
-    console.log(JSON.stringify({scope, profile, throat, separatorProfile, dt: DT, sample, ...result}));
+    console.log(
+      JSON.stringify({scope, profile, throat, separatorProfile: fixture, dt: DT, sample, ...result}),
+    );
   }
   console.error(profile, pass + '/' + inlets.length);
 }

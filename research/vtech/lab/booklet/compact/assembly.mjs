@@ -163,7 +163,7 @@ export function makeCompact({
     Object.entries({pitch, span: 4, bend: 2, run: 1}).some(
       ([k, v]) => k in options && options[k] !== v,
     ) ||
-    Object.keys(wheel).some((k) => k !== 'trim')
+    Object.keys(wheel).some((k) => k !== 'trim' && k !== 'clearance')
   )
     throw Error('Invalid compact parameters');
   const A = bitModule(bit).instantiate('A');

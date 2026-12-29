@@ -9,6 +9,9 @@ if (link.to !== 'B.in') throw Error('The shared room no longer feeds B from merg
 const board = instance('merge', 'merge3'),
   barrel = instance('barrel', 'B');
 
+// Transverse vertex radius at the final lip on the three-level return banks.
+export const returnThroat = 0.019;
+
 export function barrelFeed({
   x = -0.012,
   y = 0.072,
