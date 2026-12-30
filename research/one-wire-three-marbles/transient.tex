@@ -1,0 +1,55 @@
+\pg{Appendix\quad Transient processors}{A. A bound on spatial differences}
+\hd{Extension}
+On a fully periodic strip, global halting is decidable for arbitrary finite-state abelian processors if the directed graph of positive mean coefficients on the \emph{infinite strip} is strongly connected. Transient outputs are allowed. Each contact still consumes one letter.
+
+Group layers so jumps have length at most one. For each input letter $a$, repeatedly process $a$ alone from the specified initial state. After $n_a$ steps the state cycles with period $p_a$. For any input multiset with at least $n_a$ copies of $a$, process those copies first. Inserting $p_a$ more copies before the other letters restores the state at that point and adds one cycle's fixed output. Abelianity makes this increment independent of the remaining input and its order.
+
+Divide each increment by $p_a$ to get its mean column. Removing complete cycles leaves only bounded remainders in every input coordinate, so (1) still holds for $u=s+F(u)$ with $(Pu)_i=\sum_d P_d u_{i-d}$. The subcritical maximum bound and supercritical path bound apply unchanged.
+
+Suppose $A=\sum_d P_d$ has spectral radius one. Take $Ah=h>0$ integral with each $h_a$ divisible by $p_a$. Write $r=u/h$ componentwise, $Q_d=\operatorname{diag}(h)^{-1}P_d\operatorname{diag}(h)$, $Q$ for the strip operator, and $B=\sum Q_d$. Then $Q$ is stochastic and $r=Qr+O(1)$. All products by $h$ below are coordinatewise.
+
+Choose $H\ge1$ with $Hh_a\ge n_a$ in every lane. For integer shifts $t$ of either sign, changing the counts by $ht$ changes the output by $P(ht)=hQt$ wherever the old and new local inputs stay above threshold.
+
+\hd{A steep step forces a steep neighbourhood}
+Reflect the strip if necessary so $L=\max_{i,a}|D_{i,a}|$ is attained positively by $D_i=r_{i+1}-r_i$. Since $D=QD+O(1)$, every fixed neighbourhood of this step has
+\[
+ D_{j,b}\ge L-O(1).
+\]
+Indeed if $Q_{xy}>0$ then $L-D_y\le (L-D_x+C')/Q_{xy}$ for an effective residual bound $C'$, because every deficit is nonnegative. Strong connectivity supplies finite paths. Here and below all constants are effective and independent of $u$.
+
+Let $\pi B=\pi$ be the stationary probability. At the steep step the stationary average cancels the within-layer terms, giving
+\[
+ O(1)=\pi(r_i-(Qr)_i)=\pi(Q_1 D_{i-1}-Q_{-1}D_i).
+\]
+Hence either $L$ is bounded or $\pi(Q_1-Q_{-1})\vec{1}=0$. In the latter case solve
+$(I-B)g=(Q_{-1}-Q_1)\vec{1}$ over the rationals. The affine function $q_{i,a}=i+g_a$ satisfies $Qq=q$.
+
+\hd{Why this suffices}
+Once $L$ is bounded we also control within-layer differences, since $(I-B)r_i=O(1)$ and the kernel consists of constants. One counter stores a reference count, with bounded offsets for the other lanes after common scaling. The local equations have finite residue tests above threshold and exact tests below. The finite-support scan of Section 4 therefore applies. The argument below supplies the missing bound when the drift vanishes.
+
+\pg{Appendix\quad Transient processors}{B. Flattening a steep step}
+Assume zero drift. Put the steep step between layers $0$ and $1$. For sufficiently large $L$, layers $-2$ through $1$ are above $H$, by the difference estimate and nonnegativity.
+
+\hd{Extract a periodic upper bound}
+Extend this high interval left to obtain $[l,1]$ with a low coordinate at $l-1$. Such a layer exists by finite support. Both $r_l$ and $r_{l+1}$ are effectively bounded. Indeed $r=Qr+O(1)$ propagates an upper bound from the low coordinate along fixed positive paths. Choose an integer $b$ greater than those bounds, clearing the denominators of $g$. Set
+\[
+ z_a=h_a\left(k+\min_{l\le j\le1}(r_{j,a}-bq_{j,a})\right).
+\]
+Take the least integer $k$ making every $z_a/h_a\ge H$. Each minimum is interior. The first step is smaller than $b$ and the last exceeds $b$. At a minimizing site for lane $a$, shift the three layers by $h(k-bq)$. All resulting counts dominate the constant profile $z$, with equality at the site. Harmonicity makes the output shift equal the input shift there. Thus
+\[
+ F(z)_{j,a}\le F(u)_{j,a}+h_a(k-bq_{j,a})\le u_{j,a}+h_a(k-bq_{j,a})=z_a.
+\]
+The same minimizing site need not work for two different lanes. Periodicity of $F$ lets us use the verified row of each lane at every translate, yielding $z\ge F(z)$. Moreover $z/h$ is bounded since its minimum is below $H+1$ and $z/h\ge B(z/h)-O(1)$ propagates this bound.
+
+\hd{Pay for the finite supply}
+We need an integer function $t$ with $t-Qt\ge s/h$ and bounded oscillation on layers $0,1$. Start with $w=\min(q,c)$ for a rational $c$ strictly between the values on a positive edge. Such an edge exists by connectivity. Both branches are harmonic, so $w\ge Qw$, strictly at the row using this edge. Translate this defect to the layer of each supplied site. For each translate use
+\[
+ (I-Q)\sum_{j=0}^m Q^j w=\sum_{j=0}^m Q^j(w-Qw).
+\]
+A fixed path length $m$ suffices to reach the required lane. Sum these functions and scale to clear denominators and cover the supply. Each summand is a clipped affine function averaged over bounded paths. Its values on $i\ge0$ are bounded below by its maximum at layer zero minus a uniform constant, independently of translation.
+
+Add an integer constant so $v_i=z+ht_i$ for $i\ge0$ dominates $u$ at layer zero, $t\ge0$ on $i\ge0$, and $v_1/h\le\max_a r_{0,a}+O(1)$. For example, normalize the maximum of $t$ at layer zero to $\ceil{\max_a r_{0,a}}$ plus an integer exceeding the uniform oscillation and lower-bound constants. Use $v=u$ to the left. For $i\ge1$ the shift rule gives
+\[
+ s_i+F(v)_i=s_i+F(z)_i+h(Qt)_i\le z+h t_i=v_i.
+\]
+Take $\min(u,v)$ there and keep $u$ elsewhere. Monotonicity and boundary domination make this a budget. Least action forces $u_1\le v_1$, contradicting $D_{0,a}\ge L-O(1)$ in a lane maximizing $r_{0,a}$ for large $L$.

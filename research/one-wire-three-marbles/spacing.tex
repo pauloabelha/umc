@@ -1,0 +1,83 @@
+\pg{Appendix\quad Periodic feedback}{D. An exact test for every spacing}
+\hd{Why the last window matters}
+Consider an alphabet with a continuation tile and a final marker. A continuation needs one of these two tiles to its east. A marker needs a blank. All southern neighbours must be blank. Use base four, with digits 2 and 3 for continuation and marker, and digits 0 and 1 for blank. Require a continuation at the root. The number
+\[
+       552=2\cdot4+2\cdot4^2+2\cdot4^4
+\]
+has continuations at positions $1,2,4$. The first terminal comes at 2. Both inspected triples pass, yet there is no marker. The window at level 1 sees zero at 3 followed by a nonzero at 4 and rejects. In contrast $56=2\cdot 4+3\cdot 4^2$ passes and really does encode a complete row.
+
+\hd{The padded family}
+In the unmarked checker of Sections 5--6 give every live tile a digit at least four and reserve 1, 2 and 3 for exterior blanks. Choose a power-of-two base $b\ge8$ large enough. Pad the forbidden list with impossible clauses until $m=5\cdot2^r$ for some $r\ge0$, and set
+\[
+      M=2m,\qquad K=32\cdot2^r,\qquad D\ge\max(M+4,8b)
+\]
+with $D$ a power of two. In particular $3M+1<K\le4M-1$. Supply one marble at zero and connect each exit in $p\Z$ to its own inlet. Write $H(p)$ for finite total work and $R(n)$ for the isolated open response at zero.
+
+\statement{Spacing lemma.}{For every integer $p\ge1$,
+\[
+                       H(p)\quad\Longleftrightarrow\quad
+                  \exists\,1\le n<4b^p\quad R(n)=n-1 .
+\]}
+
+\hd{A small witness cannot excite another wire}
+Take such an $n$ and evaluate the single inlet. At every positive multiple $i$ of $p$ the slow lane receives at most three and the faster two receive zero. The return $Y_i\le3M$ cannot fire the local exit, since even with phase one it is below $K$. On the left,
+\[
+             Y_{-p}\le 3Mn/D^p<12M(b/D)^p\le 3M/2.
+\]
+Farther left the returns never increase. Thus the isolated counts give a finite budget for the periodic wiring. Least action bounds the actual run, which need not attain the chosen witness.
+
+\hd{Can other wired inlets help?}
+Suppose instead that the periodic system halts. Write $n_i$ for its total local inlet contacts, $s_i$ for the ordinary outward lane sum before adding the separate inlet route, and $Y_i$ for the return count. The ordinary routes forward their own quotients. The inlet route forwards a separate sum $f_i=\sum_{r'=1}^3\lfloor n_i/b^{r'}\rfloor$. The ordinary forward sum is therefore $s_{i+1}-f_i$. Their joint contribution, before adding the incoming return, equals
+\[
+         M(Ds_i-s_{i+1}+f_i)+2v_i-T_i+M(3Dn_i-f_i).
+\]
+Thus $f_i$ cancels even for simultaneous nonzero inlet counts. Put $E_i=Y_i-M(s_i+3n_i)$. The exact backward equation is
+\[
+              E_i=\left\lfloor\frac{3Mn_{i+1}+E_{i+1}+2v_i-T_i}{D}\right\rfloor .
+\]
+From finite support, induction to the left gives $E_i\ge-1$, since the numerator is at least $-2$.
+
+\pg{Appendix\quad Periodic feedback}{E. Reading time and space from one integer}
+At a rewired site $i\ne0$ there is no external supply. Its local exit equation becomes
+\[
+                 n_i=n_i+\left\lfloor
+                     \frac{Ms_i+E_i+q(n_i)}{K}\right\rfloor .
+\]
+If $n_0\ge4b^p$, the slow lane has at least four at $p$, by repeated division and monotonicity. The displayed floor there is at least one since $4M-1\ge K$. This is impossible, including at equality $n_0=4b^p$. Finally removing every feedback except zero can only decrease demands. Its least inlet count $n\le n_0$ satisfies $R(n)=n-1$, completing the proof.
+
+\hd{The first working spacing}
+For a deterministic machine halting after $t$ transitions, let $w$ be the least legal width of its half-line computation rectangle, including the starting cell and every visited cell. Both coordinates start at zero. Blank squares in the rectangle are live. The last row is row $t$, since a missing instruction forbids a successor and a defined instruction forbids a final row. The lower right square of the smallest rectangle has index
+\[
+                                  k=2^{w-1}3^t .
+\]
+Any accepting prefix contains a live digit at some index at least $k$, so every witness has $n\ge4b^k$. Conversely a minimal rectangle, padded only through $k$, gives a witness $n<b^{k+1}$. Thus $p\le k$ forces $n\ge4b^p$ for every witness, while $p\ge k+1$ admits the padded one. The spacing lemma therefore gives
+\[
+           p_{\min}=1+2^{w-1}3^t,\qquad
+           w=1+\nu_2(p_{\min}-1),\qquad t=\nu_3(p_{\min}-1).
+\]
+Every $p\ge p_{\min}$ works. For $w=1,t=0$ the first spacing is two. Here $\nu_\ell$ counts factors of $\ell$. Nonhalting gives no successful spacing. The formula applies to these parameter choices and this machine encoding, with no claim about other periodic circuits. It gives an independent finite test for each $p$ in this family.
+
+\hd{The correct topology}
+For fixed input, let $E\subseteq\Z$ list redirected outlets and let $H(E)$ mean halting. This is an antitone Boolean function. A halting run is a finite certificate and persists on a product neighbourhood. If finite $E$ diverges, every wiring containing $E$ diverges. Fixing those finitely many bits to one gives an open cylinder. Thus $H$ is continuous at every finite wiring, including $\{0\}$.
+
+More generally discontinuities are exactly divergent wirings with no finite divergent subset. Necessity follows from the preceding observations. For sufficiency every cylinder through such a wiring contains a halting finite restriction. For example, let each inlet send one copy per arrival to the next outlet and two copies per pair to its own outlet. With one input and every outlet redirected, one marble travels forever. Every finite restriction drains it. In contrast the isolated checker wire has a cylinder of agreement specified by finitely many bits, with no uniformly computable bound on the required radius across checker descriptions.
+
+\pg{Appendix\quad Symbolic dynamics}{F. The space of safe feedback patterns}
+Identify each set $E$ of redirected outlets with its binary indicator on $\Z$. Call the pattern safe when, for \emph{each} $a\in E$, a single launch at $a$ empties the network. Each launch supplies one marble at that position in a separate experiment, resetting all phases and queues each time. This choice makes safety translation invariant.
+
+\statement{Corollary.}{For the family of Appendices D--E, if the simulated machine never halts, the only safe pattern is the all-zero pattern. If it halts with $k=2^{w-1}3^t$, safety means that every two distinct ones have distance at least $k+1$. In either case the safe set is a shift of finite type. Its entropy is uniformly approximable from the machine description. Deciding whether its entropy is positive is $\Sone$-complete.}
+
+\hd{From one neighbour to every pattern}
+When the machine diverges, every nonempty pattern includes an isolated-wire subwiring that fails on a launch at its wire. Inclusion preserves divergence. In the halting case suppose $a<a+p$ both belong to $E$ with $1\le p\le k$. Launch at $a$ and translate it to zero. The lower bound on $s_p$ and the upper bound from the exit equation in Appendix E use only the wires at zero and $p$. Thus a halt would give an isolated witness $n<4b^p\le4b^k$, impossible.
+
+If all distances exceed $k$, use the minimal rectangle witness at any launch position. Every other outlet in $E$ receives too little to return a marble, by the two bounds in Appendix D applied at its actual distance. The finite supporting counts are unchanged. This proves the description of the safe patterns. Forbid $1$ in the divergent case, or $1\,0^j\,1$ for $0\le j<k$ in the halting case.
+
+\hd{Why the launch quantifier matters}
+For an immediately halted machine give the single live tile code four, so $k=1$ and $n=4b$ is a witness. With wires $\{-1,0\}$, a launch at zero halts since $Y_{-1}\le12Mb/D\le3M/2$. Translate the wires to $\{0,1\}$ and keep the launch at zero. The pair obstruction now forces divergence. A fixed-origin test need not define a shift.
+
+\hd{Computing entropy}
+Let $a_N$ count admissible words of length $N$. In the halting case every such word extends by zeros, and $a_N=N+1$ for $0\le N\le k$. A final one forces $k$ preceding zeros. Thus $a_N=a_{N-1}+a_{N-k-1}$ for $N\ge k+1$. Take the unique $\lambda>1$ satisfying
+\[
+                                \lambda^{k+1}=\lambda^k+1 .
+\]
+Strict increase of $\lambda^k(\lambda-1)$ on $[1,\infty)$ gives uniqueness there. The recurrence preserves the initial lower and upper bounds on $a_N/\lambda^N$, since each new ratio is a convex combination of earlier ones. Thus the entropy is $\log\lambda$. A length-$(k+1)$ block has at most one marked site, giving the upper bound $\log(k+2)/(k+1)$. Simulate the machine for $T$ steps. If it has halted, use the computed $k$ and approximate the root. Otherwise the entropy is zero or $k\ge3^T$, so the displayed upper bound with $k=3^T$ goes to zero effectively. Yet positivity holds precisely on halting machines. This hardness concerns the machine description. An explicit forbidden list would let us test for a one along a path between cycles in the finite graph of overlapping allowed blocks of maximal forbidden length, deciding halting here. Hence no uniform list extraction exists. \hfill$\square$

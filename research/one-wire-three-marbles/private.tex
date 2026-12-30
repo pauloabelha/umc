@@ -1,0 +1,16 @@
+\pg{Appendix\quad Witness architecture}{G. When a single shared fork cannot work}
+\statement{Conditional impossibility.}{Consider a uniform monitor with one alternating binary fork $U$ shared between the active pair and a fixed-colour witness. Assume the witness starts at $U$. Its two outgoing routes until return or exit form a private network of cyclic forks, relays and colour sorters, with no holding. No other memory or occupancy test couples the two networks. Count a shared fork only at contact.}
+
+Require the same witness module to work on the following two programs. In the first there is a fair recurring implementation in which the witness visits $U$ infinitely often. In the second no valid computation recurs, but with the witness parked at $U$ the active pair can run fairly forever through ordinary instructions. This includes the proposed way of monitoring an endless ordinary loop. The second program must reject every fair infinite run. These requirements are inconsistent with one shared fork.
+
+\hd{One arm must be safe for the witness}
+In the first run some arm $a$ is taken infinitely often by the witness. Starting just after that arm, no static path for its colour can reach a drain before returning to $U$. Otherwise each successive site on that finite path receives infinitely many visits. The witness is the only visitor to its private forks, so every arm of every such recurrent fork is used infinitely often. The drain would be reached. This structural conclusion also holds in the second program, irrespective of the private phases.
+
+\hd{A violating fair schedule on the second program}
+Follow the parked-witness run. If the active pair makes finitely many contacts at $U$, start servicing the witness after the last one. It cannot alter the rest of the pair's path. If the pair makes infinitely many, wait until $U$ would next emit on $a$. Both phases occur because the fork alternates.
+
+Pause the pair. Let the witness take $a$. It cannot exit on that excursion. If it moves forever privately, interleave its path with fair service to the pair from their current configuration. The witness alone guarantees divergence. Otherwise it returns to $U$. Give it the second contact immediately. This restores the only shared bit. If it exits, resume the original infinite pair run. If it moves forever privately, use the previous argument. If it returns again, park it at $U$.
+
+Resume the original active path for at least one contact, then wait for the next suitable phase and repeat. Every finite insertion leaves the active replay intact. Infinitely many insertions serve all survivors fairly. Each case contradicts universal emptying.
+
+With no shared memory the second program already admits fair independent service. The two-fork construction meets these interface conditions with two shared forks. No minimality claim follows for monitors that change the active protocol, use other shared state, or permit a successful recurring simulation after permanent witness retirement.

@@ -1,0 +1,15 @@
+\pg{Appendix\quad The solo decision}{H. Deciding a serial execution}
+For one marble resolve all sorters for its colour. Group periods and fold two periodic ends side by side when needed. Include all finitely specified changes and initial positions in the base. The remaining ray consists of identical layers and wires span at most one boundary. Following [M], simulate until exit or one of two finite obstructions. Each contact consumes one marble. An isolated tail treats a crossing out of it as an exit.
+
+\hd{No path to a drain}
+Mark an arbitrary subset of lanes in each layer. Require every possible successor of a marked site to be marked, with no marked exit. A site can be marked exactly when it has no static path to an exit, since all its descendants can then be marked. This test is effective. For consecutive masks $(A,B)$ allow an edge to $(B,C)$ when the marked lanes of $B$ satisfy the rule with neighbours $A,C$. Check the base separately. To test a site at depth $d$, advance $d$ steps from a base-compatible pair, require the site's bit in the first mask, and test reachability of a cycle from there. Arrival at such a site precludes absorption.
+
+\hd{Two ordered crossings}
+At a finite time record for every cut $k$ the vector $a_k$ of all outward arrivals so far in layer $k+1$, by landing lane. If $k<l$ and $0\ne a_k\le a_l$, absorption is impossible. To prove this, preload all external arrivals of a finite history at the mouth of a tail and erase contacts outside. Internal moves stay legal and final queues are unchanged. From a larger preload a complete history bounds each contact count of any legal history from a smaller preload, by the first-excess comparison of Section 1.
+
+Suppose the solo history eventually empties. Restrict that complete history to the outer tail after $k$. Its preload dominates $a_k$, so replay of the current outer prefix with just $a_k$ can be continued to a finite complete history $W$. Restrict $W$ to the tail after $l$, preloading again to obtain $Z$. Its input dominates $a_l$. Since the tails are initially identical, comparison gives $|W|\le |Z|$. But an outward crossing counted by $a_l$ came from a contact erased by this restriction. Hence $|Z|<|W|$.
+
+\hd{Why the test ends}
+In an infinite solo run a recurrent site propagates recurrence along every static route, so it can have no path to a drain. Otherwise every site is visited finitely often. Every cut then has a final nonzero arrival vector because the run leaves every finite prefix. Dickson's lemma gives two ordered vectors. Both have stabilized by a finite time when the comparison detects them.
+
+With finitely many marbles and promised agreement, run the solo test in a fixed serial order. After each exit incorporate the finitely changed phases into the base. If a solo run is infinite, the replay argument of Section 8 also accommodates several parked marbles. In each round advance the replay beyond the last visit to each successive parked location before servicing it. A site without an exit path instead permits round-robin service immediately. Thus either serial outcome has a fair realization, which suffices under the promise.

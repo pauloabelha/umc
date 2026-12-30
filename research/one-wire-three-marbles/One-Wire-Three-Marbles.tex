@@ -1,0 +1,319 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,lmodern,hyperref}
+\setlength\textwidth{157mm}\setlength\textheight{237mm}
+\setlength\oddsidemargin{1.1mm}\setlength\evensidemargin{1.1mm}
+\setlength\topmargin{-9mm}\setlength\headheight{15pt}\setlength\headsep{19pt}
+\setlength\footskip{26pt}
+\setlength\parindent{0pt}\setlength\parskip{5.4pt plus 1pt minus .6pt}
+\linespread{1.085}
+\definecolor{ink}{HTML}{153148}\definecolor{sea}{HTML}{006E70}
+\definecolor{thin}{HTML}{B5CBCE}\definecolor{paper}{HTML}{EDF6F5}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={One Wire, Three Marbles},pdfauthor={Research note}}
+\newcommand{\N}{\mathbb N}\newcommand{\Z}{\mathbb Z}\newcommand{\F}{\mathcal F}
+\newcommand{\Sone}{\Sigma^0_1}\newcommand{\Pone}{\Pi^1_1}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\hd}[1]{\par\vspace{3pt}{\color{sea}\sffamily\bfseries\large #1}\par\nobreak}
+\newcommand{\pg}[2]{\clearpage\def\running{#1}\phantomsection\pdfbookmark[1]{#2}{note\thepage}{\color{ink}\sffamily\bfseries\LARGE #2\par}\vspace{3pt}}
+\newcommand{\statement}[2]{\par\smallskip\begingroup\setlength\fboxsep{9pt}\colorbox{paper}{\parbox{\dimexpr\linewidth-18pt\relax}{\color{ink}\textbf{#1}\enspace #2}}\endgroup\par\smallskip}
+\newcommand{\running}{Overview}
+\makeatletter
+\def\ps@note{\def\@oddhead{\vbox{\hbox to\textwidth{\small\color{sea}\sffamily\bfseries ONE WIRE, THREE MARBLES\hfil\normalfont\small\sffamily\color{ink}\running}\vskip 5pt\color{thin}\hrule}}\let\@evenhead\@oddhead
+\def\@oddfoot{\hbox to\textwidth{\small\sffamily\color{sea}Research note\quad /\quad 29 December 2026\hfil\color{ink}\bfseries\thepage}}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{note}\raggedbottom\emergencystretch=1.5em
+\begin{document}
+\pdfbookmark[1]{Two boundaries}{overview}
+{\sffamily\bfseries\color{ink}\fontsize{28}{32}\selectfont One Wire, Three Marbles\par}
+{\sffamily\large\color{sea}Translation symmetry and fair termination on infinite strips\par}
+\vspace{6pt}
+Take an infinite row of identical circuits. Each circuit has an inlet and an outlet. Join the outlet to the inlet in every hundredth copy. Now do it in every millionth copy. For each specified spacing we can decide whether the machine empties. What happens if we keep just the wire at the origin?
+
+For a family built below, this last question is equivalent to Turing-machine halting. Every finite run sees only finitely many wires. A machine with the single wire empties exactly when the periodic versions empty for all sufficiently large spacings. There is no algorithm to tell us how far is sufficiently far.
+
+\statement{Theorem A.}{Global halting from finite input is decidable on a fully periodic, finite-width, two-sided strip of finite recurrent abelian processors. Finitely many edited rows are allowed if their remainders remain periodic from zero and all mean coefficients, including displacements, stay unchanged.}
+\statement{Theorem B.}{An acyclic, fully periodic strip of alternating forks and binary copiers can finish on every finite input and return either $n$ or $n-1$ at the observed port, with universal identity undecidable. Redirecting one outlet to its own inlet makes global halting $\Sone$-complete. Even the resulting wiring can be fixed if the finite input varies.}
+
+A second experiment removes copying, gives marbles two colours and allows arbitrary delays. Forks alternate independently of colour. Stateless sorters can see colour. No part can hold a marble. Fairness requires every surviving marble to keep moving.
+
+\statement{Theorem C.}{With no promise on schedules, the problem of deciding whether every fair maximal execution empties has the following classification on eventually periodic strips. Two colours suffice throughout the hard cases.}
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Stock & Complexity & Reason\\\midrule
+One & Decidable & Single-material strip algorithm (Appendix H)\\
+Two & $\Sone$-complete & A pair can enforce a computation\\
+Three or more & $\Pone$-complete & A third marble can enforce recurrence\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $\Sone$ means computably enumerable. The third row is complete at the first universal level of the analytical hierarchy, beyond all finite alternations of number quantifiers. Completeness uses computable many-one reductions. For two or more marbles the table concerns the worst case over permitted colour assignments.
+
+\textbf{A common invariant.} Sections 11--12 express both experiments as the same least fixed point on sets of configurations. The closure ordinal rises from $\omega$ to $\omega_1^{\mathrm{CK}}$ with the third marble. Sections 13--15 examine which changes of fairness and geometry preserve these conclusions.
+
+\hd{Scope}
+Lean 4.24.0 checks the projected witness monitor, including a counterexample to simultaneous reset. Theorems A--D, the projection from physical contacts and the appendices are paper proofs. Our strips permit crossings. Neither Cairns's periodic grid question [C] nor the general transient strip case is settled here.
+
+\pg{I\quad Counting}{1. What information survives a change of order?}
+A layer has finitely many coordinates, one per site and input letter. A step consumes one pending letter and emits a finite multiset of letters, some possibly to drains. For an abelian processor, a finite multiset of inputs determines its output counts and final state independently of their order. Write $u_{i,a}$ for the number of letters processed in lane $a$ at layer $i\in\Z$. Discard letters sent to drains. Let $s$ be the finite initial stock and $F(u)$ the cumulative internal production. The balance equation is
+\[
+                u=G(u),\qquad G(u)=s+F(u).
+\]
+A processor can always append more letters, so $F$ is coordinatewise nondecreasing. Each row depends on a finite neighbourhood of radius $R$. We absorb the spatial period into the layer. All tables, displacements and exceptions are given explicitly.
+
+\hd{The exact hypothesis on local laws}
+For each ordinary row the local production function has the form
+\[
+ f(x)=\sum_j a_j x_j+r(x),\quad a_j\in\mathbb Q_{\ge0},\qquad r(x+p_j e_j)=r(x)
+\]
+for positive integer periods $p_j$, with $f(0)=0$. The values of $f$ are nonnegative integers. A finite set of altered rows may have different periodic terms and periods with the same coefficients, indexed by actual source and destination coordinates. Apply [HLW, Theorem 2.5] on accessible states and sum the output rows. A missing input or output gives the trivial zero response. For a cyclic unary gate it just counts full turns and a remainder. For a recurrent processor a full period of one letter returns to the starting state. Commuting that block to the front gives a fixed output increment independent of the other inputs.
+
+This hypothesis has a useful consequence. If $a_j=0$, then $f(x+p_j e_j)=f(x)$. Monotonicity forces equality at every intermediate step. Thus the positive coefficients describe all dependencies. A gate that emits only on its first contact violates precisely this inference.
+
+\hd{Least action and finite support}
+Call $v$ a budget when $G(v)\le v$. No legal firing count can exceed a budget. At the first attempted excess in coordinate $z$, previous counts $w$ satisfy $w\le v$ and $w_z=v_z$. Availability requires $w_z<G_z(w)\le G_z(v)\le v_z$, a contradiction. Unlike the finite comparison in [BL, I, Lemmas 4.3--4.4], this first-excess argument also covers budgets of infinite support.
+
+A finite complete run produces a finite-support fixed point. A finite-support budget bounds the length of every run by $\sum_z v_z$. Since a pending letter can always be processed, every maximal run then finishes. Equivalently, iterate $G$ from zero, processing all pending letters in successive rounds. The iterates increase, and under a finite budget they stabilize at the least fixed point $u$. We call it the odometer. The decision problem asks whether it has finite total mass.
+
+\hd{Separating the components}
+On the finite set of lane types draw $b\to a$ for each positive coefficient from $(i,b)$ to $(i+d,a)$ and label it by $d$. Process strongly connected components in dependency order. Once earlier components halt, their least counts can be computed by iteration. Substituting those counts affects finitely many rows. Subtract each such row's new value at zero and add it to the effective supply. Include the affected destination rows among the exceptions. This preserves the remaining coefficients and periodicity. A global budget bounds each successive least solution by monotonicity. Conversely the resulting solutions fit together exactly. It suffices to solve one component.
+
+\pg{I\quad Counting}{2. Direction and growth}
+A path in the finite diagram lifts to a path on the strip. Its displacement is the sum of its edge labels. The signs of the displacements of simple directed cycles give an effective first split.
+
+\hd{Traffic in one direction}
+Suppose every cycle has nonnegative displacement. Shortest-path distances $p_a$ from a fixed lane are finite. Replacing coordinate $i$ at lane $a$ by $i-p_a$ changes an edge label to $d+p_b-p_a\ge0$ for $b\to a$. Reverse the strip first if all displacements are nonpositive. The case with no moving cycles is included.
+
+Start before all input and altered layers. Solve the within-layer equations with the current arrivals. A finite budget there is an existential Presburger condition because a periodic remainder can be selected by finitely many congruences. If a budget exists, iteration gives the least solution. If none exists the whole strip fails. Keep the last $R'$ solved layers, where $R'$ bounds the new jumps and is at least one. Earlier layers are no longer needed.
+
+Beyond the last exception and input, this finite vector of natural numbers has a deterministic monotone update wherever the local solution exists. A zero vector certifies completion. A failed layer certifies divergence. If a nonzero vector recurs with every coordinate at least as large as before, then the intervening block repeats with no smaller counts or a later layer fails. Neither outcome permits eventual silence. Dickson's lemma guarantees such a comparison on any infinite sequence. The test terminates.
+
+\hd{Traffic in both directions}
+Fix a base lane. Closed walks there have displacements of both signs, since we can travel to a cycle, repeat it and return. An additive submonoid of $\Z$ containing both signs is a subgroup. Indeed, for any nonzero member $a$ choose a member $b$ of opposite sign. From $|b|a+|a|b=0$ we obtain $-a$ using nonnegative coefficients. The subgroup is $d\Z$, with $d$ the gcd of the simple cycle displacements. Inserting a cycle in a round trip proves one divisibility, and decomposing walks proves the other.
+
+Choose a path of displacement $r_a$ from the base to each lane $a$. The class of $(i,a)$ is $i-r_a\bmod d$. Every edge preserves it. Two sites in the same class communicate by routing through the base and adjusting the displacement by a closed walk. Treat each class separately, taking $(r_a+c+di,a)$ as its new coordinate $(i,a)$ for fixed residue $c$. This gives a strongly connected lift of finite range.
+
+\hd{The production matrix}
+Write $(Pu)_i=\sum_{d=-R}^R P_d u_{i-d}$ for the linear part and $A=\sum_d P_d$. Here $P_d$ sends counts a displacement $d$ and $A$ is irreducible. In every finite solution
+\[
+                   |u-Pu|\le C\mathbf 1. \tag{1}
+\]
+An effective $C$ comes from the remainder tables, exceptional rows and input. We can compare the Perron root $\rho(A)$ with one by real algebraic arithmetic. If $\rho<1$, counts are bounded by taking $m_a=\max_i u_{i,a}$. Then $m\le Am+C\mathbf1$ and $m\le (I-A)^{-1}C\mathbf1$, since the inverse is nonnegative.
+
+\hd{Why a maximum is legitimate}
+These bounds are conditional on a finite odometer existing. We never run a simulation until its maximum appears. We compute a bound from the description and search for a solution within that bound. In particular an infinite run that visits each individual site only finitely often still has to be rejected.
+
+\pg{I\quad Counting}{3. Two commuting translations}
+\hd{Growth faster than the number of reachable sites}
+If $\rho>1$, choose $t$ with $(A^t)_{aa}>2Rt+1$ for a given lane $a$. Such a $t$ occurs along multiples of the period of the irreducible matrix, by Perron--Frobenius. It can be found by rational search. This entry sums the coefficients of $P^t$ over at most $2Rt+1$ displacements. One coefficient $\lambda$ is greater than one. Iterating (1) gives $u\ge P^t u-C_t\mathbf1$ for an explicit $C_t$ obtained by summing the row bounds of $I,P,\ldots,P^{t-1}$ times $C$. Apply the chosen displacement to a site attaining $m_a$. Then
+\[
+                           m_a\ge\lambda m_a-C_t.
+\]
+Repeat for every lane. Both noncritical cases now have computable absolute bounds. To decide finite support, guess a finite word of bounded layer vectors between zero tails and check the equations in a sliding window. The word contains a marked middle block spanning all inputs and exceptions at their prescribed separations. The two ordinary margins have arbitrary finite lengths. Padding by at least $2R+1$ zeros at either end checks every affected row. This is finite automaton emptiness.
+
+\hd{The critical case}
+Suppose $\rho=1$. Take a strictly positive integer vector $h$ with $Ah=h$, scaling so every coordinate is divisible by its periods in all ordinary and altered rows. Extend $h$ constantly in space. Let $F_0$ denote the ordinary production law everywhere, with no supplied input. Horizontal translation $T$ and vertical addition $H$ satisfy
+\[
+ (Tx)_i=x_{i+1},\qquad Hx=x+h,\qquad
+ F_0T=TF_0,\quad F_0H=HF_0.                                      \tag{2}
+\]
+The equality involving $T$ expresses spatial periodicity. The equality involving $H$ follows because the remainders are unchanged and $Ph=h$. In particular $F_0(kh)=kh$.
+
+\statement{Comparison lemma.}{Let $u$ be the least solution of $G(u)=u$. If $G(v)\le v$ outside a set $E$ and $u\le v$ on $E$, then $u\le v$ everywhere.}
+Indeed, $w=\min(u,v)$ has $G(w)\le u$ everywhere and $G(w)\le v$ off $E$. On $E$ we have $w=u$. Thus $w$ is a budget, and least action gives $u\le w$.
+
+On the coordinatewise ordered set, viewed as a category, a commutative square $G\Phi=\Phi F$ carries any $F$-fixed point to a $G$-fixed point. Even a natural transformation $G\Phi\Rightarrow\Phi F$ suffices to carry budgets to budgets, since its components are just inequalities. The lemma repairs the comparison at finitely many coordinates by taking a meet. The main issue is to bound the repair without knowing the run.
+
+\hd{Finding a high point}
+Assume a finite run exists. Let $S$ consist of the effective supply support and all exceptional destination rows in this reindexed class. The empty case is immediate. Put $c=\ceil{\max_{z\in S}u_z/h_z}$. The comparison lemma with $v=ch$ and $E=S$ gives $u\le ch$ everywhere. Hence the deficits $b_z=c-u_z/h_z$ are nonnegative, and some site of $S$ has deficit less than one.
+
+\pg{I\quad Counting}{4. A single unbounded coordinate}
+Normalize the linear operator by $W_{zy}=P_{zy}h_y/h_z$, so that every row sums to one. Equation (1) gives
+\[
+           \sum_y W_{zy}b_y\le b_z+C/h_z,
+ \qquad b_y\le \frac{b_z+C/h_z}{W_{zy}}\quad(W_{zy}>0).              \tag{3}
+\]
+A small deficit at a site gives a bound at each predecessor. For each possible high site in $S$, find paths to it from all sites in $S$ and their unit translates in both directions. Strong connectivity guarantees these finitely many paths. Applying (3) backwards, starting with one and taking the maximum over all choices, gives a computable integer $K$ bounding the deficits on those sites.
+
+Take $v=Tu+Kh$. At a row $z$ for which neither $z$ nor $z+1$ is exceptional or supplied, (2) gives $G_z(v)=v_z$. On the remaining rows, $z+1$ lies in $S$ or $S+1$. Its deficit is at most $K$, so $v_z\ge ch_z\ge u_z$. The comparison lemma gives $u\le Tu+Kh$. Repeating with the opposite shift yields
+\[
+                 |u_{i+1,a}-u_{i,a}|\le K h_a \quad\text{for every }i,a.       \tag{4}
+\]
+Compute $h,C,S,K$ afresh in each critical class after predecessor substitution. The height $c$ cancels. The bound holds everywhere in that class, including edited rows. Appendix C shows why $K$ cannot be fixed independently of the edits. There is no common Perron vector requirement across components.
+
+\hd{Removing the common height}
+By (1) and (4), $|(I-A)u_i|$ is bounded componentwise by $C\mathbf1+K\sum_d |d|P_d h$. The kernel of $I-A$ is exactly the span of $h$. Fix a lane $a$ and put
+\[
+ k_i=\floor{u_{i,a}/h_a},\qquad r_i=u_i-k_i h.
+\]
+The vector $r_i$ is bounded effectively. Its $a$-coordinate lies in $[0,h_a)$ and $(I-A)r_i$ is bounded. Stacking that coordinate functional under $I-A$ gives a full-column-rank rational matrix. Any rational left inverse gives the bound. Also $k_i\ge0$ and $|k_{i+1}-k_i|\le K$.
+
+\hd{An effective emptiness test}
+Read the same padded words as in Section 3. A pushdown automaton with one stack symbol above a bottom marker stores $k_i$ and guesses bounded increments and bounded signed residues $r_i$. Check that each encoded vector is nonnegative and canonical. In each window all heights differ from the current one by a bounded amount, so their relative heights fit in finite control. Keep the input and exceptions as a fixed middle word with ordinary padding on both sides.
+
+Let $|r_{i,j}|\le M_j$. With the rightmost height above
+$N=2RK+\max_j\ceil{M_j/h_j}$, lowering all window heights together to put the rightmost at $N$ preserves nonnegativity. Each unit lowers both sides of the central equation by $h$, also at edited rows. Use this reduction only to test the window. Keep the exact stack height, testing up to $N$ by bounded pops and restorations. Start and finish at zero. Pushdown emptiness is effective by saturating triples of entry state, popped symbol and return state, composing through all pushed symbols. Every passing word gives a finite budget, and (4) guarantees a passing word whenever the network halts. This proves Theorem A.
+\input{checker}
+\input{guard}
+
+\pg{IV\quad A common operator}{11. What can a finite run certify?}
+Start with a configuration $c$ and draw an edge $c\mathrel{\mathcal R}d$ for every nonempty finite execution that ends at $d$ and moves each marble present at the start at least once. A marble exiting counts as having moved. We allow further steps after this requirement has been met. With copying, mark the initial pending messages and require each to be consumed, with new messages considered in subsequent rounds. Each finite configuration has only finitely many obligations. There is no holding in this section.
+
+An infinite fair execution factors into such rounds because there are finitely many marbles to serve at the start of each round. Conversely an infinite sequence of rounds concatenates to a fair execution. Define the monotone operator on sets of configurations
+\[
+       \mathcal B(X)=\{c:\ \text{every }d\text{ with }c\mathrel{\mathcal R}d
+                                     \text{ belongs to }X\}.
+\]
+Empty configurations enter immediately. Iterating from the empty set, taking unions at limit ordinals, gives the least fixed point $\mu\mathcal B$. A configuration belongs to it exactly when its tree of rounds is well founded. Indeed a descending sequence of entry stages along an infinite execution is impossible. In the other direction, outside the fixed point one can always choose another successor outside it. This gives the same termination predicate for the abelian and coloured experiments.
+
+\hd{Why the count description is stronger}
+For a legal prefix $c\to d$ of an abelian network, let $p$ count the processed letters. The current queues at $d$ are $s_c+F_c(p)-p$. Abelianity gives $F_d(x)=F_c(p+x)-F_c(p)$. Thus for the map $\Phi_p(x)=p+x$ we get the exact identity
+\[
+                   G_c\Phi_p=\Phi_p G_d.                                   \tag{5}
+\]
+Legal prefixes compose and their maps compose by addition. A budget at $d$ therefore yields a budget at $c$. Conversely every budget at $c$ dominates $p$ by least action, and subtracting $p$ yields a budget at $d$. Whenever $c$ halts, least budgets consequently satisfy
+\[
+                     u_c=p+u_d .
+\]
+The total number of contacts left, $\sum_z (u_c)_z$, decreases by exactly the length of any chosen prefix. This gives a natural-number ranking of every accepting configuration. If no finite budget exists, process all pending letters in successive rounds to obtain fair divergence.
+
+\hd{Where the two descriptions part company}
+In the two-colour switch, two histories with the same total visits to each data fork can assign the visits to different colours. Subsequent sorters distinguish them. The simple count representation loses information. Nevertheless, with two marbles the argument in Section 8 still gives a finite tree whenever all fair runs empty. The next section quantifies exactly what the third marble changes.
+
+\hd{A comparison that works without counts}
+Let $f$ send nodes of a source tree to configurations, taking each tree edge to a legal round. Writing $f^*$ for inverse image on subsets, we have
+\[
+               f^*\mathcal B_{\rm track}\ \subseteq\
+                              \mathcal B_{\rm tree} f^* .
+\]
+If every track successor passes a test, every represented child passes it. Inverse image preserves unions, so transfinite induction transports each stage of the track's termination proof back to the tree. Thus a simulation of this kind cannot lower the tree's rank. This second comparison is the mechanism behind the lower bound that follows.
+
+\pg{IV\quad A common operator}{12. From finite heights to computable ordinals}
+Write $W_0=\varnothing$, $W_{\alpha+1}=\mathcal B(W_\alpha)$, and $W_\lambda=\bigcup_{\alpha<\lambda}W_\alpha$ at limits. Consider the disjoint union of configurations over all effective strip descriptions in a stated class. The closure ordinal is the first stage at which the sequence stabilizes. We use the round convention in Section 11 throughout.
+
+\statement{Theorem D.}{The closure ordinal is $\omega$ for the abelian copier systems and for no-holding tracks with at most two marbles. For no-holding tracks with three marbles and two colours it is exactly $\omega_1^{\mathrm{CK}}$, the first noncomputable ordinal.}
+
+The round relation can branch infinitely. For two marbles Section 8 rules out any infinite \emph{contact} history at an accepting state. By K\"onig's lemma that finitely branching tree has finite height $L$. Every round consumes at least one contact, so entry occurs by $W_{L+1}$ even with arbitrary overshoot. For abelian systems use the finite total budget of Section 11. Arbitrarily long finite paths of relays give arbitrarily large finite ranks. With three marbles a node in the tree of rounds can be encoded by a finite list of finite schedules. Replay decides membership even if the endpoint relation is only enumerable. Entry stage is tree rank plus one. A well-founded recursive tree has rank below $\omega_1^{\mathrm{CK}}$ [J, Theorem 4.2]. Equivalently, order its nodes by the Kleene--Brouwer order, putting proper extensions first and ordering siblings by natural-number code. Well-foundedness makes this a computable well-order bounding the rank.
+
+\hd{Simulating each descending step by a round}
+Take any computable well-order of type $\alpha$ and the tree of finite strictly decreasing sequences in it, including the empty sequence. The root has rank $\alpha$. A machine stores its current sequence. To propose the next element, it makes binary choices to count out a natural number in unary and then commits. It halts on an invalid extension. For a valid extension it saves the new sequence, runs one distinguished checkpoint and returns to the choice instruction. All verification routines are total.
+
+Implement this program with the guarded pair and the witness from Sections 8--10. Finitely many counters suffice, since two stacks can store a tape as base-$b$ integers with nonzero digit codes. Push uses multiplication by $b$ and addition. Pop uses division with remainder. Repeated increments and conditional decrements with scratch counters implement both operations, returning the scratch counters to zero. The number of counters affects only the width of the strip.
+
+A fair infinite run would pass infinitely many checkpoints, yielding an infinite descent. Thus the initial state is accepting. At the start of each guess take the canonical schedule with the witness back at $U$. Every valid child can be reached by one round, since both active marbles move and the witness takes a lap. Induction on the descending-sequence tree shows that the rank of the simulation is at least the rank of that tree. Extra schedules can only increase the rank. Since $\alpha$ was arbitrary, the accepting ranks are cofinal in $\omega_1^{\mathrm{CK}}$.
+
+\hd{The first infinite example}
+Allow an arbitrary first choice $n$, then require a strictly decreasing sequence of natural numbers. Every fair run ends. For each $n$ a schedule can nevertheless complete at least $n$ further rounds. No finite height certifies this single instance. Here two watched forks suffice to enforce recurrence. The witness rules out the infinite execution that spends forever making the first choice.
+
+\pg{IV\quad A common operator}{13. Which delays count as fair?}
+Fairness in Theorem C refers to marbles. Two nearby conventions give different answers on the same hardware. They separate the contribution of the forks from the contribution of the scheduler.
+
+\hd{A finite bound that may depend on the run}
+Call an infinite run boundedly fair if there is a finite $B$ such that no marble remains on the track through $B$ consecutive contacts without moving. The bound can differ between executions.
+
+\statement{Corollary.}{With three marbles, universal emptying for boundedly fair schedules is $\Pi^0_2$-complete.}
+For a fixed $B$, finite prefixes obeying this bound form a computable finitely branching tree. It has no infinite branch exactly when some level is empty. Universal emptying therefore has the form $\forall B\,\exists L$ with a decidable test at level $L$.
+
+For hardness, start with a program whose totality on natural inputs is to be decided. Guess $n$ by repeated binary choices and increments, using only ordinary monitored steps. A run guessing forever cannot be fair by Section 10. Upon commitment, leave the watched forks permanently and simulate the deterministic program on $n$. The witness in isolation exits in at most three fork visits. If some input diverges, take that finite guess, retire the witness, then run the pair in order through each guard forever. Between successive guards the local paths have bounded length. Use equal-length copies of each long return rail so alternating turns suffice until the next local guard. Hence a finite delay bound exists for that run, including its finite prefix. If the program is total, no committed guess can diverge. This reduces program totality, a $\Pi^0_2$-complete problem. Indeed totality is $\forall n\,\exists t$ with a finite simulation predicate. Conversely, given a computable predicate $P$, run the search for a witness to $P(n,t)$ on each input $n$.
+
+\hd{Fairness only at sites}
+Suppose instead that a site which stays occupied must eventually serve \emph{some} marble. For every finite stock an infinite execution then implies a site-fair infinite execution. Keep the infinite replay of marbles moving infinitely often, after all others have taken their last steps. In rounds advance the replay at least once. For each extra marble on a site visited infinitely often by the replay, leave it there. That site already receives service. Otherwise advance past the last replay visit to its site, then move it once. This cannot disturb any later replay contact. A continuously occupied site receiving no further service would hold a marble that the construction eventually moves, a contradiction.
+
+Finite branching now gives the same $\Sone$ upper bound as for two marbles. The guarded pair supplies hardness for every fixed stock of at least two. A stalled witness at a watched fork can be hidden by repeated visits from red under this convention.
+
+\hd{The original promise}
+On every instance produced by the hardness reductions of Theorem C, a finite success is available by reversing the first guard. Consequently recognizing agreement of all fair schedules is itself $\Pone$-complete for three marbles. Its complement asks for a finite success and a fair infinite schedule. On inputs promised agreement the serial decision procedure remains valid (Appendix H).
+
+\pg{V\quad Geometry}{14. A single wire as a limit of periodic circuits}
+Let $E\subseteq\Z$ specify the layers where the exit of the open checker is redirected to its own inlet. Keep the supplied input fixed. Write $G_E$ for the corresponding count operator. There is an order on these systems that does real work.
+\[
+                 E\subseteq E'\quad\Longrightarrow\quad
+                 G_E(x)\le G_{E'}(x)\quad\text{for all }x.
+\]
+The extra feedback takes messages formerly sent to drains. A budget for $E'$ is therefore a budget for $E$. This is the inequality form of the commuting square in Section 3 with the identity map between count spaces.
+
+\statement{Periodic approximation.}{Let $H(p)$ assert global halting for $E=p\Z$ with $p\ge1$, and $H_*$ for $E=\{0\}$. Then
+\[
+           H_*\quad\Longleftrightarrow\quad \exists p\ H(p)
+           \quad\Longleftrightarrow\quad \exists p_0\ \forall p\ge p_0\ H(p).
+\]
+Every individual $H(p)$ is uniformly decidable. The existence question is $\Sone$-complete.}
+
+A periodic success implies a single-wire success by inclusion. Conversely, if the single-wire machine halts, its finite run uses a bounded set of layers. For any spacing larger than the largest absolute index used, every contacted outlet is wired exactly as before. The identical run empties that periodic machine. Theorems A and B give the two complexity claims.
+
+\hd{What the topology contributes}
+Two wirings are close in the product topology on $\{0,1\}^{\Z}$ when they agree on a large interval around the origin. A finite halting history is an open certificate. Along $E_j=j!\Z$ the wirings even decrease by inclusion to $\{0\}$. Their halting indicators can change from zero to one at most once. A computable upper bound on the index of that change, conditional on a change occurring, would decide the single-wire problem by a finite search. No such bound exists. The same applies to the first successful unrestricted spacing.
+
+A divergent wiring is a continuity point of the halting indicator exactly when some finite subset already diverges. This subset forces divergence throughout its cylinder by monotonicity. Conversely, from a cylinder of divergence retain just its required ones and delete every other wire. Local convergence alone would give only persistence of a finite halting witness. Appendices D--F compute the exact spacing in the specified checker and distinguish two launch conventions.
+
+\hd{A concrete distinction}
+Changing the initial phases of finitely many forks changes bounded remainders. The matrix of average production is untouched. Theorem A still applies. One feedback wire changes a mean coefficient from zero to a positive value. In the construction this single connection makes the observed experiment part of the machine. Repeating the same change with any prescribed period restores decidability, even for a period supplied as part of the input.
+
+\hd{Two ways to lose a finite test}
+The single wire preserves a finite certificate whenever a run empties. Deciding whether such a certificate exists becomes as hard as searching for a halting computation. The third marble changes the certificate itself. Individual fair executions can all be finite while the tree of rounds has transfinite rank. A finite search through longer and longer executions then misses some true instances forever.
+
+\pg{V\quad Geometry}{15. What reaches the square grid?}
+In any dimension consider two inputs $s,t$ to the same increasing local law $F$, with finite least odometers $u,v$. Suppose $F(x+h)=F(x)+h$ for a nonnegative integer profile $h$. For $k\ge0$ define
+\[
+               D_k=\{z:u_z>v_z+kh_z\}.
+\]
+The case $k=0$ needs no vertical symmetry.
+
+\statement{A path inside every strict excess.}{Each site of $D_k$ can be reached from a site in $D_k$ with $s_z>t_z$ along a directed dependency path staying entirely inside $D_k$.}
+
+Write $w=v+kh$. Then $t+F(w)=w$. Let $U$ be the sites of $D_k$ unreachable by the specified paths. Replace $u$ by $w$ on $U$ and leave it unchanged elsewhere, obtaining $u'$. At a site of $U$, every predecessor inside $D_k$ is itself in $U$, since otherwise the site is reachable. The other predecessors already have $u\le w$. Also $s\le t$ there. Hence $s+F(u')\le w=u'$ on $U$. Outside $U$ monotonicity gives $s+F(u')\le u=u'$. Least action rules out a nonempty $U$.
+
+\hd{A planar consequence}
+For a single input site $o$ and a period translation $\tau$, take $v$ to be the corresponding translate of $u$. Every nonempty positive superlevel of $u-v$ at threshold $kh$ is connected to $o$. Every negative one is connected to the translated source. With planar single-coordinate sites, paths of opposite signs are vertex disjoint. In a disk they cannot join alternating boundary terminals while staying inside the disk. This constrains the odometers of the actual machine, even with feedback.
+
+For the square sandpile with stable background $\eta$ use toppling counts as variables. Its least equation has rows
+\[
+         u_z=\floor{\frac{\eta_z+s_z+\sum_{y\sim z}u_y}{4}}.
+\]
+The same proof works since increasing the supply only increases the row, and adding one to every neighbouring count raises its output by one. Here $h=\mathbf1$. In particular for one supplied site, every positive integer level of the difference from a periodic translate connects back to that site. The maximum positive difference is attained there.
+
+\hd{The remaining obstruction}
+The estimates (1)--(4) extend to a strongly connected critical periodic lift on $\Z^2$ by applying the comparison separately to each generator. On a strip a cut stores finitely many residues and one common height. A line cutting the plane has arbitrarily many relative heights. The path lemma constrains them but supplies no finite representation for the entire boundary. No decision for Cairns's grid conjecture follows. The planar sandpile vertex-prediction result [L, Corollary 1.2] concerns a different observable from finite total work.
+
+\hd{A distinction about typical and worst cases}
+All the questions here are about specified deterministic backgrounds or explicit schedules. A bound on avalanche sizes under a probability distribution would not decide these worst-case inputs. Even the boundedness of the odometer at each individual site leaves open the possibility of activity travelling to infinitely many distinct sites.
+
+\input{transient}
+\input{edits}
+\input{spacing}
+\input{private}
+\input{solo}
+
+\pg{Evidence}{Checks and sources}
+\hd{What was tested}
+The Python scripts test finite examples. Lean checks only the projection of Section 10.1. The strip decision, reductions and ordinal arguments are paper proofs.
+
+\textbf{Symmetry.} A two-lane fixture sends two copies from $A_i$ to $B_i$, and every fourth $B_i$ contact sends one to each neighbouring $A$. Its period-aligned vector is $(2,4)$. With one to 24 inputs and all phase pairs at two sites, 384 runs passed the comparison and prefix checks. The unaltered cases also tested the connectedness conclusion in Section 15. This exercises the critical estimates, without implementing the general decision procedure.
+
+\textbf{Arithmetic.} A small row language exercises 2,484 periodic increments, 17,152 carry cases and 83,855 input and mode pairs against a direct prefix test. It includes the failing variant at 552. The smallest observed closed witnesses were 56 in the unmarked and distance-two tests and 872 at distance four. These are toy tile rules.
+
+\textbf{Control.} The counter check follows actual switch addresses. It covered 11 flag contracts and 5,115 short command words with 40,970 commands, plus a longer excursion. A separate scheduler enumerated 69,750 reachable states and 177,080 labelled edges across 20 finite controllers. Each fork and sorter took a separate turn. With only one watched fork a witness can take two consecutive turns there and die, restoring the bit. This negative control admitted fair divergence of the remaining pair.
+
+\textbf{Referee tests.} Separate runs cover 25,698 states of conditional decrement, 384 critical profiles and 6,144 downstream cases. The family in Appendix C reaches gap 18 for $m=10$. The feedback test iterates two toy languages through spacing five and includes the boundary $n=4b$. It relies on the proved obstruction to reject, never a timeout.
+
+\hd{Sources and dependencies}
+{\small
+\textbf{[M]} \emph{One Marble, Two Marbles, or a Copier? When Does an Infinite Marble Run Empty?} Companion manuscript. The base model, single-material result, solo argument, shared switch, flag table, tiling encoding and earlier checker come from this text.
+
+\textbf{[BL]} Benjamin Bond and Lionel Levine. \href{https://arxiv.org/abs/1309.3445}{Abelian networks I. Foundations and examples} and \href{https://arxiv.org/abs/1409.0169}{Abelian networks II. Halting on all inputs}. Least action and production matrices.
+
+\textbf{[HLW]} Alexander E. Holroyd, Lionel Levine and Peter Winkler. \href{https://arxiv.org/abs/1511.00422}{Abelian logic gates}, Theorems 2.4--2.5. Local processor representation.
+
+\textbf{[C]} Hannah Cairns. \href{https://arxiv.org/abs/1508.00161v2}{Some halting problems for abelian sandpiles are undecidable in dimension three}, v2, Sections 2.5--2.5.1. The unary grid formulation does not require local recurrence or specify the global versus local distinction in that sentence.
+
+\textbf{[L]} Ernesto Lupercio. \href{https://arxiv.org/abs/2612.09288}{The arithmetic of sandpile avalanches on the square lattice}, 2026 preprint, v1. Context for Section 15 only.
+
+\textbf{[D]} Andrej Dudenhefner. \href{https://doi.org/10.4230/LIPIcs.FSCD.2022.16}{Certified decision procedures for two-counter machines}, FSCD 2022, Definition 2, Problem 5, Theorem 6.
+\par\textbf{[D$'$]} Andrej Dudenhefner. \href{https://doi.org/10.4230/LIPIcs.CSL.2022.18}{Constructive many-one reduction from the halting problem to semi-unification}, CSL 2022, Section 2, Definition 1, Problem 2, Lemma 3. The explicit many-one reduction.
+
+\textbf{[A]} Rajeev Alur. \href{https://www.cmi.ac.in/~madhavan/courses/qath-2015/reading/alur-phd.pdf}{Techniques for automatic verification of real-time systems}, Stanford dissertation, 1991, Section 3.4.1, Lemma 3.40, p.~64. Recurrence hardness.
+
+\textbf{[J]} Greg Hjorth. \href{https://logic.ucla.edu/greg/vienna.pdf}{Vienna notes on effective descriptive set theory and admissible sets}, Section 4, Lemma 4.1 and Theorem 4.2 on recursive trees without a branch.
+}
+
+\end{document}

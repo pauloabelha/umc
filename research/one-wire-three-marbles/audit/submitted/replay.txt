@@ -1,0 +1,35 @@
+Running check_symmetry.py
+384 critical-strip cases passed. Maximum contacts 4968 maximum normalized slope 12
+Running check_credit.py
+M=48, D=64, K=256. Checked 2484 periodic increments, 17152 carry cases, 83855 input/mode pairs, 102 passing witnesses, at most 28 nonzero leftward steps.
+First fixed points: open + feedback 56, marker 2 at 56, marker 4 at 872.
+Negative control: removing the window falsely accepts n=552.
+Running check_counter.py
+10 switches, SET entry 1 -> E in 18 calls: [1, 7, 4, 5, 6, 11, 8, 9, 10, 3, 15, 12, 13, 14, 19, 16, 17, 18]
+12 switches, SET entry 1 -> E in 22 calls: [1, 7, 4, 5, 6, 11, 8, 9, 10, 3, 15, 12, 13, 14, 19, 16, 17, 18, 23, 20, 21, 22]
+12 switches, SET entry 21 -> ZERO in 22 calls: [21, 22, 1, 7, 4, 5, 6, 11, 8, 9, 10, 3, 15, 12, 13, 14, 19, 16, 17, 18, 23, 20]
+Verified 11 flag contracts
+Exhaustive short words, lengths 0 to 9, initial values 0 to 4: {'words': 5115, 'E': 36947, 'switch calls': 1982260, 'commands': 40970, 'ZERO': 4023}
+Long excursion: {'E': 320, 'switch calls': 172056, 'commands': 323, 'ZERO': 3}
+Running check_monitor.py
+choice loop -> C,C                  112 states,     192 edges, fair sets {(0, 1)}
+choice loop -> C,-                  100 states,     168 edges, fair sets {(0, 1)}
+choice loop -> -,C                  100 states,     168 edges, fair sets {(0, 1)}
+choice loop -> -,-                   88 states,     144 edges, fair sets set()
+choice -> U0,U0                    2346 states,    5819 edges, fair sets set()
+choice -> U0,U1                    3098 states,    7781 edges, fair sets {(0, 1, 2)}
+choice -> U0,-                     2238 states,    5521 edges, fair sets set()
+choice -> U1,U0                    3098 states,    7781 edges, fair sets {(0, 1, 2)}
+choice -> U1,U1                    2176 states,    5525 edges, fair sets {(0, 1, 2)}
+choice -> U1,-                     2056 states,    5191 edges, fair sets {(0, 1, 2)}
+choice -> -,U0                     2238 states,    5521 edges, fair sets set()
+choice -> -,U1                     2056 states,    5191 edges, fair sets {(0, 1, 2)}
+choice -> -,-                       616 states,    1536 edges, fair sets set()
+0 checkpoints then ordinary        1545 states,    3751 edges, fair sets set()
+1 checkpoints then ordinary        3688 states,    9335 edges, fair sets set()
+2 checkpoints then ordinary        7600 states,   19446 edges, fair sets set()
+3 checkpoints then ordinary       12576 states,   32344 edges, fair sets set()
+4 checkpoints then ordinary       18616 states,   48029 edges, fair sets set()
+one then ordinary choices          4600 states,   11706 edges, fair sets set()
+CONTROL one watched fork            803 states,    1931 edges, fair sets {(0, 1)}
+Totals: 20 cases, 69750 states, 177080 edges

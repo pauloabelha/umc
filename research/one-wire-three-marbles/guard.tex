@@ -1,0 +1,92 @@
+\pg{III\quad Fairness}{8. A fork that checks an order}
+
+Without barrels every surviving marble can move. A schedule is fair if each marble exits or moves infinitely often. Use a finite base and a repeating ray with adjacent-layer wires. Crossings do not interact and occupancy is invisible. We ask whether every fair maximal execution empties the strip. A finite maximal execution necessarily empties it.
+
+\statement{Theorem C.}{For alternating forks and material sorters without holding, universal fair emptying is decidable for one marble, $\Sone$-complete for two and $\Pone$-complete for each fixed stock of at least three. The lower bounds use just two materials.}
+
+\hd{Two upper bounds}
+One marble follows a deterministic track after resolving sorters (Appendix H). With two marbles, any infinite execution implies a fair infinite execution. If the other marble has already exited, the infinite suffix is fair. If only one moves infinitely often and the other is still present, take the suffix after the other's last move, or from the start if it never moved. If the moving marble ever reaches a site with no static path to an exit for its colour, give both fair turns from there. Otherwise every site has a last solo visit, since a recurrent fork uses every arm infinitely often and recurrence would propagate to an exit. Before each turn of the parked marble, advance the solo run at least once and beyond its last visit to the parked marble's current site. Only the site just left can change, so the solo path survives. This existence proof needs no effective last-visit test. The tree of individual contacts branches finitely, so without an infinite path it is finite. Breadth-first search therefore semidecides emptying.
+
+\hd{Checking the order}
+A guard is an alternating fork with a sorter on each arm. An $RB$ guard passes red on its first arm and blue on its second, draining the other colour on each. A $BR$ guard reverses the order. Put $RB$ at each instruction entrance and $BR$ at each result. The first traveller fails if it contacts the next guard before its partner contacts the preceding guard. Consequently, in any surviving traversal each guard has reset before the next guard passes anyone. A reversed pair drains both. This argument concerns contacts at forks, so a delayed sorter cannot undo a rejection.
+
+\hd{A writable bit}
+Use distinct $RB$ entrances for read and silent flip, and separate $BR$ results for zero, one and silent return. Start the two data copies equal. On a read, red visits copy zero and blue visits copy one. On a silent flip they exchange copies. An arm sorter knows the colour and copy, hence the request. It sends both readers to the result guard for the old bit, or both silent visitors to a common return [M, Lemma~4]. The copies are disjoint between guards. Thus both flip once and agree again, even on immediate reuse. The schedule can always pass the guards in order.
+
+\hd{Why a failed traversal cannot leave an infinite run}
+Follow the first deviation from the prescribed order. Before it, each data traversal has two separate finite paths between the entrance and result guards. If the first traveller takes the next guard early, it is the wrong colour for its first arm. Its partner still follows the other path to that same guard and takes the wrong second arm. If the order is reversed on entry, the same argument applies there. Each rejection commits that marble to a finite path to a drain. Even a paused marble between the fork and its sorter has already committed to its arm.
+
+Entrance and result guards are different sites. Revisiting a data bit immediately is safe because both old data contacts precede the first successful contact of the next entrance. Thus the induction works on graphs with feedback. One can deliberately end any simulation by sending blue first to its initial $RB$ guard.
+
+\pg{III\quad Fairness}{9. A counter with one mark}
+
+Write $S_i$ for reading and flipping bit $i$, and $T_i$ for flipping it silently. A flag has two query lanes. A miss preserves a clear flag. A hit clears a set flag. Both report the query lane. Here is the complete wiring [M, Appendix~C]. Addresses $2i,2i+1$ enter $S_i,T_i$. Start a query on lane $j$ at $2j$ and set a clear flag at address 1. The two marks are bits 0 and 1. All other bits start at one.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrrrrr@{}}\toprule
+Bit &0&1&2&3&4&5&6&7&8&9\\\midrule
+Sense old 0&9&17&$H_1$&11&$M_0$&3&$H_0$&19&$M_1$&$E$\\
+Sense old 1&13&5&5&1&9&1&13&3&17&3\\
+Through&7&15&6&4&10&8&14&12&18&16\\\bottomrule
+\end{tabular}
+\end{center}
+
+Following the rows, setting $00$ gives $11$ and exit $E$ in 18 calls. Query $j$ on $00$ gives $00,M_j$ in 10 calls and on $11$ gives $00,H_j$ in 6. All auxiliary bits are restored.
+
+\hd{Two returns for one path}
+For a path $X$ with a common exit, add two bits $P,Q$ initially one. Put $U=T_Q S_P$ and $V=T_P S_Q$. Connect $X$ to $U$, the one exit of $U$ to $V$ and the one exit of $V$ to $X$. The two entries yield $X,U_1,V_0$ and $V_1,X,U_0$. Both restore the bits and have distinct zero exits.
+
+\hd{The scan}
+Store $k$ by marking just slot $k$ on a ray. Scan from zero on lane 0 for increment and lane 1 for conditional decrement. A miss advances on the same lane. A hit clears the mark and sets the adjacent flag to the right or left respectively. At zero, decrement sets zero again. Use the two returns on the root set path to distinguish this case from decrementing one. Return rails carry ordinary and zero replies home.
+
+\hd{Returning to the caller}
+Give each call site a leaf of a binary tree. On ascent from a right child set the parent flag, using the two returns to preserve the command. From a left child bypass it. Descend on the reply lane, querying each flag and taking right on a hit. This clears all marks and recovers the caller. Two such counters have a finite controller and identical repeated slots. Each scan finishes. A halt drains both marbles. Thus an infinite execution exists exactly for nonhalting deterministic two-counter programs [D], proving $\Sone$-hardness of emptying.
+
+\hd{The zero branch in actual addresses}
+At slot zero use the set path for $X$, and number $P,Q$ as 10 and 11. An ordinary set starts at 1. Replace the old exit $E$ by address 23. The last four calls are $23,20,21,22$ and the return is ordinary. On underflow enter at 21. The calls are $21,22$, then the old set path, then $23,20$. The return is zero. A scan from value $k$ takes $10k+6$ logical calls before the set, which costs 22 calls at the root or 18 elsewhere. Relays on the return rail add travel.
+
+Initialize any specified counters by a finite prefix of increments. In [D$'$] increment falls through. Decrement falls through unchanged at zero and jumps after decrementing a positive value. An out-of-range label drains both travellers even if a halted configuration has a formal self-loop. Theorem 6 of [D] gives undecidability. Lemma 3 of [D$'$] supplies the many-one reduction from Turing halting. Give every bare jump a guarded identity (two silent flips of a fresh bit), so no cycle evades the guards.
+
+\pg{III\quad Fairness}{10. The third marble}
+
+In [A, Lemma~3.40] the start is $(1,0,0)$ and recurrence means infinitely many visits to instruction 1. This gives $\Sigma^1_1$-hardness. Mark only original instruction entries, including jumps. Restore positive inputs after nondestructive tests. Guard decrements, draining a blocked attempt at zero. Equivalently use the proof of [A] directly. Start at $y=1$, guess $z$ in unary and check a recursive predicate $g(y,z)$ by the tape simulation in Section 12. Reject a failed test. On success save $z$ as $y$ and visit the checkpoint once. An infinite uncommitted guess cannot pass checkpoints. This implements the infinite-chain condition of [A] without any zero-decrement convention.
+
+\hd{Choosing a branch}
+After an $RB$ entrance place a free alternating fork. The first colour chooses the branch. On arm zero, red selects left and blue right. On arm one reverse these assignments. Arm and colour tell both sorters which branch won. On red first, use a $BR$ guard. On blue first, use $RB$ then $BR$. The first visitor to the free fork must therefore let the second through before passing the branch guard. By then the free fork has reset. Both choices can be scheduled, including on repeated calls.
+
+\hd{Two watched forks}
+Add alternating forks $U,V$ initially zero. A second blue marble starts at $U$. On arm zero it travels to the other fork and on arm one it exits. The active blue never visits either fork.
+
+For a test $W_b$, where $W$ is $U$ or $V$, an $RB$ entrance sends red through $W$ and active blue directly to result guard $H_{W,b}$. Red takes $H_{W,j}$ for the actual old bit $j$. All result guards are $BR$. A disagreement drains red at its untouched guard and blue at the next $RB$ entrance. Thus any infinite simulation passes every test. Once the pair stops, the witness alone exits within three fork visits.
+
+Before each instruction use the following common routine with two entry points. Use a separate caller tree.
+\[
+\text{ordinary}\quad U_0\ V_0\ U_1\ V_1
+\qquad\qquad
+\text{distinguished}\quad U_1\ V_1 .
+\]
+One witness lap before each distinguished routine suffices for a recurrent computation to run fairly.
+
+\hd{Timing and rejection}
+A test has its own entrance for the requested bit, and each $H_{W,j}$ has a single successor because the distinguished routine is a suffix of the ordinary routine. On a mismatch red arrives at an unused $BR$ guard first. Active blue can advance only as far as the next $RB$ guard without red. The remaining witness cannot help at either guard. Its contacts are confined to $U,V$ and their arm sorters.
+
+For the converse, pause the witness at $U$ through any finite number of ordinary instructions. At a distinguished instruction let it take the two zero arms before red reaches the first watched fork. With that timing the red visits restore both forks to zero. Infinitely many such laps give per-marble fairness regardless of the gaps between them.
+
+\pg{III\quad Fairness}{10.1. The invariant at a single fork}
+\statement{Per-fork invariant.}{For each $W\in\{U,V\}$ the bit at $W$ is zero immediately after the last successful red contact at $W$ in a routine. These two instants need not coincide.}
+
+For example, red reads $U_0,V_0,U_1$. The witness now takes the zero arm at $U$ and waits at $V$. Red reads $V_1$. The completed ordinary routine has
+\[
+             (U,V)=(1,0).
+\]
+The witness can still take the zero arm at $V$ and allow a distinguished $U_1,V_1$ call. All intervening guards can pass. The projected trace and its continuation are exactly the two conjuncts of \texttt{WatchedForks.simultaneous\_reset\_false}.
+
+\hd{Counting between red contacts}
+Take an infinite successful simulation. At each fork separately include the interval from launch to its first red read. Every interval closes because every routine visits both forks. From zero an ordinary first read of zero permits zero or two witness contacts. The second sends the witness out. From one the next red read of one permits none, because a witness contact would kill the witness and change the answer. A distinguished read from zero requires exactly one surviving witness contact.
+
+If only $h$ distinguished calls occur, a dead witness would have contact totals $(h+2,h)$ or $(h,h+2)$. Its visits alternate, so the difference is at most one. A living witness would have only $2h$ contacts, contradicting fairness. A recurring computation conversely admits the schedule of Section 10. This proves the equivalence. An infinite fair run is witnessed by a sequence with arithmetic checks, so complementation proves $\Pone$-completeness. Surplus marbles may drain independently.
+
+\hd{The projection and its boundary}
+Erase all but red and witness contacts at the two watched forks. Record a checkpoint on the first red contact of a distinguished routine. Count a witness as out at commitment to an exit. In a fair infinite run a failed guard or read would force finite rejection, and a stalled active pair would leave only a finite witness path. Each scan, caller return and instruction expansion finishes in finitely many contacts on its finite input. Hence the projected path is infinite. A witness still on the track has only finite routes between watched contacts, so its physical fairness implies projected fairness. Conversely the canonical schedules expand by servicing each finite route and each guard in order.
+
+Lean 4.24.0 checks the 48-state projection. Its theorem \texttt{fair\_forces\_checkpoints} handles infinite paths. Other checks cover canonical calls, the counterexample and existence of a fair path. The erasure and expansion arguments, guard implementation and machine reductions are paper proofs. Appendix G confines the two-fork lower bound to a specified private-witness architecture.

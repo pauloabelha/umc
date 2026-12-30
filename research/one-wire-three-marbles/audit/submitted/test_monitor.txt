@@ -1,0 +1,1 @@
+{'controllers': 486, 'states': 2023058, 'edges': 5123586, 'recurrent': 176}

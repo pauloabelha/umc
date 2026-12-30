@@ -1,0 +1,3 @@
+1 fork(s), reachable states 6 edges 8 fair SCCs after deleting future checkpoints 1
+Negative control: path to ordinary fair cycle ('w0', 'w0')
+2 fork(s), reachable states 13 edges 17 fair SCCs after deleting future checkpoints 0

@@ -1,0 +1,78 @@
+\pg{II\quad One wire}{5. Where does the certificate end?}
+\statement{Theorem B.}{On fully periodic acyclic strips of alternating forks, copiers and exits, identity at the supplied layer is $\Pi^0_1$-complete even for total devices with $R(n)\in\{n-1,n\}$ and linear work. Redirecting just one exit to its local inlet makes halting $\Sone$-complete. Even the resulting strip can be fixed if the finite input varies.}
+
+Every layer of $\Z$ has the same inlet and exit. The final divider has exactly one emitting leaf per period, so the observed outlet can be a single wire. Wires may cross. Supply $n$ marbles at inlet zero, drain every exit and count exit zero. A return signal reaching zero must keep travelling left. Rounding up would let a single marble travel forever. We round down and carry a successful check as a deficit of one marble. The difficulty is deciding where this deficit can begin.
+
+\hd{A finite certificate}
+Use a deterministic blank-tape machine on a half-line, starting at cell zero and halting on a missing instruction. Forbid left overflow. This retains universality by folding a two-way tape onto two tracks, marking the endpoint and writing any finite input by the control.
+
+A live tile stores a letter with optional head state, a copy of the square to its left or a boundary symbol, and first and last row flags. The exterior blank differs from a live blank tape cell. Require a live first-row root with a left boundary. Test the current, east and south tiles as follows.
+\begin{itemize}
+\item A live east tile requires a live current tile, matching row flags and a correct left copy. The south tile is live exactly below a live nonfinal tile. It then preserves left-boundary status and clears the first flag.
+\item Start with blank letters and the initial head exactly at the left edge. In a nonfinal row the left copy, current square and east square (boundary if absent) predict the new central letter and head tag by the machine rule. Check that prediction below. A central head must have an instruction and move within the row. In the final row every head must lack an instruction.
+\end{itemize}
+With finite support the live rows are equal-width prefixes until the last. Induction gives one head per row. A single row must pass both endpoint tests. Conversely a halting run fits such a rectangle. Three exterior blanks are legal.
+
+Write $d_i=\floor{n/b^i}\bmod b$, with $b$ a power of two large enough for distinct nonzero codes for all tiles, including blank. Zero also means blank. Unused codes denote blank.
+
+Index $(x,t)$ by $2^x3^t$. At level $i\ge1$ check the triple at $i,2i,3i$. Let $T_i=[d_i\ne0,\ d_{i+1}=0]$. A proposed certificate ends at the first such $k$. A jump from $i\le k$ could land beyond $k$ and use unchecked data. Impose two additional tests.
+\begin{itemize}
+\item At the inlet require an allowed root at $d_1$ and forbid a zero immediately followed by a nonzero in $d_1,d_2,d_3$. Write $q(n)=1$ for failure.
+\item At every checked level forbid the same transition in $d_{3i},\ldots,d_{3i+3}$.
+\end{itemize}
+
+The overlapping windows through $k$ force every digit from $k+1$ to $3k+3$ to be zero. Truncating after $k$ leaves every inspected triple unchanged. All later triples are blank. Restricting to the component of $1$ gives the required tiling. Conversely, encode a finite tiling and fill all gaps up to its last live index with nonzero blank codes. Other components see only blanks. Thus a passing prefix exists exactly when the machine halts. A base-four example in Appendix D shows why the windows are necessary.
+
+\pg{II\quad One wire}{6. Returning a deficit of one}
+\hd{Outward counts}
+At layer $i\ge1$ the ordinary route for a single launch at zero receives $X_{r,i}=\floor{n/b^{ri}}$ for $r=1,2,3$. Each lane forwards $\floor{x/b^r}$ on $x$ arrivals. Put $s_i=\sum_r X_{r,i}$. Write each forbidden triple as three unary predicates $p_r$ whose conjunction detects it. Add the window violation as one clause on lane three with the other predicates identically true. For $m$ clauses let $M=2m$ and $v_i$ count violations. Take powers of two $D\ge M+4$ and $K>3M$.
+
+For each clause put $c=\sum_r p_r(0)\le2$. Use three cumulative outputs and a divider with output $V$.
+\[
+ U_r(x)=4(2x-\floor{x/b^r})+p_r(x)-p_r(0),\qquad
+ V=\floor{\frac{\sum_r U_r+c+1}{4}}.
+\]
+The baseline rises even at a wrap, so the increments are nonnegative with period dividing $b^4$. The divider adds one exactly for a violation. Double its output. Together the clauses send $M(2s_i-s_{i+1})+2v_i$. Add $M(D-2)x$ per lane, subtracting $T_i$ once from the slow lane. This too has nonnegative periodic increments.
+
+\hd{Inward counts}
+Merge these streams and the next return at a floor divider. From zero beyond the active levels, backward induction gives
+\[
+ Y_i=\floor{\frac{Y_{i+1}+M(Ds_i-s_{i+1})+2v_i-T_i}{D}}
+ =Ms_i-e_i,\qquad e_i=[v_i=0\ \text{and}\ (T_i=1\ \text{or}\ e_{i+1}=1)].
+\]
+To see the cancellation, substitute $Y_{i+1}=Ms_{i+1}-e_{i+1}$. After the baseline $Ms_i$ is removed, the remaining numerator is $2v_i-T_i-e_{i+1}$. It lies between $-2$ and $M$. A single violation pays for both possible subtractions. A negative remainder is therefore equivalent to a valid local test and a terminal here or a valid certificate farther along.
+
+\hd{What repeats in each layer}
+Every inlet has its own route starting three lanes at $n$, forwarding the quotients and contributing $M(3Dn-s_1)$ to its local return divider. Copy every return to the preceding divider and to the local exit divider. Thus $Y_0=3Mn-e_1$. Also send $C(n)=(K-3M)n+q(n)-1$ from the inlet to that exit divider. Since $q(0)=1$, this starts at zero. With initial phase one,
+\[
+ R(n)=\floor{\frac{Y_0+C(n)+1}{K}}=n-[q(n)=0\ \text{and}\ e_1=1].
+\]
+The ordinary route and the inlet route are both present at every layer. The latter has no incoming edge from either route. Its only possible excitation in the open experiment comes from an external supply. At a layer with no local input, the correction is zero, but the return divider may still feed the local exit. Draining those other exits is essential.
+
+A good root guarantees a first terminal. The recurrence checks exactly through that terminal. To the left $Y_{-j}=\floor{Y_0/D^j}$, so the return dies.
+
+\pg{II\quad One wire}{7. A fixed strip with one changed wire}
+Every cumulative law starts at zero with nonnegative increments of power-of-two period. An alternating tree selects successive increments in bit-reversed leaf order. The first fork reads the low bit of the arrival index starting at zero. Each child reads the next bit of its own subsequence. At the chosen leaf, copier trees emit the prescribed vector and an empty vector drains. Outward lanes feed only local tests and inward traffic. For any finite supply, beyond its extreme layers repeated floor division kills both tails. For one inlet, $\sum_{i\ge0}s_i\le6n$ with $s_0=3n$. On the ordinary right tail $Y_i\le Ms_i$, and on the left the return decreases geometrically. The trees cost a fixed number of contacts per input to each logical gate. Work is $O(n)$ per isolated input and $O(n+j)$ for the open selector experiment below, since each extra letter contributes bounded work and the return contracts. Thus nonidentity has a finite witness.
+
+Redirect exit zero alone to inlet zero and add one marble. A halt with $n$ inlet contacts requires $n=1+R(n)$. Conversely any such $n$ yields finite supporting counts by open evaluation, so least action forces halting. Finite simulation semidecides halting.
+
+\hd{Selecting an input by distance}
+Fix a universal machine on unary input. Let its initial row consist of $x$ ones, a unique marker and then blanks, with the head at the left boundary (on the marker if $x=0$). Adjacent tests enforce this regular language, requiring a marker before the row ends. Allow $x$ to vary. At $j=2^x$, the test $Q(X_{1,j})$ for a missing marker reads precisely column $x$ of row zero.
+
+Fix the exit phase at zero. Supply one marble per layer in the word $S A^{j-1} B$, starting at zero. Each letter selects a different fixed entry. $S$ sends one to the inlet and $D-1$ to the return divider. $A$ adds $D-1$ to its return and cancels the subtraction of $T_i$. $B$ adds $D$ and a penalty $2Q$.
+
+At $z=X_{1,i}$ put $W(z)=2z+Q(z)-Q(0)$. Replace $3z-T_i$ from the slow extras by
+\[
+ \floor{\frac{2z-T_i+[A]}2}
+ +2\floor{\frac{W(z)+Q(0)+[B]}2}.
+\]
+Here $Q(0)$ is the second divider's initial phase. The bracketed inputs are single extra marbles from the letter entries.
+
+Above $j$ the old deficit returns. At $j$ the excess over $Ms_j$ is
+$\floor{(D+2v_j-T_j-e_{j+1}+2Q)/D}$, a bit vanishing exactly for a correct marker and $e_j=1$. Below $j$ the excess becomes $\ceil{(2v_i+\text{next excess})/D}$, with $v_0=0$. Thus $R(n)=\floor{(Y_0+C(n))/K}$ loses one exactly on full success. The window tests through $j$ exclude an earlier end before a live marker. For clarity, if $a$ and $b'$ are the two selector bits, the replacement above equals
+\[
+            3z-(1-a)T_i+2b' Q(z).
+\]
+A selector is simply one more arrival at a divider. In particular the marker gate can report a missing marker even when $z=0$. With $S$ present, the root excess is now zero on success and one on failure. Together with $q(n)-1$ this produces the claimed deficit exactly when both tests pass.
+
+A valid marked computation has a code reaching at least $j$. Conversely the successful test at $j$ forces a live marker there. The windows and the first-terminal argument then supply a true finite tiling. Its initial row is fixed by the marker position. The initial contribution from $S$ is external to the feedback, so the equation is still $n=1+R(n)$. The $j+1$ supplied marbles are a computable function of $x$. This proves the fixed-strip claim.

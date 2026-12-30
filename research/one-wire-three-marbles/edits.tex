@@ -1,0 +1,20 @@
+\pg{Appendix\quad Finite phase edits}{C. Why the bound depends on the edits}
+\hd{A fixed input with an unbounded downstream gap}
+Fix $m\ge 1$. Supply one letter at $A_0$. A contact at $A_i$ feeds $C_i,D_i$ and every fourth also sends one to each $A_{i\pm1}$. A contact at $C_i$ feeds $B_i$ and every second also sends one to each $C_{i\pm2}$. Flip the $C$ phases to early emission at $2j$ for $|j|<m$. Each second $B_i$ contact sends one to each $B_{i\pm1}$. Each second $D_i$ contact produces two local copies and one to each neighbour. The $A,C,B,D$ components have respective spectral radii $1/2,1,1,2$. $A$ and $D$ each fire once. A global positive $Ah=h$ is impossible already in the $B$ row.
+
+The even $C$ emission profile is $v_j=(m-|j|)_+$, giving $c_{2j}=[j=0]+v_{j-1}+v_{j+1}$ and zero odd counts. Direct substitution gives the ceiling in the edited interior and floor elsewhere. The least emission profile $v'$ lies below this solution and is symmetric. At zero $v'_0=1+v'_1$. At $0<j<m$ the ceiling rule gives $2v'_j\ge v'_{j-1}+v'_{j+1}$, so successive drops are at least one. Summing from $v'_m=0$ gives the matching lower bound. Downstream $B$ has stride one and a strongly connected lift. Its symmetric least counts satisfy
+\[
+ b_i=c_i+\lfloor b_{i-1}/2\rfloor+\lfloor b_{i+1}/2\rfloor,\quad
+ b_0-b_1=2m-1-(b_1\bmod 2)\ge 2m-2.
+\]
+These counts are finite. Write $W=\sum c_i$, $R$ an integer strictly beyond the support radius, $T_j=j(j+1)/2$. Use the emission budget
+\[
+ V_i=\begin{cases}
+ WR+T_W-\sum_z c_z|i-z|,&|i|\le R,\\
+ T_{(W+R-|i|)_+},&|i|>R .
+ \end{cases}
+\]
+Symmetry makes the joins agree. The inner second difference is $-2c_i$, and at the join and outside it is at most one. Thus $\lfloor(c_i+V_{i-1}+V_{i+1})/2\rfloor\le V_i$. This disproves a bound independent of all finite edits, even on a downstream stride-one lift. In Section 4 the effective supply $c_i$ enters the computation of $K$.
+
+\hd{A zero-mean back edge}
+Let $B_i$ always feed itself and $A_i$, and let $A_i$ drain. Edit $A_0$ to feed $B_0$ only on its first contact. All mean coefficients agree. A single $A_0$ input now diverges. The mean graph orders $B$ before $A$, missing this reverse dependency. This refutes the unqualified decomposition for transient edits. Theorem A requires periodicity of the remainder from zero in every exception. A changed fork phase satisfies it.

@@ -1,0 +1,9 @@
+DECJZ starting mark, states, edges
+0 1861 3232
+1 2527 4392
+2 2928 5088
+3 3595 6248
+4 4262 7408
+5 4929 8568
+6 5596 9728
+mixed 6144 C profiles 384 max slope 13 halt 3104 divergence 3040

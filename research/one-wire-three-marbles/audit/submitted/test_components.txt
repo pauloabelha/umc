@@ -1,0 +1,2 @@
+32 parity examples passed, largest adjacent gap 63
+224 mixed chains, 130 halts, 94 divergences certified by productive D loop

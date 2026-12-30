@@ -1,0 +1,5 @@
+Seed 913
+1 switches {'graphs': 108, 'states': 12620, 'edges': 21576}
+2 switches {'graphs': 1500, 'states': 292258, 'edges': 503496}
+4 switches {'graphs': 1500, 'states': 566902, 'edges': 981328}
+Total {'graphs': 3108, 'states': 871780, 'edges': 1506400}

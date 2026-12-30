@@ -1,0 +1,14 @@
+Multi-inlet trials 2000 single-inlet inputs 4096 first witness 352 successful spacings up to 6 [3, 4, 5, 6]
+k 2 p 1 ('obstruction', 32)
+k 2 p 2 ('obstruction', 256)
+k 2 p 3 ('halt', 352)
+k 2 p 4 ('halt', 352)
+k 2 p 5 ('halt', 352)
+word counts [1, 2, 3, 4, 6, 9, 13, 19, 28, 41, 60, 88, 129]
+k 1 p 1 ('obstruction', 32)
+k 1 p 2 ('halt', 32)
+k 1 p 3 ('halt', 32)
+k 1 p 4 ('halt', 32)
+k 1 p 5 ('halt', 32)
+word counts [1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377]
+fixed launch translation test passed

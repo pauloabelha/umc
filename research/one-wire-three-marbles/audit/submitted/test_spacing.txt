@@ -1,0 +1,1 @@
+Multi-inlet trials 2000 single-inlet inputs 4096 first witness 352 successful spacings up to 6 [3, 4, 5, 6]
