@@ -158,7 +158,7 @@ def checks(b,data):
              ('MarbleC','A statement changes a named variable. Check the value and the next statement.'),
              ('Marbly','A numbered instruction acts on a bit or selects its successor. Compare after that instruction finishes.'),
              ('UMC','The inlet and stored bit at a numbered switch determine the next inlet along fixed wires.'),
-             ('VTech semantics','Local rules for a room of devices implement the visit. Compare its exit and all retained state.'),
+             ('VTech semantics','Local rules for a composite component implement the visit. Compare its exit and all retained state.'),
              ('VTech physics','Gravity, contact, joints and drives move the bodies in a proposed geometry. Observe crossings and settling.')],58))
     b.p('An independent interpreter evaluates the source. The audit compares the resulting variables and control flow with the compiled instructions. At each instruction boundary it checks the successor and the complete switch state, including temporary storage and the stored program. A correct value of x alone would miss a jump to the wrong instruction.')
     b.p('The device model assumes that each arriving marble triggers the stipulated response. In the mechanical simulation the parts must achieve the transfer by contact and motion. A marble can miss a catch or jam. The DECJZ experiment tests a directly wired circuit. We have no connected mechanical demonstration of a complete compiled program.')

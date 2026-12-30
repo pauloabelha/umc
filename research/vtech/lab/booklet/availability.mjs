@@ -119,7 +119,7 @@ export function explainPhysics(component, candidate) {
           : component.limits || 'The physical connections need verification.';
     note = 'No connected physics assembly yet. ';
     note += rooms
-      ? `${rooms} shared ${rooms === 1 ? 'bit' : 'bits'} · ${roomRoutes} room routes · ${boardWires} board wires from room outlets.`
+      ? `${rooms} shared ${rooms === 1 ? 'bit' : 'bits'} · ${roomRoutes} internal routes · ${boardWires} board wires from Shared Bit outlets.`
       : component.limits;
   }
   return {note, reason, parts, connections, rooms, roomRoutes, boardWires};

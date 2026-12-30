@@ -49,7 +49,7 @@ placement gap, named wiring, children and ports, retained state, transition
 table and readiness/qualification. `component_records.mjs` observes the same
 recursive component interpreter used by the virtual booklet; the Python
 renderer does not implement transitions. The phase controller is an open
-cut of the existing one-barrel room and its trace is replayed for both
+cut of the existing one-barrel Shared Bit and its trace is replayed for both
 initial data poses and both contact priorities. Its 3D parts are unplaced,
 not a stock installation. The two-barrel alternative, shared counter and
 complete processor still lack independently qualified connected stock
@@ -83,7 +83,7 @@ The chapter opens informally, then teaches the transport contract,
 Merge, levers and the subsequent compositions. The core transition tables
 have executable derivation examples: local leaf contacts for Merge, Barrel
 and Sorter, actual switch visits for arithmetic/registered boards, and
-full Blind contact orders for both shared-bit room designs. The instruction
+full Blind contact orders for both Shared Bit designs. The instruction
 and universal-family views remain explicitly abstract interfaces; physical
 placement and complete stock qualification are still open.
 

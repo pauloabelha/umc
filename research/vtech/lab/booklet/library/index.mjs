@@ -142,20 +142,20 @@ function network(run, id) {
       ? 'Paired copies of each digit agree at a completed request.'
       : lesson.direct
         ? 'Two retained data levers and their resident helpers.'
-        : 'The loaded program, data and working bits persist in the rooms.',
+        : 'The loaded program, data and working bits persist in the Shared Bits.',
     transition:
       lesson.direct === 'decjz'
         ? 'Borrow through the ordinary inputs. Blind visits repair zero after underflow.'
         : register
           ? 'The selected inlet chooses the operation on one fixed register.'
-          : 'Follow the connected room outlets until the program halts or the fault outlet is reached.',
+          : 'Follow the connected Shared Bit outlets until the program halts or the fault outlet is reached.',
     source: lesson.direct
       ? 'research/vtech/papers/umc-course/primitives/' +
         (register === paired ? 'bidirectional-two-bit' : register ? 'fixed-wiring-six' : 'two-bit') +
         '.mjs'
       : 'research/vtech/papers/umc-course/engine/bit-cpu.mjs',
-    geometry: scopes.length + ' rooms and the merge junctions implied by their addresses.',
-    limits: 'This wiring is logical. The rooms and inter-room transport still need physical assembly.',
+    geometry: scopes.length + ' Shared Bits and the merge junctions implied by their addresses.',
+    limits: 'This wiring is logical. The Shared Bits and connecting tracks still need physical assembly.',
     build() {
       const children = Array.from(scopes, (q, i) =>
         roomNode('R' + i, 1 - q, stages[i], n.roomTemplate, n.names?.[i]),

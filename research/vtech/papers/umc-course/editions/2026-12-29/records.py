@@ -240,8 +240,8 @@ def wires(b):
     b.p('The repair of 11 begins with a Blind request at A. In this run the control marble C advances whenever possible. Each row gives the state after one contact. The last column records the positions of the control rocker C, the helper rocker H and the data rocker D.')
     trace, ports = room_tables()
     b.block(trace)
-    b.p('At step 5 the helper has reached D, but D still reads 1. The contact at step 6 changes D to 0 and the word to 10. The helper then returns by way of S0. At step 10 the control marble leaves for the high bit. Two contacts remain in this room. X sorts the helper and H directs it back to the barrel.')
-    b.sources([('Room wiring', ROOM), ('Order tests', AUDIT + 'README.md')])
+    b.p('At step 5 the helper has reached D, but D still reads 1. The contact at step 6 changes D to 0 and the word to 10. The helper then returns by way of S0. At step 10 the control marble leaves for the high bit. Two contacts remain in this Shared Bit. X sorts the helper and H directs it back to the barrel.')
+    b.sources([('Shared Bit wiring', ROOM), ('Order tests', AUDIT + 'README.md')])
 
     b.h('Two paths through the same rocker')
     b.ix('Merge', 'Sorter', 'Branch', 'Blind')

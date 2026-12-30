@@ -23,9 +23,9 @@ export function lever(part, id, pose) {
     initial: pose,
     state: 'One retained pose, 0 or 1.',
     transition: '0 → 1 via ' + right + '. 1 → 0 via ' + left + '.',
-    geometry: 'The Bit rocker contract with named room outlets.',
+    geometry: 'The Bit rocker contract with named Shared Bit outlets.',
     limits:
-      'In the room the lever is schematic. M-08 placement and its surrounding tracks are unqualified.',
+      'In this component the lever is schematic. M-08 placement and its surrounding tracks are unqualified.',
     source: 'research/vtech/lab/booklet/m08/assembly.mjs',
     lessonId: 'direct-bit',
     receive({token, value}) {
@@ -43,7 +43,7 @@ export function lever(part, id, pose) {
 export const requestProtocol = Object.freeze({
   request: 'C',
   protocol:
-    'Only one C at a time may request an operation. Each room keeps a B helper. External B and simultaneous arrivals are probes outside this protocol.',
+    'Only one C at a time may request an operation. Each Shared Bit keeps a B helper. External B and simultaneous arrivals are probes outside this protocol.',
 });
 export function roomNode(id, pose, stage = 0, template = topology, label = null) {
   const prefix = id === 'direct-shared' ? '' : id + '/';
@@ -66,7 +66,7 @@ export function roomNode(id, pose, stage = 0, template = topology, label = null)
     outputs: ['0', '1', 'Lexit'],
     lessonId: 'direct-shared',
     source,
-    state: 'D stores the bit. C and H store the meeting phase. One B stays in the room.',
+    state: 'D stores the bit. C and H store the meeting phase. One B remains inside the component.',
     transition:
       'S sends C to D and reports the new pose. L sends B to D between two meetings and C to Lexit. At merge4 the material preserves the distinction.',
     geometry: 'Three levers, one barrel, three separators and five merges.',

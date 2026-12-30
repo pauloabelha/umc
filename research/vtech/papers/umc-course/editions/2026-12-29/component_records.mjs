@@ -86,9 +86,9 @@ for(const [key,single] of [['direct-shared',true],['relay',false]]){
  Object.assign(registry[key],{derivation:rows,derivationKind:'room'});
 }
 
-// The phase controller is an exact open cut of the single-barrel room:
+// The phase controller is an exact open cut of the single-barrel Shared Bit:
 // the helper leaves for the data rocker and must return through a sorter.
-// The full-room trace is the evidence; this does not certify a new 3D assembly.
+// The complete Shared Bit trace is the evidence; this does not certify a new 3D assembly.
 const keep=new Set(['B','X','C','H']);
 const boundary=new Map([['L.out','phase.request'],['H.data','H.data'],['D.in','phase.flip'],
  ['C.exit','C.exit'],['Lexit.in','phase.done'],['S0.helper','phase.return'],['S1.helper','phase.return']]);
@@ -114,7 +114,7 @@ for(const priority of ['B','C'])for(const pose of [0,1]){
 registry.phase={id:'phase',kind:'Two-meeting phase controller',inputs:['request','return'],outputs:['flip','done'],
  state:'Tray occupancy, two phase rocker poses, marbles in flight. Ready: B in barrel, C and H rockers at 1.',
  transition:'Accept marble C at request. Emit B to flip. Wait for the same B at return. Emit C at done; return B home. No data bit is owned here.',
- geometry:'Source room geometry shown as an extracted, unplaced logical model; real connecting tracks are not certified.',
+ geometry:'Source Shared Bit geometry shown as an extracted, unplaced logical model; real connecting tracks are not certified.',
  limits:'The return must be from exactly one data-rocker visit. A missing return prevents completion.',
  parts:roomParts.filter(p=>keep.has(p.id)).map(p=>({id:p.id,kind:p.role,inputs:p.inputs,outputs:p.outputs,leaf:p.role==='phase lever'})),
  wires:unique,rows:[['Ready','request · C','Waiting for B','flip · B'],['Waiting for B','return · B','Ready','done · C']],

@@ -253,7 +253,7 @@ def traces(b, data):
         'In the one-barrel model each switch has seven active devices. One action by a device '
         'counts as one contact. These traces give priority to C and hold idle helpers. '
         'Some helpers may still be returning at HALT. Neither count measures elapsed time.')
-    b.sources([('Instruction rules', ISA), ('Room wiring', ENGINE + 'room-topology.mjs'),
+    b.sources([('Instruction rules', ISA), ('Shared Bit wiring', ENGINE + 'room-topology.mjs'),
                ('Trace generator', GENERATOR)])
 
     titles = {

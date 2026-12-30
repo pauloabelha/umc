@@ -32,8 +32,8 @@ SCOPES = {
     'phase':'Open subsystem of the one-barrel Shared Bit. Fan-in at the barrel denotes the parent Merge network; the return inlet is supplied by the data path. The second row ends only after B is home, which may be later than the public exit of C. The complete trace below is executed in the parent.',
     'direct-shared':'Branch is S; Blind is L; the fixed outlet is Lexit (2).',
     'relay':'Same public contract as one barrel. No separate connected stock geometry is certified.',
-    'direct-bidirectional':'Four rooms, paired copies of both digits. This design has modular DEC, not DECJZ.',
-    'direct-fixed-counter':'Six rooms, paired digits and a restored control pair. All rows start at a ready boundary.',
+    'direct-bidirectional':'Four Shared Bits, paired copies of both digits. This design has modular DEC, not DECJZ.',
+    'direct-fixed-counter':'Six Shared Bits, paired digits and a restored control pair. All rows start at a ready boundary.',
 }
 def name(s,root):
     # Model identifiers, not inferred physical labels. Strip only the enclosing path.
@@ -266,7 +266,7 @@ def emit(b,key):
             b.p('This complete request follows the child switch tables in the listed order. The new pose selects the next socket according to the fixed wiring. Transport and helper contacts expand inside the indicated child.')
             columns=['Child and inlet','Before','After','Outlet','Next inlet']
         elif r['derivationKind']=='room':
-            b.p('A Blind request: every contact is taken from the executable schedule, until the same helper is home and the room is ready.')
+            b.p('A Blind request: every contact is taken from the executable schedule, until the same helper is home and the Shared Bit is ready.')
             columns=['Component','Marble B at','Marble C at','Data pose','Boundary']
         else:
             b.p('Follow the local leaf transitions in order, carrying each emitted marble to the next inlet.')
@@ -324,7 +324,7 @@ def program_record(b,data):
     abstract_record(b,'Program (flip and halt)','The instruction sequence defines a reusable component with the program and store retained.',
         {'id':'program','parts':parts,'wires':wires,'inputs':['start'],'outputs':['halt'],
          'state':'Loaded instructions, current location and data word (frame, x).'},
-        rows,'Instruction-level wiring from the actual compiled listing. The table is one complete executed input, not an exhaustive trace of all room contacts. The compiler expands each instruction into the UMC network; a connected physical processor is not qualified.')
+        rows,'Instruction-level wiring from the actual compiled listing. The table is one complete executed input, not an exhaustive trace of all Shared Bit contacts. The compiler expands each instruction into the UMC network; a connected physical processor is not qualified.')
 
 
 def universal_record(b):

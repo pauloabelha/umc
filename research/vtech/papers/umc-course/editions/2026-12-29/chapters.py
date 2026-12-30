@@ -113,7 +113,7 @@ def two(b,data):
 
 def arithmetic(b,data):
     b.chapter('inc','Increment')
-    b.p('A counter for admissions to a room must advance once per person. In a closed loop the count would continue to advance between admissions.')
+    b.p('A counter for admissions to a venue must advance once per person. In a closed loop the count would continue to advance between admissions.')
     b.p('Cut the three return paths to A. Each person releases one marble at A. Collect it at the exit before admitting the next person. The rockers retain their positions between admissions.')
     b.ix('Requests','Increment (INC)','INC')
     b.p('One <b>request</b> lasts from entry at A to an exit. The operation of adding one is called <b>increment</b>, or INC. Starting at 01, A tips from 1 to 0. Its left outlet leads to B, which tips from 0 to 1. The final word is 10.')
@@ -144,7 +144,7 @@ def arithmetic(b,data):
     for key in ['inc','dec']:
         for n,after,out in data[key]:
             assert after==(n+(1 if key=='inc' else -1))%4 and out==int(n==(3 if key=='inc' else 0))
-    b.p('The first row shows what happens at zero. A changes 00 to 01, and B changes 01 to 11. The result is correct for subtraction modulo four, since −1 and 3 differ by four. For an occupancy counter the same transition would record three people in an empty room. The Underflow exit identifies the error, but the digits have already changed.')
+    b.p('The first row shows what happens at zero. A changes 00 to 01, and B changes 01 to 11. The result is correct for subtraction modulo four, since −1 and 3 differ by four. For an occupancy counter the same transition would record three people in an empty venue. The Underflow exit identifies the error, but the digits have already changed.')
     b.note('Proof  /  The borrow',
         'Suppose the word ends in k zeros and has a 1 to their left. Clearing that 1 subtracts 2<super>k</super>. Setting all k lower bits adds 2<super>k</super> − 1, the sum of their weights. The net change is −1. If every bit was 0, all become 1 and the borrow reaches Underflow.')
     b.exercise(1,'Apply DEC twice, starting at 00. Give the exit and final word for each request.',
@@ -271,15 +271,15 @@ def shared(b):
     b.ix('Branch','Blind')
     b.p('The direct inlet S is called <b>Branch</b> because the new value of D selects the exit. The inlet L leading to the barrel is called <b>Blind</b>. On this route C always leaves by exit 2, whichever value D takes. H.data denotes the path from the helper rocker to D.')
     b.block(visits([('C',['S','Join','D','S0 or S1','0 or 1']),('B',['H.data','Join','D','S0 or S1','Barrel'])],50))
-    b.ix('Shared Bit','Room','Public exit')
-    b.p('The two inlets act on a single stored digit D. Enclose the parts in a room with two public inlets, S and L, and three public exits, 0, 1 and 2. A request enters and leaves as C. B stays in the room. This arrangement is called a <b>Shared Bit</b>.')
+    b.ix('Shared Bit','Public exit')
+    b.p('The two inlets act on a single stored digit D. The assembled <b>Shared Bit</b> has two inlets, S and L, and three outlets, 0, 1 and 2. C enters and leaves; B remains inside the component.')
     b.ix('Shared Bit','Branch','Blind')
     b.block(table(['Inlet','Old D','Who flips D','New D','Where C leaves'],[
              ['S   Branch','0','C','1','1   Right'],['S   Branch','1','C','0','0   Left'],
              ['L   Blind','0','B','1','2   Fixed'],['L   Blind','1','B','0','2   Fixed']],
              [1.2,.75,1.25,.8,1.45],rh=26,mono=[1,2,3],highlight=[2,3]))
     b.lesson('direct-shared')
-    b.p('The one-barrel candidate model uses eight powered wheels to return the marbles to the required heights. The room retains its own helper.')
+    b.p('The one-barrel candidate model uses eight powered wheels to return the marbles to the required heights. Each Shared Bit retains its own helper.')
     emit(b,'direct-shared')
     b.ix('Contact','Readiness','Public exit')
     b.p('A <b>contact</b> is one action of an active part. In the '+b.ref('room-trace','record of one repair')+', B reaches D at step 5 and tips it at step 6. C leaves at step 10. At that instant B still has to pass X and H. In another order of events, X could have sorted B before C left, leaving only H. If B also passed H, it would already be home.')
@@ -294,7 +294,7 @@ def shared(b):
     b.ix('Two-barrel design')
     relay_map(edges) # Check the source sockets; use the common wiring grammar below.
     b.lesson('direct-shared&layer=umc&returns=relay')
-    b.p('The release at B2 requires B to have passed through D. X2 sends C to exit 2 and B home to B1. On a Branch request C visits D directly and leaves through S0 or S1, without disturbing B. The four outcomes can now be compared with those of the one-barrel room.')
+    b.p('The release at B2 requires B to have passed through D. X2 sends C to exit 2 and B home to B1. On a Branch request C visits D directly and leaves through S0 or S1, without disturbing B. The four outcomes can now be compared with those of the one-barrel Shared Bit.')
     rows=[]
     for inlet,old,who,new,exit_id in results:
         assert (new,who,exit_id)==(1-old,'C' if inlet=='S' else 'B',str(new) if inlet=='S' else 'Lexit')
@@ -304,7 +304,7 @@ def shared(b):
     b.p('The two circuits agree on every row. Replacing two phase rockers with a barrel and sorter leaves seven active parts. Blind now takes eight contacts from readiness to readiness. There are two releases, two visits to each of X1 and X2, one to D and one to S0 or S1. The contact count gives no bound on travel time. The two-barrel design still requires physical tests.')
     b.exercise(1,'Start with D at 1 and apply S followed by L. Repeat from the same initial position in the reverse order. Which observation distinguishes the two runs?',
         'S then L gives exits 0 and 2. L then S gives 2 and 1. The Branch exit distinguishes them. The final position is 1 in both cases because each run flips D twice.')
-    b.exercise(2,'In the one-barrel room the return from S0 is broken. For which initial D does Blind fail? Why can C no longer reach exit 2?',
+    b.exercise(2,'In the one-barrel Shared Bit the return from S0 is broken. For which initial D does Blind fail? Why can C no longer reach exit 2?',
         'Begin at 1. B tips D to 0 and reaches S0. The broken track prevents B from returning for the second release. C can reach the tray but cannot leave at exit 2, regardless of the order in which B and C left the first time.')
     b.sources([('One-barrel wiring',ROOM),('Return paths',SOURCE+'joint-room/README.md'),
                ('Two-barrel wiring',SOURCE+'relay/wiring.mjs'),('Contact orders',SOURCE+'relay/test.mjs'),('Relay proof',GIT+'research/shared-toggle/universality/Relay.lean')])
@@ -314,7 +314,7 @@ def guard(b):
     b.chapter('decjz','Decrement or jump if zero')
     b.ix('DECJZ')
     b.p('Two Shared Bits connected by fixed tracks can perform DECJZ. Starting with 11, a sale clears A and ends at 10. Starting with 00, the ordinary subtraction first produces 11. The machine must then clear A and continue to B to restore 00. The distinction between the two visits to A is the inlet used.')
-    b.p('A fresh request enters the Branch inlet A.S. The return from underflow enters the Blind inlet A.L. These inlets change the same digit but have distinct exits. Either room design implements this rule. The mechanical simulation uses the one-barrel design.')
+    b.p('A fresh request enters the Branch inlet A.S. The return from underflow enters the Blind inlet A.L. These inlets change the same digit but have distinct exits. Either Shared Bit design implements this rule. The mechanical simulation uses the one-barrel design.')
     b.p('At A.S a new 0 ends the subtraction. A new 1 sends the borrow to B.S. A new 0 there also ends the subtraction. These two 0 exits can join at Decremented because both require the same continuation.')
     b.p('For example, a sale from 10 changes A to 1 and B to 0. The control marble follows A.S and B.S, then reaches Decremented with 01 stored. It never enters the repair track.')
     b.ix('Zero exit','DECJZ')
@@ -323,8 +323,7 @@ def guard(b):
     b.lesson('direct-decjz')
     b.p('The only route to exit 1 of B requires both rockers to have changed from 0 to 1. The word began at 00 and is now 11. Connect exit 1 of B to A.L. The helper in A clears the low bit, leaving 10. Only after that flip can C take exit 2 of A to B.L. The helper in B clears the high bit. Exit 2 of B now leads to Zero.')
     b.block(seq(['00','01','11','10','00'],['Start','C at A','C at B','A’s helper','B’s helper'],82,2))
-    b.ix('Room')
-    b.p('B in the word BA denotes the high room. The label B inside either room denotes its ordinary helper marble. The two helpers are distinct. Only the control marble C moves between rooms.')
+    b.p('In the word BA, B denotes the high Shared Bit. Inside each Shared Bit, B denotes its own ordinary helper marble. Only C travels between the two components.')
     b.note('Proof and cost  /  Four possible words',
        'From 01 and 11, A.S alone clears A and reports Decremented, leaving 00 and 10 respectively. From 10, A.S sets A and B.S clears B, leaving 01 at Decremented. From 00, two Branch visits and two Blind visits restore 00 and report Zero. These four cases exhaust the inputs and require one, two or four Shared Bit visits.')
     b.h('Readiness for the next request')
@@ -333,20 +332,20 @@ def guard(b):
         ['1','10','A.S   B.S','Decremented','01'],['2','01','A.S','Decremented','00'],
         ['3','00','A.S   B.S   A.L   B.L','Zero','00'],['4','00','A.S   B.S   A.L   B.L','Zero','00']],
         [.9,.7,2.3,1.5,.65],rh=27,mono=[1,2,4],highlight=[2]))
-    b.p('The candidate assembly uses two one-barrel rooms. Eight powered wheels in each room and eleven between them give 27 wheels in this layout.')
+    b.p('The candidate assembly uses two one-barrel Shared Bits. Eight powered wheels in each component and eleven between them give 27 wheels in this layout.')
     times,grid=releases()
     b.ix('Simulation tick','Readiness')
-    b.p('In the first simulated request from 00, C crossed Zero while the high room’s helper was still returning. The three times below are measured from admission. One simulation tick is 1/960 of a second.')
+    b.p('In the first simulated request from 00, C crossed Zero while the high Shared Bit’s helper was still returning. The three times below are measured from admission. One simulation tick is 1/960 of a second.')
     b.block(seq(times,['C exits at Zero','Last helper at collector','Ready for another drop'],77))
     b.p('In a longer run the same two helpers completed eight consecutive requests from 00. The machine was ready again at tick 1,364,245, including preparation. All 14 requests in the series covering the four initial words passed. Those runs used particular release conditions.')
     b.h('Detecting an incorrect path')
     b.ix('False successes','Release timing')
     b.p('Starting from 01, the simulator ran two requests at each of nine combinations of release position and drive timing. The first request always sold the last ticket. Every second request ended at Zero with the word 00. The table compares the paths taken on the second requests with the prescribed sequence of openings.')
     b.block(grid)
-    b.p('At a drive offset of −0.25 s the wheels were a quarter of a second behind. With the drop centred, C crossed S0.helper, an opening reserved for the helper. With the drop shifted by +1 mm, C crossed the junction outlet merge3.out twice in succession before the first release and once before the second. The intended route crosses it once before each release. Both departures from the prescribed route occurred in the low room. A test confined to the final word and exit would have accepted both.')
+    b.p('At a drive offset of −0.25 s the wheels were a quarter of a second behind. With the drop centred, C crossed S0.helper, an opening reserved for the helper. With the drop shifted by +1 mm, C crossed the junction outlet merge3.out twice in succession before the first release and once before the second. The intended route crosses it once before each release. Both departures from the prescribed route occurred in the low Shared Bit. A test confined to the final word and exit would have accepted both.')
     b.p('At the same drive offset, the earlier wheel jammed at −1 mm. The revised wheel cleared that jam, but the number of correct paths across the eighteen requests fell from 17 to 16. In 37 further trials, removing a connection or lift prevented success in every case. These tests establish that the removed parts mattered on the tested routes. They cannot exclude other failures.')
     b.exercise(2,'C has reached Zero while the high helper is still returning. What follows about the word, the route and readiness for a new request?',
-        'In the ideal circuit Zero implies the repaired word 00. On a physical board the observed crossing alone establishes neither the word nor the path. Check the digits and the sequence of ports separately. The helper must still return before the room is fully ready.')
+        'In the ideal circuit Zero implies the repaired word 00. On a physical board the observed crossing alone establishes neither the word nor the path. Check the digits and the sequence of ports separately. The helper must still return before the Shared Bit is fully ready.')
     b.sources([('DECJZ connections',SOURCE+'connected/contract.mjs'),('Failed and successful paths',LABS)])
 
 
