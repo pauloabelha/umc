@@ -1,77 +1,77 @@
 \documentclass[10pt,a4paper]{article}
+\usepackage{needspace}
 \usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,lmodern,hyperref}
-\setlength\textwidth{157mm}\setlength\textheight{237mm}
+\setlength\textwidth{157mm}\setlength\textheight{240mm}
 \setlength\oddsidemargin{1.1mm}\setlength\evensidemargin{1.1mm}
 \setlength\topmargin{-9mm}\setlength\headheight{20pt}\setlength\headsep{14pt}
 \setlength\footskip{26pt}
-\setlength\parindent{0pt}\setlength\parskip{5.4pt plus 1pt minus .6pt}
-\linespread{1.055}
+\setlength\parindent{0pt}\setlength\parskip{4.4pt plus 1pt minus .6pt}
+\linespread{1.02}
 \definecolor{ink}{HTML}{153148}\definecolor{sea}{HTML}{006450}
 \definecolor{thin}{HTML}{B5CBCE}\definecolor{paper}{HTML}{EEF7F2}
-\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={One pin and its nearest neighbour},pdfauthor={Universal Marble Computer project}}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={One Pin and Its Nearest Neighbour},pdfauthor={Paulo Abelha Ferreira}}
 \newcommand{\N}{\mathbb N}\newcommand{\Z}{\mathbb Z}\newcommand{\F}{\mathcal F}
 \newcommand{\Sone}{\Sigma^0_1}\newcommand{\Pone}{\Pi^1_1}
 \newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
 \newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
-\newcommand{\hd}[1]{\par\vspace{3pt}{\color{sea}\sffamily\bfseries\large #1}\par\nobreak}
-\newcommand{\pg}[2]{\clearpage\def\running{#1}\phantomsection\pdfbookmark[1]{#2}{note\thepage}{\color{ink}\sffamily\bfseries\LARGE #2\par}\vspace{3pt}}
+\newcommand{\hd}[1]{\Needspace{4\baselineskip}\par\vspace{3pt}{\color{sea}\sffamily\bfseries\large #1}\par\nobreak}
+\newcommand{\pg}[2]{\Needspace{8\baselineskip}\par\bigskip\phantomsection\pdfbookmark[1]{#2}{note\thesection}\stepcounter{section}{\color{ink}\sffamily\bfseries\LARGE #2\par}\vspace{3pt}}
 \newcommand{\statement}[2]{\par\smallskip\begingroup\setlength\fboxsep{9pt}\colorbox{paper}{\parbox{\dimexpr\linewidth-18pt\relax}{\color{ink}\textbf{#1}\enspace #2}}\endgroup\par\smallskip}
-\newcommand{\running}{Overview}
+\newcommand{\running}{One Pin and Its Nearest Neighbour}
 \makeatletter
 \def\ps@note{\def\@oddhead{\vbox{\hbox to\textwidth{\small\color{sea}\sffamily\bfseries PINNED SANDPILES\hfil\normalfont\small\sffamily\color{ink}\running}\vskip 5pt\color{thin}\hrule}}\let\@evenhead\@oddhead
-\def\@oddfoot{\hbox to\textwidth{\small\sffamily\color{sea}Universal Marble Computer project\quad /\quad 29 December 2026\hfil\color{ink}\bfseries\thepage}}\let\@evenfoot\@oddfoot}
+\def\@oddfoot{\hbox to\textwidth{\small\sffamily\color{sea}\hfil\color{ink}\thepage\hfil}}\let\@evenfoot\@oddfoot}
 \makeatother
 \pagestyle{note}\raggedbottom\emergencystretch=1.5em
 \begin{document}
-\fontsize{10.95}{13.6}\selectfont
-\pg{The question}{One pin and its nearest neighbour}
-{\sffamily\large\color{sea}Joint Presburger definability on the square lattice\par}
-\textbf{Abstract.} Prescribe $n$ topplings at the origin of the empty square lattice. A parabola vanishing on the line $x=j$ bounds how far the resulting counts can reach. We use it to answer a question of Lupercio about definability as $n$ varies. A separate argument gives the deficit at a fixed neighbour.
+\fontsize{10.95}{13.0}\selectfont
+\pg{The question}{One Pin and Its Nearest Neighbour}
+{\sffamily\large\color{sea}Explosion, recurrence, and arithmetic definability in Abelian sandpiles\par}
 
-\hd{What the pin prescribes}
-Use $\N=\{0,1,\ldots\}$ and $\Delta F(x)=\sum_{y\sim x}F(y)-4F(x)$, with all four neighbours on $\Z^2$. For stable $b:\Z^2\to\{0,1,2,3\}$ and nonempty finite $S$, set
+{\large Paulo Abelha Ferreira\par}
+{\small Rio de Janeiro, Brazil\quad\href{mailto:pauloabelha@gmail.com}{\texttt{pauloabelha@gmail.com}}\par}
+
+\textbf{Abstract.} Prescribe $n$ firings at the origin of a stable square-lattice sandpile. The least compatible firing count at its nearest neighbour is Presburger definable as a function of $n$ exactly when some finite addition makes the background explode. This holds without periodicity. Recurrence makes the neighbour's deficit sublinear, while the capacity to stabilize finite additions determines whether it is bounded. On the empty lattice the deficit is asymptotic to $\pi n/\log n$. A quadratic barrier already disproves joint definability with variable position.
+
+\hd{Introduction}
+A site of $\Z^2$ with at least four grains may fire, sending one grain to each of its four axial neighbours. Write $y\sim z$ for adjacency and $\Delta F(z)=\sum_{y\sim z}F(y)-4F(z)$. A background $b$ is stable if all heights belong to $\{0,1,2,3\}$. Write $\N=\{0,1,\ldots\}$. For a finitely supported prescription $g:\Z^2\to\N$ define the least admissible field
 \[
- U_n=C_b(n\mathbf1_S)=\min\{F:\Z^2\to\N\mid F\ge n\mathbf1_S,\ b+\Delta F\le3\}.
+ C_b(g)=\min\{F:\Z^2\to\N\mid F\ge g,\ b+\Delta F\le3\},
+ \qquad U_n=C_b(n\mathbf1_S),
 \]
-The constant $n$ works. At each site choose a field attaining the minimum there. Taking pointwise minima leaves its centre unchanged and only decreases the neighbouring values. The minimum is therefore admissible and equals $n$ on $S$. Negative resulting heights are permitted. No boundary condition is imposed at infinity.
+where $S$ is a nonempty finite set of pins and $\mathbf1_S$ its indicator. The constant field $\max g$ is admissible. At each centre a field attaining the pointwise minimum exists by integrality. Replacing its neighbours by their minima preserves the inequality there. Thus the minimum is admissible and $U_n=n$ on $S$. We allow negative resulting heights and impose no condition at infinity.
 
-Lupercio [1, \S1.2, (1.1), Theorem 1.3] proves definability for each fixed prescription on a stable doubly periodic background. In \S9, p.~54, he asks whether one formula works with the common count $n$ free.
+Presburger arithmetic uses integer addition, order, constants and quantifiers. For doubly periodic $b$, Lupercio [1, Theorem 1.3] gives a formula for each fixed prescription. Can one formula describe $m=U_n(x,y)$ as $n$ varies [1, \S9, p.~54]? No, already for $b=0$ at $(1,0)$. Why does definability fail even for $n\mapsto U_n(1,0)$ with $S=\{0\}$? What global property determines the answer at a fixed site?
 
-\statement{Counterexample.}{For $b=0$ and $S=\{0\}$ the relation $m=U_n(x,y)$ in the four variables $n,x,y,m$ is not Presburger definable.}
+Call $b$ \emph{explosive} if some finite nonnegative addition causes infinitely many firings at a site in parallel rounds. Each unstable site fires once per round.
 
-\textbf{Proof.} For $j\ge0$ use $F_j(x,y)=(j-x)^2$. Its Laplacian is two everywhere. If $n\le j^2$ it is admissible and vanishes at $(j,0)$. Thus
-\[
-                         U_n(j,0)>0\quad\Longrightarrow\quad j^2<n .
-\]
-Reflecting and swapping coordinates therefore confines $U_n$ to a finite square. For $j\ge1$ the height inequality gives $U_n(j-1,0)+1\le4(U_n(j,0)+1)$. Iterating gives $n+1\le4^j(U_n(j,0)+1)$, so $n=4^j$ reaches every chosen $j$.
+\statement{Theorem 1.}{For any stable $b$ and any fixed $z$ in the infinite component of $\Z^2\setminus S$, the graph of $n\mapsto U_n(z)$ is Presburger definable if and only if $b$ is explosive. In that case $n-U_n(z)$ is eventually constant. Otherwise it tends to infinity and is $o(n)$.}
 
-A defining formula would make $\{(n,j)\in\N^2:U_n(j,0)>0\}$ semilinear [2]. Write integer variables as differences of naturals if needed. In a finite union of linear sets, unbounded $j$ requires a generator with positive second coordinate. Along the resulting ray $n$ is affine while $j^2$ is quadratic, a contradiction. \hfill$\square$
-
-\statement{Verification.}{Lean 4.24.0 proves \texttt{Pin.noJointFormula} directly from first-order additive arithmetic, using finite residual predicates in place of [2]. The fixed-neighbour estimate $n-U_n(1,0)\sim\pi n/\log n$ and all results in Sections 1--5 have paper proofs only. Conjecture 9.4 of [1] concerns a different problem.}
+The empty lattice is nonexplosive by the confinement bound of Section 3. Thus even the fixed-neighbour graph fails to be definable. The appendix gives a direct proof for the joint graph. On explosive backgrounds the formula can depend on $z$. Theorem 1 leaves joint definability in $(n,x,y,m)$ unsettled there.
 
 \pg{A local criterion}{1. A single observation detects explosion}
-For this section $b$ need not be periodic. Call $b$ explosive if some finite nonnegative addition admits no pointwise finite stabilizing field. Such a field for an addition $r$ is a function $v:\Z^2\to\N$ with $b+r+\Delta v\le3$. It may have infinite support. By least action the existence of $v$ is equivalent to pointwise stabilization. At a first excess over $v$ the centre count would equal its budget and the neighbours would be within theirs, so the height would be at most three. This rules out the firing. Parallel rounds can be serialized. Their bounded counts eventually stop changing on each five-site stencil, so the limit satisfies the inequality. Conversely a pointwise finite limiting odometer itself works.
+In Sections 1 and 2 we prove Theorem 1. A finite addition is a finitely supported function $r:\Z^2\to\N$. A stabilizing field for $r$ is a function $v:\Z^2\to\N$ with $b+r+\Delta v\le3$. It may have infinite support. By least action the existence of $v$ is equivalent to pointwise stabilization. At the first attempted firing beyond $v$ the centre count would equal its budget and the neighbours would be within theirs, so the height would be at most three. This rules out the firing. Parallel rounds can be serialized. Their bounded counts eventually stop changing on each five-site stencil, so the limit satisfies the inequality. Conversely a pointwise finite limiting odometer itself works.
 
-\statement{Theorem 1.}{Fix any $x$ in the infinite component of $\Z^2\setminus S$. If $b$ is explosive, $U_n(x)=n-c_x$ eventually. Otherwise $n-U_n(x)$ tends to infinity and is $o(n)$. In particular the graph of $n\mapsto U_n(x)$ is Presburger definable exactly in the explosive case.}
+The cumulative firing count in the limit is called the \emph{odometer}. This argument shows it is the least stabilizing field. If one site fires infinitely often, each neighbour must do so too, since it receives infinitely many grains.
 
 \hd{Increasing the pin}
 Let $d_n=n-U_n$. Monotonicity and comparison with $U_n+1$ give $0\le U_{n+1}-U_n\le1$, so $d_n$ increases weakly. At every $x\notin S$ we have $0\le b(x)+\Delta U_n(x)\le3$. Indeed a negative height would allow us to lower the positive count there by one while keeping every inequality. Consequently
 \[
                     \sum_{y\sim x}d_n(y)\le 4d_n(x)+3 \qquad (x\notin S).
 \]
-A bound at one site propagates throughout its component. On every finite component of the complement the deficits are uniformly bounded. There $\Delta d_n\ge-3$, with zero boundary values on $S$. Compare with $3/4$ times the expected exit time of simple random walk, which has Laplacian $-3$ in the component. The discrete maximum principle applies.
+Each deficit is nonnegative, so a uniform bound at one site bounds every neighbour. Iterating along a fixed path gives a bound at each site of the component. On every finite component of the complement the deficits are uniformly bounded. There $\Delta d_n\ge-3$, with zero boundary values on $S$. Compare with $3/4$ times the expected exit time of simple random walk, which has Laplacian $-3$ in the component. The discrete maximum principle applies.
 
 \hd{How much can the pins absorb?}
 Define an addition supported on $S$ by
 \[
  q_n(s)=3-b(s)-\Delta U_n(s)=3-b(s)+\sum_{y\sim s}d_n(y),\qquad Q_n=\sum_{s\in S}q_n(s).
 \]
-These integers are nonnegative and nondecreasing. The field $U_n$ stabilizes $q_n$.
+Set $q_n=0$ off $S$. These integers are nonnegative and nondecreasing. The field $U_n$ stabilizes $q_n$ because the resulting height is exactly three at every pin and at most three elsewhere.
 
 \textbf{Strict comparison.} Any field $v$ stabilizing $q_n+\mathbf1_S$ exceeds $n$ at every pin. Otherwise $k=n-\min_S v\ge0$. Then $v+k$ is admissible, dominates $U_n$ and touches it at a minimizing pin $s$. There $\Delta v(s)\ge\Delta U_n(s)$, contradicting the extra grain. In particular $U_n\le v$ by admissibility. The extra grain at every pin ensures that this argument works whichever pin minimizes $v$. This argument avoids identifying a pin with a physical input of the same size.
 
 \hd{A pin is different from a physical addition}
-On the empty lattice with one pin, $U_4$ is four at zero, one at its four neighbours and zero elsewhere. This field is admissible and the five displayed counts are forced by the inequalities. Thus $q_4(0)=15$. Fifteen grains at the origin give three legal topplings there. Sixteen give four, then one at each neighbour and one more at zero. The pinned value lies strictly between the two physical counts.
+On the empty lattice with one pin, $U_4$ is four at zero, one at its four neighbours and zero elsewhere. This field is admissible and the five displayed counts are forced by the inequalities. Thus $d_4(1,0)=3$ and $q_4(0)=15$. Fifteen grains at the origin give three legal topplings there. Sixteen give four, then one at each neighbour and one more at zero. The pinned value lies strictly between the two physical counts.
 
 \pg{From pins to physical additions}{2. Why the deficit has zero slope}
 \hd{From one site to any finite input}
@@ -88,9 +88,27 @@ Some vertex of the unique infinite component touches $S$. Since all finite compo
 \hd{Recurrence rules out linear growth}
 For $n\ge1$, the fields $U_n/n$ take values in $[0,1]$. Along any subsequence tending to infinity one may extract a further subsequence converging at all sites. Its limit $f$ is superharmonic since $\Delta U_n\le3$. It equals one on $S$. Stop simple random walk at the earlier of time $t$ and the hit of a fixed pin. The supermartingale inequality gives $f(x)\ge\Pr_x(\text{hit by time }t)$. Recurrence [3] makes the right side tend to one. Every limit is therefore identically one, so $d_n(x)=o(n)$ for each fixed $x$.
 
-If the graph of $U_n(x)$ were Presburger, so would be that of $d_n(x)$. An unbounded nonnegative sublinear function cannot have semilinear graph, by the ray argument on page 1. Conversely an eventually constant deficit gives a definable graph, with finitely many exceptions listed individually. This proves Theorem 1. \hfill$\square$
+A linear set consists of a base vector plus all nonnegative integer combinations of finitely many generators. A semilinear set is a finite union of linear sets. If the graph of $U_n(x)$ were Presburger definable, the graph of $d_n(x)$ would be semilinear by [2]. An unbounded deficit forces some linear set to have a generator $(a,c)$ with $c>0$. Since the graph is single-valued, $a>0$ as well. From its base $(n_0,h_0)$ we obtain
+\[
+ \frac{d_{n_0+ka}(x)}{n_0+ka}=\frac{h_0+kc}{n_0+ka}\longrightarrow\frac ca>0,
+\]
+contradicting $d_n(x)=o(n)$. Conversely an eventually constant deficit gives a definable graph, with finitely many exceptions listed individually. This proves Theorem 1. \hfill$\square$
 
-\statement{Quantifiers.}{The constants and the exceptional list depend on the fixed site. The equivalence gives no uniform algorithm for finding them or for deciding explosion. For a single pin $s$ and $m$ physical grains at $s$, the exact decision condition for pointwise stabilization is $\exists n,\ m\le q_n(s)$. If a stabilizer has value $n$ at $s$, compare it with $U_n$ at that touching site. The converse uses $U_n$ itself.}
+\hd{The binary response}
+For $S=\{0\}$ put $e=(1,0)$.
+
+\statement{Binary response corollary.}{The sequence $w_k=U_{k+1}(e)-U_k(e)\in\{0,1\}$ is eventually periodic exactly when $b$ is explosive. On the empty lattice,
+$\#\{0\le k<N:w_k=0\}\sim\pi N/\log N$.}
+
+The zero count telescopes to $d_N(e)$ since $U_0=0$. In the explosive case there are only finitely many zeros. Otherwise there are infinitely many with density zero, impossible in an eventually periodic sequence. The asymptotic follows in Section 3.
+
+\hd{Effectivity}
+The constants and the exceptional list depend on the fixed site. The equivalence gives no uniform algorithm for finding them or for deciding explosion. For a single pin $s$ and $m$ physical grains at $s$, the following equivalence holds:
+\[
+ \text{pointwise stabilization of }m\delta_s\quad\Longleftrightarrow\quad
+ \exists n\in\N,\quad m\le q_n(s).
+\]
+Here $\delta_s$ is the indicator of $\{s\}$. If a stabilizer has value $n$ at $s$, it dominates $U_n$ and touches it at $s$, so the height inequality gives $m\le q_n(s)$. In the other direction $U_n$ itself works. This is a semi-decision criterion whenever the charges can be computed. In the periodic case one may also enumerate Presburger graphs of stabilizers and check their defining inequalities by Presburger arithmetic. A positive instance has such a witness $U_n$ by [1, Theorem 1.3]. No effective presentation of an arbitrary background is assumed.
 
 \pg{An asymptotic inversion}{3. The logarithm and the constant}
 Suppose $0\le b\le2$, or more generally $b$ lies below a translate of the following background for some fixed $m\ge1$. Put two grains on the horizontal and vertical lines through $m\Z^2$ and three grains elsewhere. This includes configurations with a proportion of threes arbitrarily close to one.
@@ -100,18 +118,18 @@ Suppose $0\le b\le2$, or more generally $b$ lies below a translate of the follow
        4n=\frac{Q_n}{\pi}\log Q_n+O(Q_n),\qquad
        Q_n\sim\frac{4\pi n}{\log n}.
 \]
-For $S=\{0\}$ and each fixed $x$, $4(n-U_n(x))=Q_n a(x)+O_x(\sqrt{Q_n})$, with $a$ the simple random walk potential kernel. All logarithms are natural.}
+For $S=\{0\}$ and each fixed $x$, $4(n-U_n(x))=Q_n a(x)+O_x(\sqrt{Q_n})$, where $a(x)=\sum_{k\ge0}(\Pr_0(X_k=0)-\Pr_x(X_k=0))$ for simple random walk $X$ (each step chooses a neighbour uniformly). All logarithms are natural.}
 
 \hd{Controlling the support without guessing the physical input}
-Write $U=U_n$, $q=q_n$, $Q=Q_n$. Fix an intersection $o$ of the dominating grid. For the grid background with a physical source of $N$ grains at $o$, Fey, Levine and Peres [4, Theorem 1.2] give a finite odometer $w$ supported within radius $O_m(\sqrt{N+1})$. Here $d=2$, and translation puts the source at their origin. Take
+Write $U=U_n$, $q=q_n$, $Q=Q_n$. Fix an intersection $o$ of the dominating grid. For the grid background with a physical source of $H$ grains at $o$, Fey, Levine and Peres [4, Theorem 1.2] give a finite odometer $w$ supported within radius $O_m(\sqrt{H+1})$. Translating $o$ to the origin gives their two-dimensional setting. Take
 \[
- N=\sum_{s\in S}4^{\|s-o\|_1}(q(s)+1)=O_{m,S}(Q+1).
+ H=\sum_{s\in S}4^{\|s-o\|_1}(q(s)+1)=O_{m,S}(Q+1).
 \]
-The same $w$ is a budget on $b$ by domination. The legal delivery prefix $L$ of Section 2 on $b$ satisfies $L\le w$ by first excess and $N\delta_o+\Delta L\ge q+\mathbf1_S$. Thus
+Since $b$ lies below the grid background, $w$ also stabilizes the same input on $b$. The legal delivery prefix $L$ of Section 2 on $b$ satisfies $L\le w$ by first excess and $H\delta_o+\Delta L\ge q+\mathbf1_S$. Thus
 \[
  b+q+\mathbf1_S+\Delta(w-L)\le3,\qquad U\le w-L\le w ,
 \]
-where the middle comparison uses Section 1. This bounds the radius for $U$ by $O(\sqrt{Q+1})$. The delivery argument stabilizes every finite addition, so $Q\to\infty$ by Section 2.
+where the bound on $U$ uses strict comparison from Section 1. This bounds the radius for $U$ by $O(\sqrt{Q+1})$. The delivery argument stabilizes every finite addition, so $Q\to\infty$ by Section 2.
 
 Set $D=q+\Delta U$. Then $0\le b+D\le3$ by the off-pin minimality argument and the definition of $q$ at the pins. Hence $|D|\le3$, its support lies in the disk enlarged by one, and $\sum D=Q$. The kernel [3, Section 4.4] satisfies $a(0)=0$, $\Delta a=4\delta_0$ and $a(x)=(2/\pi)\log|x|+c+O(|x|^{-2})$ away from zero. Summation by parts gives
 \[
@@ -119,7 +137,14 @@ Set $D=q+\Delta U$. Then $0\le b+D\le3$ by the off-pin minimality argument and t
 \]
 At a fixed pin the second sum costs $O(Q)$. Replace $a(x-y)$ by $(\log Q)/\pi$ in the first. The absolute error is $O(Q)$, since at distances $2^{-j}\sqrt Q$ there are $O(4^{-j}Q)$ sites per dyadic annulus and the error per site is $O(1+j)$. Stop at distance one and account separately for the centre and the bounded number of outer annuli. This proves the first formula. Taking logs gives $\log n=\log Q+\log\log Q+O(1)$ and hence $\log Q\sim\log n$, proving the second.
 
-For a single pin, subtract (1) at $x$ from (1) at zero. The difference of the two kernels in the $D$ sum is $O_x((1+|y|)^{-1})$, hence costs $O_x(\sqrt Q)$ in total. The remaining term is $Q a(x)$. By symmetry and $\Delta a(0)=4$, $a(e)=1$. This gives the constant $\pi$ on page 1. \hfill$\square$
+\hd{The exact nearest-neighbour identity}
+For $b=0$ and $S=\{0\}$, rotations preserve the admissible class and therefore its least member. All four neighbours have the same deficit. Writing $q_n$ for the sole charge $q_n(0)$ gives
+\[
+ q_n=3+4d_n(1,0),\qquad 4\bigl(n-U_n(1,0)\bigr)=Q_n-3.
+\]
+At $n=4$ this gives $15=3+4\cdot3$, as in Section 1. Substitution of the asymptotic for $Q_n$ yields $d_n(1,0)\sim\pi n/\log n$ directly.
+
+For general backgrounds in Theorem 2 with a single pin at zero, subtract (1) at $x$ from (1) at zero. The difference of the two kernels in the $D$ sum is $O_x((1+|y|)^{-1})$, hence costs $O_x(\sqrt Q)$ in total. The remaining term is $Q a(x)$. This proves the fixed-site estimate. \hfill$\square$
 
 \pg{Several pins}{4. Where the added grains go}
 \hd{Harmonic measure}
@@ -129,40 +154,36 @@ Translate the lattice so that $0\in S$ before applying [3], then translate back.
 \]
 Here and below constants may also depend on the chosen dominating grid.
 
-For a signed weight $\nu$ on $S$ let $A_\nu(x)=\sum_s\nu(s)a(x-s)$. The potential $A_\mu$ is constant on $S$. Indeed for $s,t\in S$ the bounded function $a(x-s)-a(x-t)$ is harmonic off $S$ and tends to zero at infinity. Stop at time $t$ or the first hit of $S$, whichever comes first. Recurrence and bounded convergence allow $t\to\infty$. Sending the starting site to infinity gives $A_\mu(s)-A_\mu(t)=0$ by symmetry.
+For a signed weight $\nu$ on $S$ let $\Phi_\nu(x)=\sum_s\nu(s)a(x-s)$. The potential $\Phi_\mu$ is constant on $S$. Indeed for $s,t\in S$ the bounded function $a(x-s)-a(x-t)$ is harmonic off $S$ and tends to zero at infinity. Stop at time $T$ or the first hit of $S$, whichever comes first. Recurrence and bounded convergence allow $T\to\infty$. Sending the starting site to infinity gives $\Phi_\mu(s)-\Phi_\mu(t)=0$ by symmetry.
 
-Fix $s_0\in S$. The linear map sending $\nu$ to its mass and the $|S|-1$ differences $A_\nu(s)-A_\nu(s_0)$ is invertible. If these data vanish, $A_\nu$ tends to zero at infinity because the mass is zero. It is bounded and constant on $S$, hence constant everywhere by stopping at $S$. Now $4\nu=\Delta A_\nu=0$.
+Fix $s_0\in S$. The linear map sending $\nu$ to its mass and the $|S|-1$ differences $\Phi_\nu(s)-\Phi_\nu(s_0)$ is invertible. If these data vanish, $\Phi_\nu$ tends to zero at infinity because the mass is zero. It is bounded and constant on $S$, hence constant everywhere by stopping at $S$. Now $4\nu=\Delta \Phi_\nu=0$.
 
 Subtract (1) at any two pins. Both counts equal $n$, and the kernel difference in the $D$ sum costs $O_S(\sqrt Q)$ as before. Thus the data of $q-Q\mu$ consist of zero mass and differences of order $O_S(\sqrt Q)$. Inverting the fixed map proves the claim. The same subtraction at any fixed $x$ yields
 \[
-                  4d_n(x)=Q_n\big(A_\mu(x)-A_\mu(s_0)\big)+O_{S,x}(\sqrt{Q_n}).
+                  4d_n(x)=Q_n\big(\Phi_\mu(x)-\Phi_\mu(s_0)\big)+O_{S,x}(\sqrt{Q_n}).
 \]
 
 \hd{A spatial consequence}
-Let $r=\operatorname{dist}(x,S)$. Uniformly in $x$, with $\log^+ z=\max(0,\log z)$,
+Let $\rho=\operatorname{dist}(x,S)$. Uniformly in $x$, with $\log^+ z=\max(0,\log z)$,
 \[
-         U_n(x)=\frac{Q_n}{4\pi}\log^+\!\frac{Q_n}{(1+r)^2}+O_S(Q_n).
+         U_n(x)=\frac{Q_n}{4\pi}\log^+\!\frac{Q_n}{(1+\rho)^2}+O_S(Q_n).
 \]
-Inside the support disk enlarged to contain the $\sqrt Q$ neighbourhood of $S$, the annulus estimate works at every centre $x$. Every source term uses $a(x-s)=(2/\pi)\log(1+r)+O_S(1)$. Taking the positive part changes the estimate by at most its error because $U_n\ge0$. Outside that enlarged disk both terms vanish. In particular the support contains a disk of radius $c\sqrt Q$ for sufficiently small fixed $c>0$, and is contained in one of radius $C\sqrt Q$. Summing the upper estimate over dyadic annuli and using the inner disk for a lower bound gives $\sum_x U_n(x)=\Theta(Q_n^2)$.
+Inside the support disk enlarged to contain the $\sqrt Q$ neighbourhood of $S$, the annulus estimate works at every centre $x$. Every source term uses $a(x-s)=(2/\pi)\log(1+\rho)+O_S(1)$. Taking the positive part changes the estimate by at most its error because $U_n\ge0$. Outside that enlarged disk both terms vanish. In particular the support contains a disk of radius $c\sqrt Q$ for sufficiently small fixed $c>0$, and is contained in one of radius $C\sqrt Q$. Summing the upper estimate over dyadic annuli and using the inner disk for a lower bound gives $\sum_x U_n(x)=\Theta(Q_n^2)$.
 
-\pg{Limits and sources}{5. What would settle global halting?}
-\hd{A partial reduction to a binary growth rule}
-Suppose $b$ is stable and doubly periodic. Use parallel rounds and let $A$ be the set of sites ever toppled after a given finite nonnegative addition $r$. Let $B(P)$ close a set of sites $P$ by adjoining $x$ when $b(x)$ plus the number of its occupied neighbours reaches four. Then $B(P)\subseteq A$ for every $P\subseteq A$, by taking the first toppling of each required neighbour. An already toppled site needs no further justification.
+\clearpage
+\pg{Appendix}{Appendix. A quadratic barrier}
+For $b=0$ and $S=\{0\}$ the joint graph is not Presburger definable.
 
-\statement{Proposition.}{If the physical pile stabilizes pointwise but has infinite total work, some finite $P\subset A$ has infinite $B(P)$. Hence for every such background on which \emph{some} finite seed has infinite binary closure, global halting for arbitrary finite additions is decidable, uniformly under that promise.}
+\textbf{Proof.} For $j\ge0$ use $F_j(x,y)=(j-x)^2$. Its Laplacian is two everywhere. If $n\le j^2$ it is admissible and vanishes at $(j,0)$. Thus
+\[
+                         U_n(j,0)>0\quad\Longrightarrow\quad j^2<n .
+\]
+Reflecting and swapping coordinates therefore confines $U_n$ to a finite square. For $j\ge1$ the height inequality gives $U_n(j-1,0)+1\le4(U_n(j,0)+1)$. Iterating gives $n+1\le4^j(U_n(j,0)+1)$, so $n=4^j$ reaches every chosen $j$.
 
-\textbf{Proof.} Let $u$ be the pointwise finite odometer. Assume every finite subset of $A$ has finite closure. Choose $k\ge1$ bounding $u$ on the finite input support. Starting from its intersection with $A$, form $k$ finite closed sets $P_1,\ldots,P_k$ by closing the seed and then repeatedly closing the preceding set together with all its neighbours in $A$. Each lies in $A$.
+A defining formula would make $\{(n,j)\in\N^2:U_n(j,0)>0\}$ semilinear [2]. Write integer variables as differences of naturals if needed. In a finite union of linear sets, unbounded $j$ requires a generator with positive second coordinate. Along the resulting ray $n$ is affine while $j^2$ is quadratic, a contradiction. \hfill$\square$
 
-Put $v=\sum_{j=1}^k\mathbf1_{P_j}$. At a site of $A$ outside the input, only the first set excluding the site can contribute positively to $\Delta v$ if the sets are read from largest to smallest. All smaller sets miss its neighbours in $A$, and closedness bounds that positive contribution by $3-b(x)$. More explicitly, if the smallest containing index is $j$, only $P_{j-1}$ can contribute positively, with the evident conventions at either end. Therefore $b+\Delta v\le3$ there. On the input $v\ge u$, and outside $A$ the same holds trivially. Thus $\min(u,v)$ stabilizes the addition by comparison at each site. Least action forces $u\le v$, a contradiction to infinite total work.
-
-In an explosion all sites topple, so the promised finite seed lies in $A$. For either form of divergence under the promise, [1, Proposition 4.5] now gives a nonempty finite $P'\subset A$ with $P'+t\subseteq B(P')$ for a nonzero period $t$. Enumerate finite physical histories witnessing all of $P'$ and finite binary derivations witnessing the translate. This certifies divergence by iteration. In parallel search for a finite complete run. \hfill$\square$
-
-\hd{The remaining case}
-Without the promise, the argument leaves precisely explosions on backgrounds where all finite binary closures are finite as potential failures of this certificate. It proves neither the existence nor the impossibility of that case. The reduction also shows that any general test for pointwise stabilization would decide finite total work by dovetailing on the pointwise finite branch. Conversely, on a background with only finite binary closures the two questions coincide for every finite addition.
-
-\pg{Bibliography and logical dependencies}{6. Sources and checks}
-\hd{Primary sources}
-\textbf{[1] Ernesto Lupercio.} \href{https://arxiv.org/abs/2612.09288}{The arithmetic of sandpile avalanches on the square lattice}, arXiv:2612.09288, v1, 6 December 2026. Section 1.2, p.~4, (1.1) defines the pinned problem. Theorem 1.3, p.~5, treats an individual field. The question after Proposition 9.3 on p.~54 varies the common pin value. Proposition 4.5 and Corollary 4.6 give translating witnesses for binary growth. Page 53 asks about finite total work.
+\hd{References}
+\textbf{[1] Ernesto Lupercio.} \href{https://arxiv.org/abs/2612.09288}{The arithmetic of sandpile avalanches on the square lattice}, arXiv:2612.09288, v1, 6 December 2026. Section 1.2, p.~4, (1.1) defines the pinned problem. Theorem 1.3, p.~5, treats an individual field. The question after Proposition 9.3 on p.~54 varies the common pin value.
 
 \textbf{[2] Seymour Ginsburg and Edwin H. Spanier.} \href{https://www.csa.iisc.ac.in/~deepakd/atc-common/ginsburg-spanier-PJM-1966.pdf}{Semigroups, Presburger formulas, and languages}, Pacific Journal of Mathematics 16 (1966), 285--296. Theorem 1.3, p.~288, gives semilinearity over $\N$.
 
@@ -170,23 +191,7 @@ Without the promise, the argument leaves precisely explosions on backgrounds whe
 
 \textbf{[4] Anne Fey, Lionel Levine and Yuval Peres.} \href{https://arxiv.org/abs/0901.3805}{Growth rates and explosions in sandpiles}, Journal of Statistical Physics 138 (2010), 143--159. Theorem 1.2 in arXiv:0901.3805v2 supplies the physical radius bound. We distinguish pointwise stabilization from the finite toppled set required in their definition of robustness.
 
-\hd{What depends on what}
-\begin{tabular}{@{}p{.39\textwidth}p{.56\textwidth}@{}}
-\toprule
-Claim & External input to the paper proof\\\midrule
-Negative answer on page 1 & Semilinearity [2] alone, given the definition\\[4pt]
-Fixed site criterion & Recurrence [3] and semilinearity [2]\\[4pt]
-Logarithmic asymptotic & Radius [4] and potential kernel [3]\\[4pt]
-Distribution across pins & Kernel and harmonic measure [3]\\[4pt]
-Conditional decision procedure & Translating witness theorem [1] for the last step\\
-\bottomrule
-\end{tabular}
-
-\hd{The formal proof of the page-one claim}
-The Lean language has integer constants, variables, addition, negation, nonnegativity, conjunction, logical negation and existential quantification. Natural variables may be guarded. For each formula $p$ there is a finite list of predicates such that every substitution $r+Mv$, with $M>0$ and $0\le r_i<M$, gives one of them as a predicate of $v$. An affine inequality uses only a bounded carry. Under a quantifier, split the witness into residue and quotient and take the disjunction of a subset of the previous projections.
-
-Suppose a formula described zero counts on the axis. For each residual false somewhere at $(q,0,0,0)$ with $q\in\N$, choose one such $q$ and bound the choices by $C$. Set $j=C+2$, $M=j+1$ and choose $n$ reaching $j$. The residual for $(n\bmod M,j,0,0)$ is false at quotient $\lfloor n/M\rfloor$, hence at some $q\le C$. This gives a positive count at a pin of size at most $j+(j+1)C\le j^2$, impossible. This is \texttt{Pin.noAxisZero}, which implies the graph result.
-
-\textbf{Numerical scope.} The queue tests require finite work. With $b\equiv3$ and $n=1$ a forced count propagates indefinitely. The examples in \texttt{pins.py} use confined inputs. We make no claim of priority for the asymptotic.
-
+\hd{Code and formalization}
+Repository \url{https://github.com/pauloabelha/umc}\par
+Lean 4.24.0 sources are in \texttt{research/one-pin/lean/} (commit \texttt{15518563788d}). Run \texttt{python3 verify.py} there to check \texttt{Pin.noJointFormula}, the appendix result. Theorems 1 and 2, the binary corollary and the harmonic measure estimates have paper proofs only.
 \end{document}

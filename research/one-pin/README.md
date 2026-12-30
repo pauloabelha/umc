@@ -1,14 +1,14 @@
 # One pin and its nearest neighbour
 
-**Status** — arXiv-ready mathematical note. [Manuscript](One-Pin.pdf) · [standalone source](One-Pin.tex) · [citation record](TODO_VERIFY.md)
+**Status** — Revised preprint pending human byline and citation sign-off. [Manuscript](One-Pin.pdf) · [standalone source](One-Pin.tex) · [citation record](TODO_VERIFY.md)
 
-The problem fixes the empty square lattice and the singleton origin. The input is a lower bound on the number of firings. The final height may be negative at the pin.
+The main theorem relates explosion on arbitrary stable backgrounds to fixed-site definability. The appendix treats the empty lattice with one pin. The input is a lower bound on the number of firings. The final height may be negative at the pin.
 
 ## Formal scope
 
 [Pin.noJointFormula](lean/Main.lean) excludes a single first-order additive formula for the graph in the four variables (n,x,y,m). The proof covers the least admissible field, the quadratic barrier, positivity at each chosen axis position for some pin, and nondefinability even for the zero section on that axis. It does not assume semilinearity. [Presburger.lean](lean/Presburger.lean) proves finiteness of residual predicates in a concrete additive language with integer quantification. [Obstacle.lean](lean/Obstacle.lean) defines and proves leastness on the infinite lattice.
 
-Sections 1–5 are paper proofs. In particular no Lean result here establishes the explosion criterion, the logarithmic constant at a fixed neighbour, harmonic measure, or the conditional decision procedure. There is no priority claim.
+Sections 1–4 are paper proofs. In particular no Lean result here establishes the explosion criterion, the logarithmic constant at a fixed neighbour, or harmonic measure. There is no priority claim.
 
 ## Rebuild
 

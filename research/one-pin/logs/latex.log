@@ -1,8 +1,6 @@
-note: "version 2" Tectonic command-line interface activated
-note: using only cached resource files
-note: Running TeX ...
-note: Rerunning TeX because "One-Pin.out" changed ...
-note: Running xdvipdfmx ...
-note: Writing `One-Pin.pdf` (87.60546875 KiB)
-note: Writing `One-Pin.log` (14.1455078125 KiB)
-note: Skipped writing 2 intermediate files (use --keep-intermediates to keep them)
+This is XeTeX, Version 3.141592653-2.6-0.999996 (TeX Live 2025/dev/Debian) (preloaded format=xelatex)
+Two XeLaTeX passes with -no-pdf, followed by xdvipdfmx with Latin Modern and AMS maps.
+Output written on .work/One-Pin.xdv (6 pages, 161944 bytes).
+.work/One-Pin.xdv -> One-Pin.pdf
+[1][2][3][4][5][6]
+93170 bytes written
