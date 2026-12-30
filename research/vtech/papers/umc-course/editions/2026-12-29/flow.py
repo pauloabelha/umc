@@ -134,6 +134,7 @@ class Book:
         # Choose breaks jointly, keeping headings with their first argument and
         # charts together. An optional section can move without tearing a paragraph.
         bs=self.blocks
+        opening_end=next((i for i,block in enumerate(bs) if block.kind=='opening-table'),-1)
         @lru_cache(None)
         def fit(i):
             if i==len(bs): return 0,[]
@@ -144,6 +145,7 @@ class Book:
                 if j>i and b.chapter!=bs[j-1].chapter and (h>420 or b.chapter in ('parts','traces','wires','answers','sources')): break
                 h+=b.h+(b.gap if j>i else 0)
                 if h>DEPTH: break
+                if i==0 and j<opening_end:continue
                 if b.kind in ('heading','chapter'): continue
                 if j>i and bs[j-1].kind=='chapter' and j+1<len(bs) and bs[j+1].chapter==b.chapter: continue
                 if j+1<len(bs) and bs[j+1].kind=='exercise' and j+2<len(bs) and bs[j+2].chapter!=b.chapter: continue

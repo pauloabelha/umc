@@ -86,3 +86,24 @@ and Sorter, actual switch visits for arithmetic/registered boards, and
 full Blind contact orders for both shared-bit room designs. The instruction
 and universal-family views remain explicitly abstract interfaces; physical
 placement and complete stock qualification are still open.
+
+### Admission, concurrency and transition tables
+
+The component tables now have exactly four groups: Inlets, State before,
+State after, Outlets. Each named port has B and/or C count subcolumns for
+the admitted types; a blank cell means zero crossings. The barrel state
+uses two occupancy columns, and a mixed discharge has two separate emission
+counts, not a combined marble. No accepted row is an empty external
+arrival. Closed loops label their return observation rather than inventing
+a public outlet. The table rows are generated from the actual admitted
+transition cases, including the material and port of each emission.
+
+`audit-merge-order-dec30.mjs` executes both explicit arrival schedules of
+Merge connected to a Bit and checks the different material-labelled exits,
+identical final pose and rejection of a missing schedule. The diagram
+depicts the source logical connections without a fabricated physical
+placement. The example is outside serialized external admission.
+Concurrency.py distinguishes a completed public request from physical
+readiness and gives the sorter-delay order/tolerance inequalities as
+conditional mathematical contracts, not measured timing bounds. The
+two-meeting barrel construction remains the untimed causal protocol.

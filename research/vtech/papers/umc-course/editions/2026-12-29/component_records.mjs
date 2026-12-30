@@ -2,7 +2,7 @@
 // recursive interpreter used by the web booklet. Never route a marble here.
 import assert from 'node:assert/strict';
 import {describe,startAt} from '../../../../lab/booklet/library/index.mjs';
-import {transitionRows} from '../../../../lab/booklet/library/table.mjs';
+import {transitionRows,transitionCases} from '../../../../lab/booklet/library/table.mjs';
 import {lessons,newRun} from '../../../../lab/booklet/model.mjs';
 import {simpleExperiment} from '../../../../lab/booklet/loop/simple.mjs';
 import {makeRelay} from '../../../../lab/booklet/relay/model.mjs';
@@ -33,23 +33,26 @@ function directDerivation(lesson){
   throw Error('Trace exceeds bound '+lesson.id);
 }
 function fixtureDerivation(node,id){
-  const local=s=>[s.value===null||s.value===undefined?'':String(s.value),...s.held.map(t=>t.material)].filter(Boolean).join('+')||'∅';
+  const local=s=>[s.value===null||s.value===undefined?'':String(s.value),...s.held.map(t=>t.material)].filter(Boolean).join(', ')||'∅';
   const sample=id==='barrel'?[['in','B'],['in','C']]:[[id==='merge'?'left':'in','C']];
   const session=node.session(),rows=[];
   for(const [i,[port,material]] of sample.entries()){
     const run=session.run({[port]:[{id:'sample'+i,material}]});
     assert(run.ready);
-    for(const e of run.events)rows.push([e.id.split('/').at(-1)+'.'+e.input,local(e.before),local(e.after),e.output??'wait',e.emitted.map(t=>t.material).join('+')||'∅']);
+    for(const e of run.events)rows.push([e.id.split('/').at(-1)+'.'+e.input,local(e.before),local(e.after),e.output??'wait',e.emitted.map(t=>t.material).join(', ')||'∅']);
   }
   return rows;
 }
 
 function describeRecord(node, id, extra={}) {
   const rows=transitionRows(node).map(([before,arrived,emitted,after])=>[before,arrived,after,emitted]);
+  const cases=transitionCases(node,'protocol').map(c=>({before:c.before,after:c.after,
+    arrivals:c.arrivals.map(a=>[a.port,a.token.material]),
+    exits:c.exits.map(a=>[a.port,a.token.material]),lap:c.lap??false,error:c.error??null}));
   const parts=node.children.map(c=>({id:c.id,kind:c.kind,inputs:c.inputs,outputs:c.outputs,leaf:!c.children.length}));
   const record={id:node.id,kind:node.kind,inputs:node.inputs,outputs:node.outputs,
     state:node.state,transition:node.transition,geometry:node.geometry,limits:node.limits,
-    source:node.source,parts,wires:node.wires.map(({from,to})=>[from,to]),rows,...extra};
+    source:node.source,parts,cases,wires:node.wires.map(({from,to})=>[from,to]),rows,...extra};
   assert(record.rows.length, id+' has no observations');
   if(['simple-loop','direct-loop','direct-counter','direct-inc','direct-dec','merge','magnetic','barrel'].includes(id))
     record.display=project(node,{pinLift:id==='simple-loop'});
@@ -115,6 +118,8 @@ registry.phase={id:'phase',kind:'Two-meeting phase controller',inputs:['request'
  limits:'The return must be from exactly one data-rocker visit. A missing return prevents completion.',
  parts:roomParts.filter(p=>keep.has(p.id)).map(p=>({id:p.id,kind:p.role,inputs:p.inputs,outputs:p.outputs,leaf:p.role==='phase lever'})),
  wires:unique,rows:[['Ready','request · C','Waiting for B','flip · B'],['Waiting for B','return · B','Ready','done · C']],
+ cases:[{before:'Ready',after:'Waiting for B',arrivals:[['request','C']],exits:[['flip','B']]},
+        {before:'Waiting for B',after:'Ready',arrivals:[['return','B']],exits:[['done','C']]}],
  trace,source:'research/vtech/papers/umc-course/engine/room-topology.mjs'};
 const scene=new RoomAssembly3D({addEventListener(){}},{},{compactSchematic:true});
 registry.phase.polys=scene.staticPieces.filter(({p})=>keep.has(p.id)).flatMap(({p,variants})=>

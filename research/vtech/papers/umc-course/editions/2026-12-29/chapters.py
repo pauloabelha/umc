@@ -5,6 +5,7 @@ from circuits import BOARDS, ROOM, LABS, ROLES, SORTER, visits, poses, borrow, b
 from records import register_table, pairs, releases
 from relay import relay_map, relay_examples
 from component_records import emit, transport_section
+from concurrency import merge_order,timing
 
 
 def first(b, data):
@@ -15,14 +16,15 @@ def first(b, data):
     b.p('The marble run circuit above can run a program that writes the string <font name="Code">01010101…</font>')
     b.p('Let a turn to the right write 0 and a turn to the left write 1. The sequence of turns is the output of the program. To keep a copy of the string, we would need a separate recorder.')
     b.ix('Rocker','Inlet and outlet','State')
-    b.p('The bar A below the funnel is a rocker. In <b>state</b> 0 its left end is down. In state 1 its right end is down. Marble B tips the raised end down and leaves on that side. Each visit therefore writes the old state and reverses it. The symbol <font name="Mono">∅</font> marks the unused outlet.')
+    b.p('The bar A below the funnel is a rocker. In <b>state</b> 0 its left end is down. In state 1 its right end is down. Marble B tips the raised end down and leaves on that side. Each visit therefore writes the old state and reverses it. A blank port cell means no marble crosses it. The last column records the observed turn, not a separate physical outlet.')
     # Decode the observed outlet independently of the rocker state.
     output = [int(arm == 0) for _,_,_,arm in data['loop']]
     assert output == [a for _,a,_,_ in data['loop']] == [0,1,0,1]
     assert all(after == 1 - a for _,a,after,_ in data['loop'])
-    b.block(semantics(['in'],['A  (before → after)'],['Left','Right'],
-        [[m,f'{a} → {d}',m if not arm else '∅',m if arm else '∅'] for m,a,d,arm in data['loop']],
-        repeat=True,rh=23,number=True,weights=[1,1.75,1,1],digits=output))
+    b.add(transition_grid([('Inlets',[('in',['B'])]),('State before',[('A',[''])]),
+        ('State after',[('A',[''])]),('Outlets',[('Left',['B']),('Right',['B']),('Digit',[''])])],
+        [['1',a,d,'1' if not arm else '','1' if arm else '',digit]
+         for (_,a,d,arm),digit in zip(data['loop'],output)]),15,'opening-table')
     b.ix('Lap')
     b.p('Both outlets lead to a motorised wheel. It lifts the marble back to the inlet, completing one lap. The Universal Marble Computer (UMC) diagram shows how the return paths implement repetition. As long as each return succeeds, the circuit writes A, replaces A by 1 − A and repeats the operation.')
     b.p('How many laps has the marble completed? Suppose A started at 0 and we find it at 1 as the marble returns. One lap would have produced <font name="Code">0</font>. Three laps would have produced <font name="Code">010</font>. Both leave A at 1.')
@@ -46,7 +48,7 @@ def first(b, data):
     b.note('Definition  /  An ideal rule',
            'For each state and allowed arrival, specify the next state and what leaves each outlet. A wire delivers a marble from one outlet to a specified inlet. The rule assumes successful delivery and leaves the travel time unspecified.')
     b.note('The component contract',
-        'Every component has a finite set of named inlets I and outlets O, an internal state s, and a transition T. Given an admissible arrival a, T(s, a) = (s′, e), where e lists the emitted marbles at the named outlets. A composite owns children and directed wires, not a new hidden rule. Expand its transition into the same local events. For an asynchronous circuit we also state the admission and readiness conditions; different schedules may have different internal traces. In the plates, a marble B or C is a material/type; a named rocker or barrel is an instance. The pose bit is always 0 for left down and 1 for right down.')
+        'Every component has a finite set of named inlets I and outlets O, an internal state s, and a transition T. Given an admissible arrival a, the deterministic case is T(s, a) = (s′, e), where e lists the emitted marbles at the named outlets. In general T specifies the set of possible (s′, e) pairs under the admissible schedules. A composite owns children and directed wires, not a new hidden rule. Expand its transition into the same local events. For an asynchronous circuit we also state the admission and readiness conditions; different schedules may have different internal traces. In the plates, a marble B or C is a material/type; a named rocker or barrel is an instance. The pose bit is always 0 for left down and 1 for right down.')
     emit(b,'track')
     emit(b,'ramp')
     emit(b,'lift')
@@ -61,6 +63,7 @@ def first(b, data):
     b.p('Two returning tracks sometimes need to meet. The M-03 bowl is a leaf with two inlets and one outlet; it retains no logical state. Either arrival reaches the same common outlet. Two T-08 descending tracks can feed the bowl. This composite is called a Merge.')
     emit(b,'merge')
     b.lesson('merge')
+    merge_order(b)
     b.ix('Return path','Loop without a bit')
     b.p('Now remove the Bit and keep the return path. Four bends, three straight tracks and a ramp lead back to the wheel. Compare successive arrivals at the wheel intake. In this model the wheel lifts each marble in the same way. No part of the loop changes its response from one lap to the next.')
     b.ix('Loop without a bit')
@@ -196,10 +199,6 @@ def waiting(b):
     b.p('The ordinary marble B is the <b>helper</b>. The metal-cored marble C carries the request and is called the <b>control</b> marble. We model the M-18 barrel as a hinged tray that holds either marble alone and tips under the combined load.')
     b.lesson('barrel')
     b.p('If B arrives first, the tray holds it until C arrives. If C arrives first, the tray holds C until B arrives. The tray then releases both onto a common track. The rule specifies which marbles leave, while allowing either one to leave first.')
-    b.block(table(['Tray before','Arrival','Out','Tray after'],[
-             ['Empty','B','None','Holds B'],['Empty','C','None','Holds C'],
-             ['Holds B','C','B and C','Empty'],['Holds C','B','B and C','Empty']],
-             [1.2,1,1,1.25],rh=25,mono=[1],highlight=[2]))
     b.p('The M-18 tray is the stateful leaf: one inlet, one outlet, and occupancy as its state. The receiver is a descending T-08 track; it has no logical memory.')
     emit(b,'barrel')
     b.ix('Mixed pair')
@@ -224,15 +223,13 @@ def waiting(b):
     b.ix('Magnetic sorter','Sorter')
     b.p('A <b>magnetic sorter</b> X uses a property that survives the join. The plastic marble B falls away at the near end of a magnetic strip. Attraction to the metal core of C keeps it against the strip long enough to reach the far outlet. The ideal rule assigns an outlet by material alone.')
     b.ix('Material')
-    b.block(table(['Arrival at X','Material','Outlet','State kept'],[
-             ['B','Ordinary plastic','Helper','None'],['C','Metal core','Control','None']],
-             [1,1.45,1,1],rh=29,mono=[0]))
     b.p('For this use of the sorter, each role must correspond to a different material before the tracks meet. With identical marbles both arrivals would take the same outlet, irrespective of their routes to the join.')
     b.ix('M-56')
     b.p('In the M-56 candidate model, B falls into a lower track and C travels under the strip to the far receiver.')
     b.lesson('magnetic')
     b.p('The M-56 strip is the separating leaf: one inlet, two outlets, no retained logical state. The other leaves are the T-17 lower catch and B-01 far receiver, both transport paths with one inlet and one outlet.')
     emit(b,'magnetic')
+    timing(b)
     b.ix('Simulation')
     b.p('A mechanical simulation tests whether a particular geometry produces the specified exits. It computes the motion under gravity, magnetic attraction and collisions. The test records which openings each marble actually crosses.')
     b.block(seq(['0.00 s','0.50 s','0.63 s','0.88 s'],['B enters','C enters','B is past near','C is past far'],74))
