@@ -1,0 +1,5 @@
+Empty, n, deficit, Q, ratio deficit * log(n)/(pi*n) 64 37 151 0.7653
+Empty, n, deficit, Q, ratio deficit * log(n)/(pi*n) 128 67 271 0.8084
+Empty, n, deficit, Q, ratio deficit * log(n)/(pi*n) 256 122 491 0.8412
+Experiments 528 strict lower comparisons 248
+Origin counts for load 15, pin 4 and load 16: 3, 4, 5

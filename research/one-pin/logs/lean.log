@@ -1,0 +1,38 @@
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Checking Obstacle
+Checking Presburger
+Checking Main
+Checking Checks
+def Pin.Admissible : Nat → Pin.Field → Prop :=
+fun n f => n ≤ f 0 0 ∧ ∀ (x y : Int), f (x - 1) y + f (x + 1) y + f x (y - 1) + f x (y + 1) ≤ 4 * f x y + 3
+def Pin.Defines : Pin.PA.Formula → Prop :=
+fun p => ∀ (n : Nat) (x y : Int) (m : Nat), p.eval (Pin.tuple (↑n) x y ↑m) ↔ Pin.U n x y = m
+theorem Pin.noJointFormula : ¬∃ p, Pin.Defines p :=
+fun a => Exists.casesOn a fun p h => Pin.noAxisZero (Exists.intro p fun n j => h n (↑j) 0 0)
+Pin.noAxisZero : ¬∃ p, ∀ (n j : Nat), p.eval (Pin.tuple (↑n) (↑j) 0 0) ↔ Pin.U n (↑j) 0 = 0
+'Pin.U' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pin.least_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pin.U_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pin.U_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pin.U_origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pin.parabola_admissible' depends on axioms: [propext, Quot.sound]
+'Pin.square_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pin.axis_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pin.axis_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pin.PA.finiteResiduals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pin.uniformWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pin.noAxisZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pin.noJointFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pin.Control.pin_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pin.Control.quantifier_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pin.constant_admissible' depends on axioms: [propext, Quot.sound]
+'Pin.site_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pin.PA.splitTerm' depends on axioms: [propext, Quot.sound]
+'Pin.PA.lowBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pin.PA.atomic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pin.PA.residualEx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pin.combine_tuple' depends on axioms: [propext, Quot.sound]
+Reports passing 22
+Mutation rejected BadStencil BadStencil.lean:112:4: error: omega could not prove the goal:
+Mutation rejected BadBinder BadBinder.lean:22:16: error: omega could not prove the goal:
+All checks passed
