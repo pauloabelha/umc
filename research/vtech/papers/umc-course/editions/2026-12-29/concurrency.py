@@ -2,7 +2,7 @@
 import json
 import subprocess
 from layout import *
-from component_records import plates
+from component_records import plates, outlet_cell
 
 
 def merge_order(b):
@@ -14,26 +14,34 @@ def merge_order(b):
     assert r['checked']==8
     assert r['rejection']=='Explicit arrival schedule required at A'
     b.h('Component · Merge followed by a Bit')
-    b.p('A Merge forgets the inlet identity of one arriving marble. If two marbles arrive together, its single outlet must not be assumed to preserve their order. Subject to successful delivery, M1 may leave before M2, or M2 before M1; their materials are irrelevant. A jam is a separate physical failure.')
-    b.p('Connect the Merge J to a Bit A initially at pose 0. This is a diagnostic outside the ordinary serialized single-request protocol. Run both possible orders without changing the wiring.')
+    b.p('Connect Merge J to Bit A. There are two physical inlets, left-in and right-in, and two outlets, left and right. For a single arriving marble, the result depends only on A, never on the inlet.')
     b.block(plates(r,'abstract'))
     b.note('Composition and interface',
-           '<b>Composite.</b> J (Merge), A (Bit).<br/><b>Inlets:</b> first, second. <b>Outlets:</b> left, right.<br/><b>State:</b> the pose of A, plus marbles still in flight. Here both requests start at pose 0.')
+           '<b>Composite.</b> J (Merge), A (Bit).<br/><b>Inlets:</b> left-in, right-in. <b>Outlets:</b> left, right.<br/><b>State:</b> the pose of A at readiness, plus any marbles in transit during a request.')
     b.h('Transition function')
     rows=[]
-    for result in r['mixed']:
-        rows.append(['B','C',' → '.join(result['schedule']),'0',str(result['pose']),
-            '; '.join(port+': '+', '.join(result['exits'][port]) for port in ['left','right'])])
+    assert len(r['serial'])==8
+    for i in range(0,len(r['serial']),2):
+        a,c=r['serial'][i:i+2]
+        assert a['before']==c['before'] and a['after']==c['after']
+        assert a['arrivals'][0][0]==c['arrivals'][0][0] and a['exits'][0][0]==c['exits'][0][0]
+        assert [a['arrivals'][0][1],c['arrivals'][0][1]]==['B','C']
+        assert [a['exits'][0][1],c['exits'][0][1]]==['B','C']
+        port=a['arrivals'][0][0]
+        rows.append(['M' if port==p else '' for p in r['inputs']]+
+                     [a['before'],a['after'],outlet_cell({'exits':[[a['exits'][0][0],'M']]})])
     b.block(transition_grid([
-        ('Inlets',[('first',['']),('second',['']),('order',[''])]),
+        ('Inlets',[(p,['']) for p in r['inputs']]),
         ('State before',[('A',[''])]),('State after',[('A',[''])]),
         ('Outlets',[('Port : marble',[''])])],rows))
+    b.h('Outside the contract: overlapping arrivals')
+    b.p('Suppose B enters left-in and C enters right-in before B has left the component. Starting at pose 0, the two possible orders at A give different typed exits. These are traces of an inadmissible overlapping request, not rows of the transition function.')
     rows=[]
-    for result in r['results']:
-        for who,old,exit,new in result['rocker']:
-            rows.append([' → '.join(result['schedule']),who,old,new,exit])
-    b.block(table(['Order','Marble at A','Before','After','Outlet'],rows,[1.4,1,.8,.8,1],rh=22,mono=[1,2,3]))
-    b.p('Both orders restore A to pose 0 but send B and C to different outlets. The trace labels M1 and M2 above merely identify individual arrivals. Same-type marbles are fungible: swapping them is unobservable in the component contract. All four material assignments give the same arrival-order routing. A check of final memory alone would miss this difference. The actual interpreter rejects an ambiguous simultaneous arrival at A unless the arrival order is supplied.')
+    for result in r['mixed']:
+        rows.append([' → '.join(result['schedule']),str(result['pose']),
+            outlet_cell({'exits':[[port,t] for port,types in result['exits'].items() for t in types]})])
+    b.block(table(['Order at A','Final pose','Observed outlets'],rows,[1.4,1,2.6],rh=24,mono=[1]))
+    b.p('Both orders restore A to pose 0 but send B and C to different outlets. Same-type marbles are fungible: swapping them is unobservable in the component contract. All four material assignments were checked. Without an explicit schedule the interpreter rejects this overlapping request. Physical jamming is separately possible.')
     b.note('Admission contract  /  No overlapping requests',
            'For an ordinary single-marble component, admit a new external request only when the preceding one has reached its designated outlet <i>and</i> the component is ready. A loop instead uses a named return boundary. This is an assumption of the semantic construction, not a consequence of a passive Merge. Serial admission lets composition ignore transport timing only where its contract permits that abstraction.')
     b.p('The barrel introduced later has a different local protocol: it must accept a second marble while retaining the first. The Shared Bit has a resident helper and may contain two moving marbles during one request. The public interface still serializes requests; the internal proof must handle every admissible order. Readiness means the helper and phase state have returned to their required configuration, not merely that the control marble has left.')

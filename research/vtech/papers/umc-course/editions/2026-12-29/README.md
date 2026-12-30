@@ -90,14 +90,13 @@ placement and complete stock qualification are still open.
 ### Admission, concurrency and transition tables
 
 The component tables now have exactly four groups: Inlets, State before,
-State after, Outlets. Each named inlet has one column containing the marble symbol directly. The single Outlets column names the actual destination and marble type. Same-type marbles are fungible; repeated symbols count multiplicity. A dash means no emission. The barrel state uses one Held column (B, C or no retained marble), and a mixed discharge lists the outlet and two distinct marbles without implying order. No accepted row is an empty external
-arrival. Closed loops label their return observation rather than inventing
+State after, Outlets. Each named inlet has one column containing the marble symbol directly. The single Outlets column names the actual destination and marble type. Same-type marbles are fungible; repeated symbols count multiplicity. A dash means no emission. The barrel state uses one Held column (B, C or no retained marble), and a mixed discharge lists the outlet and two distinct marbles without implying order. Each accepted transition row has exactly one arriving marble at one physical inlet. Retained marbles belong to state, and scheduling history belongs to execution traces. Closed loops label their return observation rather than inventing
 a public outlet. The table rows are generated from the actual admitted
 transition cases, including the material and port of each emission.
 
 `audit-merge-order-dec30.mjs` executes both explicit arrival schedules of
 Merge connected to a Bit and checks the different material-labelled exits,
-identical final pose and rejection of a missing schedule. The diagram
+identical final pose and rejection of a missing schedule. Its transition table uses only the eight executed single-arrival cases (compressed by material independence); the two overlapping requests are separately labelled diagnostic traces. The diagram
 depicts the source logical connections without a fabricated physical
 placement. The example is outside serialized external admission.
 Concurrency.py distinguishes a completed public request from physical

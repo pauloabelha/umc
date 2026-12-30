@@ -229,7 +229,7 @@ def component_table(r,key):
     # The live interpreter supplies distinct marbles at each named port;
     # the table never substitutes an arithmetic or one-hot encoding.
     cases=[c for c in r['cases'] if not c.get('error') and c['arrivals']]
-    assert cases and all(c['arrivals'] for c in cases)
+    assert cases and all(len(c['arrivals'])==1 for c in cases),(key,cases)
     # A closed loop observes a named return rather than a public outlet.
     cases=[{**c,'exits':[['return (obs.)',c['arrivals'][0][1]]] if c.get('lap') else c['exits']} for c in cases]
     cases=marble_cases(cases,key)
