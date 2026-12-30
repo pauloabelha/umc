@@ -11,19 +11,24 @@ const root=compose({id:'merge-toggle',kind:'Merge followed by rocker',inputs:['f
  {from:'J.out',to:'A.in'},{from:'A.left',to:'merge-toggle.left'},{from:'A.right',to:'merge-toggle.right'}]});
 // Both marbles are identified independently of material. Check every
 // assignment B/B, B/C, C/B and C/C and both scheduling choices.
-let results=null, rejection, checked=0;
+let results=null, mixed=null, rejection, checked=0;
 for(const material1 of ['B','C'])for(const material2 of ['B','C']){
  const M1={id:'M1',material:material1},M2={id:'M2',material:material2};
- const arrivals={first:[M1],second:[M2]},observed=[];
+ const arrivals={first:[M1],second:[M2]},observed=[],typed=[];
  for(const schedule of [['M1','M2'],['M2','M1']]){
   const r=root.session().run(arrivals,{schedule});
   assert(r.ready); assert.equal(r.state.children.A.value,0);
   const exits=Object.fromEntries(Object.entries(r.outputs).map(([k,v])=>[k,v.map(t=>t.id)]));
   assert.deepEqual(exits,{left:[schedule[1]],right:[schedule[0]]});
   observed.push({schedule,exits,pose:r.state.children.A.value,rocker:r.events.filter(e=>e.id==='A').map(e=>[e.token.id,e.before.value,e.output,e.after.value])});
+  const types=Object.fromEntries(Object.entries(r.outputs).map(([k,v])=>[k,v.map(t=>t.material)]));
+  assert.deepEqual(types,Object.fromEntries(Object.entries(exits).map(([k,ids])=>[k,ids.map(id=>id==='M1'?material1:material2)])));
+  typed.push({schedule:schedule.map(id=>id==='M1'?material1:material2),exits:types,pose:r.state.children.A.value});
   checked++;
  }
  if(results===null)results=observed;else assert.deepEqual(observed,results);
+ if(material1==='B'&&material2==='C')mixed=typed;
+ if(material1===material2)assert.deepEqual(typed[0].exits,typed[1].exits);
  try{root.session().run(arrivals);throw Error('Missing ordering was accepted')}catch(e){assert.match(e.message,/Explicit arrival schedule required/);rejection=e.message;}
 }
-console.log(JSON.stringify({id:root.id,inputs:root.inputs,outputs:root.outputs,parts:root.children.map(p=>({id:p.id,kind:p.kind,leaf:!p.children.length})),wires:root.wires.map(({from,to})=>[from,to]),results,rejection,checked},null,2));
+console.log(JSON.stringify({id:root.id,inputs:root.inputs,outputs:root.outputs,parts:root.children.map(p=>({id:p.id,kind:p.kind,leaf:!p.children.length})),wires:root.wires.map(({from,to})=>[from,to]),results,mixed,rejection,checked},null,2));

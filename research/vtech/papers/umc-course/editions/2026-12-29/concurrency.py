@@ -21,19 +21,19 @@ def merge_order(b):
            '<b>Composite.</b> J (Merge), A (Bit).<br/><b>Inlets:</b> first, second. <b>Outlets:</b> left, right.<br/><b>State:</b> the pose of A, plus marbles still in flight. Here both requests start at pose 0.')
     b.h('Transition function')
     rows=[]
-    for result in r['results']:
-        rows.append(['M1','M2',' → '.join(result['schedule']),'0',str(result['pose']),
-            *[', '.join(result['exits'][port]) for port in ['left','right']]])
+    for result in r['mixed']:
+        rows.append(['B','C',' → '.join(result['schedule']),'0',str(result['pose']),
+            '; '.join(port+': '+', '.join(result['exits'][port]) for port in ['left','right'])])
     b.block(transition_grid([
         ('Inlets',[('first',['']),('second',['']),('order',[''])]),
         ('State before',[('A',[''])]),('State after',[('A',[''])]),
-        ('Outlets',[('left',['']),('right',[''])])],rows))
+        ('Outlets',[('Port : marble',[''])])],rows))
     rows=[]
     for result in r['results']:
         for who,old,exit,new in result['rocker']:
             rows.append([' → '.join(result['schedule']),who,old,new,exit])
     b.block(table(['Order','Marble at A','Before','After','Outlet'],rows,[1.4,1,.8,.8,1],rh=22,mono=[1,2,3]))
-    b.p('Both orders restore A to pose 0 but assign different identities to the outlets. All four material assignments give the same identity-level outcomes. A check of final memory alone would miss this difference. The actual interpreter rejects an ambiguous simultaneous arrival at A unless the arrival order is supplied.')
+    b.p('Both orders restore A to pose 0 but send B and C to different outlets. The trace labels M1 and M2 above merely identify individual arrivals. Same-type marbles are fungible: swapping them is unobservable in the component contract. All four material assignments give the same arrival-order routing. A check of final memory alone would miss this difference. The actual interpreter rejects an ambiguous simultaneous arrival at A unless the arrival order is supplied.')
     b.note('Admission contract  /  No overlapping requests',
            'For an ordinary single-marble component, admit a new external request only when the preceding one has reached its designated outlet <i>and</i> the component is ready. A loop instead uses a named return boundary. This is an assumption of the semantic construction, not a consequence of a passive Merge. Serial admission lets composition ignore transport timing only where its contract permits that abstraction.')
     b.p('The barrel introduced later has a different local protocol: it must accept a second marble while retaining the first. The Shared Bit has a resident helper and may contain two moving marbles during one request. The public interface still serializes requests; the internal proof must handle every admissible order. Readiness means the helper and phase state have returned to their required configuration, not merely that the control marble has left.')
@@ -59,8 +59,8 @@ def timing(b):
            '<b>Composite specification.</b> X (Sorter), two transport paths T. <b>Inlet:</b> in. <b>Outlets:</b> B out, C out.<br/><b>State:</b> no retained logical data; marbles in flight have arrival-time intervals. Both routes remain geometrically unqualified in this construction.')
     b.h('Transition function')
     b.block(transition_grid([('Inlets',[('in',[''])]),('State before',[('No memory',[''])]),
-        ('State after',[('No memory',[''])]),('Outlets',[('B out',['']),('C out',[''])])],
-        [['B','—','—','B',''],['C','—','—','','C']]))
+        ('State after',[('No memory',[''])]),('Outlets',[('Port : marble',[''])])],
+        [['B','—','—','B out: B'],['C','—','—','C out: C']]))
     b.p('The intervals use the same time origin and include release skew, the sorter and all connected tracks. B is guaranteed to arrive strictly before C exactly when its latest admissible arrival b_max is less than the earliest admissible arrival c_min, if the two intervals describe independently possible times. This inequality is sufficient even when delays are correlated. To align arrivals within a tolerance ε, sufficient conditions are b_max − c_min ≤ ε and c_max − b_min ≤ ε.')
     b.note('Timing is not rendezvous',
            'As an illustrative contract, B arriving in 2–3 time units and C in 5–6 guarantees B first. If B instead may take 2–8, that order is not guaranteed. These are mathematical examples, not measured VTech times. A second barrel releases only after both arrive, irrespective of their relative delay. It enforces a causal order, conditional on eventual delivery and successful discharge, but gives no bound on the time of completion.')

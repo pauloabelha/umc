@@ -90,7 +90,7 @@ placement and complete stock qualification are still open.
 ### Admission, concurrency and transition tables
 
 The component tables now have exactly four groups: Inlets, State before,
-State after, Outlets. Each named port has one column containing the marble symbol B or C directly; a blank cell means zero crossings. The barrel state uses one Held column (B, C or no retained marble), and a mixed discharge lists the two distinct marbles at the same outlet without implying order. No accepted row is an empty external
+State after, Outlets. Each named inlet has one column containing the marble symbol directly. The single Outlets column names the actual destination and marble type. Same-type marbles are fungible; repeated symbols count multiplicity. A dash means no emission. The barrel state uses one Held column (B, C or no retained marble), and a mixed discharge lists the outlet and two distinct marbles without implying order. No accepted row is an empty external
 arrival. Closed loops label their return observation rather than inventing
 a public outlet. The table rows are generated from the actual admitted
 transition cases, including the material and port of each emission.
@@ -107,10 +107,11 @@ two-meeting barrel construction remains the untimed causal protocol.
 
 ### Economical tables and typed state
 
-The public transition grid now uses one column per port: B and C are the
-marble symbols themselves, not one-hot counts. Blank port cells mean no
-crossing; B, C denotes two separate emissions, not a new type or an ordered
-sequence. The opening, barrel, Merge→Bit and sorter-delay examples follow
+The public transition grid uses one column per inlet, and a single column
+listing only the actual outlet and marble type. For multiple marbles it names
+each port and all emitted types explicitly. A dash means no emission; B, C denotes two separate
+emissions, not a new type or an ordered sequence. The encoding is checked
+by decoding it back to the exact emitted multiset from execution. The opening, barrel, Merge→Bit and sorter-delay examples follow
 the same four group bands. The state convention is recursive: logical
 atomic Bool and Marble, optional/collection/ordered collection and named
 products as appropriate. Boundary state types are projections of explicit

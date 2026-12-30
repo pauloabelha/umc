@@ -16,15 +16,15 @@ def first(b, data):
     b.p('The marble run circuit above can run a program that writes the string <font name="Code">01010101…</font>')
     b.p('Let a turn to the right write 0 and a turn to the left write 1. The sequence of turns is the output of the program. To keep a copy of the string, we would need a separate recorder.')
     b.ix('Rocker','Inlet and outlet','State')
-    b.p('Rocker A has two states: 0 (left down) and 1 (right down). M denotes any marble: ordinary B or metal-cored C. A row uses the same M at entry and exit. M tips the raised end down, reversing the state and writing the old value. Blank ports have no crossing; the last column is the observed turn.')
+    b.p('Rocker A has two states: 0 (left down) and 1 (right down). M denotes any marble, ordinary B or metal-cored C. Each arrival reverses A. The last column names the outlet and marble type. Marbles of the same type are fungible.')
     # Decode the observed outlet independently of the rocker state.
     output = [int(arm == 0) for _,_,_,arm in data['loop']]
     assert output == [a for _,a,_,_ in data['loop']] == [0,1,0,1]
     assert all(after == 1 - a for _,a,after,_ in data['loop'])
     b.add(transition_grid([('Inlets',[('in',[''])]),('State before',[('A',[''])]),
-        ('State after',[('A',[''])]),('Outlets',[('Left',['']),('Right',['']),('Digit',[''])])],
-        [['M',a,d,'M' if not arm else '','M' if arm else '',digit]
-         for (_,a,d,arm),digit in zip(data['loop'],output)]),15,'opening-table')
+        ('State after',[('A',[''])]),('Outlets',[('Port : marble',[''])])],
+        [['M',a,d,'left: M' if not arm else 'right: M']
+         for _,a,d,arm in data['loop']]),15,'opening-table')
     b.ix('Lap')
     b.p('Both outlets lead to a motorised wheel. It lifts the marble back to the inlet, completing one lap. The Universal Marble Computer (UMC) diagram shows how the return paths implement repetition. As long as each return succeeds, the circuit writes A, replaces A by 1 − A and repeats the operation.')
     b.p('How many laps has the marble completed? Suppose A started at 0 and we find it at 1 as the marble returns. One lap would have produced <font name="Code">0</font>. Three laps would have produced <font name="Code">010</font>. Both leave A at 1.')

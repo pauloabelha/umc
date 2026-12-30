@@ -221,11 +221,11 @@ def inspect_book(book, shelf, dist=False):
                       'the circuit must appear above the opening explanation')
                 check('writes the string 01010101…' in compact(text),
                       'missing output of the one-bit loop')
-                column = page.search_for('Digit')
-                check(len(column) == 1, 'missing output column')
-                col = column[0]
-                digits = body.extractTextbox(pdf.Rect(col.x0, col.y1, col.x1, 784))
-                check(compact(digits) == '0 1 0 1', 'incorrect opening output')
+                column = page.search_for('Port : marble')
+                check(len(column) == 1, 'missing compact outlet column')
+                turns = [(box.y0, digit) for name,digit in [('right: M',0),('left: M',1)]
+                         for box in page.search_for(name) if box.y0>column[0].y1]
+                check([digit for _,digit in sorted(turns)] == [0,1,0,1], 'incorrect opening output')
             check(body.extractTextbox(pdf.Rect(525, 797, 560, 824)).strip() == f'{n:02}', 'wrong folio')
             footer = section(n, 775).replace(' ', ' / ', 1) if n < contents else (
                 'Contents' if n == contents else 'Index')

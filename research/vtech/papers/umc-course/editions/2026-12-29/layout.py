@@ -236,7 +236,7 @@ def readout(items,dy=52):
 
 
 def transition_grid(groups, rows, *, rh=22):
-    """Four group bands; one compact column per named port/state."""
+    """Four group bands; named inlets and state fields, plus actual outlets."""
     assert [title for title,_ in groups]==['Inlets','State before','State after','Outlets']
     blocks=[(g,title,subs) for g,(_,vs) in enumerate(groups) for title,subs in vs]
     labels=[sub for _,_,subs in blocks for sub in subs]

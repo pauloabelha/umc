@@ -28,7 +28,7 @@ SCOPES = {
     'simple-loop':'A closed loop has no public inlet or outlet after loading. Observe a lap at elevator.in.',
     'direct-loop':'The drop inlet admits the first marble. Each subsequent row describes one return, not a fresh drop.',
     'direct-counter':'Read the two poses at the same return point; the drop inlet admits the first marble only.',
-    'barrel':'B, C denotes two distinct emissions at the same outlet, with no implied order. Same-material pairs are excluded.',
+    'barrel':'out: B, C denotes two distinct emissions at the same outlet, with no implied order. Same-material pairs are excluded.',
     'phase':'Open subsystem of the one-barrel Shared Bit. Fan-in at the barrel denotes the parent Merge network; the return inlet is supplied by the data path. The second row ends only after B is home, which may be later than the public exit of C. The complete trace below is executed in the parent.',
     'direct-shared':'Branch is S; Blind is L; the fixed outlet is Lexit (2).',
     'relay':'Same public contract as one barrel. No separate connected stock geometry is certified.',
@@ -204,6 +204,27 @@ def marble_cases(cases,key):
     return list(compressed.values())
 
 
+def outlet_cell(case):
+    """A named destination and marble type, or a list of emissions.
+
+    Marble types are fungible; repeated symbols preserve multiplicity.
+    Compare the decoded multiset of port and type pairs.
+    """
+    exits=case['exits']
+    if not exits:
+        cell='—'
+    else:
+        cell='; '.join(port+': '+', '.join(sorted(t for p,t in exits if p==port))
+                       for port in dict.fromkeys(p for p,_ in exits))
+    if cell=='—':
+        decoded=[]
+    else:
+        decoded=[[port,t] for segment in cell.split('; ')
+                 for port,tokens in [segment.split(': ',1)] for t in tokens.split(', ')]
+    assert Counter(map(tuple,decoded))==Counter(map(tuple,exits)),case
+    return cell
+
+
 def component_table(r,key):
     # The live interpreter supplies distinct marbles at each named port;
     # the table never substitutes an arithmetic or one-hot encoding.
@@ -213,8 +234,7 @@ def component_table(r,key):
     cases=[{**c,'exits':[['return (obs.)',c['arrivals'][0][1]]] if c.get('lap') else c['exits']} for c in cases]
     cases=marble_cases(cases,key)
     ports_in=r['inputs'] or list(dict.fromkeys(p for c in cases for p,_ in c['arrivals']))
-    ports_out=r['outputs'] or ['return (obs.)']
-    inlet=[(port,['']) for port in ports_in];outlet=[(port,['']) for port in ports_out]
+    inlet=[(port,['']) for port in ports_in];outlet=[('Port : marble',[''])]
     if key=='barrel':
         fields=['Held']
         values=lambda s:['—' if s=='empty' else s]
@@ -229,7 +249,7 @@ def component_table(r,key):
     st=[(f,['']) for f in fields]
     def port_values(case,which,ports):
         return [', '.join(sorted(t for p,t in case[which] if p==port)) for port,_ in ports]
-    rows=[port_values(c,'arrivals',inlet)+values(c['before'])+values(c['after'])+port_values(c,'exits',outlet) for c in cases]
+    rows=[port_values(c,'arrivals',inlet)+values(c['before'])+values(c['after'])+[outlet_cell(c)] for c in cases]
     return transition_grid([('Inlets',inlet),('State before',st),('State after',st),('Outlets',outlet)],rows)
 
 
@@ -363,6 +383,6 @@ def transport_section(b):
     b.block((114,paint))
     b.p('The colors describe the whole ordered path. Red means at least one ascent (a lift or other energy source is needed), even if a later descent cancels its net height. Green means a descent with no ascent; blue means level throughout. Grey means that the geometry is open. The arrows are a compact projection, not a replacement for the measured route.')
     b.note('Composition of transition tables',
-        'If a component has children with state spaces S₁, …, Sₙ, its internal state includes their product and any marbles waiting or in flight. Apply a child table at its inlet; send each emission along its named wire. Repeat until a public exit or the chosen observation boundary. The resulting table is the projection of this wired execution. Feedback and synchronization may require more than one round, or may fail to terminate. The table must not silently assume a favorable arrival schedule. Each named inlet and outlet gets one column. M denotes an arbitrary material-preserving marble; B and C are written only when material or the declared protocol matters. A blank port means no crossing. Multiple emissions are written as distinct marble symbols, with no implied order. No row is a transition with no arrival.')
+        'If a component has children with state spaces S₁, …, Sₙ, its internal state includes their product and any marbles waiting or in flight. Apply a child table at its inlet; send each emission along its named wire. Repeat until a public exit or the chosen observation boundary. The resulting table is the projection of this wired execution. Feedback and synchronization may require more than one round, or may fail to terminate. The table must not silently assume a favorable arrival schedule. Each inlet gets a column. The single Outlets column lists the actual destination and marble type, such as right: M. A dash means no emission. Multiple emissions list the port and each marble type; repetitions count multiplicity, not distinct identities. The order is unspecified unless the contract specifies it. Marbles of the same type are interchangeable in the logical model. M denotes an arbitrary material-preserving marble; write B or C only where material or the protocol matters. Blank inlet cells mean no arrival at that port. No row is a transition with no arrival.')
     b.note('One transition, two representations',
         'T(s, in, m) = (s, out, m). Its state is empty. The same marble reaches the same next socket. This is an untimed contract for admissible passages, not a claim about elapsed time, momentum, simultaneous arrivals or stock fit. Supports stay in the assembly and 3D model, not the wiring. A green contour is a leaf; a brown contour is a composite. The intermediate track IDs and their ordered elevation profile remain available in the source.')
