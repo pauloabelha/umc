@@ -1,0 +1,15 @@
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+lean -t0 -DwarningAsError=true -o Pop.olean Pop.lean
+'GridPop.active_covers' depends on axioms: [propext, Quot.sound]
+'GridPop.prod_mono' does not depend on any axioms
+'GridPop.transport' depends on axioms: [propext, Quot.sound]
+'GridPop.least_after_pop' depends on axioms: [propext, Quot.sound]
+'GridPop.surviving_site' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridPop.warp_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridPop.warp_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridPop.warp_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridPop.strip_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridPop.Integral.move' depends on axioms: [Quot.sound]
+'GridPop.Integral.sum' depends on axioms: [propext]
+'GridPop.crossing' depends on axioms: [propext, Quot.sound]
+PASS 12 axiom dependency reports

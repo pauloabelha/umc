@@ -1,0 +1,48 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage{amsmath,amssymb,lmodern,xcolor,hyperref}
+\setlength{\textwidth}{162mm}\setlength{\textheight}{245mm}
+\setlength{\oddsidemargin}{-1.4mm}\setlength{\topmargin}{-10mm}
+\setlength{\headheight}{0pt}\setlength{\headsep}{6mm}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\pagestyle{empty}
+\definecolor{navy}{HTML}{132E43}
+\definecolor{teal}{HTML}{00645D}
+\definecolor{tint}{HTML}{E8F4F0}
+\definecolor{muted}{HTML}{435864}
+\hypersetup{colorlinks=true,urlcolor=teal,pdfauthor={UMC research},pdftitle={Cairns's grid conjecture: a restricted decision theorem}}
+\newcommand{\hd}[1]{\par\vspace{3pt}{\sffamily\bfseries\large\color{teal}#1}\par\nobreak}
+\begin{document}
+\color{navy}
+{\sffamily\bfseries\small UMC\quad / \quad RESEARCH NOTE\hfill PERIODIC UNARY GRIDS\quad 1 / 1}\par
+{\color{teal}\hrule height .9pt}
+\vspace{5pt}
+{\sffamily\bfseries\fontsize{24}{27}\selectfont Neither attack settles the full grid\par}
+{\sffamily\fontsize{12}{15}\selectfont A candidate decision theorem for passive grids with drift\par}
+\fontsize{10.8}{13.5}\selectfont
+We ask whether a finite supply on a fully periodic nearest-neighbour square grid produces finitely many contacts in total. A message that travels forever visits each site at most once on a straight ray, yet fails this test. Neither approach settles the unrestricted problem.
+
+\begingroup\setlength\fboxsep{10pt}
+\colorbox{tint}{\parbox{\dimexpr\linewidth-20pt\relax}{
+\textbf{Strongest candidate.} Suppose the positive-mean quotient is strongly connected and its directed cycle displacements span the plane. Give each message at site $x$ a positive periodic weight $w_x$. Require every prefix to satisfy
+\[
+                \sum_{y\sim x} w_y f_{xy}(n)\le w_x n\qquad(n\ge0),
+\]
+where $f_{xy}(n)$ counts messages sent to $y$ on the first $n$ contacts at $x$. Then global halting is decidable in the subcritical case and in the critical case with nonzero stationary drift. This is a paper proof, including for finite transient prefixes satisfying the inequality.}}\endgroup
+
+\hd{What makes the proof work}
+In a finite answer the initial weight bounds the number of sites with positive loss. Remove minimal finite lossless circulations in parallel. A repeated tuple of phases would realize a positive stationary traffic vector with zero displacement, contradicting nonzero drift at criticality. Once no circulation remains, activation away from the inputs and losses forces a site whose activation forces one of its own translates. Planarity gives a common direction. The finitely many exceptional sites then confine every finite answer to a computable strip, where a finite window test suffices.
+
+\hd{Where the two attacks stop}
+\textbf{Translation comparison.} Both coordinate gradients are bounded on a strongly connected critical lift with recurrent local laws. The cut can still contain two ones at arbitrary separation. These cuts are pairwise incomparable even up to translation. The new proof needs the prefix inequality. A loaded ordinary sandpile violates it on the first toppling at a loaded site. At zero drift, reciprocal pairs can repeat the removal procedure forever.
+
+\textbf{A finite seed.} One chip can switch a periodic planar circuit's output from zero to $n$. The adjacent outlets each receive $n-1$ for $n>0$. More generally, switching from bounded to linear output forces linear leakage somewhere among a fixed finite set of nearby translates.
+
+\textbf{The feedback test.} For a total open circuit with first deficit $n_*$, some computable constant $L$ gives $n_*\le L(1+K)$, where $K$ is the largest nearby translated output at that input. A computably bounded leak would make that deficit search decidable. More general feedback mechanisms remain possible.
+
+\hd{What survived verification}
+The probe checked 1,282 phase reductions. Lean 4.24.0 checked twelve lemmas, including leastness after subtraction, a width bound for covered paths and a signed crossing identity under explicit hypotheses. Constructing the cover from the network still needs formalization. No whole decision procedure is machine-verified.
+
+\vfill
+{\color{teal}\hrule}\smallskip
+{\sffamily\footnotesize\color{muted}Problem text \quad \href{https://arxiv.org/pdf/1508.00161\#page=12}{Cairns, arXiv:1508.00161v2, \S2.5, p.~12}\hfill \texttt{drift.md}\quad \texttt{feedback.md}\quad \texttt{probe.py}}
+\end{document}

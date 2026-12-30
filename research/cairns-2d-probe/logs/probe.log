@@ -1,0 +1,10 @@
+phase subtraction recurrent 641 stocks, nonempty pair subtractions [404, 71]
+phase subtraction transient 641 stocks, nonempty pair subtractions [395, 52]
+positive drift: 1 stops, 2 regenerate on a fresh translated pair in 8 contacts
+zero drift: four reciprocal phases repeat, singleton stops, pair invariant checked
+same means, opposite one-chip outcomes: subcritical, critical, supercritical, drift
+two-wave fixture: 25 contacts. Incomparable translated cuts: 64
+critical gradients: 96 stocks, maximum adjacent contact difference 93
+divider offsets: 4 moduli. One-chip gate: 97 inputs × 2 settings, both schedules when on
+torus crossing identity: 357040 ordered pairs including 14480 disjoint
+All finite checks passed.
