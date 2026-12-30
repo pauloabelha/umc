@@ -1,0 +1,12 @@
+no clauses first = 4
+east requires 2 first = 36
+north requires 2 first = 132
+both require 2 first = 164
+exclude (1,0,0) first = 36
+east forces 1 forever first = None
+root at d-1 first = 2
+Production.graph: 39 systems, 5850 large carry checks through exponent 50.
+1053 open evaluations, 90 closed halts, 27 prefixes at cap.
+919083 unit events on completed tests, every node count checked.
+21 binary expansion trials at the original three-rail interfaces.
+Prefix tests alone make no claim about infinite executions.

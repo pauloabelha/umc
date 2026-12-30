@@ -1,0 +1,26 @@
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small\sffamily,
+  lever/.style={rounded corners=1.5pt,draw=navy,fill=white,minimum width=1.20cm,minimum height=.61cm},
+  traveller/.style={circle,inner sep=0pt,minimum size=.5cm,fill=white,thick}]
+\foreach \off/\name/\dst in {0/{Sense}/{old bit $b$},7.65/{Through}/{$t$}}{
+\begin{scope}[shift={(\off,0)}]
+\node[navy,font=\small\sffamily\bfseries] at (3.24,2.5) {\name};
+\fill[pale,rounded corners=3pt] (0,.14) rectangle (1.84,2.1);
+\node[navy] at (.92,1.12){release};
+\node[traveller,draw=teal,text=teal] (a) at (.92,1.73) {0};
+\node[traveller,draw=rust,text=rust] (b) at (.92,.51) {1};
+\node[lever] (u) at (3.62,1.73){$D_0$};
+\node[lever] (v) at (3.62,.51){$D_1$};
+\node[rounded corners=3pt,draw=navy,fill=pale,minimum height=1.95cm,minimum width=1.75cm] (t) at (5.98,1.12){\dst};
+\ifdim\off pt=0pt
+\draw[->,very thick,teal](a.east)--(u.west);
+\draw[->,very thick,rust,dashed](b.east)--(v.west);
+\draw[->,very thick,teal](u.east)--(t.west|-u);
+\draw[->,very thick,rust,dashed](v.east)--(t.west|-v);
+\else
+\draw[->,very thick,teal](a.east)--(v.west);
+\draw[->,very thick,rust,dashed,preaction={draw=white,line width=4pt,solid,-}](b.east)--(u.west);
+\draw[->,very thick,rust,dashed](u.east)--(t.west|-u);
+\draw[->,very thick,teal](v.east)--(t.west|-v);
+\fi
+\end{scope}}
+\end{tikzpicture}

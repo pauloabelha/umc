@@ -1,0 +1,3 @@
+*.pdf binary
+# Keep the upstream LPPL class byte-for-byte, including its original spaces.
+template/lipics-v2021.cls whitespace=-blank-at-eol

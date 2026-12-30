@@ -1,0 +1,29 @@
+\section{Removing the base for the open problem}\label{app:periodic}
+A fully periodic strip has one identical layer at every $i\in\Z$. Every layer has an inlet and an outlet. We supply only inlet zero, count only outlet zero and drain all outlets. The choice of where to observe affects no transition. We allow crossing wires.
+
+\begin{proposition}\label{prop:periodic}
+On fully periodic acyclic strips of alternating forks, copiers and exits that finish on every finite input, identity at the observed outlet is undecidable even when $n\le R(n)\le n+1$. With one additional two-state processor per layer that responds only to its first contact, the same holds for $n-1\le R(n)\le n$.
+\end{proposition}
+\begin{proof}
+Install two routes in every layer. The ordinary route receives the three lanes from its predecessor and tests their digits. The inlet route acts like level zero, omitting all tests, feeding the three divided counts to the next ordinary route and sending the correction to its own final divider. Both routes feed the same local return gate. Copy its output to the preceding return gate and to the local final divider. The inlets have no incoming wires. With only inlet zero supplied, ordinary traffic starts at level one.
+
+\emph{An extra marble.} Take $m\ge1$, appending an impossible clause if needed. Choose $b,D,K$ as in the power-of-two construction. Reverse the sign of each predicate. For a clause use
+\[
+ U_r(x)=4A_r(x)-p_r(x\bmod b)+p_r(0),\qquad
+ \left\lfloor\frac{\sum_r U_r+2-c}{4}\right\rfloor .
+\]
+The offset $2-c$ lies in $\{0,1,2\}$. Increments remain nonnegative by the same wrap argument. A violation now \emph{subtracts} one from the baseline. Use the same $m(D-1)$ extra copies and round the return down. For $i\ge0$ this gives
+\[
+ Y_i=m s_i+\left\lfloor\frac{-v_i-e_{i+1}}D\right\rfloor=m s_i-e_i ,
+\]
+where $e_i$ records any error at or above $i$. At the supplied inlet use $C(n)=(K-3m)n+1-q(n)$, which starts at zero and has nonnegative periodic increments. The final divider rounds up. Thus
+\[
+ R(n)=\left\lceil\frac{Kn+1-q(n)-e_0}K\right\rceil=n+[\text{all tests pass}] .
+\]
+All periods are powers of two. The tree replacement applies identically at every layer.
+
+\emph{A missing marble.} Use the original signs and final divider. Keep the downward rounding on the return. Feed one detector from the inlet and the ordinary slow lane. On its first contact it sends $D-1$ to the return gate, then stays silent. This restores the ceiling exactly on the active levels, since the slow lane outlasts both other lanes. Hence the original $R(n)$ is recovered.
+
+In either case the left tail receives no local contributions. It has $Y_{-j}=\lfloor Y_0/D^j\rfloor$ for $j>0$. Thus traffic dies in both directions. The same reasoning beyond the extreme inlets gives finite support for any finite supply. The graph is acyclic, and the count bound applies.
+\end{proof}
+The second device needs just one changed wire to detect halting. Redirect outlet zero to inlet zero and add one marble. That wire breaks periodicity. In the first device $n=1+R(n)$ is impossible even on a valid computation. Neither construction resolves the fully periodic halting problem.

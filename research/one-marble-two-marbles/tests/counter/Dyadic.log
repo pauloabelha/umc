@@ -1,0 +1,8 @@
+Dropping the extra bias gives a false halt at 4. Keeping the old correction with F=8 gives one at 1.
+A period-3 replacement has internal feedback. The dyadic replacements have none.
+39 systems without clause padding, 1716 digit projection checks.
+Structure checked at head and levels 0,1,2: 770850 physical gates and input wires across both variants.
+297 open binary runs, 133 additional pulses without resetting.
+90 closed binary halts and 27 capped prefixes.
+1216179 completed batch contacts. FIFO, LIFO and random orders agree at every physical site.
+Prefix tests alone do not establish divergence.

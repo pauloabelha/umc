@@ -1,0 +1,101 @@
+\clearpage
+\section{The part that makes another marble}\label{sec:copy}
+Take away the sorters and barrels. Keep one material. Give the builder a new part. Where an alternating fork sends a marble down one of two tracks, a \emph{copier} sends a marble down each. The copier is a mathematical operation. It makes no claim about a mechanical toy.
+
+\begin{theorem}[Copying]\label{thm:copy}
+It is undecidable whether a strip of alternating forks, binary copiers and exits empties from one initial marble. The answer is independent of the order of contacts.
+\end{theorem}
+The proof will build an open device first. Supply $n$ identical marbles and count the marbles delivered to one distinguished outlet. Unused emissions may go to drains. Temporarily allow a \emph{unary processor} to consume one marble and emit the next finite multiset on a cyclic list. It has one input type even when several wires feed it.
+
+\begin{theorem}[Is it a wire?]\label{thm:wire}
+On directed acyclic strips of unary processors that finish on every finite input, it is undecidable whether the output count $R(n)$ equals $n$ for all $n$. This holds for alternating forks, copiers and exits under the promise $n-1\le R(n)\le n$.
+\end{theorem}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[font=\small\sffamily,>=Stealth,thick,draw=navy]
+\node[draw=navy,rounded corners,fill=pale,minimum width=3.75cm,minimum height=1cm] (u) at (2.8,0){Check the digits};
+\draw[->,teal](-.1,0)--node[above]{$n$}(u.west);
+\draw[->,teal](u.east)--node[above]{$R(n)$}(6.1,0);
+\node[draw=navy,rounded corners,fill=pale,minimum width=3.75cm,minimum height=1cm] (v) at (10.15,0){Check the digits};
+\draw[->,teal](6.6,0)--node[above]{one}(v.west);
+\draw[->,rust,rounded corners=3pt](v.east)--(12.65,0)--(12.65,-1.02)--(7.92,-1.02)--(7.92,0);
+\fill[navy](7.92,0)circle(1.5pt);
+\node[navy,below] at (2.8,-.7){Open};
+\node[rust,below] at (10.2,-1.04){Closed};
+\end{tikzpicture}
+\caption{Close one wire and add one marble. At a finite stop the number of input arrivals must satisfy $n=1+R(n)$. The first missing marble will certify a halting computation.}
+\label{fig:wire}
+\end{figure}
+
+A strip that passes a million tests might lose a marble on the next one. We will arrange for that loss precisely when the digits of the input count describe an entire halting computation. The strip need never know the number of arrivals in advance.
+
+\paragraph*{Why an equation suffices.}
+For each vertex $v$ let $x_v$ count its firings. Write $F_v(x)$ for its initial supply plus all the outputs destined for it from the indicated prefixes of its predecessors' lists. Every $F_v$ is monotone. A legal move increments $x_v$ when $x_v<F_v(x)$. A finite stop gives $x=F(x)$ with finite support.
+
+Conversely, a finite-support solution $z=F(z)$ bounds every legal prefix. A first move beyond $z_v$ would require $x_v=z_v<F_v(x)\le F_v(z)=z_v$. Thus every maximal run ends after at most $\sum_v z_v$ firings. Even a proposed solution containing firings that could never occur is a valid upper bound. This is least action again. It lets us close the wire without assuming that a guessed computation will be realised.
+
+\clearpage
+\subsection{How a line reads a rectangle}\label{sec:grid}
+Suppose a Turing machine halted. We could draw its computation on a rectangle of squared paper, one row per instant. The top row gives the initial configuration. Successive rows agree with the transition rule. The bottom row contains a halting head. Each check can be made locally.
+
+More precisely, take a finite tile alphabet with a blank, a set of allowed nonblank roots and a table of allowed triples of a tile, its eastern neighbour and its southern neighbour. The all-blank triple is legal. We seek a tiling of $\N^2$, blank outside a finite box, with an allowed root at $(0,0)$. Existence is undecidable by the computation-table argument in Appendix~\ref{app:tile}.
+
+How can a single line inspect two independent directions? Number the square in column $x$ and row $t$ by
+\[
+                           i=2^x3^t .
+\]
+Moving east doubles the number. Moving south triples it. Unique factorisation keeps the squares distinct. This is the indexing of multiplicative subshifts~\cite{peres,ban}.
+
+\begin{figure}[h]
+\centering\resizebox{.99\linewidth}{!}{\input{grid-diagram}}
+\caption{At square 6 the local test needs squares 6, 12 and 18. At level 6 the three arriving counts have precisely those digits in their units places. The lanes advance together but discard one, two and three digits per level.}
+\label{fig:grid}
+\end{figure}
+
+Write a proposed tiling as digits of a natural number $n$ in base $b$, starting with digit zero at the units place. Give each tile a digit and decode both $0$ and $b-1$ as blank. Let $d_i=\lfloor n/b^i\rfloor\bmod b$. Require digit 1 to encode an allowed root. Test $(d_i,d_{2i},d_{3i})$ at every $i\ge1$. A finite tiling gives a number by setting all unused positions to zero. Multiplying an index having a prime factor other than 2 or 3 by either multiplier preserves that factor. All extra tests therefore see blanks. Conversely, any passing number supplies a finite tiling on the component of 1.
+
+\paragraph*{Getting the digits into place.}
+Replicate the input into three lanes. At level $i$, lane $r\in\{1,2,3\}$ receives
+\[
+           X_{r,i}=\lfloor n/b^{ri}\rfloor,\qquad
+           X_{r,i+1}=\lfloor X_{r,i}/b^r\rfloor .
+\]
+A cyclic gate sends every $b^r$-th arrival onwards. Its phase knows $d_{ri}$. Yet phases cannot be read by another gate. We must encode the test in the \emph{number} of outgoing marbles. That number can never decrease when a new marble arrives.
+
+\clearpage
+\subsection{A Boolean test that never takes a marble back}
+A predicate of a digit can change from true to false. Sending one marble for true and none for false would require reclaiming one already sent. Give the test a rising baseline. We will cancel it later using only positive messages.
+
+List the forbidden triples as $m$ clauses. A clause has three predicates $p_r$ with values in $\{0,1\}$. All three must hold for that clause to be violated. For each forbidden triple use the three equalities to its decoded tiles. In particular $p_r(0)=p_r(b-1)$ and $c=\sum_r p_r(0)\le2$, since three blanks are legal.
+
+For each clause and lane, define the cumulative side output on~$x$ arrivals by
+\[
+ A_r(x)=x-\lfloor x/b^r\rfloor,\qquad
+ U_r(x)=3A_r(x)+p_r(x\bmod b)-p_r(0).
+\]
+It starts at zero. In an ordinary step $A_r$ rises by one and a falling predicate costs at most one. At a multiple of $b^r$, $A_r$ stays put, but the digit changes from $b-1$ to 0. Those digits agree. Thus the increments of $U_r$ are nonnegative and repeat with period $b^r$. The minus sign in the formula never calls for a negative emission.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrrrr@{}}\toprule
+Arrival count $x$ &0&1&2&3&4&5&6&7&8\\\midrule
+$A_1(x)$ &0&1&2&3&3&4&5&6&6\\
+$U_1(x)$ for $b=4$ and $p_1(d)=[d=2]$ &0&3&7&9&9&12&16&18&18\\
+Marbles emitted on this arrival &--&3&4&2&0&3&4&2&0\\\bottomrule
+\end{tabular}
+\end{center}
+Merge the three side streams for a clause at a gate sending $\lfloor(u+c)/3\rfloor$ on a total input of $u$. This is a cyclic divider starting at phase $c$. The result is
+\[
+ \left\lfloor\frac{\sum_r U_r(X_{r,i})+c}{3}\right\rfloor
+   = \sum_r (X_{r,i}-X_{r,i+1})+
+     [\text{this triple violates the clause}] .
+\]
+No message has to identify its source. Only the sum enters the divider.
+
+\paragraph*{The first cancellation.}
+Write $s_i=\sum_r X_{r,i}$ and let $v_i$ be the number of violations at level $i$. Level zero only passes the baseline. Use $3A_r$ there and start the divider at zero, so $v_0=0$. The $m$ gates together send
+\[
+                         m(s_i-s_{i+1})+v_i .
+\]
+Summing over all levels leaves $3mn+\sum_i v_i$. The baseline telescopes exactly. This already distinguishes a perfect computation from a faulty one. But many mistakes can produce many surplus marbles. How do we record just \emph{one} mistake, wherever it occurs, using the same finite part at every level?
+
+\input{return}

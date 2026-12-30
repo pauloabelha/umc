@@ -1,0 +1,5 @@
+786 interleavings, periods 1 through 33, including padded trees and empty bags.
+Two inputs at a period-3 selector, observed outputs [1, 0] instead of [0, 1].
+Self-copy feedback stabilises at 12 logical inputs, 15 physical root contacts.
+18 closed halts, 239664 wire and gate contacts, 12 nonempty prefixes at root count 180.
+All completed runs agree at every physical gate. No planarity claim for the expansion.

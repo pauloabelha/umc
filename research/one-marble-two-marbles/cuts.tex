@@ -1,0 +1,72 @@
+\clearpage
+\section{What a track can remember}\label{sec:model}
+\noindent\textbf{Geometry.} A \emph{strip} has finite layers $0,1,2,\ldots$. Layer zero is special. Each later layer is a translated copy of the same finite diagram, including the initial settings of its parts. Each wire stays in its layer, goes to an adjacent layer, or ends at an absorbing exit. An outlet pointing left out of layer zero is an exit. The description gives both diagrams, their initial states and a finite stock at layer zero. A \emph{lane} identifies a site within a layer. Empty lanes can be padded with unused parts.
+
+This covers a line with two explicitly periodic ends, bounded wire length and a finite interval of exceptions. Group enough periods that a jump crosses at most one boundary, fold the two ends side by side and include the inscription and all starting positions in the special layer. Wires may merge or cross without interaction. A wire may include a single-output relay. No part can sense its incoming wire, a clock or the state of another part.
+
+\noindent\textbf{Sites.} A \emph{fork} sends successive visitors along a nonempty cyclic list of outlets. A \emph{barrel} waits for a prescribed number, releases them together to a common outlet and is ready again. For the first theorem combine the two rules. Site $v$ consumes $k_v\ge1$ marbles and sends the entire batch along the next outlet of its cyclic list. A firing occurs only with a full load. Repeated outlets are allowed.
+
+\noindent\textbf{Executions.} We suppress travel by counting a departing marble at its destination. Its next contact may be postponed. Simultaneous independent contacts can be put in either order. A schedule is fair if each continuously enabled contact is eventually served. Without holding, each marble must exit or move infinitely often. Motion takes no decisions between contacts. A finite execution is maximal when no site can fire. It \emph{empties} the strip if no marble remains. A lone marble waiting in a two-place barrel has stopped, but the strip has not emptied.
+
+\begin{theorem}[One material]\label{thm:one}
+For a given strip of cyclic batch sites and any finite stock of indistinguishable marbles, complete absorption is decidable. If one legal order empties the strip, every maximal order empties it after the same finite number of firings.
+\end{theorem}
+\noindent\emph{Formal scope.} Lean checks the executable decision procedure from the two finite layer descriptions, including projection at actual cuts, the static graph test and termination. The preliminary regrouping of a two-ended drawing and the physical interpretation of a contact are outside the formal model.
+
+\paragraph*{Why the input convention matters.}
+Suppose a program can instead specify the initial bit at position $j$ by answering a query. Let it answer one exactly when a given machine has halted within $j$ steps. This inscription is even eventually constant. One marble scanning right to the first one would decide the machine's fate by its own arrival. Giving the finite exceptional region explicitly rules out this hidden computation.
+
+\paragraph*{The plan.}
+Follow any legal order. An infinite run can keep returning to a site, or it can eventually abandon each site it visits. In the first case we will find a region from which even the wiring offers no way out. In the second we will find two copies of a tail with incompatible amounts of traffic.
+
+\clearpage
+\section{Two cuts in the same track}\label{sec:cut}
+Cut just after layer $k$ and face outwards. For each lane $j$ of layer $k+1$, count every marble that has crossed the cut outwards and landed at $j$. Count it even if it has since come back. Count a batch of three as three. Let $a_k$ be this vector at the instant we take a snapshot.
+
+\begin{figure}[h]
+\centering
+\resizebox{.98\linewidth}{!}{\input{cuts-diagram}}
+\caption{The orange tail is a proper part of the green tail. Before launch both start with the same infinite array of parts, in the same states, with no marbles. Their present states may differ everywhere they have been visited.}
+\end{figure}
+
+\begin{lemma}[Nested cuts]\label{lem:cuts}
+If a legal prefix has $k<\ell$ with $0\ne a_k\le a_\ell$ coordinatewise, no legal execution from the original input ends with every site below threshold.
+\end{lemma}
+The conclusion rules out even a finite stop with marbles stranded in barrels. The comparison uses the traffic \emph{so far}. It need not wait for the last crossing of either cut.
+
+\paragraph*{Least action.}
+Call a configuration with every site below threshold \emph{quiet}. Start two copies of a network with inventories $a\le b$. If a finite history from $b$ ends quiet, every legal history from $a$ fires each site at most as often. We adapt the finite comparison of~\cite[Lemmas 4.3--4.4]{bond}. Indeed, just before a first excess firing at $v$, every predecessor has sent a prefix of the reference list of batches. Site $v$ has received at most its reference supply and has already spent its reference number of loads. It cannot have a full load left. Applying this in both directions gives identical counts, hence identical residual inventories, for any two finite quiet histories from the same input.
+
+\paragraph*{Preloading.}
+Erase from a history every firing outside a tail. Treat departures across its mouth as exits. Move every external arrival to the start, placing it at its actual landing site. Each retained firing is still legal, since every supply it used is already present or arrives from the same earlier internal firing. The final loads inside the tail are unchanged. In particular, a quiet history restricts to a quiet history.
+\begin{proof}[Proof of Lemma~\ref{lem:cuts}]
+Suppose a finite quiet history exists. By least action on the entire track, its supply to the outer tail dominates $a_k$. Preload that quiet history. It gives a finite upper bound for every run of the isolated outer tail from just $a_k$.
+
+Replay the observed outer prefix with that smaller preload and continue it to quiet. The bound guarantees a finite history $W$. Project $W$ onto the inner tail and preload again, obtaining a quiet history $Z$. Its supply is at least $a_\ell$, since $W$ contains the observed crossings. Since the tails are initially identical and $a_k\le a_\ell$, least action gives $|W|\le |Z|$. But $a_\ell\ne0$, so some firing in $W$ sent a batch into the inner tail from outside it. Projection erases that firing, forcing $|Z|<|W|$, a contradiction.
+\end{proof}
+
+\clearpage
+\section{Two ways to run forever}
+\subsection{Returning forever}
+Keep every possible outlet of every site. Forget phases and load requirements. A site is \emph{dead} if this static directed graph has no path from it to an exit. Once a marble reaches a dead site, complete absorption is impossible. The current phase alone would be an unsafe guide. A different marble could change it.
+
+The graph is infinite, but deadness has a finite test. A site is dead exactly when it belongs to a set closed under every outlet and disjoint from the exits. The set of all its static descendants supplies such a set in one direction. In the other, no path can leave a closed set.
+
+Mark a subset $M_i$ of the lanes in each layer $i$. A marked site must send every possible output to a marked site. An exit fails this test. Let $R(A,B,C)$ check this condition at all marked sites of an ordinary layer with previous, present and next masks $A,B,C$. Let $R_0(A,B)$ do the same for the exceptional layer and its successor.
+
+\begin{enumerate}
+\item Use the at most $4^w$ ordered pairs of masks as vertices, where $w$ is the padded width. Draw $(A,B)\to(B,C)$ precisely when $R(A,B,C)$ holds.
+\item Repeatedly delete vertices without surviving successors. A surviving pair can start an infinite continuation. Conversely, no vertex on an infinite continuation can be the first deleted vertex of that continuation.
+\item To test lane $j$ at depth $d$, retain the surviving pairs whose first mask contains $j$. Take $d$ predecessor steps in the pair graph. Accept the deadness witness if a resulting pair satisfies $R_0$.
+\end{enumerate}
+The $d$ predecessor steps place the mark at the requested depth. Checking only whether the pair graph has a cycle would miss this requirement.
+
+\begin{proof}[Proof of Theorem~\ref{thm:one}]
+At each stage test for a quiet stop, a dead site already fired, and the cut obstruction. Answer yes only on an empty stop. Otherwise, in the absence of a certificate, fire an enabled site. At stage $t$ it suffices to check cut indices at most $t$.
+
+If a site fires infinitely often, every outlet is used infinitely often. Each nonterminal successor must itself fire infinitely often, since the total stock bounds its backlog. A static path to an exit would therefore consume infinitely many marbles. The original site is dead and the finite mask test detects it.
+
+Otherwise each site fires finitely often. An infinite run must reach arbitrarily distant layers. Every cut has a final nonzero entry vector. Dickson's lemma yields $k<\ell$ with the first vector at most the second. Indeed, in one coordinate an infinite sequence of natural numbers has an infinite nondecreasing subsequence. Extract one successively for each of the finitely many coordinates. At a finite stage both chosen vectors are final and their indices are within range. Lemma~\ref{lem:cuts} applies.
+
+This proves termination. Least action bounds the length of every legal prefix by that of any quiet history, and proves the claim about maximal orders.
+\end{proof}

@@ -1,0 +1,78 @@
+\clearpage
+\section{What a count forgets}\label{sec:prior}
+Cairns's unary processor receives one kind of message regardless of which wire delivered it~\cite{cairns}. Fix its initial state. Its response to $n$ messages is a vector of cumulative output counts, together with a residual state. For three of our parts the output vectors are
+\[
+  \text{alternating fork}\quad(\lceil n/2\rceil,\lfloor n/2\rfloor),\qquad
+  \text{barrel}\quad(2\lfloor n/2\rfloor),\qquad
+  \text{copier}\quad(n,n).
+\]
+A barrel also stores $n\bmod2$. An empty message queue can therefore coexist with a marble in a barrel. Theorem~\ref{thm:one} checks that every such residue is zero. The copier construction has no hidden stock. There complete absorption and finite global halting coincide.
+
+Connecting parts adds the counts on merging wires. A feedback wire requires consistency, and least action selects the smallest attainable counts. To see what the feedback does, iterate $n_0=0$, $n_{t+1}=1+R(n_t)$. These counts climb by one until the first deficit, where they stay forever. With no deficit they tend to infinity. This computes the least fixed point on $\N\cup\{\infty\}$ without prescribing a schedule.
+
+The two-traveller switch shows exactly where this description loses information. Exchange the travellers at a pair of forks. Both forks receive one visitor and both flip. Yet the arm sorters see different materials on those same visits. With a copier the count description remains exact. What fails instead is the bound on repeated traffic.
+
+\paragraph*{Earlier boundaries.}
+Finite ARRIVAL compares visits and switching flows~\cite{arrival}. Algorithms for finite graphs exploit tree structure and separators~\cite{auger,separator}. Recursive ARRIVAL describes a stack of activations~\cite{webster}. In our tail the local state persists when a marble returns across a cut. The scalar excursion counts of M\"uller and Orenshtein~\cite[Lemma~6]{mueller} are a closer precedent. The spatial comparison here uses a vector of entries and applies to a prefix before the tail has finished.
+
+Bond and Levine compare legal executions with quiet budgets~\cite{bond}. Their discussion of infinite networks~\cite[\S7]{bond2} distinguishes finiteness at each processor from finiteness of the whole run. One marble escaping along a ray separates the two. Holroyd, Levine and Winkler characterise the functions of finite recurrent abelian processors~\cite{gates}. Our open device uses infinitely many copies of finitely specified processors. Each individual input uses only finitely many copies.
+
+Pitt shares state through gear bits and, in one construction, separates polling and computation by timing~\cite[\S6]{pitt}. Our paired switch relies on a joint release. No empirical claim about commercial parts follows from either the strip model or the verification.
+
+\paragraph*{The remaining geometric question.}
+Cairns obtains a planar crossing with two message types~\cite[\S2.5.1]{cairns}. The one-message reduction can also be laid out on a planar strip, by changing the circuit (Appendix~\ref{app:plane}). Its base still differs from every ordinary layer. Can a finite input perform the work of that base on a fully periodic square grid? For the open experiment we can already dispense with the special base (Appendix~\ref{app:periodic}). A fully periodic acyclic strip can give one extra marble exactly on a valid computation. This reversal of sign makes the return traffic die away on the left. It also defeats the feedback test.
+
+\clearpage
+\input{refs}
+
+\clearpage
+\appendix
+\section{Checking a computation with triples}\label{app:tile}
+Use a deterministic machine with a semi-infinite tape, a blank starting tape and its head at square zero. A missing instruction halts. A move left off the tape is a nonaccepting blockage. Undecidability already holds for machines avoiding such a move. A permanent left marker can be installed on the first step, finite input can be written by the control, and a two-way tape can be folded into two tracks on the half-line.
+
+An ordinary square carries its tape letter and possibly a state marking the head. A rectangle of width $w$ and height $h$, both positive, must pass three tests.
+\begin{enumerate}
+\item The first row has blank letters and the start state at the unique left boundary.
+\item Every nonfinal row has a successor. At each position inspect the old letter and head tag there and on both neighbours, using a boundary symbol outside the rectangle. A head must have an instruction and a legal destination inside the rectangle. It writes its letter, loses its tag and contributes the new tag to its neighbour. Other letters persist. Reject conflicting arrivals. Compare the predicted square with the one below.
+\item Each tagged square in the last row must have no instruction.
+\end{enumerate}
+Induction from the unique first head gives exactly one head per row. Thus the last test cannot pass vacuously. A run halting after $t$ moves fits a $(t+1)$-by-$(t+1)$ rectangle. Conversely any accepted rectangle describes a halting run.
+
+\paragraph*{Reducing the window to three tiles.}
+Every live tile stores the square at its position, a copy of the square to its left or a boundary symbol, and flags for the first and last rows. The blank outside the rectangle is distinct from a live square bearing a blank tape letter. Require the following conditions at the current, east and south tiles.
+\begin{itemize}
+\item A live east tile requires a live current tile, equal row flags and a correct copy of the current square. The root must be live, marked first and have a left boundary.
+\item The south tile is live exactly when the current tile is live and not marked last. A live south tile is never marked first and preserves whether the left neighbour is absent.
+\item At a live tile, the stored left copy and the current and east squares supply the old window. An absent east square gives the right boundary. Apply the first, last or successor tests as appropriate. A one-row diagram must pass both endpoint tests.
+\end{itemize}
+Finite support makes the first row a finite nonempty prefix. The vertical test keeps its width fixed until the whole row ends. This yields precisely the rectangle above. In the reverse direction, decorating a rectangle and placing blank tiles elsewhere satisfies every triple. The idle cells may have redundant fields, which can all be set to canonical blanks.
+
+\clearpage
+\section{A planar strip with an exceptional base}\label{app:plane}
+We prove undecidability for cyclic unary processors on a planar strip with one repeating end. This variant concerns closed emptiness.
+
+Use pairwise tile rules. A tile can store its own symbol and its two proposed successor symbols. Restrict to allowed triples and require each proposal to agree with the corresponding neighbour's actual symbol. The blank tile proposes blanks. A finite-support original tiling can be decorated with its neighbours, and projection recovers it. This yields a list of forbidden pairs in directions $j=2,3$. Add an impossible test if the list is empty.
+
+\paragraph*{One narrow ray for each forbidden pair.}
+Give a ray two outer lanes with divisors $b,b^j$ and a central return lane. Send $n$ to each outer lane. Test the pair at each digit position $i$, including position zero for simplicity. That extra test is harmless for existence since a witness can set its units digit to blank. Use $2A_r+p_r-p_r(0)$ on the two sides and set $c=p_1(0)+p_j(0)\le1$. At the central vertex merge both contributions and the return from above. Emit $2\lfloor(u+c)/2\rfloor$ downwards. The deeper return is even, so its contribution passes through unchanged. By telescoping, the base receives $4n+2V$, where $V$ is the number of failures on this ray. This merger avoids a crossing between a local test and the return wire.
+
+\paragraph*{Closing the rays.}
+Arrange the bases in a row. Each base emits to both outer lanes and its successor once on the first arrival and once per five arrivals thereafter. Denote its number of such broadcasts by $n_i$. If its predecessor supplies $a_i$, quiet counts require
+\[
+                 n_i=\left\lceil (a_i+4n_i+2V_i)/5\right\rceil,
+                 \qquad n_i\ge a_i+2V_i .
+\]
+Use $a_i=n_{i-1}$ except at the first base. Send the last output through $C$ and add the one initial marble there, giving $a_1=n_{\rm last}+q(n_{\rm last})$. Summing the inequalities around this cycle forces all $n_i$ equal and every error zero. Conversely a valid positive count satisfies every equation. The ray histories have finite support, so least action applies.
+
+\paragraph*{Embedding.}
+For ray $i$ at horizontal coordinate $x=4i$, use columns $x-1$, $x$, and $x+1$ above row zero. Place the base at $(x,0)$ and a splitter at $(x+1,0)$. From the base go left then up, and right to the splitter. The splitter feeds the right lane upwards and sends a wire through $(x+2,0)$ and row $-1$ to the next base from below. Return the last wire along row $-2$ through the correction gate to the first base. Subdivide long wires into unit relays. The paths meet only at intended contacts. The base rows remain exceptional.
+
+\paragraph*{An obstacle to repetition.}
+An outlet used once or more per period $p$ carries at least $\lfloor x/p\rfloor$ of $x$ contacts. Along any fixed path of such outlets, quiet counts satisfy $x_{\rm end}\ge c x_{\rm start}-C$ with $c>0$. The same bounds hold on every translate. A path from the slow lane to the fast lane at every depth would contradict their exact open counts $b^i$ and $1$ at $n=b^{2i}$. Other encodings remain possible.
+
+\clearpage
+\input{flags}
+\clearpage
+\input{periodic}
+\clearpage
+\input{audit}

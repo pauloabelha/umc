@@ -1,0 +1,464 @@
+UMC reference 4abacd66342141f2e424cad7db5fbe5e43b92794, 67 staged modules, Graph.lean 18d3b0b7ba2bc62f0710b5e7c85c62c1b0eb86ff9c8691355bcd7a3b0effe33d
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Checked BatchCuts
+'BatchCuts.least_action' depends on axioms: [propext, Quot.sound]
+'BatchCuts.extend_to_quiet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BatchCuts.nested' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Binary
+'Dispatch.bit_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dispatch.numbers' depends on axioms: [propext, Quot.sound]
+'Dispatch.output_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dispatch.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Cuts
+'Cuts.least_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cuts.nested' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cuts.dickson' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Dilate
+'Dilate.fixed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dilate.feedback_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dilate.unary_U' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dilate.unary_correction' depends on axioms: [propext, Quot.sound]
+Checked NoHolding
+'NoHolding.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoHolding.transient_avoids' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoHolding.designated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoHolding.serial_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Static
+'StripStatic.test_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Travellers
+'Travellers.simulation' depends on axioms: [propext, Quot.sound]
+'Travellers.absorption_iff' depends on axioms: [propext, Quot.sound]
+'Travellers.divergence_iff' depends on axioms: [propext, Quot.sound]
+'Travellers.no_deadlock' depends on axioms: [propext, Quot.sound]
+Checked Grid
+'Dilate.grid_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dilate.grid_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Model
+Checked Preload
+Checked Production
+'Production.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Dead
+'Strip.dead_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.dead_iff_no_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Projection
+'Strip.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.nested_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Run
+Checked Tiles
+'Tiles.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Escape
+'Strip.escape_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.escape_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Gates
+'Production.realise' depends on axioms: [propext, Quot.sound]
+'Production.seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Production.local_gates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Production.bounded_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Recur
+'Strip.recurrent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Tableau
+'Tableau.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Emitter
+'Dispatch.emitter' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Inventory
+Checked Machine
+'Machine.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Wire
+'Wire.measured' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wire.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wire.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Decide
+'Strip.stops' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.solve_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.all_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Meter
+'Meter.ray_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Meter.ray_readout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Meter.total_network' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Meter.measured' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Meter.all_runs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Meter.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Strong
+'Strong.inbox_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strong.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strong.machine' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Examples
+[(1, true, true),
+ (1, false, false),
+ (1, false, false),
+ (1, false, false),
+ (3, true, true),
+ (1, false, false),
+ (0, false, false),
+ (1, true, true),
+ (1, false, false),
+ (6, true, true),
+ (4, false, false),
+ (0, true, true)]
+Checked NoHoldingStrip
+'NoHoldingStrip.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoHoldingStrip.solveAll_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoHoldingStrip.solveDesignated_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked StrongProduction
+'StrongProduction.seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongProduction.added_gates' depends on axioms: [propext, Quot.sound]
+'StrongProduction.bounded_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongProduction.machine' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked NoHoldingExamples
+[true, false, true, false]
+Checked StrongWire
+'StrongWire.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongWire.readout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongWire.all_runs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongWire.machine' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Strip.nested_cut : ∀ {w : Nat} {B : Strip.Board w} {W z : List (Strip.Site w)} {k l : Nat},
+  BatchCuts.Legal (Strip.net B) (Strip.init B) W →
+    BatchCuts.Quiet (Strip.net B) (Strip.init B) (BatchCuts.count z) →
+      k < l → (∃ j, 0 < Strip.flux B W k j) → (∀ (j : Strip.Lane w), Strip.flux B W k j ≤ Strip.flux B W l j) → False
+'Strip.nested_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Strip.dead_iff_no_path : ∀ {w : Nat} {B : Strip.Board w} {v : Strip.Site w},
+  Strip.dead B v = true ↔ ¬Strip.ExitPath B v
+'Strip.dead_iff_no_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Strip.escape_complete : ∀ {w : Nat} (B : Strip.Board w) (T : Nat → List (Strip.Site w)),
+  (∀ (t : Nat), (T t).length = t) →
+    (∀ (s t : Nat), s ≤ t → ∀ (v : Strip.Site w), BatchCuts.count (T s) v ≤ BatchCuts.count (T t) v) →
+      (∀ (v : Strip.Site w), ∃ m, ∀ (t : Nat), BatchCuts.count (T t) v ≤ m) → ∃ t, Strip.escape B (T t) = true
+'Strip.escape_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Strip.stops : ∀ {w : Nat} (B : Strip.Board w), ∃ t, Strip.stopNow B (Strip.history B t) = true
+'Strip.stops' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Strip.solve_iff : ∀ {w : Nat} (B : Strip.Board w), Strip.solve B = true ↔ Strip.Absorbs B
+'Strip.solve_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Strip.all_orders : ∀ {w : Nat} {B : Strip.Board w},
+  Strip.Absorbs B →
+    ∃ m,
+      ∀ (W : List (Strip.Site w)),
+        BatchCuts.Legal (Strip.net B) (Strip.init B) W →
+          W.length ≤ m ∧ (BatchCuts.Quiet (Strip.net B) (Strip.init B) (BatchCuts.count W) → Strip.bags B W = [])
+'Strip.all_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+@NoHoldingStrip.solveAll_iff : ∀ {I : Type} [inst : DecidableEq I] {w : Nat} (B : NoHoldingStrip.Line I w)
+  (s : NoHolding.State I (Strip.Site w)) (ids : List I),
+  NoHolding.Covers ids →
+    NoHolding.Promise (NoHoldingStrip.graph B) NoHolding.All s →
+      (NoHoldingStrip.solveAll B s ids = true ↔ NoHolding.Must (NoHoldingStrip.graph B) NoHolding.All s)
+'NoHoldingStrip.solveAll_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@NoHoldingStrip.solveDesignated_iff : ∀ {I : Type} [inst : DecidableEq I] {w : Nat} (B : NoHoldingStrip.Line I w)
+  (s : NoHolding.State I (Strip.Site w)) (i : I) (ids : List I),
+  NoHolding.Covers ids →
+    NoHolding.Promise (NoHoldingStrip.graph B) (NoHolding.Exit i) s →
+      ((NoHoldingStrip.solveOne B s i).isSome = true ↔ NoHolding.Must (NoHoldingStrip.graph B) (NoHolding.Exit i) s)
+'NoHoldingStrip.solveDesignated_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Travellers.simulation : ∀ {I T : Type} [inst : DecidableEq I] (g : Travellers.Wire I T) (x : Travellers.Logical I T)
+  (d : Travellers.Schedule) (n : Nat),
+  Travellers.run g (Travellers.encode x) d (7 * n) = Travellers.encode (Travellers.walk g x n)
+'Travellers.simulation' depends on axioms: [propext, Quot.sound]
+@Travellers.absorption_iff : ∀ {I T : Type} [inst : DecidableEq I] (g : Travellers.Wire I T)
+  (x : Travellers.Logical I T) (d : Travellers.Schedule),
+  (∃ n, Travellers.Absorbed (Travellers.run g (Travellers.encode x) d n)) ↔
+    ∃ k, Travellers.Halted (Travellers.walk g x k)
+'Travellers.absorption_iff' depends on axioms: [propext, Quot.sound]
+@Production.realise : ∀ {f : Nat → Nat}, Dilate.Unary f → ∃ k tab p, ∀ (n : Nat), Production.accumulated k tab p n = f n
+'Production.realise' depends on axioms: [propext, Quot.sound]
+@Dispatch.emitter : ∀ {f : Nat → Nat},
+  Dilate.Unary f →
+    ∃ p,
+      0 < p ∧
+        ∀ (k : Nat),
+          p ≤ 2 ^ k →
+            ∃ out,
+              ∀ (n : Nat),
+                ∃ z ys,
+                  Dispatch.Runs p out n (Dispatch.tree k 0) ys (n + (n - 1) / p * (2 ^ k - p)) z ∧
+                    (List.map Dispatch.delivered ys).sum = f n
+'Dispatch.emitter' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Machine.reduction : ∀ {Q G : Type} (M : Machine.TM Q G) [inst : DecidableEq Q] [inst_1 : DecidableEq G],
+  Machine.Halts M ↔ Production.Drains (Production.graph (Machine.compile M))
+'Machine.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+StrongProduction.seed : ∀ (S : Dilate.System) (u : Production.Node S),
+  StrongProduction.graph S (fun x => 0) u = if u = Production.Site.head then 1 else 0
+'StrongProduction.seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+StrongProduction.added_gates : ∀ (S : Dilate.System),
+  (Dilate.Unary fun n => S.clauses.length * (S.clauses.length * n)) ∧ Dilate.Unary (Strong.ceil S)
+'StrongProduction.added_gates' depends on axioms: [propext, Quot.sound]
+StrongProduction.bounded_iff : ∀ (S : Dilate.System),
+  Production.Drains (StrongProduction.graph S) ↔
+    ∃ k, ∀ (L : List (Production.Node S)), Production.Run (StrongProduction.graph S) L → L.length ≤ k
+'StrongProduction.bounded_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StrongProduction.machine : ∀ {Q G : Type} [inst : DecidableEq Q] [inst_1 : DecidableEq G] (M : Machine.TM Q G),
+  Machine.Halts M ↔ Production.Drains (StrongProduction.graph (Machine.compile M))
+'StrongProduction.machine' depends on axioms: [propext, Classical.choice, Quot.sound]
+StrongWire.all_runs : ∀ (S : Dilate.System) (n : Nat),
+  (∃ K, ∀ (L : List (Production.Node S)), Production.Run (StrongWire.cut S n) L → L.length ≤ K) ∧
+    ∀ (L : List (Production.Node S)),
+      Production.Run (StrongWire.cut S n) L →
+        (∀ (v : Production.Node S), ¬Production.processed L v < StrongWire.cut S n (Production.processed L) v) →
+          StrongWire.observed S (Production.processed L) ≤ n ∧
+            n ≤ StrongWire.observed S (Production.processed L) + 1 ∧
+              (StrongWire.observed S (Production.processed L) < n ↔ Dilate.Valid S n)
+'StrongWire.all_runs' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StrongWire.machine : ∀ {Q G : Type} [inst : DecidableEq Q] [inst_1 : DecidableEq G] (M : Machine.TM Q G),
+  StrongWire.Identity (Machine.compile M) ↔ ¬Machine.Halts M
+'StrongWire.machine' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS 31 modules, 67 embedded checks, 19 named checks
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Checked BinaryMachine
+Checked Core
+Checked Tag
+Checked Travellers
+'Travellers.simulation' depends on axioms: [propext, Quot.sound]
+'Travellers.absorption_iff' depends on axioms: [propext, Quot.sound]
+'Travellers.divergence_iff' depends on axioms: [propext, Quot.sound]
+'Travellers.no_deadlock' depends on axioms: [propext, Quot.sound]
+Checked Binary
+Checked Drain
+'Cocke.drain' depends on axioms: [propext]
+'Cocke.drain_head' depends on axioms: [propext]
+'Cocke.drain_shift' depends on axioms: [propext]
+Checked Graph
+Checked Neighbor
+'FixedNeighbor.embedded_step' depends on axioms: [propext]
+'FixedNeighbor.first_exit_substitution' depends on axioms: [propext, Quot.sound]
+Checked OrdinaryTape
+Checked BinaryTape
+'Cocke.Ordinary.matches_encode' depends on axioms: [propext, Quot.sound]
+'Cocke.Ordinary.Matches.step' depends on axioms: [propext, Quot.sound]
+'Cocke.Ordinary.trace_iff' depends on axioms: [propext, Quot.sound]
+'Cocke.Ordinary.halt_iff' depends on axioms: [propext, Quot.sound]
+'Cocke.Ordinary.encode_unique' depends on axioms: [propext, Quot.sound]
+Checked Decode
+'Cocke.macro_halt' depends on axioms: [propext, Quot.sound]
+'Cocke.decode_payload' depends on axioms: [propext]
+'Cocke.decode_iff' depends on axioms: [propext, Quot.sound]
+'Cocke.payload_stable' depends on axioms: [propext, Quot.sound]
+Checked Fixture
+Checked PrimitiveTrace
+Checked Arcs.A00
+'arc0' does not depend on any axioms
+Checked Arcs.A01
+'arc1' does not depend on any axioms
+Checked Arcs.A02
+'arc2' does not depend on any axioms
+Checked Arcs.A03
+'arc3' does not depend on any axioms
+Checked Arcs.A04
+'arc4' does not depend on any axioms
+Checked Arcs.A05
+'arc5' does not depend on any axioms
+Checked Arcs.A06
+'arc6' does not depend on any axioms
+Checked Arcs.A07
+'arc7' does not depend on any axioms
+Checked Arcs.A08
+'arc8' does not depend on any axioms
+Checked Arcs.A09
+'arc9' does not depend on any axioms
+Checked Arcs.A10
+'arc10' does not depend on any axioms
+Checked Arcs.A11
+'arc11' does not depend on any axioms
+Checked Arcs.A12
+'arc12' does not depend on any axioms
+Checked Arcs.A13
+'arc13' does not depend on any axioms
+Checked Arcs.A14
+'arc14' does not depend on any axioms
+Checked Arcs.A15
+'arc15' does not depend on any axioms
+Checked Arcs.A16
+'arc16' does not depend on any axioms
+Checked Arcs.A17
+'arc17' does not depend on any axioms
+Checked Arcs.A18
+'arc18' does not depend on any axioms
+Checked Arcs.A19
+'arc19' does not depend on any axioms
+Checked Arcs.A20
+'arc20' does not depend on any axioms
+Checked Arcs.A21
+'arc21' does not depend on any axioms
+Checked Arcs.A22
+'arc22' does not depend on any axioms
+Checked Arcs.A23
+'arc23' does not depend on any axioms
+Checked Arcs.A24
+'arc24' does not depend on any axioms
+Checked Arcs.A25
+'arc25' does not depend on any axioms
+Checked Arcs.A26
+'arc26' does not depend on any axioms
+Checked Arcs.A27
+'arc27' does not depend on any axioms
+Checked CockeMachine
+'Cocke.macro_step' depends on axioms: [propext, Quot.sound]
+'Cocke.macro_trace' depends on axioms: [propext, Quot.sound]
+Checked Check
+'allArcs' depends on axioms: [propext, Quot.sound]
+'cellContract' depends on axioms: [propext, Quot.sound]
+Checked MinskyNeighbor
+'FixedNeighbor.minsky_inlet_inside' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.minsky_cell_frame' depends on axioms: [propext, Quot.sound]
+Checked Signed
+'FixedNeighbor.signed_transaction' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.signed_left_in_bounds' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.signed_right_in_bounds' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.signed_left_at_bound' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.signed_right_at_bound' depends on axioms: [propext, Quot.sound]
+Checked Replay
+'FixedNeighbor.SignedReplay.signed_source_step' depends on axioms: [propext, Quot.sound]
+Checked Prefix
+'FixedNeighbor.SignedReplay.replay_prefix' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.SignedReplay.replay_to_terminal' depends on axioms: [propext, Quot.sound]
+Checked Capacity
+'FixedNeighbor.SignedReplay.some_capacity' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.SignedReplay.finite_prefix_with_inscription' depends on axioms: [propext, Quot.sound]
+Checked Transfer
+'FixedNeighbor.SignedReplay.readSymbol_initial' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.SignedReplay.halt_write' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.SignedReplay.readTape_after_prefix' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.SignedReplay.halt_transfer' depends on axioms: [propext, Quot.sound]
+Checked Reflection
+'FixedNeighbor.SignedReplay.reflect_halt' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.SignedReplay.board_halt_iff' depends on axioms: [propext, Quot.sound]
+Checked Exact
+'FixedNeighbor.SignedReplay.exact_tape' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.SignedReplay.stable_tape' depends on axioms: [propext, Quot.sound]
+Checked Unbounded
+'FixedNeighbor.SignedReplay.unbounded_transaction' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.SignedReplay.unbounded_prefix' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.SignedReplay.unbounded_halt' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.SignedReplay.unbounded_reflect' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.SignedReplay.unbounded_tape' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.SignedReplay.source_nonhalting_iff_arbitrarily_long_traces' depends on axioms: [propext, Quot.sound]
+Checked Paths
+Checked Universality
+'FixedNeighbor.SignedReplay.BoardResult.extend' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.SignedReplay.boards_agree' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.SignedReplay.main_theorem' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.SignedReplay.reuse_encoding' depends on axioms: [propext, Quot.sound]
+'FixedNeighbor.SignedReplay.same_interpreter' depends on axioms: [propext, Quot.sound]
+Checked Book
+'Seven.code_injective' depends on axioms: [propext, Quot.sound]
+'Seven.locate' depends on axioms: [propext, Quot.sound]
+Checked Copy
+'Seven.sweep' depends on axioms: [propext]
+'Seven.copy' depends on axioms: [propext]
+Checked Origin
+'Seven.shift_cancel' depends on axioms: [propext, Quot.sound]
+'Seven.shift_result' depends on axioms: [propext, Quot.sound]
+'Seven.unshift_result' depends on axioms: [propext, Quot.sound]
+Checked Select
+'Seven.select' depends on axioms: [propext, Quot.sound]
+Checked Sound
+'Seven.tape_inside' depends on axioms: [propext]
+'Seven.tape_outside' depends on axioms: [propext, Quot.sound]
+'Seven.wordImage_finite' depends on axioms: [propext, Quot.sound]
+'Seven.cfg_halt' depends on axioms: [propext]
+'Seven.Path.sound' depends on axioms: [propext, Quot.sound]
+Checked Codes
+'Seven.code_state' depends on axioms: [propext, Quot.sound]
+Checked Interpret
+'_private.Interpret.0.Seven.pass_second' depends on axioms: [propext]
+'Seven.pair_path' depends on axioms: [propext, Quot.sound]
+'Seven.interpret' depends on axioms: [propext, Quot.sound]
+Checked Read
+'Seven.recover_ok' depends on axioms: [propext, Quot.sound]
+Checked Window
+'Seven.sample_tape' depends on axioms: [propext, Quot.sound]
+'Seven.board_contains' depends on axioms: [propext, Quot.sound]
+'Seven.sample_board' depends on axioms: [propext, Quot.sound]
+Checked Finish
+'Seven.finish' depends on axioms: [propext, Quot.sound]
+'Seven.run_to_answer' depends on axioms: [propext, Quot.sound]
+Checked UniversalRead
+'Seven.readUniversal_ok' depends on axioms: [propext, Quot.sound]
+Checked ExactMinsky
+'Seven.same_inlet' depends on axioms: [propext, Quot.sound]
+'Seven.reflect_program' depends on axioms: [propext, Quot.sound]
+'Seven.writes_answer' depends on axioms: [propext, Quot.sound]
+'Seven.reads_answer' depends on axioms: [propext, Quot.sound]
+'Seven.output_at' depends on axioms: [propext, Quot.sound]
+'Seven.table_domain' depends on axioms: [propext, Quot.sound]
+Checked Line
+'Seven.fixed_start' depends on axioms: [propext, Quot.sound]
+'Seven.simulate' depends on axioms: [propext, Quot.sound]
+'Seven.reflect' depends on axioms: [propext, Quot.sound]
+'Seven.halting' depends on axioms: [propext, Quot.sound]
+'Seven.divergence' depends on axioms: [propext, Quot.sound]
+'Seven.window' depends on axioms: [propext, Quot.sound]
+Checked Full
+'Seven.canonical' depends on axioms: [propext, Quot.sound]
+'Seven.universal' depends on axioms: [propext, Quot.sound]
+'Seven.finite_universal' depends on axioms: [propext, Quot.sound]
+Checked Traveller492
+'Traveller492.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Seven.universal : ∀ {n : Nat} (M : Cocke.Machine n) {t : Cocke.Ordinary.Config n} {r : Nat},
+  Cocke.Ordinary.Bounded t r →
+    have a := Seven.loadMachine M t r;
+    FixedNeighbor.SignedReplay.lineInlet a.config = FixedNeighbor.Pos.inlet 0 123 ∧
+      (Seven.stops M t ↔ ∃ y, FixedNeighbor.SignedReplay.UnboundedResult a.config y) ∧
+        (∀ (f : Cocke.Config n),
+            Seven.result M t f ↔
+              ∃ y, FixedNeighbor.SignedReplay.UnboundedResult a.config y ∧ Seven.Decodes y (Seven.report f)) ∧
+          (¬Seven.stops M t ↔
+            ∀ (k : Nat),
+              ∃ p s,
+                FixedNeighbor.SignedReplay.Steps FixedNeighbor.SignedReplay.lineWire k (FixedNeighbor.Pos.inlet 0 123)
+                  (FixedNeighbor.SignedReplay.lineStore a.config.tape) p s)
+'Seven.universal' depends on axioms: [propext, Quot.sound]
+@Travellers.simulation : ∀ {I T : Type} [inst : DecidableEq I] (g : Travellers.Wire I T) (x : Travellers.Logical I T)
+  (d : Travellers.Schedule) (n : Nat),
+  Travellers.run g (Travellers.encode x) d (7 * n) = Travellers.encode (Travellers.walk g x n)
+'Travellers.simulation' depends on axioms: [propext, Quot.sound]
+@Travellers.absorption_iff : ∀ {I T : Type} [inst : DecidableEq I] (g : Travellers.Wire I T)
+  (x : Travellers.Logical I T) (d : Travellers.Schedule),
+  (∃ n, Travellers.Absorbed (Travellers.run g (Travellers.encode x) d n)) ↔
+    ∃ k, Travellers.Halted (Travellers.walk g x k)
+'Travellers.absorption_iff' depends on axioms: [propext, Quot.sound]
+@Travellers.no_deadlock : ∀ {I T : Type} [inst : DecidableEq I] (g : Travellers.Wire I T) (x : Travellers.Logical I T)
+  (d : Travellers.Schedule) (n : Nat),
+  Travellers.Absorbed (Travellers.run g (Travellers.encode x) d n) ∨
+    Travellers.Enabled g (Travellers.run g (Travellers.encode x) d n)
+'Travellers.no_deadlock' depends on axioms: [propext, Quot.sound]
+@Traveller492.paths : ∀ {k : Nat} {p : FixedNeighbor.Pos Int FixedNeighbor.Stop} {s : FixedNeighbor.Store Int}
+  {q : FixedNeighbor.Pos Int FixedNeighbor.Stop} {t : FixedNeighbor.Store Int},
+  FixedNeighbor.SignedReplay.Steps FixedNeighbor.SignedReplay.lineWire k p s q t →
+    Traveller492.Active p →
+      Traveller492.Good s →
+        Travellers.walk Traveller492.graph (Traveller492.view p s) k = Traveller492.view q t ∧
+          ∀ (m : Nat), m < k → ¬Travellers.Halted (Travellers.walk Traveller492.graph (Traveller492.view p s) m)
+'Traveller492.paths' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Traveller492.physical : ∀ {k : Nat} {s : FixedNeighbor.Store Int} {a : Int → FixedNeighbor.SignedReplay.Sym},
+  FixedNeighbor.SignedReplay.Steps FixedNeighbor.SignedReplay.lineWire k (FixedNeighbor.Pos.inlet 0 123)
+      (FixedNeighbor.SignedReplay.lineStore a) (FixedNeighbor.Pos.terminal FixedNeighbor.Stop.halt) s →
+    ∀ (d : Travellers.Schedule),
+      Travellers.Absorbed (Traveller492.go a d (7 * k)) ∧
+        Traveller492.read (Traveller492.go a d (7 * k)) = FixedNeighbor.SignedReplay.lineRead s
+'Traveller492.physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Traveller492.raw : ∀ {n : Nat} (M : Cocke.Machine n) {t : Cocke.Ordinary.Config n} {r : Nat} (d : Travellers.Schedule),
+  Cocke.Ordinary.Bounded t r →
+    (Seven.stops M t ↔ ∃ k, Travellers.Absorbed (Traveller492.go (Traveller492.load M t r) d k))
+'Traveller492.raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Traveller492.outputs : ∀ {n : Nat} (M : Cocke.Machine n) {t : Cocke.Ordinary.Config n} {r : Nat}
+  (d : Travellers.Schedule),
+  Cocke.Ordinary.Bounded t r →
+    ∀ (f : Cocke.Config n),
+      Seven.result M t f ↔
+        ∃ k,
+          Travellers.Absorbed (Traveller492.go (Traveller492.load M t r) d k) ∧
+            Seven.Decodes (Traveller492.read (Traveller492.go (Traveller492.load M t r) d k)) (Seven.report f)
+'Traveller492.outputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Traveller492.universal : ∀ {n : Nat} (M : Cocke.Machine n) {t : Cocke.Ordinary.Config n} {r : Nat}
+  (d : Travellers.Schedule),
+  Cocke.Ordinary.Bounded t r →
+    have y := Traveller492.go (Traveller492.load M t r) d;
+    (Seven.stops M t ↔ ∃ k, Travellers.Absorbed (y k)) ∧
+      (∀ (f : Cocke.Config n),
+          Seven.result M t f ↔
+            ∃ k, Travellers.Absorbed (y k) ∧ Seven.Decodes (Traveller492.read (y k)) (Seven.report f)) ∧
+        (¬Seven.stops M t ↔ ∀ (k : Nat), Travellers.Enabled Traveller492.graph (y k))
+'Traveller492.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Traveller492.go : FixedNeighbor.SignedReplay.Tape →
+  Travellers.Schedule → Nat → Travellers.State Traveller492.AddressPair FixedNeighbor.Stop :=
+fun a d => Travellers.run Traveller492.graph (Travellers.encode (Traveller492.start a)) d
+@[reducible] def Traveller492.AddressPair : Type :=
+Int × Fin 492
+PASS 69 modules, 121 embedded checks, 9 named checks

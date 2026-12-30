@@ -1,0 +1,90 @@
+\clearpage
+\subsection{What the observer must count}
+Two shortcuts give wrong answers. The first is to add the lanes together. At every level let $A$ go right to $B$, let $B$ alternate between going left to $A$ and going left to $B$, and let $X$ go right to $A$. The left edge of layer zero absorbs. Start at $X_0$. Follow the single marble:
+\[
+ X_0,\ A_1,\ B_2,\ A_1,\ \boxed{B_2},\ B_1,\ A_0,\ B_1,\ B_0,\ \text{exit}.
+\]
+At the boxed visit the entries into layers one and two, in lanes $(A,B)$, are $(1,0)$ and $(0,2)$. More traffic has crossed the deeper cut. It has all gone to the wrong lane for a comparison. The marble comes home.
+
+The second shortcut is to apply the test when only one marble needs to leave. In the opening puzzle put \emph{two} marbles at the first fork. Advance one marble far enough to give counts $(1)$ at both cuts. The other can still leave on its very first contact. From here on we continue to require complete absorption.
+
+\section{What is a second marble worth?}\label{sec:wait}
+Colour the marbles. A stateless sorter can now distinguish them. A fork still counts every visitor, regardless of colour. Suppose we remove the barrels. Each marble on the track can always take another step.
+\begin{theorem}[No holding, promise problem]\label{thm:solo}
+For a finite stock, suppose all fair orders on the given input agree on complete absorption. With cyclic forks and material sorters but no holding, that common answer is decidable. The same holds separately under a promise about a designated marble reaching an exit.
+\end{theorem}
+\begin{proof}
+Try one marble alone, resolving each sorter for its colour. Theorem~\ref{thm:one} decides this run. A finite success can be replayed before anyone else moves. The finite delay is allowed.
+
+Suppose it never exits. If it visits a site with no static path to an exit for its colour, replay up to that point and give everyone fair turns. No setting of the forks can furnish the missing path. Otherwise the solo run visits every site only finitely often, by the recurring-outlet argument. Here is how to keep that run intact while giving the other marbles fair turns.
+
+Take the others in rounds. Before moving another marble at $v$, run the solo marble past its last solo contact at $v$ if necessary. Also advance it at least once per round. Every wait is finite. Each change by another marble occurs at a site whose state the solo marble will never consult again. Induction preserves the solo path. The last-visit times are needed only to prove existence of this fair schedule.
+
+For the whole stock, run the marbles serially. A completed run changes only finitely many sites. At the first divergent run the preceding argument supplies a fair failure. If all finish, the serial run supplies a success. On promised inputs either witness suffices.
+\end{proof}
+For example, send the first visitor to an exit and the second to a sorter that lets red out and sends blue down an infinite track. The stock empties exactly when blue goes first. Such an input falls outside the promise.
+
+\smallskip
+\noindent\textbf{Without the promise.} The serial test supplies one possible outcome, so a success cannot certify that every fair schedule empties. The companion manuscript \emph{One Wire, Three Marbles} gives paper reductions for universal emptying, with $\Sigma^0_1$-completeness at two marbles and $\Pi^1_1$-completeness from three onwards.
+
+\clearpage
+\section{The pair that travels together}
+For a marble to wait for another we restore a two-place barrel. Can two marbles now control an entire tape? The apparent difficulty is returning from a shared bit. If two tracks lead to one alternating fork, the fork remembers its old bit but forgets which track brought the marble.
+
+We need a switch with two entrances. Sense, $\Sop$, reports the old bit $b$ and flips it. Through, $\Top$, flips the same bit and leaves at $t$. This is the toggle switch with a toggle line of Ani et al.~\cite{ani}. A marble at the zero arm must decide whether to report zero or suppress the answer.
+
+\keyline{Give each bit two equal copies. On a read, let each marble visit its own copy. On a silent flip, make them exchange copies. The marble's material and the identity of the copy together recover the request.}
+
+\begin{figure}[h]
+\centering
+\resizebox{.99\linewidth}{!}{\input{pair-diagram}}
+\caption{Two traversals of the same two levers. Solid and dashed tracks follow materials 0 and 1. The crossing in the right drawing is a permutation of destinations. Both visitors take distinct levers, then reach the same logical successor.}
+\label{fig:pair}
+\end{figure}
+
+\begin{lemma}[Two travellers]\label{lem:pair}
+Any graph of shared switches, with feedback allowed, can be run by two distinct marbles in any order of enabled contacts. Each switch uses two barrels, two uncoupled alternating forks and six sorters.
+\end{lemma}
+\begin{proof}
+Start with both marbles at the requested barrel and equal bits $D_0=D_1=b$. Each entrance has its own barrel and its own output sorter. On $\Sop$, send material $i$ to $D_i$. On $\Top$, send it to $D_{1-i}$. On the old-$a$ arm of $D_j$, put a sorter sending material $j$ to exit $a$ and the other material to $t$. This accounts for the four arm sorters.
+
+Exactly one visitor flips each copy. Both marbles select the prescribed successor. The first to arrive there cannot start a new operation without the second. Even on an immediate return to the same barrel, the lagging marble has a finite path free of interference. Induct at joint releases. At a terminal both marbles leave. Each operation takes one release and three contacts per marble.
+\end{proof}
+
+The pair carries no writable label. At rest, the next requested operation is encoded by the barrel at which they meet. A related Factorio construction uses two items to maintain duplicate splitter states~\cite[\S5.4, Figures~41--42]{ani}. Here the next release enforces agreement under unbounded finite delays. Initial equality matters. A first read of unequal copies sends the travellers to different outlets.
+
+\clearpage
+\subsection{One controller for the whole tape}\label{sec:control}
+Pitt's Turing Tumble construction already places a finite control above a tape~\cite{pitt}. How much hardware must repeat when no parts are coupled? One could store a copy of the transition table beside every square. We give a second option that spends travel to save switches.
+
+\begin{proposition}[Central control]\label{prop:central}
+An $n$-state binary Turing machine can be simulated with at most $12(9n-1)$ shared switches in one controller and 13 per tape square, independent of the program.
+\end{proposition}
+\begin{proof}
+Fold the tape into the order $0,+1,-1,+2,-2,\ldots$. Logical neighbours are at most two slots apart. Store a bit and a head flag at each slot. Exactly one flag is set at a command boundary. Scan the flags in folded order on one of two command lanes.
+\begin{center}
+\begin{tabular}{@{}lll@{}}\toprule
+Command & Action on the marked square & Reply\\\midrule
+$\Rx$ & Read and flip, then move right & Old bit\\
+$\Lx$ & Move left without changing the bit & Zero\\\bottomrule
+\end{tabular}
+\end{center}
+A miss continues on the same lane, so the scan reaches the unique mark. A hit clears it. For $\Rx$ sense the datum and set the right neighbour's flag, carrying the reply. For $\Lx$ set the left neighbour's flag with reply zero. Return on the selected rail. A flag preserving two possible replies costs twelve switches (Appendix~\ref{app:flags}). The data switch makes thirteen.
+
+To keep the bit at $x$ and move left, track the head and the bit at $x$ together.
+\[
+ (x,b)\xrightarrow{\Rx}(x+1,1-b)
+ \xrightarrow{\Lx\Rx}(x+1,b)
+ \xrightarrow{\Lx\Lx}(x-1,b).
+\]
+Only $\Rx$ writes. Since the intervening $\Lx$ returns to $x$, both writes affect the same square. After the first $\Rx$, append $\Lx\Rx$ exactly when keeping the bit and $\Lx\Lx$ exactly when moving left. A halt uses $\Rx\Lx\Rx\Lx$ to restore both tape and head.
+
+Give each command occurrence a leaf in a binary tree. There are $n$ initial reads and at most four further commands for each state and bit, hence $N\le9n$ leaves. On ascent from the right, set the parent's twelve-switch flag. From the left, bypass it. Both routes preserve the command. On descent each query preserves the reply lane and takes the right branch exactly on a hit. Since the marks record precisely the right turns, descent recovers the caller and clears all marks. Induction applies at the next command boundary. A full tree has $N-1$ internal nodes, costing $12(N-1)$ switches.
+\end{proof}
+\begin{theorem}[Two materials]\label{thm:travellers}
+A fixed strip can simulate any binary tape machine from a finite inscription. Exactly two travelling marbles suffice. Both leave if and only if the source halts, under every fair schedule.
+\end{theorem}
+\begin{proof}
+Fix a universal binary machine in Proposition~\ref{prop:central} and apply Lemma~\ref{lem:pair}. Carry return rails through successive layers by plain relays. The two parities of the folded tape repeat in pairs, so the resulting wiring is a strip.
+\end{proof}
+The separate Lean construction uses a fixed interpreter with 492 switches per four-symbol square and verifies the decoded answer as well as halting (Appendix~\ref{app:flags}). Both implementations use two marbles in the entire machine.

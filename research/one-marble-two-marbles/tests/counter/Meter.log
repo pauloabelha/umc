@@ -1,0 +1,6 @@
+Isolated minimum: 225 pairs, 675 schedules, 75495 unit contacts.
+Negative controls: repeat taps return 1 on (2,0). Early trigger returns 1 on (1,0).
+Combined meter: 40 systems, 354 inputs, 1062 schedules, 2791902 unit contacts.
+Clipped return n-1 on 57 valid inputs, n on 297 invalid inputs.
+At n=363 five violations give raw 364, clipped 363. Omitting the minimum fails.
+FIFO, LIFO and seeded random scheduling agreed at every site.

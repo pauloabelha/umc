@@ -1,0 +1,61 @@
+\documentclass[a4paper,UKenglish]{lipics-v2021}
+\hideLIPIcs
+\nolinenumbers
+\title{One Marble, Two Marbles, or a Copier?}
+\subtitle{When Does an Infinite Marble Run Empty?}
+\titlerunning{One Marble, Two Marbles, or a Copier?}
+\author{Anonymous}{Research manuscript}{}{}{}
+\authorrunning{Anonymous}
+\Copyright{Anonymous}
+\ccsdesc[500]{Theory of computation~Models of computation}
+\ccsdesc[500]{Theory of computation~Problems, reductions and completeness}
+\keywords{Abelian networks, rotor walks, undecidability, marble runs, least action}
+\usepackage{booktabs,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\microtypesetup{expansion=false}
+\definecolor{navy}{HTML}{18344A}
+\definecolor{teal}{HTML}{006E6A}
+\definecolor{rust}{HTML}{AD421C}
+\definecolor{pale}{HTML}{E6F5F1}
+\definecolor{peach}{HTML}{FDECE1}
+\newcommand{\Sop}{\mathsf S}
+\newcommand{\Top}{\mathsf T}
+\newcommand{\Rx}{\mathsf R}
+\newcommand{\Lx}{\mathsf L}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\bits}[1]{\mathsf{#1}}
+\newcommand{\keyline}[1]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{7pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\endgroup\par\medskip}
+\begin{document}
+\maketitle
+\begin{abstract}
+A marble rolls along a repeating track. Each fork alternates. The only exit may be back at the start. Can we decide whether the track will empty? We give a terminating algorithm for any finite stock of identical marbles, even with barrels that wait for a full load. It compares the traffic entering two nested copies of the same tail, one lane at a time. Two distinguishable marbles and a place to wait suffice for universal computation under arbitrary fair delays. Without waiting, the schedule-independent promise problem remains decidable. There is a second way across the boundary. Allow a fork network to copy marbles. Start with just one. Emptying becomes undecidable even with one material. Three streams inspect digits $i,2i,3i$ of a single count and thereby check a complete computation. Even for acyclic strips that finish on every input and return either~$n$ or~$n-1$ marbles on $n$ arrivals, it is undecidable whether they always return $n$.
+\end{abstract}
+
+\section{A marble has gone missing}
+The first fork sends a marble away from home. On its next visit the fork will send it to the exit. Every fork farther along the track sends its first visitor one step farther and its second visitor one step back. After two steps the marble is still moving away. Every place it can reach has a path home. How long should we wait?
+
+Here a glance suffices. The marble always meets a fresh fork. Add a second lane so that a returning marble can miss a fork it passed on the way out. Now the marble may explore a long stretch of track and come back along a different route. The track can remember arbitrarily many visits. The observer needs a finite reason to stop waiting.
+
+\begin{table}[h]
+\caption{The same question throughout. Do all the marbles eventually leave? The track has finite width and repeats beyond a finite region. The last row allows the stock to grow.}
+\label{tab:map}
+\centering\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Parts and initial stock & Complete absorption\\\midrule
+Cyclic forks, fixed-load barrels, one material & Decidable (Theorem~\ref{thm:one})\\
+Forks and sorters, any finite stock, no holding & Decidable under a promise (Theorem~\ref{thm:solo})\\
+Forks, sorters, barrels, two distinct marbles & Universal (Theorem~\ref{thm:travellers})\\
+Alternating forks, copiers, one initial marble & Undecidable (Theorem~\ref{thm:copy})\\\bottomrule
+\end{tabular}
+\end{table}
+Cairns conjectured decidability for periodic one-message networks on the square grid with finitely many messages added~\cite[\S2.5]{cairns}. Our strip permits a finite exceptional region. The copier construction uses it. Even our planar version leaves the fully periodic grid question open.
+
+\smallskip
+\noindent\textbf{Verification.} Lean checks the strip algorithm, the promise theorem, and a fixed two-traveller interpreter. It checks copier reductions for cyclic processors. The 13-switch controller, graph-wide binary expansion and linear work bound have paper proofs (Appendix~\ref{app:audit}).
+\input{cuts}
+\input{pair}
+\input{copy}
+\input{end}
+\end{document}

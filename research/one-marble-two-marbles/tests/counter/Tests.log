@@ -1,0 +1,11 @@
+Bad wrap, forbidden residue 3 at base 4: [0, 2, 4, 7, 6] last increment = -1
+root alone first = 4 lattice vertices and edges (45, 69)
+east neighbour required first = 36 lattice vertices and edges (92, 140)
+north neighbour required first = 132 lattice vertices and edges (92, 140)
+both directions first = 164 lattice vertices and edges (186, 282)
+east infinite first = None lattice vertices and edges (45, 69)
+north infinite first = None lattice vertices and edges (45, 69)
+30 specifications, including 24 seeded random tables.
+480 open evaluations, 56 closed halts, 64 closed prefixes at the cap.
+392712 events on completed tests. All odometers match.
+Prefixes do not establish divergence. Lattice checks cover the finite core and repeated rays.

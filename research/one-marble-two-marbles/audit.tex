@@ -1,0 +1,19 @@
+\section{What the formalisation establishes}\label{app:audit}
+The companion sources use Lean 4.24.0 and its standard library. The supplied build checks the following statements from source and reports their axiom dependencies. The audit admits propositional extensionality, classical choice and quotient soundness.
+
+\paragraph*{Termination.}
+\texttt{Strip.nested\_cut} proves the prefix obstruction including the actual embedding and the preload projection. \texttt{Strip.dead\_iff\_no\_path} proves the static test. \texttt{Strip.solve\_iff} is the specification of a terminating Boolean program for every width and finite description. \texttt{Strip.all\_orders} bounds every legal history when one empties the strip. The formal checker may reject after an actual firing beyond a cut. Positive inner traffic in Lemma~\ref{lem:cuts} guarantees such a firing.
+
+\paragraph*{Removing the barrel.}
+\texttt{NoHoldingStrip.solveAll\_iff} and its designated variant take the schedule-independence promise as a hypothesis. The algorithm handles earlier visits by other materials as a finite change of phase. Fair schedules are finite prefixes followed by finite rounds covering every identity, allowing idle turns after exit. Every fair order can be divided into such rounds.
+
+\paragraph*{The travelling pair.}
+\texttt{Travellers.simulation} compares the two travellers after $7k$ contacts with $k$ logical steps. \texttt{Traveller492.universal} connects both physical exits and the decoded answer to the source machine for each contact order and each initial tape with a supplied finite support bound. The alphabet, decoder and track graph are fixed. Proposition~\ref{prop:central} is a separate paper construction, supported by a finite executable compiler.
+
+\paragraph*{The copier.}
+\texttt{StrongProduction.machine} equates blank-tape halting with a finite complete legal run of the cyclic network. \texttt{StrongWire.all\_runs} gives a finite bound for each input and proves the output promise. The linear estimate is a paper proof. \texttt{StrongWire.machine} equates agreement with a wire on all inputs with source nonhalting. The chain includes finite computation rectangles, digit indexing, the emission arithmetic and the return recurrence. The general undecidability of Turing-machine halting is the external starting theorem.
+
+\texttt{Dispatch.emitter} checks local cyclic tables via binary trees. The simultaneous substitution into the whole graph, the power-of-two variant preserving acyclicity and Appendices~\ref{app:plane} and~\ref{app:periodic} are paper proofs. The doubling and tripling of indices take place in the proof of what the network computes. Its sites never manipulate unbounded integers as private states.
+
+\paragraph*{Attempts to falsify the constructions.}
+Finite tests in the artefact check the cumulative counts at every active site. The cyclic version ran 1,014 open histories and 2,796 sequential input pulses. The power-of-two version ran 297 open histories and 90 closed successes. Another 27 closed histories reached a test limit and establish no divergence. Removing the extra bias from the four-way divider produced a false halt at input count four. Reusing the old root correction after increasing the final divisor produced one at count one. No physical trial is claimed.

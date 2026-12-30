@@ -1,0 +1,46 @@
+% A thick arrow bundles three distinct streams. Filled dots branch.
+\begin{tikzpicture}[font=\small\sffamily,>=Stealth,
+   box/.style={rounded corners=2pt,draw=navy!55,fill=white,
+       minimum height=9mm,align=center,inner xsep=5pt},
+   gate/.style={box,fill=pale,draw=teal},
+   inward/.style={box,fill=peach,draw=rust},
+   fwd/.style={->,very thick,teal},back/.style={->,thick,rust},
+   side/.style={->,thick,navy}]
+\fill[navy!4,rounded corners=4pt] (0,0) rectangle (14.8,-5.55);
+\node[navy,anchor=west] at (.24,-.42){\bfseries A\quad Repeated layer $i\ge1$};
+\node[gate] (streams) at (2.45,-1.48) {$X_{1,i},X_{2,i},X_{3,i}$};
+\node[gate] (divide) at (8.25,-1.48) {Forward $\lfloor X_{r,i}/b^r\rfloor$};
+\draw[fwd] (.28,-1.48)--(streams);
+\draw[fwd] (streams)--(divide);
+\draw[fwd] (divide)--node[above]{$X_{r,i+1}$}(14.45,-1.48);
+\fill[navy] (4.76,-1.48) circle(2pt);
+\node[box] (clauses) at (8.25,-2.94) {$m$ clause dividers\\$\lfloor(\sum_r U_r+c)/3\rfloor$};
+\node[box] (copies) at (8.25,-4.48) {$m^2$ copies per arrival};
+\draw[navy,thick] (4.76,-1.48)--(4.76,-4.48);
+\fill[navy] (4.76,-2.94) circle(2pt);
+\draw[side] (4.76,-2.94)--(clauses);
+\draw[side] (4.76,-4.48)--(copies);
+\node[anchor=east,navy,align=right] at (4.45,-3.04){All three lanes\\feed both paths};
+\node[inward] (ceil) at (12.42,-3.74) {Return\\$\lceil z/D\rceil$};
+\draw[side] (clauses.east)--(10.87,-2.94)|-([yshift=3pt]ceil.west);
+\draw[side] (copies.east)--(10.87,-4.48)|-([yshift=-3pt]ceil.west);
+\draw[back] (14.58,-3.74)--node[above]{$Y_{i+1}$}(ceil.east);
+\draw[back] (ceil.south)--(12.42,-5.23)--(1.45,-5.23)--node[left]{$Y_i$}(1.45,-4.02);
+\fill[navy!4,rounded corners=4pt] (0,-5.8) rectangle (14.8,-10.5);
+\node[navy,anchor=west] at (.24,-6.23){\bfseries B\quad Layer zero};
+\node[gate] (root) at (2.62,-7.24){Three lanes\\$X_{r,0}=n$};
+\draw[fwd] (.24,-7.24)--node[above]{$n$}(root);
+\draw[fwd] (root)--node[above]{$X_{r,1}=\lfloor n/b^r\rfloor$}(14.45,-7.24);
+\node[box] (baseline) at (5.61,-8.43){$m(s_0-s_1)+m^2s_0$};
+\draw[side] (root.south)|-(baseline);
+\node[inward] (y0) at (9.54,-8.43){$\lceil z/D\rceil$};
+\draw[side](baseline)--(y0);
+\draw[back] (14.4,-8.43)--node[above]{$Y_1$}(y0);
+\node[box] (correction) at (5.61,-9.78){$C(n)=n+q(n)-1$};
+\draw[side] (.96,-7.24)|-(correction);
+\fill[navy] (.96,-7.24) circle(2pt);
+\node[inward] (output) at (11.72,-9.78){$\lfloor z/K\rfloor$};
+\draw[side](correction)--(output);
+\draw[back] (y0.south)--(9.54,-9.1)-|node[pos=.28,above]{$Y_0$}(output.north);
+\draw[back] (output)--node[above]{$R(n)$}(14.45,-9.78);
+\end{tikzpicture}

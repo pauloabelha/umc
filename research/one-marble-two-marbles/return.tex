@@ -1,0 +1,64 @@
+\clearpage
+\subsection{Returning a single bit of bad news}
+Let $D=m+1$. At every level also send $m^2$ copies of each lane arrival into the return gate. Feed the return from the next level into this same gate. On $z$ arrivals the gate sends $\lceil z/D\rceil$ towards home. This is another cyclic list, sending on the first arrival and every $D$ arrivals thereafter. Its total output $Y_i$ satisfies
+\[
+ Y_i=\left\lceil\frac{Y_{i+1}+m(Ds_i-s_{i+1})+v_i}{D}\right\rceil .
+\]
+All implemented inputs to the gate are nonnegative. The second term is just the previous baseline plus the extra copies. Beyond the last nonzero lane put $Y_i=0$.
+
+\keyline{If $Y_{i+1}=m s_{i+1}+e_{i+1}$ with $e_{i+1}\in\{0,1\}$, the two occurrences of $m s_{i+1}$ cancel. Hence
+\[
+ Y_i=m s_i+\left\lceil\frac{v_i+e_{i+1}}{m+1}\right\rceil .
+\]
+The fraction rounds to one exactly when this level or a deeper level detects an error.}
+Backward induction gives $Y_0=3mn+e_0$ where $e_0$ is the logical OR of all local failures. This induction is on total counts. A gate need never recognise the last arrival.
+
+Let $q(n)$ equal one when digit 1 fails the root test, zero otherwise. Give the original input one further branch with cumulative output $C(n)=n+q(n)-1$. Since $q(0)=1$, the branch starts at zero. Its increments are nonnegative and periodic with period $b^2$. With $K=3m+1$ the final divider sends
+\[
+ R(n)=\left\lfloor\frac{Y_0+C(n)}K\right\rfloor
+     =\left\lfloor\frac{Kn+e_0+q(n)-1}K\right\rfloor
+     =\begin{cases}
+       n-1 &\text{if all tests pass},\\
+       n   &\text{otherwise}.
+       \end{cases}
+\]
+For $m=0$ the local error is always zero, so the formula still holds.
+
+Figure~\ref{fig:checker} shows how the error bit and the root test reach the same divider.
+
+\clearpage
+\begin{figure}[t]
+\centering
+\resizebox{.98\linewidth}{!}{\input{checker-diagram}}
+\caption{The open checker of Sections 7.2--7.3. Green paths carry the outward counts. At a branch the gate emits to both destinations. The return gate divides the sum $z$ of its incoming streams by $D=m+1$, rounding up. At zero the clause gates pass only their baseline. The last divider uses $K=3m+1$ and rounds down.}
+\label{fig:checker}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:wire} for cyclic processors]
+The outward lanes feed local gates and the inward lane. No inward edge returns to an outward lane. On finite input the outward counts vanish beyond finitely many levels, and no other gate emits spontaneously. Evaluate the finite active region in this order. These counts give a finite-support solution bounding every run. At any quiet stop the same equations force these counts, since the outward lanes are fixed and the return vanishes sufficiently far away. Thus the device is total and acyclic. It agrees with a wire on every finite input exactly when the source machine never halts.
+\end{proof}
+
+\paragraph*{One feedback wire.}
+Feed the output back to the input and inject one marble. If the closed system empties, its finite counts exhibit an $n$ with $n=1+R(n)$. Conversely any such $n$ gives a finite-support solution by evaluating the open device at $n$. Least action forces a finite stop. No guess about the order in which arrivals will occur is required.
+
+\clearpage
+\subsection{One wire is the only feedback we need}
+\begin{proof}[Completion of Theorems~\ref{thm:wire} and~\ref{thm:copy}]
+We implement the open device using only alternating forks, copiers and exits. We can even keep it acyclic. Choose the base $b$ to be a power of two and assign all spare digits to blank. Three small changes give every gate a power-of-two period.
+\begin{enumerate}
+\item Replace $3A_r$ by $4A_r$ in the side streams. Use $\lfloor(u+c+1)/4\rfloor$ for a clause. The three predicate bits sum to at most three, so the extra one produces a carry precisely when all three hold. At level zero use $4A_r$ and divide by four with no offset.
+\item Choose a power of two $D\ge m+1$. Send $m(D-1)$ extra copies per lane arrival. The return equation is unchanged, and $0\le v_i+e_{i+1}\le D$ still holds.
+\item Choose a power of two $K\ge3m+1$. Use $C(n)=(K-3m)n+q(n)-1$. Its increments remain nonnegative. The same output formula holds.
+\end{enumerate}
+A perfect tree of $k$ levels of alternating forks visits each leaf once per $2^k$ root contacts in bit-reversed order. The root reads the low bit of the visit index, and induction reads the rest. Number the leaves in visit order. Give each leaf the prescribed multiset using a tree of binary copiers, a wire for one destination and a drain for none. This is the power-of-two case of Hoang's rotor replacement~\cite[Lemma~2.10]{hoang} with a multiset at each leaf.
+
+Every finite external count determines the same leaf counts in every quiet execution, by induction down the tree. The order of leaf arrivals can change. Isolating each gadget in a finite global quiet history and preloading its inputs therefore gives a solution of the original count equations. Conversely an original finite run expands by finishing each gadget internally before the next logical contact. Least action gives order independence. For the open device, expanding the finite quiet history on input $n$ gives a finite quiet history of the expanded graph. Least action then bounds every prefix. Substitution preserves finite width and the repeating layers. The sole feedback wire is the one in Figure~\ref{fig:wire}.
+\end{proof}
+
+\paragraph*{What did conservation do?}
+Preloading and least action still work for cyclic lists of multisets. The recurrent case breaks. Attach a spare drain output to every firing of the closed unary checker. Every site now has a static path to an exit. Emptying is unchanged. On a nonhalting instance the head keeps being supplied, even as marbles leave for good.
+
+Only the three dividing lanes cross a cut outwards in the unexpanded checker. A lane with $x>0$ arrivals has sent at most $\lfloor x/b^r\rfloor<x$ onwards. Hence no nonzero vector of outward crossings can be dominated by a deeper one. Both tests can fail on the same infinite run.
+
+\paragraph*{What can be observed?}
+For each fixed checker, even the expanded device takes only $O(n)$ contacts on $n$ inputs. Indeed $\sum_i s_i\le6n$, and $Y_i\le (m+1)s_i$ since a zero level leaves only legal blanks above it. Each local tree costs a fixed amount per input. There is no computable upper bound in the description length on the first failing input of a nonidentity checker. Otherwise testing up to that bound would decide Theorem~\ref{thm:wire}.

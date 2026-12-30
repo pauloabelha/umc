@@ -1,0 +1,22 @@
+\section{The flag and the fixed interpreter}\label{app:flags}
+A flag has two equal marks, one per query lane. Setting it flips both through their silent entrances. Query lane $j$ senses its own mark. A miss has flipped a clear mark, so flip it back silently. A hit has already cleared one mark. Clear the other silently. Each return must retain its lane.
+
+\begin{figure}[h]
+\centering\includegraphics[width=.91\linewidth]{figures/flag.pdf}
+\caption{The five routes through the two marks. Costs include visits to the eight auxiliary switches. The single return on set will acquire a second return in the controller.}
+\end{figure}
+
+\noindent Here is the ten-switch wiring. Entry numbers $2i$ and $2i+1$ denote the sense and through entrances of switch $i$. Set enters at address $1$ ($\Top$ of switch $0$). Query $j$ enters at $2j$. Columns 0 and 1 hold the marks. All remaining bits start at one and are restored. The two sense rows use the bit before the flip.
+\begin{center}\small
+\setlength{\tabcolsep}{5pt}\begin{tabular}{@{}r|*{10}{c}@{}}\toprule
+Switch &0&1&2&3&4&5&6&7&8&9\\\midrule
+$\Sop_0$&9&17&$H_1$&11&$M_0$&3&$H_0$&19&$M_1$&$E$\\
+$\Sop_1$&13&5&5&1&9&1&13&3&17&3\\
+$\Top$&7&15&6&4&10&8&14&12&18&16\\\bottomrule
+\end{tabular}
+\end{center}
+
+To preserve a lane on set, surround its path $X$ with the following detour (cf.~\cite[Figures~12 and 15]{ani}). Let $P,M$ start at one. Write $U=\Top_M\Sop_P$ and $V=\Top_P\Sop_M$. Connect the end of $X$ to $U$, the one exit of $U$ to $V$ and the one exit of $V$ to $X$. Entering at $X$ gives $X,U_1,V_0$. Entering at $V$ gives $V_1,X,U_0$. Each executes $X$ once and restores both bits. The zero exits give distinct returns. This adds two switches and four calls.
+
+\paragraph*{The 492-switch implementation.}
+A separate fixed graph simulates the Cocke--Minsky tag construction~\cite{cocke,minsky}. The four-symbol square has two data bits with 21 and 28 ten-switch flags. The count is $2+10(21+28)=492$. The program is an inscription on the tape. The seven-state interpreter reads it from square zero. Our encoding uses initial control $6$ (the seventh state), with its own launch convention. All 28 state-symbol transitions are checked against the installed wires. Each address lies in $\Z\times\{0,\ldots,491\}$. Substitution of the ten-site switch uses 4,920 active sites per square and two marbles overall. The decoder recovers the source state and both sides of the tape relative to the final head.

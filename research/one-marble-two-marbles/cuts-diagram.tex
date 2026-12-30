@@ -1,0 +1,16 @@
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small\sffamily]
+\fill[pale,rounded corners=2pt] (2.7,0) rectangle (14.55,2.1);
+\fill[white] (7.87,.16) rectangle (14.45,1.92);
+\fill[peach,rounded corners=2pt] (7.94,.19) rectangle (14.4,1.88);
+\foreach \x/\n in {1.25/$\cdots$,4.05/$k+1$,6.65/$k+2$,9.25/$\ell+1$,11.85/$\ell+2$}{
+\node[draw=navy!75,rectangle,rounded corners=2pt,fill=white,minimum width=1.55cm,minimum height=.76cm] at (\x,1.01) {\n};
+}
+\foreach \x in {2.05,4.85,7.45,10.05,12.65}{
+\draw[->,thick,navy] (\x,1.15)--(\x+.78,1.15);
+\draw[<-,navy] (\x,.86)--(\x+.78,.86);}
+\node at (13.9,1.0){$\cdots$};
+\draw[teal,very thick] (2.68,-.08)--(2.68,2.24) node[above] {$a_k$};
+\draw[rust,very thick] (7.89,-.08)--(7.89,2.24) node[above] {$a_\ell$};
+\node[teal] at (5.2,.29) {outer tail};
+\node[rust] at (11.15,.43) {inner tail};
+\end{tikzpicture}

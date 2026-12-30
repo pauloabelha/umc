@@ -1,0 +1,8 @@
+One missing carry at n=3: output 2 instead of 3, a false closed halt at 3.
+Omitting rail copies falsely halts at 1. Early correction falsely halts at 2.
+One-token increments at inputs 1 through 8: [1, 1, 1, 0, 1, 1, 1, 2]
+Fifteen violations, including three plus an incoming carry: one flag, output 363.
+39 systems, 1014 open runs, 2796 sequential pulses without resetting.
+90 closed halts, 27 closed prefixes at the cap, 42 binary expansion trials.
+835779 unit contacts in completed scheduled batches, every site count matched.
+The closed prefixes are finite observations, not evidence of divergence.

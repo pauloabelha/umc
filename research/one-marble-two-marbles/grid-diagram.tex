@@ -1,0 +1,27 @@
+\begin{tikzpicture}[font=\sffamily\small,>=Stealth]
+\foreach \row in {0,...,2}{
+\foreach \col in {0,...,3}{
+\pgfmathtruncatemacro{\n}{(2^\col)*(3^\row)}
+\def\bg{white}
+\ifnum\n=6\def\bg{pale}\fi
+\ifnum\n=12\def\bg{peach}\fi
+\ifnum\n=18\def\bg{peach}\fi
+\node[draw=navy!55,fill=\bg,minimum width=.93cm,minimum height=.66cm,rounded corners=2pt] (z\n) at (\col*1.39,-\row*1.06) {\n};
+}}
+\draw[teal,->,thick] (z6.east)--(z12.west);
+\draw[rust,->,thick] (z6.south)--(z18.north);
+\node[navy] at (2.05,.83){East $\times 2$\quad South $\times 3$};
+\draw[navy!25] (5.4,1.08)--(5.4,-2.65);
+\node[navy] at (10.45,.83){Digit positions inspected at each level};
+\foreach \i in {0,...,6}{
+\pgfmathsetmacro{\xx}{7.42+\i*1.08}
+\foreach \r in {1,2,3}{
+\pgfmathtruncatemacro{\j}{\i*\r}
+\def\bg{white}
+\ifnum\i=6\def\bg{peach}\ifnum\r=1\def\bg{pale}\fi\fi
+\node[fill=\bg,draw=navy!40,rounded corners=1pt,minimum height=.65cm,minimum width=.8cm] (q\i\r) at (\xx,{1.06*(1-\r)}){\j};
+\ifnum\i>0\pgfmathtruncatemacro{\before}{\i-1}
+\draw[->,navy!60] (q\before\r.east)--(q\i\r.west);\fi
+}}
+\foreach \r in {1,2,3}{\node[navy] at (6.25,{1.06*(1-\r)}){$r=\r$};}
+\end{tikzpicture}

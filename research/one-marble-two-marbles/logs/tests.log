@@ -1,0 +1,82 @@
+===== check_cuts =====
+Scalar counterexample, A0 notation for type A in cell 0
+X0 A1 B2 A1 B2 B1 A0 B1 B0 A-1 halt
+After second arrival at B2, cuts 1 and 2 have counts (1,0) and (0,2).
+Exhaustive one-sided, two types {'cases': 4802, 'cut': 710, 'dead': 952, 'halt': 3140} max_steps 9 max_radius 3
+Exhaustive repeated two-type tail with fixed central wiring {'bad_scalar': 383, 'cases': 10368, 'cut': 1347, 'dead': 4430, 'halt': 4591} max_steps 50 max_radius 4
+Random distinct three-type tails with one central halt {'bad_scalar': 128, 'cases': 2400, 'cut': 277, 'dead': 999, 'halt': 1124} max_steps 132 max_radius 10
+PASS. Finite replay checks bounded prefixes only. The proof covers unbounded walks.
+===== strip =====
+Single left terminal: 9384 phase words on 46 fixed strips, 5827 halts.
+Maximum overshoot and time among halts: 3 100
+No halt during 512 additional steps after any cut certificate.
+===== check_batches =====
+Negative control: (1) <= (1) at depths 1,2. Another root chip can still halt.
+All two-site unary tails {'inputs': 1372, 'replay_all': 221, 'replay_cycle': 180, 'replay_parked': 626, 'replay_wall': 345, 'verdict_all': 663, 'verdict_dead': 2126, 'verdict_nested': 220, 'verdict_parked': 1107} max_depth 5 max_firings 30
+All two-site binary tree tails {'inputs': 2916, 'replay_all': 282, 'replay_cycle': 211, 'replay_parked': 1447, 'replay_wall': 976, 'verdict_all': 846, 'verdict_dead': 5451, 'verdict_nested': 549, 'verdict_parked': 1902} max_depth 4 max_firings 30
+Seeded three-site tails, arity 1 to 3 {'inputs': 1000, 'replay_all': 23, 'replay_cycle': 50, 'replay_parked': 488, 'replay_wall': 439, 'verdict_all': 69, 'verdict_dead': 1583, 'verdict_nested': 382, 'verdict_parked': 966} max_depth 14 max_firings 338
+PASS. Three policies per input. The independent FIFO replay tests finite prefixes only.
+===== pair =====
+80 valid single calls. 40 unequal-copy reads split the pair.
+3200 two-call histories.
+Writer 0 : 3 schedules each, 1105 calls, 7735 contacts up to final outlet pair
+Writer 1 : 3 schedules each, 810 calls, 5670 contacts up to final outlet pair
+===== controller =====
+Two-state cases: 11520 commands by count: [(1, 2560), (3, 5120), (4, 1280), (5, 2560)]
+Multi-step: 96 tables, 2496 steps. All exits and all switch bits agree.
+Writer 0 from one launch: 2 moves, 1105 switch calls.
+Writer 1 from one launch: 2 moves, 810 switch calls.
+Single-launch checks: 60 acyclic machines, 330 moves, 194212 switch calls.
+Right-edge counterexample: one square reports capacity on a source halt. Padding restores the halt.
+Bad wrap, forbidden residue 3 at base 4: [0, 2, 4, 7, 6] last increment = -1
+root alone first = 4 lattice vertices and edges (45, 69)
+east neighbour required first = 36 lattice vertices and edges (92, 140)
+north neighbour required first = 132 lattice vertices and edges (92, 140)
+both directions first = 164 lattice vertices and edges (186, 282)
+east infinite first = None lattice vertices and edges (45, 69)
+north infinite first = None lattice vertices and edges (45, 69)
+30 specifications, including 24 seeded random tables.
+480 open evaluations, 56 closed halts, 64 closed prefixes at the cap.
+392712 events on completed tests. All odometers match.
+Prefixes do not establish divergence. Lattice checks cover the finite core and repeated rays.
+786 interleavings, periods 1 through 33, including padded trees and empty bags.
+Two inputs at a period-3 selector, observed outputs [1, 0] instead of [0, 1].
+Self-copy feedback stabilises at 12 logical inputs, 15 physical root contacts.
+18 closed halts, 239664 wire and gate contacts, 12 nonempty prefixes at root count 180.
+All completed runs agree at every physical gate. No planarity claim for the expansion.
+no clauses first = 4
+east requires 2 first = 36
+north requires 2 first = 132
+both require 2 first = 164
+exclude (1,0,0) first = 36
+east forces 1 forever first = None
+root at d-1 first = 2
+Production.graph: 39 systems, 5850 large carry checks through exponent 50.
+1053 open evaluations, 90 closed halts, 27 prefixes at cap.
+919083 unit events on completed tests, every node count checked.
+21 binary expansion trials at the original three-rail interfaces.
+Prefix tests alone make no claim about infinite executions.
+Isolated minimum: 225 pairs, 675 schedules, 75495 unit contacts.
+Negative controls: repeat taps return 1 on (2,0). Early trigger returns 1 on (1,0).
+Combined meter: 40 systems, 354 inputs, 1062 schedules, 2791902 unit contacts.
+Clipped return n-1 on 57 valid inputs, n on 297 invalid inputs.
+At n=363 five violations give raw 364, clipped 363. Omitting the minimum fails.
+FIFO, LIFO and seeded random scheduling agreed at every site.
+One missing carry at n=3: output 2 instead of 3, a false closed halt at 3.
+Omitting rail copies falsely halts at 1. Early correction falsely halts at 2.
+One-token increments at inputs 1 through 8: [1, 1, 1, 0, 1, 1, 1, 2]
+Fifteen violations, including three plus an incoming carry: one flag, output 363.
+39 systems, 1014 open runs, 2796 sequential pulses without resetting.
+90 closed halts, 27 closed prefixes at the cap, 42 binary expansion trials.
+835779 unit contacts in completed scheduled batches, every site count matched.
+The closed prefixes are finite observations, not evidence of divergence.
+Dropping the extra bias gives a false halt at 4. Keeping the old correction with F=8 gives one at 1.
+A period-3 replacement has internal feedback. The dyadic replacements have none.
+39 systems without clause padding, 1716 digit projection checks.
+Structure checked at head and levels 0,1,2: 770850 physical gates and input wires across both variants.
+297 open binary runs, 133 additional pulses without resetting.
+90 closed binary halts and 27 capped prefixes.
+1216179 completed batch contacts. FIFO, LIFO and random orders agree at every physical site.
+Prefix tests alone do not establish divergence.
+Fully periodic open strips: 2832 histories, 504 nonidentity observations.
+All site counts match after translation. Both signs checked, including the negative tail.
