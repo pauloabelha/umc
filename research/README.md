@@ -1,6 +1,6 @@
 # UMC research
 
-[Verification](#verification) · [Earlier editions](editions/README.md) · [Repository map](../docs/RESEARCH-INDEX.md)
+[Submission plan](plans/submissions.md) · [Verification](#verification) · [Earlier editions](editions/README.md) · [Repository map](../docs/RESEARCH-INDEX.md)
 
 Open a title for the paper. Follow the review links for sources, build instructions and proof evidence. Status describes editorial readiness. The mathematical models assume component behavior. No entry certifies commercial hardware.
 
