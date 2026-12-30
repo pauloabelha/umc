@@ -16,14 +16,14 @@ def first(b, data):
     b.p('The marble run circuit above can run a program that writes the string <font name="Code">01010101…</font>')
     b.p('Let a turn to the right write 0 and a turn to the left write 1. The sequence of turns is the output of the program. To keep a copy of the string, we would need a separate recorder.')
     b.ix('Rocker','Inlet and outlet','State')
-    b.p('The bar A below the funnel is a rocker. In <b>state</b> 0 its left end is down. In state 1 its right end is down. Marble B tips the raised end down and leaves on that side. Each visit therefore writes the old state and reverses it. A blank port cell means no marble crosses it. The last column records the observed turn, not a separate physical outlet.')
+    b.p('Rocker A has two states: 0 (left down) and 1 (right down). M denotes any marble: ordinary B or metal-cored C. A row uses the same M at entry and exit. M tips the raised end down, reversing the state and writing the old value. Blank ports have no crossing; the last column is the observed turn.')
     # Decode the observed outlet independently of the rocker state.
     output = [int(arm == 0) for _,_,_,arm in data['loop']]
     assert output == [a for _,a,_,_ in data['loop']] == [0,1,0,1]
     assert all(after == 1 - a for _,a,after,_ in data['loop'])
     b.add(transition_grid([('Inlets',[('in',[''])]),('State before',[('A',[''])]),
         ('State after',[('A',[''])]),('Outlets',[('Left',['']),('Right',['']),('Digit',[''])])],
-        [['B',a,d,'B' if not arm else '','B' if arm else '',digit]
+        [['M',a,d,'M' if not arm else '','M' if arm else '',digit]
          for (_,a,d,arm),digit in zip(data['loop'],output)]),15,'opening-table')
     b.ix('Lap')
     b.p('Both outlets lead to a motorised wheel. It lifts the marble back to the inlet, completing one lap. The Universal Marble Computer (UMC) diagram shows how the return paths implement repetition. As long as each return succeeds, the circuit writes A, replaces A by 1 − A and repeats the operation.')
@@ -48,7 +48,7 @@ def first(b, data):
     b.note('Definition  /  An ideal rule',
            'For each state and allowed arrival, specify the next state and what leaves each outlet. A wire delivers a marble from one outlet to a specified inlet. The rule assumes successful delivery and leaves the travel time unspecified.')
     b.note('The component contract',
-        'Every component has a finite set of named inlets I and outlets O, an internal state s, and a transition T. Given an admissible arrival a, the deterministic case is T(s, a) = (s′, e), where e lists the emitted marbles at the named outlets. In general T specifies the set of possible (s′, e) pairs under the admissible schedules. A composite owns children and directed wires, not a new hidden rule. Expand its transition into the same local events. For an asynchronous circuit we also state the admission and readiness conditions; different schedules may have different internal traces. In the plates, a marble B or C is a material/type; a named rocker or barrel is an instance. The pose bit is always 0 for left down and 1 for right down.')
+        'Every component has a finite set of named inlets I and outlets O, an internal state s, and a transition T. Given an admissible arrival a, the deterministic case is T(s, a) = (s′, e), where e lists the emitted marbles at the named outlets. In general T specifies the set of possible (s′, e) pairs under the admissible schedules. A composite owns children and directed wires, not a new hidden rule. Expand its transition into the same local events. For an asynchronous circuit we also state the admission and readiness conditions; different schedules may have different internal traces. M is polymorphic over the two admitted material types B and C: a generic row stands for both, with the same state and outlet. We name B or C only when the material matters or the protocol restricts it. This is a semantic contract, not an assertion of physical equivalence. The pose bit is always 0 for left down and 1 for right down.')
     b.note('State is a type',
         'Each component chooses a logical state space S. In the present kit, Bool and Marble are the atomic logical state types; the rest is structure over them. A track retains nothing: S has one possible value. A rocker retains one pose: S = {0, 1}. A two-marble barrel can retain no marble, B or C: its state is an optional marble. A FIFO would instead retain an ordered list; where order is unobservable, a collection suffices. The state of a composite is a named product of its children’s states together with marbles at pending internal sockets. A leaf has one local state value; a composite has the named collection of its child states. The two poses A = 0 and B = 0 remain distinct entries. A marble in transit belongs to a named transport component or socket, never to invisible global state. At a ready boundary we may project out the fixed auxiliary state. The physical state also includes positions, velocities and mechanism poses; the semantic state is the observation that the contract preserves.')
     emit(b,'track')
@@ -59,7 +59,7 @@ def first(b, data):
     b.p('Disconnect the return paths and put a cup under each outlet. With the left end down, the first marble goes into the right cup. It leaves the right end down, so a second marble goes into the left cup.')
     b.lesson('direct-bit')
     b.block((115,poses))
-    b.p('An ordinary marble B and a metal-cored marble C each tip the rocker once. With no arrival, the rocker retains its state.')
+    b.p('Every admitted marble M tips the rocker once; the material does not enter its logical rule. With no arrival, the rocker retains its state.')
     assert [(r[0],r[1]) for r in data['bit']]==[(0,1),(1,0)]
     emit(b,'direct-bit')
     b.p('Two returning tracks sometimes need to meet. The M-03 bowl is a leaf with two inlets and one outlet; it retains no logical state. Either arrival reaches the same common outlet. Two T-08 descending tracks can feed the bowl. This composite is called a Merge.')

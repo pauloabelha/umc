@@ -9,19 +9,20 @@ def merge_order(b):
     r=json.loads(subprocess.check_output(['node','audit-merge-order-dec30.mjs'],cwd=LAB))
     a,c=r['results']
     assert a['pose']==c['pose']==0
-    assert a['exits']=={'left':['C'],'right':['B']}
-    assert c['exits']=={'left':['B'],'right':['C']}
+    assert a['exits']=={'left':['M2'],'right':['M1']}
+    assert c['exits']=={'left':['M1'],'right':['M2']}
+    assert r['checked']==8
     assert r['rejection']=='Explicit arrival schedule required at A'
     b.h('Component · Merge followed by a Bit')
-    b.p('A Merge forgets the inlet identity of one arriving marble. If two marbles arrive together, its single outlet must not be assumed to preserve their order. Subject to successful delivery, B may leave before C, or C before B. A jam is a separate physical failure.')
-    b.p('Connect the Merge M to a Bit A initially at pose 0. This is a diagnostic outside the ordinary serialized single-request protocol. Run both possible orders without changing the wiring.')
+    b.p('A Merge forgets the inlet identity of one arriving marble. If two marbles arrive together, its single outlet must not be assumed to preserve their order. Subject to successful delivery, M1 may leave before M2, or M2 before M1; their materials are irrelevant. A jam is a separate physical failure.')
+    b.p('Connect the Merge J to a Bit A initially at pose 0. This is a diagnostic outside the ordinary serialized single-request protocol. Run both possible orders without changing the wiring.')
     b.block(plates(r,'abstract'))
     b.note('Composition and interface',
-           '<b>Composite.</b> M (Merge), A (Bit).<br/><b>Inlets:</b> first, second. <b>Outlets:</b> left, right.<br/><b>State:</b> the pose of A, plus marbles still in flight. Here both requests start at pose 0.')
+           '<b>Composite.</b> J (Merge), A (Bit).<br/><b>Inlets:</b> first, second. <b>Outlets:</b> left, right.<br/><b>State:</b> the pose of A, plus marbles still in flight. Here both requests start at pose 0.')
     b.h('Transition function')
     rows=[]
     for result in r['results']:
-        rows.append(['B','C',' → '.join(result['schedule']),'0',str(result['pose']),
+        rows.append(['M1','M2',' → '.join(result['schedule']),'0',str(result['pose']),
             *[', '.join(result['exits'][port]) for port in ['left','right']]])
     b.block(transition_grid([
         ('Inlets',[('first',['']),('second',['']),('order',[''])]),
@@ -32,7 +33,7 @@ def merge_order(b):
         for who,old,exit,new in result['rocker']:
             rows.append([' → '.join(result['schedule']),who,old,new,exit])
     b.block(table(['Order','Marble at A','Before','After','Outlet'],rows,[1.4,1,.8,.8,1],rh=22,mono=[1,2,3]))
-    b.p('Both executions restore A to pose 0, but they assign different marbles to the two outlets. A check of final memory alone would miss this difference. The actual interpreter rejects an ambiguous simultaneous arrival at A unless the arrival order is supplied.')
+    b.p('Both orders restore A to pose 0 but assign different identities to the outlets. All four material assignments give the same identity-level outcomes. A check of final memory alone would miss this difference. The actual interpreter rejects an ambiguous simultaneous arrival at A unless the arrival order is supplied.')
     b.note('Admission contract  /  No overlapping requests',
            'For an ordinary single-marble component, admit a new external request only when the preceding one has reached its designated outlet <i>and</i> the component is ready. A loop instead uses a named return boundary. This is an assumption of the semantic construction, not a consequence of a passive Merge. Serial admission lets composition ignore transport timing only where its contract permits that abstraction.')
     b.p('The barrel introduced later has a different local protocol: it must accept a second marble while retaining the first. The Shared Bit has a resident helper and may contain two moving marbles during one request. The public interface still serializes requests; the internal proof must handle every admissible order. Readiness means the helper and phase state have returned to their required configuration, not merely that the control marble has left.')

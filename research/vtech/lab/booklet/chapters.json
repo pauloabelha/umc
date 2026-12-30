@@ -1,104 +1,104 @@
 {
   "adder": [
-    76,
-    106,
-    107
+    75,
+    105,
+    106
   ],
   "and": [
-    73,
-    102,
-    103
+    72,
+    101,
+    102
   ],
   "barrel": [
-    32
+    31
   ],
   "bit": [
-    69,
-    98,
-    99
+    68,
+    97,
+    98
   ],
   "dec": [
+    109,
+    110
+  ],
+  "decjz": [
     110,
     111
   ],
-  "decjz": [
-    111,
-    112
-  ],
   "direct-bidirectional": [
-    59,
-    116
-  ],
-  "direct-bit": [
-    9
-  ],
-  "direct-counter": [
-    19
-  ],
-  "direct-dec": [
-    26
-  ],
-  "direct-decjz": [
-    55
-  ],
-  "direct-fixed-counter": [
-    63,
+    58,
     115
   ],
+  "direct-bit": [
+    8
+  ],
+  "direct-counter": [
+    18
+  ],
+  "direct-dec": [
+    25
+  ],
+  "direct-decjz": [
+    54
+  ],
+  "direct-fixed-counter": [
+    62,
+    114
+  ],
   "direct-inc": [
-    23
+    22
   ],
   "direct-loop": [
     2
   ],
   "direct-problem": [
-    30
+    29
   ],
   "direct-shared": [
-    45,
-    113,
-    49
+    44,
+    112,
+    48
   ],
   "if": [
-    74,
-    105,
-    106
-  ],
-  "inc": [
-    109,
-    110
-  ],
-  "jump": [
-    107,
-    108,
-    109
-  ],
-  "loop": [
-    75,
-    100,
-    101
-  ],
-  "magnetic": [
-    36
-  ],
-  "merge": [
-    12,
-    30
-  ],
-  "nand": [
+    73,
     104,
     105
   ],
-  "not": [
-    101,
-    102
+  "inc": [
+    108,
+    109
   ],
-  "or": [
-    73,
+  "jump": [
+    106,
+    107,
+    108
+  ],
+  "loop": [
+    74,
+    99,
+    100
+  ],
+  "magnetic": [
+    35
+  ],
+  "merge": [
+    11,
+    29
+  ],
+  "nand": [
     103,
     104
   ],
+  "not": [
+    100,
+    101
+  ],
+  "or": [
+    72,
+    102,
+    103
+  ],
   "simple-loop": [
-    15
+    14
   ]
 }

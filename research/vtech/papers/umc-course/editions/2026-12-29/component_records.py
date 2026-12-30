@@ -1,5 +1,6 @@
 """One reusable component plate; content comes from the recursive interpreter."""
 import json
+from collections import Counter
 import math
 import subprocess
 from functools import lru_cache
@@ -179,6 +180,30 @@ def plates(r,key):
         if dual:rule(x+fw,y+5,x+fw,y+h-5)
     return h,paint
 
+# Declared polymorphic semantic protocols. Every compressed case is checked
+# by re-expanding M to B and C and comparing the original executed records.
+# No material-sensitive or restricted-role protocol is in this set.
+POLYMORPHIC={'track','ramp','lift','simple-loop','direct-bit','direct-loop',
+             'direct-counter','direct-inc','direct-dec','merge'}
+
+def marble_cases(cases,key):
+    if key not in POLYMORPHIC:return cases
+    def replace(case,material):
+        return {**case,'arrivals':[[p,material] for p,_ in case['arrivals']],
+                'exits':[[p,material] for p,_ in case['exits']]}
+    def signature(c):return json.dumps(c,sort_keys=True,ensure_ascii=False)
+    compressed={}
+    for c in cases:
+        assert len(c['arrivals'])==len(c['exits'])==1,(key,c)
+        material=c['arrivals'][0][1]
+        assert material in ('B','C') and c['exits'][0][1]==material,(key,c)
+        m=replace(c,'M')
+        compressed.setdefault(signature(m),m)
+    expanded=[replace(c,t) for c in compressed.values() for t in ('B','C')]
+    assert Counter(map(signature,expanded))==Counter(map(signature,cases)),key
+    return list(compressed.values())
+
+
 def component_table(r,key):
     # The live interpreter supplies distinct marbles at each named port;
     # the table never substitutes an arithmetic or one-hot encoding.
@@ -186,6 +211,7 @@ def component_table(r,key):
     assert cases and all(c['arrivals'] for c in cases)
     # A closed loop observes a named return rather than a public outlet.
     cases=[{**c,'exits':[['return (obs.)',c['arrivals'][0][1]]] if c.get('lap') else c['exits']} for c in cases]
+    cases=marble_cases(cases,key)
     ports_in=r['inputs'] or list(dict.fromkeys(p for c in cases for p,_ in c['arrivals']))
     ports_out=r['outputs'] or ['return (obs.)']
     inlet=[(port,['']) for port in ports_in];outlet=[(port,['']) for port in ports_out]
@@ -245,7 +271,8 @@ def emit(b,key):
         else:
             b.p('Follow the local leaf transitions in order, carrying each emitted marble to the next inlet.')
             columns=['Leaf and inlet','Before','After','Outlet','Marbles emitted']
-        b.block(table(columns,r['derivation'],[1.5,1.1,1.1,.85,1.4] if r['derivationKind']=='room' else [1.55,.75,.75,.80,1.4],rh=21,fs=10.1,mono=[1,2]))
+        derivation=[[*row[:-1], 'M' if row[-1] in ('B','C') else row[-1]] for row in r['derivation']] if key in POLYMORPHIC and r['derivationKind']=='leaf' else r['derivation']
+        b.block(table(columns,derivation,[1.5,1.1,1.1,.85,1.4] if r['derivationKind']=='room' else [1.55,.75,.75,.80,1.4],rh=21,fs=10.1,mono=[1,2]))
     scope=SCOPES.get(key)
     if scope:b.p(scope)
     if key=='phase':
@@ -336,6 +363,6 @@ def transport_section(b):
     b.block((114,paint))
     b.p('The colors describe the whole ordered path. Red means at least one ascent (a lift or other energy source is needed), even if a later descent cancels its net height. Green means a descent with no ascent; blue means level throughout. Grey means that the geometry is open. The arrows are a compact projection, not a replacement for the measured route.')
     b.note('Composition of transition tables',
-        'If a component has children with state spaces S₁, …, Sₙ, its internal state includes their product and any marbles waiting or in flight. Apply a child table at its inlet; send each emission along its named wire. Repeat until a public exit or the chosen observation boundary. The resulting table is the projection of this wired execution. Feedback and synchronization may require more than one round, or may fail to terminate. The table must not silently assume a favorable arrival schedule. Each named inlet and outlet gets one column. B or C denotes a marble, and a blank port means no crossing. Multiple emissions are written as distinct marble symbols, with no implied order. No row is a transition with no arrival.')
+        'If a component has children with state spaces S₁, …, Sₙ, its internal state includes their product and any marbles waiting or in flight. Apply a child table at its inlet; send each emission along its named wire. Repeat until a public exit or the chosen observation boundary. The resulting table is the projection of this wired execution. Feedback and synchronization may require more than one round, or may fail to terminate. The table must not silently assume a favorable arrival schedule. Each named inlet and outlet gets one column. M denotes an arbitrary material-preserving marble; B and C are written only when material or the declared protocol matters. A blank port means no crossing. Multiple emissions are written as distinct marble symbols, with no implied order. No row is a transition with no arrival.')
     b.note('One transition, two representations',
         'T(s, in, m) = (s, out, m). Its state is empty. The same marble reaches the same next socket. This is an untimed contract for admissible passages, not a claim about elapsed time, momentum, simultaneous arrivals or stock fit. Supports stay in the assembly and 3D model, not the wiring. A green contour is a leaf; a brown contour is a composite. The intermediate track IDs and their ordered elevation profile remain available in the source.')

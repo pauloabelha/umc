@@ -117,3 +117,17 @@ products as appropriate. Boundary state types are projections of explicit
 local and pending transport state; this is an exposition of the existing
 interpreter, not a new runtime type checker. The web inspector's separate
 renderer is unchanged by this PDF-only revision.
+
+### Parametric marble symbol
+
+M means an arbitrary admitted marble, either B or C, whose identity is
+preserved throughout the row. For the ten declared material-independent
+single-marble components, `marble_cases` compresses the executed cases and
+checks exact multiset equality after re-expanding every M to both B and C.
+The 80 admitted catalogue rows become 58; no row is removed from a
+material-dependent or restricted-role protocol. This expresses the
+conditional logical contract, not equivalence of unqualified physical
+behavior. The Merge→Bit counterexample now distinguishes identities M1/M2
+and replays both orders for all four material assignments (eight runs),
+rather than conflating identity and material. Type symbols B/C remain in
+the barrel, sorter, helper and restricted control protocols.
