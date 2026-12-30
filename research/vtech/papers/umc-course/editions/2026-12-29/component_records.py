@@ -38,40 +38,77 @@ def name(s,root):
     # Model identifiers, not inferred physical labels. Strip only the enclosing path.
     return s.removeprefix(root+'/').removeprefix(root+'.')
 
+# Edges encode height; component contours encode recursive structure.
+UP='#B73531'
+DOWN='#22834D'
+LEVEL='#2566A0'
+OPEN='#7B807F'
+LEAF='#22834D'
+COMPOSITE='#91653F'
+COLORS={'up':UP,'down':DOWN,'level':LEVEL,'open':OPEN}
+SYMBOLS={'up':'T↑','down':'T↓','level':'T→','open':'T?'}
+def display_name(s,r):
+    n=name(s,r['id'])
+    aliases=r.get('aliases',{})
+    if n in aliases:return aliases[n]
+    for key,alias in aliases.items():
+        if n.startswith(key+'.'):return alias+n[len(key):]
+    return n
+
+def projected(r):
+    return r.get('display') or {'parts':r['parts'],'routes':[
+        {'from':a,'to':z,'path':[],'direction':'open'} for a,z in r['wires']]}
+
 def diagram(r):
-    root=r['id']; parts=r['parts']
+    root=r['id']; view=projected(r);parts=view['parts']
     def quote(s): return json.dumps(str(s),ensure_ascii=False)
-    lines=['digraph G {', 'graph [rankdir=TB, bgcolor="transparent", pad=0.12, nodesep=0.25, ranksep=0.4, splines=polyline, dpi=220];',
-           'node [shape=box, style="rounded,filled", fillcolor="#EAF3EF", color="#245949", fontname="DejaVu Sans", fontsize=11, margin="0.08,0.055"];',
-           'edge [color="#087562", fontcolor="#173731", fontname="DejaVu Sans", fontsize=9, arrowsize=0.6];']
+    lines=['digraph G {','graph [rankdir=TB, bgcolor="transparent", pad=0.12, nodesep=0.29, ranksep=0.43, splines=polyline, dpi=220];',
+           'node [shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#22834D", penwidth=1.6, fontname="DejaVu Sans", fontsize=12, margin="0.08,0.055"];',
+           'edge [color="#7B807F", fontcolor="#173731", fontname="DejaVu Sans", fontsize=9, arrowsize=0.6, penwidth=1.6];']
     def boundary(kind, port):
         key=kind+':'+port
-        lines.append(f'{quote(key)} [shape=oval, fillcolor="#FCEDE5", color="#B44021", label={quote(port)}];')
+        lines.append(f'{quote(key)} [shape=oval, fillcolor="#F5F4EE", color="{OPEN}", penwidth=.85, label={quote(port)}];')
         return key
-    if parts:
-        for p in parts:
-            tag=name(p['id'],root)
-            lines.append(f'{quote(p["id"])} [label={quote(tag+"\n"+p["kind"])}];')
+    def box(id,p):
+        tag=display_name(id,r)
+        # The first line is always the stable instance ID; the second is its role.
+        label=SYMBOLS[p['track']]+' · Lift' if p.get('track') else tag+"\n"+p['kind']
+        contour=LEAF if p.get('leaf',False) else COMPOSITE
+        lines.append(f'{quote(id)} [color="{contour}", label={quote(label)}];')
+    def edge(u,v,direction,label='',track=False):
+        color=COLORS[direction]
+        label=(SYMBOLS[direction]+'  ' if track else '')+label
+        style='dashed' if direction=='open' else 'solid'
+        lines.append(f'{quote(u)} -> {quote(v)} [label={quote(label)}, color="{color}", fontcolor="{color}", style={style}];')
+    if r.get('track') and not parts:
+        u=boundary('in',r['inputs'][0]);v=boundary('out',r['outputs'][0])
+        edge(u,v,r['track'],track=True)
+    elif parts:
+        for p in parts:box(p['id'],p)
         for port in r['inputs']: boundary('in',port)
         for port in r['outputs']: boundary('out',port)
         def endpoint(s, side):
             node,port=s.split('.',1)
-            if node==root:return ('in:' if side=='from' else 'out:')+port, ''
+            if node==root:return ('in:' if side=='from' else 'out:')+port,''
             assert node in {p['id'] for p in parts}, (root,s)
             return node,port
-        for a,z in r['wires']:
-            u,p=endpoint(a,'from');v,q=endpoint(z,'to')
-            label=' / '.join(x for x in (p,q) if x)
-            lines.append(f'{quote(u)} -> {quote(v)} [label={quote(label)}];')
+        for route in view['routes']:
+            u,p=endpoint(route['from'],'from');v,q=endpoint(route['to'],'to')
+            label='/'.join(x for x in (p,q) if x)
+            edge(u,v,route['direction'],label,bool(route['path']))
     else:
-        lines.append(f'{quote(root)} [label={quote(root+"\n"+r["kind"])}];')
-        for port in r['inputs']:
-            lines.append(f'{quote(boundary("in",port))} -> {quote(root)};')
-        for port in r['outputs']:
-            lines.append(f'{quote(root)} -> {quote(boundary("out",port))};')
+        box(root,{'kind':r['kind'],'leaf':True})
+        for port in r['inputs']:edge(boundary("in",port),root,'open')
+        for port in r['outputs']:edge(root,boundary("out",port),'open')
     lines.append('}')
     png=subprocess.check_output(['dot','-Tpng'],input='\n'.join(lines).encode())
     im=Image.open(BytesIO(png)); return ImageReader(im),im.size
+
+def legend(x,y,w):
+    # A short universal legend. Semantic trace palettes elsewhere name marbles,
+    # but the wiring palette always means physical elevation and hierarchy.
+    for i,(symbol,colour) in enumerate([('↑',UP),('↓',DOWN),('→',LEVEL),('?',OPEN)]):
+        text(x+(i+.5)*w/4,y,symbol,10.8,'Code',colour,'mid')
 
 def polygon_plate(r,x,y,w,h):
     """Isometric painter's projection of the exact model faces, not new geometry."""
@@ -101,7 +138,7 @@ def graph_plate(r):
     img,(iw,ih)=diagram(r)
     def paint(x,y):
         rect(x,y,A,488,sand)
-        text(x+9,y+19,'WIRING · DIRECT CHILDREN',11,'Bold',pine)
+        text(x+9,y+19,'WIRING · COMPONENTS',11,'Bold',pine)
         sw=min(A-16,452*iw/ih);sh=sw*ih/iw
         L.c.drawImage(img,x+(A-sw)/2,H-y-28-(452+sh)/2,sw,sh,mask='auto')
     return 488,paint
@@ -110,8 +147,8 @@ def graph_plate(r):
 def plates(r,key):
     img,(iw,ih)=diagram(r)
     # Full width graph for complex components; no unreadable thumbnail.
-    large=len(r['wires'])>10
-    dual=len(r['wires'])<=3
+    large=len(projected(r)['routes'])>10
+    dual=len(projected(r)['routes'])<=3
     h=190 if dual or large else 442
     def paint(x,y):
         rect(x,y,A,h,sand)
@@ -136,7 +173,7 @@ def plates(r,key):
         gy=y+22 if dual else y+153
         gw=A-fw-15 if dual else A-16
         gh=h-31 if dual else h-162
-        text(gx,gy-7,'WIRING · DIRECT CHILDREN',10.2,'Bold',pine)
+        text(gx,gy-7,'WIRING · COMPONENTS',10.2,'Bold',pine)
         sw=min(gw,gh*iw/ih);sh=sw*ih/iw
         L.c.drawImage(img,gx+(gw-sw)/2,H-gy-(gh+sh)/2,sw,sh,mask='auto')
         if dual:rule(x+fw,y+5,x+fw,y+h-5)
@@ -148,9 +185,11 @@ def emit(b,key):
     b.h('Component · '+TITLES[key])
     b.p(r.get('transition') or 'The declared local rule routes a marble through the named ports.')
     b.block(plates(r,key))
-    if len(r['wires'])>10:b.block(graph_plate(r))
+    if len(projected(r)['routes'])>10:b.block(graph_plate(r))
     ident='Leaf' if not r['parts'] else 'Composite'
-    children=', '.join(name(p['id'],r['id'])+' ('+p['kind']+')' for p in r['parts']) or 'None'
+    view=projected(r)
+    children=', '.join(display_name(p['id'],r)+' ('+p['kind']+')' for p in view['parts']) or 'None'
+    if r.get('display') and any(p['path'] for p in view['routes']):children+='; T paths expand to the original serial parts.'
     inputs=', '.join(r['inputs']) or 'None after loading'
     outputs=', '.join(r['outputs']) or 'None; observe a return'
     b.note('Composition and interface',f'<b>{ident}.</b> {escape(children)}<br/>'
@@ -159,16 +198,28 @@ def emit(b,key):
     b.h('Transition function')
     b.block(table(['State before','Arrival','State after','Emission / return'],r['rows'],
                   [1.05,1.24,1.2,1.7],rh=22,fs=10.5,mono=[0,2]))
+    if r.get('derivation'):
+        b.h('Compose the child tables')
+        if r['derivationKind']=='macro':
+            b.p('This complete request follows the child switch tables in the listed order. The new pose selects the next socket according to the fixed wiring. Transport and helper contacts expand inside the indicated child.')
+            columns=['Child and inlet','Before','After','Outlet','Next inlet']
+        elif r['derivationKind']=='room':
+            b.p('A Blind request: every contact is taken from the executable schedule, until the same helper is home and the room is ready.')
+            columns=['Component','Marble B at','Marble C at','Data pose','Boundary']
+        else:
+            b.p('Follow the local leaf transitions in order, carrying each emitted marble to the next inlet.')
+            columns=['Leaf and inlet','Before','After','Outlet','Marbles emitted']
+        b.block(table(columns,r['derivation'],[1.5,1.1,1.1,.85,1.4] if r['derivationKind']=='room' else [1.55,.75,.75,.80,1.4],rh=21,fs=10.1,mono=[1,2]))
     scope=SCOPES.get(key)
     if scope:b.p(scope)
     if key=='phase':
         b.block(table(['Contact','Marble B at','Marble C at','C rocker','H rocker','Data pose'],
                       r['trace'],[1,1.1,1.1,.82,.82,.95],rh=22,fs=10,mono=[3,4,5]))
     # A precise port list is always legible even when a compact diagram has crossings.
-    if r['wires']:
-        for start in range(0,len(r['wires']),12):
-            rows=[[name(a,r['id']),name(z,r['id'])] for a,z in r['wires'][start:start+12]]
-            b.block(table(['From socket','To socket'],rows,[1,1],rh=19,fs=10,mono=[0,1]))
+    if view['routes']:
+        for start in range(0,len(view['routes']),12):
+            rows=[[display_name(p['from'],r),SYMBOLS[p['direction']] if p['path'] else '—',display_name(p['to'],r)] for p in view['routes'][start:start+12]]
+            b.block(table(['From socket','Path','To socket'],rows,[2.2,.7,2.2],rh=19,fs=10,mono=[0,1,2]))
     limit=r.get('limits')
     if limit:b.note('Geometry and readiness',escape(limit))
     if r.get('source'):b.sources([('Component '+TITLES[key],GIT+r['source'])])
@@ -194,7 +245,7 @@ def program_record(b,data):
     d=data['bit']; parts=[]; wires=[['program.start','I0.in']]
     for line in d['assembly'].splitlines():
         label,op=line.split(': ',1); ins=op.split()
-        parts.append({'id':label,'kind':ins[0]})
+        parts.append({'id':label,'kind':ins[0],'leaf':False})
         if ins[0]=='HALT':wires.append([label+'.out','program.halt'])
         elif ins[0]=='TGL':
             dest=op.split(', ')[1:]
@@ -226,3 +277,28 @@ def universal_record(b):
     abstract_record(b,'Universal machine (direct family)',
         'A finite cell design repeated at every address implements a binary tape-machine instruction.',
         record,rows,'The figure shows the repeated cell interface, not the complete internal switch wiring. The general transition law is the content of Direct.one and Direct.last; Direct.terminal_exact proves the terminal correspondence. The fixed interpreter below uses the same principle with a single fixed table. No finite tape is universal without extensible storage, and all mechanical claims remain conditional on the component contracts.')
+
+
+def transport_section(b):
+    """A single conceptual rule, with a real source-checked example."""
+    b.h('Component · Transport (T)')
+    b.p('A track has one inlet, one outlet and no logical memory. It transports the same marble. Chain three tracks and the composite has the same interface and transition, provided each handoff succeeds.')
+    def paint(x,y):
+        rect(x,y,A,114,sand)
+        u=[x+43,x+143,x+250,x+357,x+A-41]
+        for v,label in zip(u,['in','T₁','T₂','T₃','out']):text(v,y+25,label,11,'Code',ink,'mid')
+        for i in range(4):arrow(u[i]+15,y+21,u[i+1]-15,y+21,[LEVEL,DOWN,UP,LEVEL][i],1.6)
+        text(x+A/2,y+48,'T₁ ; T₂ ; T₃ = T',12,'Code',ink,'mid')
+        text(u[0],y+78,'in',11,'Code',ink,'mid');text(u[-1],y+78,'out',11,'Code',ink,'mid')
+        arrow(u[0]+17,y+74,u[-1]-17,y+74,UP,2.3)
+        text(x+A/2,y+67,'T↑',11,'Code',UP,'mid')
+        for i,(label,col) in enumerate([('Ascends',UP),('Descends',DOWN),('Level',LEVEL),('Unplaced',OPEN)]):
+            q=x+12+i*A/4
+            rule(q,y+101,q+21,y+101,col,2)
+            text(q+26,y+105,label,10.2,'Bold',ink)
+    b.block((114,paint))
+    b.p('The colors describe the whole ordered path. Red means at least one ascent (a lift or other energy source is needed), even if a later descent cancels its net height. Green means a descent with no ascent; blue means level throughout. Grey means that the geometry is open. The arrows are a compact projection, not a replacement for the measured route.')
+    b.note('Composition of transition tables',
+        'If a component has children with state spaces S₁, …, Sₙ, its internal state includes their product and any marbles waiting or in flight. Apply a child table at its inlet; send each emission along its named wire. Repeat until a public exit or the chosen observation boundary. The resulting table is the projection of this wired execution. Feedback and synchronization may require more than one round, or may fail to terminate. The table must not silently assume a favorable arrival schedule.')
+    b.note('One transition, two representations',
+        'T(s, in, m) = (s, out, m). Its state is empty. The same marble reaches the same next socket. This is an untimed contract for admissible passages, not a claim about elapsed time, momentum, simultaneous arrivals or stock fit. Supports stay in the assembly and 3D model, not the wiring. A green contour is a leaf; a brown contour is a composite. The intermediate track IDs and their ordered elevation profile remain available in the source.')

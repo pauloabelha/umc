@@ -4,7 +4,7 @@ from opening import pair, states, beside, chain
 from circuits import BOARDS, ROOM, LABS, ROLES, SORTER, visits, poses, borrow, board_map
 from records import register_table, pairs, releases
 from relay import relay_map, relay_examples
-from component_records import emit
+from component_records import emit, transport_section
 
 
 def first(b, data):
@@ -50,6 +50,7 @@ def first(b, data):
     emit(b,'track')
     emit(b,'ramp')
     emit(b,'lift')
+    transport_section(b)
     b.ix('Bit')
     b.p('Disconnect the return paths and put a cup under each outlet. With the left end down, the first marble goes into the right cup. It leaves the right end down, so a second marble goes into the left cup.')
     b.lesson('direct-bit')
@@ -57,12 +58,16 @@ def first(b, data):
     b.p('An ordinary marble B and a metal-cored marble C each tip the rocker once. With no arrival, the rocker retains its state.')
     assert [(r[0],r[1]) for r in data['bit']]==[(0,1),(1,0)]
     emit(b,'direct-bit')
+    b.p('Two returning tracks sometimes need to meet. The M-03 bowl is a leaf with two inlets and one outlet; it retains no logical state. Either arrival reaches the same common outlet. Two T-08 descending tracks can feed the bowl. This composite is called a Merge.')
+    emit(b,'merge')
+    b.lesson('merge')
     b.ix('Return path','Loop without a bit')
     b.p('Now remove the Bit and keep the return path. Four bends, three straight tracks and a ramp lead back to the wheel. Compare successive arrivals at the wheel intake. In this model the wheel lifts each marble in the same way. No part of the loop changes its response from one lap to the next.')
     b.ix('Loop without a bit')
     b.block(duo([('simple-loop','Loop without a bit',RUN+'simple-loop'),('direct-loop','One-bit loop',RUN+'direct-loop')],189))
     b.lesson('simple-loop')
     emit(b,'simple-loop')
+    b.p('The M-08 funnel is a leaf with a drop inlet, a return inlet and one outlet to the rocker. It stores nothing. The level Y collector is a two-inlet Merge with one outlet. They are the feed and join interfaces of the installed model.')
     b.p('In the one-bit loop the two arms join before the wheel. A marble arriving at the wheel has the same route ahead of it in either case, but the rocker retains its position. Starting A at 0 gives the string <font name="Code">01010101…</font> and starting it at 1 gives <font name="Code">10101010…</font>. The program is fixed by the wiring. Changing the initial state changes the output.')
     b.p('Each row gives A at successive arrivals. Read a column to find the digit that the next visit will write.')
     b.block(table(['Lap','0','1','2','3','4'],[[f'Start at {rows[0][1]}',rows[0][1],*[v[2] for v in rows]]
@@ -161,7 +166,6 @@ def empty(b):
     b.ix('Merge')
     b.p('The two tracks meet at a junction called a <b>Merge</b>. For a single arrival at either inlet, the same marble leaves by the common outlet. The junction stores no record of the inlet used.')
     b.lesson('merge')
-    emit(b,'merge')
     b.block(table(['How we arrived','BA at A','After A','Where to go now'],[
          ['Fresh request','11','10','Finish here'],['Repair after underflow','11','10','Continue to B']],
          [1.65,.8,.85,1.4],rh=30,mono=[1,2],highlight=[1]))
@@ -196,6 +200,7 @@ def waiting(b):
              ['Empty','B','None','Holds B'],['Empty','C','None','Holds C'],
              ['Holds B','C','B and C','Empty'],['Holds C','B','B and C','Empty']],
              [1.2,1,1,1.25],rh=25,mono=[1],highlight=[2]))
+    b.p('The M-18 tray is the stateful leaf: one inlet, one outlet, and occupancy as its state. The receiver is a descending T-08 track; it has no logical memory.')
     emit(b,'barrel')
     b.ix('Mixed pair')
     b.note('Rule  /  One of each',
@@ -226,6 +231,7 @@ def waiting(b):
     b.ix('M-56')
     b.p('In the M-56 candidate model, B falls into a lower track and C travels under the strip to the far receiver.')
     b.lesson('magnetic')
+    b.p('The M-56 strip is the separating leaf: one inlet, two outlets, no retained logical state. The other leaves are the T-17 lower catch and B-01 far receiver, both transport paths with one inlet and one outlet.')
     emit(b,'magnetic')
     b.ix('Simulation')
     b.p('A mechanical simulation tests whether a particular geometry produces the specified exits. It computes the motion under gravity, magnetic attraction and collisions. The test records which openings each marble actually crosses.')
@@ -287,7 +293,7 @@ def shared(b):
     b.p('Initially B waits in B1. C enters at L and releases the pair. X1 sends C directly to B2 and B through D. The helper outlets of S0 and S1 both lead to B2. Whichever marble reaches B2 first must wait for the other.')
     edges,results=relay_examples()
     b.ix('Two-barrel design')
-    b.block(relay_map(edges))
+    relay_map(edges) # Check the source sockets; use the common wiring grammar below.
     b.lesson('direct-shared&layer=umc&returns=relay')
     b.p('The release at B2 requires B to have passed through D. X2 sends C to exit 2 and B home to B1. On a Branch request C visits D directly and leaves through S0 or S1, without disturbing B. The four outcomes can now be compared with those of the one-barrel room.')
     rows=[]
@@ -313,7 +319,8 @@ def guard(b):
     b.p('At A.S a new 0 ends the subtraction. A new 1 sends the borrow to B.S. A new 0 there also ends the subtraction. These two 0 exits can join at Decremented because both require the same continuation.')
     b.p('For example, a sale from 10 changes A to 1 and B to 0. The control marble follows A.S and B.S, then reaches Decremented with 01 stored. It never enters the repair track.')
     b.ix('Zero exit','DECJZ')
-    b.block(board_map())
+    board_map() # Check the source sockets.
+    emit(b,'direct-decjz')
     b.lesson('direct-decjz')
     b.p('The only route to exit 1 of B requires both rockers to have changed from 0 to 1. The word began at 00 and is now 11. Connect exit 1 of B to A.L. The helper in A clears the low bit, leaving 10. Only after that flip can C take exit 2 of A to B.L. The helper in B clears the high bit. Exit 2 of B now leads to Zero.')
     b.block(seq(['00','01','11','10','00'],['Start','C at A','C at B','A’s helper','B’s helper'],82,2))
@@ -327,7 +334,6 @@ def guard(b):
         ['1','10','A.S   B.S','Decremented','01'],['2','01','A.S','Decremented','00'],
         ['3','00','A.S   B.S   A.L   B.L','Zero','00'],['4','00','A.S   B.S   A.L   B.L','Zero','00']],
         [.9,.7,2.3,1.5,.65],rh=27,mono=[1,2,4],highlight=[2]))
-    emit(b,'direct-decjz')
     b.p('The candidate assembly uses two one-barrel rooms. Eight powered wheels in each room and eleven between them give 27 wheels in this layout.')
     times,grid=releases()
     b.ix('Simulation tick','Readiness')

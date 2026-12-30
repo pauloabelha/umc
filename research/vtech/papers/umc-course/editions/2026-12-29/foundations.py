@@ -19,7 +19,6 @@ def universal(b):
         'The ideal board is a finite-state machine. Its complete configuration consists of the position of the control marble and the values of the switches. With P positions and N binary switches, there are at most P × 2<super>N</super> configurations. With deterministic rules and no further input, revisiting a configuration repeats the entire subsequent path. The model omits speeds and shaft angles.')
     b.ix('Unbounded memory')
     b.p('A universal marble computer can run a different program on the same wiring by changing the initial switch settings. Its storage must be extensible. We specify one section of track and repeat it along a line. The wiring and blank state of each new section are fixed in advance, so extending the line supplies no information about the answer.')
-    universal_record(b)
     b.h('Encoding several counters in two')
     b.ix('Prime encoding')
     b.p('First consider a machine with two counters that can each hold any nonnegative integer. A finite program specifies the next instruction after INC and the two possible successors of DECJZ. How could such a program operate on three independent counts x, y and z?')
@@ -114,6 +113,7 @@ def universal(b):
         'In the next-arm convention the symbol y is encoded as 01. Fourteen switches hold copies of its high bit and 28 hold copies of its low bit. The other 1,624 have prescribed starting values. In the example, inlet 45 selects state 2. In the replay the marble first exits to the left in state 1 after 1,252 switch visits. Every one of the 42 copies must now hold 0, and the other 1,624 must be restored. Checking only a single copy of each bit would miss errors affecting the next visit.')
     b.note('Proof outline  /  The fixed line',
         'Each source move takes a positive finite sequence of tag deletions. Each deletion takes a positive finite sequence of interpreter moves, each verified against the switch circuit. At every boundary the restored state permits the next simulation step. Determinism forces these prefixes on any path to a terminal. The separate halt case produces a complete output block from which the reader reconstructs the relative configuration.')
+    universal_record(b)
     b.ix('Two writers','Program inscription')
     b.h('Two programs on the same line')
     b.p('The same line of 1,666 switches per cell runs both writers. Consider two runs with identical data and only the program inscription changed. The diagram covers the negative addresses to show what an observer can determine from the data alone.')

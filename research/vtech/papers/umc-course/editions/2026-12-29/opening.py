@@ -106,11 +106,14 @@ def pair(x,y):
     rule(sep,y+2,sep,y+231)
     img=ImageReader(str(HERE/'art/loop-hero.png'))
     L.c.drawImage(img,x-3,H-y-238,268,222,preserveAspectRatio=True,anchor='c')
-    schematic((sep+x+A)/2,y+126)
+    from component_records import catalogue,diagram
+    image,(iw,ih)=diagram(catalogue()['direct-loop'])
+    gw=A-288;gh=211;sw=min(gw,gh*iw/ih);sh=sw*ih/iw
+    L.c.drawImage(image,sep+12+(gw-sw)/2,H-y-22-(gh+sh)/2,sw,sh,mask='auto')
     link(x,y,268,237,RUN+'direct-loop&layer=physics')
     link(sep+6,y,A-278,237,RUN+'direct-loop&layer=umc')
     t(x,y+249,'Model with a custom wheel and join.',10.2,'Text',gray)
-    t(sep+16,y+249,'Red marks the first lap.',10.2,'Text',gray)
+    t(sep+16,y+249,'Red: powered rise.',10.2,'Text',gray)
 
 
 def beside(name,s,height=164,frac=.48):

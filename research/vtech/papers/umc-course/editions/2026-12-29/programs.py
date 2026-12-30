@@ -27,7 +27,6 @@ def programs(b,data):
     b.p('The listing on the left is written in MarbleC. A <b>compiler</b> translates it into the Marbly instructions on the right. Each instruction specifies an operation and, unless it halts the machine, where execution continues. I0 and I1 label the two instructions in this program.')
     b.block(listing(data['bit'],'Bit'))
     b.lesson('bit')
-    program_record(b,data)
     b.p('In TGL 0, I1, I1 the operation is a toggle, and 0 is the address of x. The first label applies if the old value of x was 0, the second if it was 1. Both labels are I1, so either value leads to HALT after the toggle. Here x starts at 0 and ends at 1. Address 1 is never written. Both final bits are therefore 1.')
     b.ix('TEST','TGL','JMP','HALT')
     b.p('The operand k is a bit address. U and V label instructions. Both TEST and TGL select a destination using the value at entry. Only TGL changes that value.')
@@ -36,6 +35,7 @@ def programs(b,data):
              ('TGL k, U, V','Flip bit k','If old 0 go to U, else V'),
              ('JMP U','Leave the data alone','Go to U'),
              ('HALT','Leave the data alone','Leave the program')],[1,1.25,1.6],rh=25,mono=[0]))
+    program_record(b,data)
     b.ix('Next-arm convention')
     b.p('In the direct counter, a rocker with its left end down stores 0. A visit sends the marble right and leaves the rocker at 1. The processor uses the <b>next-arm convention</b>. Before that visit the next arm is 1. Afterwards it is 0. The chosen arm thus reports the old processor bit and the new rocker position. Chapter 1 assigned digits to the turns to read the old rocker position. A right turn there writes 0. The same turn here takes arm 1.')
     b.ix('Reading without erasing')

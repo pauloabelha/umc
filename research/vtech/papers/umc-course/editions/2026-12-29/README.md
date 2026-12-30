@@ -63,3 +63,26 @@ protocol rows (other than the two explicit boundary summaries of the phase
 controller) are observed from the existing interpreter; program records give
 a named executed input, and the universal-family record gives the general
 transaction contract rather than a finite exhaustive table.
+
+### Wiring grammar
+
+The diagrams contract serial one-inlet/one-outlet identity transport using
+the existing `routesOf` traversal. Every projected edge retains the ordered
+source leaf IDs and signed height differences. A known rise is red (even
+when net height falls); a nonincreasing route with a descent is green; a
+known level route is blue. Unresolved geometry is grey/dashed. A T-08
+declared descent can be shown as such without inventing its missing
+numerical height. Colors describe a model route, not physical
+qualification. Supports have no traversal ports and are excluded only from
+the diagram, never the assembly. Green contours are leaves; brown contours
+are composites. The simple closed loop pins its lift as an observation
+checkpoint. The projection does not prove timing or multi-marble transport
+equivalence or alter any state transition.
+
+The chapter opens informally, then teaches the transport contract,
+Merge, levers and the subsequent compositions. The core transition tables
+have executable derivation examples: local leaf contacts for Merge, Barrel
+and Sorter, actual switch visits for arithmetic/registered boards, and
+full Blind contact orders for both shared-bit room designs. The instruction
+and universal-family views remain explicitly abstract interfaces; physical
+placement and complete stock qualification are still open.
