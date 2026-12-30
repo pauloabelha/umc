@@ -21,12 +21,12 @@ def merge_order(b):
     b.h('Transition function')
     rows=[]
     for result in r['results']:
-        rows.append(['1','1',' → '.join(result['schedule']),'0',str(result['pose']),
-            *[str(result['exits'][port].count(t) or '') for port in ['left','right'] for t in ['B','C']]])
+        rows.append(['B','C',' → '.join(result['schedule']),'0',str(result['pose']),
+            *[', '.join(result['exits'][port]) for port in ['left','right']]])
     b.block(transition_grid([
-        ('Inlets',[('first',['B']),('second',['C']),('order',[''])]),
+        ('Inlets',[('first',['']),('second',['']),('order',[''])]),
         ('State before',[('A',[''])]),('State after',[('A',[''])]),
-        ('Outlets',[('left',['B','C']),('right',['B','C'])])],rows))
+        ('Outlets',[('left',['']),('right',[''])])],rows))
     rows=[]
     for result in r['results']:
         for who,old,exit,new in result['rocker']:
@@ -57,9 +57,9 @@ def timing(b):
     b.note('Composition and interface',
            '<b>Composite specification.</b> X (Sorter), two transport paths T. <b>Inlet:</b> in. <b>Outlets:</b> B out, C out.<br/><b>State:</b> no retained logical data; marbles in flight have arrival-time intervals. Both routes remain geometrically unqualified in this construction.')
     b.h('Transition function')
-    b.block(transition_grid([('Inlets',[('in',['B','C'])]),('State before',[('No memory',[''])]),
-        ('State after',[('No memory',[''])]),('Outlets',[('B out',['B']),('C out',['C'])])],
-        [['1','','—','—','1',''],['','1','—','—','','1']]))
+    b.block(transition_grid([('Inlets',[('in',[''])]),('State before',[('No memory',[''])]),
+        ('State after',[('No memory',[''])]),('Outlets',[('B out',['']),('C out',[''])])],
+        [['B','—','—','B',''],['C','—','—','','C']]))
     b.p('The intervals use the same time origin and include release skew, the sorter and all connected tracks. B is guaranteed to arrive strictly before C exactly when its latest admissible arrival b_max is less than the earliest admissible arrival c_min, if the two intervals describe independently possible times. This inequality is sufficient even when delays are correlated. To align arrivals within a tolerance ε, sufficient conditions are b_max − c_min ≤ ε and c_max − b_min ≤ ε.')
     b.note('Timing is not rendezvous',
            'As an illustrative contract, B arriving in 2–3 time units and C in 5–6 guarantees B first. If B instead may take 2–8, that order is not guaranteed. These are mathematical examples, not measured VTech times. A second barrel releases only after both arrive, irrespective of their relative delay. It enforces a causal order, conditional on eventual delivery and successful discharge, but gives no bound on the time of completion.')

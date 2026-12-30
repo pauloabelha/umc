@@ -1,4 +1,4 @@
-95dbc6abf13cecc0bef29add6c96c64846f4ab03a1fb1d6978ea7d5f8fd63dc9  Universal-Marble-Computer-Fixed-Wiring.pdf
+0516baed1fc8d8675f9cabd0449b0aee700c3a687c037290c84d098a2bc58944  Universal-Marble-Computer-Fixed-Wiring.pdf
 d405940800914206d58fc8fbf1a8ed2c1bf531f47558c573b87c3647a059deac  DECJZ.html
 0f3562d907bbc2c5779d76595b41b59708e190e3ec4e88e119b48fd621ad011f  primitives/fixed-wiring-six.mjs
 c0e9cabd5986b59b1f2e61206ae69115509487d46991c23a591e3fa6f633373e  primitives/test-fixed-wiring-six.mjs
@@ -8,7 +8,7 @@ b48a6ee2b1cbab9b764aad7b2c9287b6b45e0105133b0a1e04c53f09c1b90add  editions/2026-
 05b9e5b3c8bd43fcd91c9b40b44a355f5402b965730bc7681ad169fcbfaa6bec  editions/2026-12-27-m56/build_m56_course.py
 4fe3ed69e6b8c2717e3bb1e806248834ff008a84692cc3fe53e943a8b2178331  editions/2026-12-27-m56/m56-replay-frame.png
 c294bb303805b7c63f1753028134f8fd323f58f068487664a689592914ded8b2  editions/2026-12-27-m56/README.md
-22b106936b4ffa6cd561a14a812010cb36c3eb15352fe17ad3c5d0a8c96fb129  ../../lab/booklet/chapters.json
+39f86244dc65bd8af0620689e3aefdd18eae21eb058c10c0e964c0a023762109  ../../lab/booklet/chapters.json
 11ccfa12fe5b163f24cdcee99759f19e8d86b13b835122a850f27b8605387c24  ../../lab/booklet/relay/semantic.mjs
 6ded662c0224c32366367051a81c3d91765d501c3f6f1757e75bddd3e8526963  ../../lab/booklet/relay/wiring.mjs
 a5ebb8453a99ce23189d197d5ab7ab56620df20399731634bfd9ed63b857edc5  images/bank-dec-annotated.png
@@ -36,7 +36,7 @@ cc581e50b748a8af02fee46731a04c2711e55bc8d50fc490be8ad9edcaf1bdf6  editions/2026-
 a1bfca1d8f9b7c80bf485cdd1deae9d2ee41a62f6ca5e4a530dcda23b27317fd  editions/2026-12-28/views/simple-loop.jpg
 664aaf25bd093a56452ececd8818ac21edfc46eb26d161ed6e0a9a53f398c8e4  ../../lab/booklet/relay/test.mjs
 53e328c5dec2f813c2ff0436f9059dd99a26960738768a13254283543c3e26b1  editions/2026-12-29/EDITORIAL.md
-d9c70f0bc237331de65056999fc0d4c4cd027f7ce3418505c6573b8756c68051  editions/2026-12-29/README.md
+6f3d2361a28e1157bdd23f8993947c7d0e7f185096041389ead1c70a94a07a2f  editions/2026-12-29/README.md
 cc7dfa82e2e0cf257e6a5dc874c95b933d55a1ae9e260053c732c3a2b34a9684  editions/2026-12-29/WritersCheck.lean
 a4e3197ff1a71a84e06b52d70b2dbbcaccbe335ff84fdb9bdf2dfe8aec1a8095  editions/2026-12-29/art/README.md
 9652bd031c0f711317fd209b00df6b8ff41e6e6f69e5df9ddd06dcb243ef460b  editions/2026-12-29/art/export.mjs
@@ -44,11 +44,11 @@ eeb334f0e67b27955ec39dcb2b202cad8c371b9aa4930eae0aa6f5b0a7fe743b  editions/2026-
 5deeb99e68b933a005f5efb30ab2eea5bbdee634d9f40d2dc49a93a34cf686d7  editions/2026-12-29/art/render.py
 2447baa0b4e27293c41ee87b5b1e161f7b6352c1c3516a58490d2cd53e5288df  editions/2026-12-29/backmatter.py
 1e6a9b6b78407bd5924270cec62f8e75a2f1f9a2ac060bb479d616b166d981e6  editions/2026-12-29/build.py
-70afc530aa297e9bf522d99d157465140d2e80dbc009b40a29c9c5fff7113dce  editions/2026-12-29/chapters.py
+5fc8aa8abcb434a677971f02118c642ba856c2d5e8997ca96640e37fa719385a  editions/2026-12-29/chapters.py
 c37137fc155570dba881c1c034a4cfca0d68a48befcc8e9ad7e3ed6757cfbf1a  editions/2026-12-29/circuits.py
 40f0d1eacc4fa4286b98fd4aed610372783bd1f219bdb8642685ee40cf1e4198  editions/2026-12-29/flow.py
 9f9d0889486471daaf74be5c3699318969c8fac2f39ec7b05e5642d3fe309b47  editions/2026-12-29/foundations.py
-f4fd65c0e130948cd2389cf5ece2cadb879a9b6659a58cd1e5e22d2bc3fa5aee  editions/2026-12-29/layout.py
+de0a232798843fc932bb83f14efacdf2681adb2764b5ff11df7f95f7ed871868  editions/2026-12-29/layout.py
 101da5bd4c408f265187309283b0e65fbe8f1d32b37e58dd90ede63dbe76490e  editions/2026-12-29/opening.mjs
 960669941d3c8bbe8d2e353597ac881270732cceccfb3ad4a9c7a8da264884ad  editions/2026-12-29/opening.py
 53fab11ae83d74122e1cba5539c2e5a55f968757c2dcf96a3231518d1dfff536  editions/2026-12-29/programs.mjs
@@ -59,7 +59,7 @@ d69033eaa90d9a639a96698b733286a7fdb0ad637a675d34834dc345b9c90006  editions/2026-
 a97a9671ba9554b2394b28c55c5a1c17addb2dbe39a0aa5e09f4480aea80cdf4  editions/2026-12-29/verify.py
 44c5ea84a94ffc3bb079886a915ffa1fa48858387475b09e7e02061a2c639b6d  editions/2026-12-29/writers.py
 97863bbba6ce85c1d10813681aaeb134d05b8ada1e4d3f09fa1e088929aed979  editions/2026-12-29/component_records.mjs
-ea8623de09ecb03491d4e22272866edec83b97793a4e4dab03f8678ef37db40f  editions/2026-12-29/component_records.py
+b7a80ebde801527274e46f23bfdbd2be932e4c22b0baa6a4905d02543cb3c3a1  editions/2026-12-29/component_records.py
 05dc545fc3d08291d2a511bdeda05df577fb10f225cf82248b57e96507d688b4  editions/2026-12-29/transport_projection.mjs
-5bdb7dae9759d1b5ec25eb108f7676f3912a9f0cf4a92a6ee2ca8cbdb2dca626  editions/2026-12-29/concurrency.py
+13c7bc5f41ca204041a86cfa20edacf051d0a90220433df4d1db0e8e199043ac  editions/2026-12-29/concurrency.py
 30f902fbcf86f61369a17062db4e27ab4dd5f05ccca5eb1046377fb8e4edf24d  ../../lab/booklet/audit-merge-order-dec30.mjs

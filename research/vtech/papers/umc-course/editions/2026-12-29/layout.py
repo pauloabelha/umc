@@ -236,7 +236,7 @@ def readout(items,dy=52):
 
 
 def transition_grid(groups, rows, *, rh=22):
-    """Four group bands. Each port may have a B and C count subcolumn."""
+    """Four group bands; one compact column per named port/state."""
     assert [title for title,_ in groups]==['Inlets','State before','State after','Outlets']
     blocks=[(g,title,subs) for g,(_,vs) in enumerate(groups) for title,subs in vs]
     labels=[sub for _,_,subs in blocks for sub in subs]
@@ -261,27 +261,29 @@ def transition_grid(groups, rows, *, rh=22):
     widths=[w*factor for w in widths]
     ends=[0]
     for w in widths:ends.append(ends[-1]+w)
-    height=59+rh*len(rows)
+    third=any(labels)
+    header=59 if third else 44
+    height=header+rh*len(rows)
     def paint(x,y):
         i=0
         for g,(title,items) in enumerate(groups):
             n=sum(len(subs) for _,subs in items);u,v=x+ends[i],x+ends[i+n]
             rect(u,y,v-u,22,pine if g in (0,3) else ink)
             text((u+v)/2,y+15,title,10.5,'Bold',white,'mid',v-u-4)
-            rect(u,y+22,v-u,37,mist if g in (0,3) else sand)
+            rect(u,y+22,v-u,header-22,mist if g in (0,3) else sand)
             if i:rule(u,y+22,u,y+height,line,1)
             i+=n
         i=0
         for _,title,subs in blocks:
             n=len(subs);u,v=x+ends[i],x+ends[i+n]
-            text((u+v)/2,y+35,title,10,'Bold',pine,'mid',v-u-4)
+            text((u+v)/2,y+(35 if third else 37),title,10,'Bold',pine,'mid',v-u-4)
             for j,sub in enumerate(subs):
                 a,b=x+ends[i+j],x+ends[i+j+1]
                 if sub:text((a+b)/2,y+51,sub,9.6,'Code',gray,'mid',b-a-3)
-            if i:rule(u,y+40,u,y+height,line,.55)
+            if i:rule(u,y+(40 if third else 22),u,y+height,line,.55)
             i+=n
         for j,row in enumerate(rows):
-            top=y+59+j*rh
+            top=y+header+j*rh
             for i,val in enumerate(row):
                 u,v=x+ends[i],x+ends[i+1]
                 text((u+v)/2,top+rh/2+3.6,val,10.5,'Code' if str(val).isdigit() else 'Text',ink,'mid',v-u-4)
