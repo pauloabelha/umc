@@ -1,0 +1,98 @@
+// Read-only component plates. All complete rows are observed in the same
+// recursive interpreter used by the web booklet. Never route a marble here.
+import assert from 'node:assert/strict';
+import {describe} from '../../../../lab/booklet/library/index.mjs';
+import {transitionRows} from '../../../../lab/booklet/library/table.mjs';
+import {lessons,newRun} from '../../../../lab/booklet/model.mjs';
+import {simpleExperiment} from '../../../../lab/booklet/loop/simple.mjs';
+import {makeRelay} from '../../../../lab/booklet/relay/model.mjs';
+import {roomSession} from '../../../../lab/booklet/relay/semantic.mjs';
+import {roomEdges,roomParts} from '../../engine/room-topology.mjs';
+import {describeParts} from '../../../../lab/booklet/m08/assembly.mjs';
+import {buildDisplay} from '../../../../lab/booklet/part-view.mjs';
+import {Vector3} from 'three';
+import {RoomAssembly3D} from '../../../../lab/crystal-room-3d.mjs';
+
+const registry = {};
+function describeRecord(node, id, extra={}) {
+  const rows=transitionRows(node).map(([before,arrived,emitted,after])=>[before,arrived,after,emitted]);
+  const parts=node.children.map(c=>({id:c.id,kind:c.kind,inputs:c.inputs,outputs:c.outputs}));
+  const record={id:node.id,kind:node.kind,inputs:node.inputs,outputs:node.outputs,
+    state:node.state,transition:node.transition,geometry:node.geometry,limits:node.limits,
+    source:node.source,parts,wires:node.wires.map(({from,to})=>[from,to]),rows,...extra};
+  assert(record.rows.length, id+' has no observations');
+  registry[id]=record;
+  return record;
+}
+const simple=describe(null,'simple-loop',simpleExperiment());
+const descendants=n=>[n,...n.children.flatMap(descendants)];
+for (const [id,key] of [['track','top-track'],['lift','elevator'],['ramp','ramp']]) {
+  const node=descendants(simple).find(n=>n.id===key);
+  describeRecord(node,id);
+}
+describeRecord(simple,'simple-loop');
+for(const id of ['direct-bit','direct-loop','direct-counter','direct-inc','direct-dec','direct-shared','direct-decjz','direct-bidirectional','direct-fixed-counter']){
+  const lesson=lessons.find(l=>l.id===id);
+  describeRecord(describe(newRun(lesson,lesson.example),id),id);
+}
+for(const id of ['merge','barrel','magnetic'])describeRecord(describe(null,id),id);
+describeRecord(makeRelay(0),'relay');
+
+// The phase controller is an exact open cut of the single-barrel room:
+// the helper leaves for the data rocker and must return through a sorter.
+// The full-room trace is the evidence; this does not certify a new 3D assembly.
+const keep=new Set(['B','X','C','H']);
+const boundary=new Map([['L.out','phase.request'],['H.data','H.data'],['D.in','phase.flip'],
+ ['C.exit','C.exit'],['Lexit.in','phase.done'],['S0.helper','phase.return'],['S1.helper','phase.return']]);
+const wires=roomEdges.filter(({from,to})=>keep.has(from.split('.')[0])&&keep.has(to.split('.')[0])||
+   (keep.has(from.split('.')[0])&&boundary.has(to))||(boundary.has(from)&&keep.has(to.split('.')[0])))
+ .map(({from,to})=>[boundary.get(from)??from,boundary.get(to)??to]);
+const unique=[...new Map(wires.map(w=>[w.join('|'),w])).values()];
+assert.equal(unique.length,9);
+const trace=[];
+for(const priority of ['B','C'])for(const pose of [0,1]){
+  const r=roomSession(pose,{priority,single:true});
+  let snapshot=r.snapshot(), states=[], flips=0, second=false;
+  for(let i=0;i<32;i++){
+    snapshot=r.step(i===0?'L':undefined);
+    states.push([snapshot.contact,snapshot.marbles.B,snapshot.marbles.C,snapshot.bits.C,snapshot.bits.H,snapshot.pose]);
+    if(snapshot.contact==='D')flips++;
+    if(snapshot.paths.some(p=>p.from==='C.exit')){assert.equal(flips,1);second=true;}
+    if(snapshot.ready)break;
+  }
+  assert(snapshot.ready&&second&&flips===1&&snapshot.bits.C===1&&snapshot.bits.H===1&&snapshot.pose===1-pose);
+  if(priority==='C'&&pose===0)trace.push(...states);
+}
+registry.phase={id:'phase',kind:'Two-meeting phase controller',inputs:['request','return'],outputs:['flip','done'],
+ state:'Tray occupancy, two phase rocker poses, marbles in flight. Ready: B in barrel, C and H rockers at 1.',
+ transition:'Accept marble C at request. Emit B to flip. Wait for the same B at return. Emit C at done; return B home. No data bit is owned here.',
+ geometry:'Source room geometry shown as an extracted, unplaced logical model; real connecting tracks are not certified.',
+ limits:'The return must be from exactly one data-rocker visit. A missing return prevents completion.',
+ parts:roomParts.filter(p=>keep.has(p.id)).map(p=>({id:p.id,kind:p.role,inputs:p.inputs,outputs:p.outputs})),
+ wires:unique,rows:[['Ready','request · C','Waiting for B','flip · B'],['Waiting for B','return · B','Ready','done · C']],
+ trace,source:'research/vtech/papers/umc-course/engine/room-topology.mjs'};
+const scene=new RoomAssembly3D({addEventListener(){}},{},{compactSchematic:true});
+registry.phase.polys=scene.staticPieces.filter(({p})=>keep.has(p.id)).flatMap(({p,variants})=>
+ variants[p.role==='phase lever'?1:0].polys.map(f=>({owner:p.id,color:f.color,vertices:f.v.map(v=>v.toArray())})));
+registry.phase.anchors=Object.fromEntries(scene.staticPieces.filter(({p})=>keep.has(p.id)).map(({p})=>[p.id,p.anchor]));
+// Isolated 3D plates are the visible meshes from the actual loop fixture.
+const fixture=simpleExperiment();
+const exp={...describeParts(fixture.circuit),entry:fixture.marble.position};
+const display=buildDisplay(exp,true);
+display.world.updateMatrixWorld(true);
+for(const [key,owner] of [['track','top-track'],['ramp','ramp'],['lift','elevator']]){
+ const faces=[];
+ for(const group of display.bodies.values())if(group.userData.owner===owner){
+  group.traverseVisible(mesh=>{
+   if(!mesh.isMesh)return;
+   const g=mesh.geometry, a=g.attributes.position, indices=g.index?.array;
+   for(let i=0;i<(indices?.length??a.count);i+=3){
+    const vertices=[0,1,2].map(j=>new Vector3().fromBufferAttribute(a,indices?indices[i+j]:i+j).applyMatrix4(mesh.matrixWorld).toArray());
+    faces.push({owner,color:'#'+mesh.material.color.getHexString(),vertices});
+   }
+  });
+ }
+ assert(faces.length,key);
+ registry[key].polys=faces;
+}
+console.log(JSON.stringify(registry));

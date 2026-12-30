@@ -41,3 +41,25 @@ The example concerns the ideal interpreter. The two inscription lengths alone do
 - [opening.mjs](opening.mjs) and [programs.mjs](programs.mjs) execute the examples used by the book. [traces.py](traces.py) lays out the program traces and [records.py](records.py) builds the wiring tables.
 - [The schedule test](../../../../lab/booklet/relay/test.mjs) checks the costs on pages 21–23. It records how many contacts the helper still owes at the control exit, then follows the circuit back to readiness. Run `node research/vtech/lab/booklet/relay/test.mjs` from the repository root.
 - [relay.py](relay.py) draws the [two-barrel circuit](../../../../lab/booklet/relay/wiring.mjs). [circuits.py](circuits.py) checks the DECJZ wiring and uses the [wheel experiment](../../../../lab/booklet/discharge/README.md) for the simulated paths on page 26.
+
+## Recursive component language (30 December)
+
+Each component record follows one structure: purpose, 3D candidate or explicit
+placement gap, named wiring, children and ports, retained state, transition
+table and readiness/qualification. `component_records.mjs` observes the same
+recursive component interpreter used by the virtual booklet; the Python
+renderer does not implement transitions. The phase controller is an open
+cut of the existing one-barrel room and its trace is replayed for both
+initial data poses and both contact priorities. Its 3D parts are unplaced,
+not a stock installation. The two-barrel alternative, shared counter and
+complete processor still lack independently qualified connected stock
+geometry. Program and direct universal-family records describe the existing
+instruction and cell interfaces, not a physical layout. No mechanical or
+universality theorem is changed.
+
+Build additionally needs Graphviz (`dot`) and Pillow. Rebuild the PDF and
+lesson destinations together with the command above. All displayed finite
+protocol rows (other than the two explicit boundary summaries of the phase
+controller) are observed from the existing interpreter; program records give
+a named executed input, and the universal-family record gives the general
+transaction contract rather than a finite exhaustive table.

@@ -2,6 +2,7 @@
 import gzip
 from flow import *
 from writers import writer_tapes, writer_inputs
+from component_records import universal_record
 
 U=GIT+'research/shared-toggle/universality/'
 MINSKY='https://cba.mit.edu/events/03.11.ASE/docs/Minsky.pdf'
@@ -18,6 +19,7 @@ def universal(b):
         'The ideal board is a finite-state machine. Its complete configuration consists of the position of the control marble and the values of the switches. With P positions and N binary switches, there are at most P × 2<super>N</super> configurations. With deterministic rules and no further input, revisiting a configuration repeats the entire subsequent path. The model omits speeds and shaft angles.')
     b.ix('Unbounded memory')
     b.p('A universal marble computer can run a different program on the same wiring by changing the initial switch settings. Its storage must be extensible. We specify one section of track and repeat it along a line. The wiring and blank state of each new section are fixed in advance, so extending the line supplies no information about the answer.')
+    universal_record(b)
     b.h('Encoding several counters in two')
     b.ix('Prime encoding')
     b.p('First consider a machine with two counters that can each hold any nonnegative integer. A finite program specifies the next instruction after INC and the two possible successors of DECJZ. How could such a program operate on three independent counts x, y and z?')

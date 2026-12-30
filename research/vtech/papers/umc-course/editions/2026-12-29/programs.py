@@ -1,6 +1,7 @@
 """Chapter 10. The same examples also supply the appendix."""
 from flow import *
 from traces import gate_table, decisions, listing, ISA
+from component_records import program_record
 
 
 def models(x,y):
@@ -26,6 +27,7 @@ def programs(b,data):
     b.p('The listing on the left is written in MarbleC. A <b>compiler</b> translates it into the Marbly instructions on the right. Each instruction specifies an operation and, unless it halts the machine, where execution continues. I0 and I1 label the two instructions in this program.')
     b.block(listing(data['bit'],'Bit'))
     b.lesson('bit')
+    program_record(b,data)
     b.p('In TGL 0, I1, I1 the operation is a toggle, and 0 is the address of x. The first label applies if the old value of x was 0, the second if it was 1. Both labels are I1, so either value leads to HALT after the toggle. Here x starts at 0 and ends at 1. Address 1 is never written. Both final bits are therefore 1.')
     b.ix('TEST','TGL','JMP','HALT')
     b.p('The operand k is a bit address. U and V label instructions. Both TEST and TGL select a destination using the value at entry. Only TGL changes that value.')
