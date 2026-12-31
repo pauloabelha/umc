@@ -249,7 +249,8 @@ class Book:
         link(M,734,168,31,ROOT)
         c.showPage()
         order=sorted(terms,key=str.casefold)
-        per=32
+        per=math.ceil(len(order)/(2*math.ceil(len(order)/68)))
+        leading=min(19.65,628/max(1,per-1))
         for a in range(0,len(order),2*per):
             n=index+a//(2*per)
             furniture(n,'Index')
@@ -259,7 +260,7 @@ class Book:
             rows=(len(items)+1)//2
             for i,term in enumerate(items):
                 x=M+(i//rows)*(A+24)/2
-                y=132+(i%rows)*19.65
+                y=132+(i%rows)*leading
                 rule(x,y+5,x+(A-24)/2,y+5,line,.5)
                 u=x+(A-24)/2-2
                 for p in reversed(sorted(terms[term])):

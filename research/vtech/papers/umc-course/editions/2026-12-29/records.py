@@ -4,6 +4,7 @@ import gzip
 import json
 import subprocess
 from flow import *
+from rf import rf_sockets
 
 PRIMITIVES = GIT + 'research/vtech/papers/umc-course/primitives/'
 ROOM = GIT + 'research/vtech/papers/umc-course/engine/room-topology.mjs'
@@ -293,3 +294,4 @@ def wires(b):
         [1.35, 1.25, .65, 1.4, .65], rh=27, mono=[2, 4], highlight=[1]))
     b.p('The four-switch circuit permits the second withdrawal. The six-switch circuit restores zero before accepting it.')
     b.sources([('Four switches', PRIMITIVES + 'bidirectional-two-bit.mjs'), ('Lean proof', PROOF)])
+    rf_sockets(b)

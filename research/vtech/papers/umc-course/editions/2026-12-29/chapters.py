@@ -6,6 +6,7 @@ from records import register_table, pairs, releases
 from relay import relay_map, relay_examples
 from component_records import emit, transport_section
 from concurrency import merge_order,timing
+from rf import last_ticket, exchange, rf, rf_guard
 
 
 def first(b, data):
@@ -182,6 +183,7 @@ def empty(b):
     b.ix('Merge')
     b.note('Proof  /  What the merge loses',
         'Assume one marble of a fixed kind. Each part determines its next state and outlet from its present state and the inlet used. It cannot observe the time or the path before that inlet. If two runs have the same stored states and the marble enters the same inlet, the next state and outlet agree. Fixed wiring then gives the same next inlet. Repeating this argument forces the entire continuation to agree. This rules out both proposed returns. A circuit that retains another distinction can escape the argument.')
+    last_ticket(b)
     b.p('An ordinary subtraction must flip A and choose a path according to its new value. The repair must flip A and continue to B by a fixed path. In the proposed arrangement the rocker has no way to identify which of these two operations was requested.')
     b.p('A Merge preserves the material of the marble. Suppose a metal-cored marble carries each request. For subtraction it tips A itself. For repair it waits while an ordinary plastic marble tips A. A device that separates the two materials after A could route them differently. The metal-cored marble must then wait until the plastic one has completed the flip.')
     b.exercise(1,'Starting with two tickets, give the exit and final word for each of three successive requests. Which requests leave the same word?',
@@ -252,7 +254,7 @@ def waiting(b):
 
 
 def shared(b):
-    b.chapter('shared','One bit, two entrances')
+    b.chapter('shared','The Shared Bit and the RF-bit')
     b.p('A single barrel and two alternating rockers can route the same pair of marbles differently on successive releases. The sorter X already separates the marbles by material. Its control outlet carries C twice, first on the way back to the barrel and then on the way to exit 2.')
     b.p('The required destinations alternate. Place a rocker on the control outlet of X and start it at 1. The first visit tips it to 0 and returns C to the barrel. The next visit restores 1 and sends C to exit 2. A third visit would again return C to the barrel, as the next request requires.')
     b.ix('Phase rockers')
@@ -302,6 +304,8 @@ def shared(b):
     b.block(table(['Inlet','Old D','Who flips D','New D','Exit of C'],rows,[1.2,.75,1.25,.8,1.45],rh=23,highlight=[2,3],mono=[1,2,3,4]))
     emit(b,'relay')
     b.p('The two circuits agree on every row. Replacing two phase rockers with a barrel and sorter leaves seven active parts. Blind now takes eight contacts from readiness to readiness. There are two releases, two visits to each of X1 and X2, one to D and one to S0 or S1. The contact count gives no bound on travel time. The two-barrel design still requires physical tests.')
+    exchange(b)
+    rf(b)
     b.exercise(1,'Start with D at 1 and apply S followed by L. Repeat from the same initial position in the reverse order. Which observation distinguishes the two runs?',
         'S then L gives exits 0 and 2. L then S gives 2 and 1. The Branch exit distinguishes them. The final position is 1 in both cases because each run flips D twice.')
     b.exercise(2,'In the one-barrel Shared Bit the return from S0 is broken. For which initial D does Blind fail? Why can C no longer reach exit 2?',
@@ -312,8 +316,9 @@ def shared(b):
 
 def guard(b):
     b.chapter('decjz','Decrement or jump if zero')
+    rf_guard(b)
     b.ix('DECJZ')
-    b.p('Two Shared Bits connected by fixed tracks can perform DECJZ. Starting with 11, a sale clears A and ends at 10. Starting with 00, the ordinary subtraction first produces 11. The machine must then clear A and continue to B to restore 00. The distinction between the two visits to A is the inlet used.')
+    b.p('Return to the conflict at A. Starting with 11, a sale clears A and ends at 10. Starting with 00, the ordinary subtraction first produces 11. The machine must then clear A and continue to B to restore 00. The distinction between the two visits to A is the inlet used.')
     b.p('A fresh request enters the Branch inlet A.S. The return from underflow enters the Blind inlet A.L. These inlets change the same digit but have distinct exits. Either Shared Bit design implements this rule. The mechanical simulation uses the one-barrel design.')
     b.p('At A.S a new 0 ends the subtraction. A new 1 sends the borrow to B.S. A new 0 there also ends the subtraction. These two 0 exits can join at Decremented because both require the same continuation.')
     b.p('For example, a sale from 10 changes A to 1 and B to 0. The control marble follows A.S and B.S, then reaches Decremented with 01 stored. It never enters the repair track.')
@@ -326,6 +331,13 @@ def guard(b):
     b.p('In the word BA, B denotes the high Shared Bit. Inside each Shared Bit, B denotes its own ordinary helper marble. Only C travels between the two components.')
     b.note('Proof and cost  /  Four possible words',
        'From 01 and 11, A.S alone clears A and reports Decremented, leaving 00 and 10 respectively. From 10, A.S sets A and B.S clears B, leaving 01 at Decremented. From 00, two Branch visits and two Blind visits restore 00 and report Zero. These four cases exhaust the inputs and require one, two or four Shared Bit visits.')
+    b.h('Two routes through an empty machine')
+    b.p('Both designs take the same request, store the same final count and choose the same exit. Listen to the sequence of operations while C is inside. On the second row a sale is attempted and undone. On the first row the first FLIP track is never reached.')
+    b.block(table(['Design','Visits at zero','Word BA during the call','Shared Bits'],[
+        ['Read first','A.READ   B.READ','00   00   00','4'],
+        ['Subtract first','A.S   B.S   A.L   B.L','00   01   11   10   00','2']],
+        [1.35,2,2.1,1.15],rh=26,fs=10.3,mono=[1,2,3]))
+    b.p('The physical trials below concern the second row. The RF-bit circuit has been run as a composition of ideal components. Its connecting tracks still require a layout.')
     b.h('Readiness for the next request')
     b.p('Start with two tickets and make four requests without resetting any part. The third and fourth requests should follow the same route. The fourth tests whether the first repair left the machine able to repeat it.')
     b.block(table(['Request','Start','Control visits','Exit','End'],[

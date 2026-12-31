@@ -3,6 +3,7 @@ import gzip
 from flow import *
 from writers import writer_tapes, writer_inputs
 from component_records import universal_record
+from rf import replace_switch
 
 U=GIT+'research/shared-toggle/universality/'
 MINSKY='https://cba.mit.edu/events/03.11.ASE/docs/Minsky.pdf'
@@ -17,6 +18,7 @@ def universal(b):
     b.ix('Finite-state machine')
     b.note('Bound  /  A fixed board',
         'The ideal board is a finite-state machine. Its complete configuration consists of the position of the control marble and the values of the switches. With P positions and N binary switches, there are at most P × 2<super>N</super> configurations. With deterministic rules and no further input, revisiting a configuration repeats the entire subsequent path. The model omits speeds and shaft angles.')
+    b.p('The '+b.ref('exchange','cup experiment')+' can distinguish a READ before a FLIP from a READ after it. A single RF-bit already does that. Give it a fixed collection of companions and it still obeys the finite bound. The experiment identifies a property required for our shared memory. A proof of universality must also explain how to reach more storage and how a program selects the next operation.')
     b.ix('Unbounded memory')
     b.p('A universal marble computer can run a different program on the same wiring by changing the initial switch settings. Its storage must be extensible. We specify one section of track and repeat it along a line. The wiring and blank state of each new section are fixed in advance, so extending the line supplies no information about the answer.')
     b.h('Encoding several counters in two')
@@ -69,6 +71,7 @@ def universal(b):
     b.ix('Cost of a simulated step')
     b.note('Cost  /  Direct circuit',
         'Number the n states from zero and let s be the current state. Two ten-site markers per state and the symbol site give 20n + 1 switch sites per square, excluding passive wires. For caller i, setting the marker costs 18 visits, reading the symbol one, passing i clear markers 10i and clearing the set marker six. That gives 25 + 10i visits. The first caller is 2s. A changed bit costs 25 + 20s. Keeping the bit, including on halt, also uses caller 2s + 1 and costs 60 + 40s in total. These are construction costs, with no claim of minimality.')
+    replace_switch(b)
     b.ix('Two writers')
     b.h('Two writers on a blank tape')
     b.p('A line of 41 switches per square can run a program that writes a 1 on an otherwise blank tape, moves right, writes a second bit and returns to its starting square. Consider the two programs obtained by choosing 0 or 1 for that second bit.')
@@ -151,7 +154,12 @@ def universal(b):
 
 def checks(b,data):
     b.chapter('checks','From proof to plastic')
-    b.p('Two simulated runs of the DECJZ circuit in '+b.ref('decjz','Chapter 8')+' reached the specified exit with the correct stored word. In both runs the control marble crossed an outlet reserved for the helper. A comparison restricted to the exit and word would have accepted both paths.')
+    b.h('What the RF-bit tests cover')
+    b.p('The '+b.ref('component-rf','RF-bit')+' has four ready pairs of data poses and two possible requests. The '+b.ref('component-guard','DECJZ with RF-bits')+' has sixteen ready combinations for its four data rockers. The transition tables collect the eight and sixteen cases respectively by the digits they represent. The interpreter follows the nested components down to the individual contacts.')
+    b.p('For the RF-bit we also run all 64 sequences of six requests from each pair of poses. For DECJZ we repeat the request six times from each of the sixteen settings. At every return we check the outlet, the path between children, the poses, the phase rockers and the identities of the returning marbles. Cutting each observed connection in turn interrupts a run that uses it. These checks concern the ideal wiring. They cannot tell us whether a wheel will lift a real marble.')
+    b.p('The reverse substitution starts from each of sixteen permitted representations of T, P and Q. From each, we run S, L, L, S and then, from a fresh start, L, S, S, L. The replacement argument in Chapter 11 is a proof on paper. The existing formal tape proofs use the original switch interface.')
+    b.h('Checking a simulated path')
+    b.p('Two simulated runs of the direct DECJZ circuit in '+b.ref('decjz','Chapter 8')+' reached the specified exit with the correct stored word. In both runs the control marble crossed an outlet reserved for the helper. A comparison restricted to the exit and word would have accepted both paths.')
     b.ix('Five views','Checkpoint')
     b.p('The marble circuit for the instruction flip(x) changes x from 0 to 1 or from 1 to 0. To check how it does so, we compare five descriptions of the operation at defined points called <b>checkpoints</b>. The observer records the actual state without intervening in the run.')
     b.block(readout([

@@ -17,7 +17,7 @@ def programs(b,data):
     b.p('The first eight visits to the one-bit loop write 01010101 when the rocker starts at 0. A program may need to read one stored bit eight times. If it holds 0, the required sequence is 00000000.')
     b.p('Two visits restore the rocker. But the marble returns to the same inlet for either starting value. A program needs the read to restore the bit and leave the marble at a distinct exit for each result.')
     b.block(seq(['0','1','0'],['Stored bit','Read and flip','Restore'],76))
-    b.p('Consider the pair of switches used in the shared counter. On path P the pair flips and reports its new value. Suppose we connect exit 1 of P back to P and exit 0 of P to Q. Either return flips the pair a second time. The value is restored in both cases.')
+    b.p('The RF-bit can do this by preserving the relation between two poses. In the shared counter the two poses are copies. Both must be restored. Consider one such pair. On path P the pair flips and reports its new value. Suppose we connect exit 1 of P back to P and exit 0 of P to Q. Either return flips the pair a second time. The value is restored in both cases.')
     b.p('Start at 0. The first pass through P reports 1 and the second reports 0. At this point the read should end. Yet exit 0 of P already leads to Q, because a read starting at 1 uses that same exit on its first pass. One outlet would need two destinations.')
     b.p('A second pair can record the stage of the read. The processor below uses such a pair to read an instruction before executing it.')
     b.h('From a program to its instructions')
@@ -29,6 +29,7 @@ def programs(b,data):
     b.lesson('bit')
     b.p('In TGL 0, I1, I1 the operation is a toggle, and 0 is the address of x. The first label applies if the old value of x was 0, the second if it was 1. Both labels are I1, so either value leads to HALT after the toggle. Here x starts at 0 and ends at 1. Address 1 is never written. Both final bits are therefore 1.')
     b.ix('TEST','TGL','JMP','HALT')
+    b.p('For a single TEST we can connect the two READ exits of an '+b.ref('rf','RF-bit')+' to the two successors. A FLIP with its single Done exit can implement a toggle whose successors coincide, as they do here. If they differ, the marble must also carry the old value into the choice of successor. A second instruction using the same stored digit may require another pair of destinations. The wiring must preserve that distinction too.')
     b.p('The operand k is a bit address. U and V label instructions. Both TEST and TGL select a destination using the value at entry. Only TGL changes that value.')
     b.block(table(['Marbly','Effect','Where next?'],[
              ('TEST k, U, V','Read bit k','If 0 go to U, if 1 go to V'),

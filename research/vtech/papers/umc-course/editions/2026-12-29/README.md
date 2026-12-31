@@ -1,8 +1,8 @@
 # The Fixed Wiring Edition · 29 December 2026
 
-[Open the PDF](https://umc-rust.vercel.app/book/Universal-Marble-Computer-Fixed-Wiring.pdf) · [Virtual booklet](https://umc-rust.vercel.app/) · [Editorial record](EDITORIAL.md) · [Previous PDF](https://github.com/pauloabelha/umc/blob/4abacd66342141f2e424cad7db5fbe5e43b92794/research/vtech/papers/umc-course/Universal-Marble-Computer-Fixed-Wiring.pdf)
+[Open the PDF in this revision](../../Universal-Marble-Computer-Fixed-Wiring.pdf) · [Virtual booklet](https://umc-rust.vercel.app/) · [Editorial record](EDITORIAL.md) · [Previous PDF](https://github.com/pauloabelha/umc/blob/4abacd66342141f2e424cad7db5fbe5e43b92794/research/vtech/papers/umc-course/Universal-Marble-Computer-Fixed-Wiring.pdf)
 
-The illustrated cover links to Chapter 1, the contents and the simulator. The first chapter derives the output `01010101…` from the successive turns of one marble and shows why its rocker retains only the parity of the lap count. By Chapter 11 the reader can tell which of two programs ran by inspecting the tape. Both programs start on the same track with the same data and halt in the same state over the same bit. Pages 45–51 show how to find the difference.
+The illustrated cover links to Chapter 1, the contents and the simulator. The first chapter derives the output `01010101…` from the successive turns of one marble and shows why its rocker retains only the parity of the lap count. By Chapter 11 the reader can tell which of two programs ran by inspecting the tape. Both programs start on the same track with the same data and halt in the same state over the same bit. The two writers in Chapter 11 show how to find the difference.
 
 ## Rebuild the PDF and lesson map
 
@@ -39,8 +39,8 @@ The example concerns the ideal interpreter. The two inscription lengths alone do
 ## Check the circuits
 
 - [opening.mjs](opening.mjs) and [programs.mjs](programs.mjs) execute the examples used by the book. [traces.py](traces.py) lays out the program traces and [records.py](records.py) builds the wiring tables.
-- [The schedule test](../../../../lab/booklet/relay/test.mjs) checks the costs on pages 21–23. It records how many contacts the helper still owes at the control exit, then follows the circuit back to readiness. Run `node research/vtech/lab/booklet/relay/test.mjs` from the repository root.
-- [relay.py](relay.py) draws the [two-barrel circuit](../../../../lab/booklet/relay/wiring.mjs). [circuits.py](circuits.py) checks the DECJZ wiring and uses the [wheel experiment](../../../../lab/booklet/discharge/README.md) for the simulated paths on page 26.
+- [The schedule test](../../../../lab/booklet/relay/test.mjs) checks the costs in Chapter 7. It records how many contacts the helper still owes at the control exit, then follows the circuit back to readiness. Run `node research/vtech/lab/booklet/relay/test.mjs` from the repository root.
+- [relay.py](relay.py) draws the [two-barrel circuit](../../../../lab/booklet/relay/wiring.mjs). [circuits.py](circuits.py) checks the DECJZ wiring and uses the [wheel experiment](../../../../lab/booklet/discharge/README.md) for the simulated paths in Chapter 8.
 
 ## Recursive component language (30 December)
 
@@ -131,3 +131,23 @@ behavior. The Merge→Bit counterexample now distinguishes identities M1/M2
 and replays both orders for all four material assignments (eight runs),
 rather than conflating identity and material. Type symbols B/C remain in
 the barrel, sorter, helper and restricted control protocols.
+
+## RF-bits and the exchange argument
+
+The 31 December revision uses [rf.py](rf.py) and [rf_art.py](rf_art.py). The cups, named sockets, traces and transition tables use the results of running the assembled components. Each RF-bit has READ and FLIP inlets and R0, R1 and Done outlets. The older DECJZ board still uses two Shared Bits. The new DECJZ uses two RF-bits and a Merge.
+
+Run these from the repository root.
+
+```sh
+library=research/vtech/lab/booklet/library
+node "$library/test-rf-bit.mjs"
+node "$library/check-rf-minimum.mjs"
+node "$library/test-shared-from-rf.mjs"
+```
+
+- [RF-bit and DECJZ](../../../../lab/booklet/library/rf-bit.mjs) use the one-barrel Shared Bit and stock Merge. [The checks](../../../../lab/booklet/library/test-rf-bit.mjs) exercise all eight RF and sixteen DECJZ transitions, all six-request words at every RF start, repeated subtraction from every representation, exchanges, and individual cuts. A READ preserves the parity of the poses. It may change both poses.
+- [The finite search](../../../../lab/booklet/library/check-rf-minimum.mjs) works with ideal Shared Bits and passive joins. It allows arbitrary reachable encodings and feedback. Its counts include the labelled logical-zero start. It also checks the separate two-outlet variant in which both calls report the old bit.
+- [The converse](../../../../lab/booklet/library/shared-from-rf.mjs) uses three RF-bits and two Merges. It adapts the edge duplicator of Ani, Demaine, Hendrickson and Lynch, [§2.2 and Figure 7](https://erikdemaine.org/papers/GadgetsIO_WALCOM2022/paper.pdf#page=10). [The test](../../../../lab/booklet/library/test-shared-from-rf.mjs) expands all three RF-bits down to the individual parts for every admissible start, including the two possible representations of each clear marker.
+- [The serial exchange result](../../../../../shared-toggle/lean/Abelian.lean) already treats the single-inlet obstruction. Chapter 5 also needs alternation to prove the separate bound on the next sale. Chapter 11 applies the original tape results by a new substitution argument on paper. No new Lean theorem or connected physical layout is claimed.
+
+Grey dashed routes have unassigned heights. The views show individual child assemblies. The public simulator links continue to refer to the original boards. The three new boards run through the semantic builder in the tests above.

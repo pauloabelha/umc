@@ -20,7 +20,7 @@ NUMBER = r'(?:[1-9]\d*|[A-Z])\.[1-9]\d*'
 RELAY = {'lesson': ['direct-shared'], 'layer': ['umc'], 'returns': ['relay']}
 # The first reference should reach the actual definition, even when pagination
 # separates a motivating question or a drawing from the term it introduces.
-INDEX_DEFINITIONS = {'Branch', 'Blind', 'Shared Bit', 'Tag system', 'Finite-state machine',
+INDEX_DEFINITIONS = {'RF-bit', 'Abelian', 'FLIP', 'READ', 'Branch', 'Blind', 'Shared Bit', 'Tag system', 'Finite-state machine',
                      'Phase rockers', 'Unsigned word', 'OR', 'Minsky, tape machine'}
 
 
@@ -54,7 +54,8 @@ def check_url(url, shelf, dist):
     target = urlsplit(url)
     check(target.scheme == 'https' and target.hostname, f'invalid URL {url}')
     if target.hostname == 'github.com' and target.path.startswith('/pauloabelha/umc/'):
-        file = unquote(target.path).split('/main/')[-1]
+        file = re.sub(r'^/pauloabelha/umc/(?:blob|tree)/(?:main|[a-f0-9]{40})/', '', unquote(target.path))
+        check(not file.startswith('/'), f'unrecognised GitHub target {url}')
         check((REPO / file).exists(), f'missing repository target {url}')
     if target.hostname != HOST:
         return None

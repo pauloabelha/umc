@@ -12,14 +12,14 @@ The terms on each line enter in reading order. The numbered chapters develop the
 | 2. The two-bit loop | Let a second rocker count pairs. Observe only at returns. Four possible records still forget the quotient. | low bit A, high bit B, word BA, binary, wraparound, modulo, invariant |
 | 3. Increment | Cut the returns and let the exit distinguish a completed request from a wrap. | request, INC, carry, Overflow, cost |
 | 4. Decrement | Reverse which digit propagates a change. Show where a missing unit goes. | DEC, borrow, Underflow |
-| 5. The empty machine | Give the last ticket away. Try both obvious returns and prove why the same visible state requires incompatible continuations. | Decremented, Zero, DECJZ, Merge, fixed wiring |
+| 5. The empty machine | Give the last ticket away. Try both obvious returns and prove why the same visible state requires incompatible continuations. Bound the next sale along a path of alternating rockers. | Decremented, Zero, DECJZ, Merge, fixed wiring |
 | 6. Waiting | A detour cannot certify that work finished. Bind two releases to a helper’s actual return, separating the marbles by material. | helper B, control C, barrel, release, magnetic sorter |
-| 7. One bit, two entrances | Preserve the job across a join. Distinguish the meetings by retained poses or separate locations. | phase, data rocker D, Branch S, Blind L, Shared Bit, contact, readiness |
-| 8. DECJZ | Compose two Shared Bits. Compare two consecutive empty requests. Check the wrong route even when the final answer agrees. | Shared Bit, public exit, simulation tick, observed path |
+| 7. The Shared Bit and the RF-bit | Preserve the job across a join. Count arrivals in cups after reversing requests. Use two data poses to preserve a digit through a read. | phase, data rocker D, Branch S, Blind L, Shared Bit, contact, readiness, Abelian, READ, FLIP, parity encoding |
+| 8. DECJZ | Read before changing either digit with two RF-bits. Compare with subtracting and repairing using two Shared Bits. Check the wrong route even when the final answer agrees. | Shared Bit, public exit, simulation tick, observed path |
 | 9. The shared counter | Carry and borrow must leave by different paths. Use equal copies, then mark repairs. Compare four and six switches. | pair UV, paths P and Q, repair flag R, store |
 | 10. Programs | Read despite a destructive flip. Work through a branch, two gates, a loop and addition. Test the other programs by exercises. | variable, address, MarbleC, compiler, Marbly, instruction, TEST, TGL, JMP, HALT, gate, branch, loop guard, unsigned word |
-| 11. Universality | What must grow? Distinguish the counter argument from the two verified tape constructions. Prove both directions for direct compilation. Identify the hidden writer from the decoded tape with the input data and wiring held fixed. | unbounded counter, encoding, tape, head, configuration, site, terminal, interpreter, tag system, program inscription, output codes |
-| 12. From proof to plastic | Locate what each of five accounts checks, and how much can still go wrong. | cursor, checkpoint, schedule, coverage, physical qualification |
+| 11. Universality | What must grow? Distinguish the counter argument from the two verified tape constructions. Prove both directions for direct compilation. Apply the edge duplicator to replace any Shared Bit with three RF-bits. Identify the hidden writer from the decoded tape with the input data and wiring held fixed. | unbounded counter, encoding, tape, head, configuration, site, terminal, interpreter, tag system, program inscription, output codes |
+| 12. From proof to plastic | Distinguish executable wiring tests from the paper proof of replacement, the original Lean results and the five accounts of a run. | cursor, checkpoint, schedule, coverage, physical qualification |
 
 ## Where the previous pages went
 
