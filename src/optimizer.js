@@ -1,6 +1,6 @@
 // Untimed observation at public sockets and named checkpoints. This is
 // deliberately independent of any kit, simulator, or coordinate system.
-import {leaf, compose, unplace} from './assembly.js';
+import {Component} from './component.js';
 
 const owner = (s) => s.split('.')[0];
 function group(items, key) {
@@ -33,10 +33,10 @@ function checkPass(node) {
 // room is opaque, including its private inventory and local schedule.
 export function routesOf(
   root,
-  {serialized, transparent = () => false, opaque = () => false, structure = () => false},
+  {serialized, transparent = () => false, opaque, structure = () => false},
 ) {
   if (serialized !== true) throw Error('Requires serialized admission');
-  if (!root.children.length || opaque(root)) throw Error('Expected an open composite');
+  if (!root.children.length || opaque?.(root)) throw Error('Expected an open composite');
   const kept = new Map(),
     pass = new Map(),
     links = new Map(),
@@ -44,36 +44,26 @@ export function routesOf(
   const initial = root.initialState();
   if (initial.active?.length || Object.keys(initial.pending ?? {}).length)
     throw Error('Assembly in flight');
-  function flatten(node, path) {
-    if (node !== root && (opaque(node) || !node.children.length)) {
-      const id = used.has(node.id) ? path.map(encodeURIComponent).join('/') : node.id;
-      if (used.has(id)) throw Error('Ambiguous checkpoint ' + id);
-      used.add(id);
-      if (!opaque(node) && transparent(node)) {
-        checkPass(node);
-        pass.set(id, node);
-      } else if (structure(node)) {
-        const s = node.initialState();
-        if (node.inputs.length || node.outputs.length || s.value !== null || s.held.length)
-          throw Error('Cannot erase active structure ' + id);
-      } else kept.set(id, node);
-      return Object.fromEntries([...node.inputs, ...node.outputs].map((p) => [p, id + '.' + p]));
-    }
-    const ports = {};
-    const children = new Map(node.children.map((c) => [c.id, flatten(c, [...path, c.id])]));
-    for (const {from, to} of node.wires) {
-      const [a, p] = from.split('.'),
-        [b, q] = to.split('.');
-      if (a === node.id) ports[p] = children.get(b)[q];
-      else if (b === node.id) ports[q] = children.get(a)[p];
-      else links.set(children.get(a)[p], children.get(b)[q]);
-    }
-    return ports;
-  }
-  const boundary = flatten(root, []);
+  const plan = Component.compile(root, {atomic: opaque});
+  const names = plan.leaves.map(({node, path}) => {
+    const id = used.has(node.id) ? path.slice(1).map(encodeURIComponent).join('/') : node.id;
+    if (used.has(id)) throw Error('Ambiguous checkpoint ' + id);
+    used.add(id);
+    if (!opaque?.(node) && transparent(node)) {
+      checkPass(node);
+      pass.set(id, node);
+    } else if (structure(node)) {
+      const s = node.initialState();
+      if (node.inputs.length || node.outputs.length || s.value !== null || s.held.length)
+        throw Error('Cannot erase active structure ' + id);
+    } else kept.set(id, node);
+    return id;
+  });
+  const socket = ({component, port}) => names[component] + '.' + port;
+  for (const {from, to} of plan.links) links.set(socket(from), socket(to));
   const sources = root.inputs.map((p) => root.id + '.' + p);
-  root.inputs.forEach((p) => links.set(root.id + '.' + p, boundary[p]));
-  root.outputs.forEach((p) => links.set(boundary[p], root.id + '.' + p));
+  root.inputs.forEach((p) => links.set(root.id + '.' + p, socket(plan.inputs[p])));
+  root.outputs.forEach((p) => links.set(socket(plan.outputs[p]), root.id + '.' + p));
   for (const [id, n] of kept) for (const port of n.outputs) sources.push(id + '.' + port);
   const visited = new Set();
   const routes = sources.sort().map((from) => {
@@ -124,7 +114,7 @@ export function optimize(root, policy) {
   const original = routesOf(root, policy);
   const {routes, kept, signature, pass} = original;
   const {riseNeeded, lift, drops} = policy;
-  const children = Array.from(kept, ([id, node]) => unplace(node, id)),
+  const children = Array.from(kept, ([id, node]) => Component.unplace(node, id)),
     wires = [],
     added = new Set();
   if (
@@ -142,7 +132,7 @@ export function optimize(root, policy) {
       id = '@' + serial++;
     } while (kept.has(id) || root.id === id);
     const inputs = sources.length === 1 ? ['in'] : ['left', 'right'];
-    const node = leaf({
+    const node = Component.leaf({
       id,
       kind: part,
       delta,
@@ -191,7 +181,7 @@ export function optimize(root, policy) {
     if (owner(end) === root.id && owner(target) === root.id) end = insert([end], 'Pass');
     link(end, target);
   }
-  const node = compose({
+  const node = Component.compose({
     id: root.id,
     kind: root.kind,
     inputs: root.inputs,

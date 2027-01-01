@@ -8,6 +8,7 @@ import {passSemantically} from './backends/semantic.js';
 // Definitions stay in real-size metres; this shared scale applies to all geometry.
 export class Circuit {
   #instances;
+  #contract;
   #routes;
   #cellRoutes = new Map();
   constructor(instances, {scale = 1, speed = 1, connections = [], cellSize = null, composition = null} = {}) {
@@ -17,8 +18,8 @@ export class Circuit {
     if (new Set(instances.map(i => i.id)).size !== instances.length) throw new Error('Duplicate component ID');
     this.instances = Object.freeze([...instances]);
     this.composition = composition ?? Composition.fromInstances('Circuit', instances);
-    const leaves = this.composition.instances;
-    if (leaves.length !== instances.length || leaves.some(i => !instances.includes(i))) throw new Error('Composition must contain every circuit instance exactly once');
+    const leaves = this.composition.instances, members = new Set(instances);
+    if (leaves.length !== instances.length || leaves.some(i => !members.has(i))) throw new Error('Composition must contain every circuit instance exactly once');
     this.level = this.composition.level;
     this.#instances = new Map(instances.map(instance=>[instance.id,instance]));
     this.#routes = new Map();
@@ -82,7 +83,8 @@ export class Circuit {
 
   // Executable recursive port contract over these same placed instances.
   contract(options) {
-    return circuitContract(this, options);
+    if (options !== undefined) return circuitContract(this, options);
+    return this.#contract ??= circuitContract(this);
   }
 
   // Introspection only: the runner never builds geometry or walks this tree.

@@ -49,8 +49,8 @@ export function feedback(id, node, pairs) {
 
 // Interpret the very same tree. Never infer a physical model from a logical
 // transition. A kit may reject an interface or return a partial obligation.
-export function interpret(node, backend, path = [node.id]) {
-  if (!node.children.length) return backend.leaf(node, path);
+export function interpret(node, backend, path = [node.id ?? node.name]) {
+  if (backend.atomic?.(node, path) || !node.children?.length) return backend.leaf(node, path);
   return backend.assembly(
     node,
     node.children.map((child) => interpret(child, backend, [...path, child.id])),

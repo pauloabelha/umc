@@ -1,4 +1,4 @@
-import {leaf, compose} from './assembly.js';
+import {Component} from './component.js';
 
 // Project the already-validated physical graph onto its Composition tree.
 // The least common ancestor owns each link. Crossing a group boundary
@@ -6,13 +6,12 @@ import {leaf, compose} from './assembly.js';
 const socket = ({component, port}) => component + '.' + port;
 const owner = (key) => key.split('.')[0];
 const alias = (key) => key.replace('.', '/');
-const side = (component, direction) =>
-  Object.keys(component.ports).filter((k) => component.ports[k].direction === direction);
+const side = (component, direction) => Component.describe(component)[direction + 's'];
 
 function primitive(circuit, instance, properties) {
   const {id, component} = instance;
   const initial = circuit.initialState(id);
-  return leaf({
+  return Component.leaf({
     id,
     kind: component.name,
     initial,
@@ -108,7 +107,7 @@ export function circuitContract(
           ? part(c.node.instance)
           : project(c.node, c.id, c.inside, c.inputs, c.outputs, enrich(c.node)),
       );
-    return compose({
+    return Component.compose({
       id: key,
       kind: group.name,
       state: 'Retained by the children.',

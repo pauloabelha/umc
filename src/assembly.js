@@ -1,30 +1,16 @@
+import {materials as alphabet, portContract, socketName as name} from './ports.js';
 import {validateFrames} from './socket.js';
 
 // A port carries a collection of identified marbles. Material is inspected
 // by local mechanisms, never by a wire. Each round executes one leaf contact
 // per visitor, then transports discharged marbles to the next round.
-const alphabet = Object.freeze(['B', 'C']);
 const plans = new WeakMap();
 const keys = Object.keys;
-function name(s) {
-  if (typeof s !== 'string' || !s || s.includes('.') || Object.hasOwn(Object.prototype, s))
-    throw Error('Invalid socket name ' + s);
-  return s;
-}
 function checkToken(token) {
   if (typeof token?.id !== 'string' || !token.id || !alphabet.includes(token.material))
     throw Error('Marble needs an identity and B or C material');
 }
-function ports(list) {
-  const names = list.map(name);
-  if (new Set(names).size !== names.length) throw Error('Repeated port');
-  return Object.freeze(names);
-}
-const types = (names) => Object.freeze(Object.fromEntries(names.map((k) => [k, alphabet])));
 function contract({id, kind, inputs, outputs, ...meta}) {
-  inputs = ports(inputs);
-  outputs = ports(outputs);
-  if (inputs.some((k) => outputs.includes(k))) throw Error('Input and output need distinct names');
   const heights = Object.fromEntries(
     Object.entries(meta.frames ?? {}).map(([port, f]) => [port, f.position[1]]),
   );
@@ -39,10 +25,7 @@ function contract({id, kind, inputs, outputs, ...meta}) {
     ...meta,
     id: name(id),
     kind,
-    inputs,
-    outputs,
-    inputTypes: types(inputs),
-    outputTypes: types(outputs),
+    ...portContract({inputs, outputs}),
     session(state) {
       return session(this, state);
     },
