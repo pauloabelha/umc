@@ -1,0 +1,31 @@
+{
+  "source": "https://www.vtechtoys.com/assets/images/default/brands/marblerush/5193_web_manual_level%201-1.pdf",
+  "basis": "VTech 5193 level-1, visual review of PDF pages 2–6; rows and columns read from step overlays. Topology/plan only, not measured solid geometry.",
+  "grid": {"rows": ["A", "B", "C"], "columns": [1,2,3,4]},
+  "pieces": [
+    {"id":"join","part":"T-16","cells":["A4","B4","C4"],"step":"1-1"},
+    {"id":"out-track","part":"M-07","cells":["B2","B3"],"step":"1-1"},
+    {"id":"out-receiver","part":"B-02","cells":["B1"],"step":"1-1"},
+    {"id":"left-turn-mount","part":"B-01","cells":["A3"],"step":"1-2"},
+    {"id":"right-turn-mount","part":"B-01","cells":["C3"],"step":"1-2"},
+    {"id":"left-interface","part":"B-05","cells":["A3"],"on":"left-turn-mount","step":"1-2"},
+    {"id":"right-interface","part":"B-05","cells":["C3"],"on":"right-turn-mount","step":"1-2"},
+    {"id":"left-curve","part":"T-05","step":"1-2","note":"Arc between A3 turn interface and A4 end of collector; exact footprint open."},
+    {"id":"right-curve","part":"T-05","step":"1-2","note":"Mirror arc C3 to C4; exact footprint open."},
+    {"id":"left-feed-base","part":"B-01","cells":["A1"],"step":"1-3"},
+    {"id":"right-feed-base","part":"B-01","cells":["C1"],"step":"1-3"},
+    {"id":"left-feed-mount","part":"B-02","cells":["A1"],"on":"left-feed-base","step":"1-3"},
+    {"id":"right-feed-mount","part":"B-02","cells":["C1"],"on":"right-feed-base","step":"1-3"},
+    {"id":"left-track","part":"T-06","step":"1-3","note":"Connects A1 stack to A3 interface; no exact rail footprint stated."},
+    {"id":"right-track","part":"T-06","step":"1-3","note":"Connects C1 stack to C3 interface; no exact rail footprint stated."},
+    {"id":"left-feed","part":"B-03","cells":["A1"],"on":"left-feed-mount","step":"1-4"},
+    {"id":"right-feed","part":"B-03","cells":["C1"],"on":"right-feed-mount","step":"1-4"}
+  ],
+  "proposed_flow_edges": [
+    ["left-feed","left-track"],["left-track","left-interface"],["left-interface","left-curve"],["left-curve","join"],
+    ["right-feed","right-track"],["right-track","right-interface"],["right-interface","right-curve"],["right-curve","join"],
+    ["join","out-track"],["out-track","out-receiver"]
+  ],
+  "nominal_port_faces_from_plan": {"left":[0,0,-1],"right":[0,0,1],"out":[-1,0,0]},
+  "limits": ["Faces are nominal axes inferred from plan, not measured clip frames.", "No actual pitch, port center, slope, wall profile, friction or release speed is assigned.", "Manual assembly does not prove serialized material-independent success or simultaneous arrival order."]
+}

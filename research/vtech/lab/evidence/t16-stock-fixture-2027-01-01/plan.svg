@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 470" role="img" aria-labelledby="title desc">
+<title id="title">T-16 manual fixture · plan</title><desc id="desc">Three-row four-column stock manual topology, opposed lateral inlets and transverse outlet. Conceptual plan, not part dimensions.</desc>
+<defs><marker id="arr" orient="auto" markerWidth="8" markerHeight="8" refX="7" refY="4" viewBox="0 0 8 8"><path d="M0 0L8 4L0 8Z" fill="#737b70"/></marker></defs>
+<rect width="680" height="470" fill="#f7f6f2" rx="8"/>
+<g font-family="system-ui,sans-serif" fill="#243b32"><text x="34" y="38" font-size="23" font-weight="600">T-16 · Merge</text><text x="34" y="61" font-size="13">5193 level 1 · stock assembly plan, not CAD</text></g>
+<g stroke="#d6d9d1" fill="none"><rect x="116" y="100" width="448" height="294"/><path d="M228 100V394M340 100V394M452 100V394M116 198H564M116 296H564"/></g>
+<g font-family="system-ui" font-size="13" fill="#657168" text-anchor="middle"><text x="172" y="90">1</text><text x="284" y="90">2</text><text x="396" y="90">3</text><text x="508" y="90">4</text><text x="99" y="152">A</text><text x="99" y="250">B</text><text x="99" y="348">C</text></g>
+<!-- Mount stacks drawn only in plan references; no precise heights. -->
+<g stroke="#879a9b" stroke-width="1.4"><rect x="140" y="126" width="64" height="48" rx="9" fill="#fffdf6"/><rect x="140" y="322" width="64" height="48" rx="9" fill="#fffdf6"/></g>
+<g fill="#4c81ac" stroke="#355f84" stroke-width="1.5"><rect x="204" y="143" width="160" height="15" rx="4"/><rect x="204" y="339" width="160" height="15" rx="4"/></g>
+<g fill="#d26b53" stroke="#9d4739" stroke-width="1.5"><rect x="363" y="129" width="64" height="43" rx="10"/><rect x="363" y="325" width="64" height="43" rx="10"/></g>
+<path d="M396 130 Q396 98 440 105 Q487 106 498 128" stroke="#769c47" stroke-width="15" fill="none" stroke-linecap="round"/>
+<path d="M396 367 Q396 400 440 393 Q487 392 498 366" stroke="#769c47" stroke-width="15" fill="none" stroke-linecap="round"/>
+<!-- Long transverse trough and central mouth: stylized silhouette, no dimensions. -->
+<path d="M490 128 Q482 174 491 210 L468 230 L451 230 L451 264 L468 264 L491 285 Q482 326 490 366 L532 366 Q545 314 535 247 Q545 181 532 128Z" fill="#95bd55" stroke="#47732e" stroke-width="2"/>
+<path d="M521 132Q533 187 522 246Q533 307 521 362" stroke="#47732e" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M451 231H203V264H451" fill="#ebbf53" stroke="#bf932c" stroke-width="1.5"/>
+<rect x="139" y="227" width="64" height="40" fill="#e5a35c" stroke="#936334" stroke-width="1.5" rx="7"/>
+<g fill="#243b32" font-family="system-ui,sans-serif" font-size="12" font-weight="600" text-anchor="middle">
+<text x="172" y="146">B-03</text><text x="172" y="161" font-size="10">feed</text>
+<text x="172" y="342">B-03</text><text x="172" y="357" font-size="10">feed</text>
+<text x="282" y="136">T-06</text><text x="282" y="332">T-06</text>
+<text x="396" y="154" fill="#fff">B-05</text><text x="396" y="350" fill="#fff">B-05</text>
+<text x="443" y="117">T-05</text><text x="443" y="383">T-05</text>
+<text x="513" y="252" transform="rotate(-90 513 252)">T-16</text><text x="322" y="258">M-07</text><text x="171" y="251">B-02</text>
+</g>
+<!-- Arrows denote proposed flow only; elevations not measured. -->
+<g fill="none" stroke="#737b70" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr)">
+<path d="M215 150H354"/><path d="M215 346H354"/><path d="M510 171V226"/><path d="M510 324V272"/><path d="M446 244H213"/>
+</g>
+<g font-family="system-ui" font-size="12" fill="#657168"><text x="34" y="423">Dashed arrows: proposed path · heights and mating dimensions unmeasured</text><text x="34" y="445">Manual steps 1-1 → 1-4 · two lateral mouths, one transverse common outlet</text></g>
+</svg>

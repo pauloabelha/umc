@@ -1,0 +1,271 @@
+{
+  "source": "https://www.vtechtoys.com/assets/images/default/brands/marblerush/5193_web_manual_level%201-1.pdf",
+  "sourceBlobs": {
+    "research/vtech/lab/booklet/m08/assembly.mjs": "178e307f78cf6a942bc8a14937eff7835259dc53",
+    "research/vtech/lab/booklet/compact/assembly.mjs": "618ea4e74d6afcb39c40ca9c968b1093eb9546f5"
+  },
+  "manualPartCounts": {
+    "T-16": 1,
+    "M-07": 1,
+    "B-02": 3,
+    "B-01": 4,
+    "B-05": 2,
+    "T-05": 2,
+    "T-06": 2,
+    "B-03": 2
+  },
+  "manualProposedFlowPaths": [
+    [
+      "left-feed",
+      "left-track",
+      "left-interface",
+      "left-curve",
+      "join",
+      "out-track",
+      "out-receiver"
+    ],
+    [
+      "right-feed",
+      "right-track",
+      "right-interface",
+      "right-curve",
+      "join",
+      "out-track",
+      "out-receiver"
+    ]
+  ],
+  "graphCutChecks": 12,
+  "compactActualPorts": {
+    "A": {
+      "in": {
+        "direction": "input",
+        "position": [
+          0,
+          0.213,
+          0
+        ],
+        "normal": [
+          0,
+          1,
+          0
+        ],
+        "up": [
+          0,
+          0,
+          1
+        ]
+      },
+      "left": {
+        "direction": "output",
+        "position": [
+          -0.09,
+          0.11939999999999999,
+          0.1212
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "up": [
+          0,
+          1,
+          0
+        ]
+      },
+      "right": {
+        "direction": "output",
+        "position": [
+          0.09,
+          0.11939999999999999,
+          0.1212
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "up": [
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    "merge": {
+      "left": {
+        "direction": "input",
+        "position": [
+          -0.09,
+          0,
+          0
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "up": [
+          0,
+          1,
+          0
+        ]
+      },
+      "right": {
+        "direction": "input",
+        "position": [
+          0.09,
+          0,
+          0
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "up": [
+          0,
+          1,
+          0
+        ]
+      },
+      "out": {
+        "direction": "output",
+        "position": [
+          0,
+          0,
+          0.23879999999999998
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "up": [
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    "lift": {
+      "in": {
+        "direction": "input",
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "normal": [
+          -1,
+          0,
+          0
+        ],
+        "up": [
+          0,
+          1,
+          0
+        ]
+      },
+      "out": {
+        "direction": "output",
+        "position": [
+          0.3,
+          0.18,
+          0
+        ],
+        "normal": [
+          1,
+          0,
+          0
+        ],
+        "up": [
+          0,
+          1,
+          0
+        ]
+      }
+    }
+  },
+  "dotProducts": {
+    "compactOutgoing": 1,
+    "nominalT16Inlets": -1
+  },
+  "orientationTests": [
+    {
+      "quarterTurns": 0,
+      "swapped": false,
+      "angularErrorsDegrees": [
+        0,
+        180
+      ],
+      "maxError": 180
+    },
+    {
+      "quarterTurns": 0,
+      "swapped": true,
+      "angularErrorsDegrees": [
+        180,
+        0
+      ],
+      "maxError": 180
+    },
+    {
+      "quarterTurns": 1,
+      "swapped": false,
+      "angularErrorsDegrees": [
+        90,
+        90
+      ],
+      "maxError": 90
+    },
+    {
+      "quarterTurns": 1,
+      "swapped": true,
+      "angularErrorsDegrees": [
+        90,
+        90
+      ],
+      "maxError": 90
+    },
+    {
+      "quarterTurns": 2,
+      "swapped": false,
+      "angularErrorsDegrees": [
+        180,
+        0
+      ],
+      "maxError": 180
+    },
+    {
+      "quarterTurns": 2,
+      "swapped": true,
+      "angularErrorsDegrees": [
+        0,
+        180
+      ],
+      "maxError": 180
+    },
+    {
+      "quarterTurns": 3,
+      "swapped": false,
+      "angularErrorsDegrees": [
+        90,
+        90
+      ],
+      "maxError": 90
+    },
+    {
+      "quarterTurns": 3,
+      "swapped": true,
+      "angularErrorsDegrees": [
+        90,
+        90
+      ],
+      "maxError": 90
+    }
+  ],
+  "minimumWorstNominalAngularErrorDegrees": 90,
+  "rigidDirectReplacementAtBothPorts": false,
+  "physicalTrials": 0
+}
