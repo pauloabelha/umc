@@ -25,6 +25,7 @@ export function cubeWheel({
   )
     throw Error('Outside the wheel design range');
   return ferry({
+    transportSource: 'research/vtech/lab/booklet/compact/wheel.mjs',
     clearance,
     geometry: {
       cubePitch: pitch,

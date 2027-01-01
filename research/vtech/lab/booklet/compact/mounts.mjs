@@ -5,9 +5,12 @@ import {multiply} from '../../../../../src/geometry/transforms.js';
 
 // Seats are separate, passive fixture hypotheses. A seat never buys a
 // full cube of height. The vertical datum is the base under the towers.
-function solid(name, size, color, source, cubePitch, partId) {
+function solid(name, transition, size, color, source, cubePitch, partId) {
   return new Component({
     name,
+    stockProfile: name,
+    presentation: {transport: {source: 'research/vtech/lab/booklet/compact/mounts.mjs', transition}},
+    optimization: {structure: true},
     ports: {},
     expectedDuration: 0,
     evidence: {
@@ -44,7 +47,11 @@ export function buildMounts(p, level, lift) {
     floor = level - 0.005 - p;
   const defs = kit.cubes.map((id) => {
     const {color, source} = STOCK[id];
-    return solid('Support cube', [p, p, p], colors[color], id + ' support envelope · ' + source, p, id);
+    return solid(
+      'Support cube',
+      'Hold the next level. No marbles enter or leave.',
+      [p, p, p], colors[color], id + ' support envelope · ' + source, p, id,
+    );
   });
   const positions = new Set();
   let seats = 0;
@@ -73,6 +80,7 @@ export function buildMounts(p, level, lift) {
     instances.push(
       solid(
         'Mounting seat',
+        'Seat the part on its support. No marbles enter or leave.',
         [width, top - base, depth],
         '#50677a',
         'Custom mounting seat',

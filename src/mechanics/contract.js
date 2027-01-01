@@ -1,4 +1,4 @@
-import {Component} from '../component.js';
+import {compile} from '../topology.js';
 import {mechanicalComponent} from './provider.js';
 import {composeNetwork} from './network.js';
 
@@ -110,7 +110,7 @@ function link(root, plan, parts, handoffs, options, providers) {
 /** The model supplies a pure transition and fresh state per occurrence.
  * A physical profile is always explicit, even for a single leaf. */
 export function compileMechanics(root, model, options) {
-  const plan = Component.compile(root);
+  const plan = compile(root);
   const providers = plan.leaves.map(({node, path}) => {
     const local = model.leaf(node, path);
     if (typeof local?.initialState !== 'function' || typeof local.transition !== 'function')
@@ -132,7 +132,7 @@ export function bindAssembly(root, bindings, handoffFor, options) {
     if (part?.definition !== child || part.id !== child.id) throw Error('No binding for ' + child.id);
     scope.children.set(child.id, scopes.get(part) ?? {part});
   }
-  const plan = Component.compile(root, {atomic: (_, path) => !!lookup(scope, path).part});
+  const plan = compile(root, {atomic: (_, path) => !!lookup(scope, path).part});
   const parts = plan.leaves.map(({path}) => lookup(scope, path).part);
   const handoffs = plan.links.map(({wire, path}) =>
     path.length === 1 ? handoffFor(wire) : lookup(scope, path).handoffs.get(wire));

@@ -1,5 +1,5 @@
-import {Component} from '../component.js';
-import {materials} from '../ports.js';
+import {describe} from '../reflection.js';
+import {assertMaterial, materials} from '../ports.js';
 
 const vector = v => Array.isArray(v) && v.length === 3 && Number.isFinite(v[0]) && Number.isFinite(v[1]) && Number.isFinite(v[2]);
 export function marble(m) {
@@ -12,10 +12,10 @@ export function marble(m) {
 // their retained state and the marble payloads shared by alternative outcomes.
 export function mechanicalComponent({definition, id=definition?.id ?? definition?.name, transition}) {
   if (!definition || !id || typeof transition !== 'function') throw Error('Invalid component');
-  const {inputs:inlets, outputs:outlets} = Component.describe(definition);
+  const {inputs:inlets, outputs:outlets, inputTypes, outputTypes} = describe(definition);
   function step(state, event) {
     if (!inlets.includes(event.port) || !Number.isFinite(event.time)) throw Error('Invalid arrival');
-    marble(event.marble);
+    assertMaterial(inputTypes, event.port, marble(event.marble).material);
     const outcomes = transition(state, event);
     if (!Array.isArray(outcomes)) throw Error('Expected explicit finite outcome relation');
     for (const o of outcomes) {
@@ -30,7 +30,7 @@ export function mechanicalComponent({definition, id=definition?.id ?? definition
       for (const e of o.outputs) {
         if (!outlets.includes(e.port) || !Number.isFinite(e.time) || e.time < event.time || e.time > o.readyAt)
           throw Error('Invalid emission boundary');
-        marble(e.marble);
+        assertMaterial(outputTypes, e.port, marble(e.marble).material);
       }
     }
     return outcomes;

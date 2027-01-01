@@ -1,4 +1,6 @@
-import {materials as alphabet, portContract, socketName as name} from './ports.js';
+import {ScheduleRequired} from './transition-error.js';
+import {ComponentProtocol} from './protocol.js';
+import {assertMaterial, materials as alphabet, portContract, socketName as name} from './ports.js';
 import {validateFrames} from './socket.js';
 
 // A port carries a collection of identified marbles. Material is inspected
@@ -10,7 +12,9 @@ function checkToken(token) {
   if (typeof token?.id !== 'string' || !token.id || !alphabet.includes(token.material))
     throw Error('Marble needs an identity and B or C material');
 }
-function contract({id, kind, inputs, outputs, ...meta}) {
+function contract({id, kind, inputs, outputs, inputTypes, outputTypes, ...meta}) {
+  for (const fn of ['install', 'display'])
+    if (meta[fn] !== undefined && typeof meta[fn] !== 'function') throw TypeError('Invalid ' + fn + ' capability');
   const heights = Object.fromEntries(
     Object.entries(meta.frames ?? {}).map(([port, f]) => [port, f.position[1]]),
   );
@@ -25,7 +29,7 @@ function contract({id, kind, inputs, outputs, ...meta}) {
     ...meta,
     id: name(id),
     kind,
-    ...portContract({inputs, outputs}),
+    ...portContract({inputs, outputs, inputTypes, outputTypes}, alphabet),
     session(state) {
       return session(this, state);
     },
@@ -42,6 +46,7 @@ export function leaf({initial = null, held = [], receive, commutes = false, ...s
   if (typeof receive !== 'function') throw Error('Missing local transition');
   held.forEach(checkToken);
   const node = Object.freeze({
+    __proto__: ComponentProtocol.prototype,
     ...contract(spec),
     children: Object.freeze([]),
     wires: Object.freeze([]),
@@ -51,7 +56,20 @@ export function leaf({initial = null, held = [], receive, commutes = false, ...s
   return node;
 }
 
-function connect(node, children, wires) {
+function connect(node, children, wires, declarations) {
+  children = children.map(child => child.definition?.() ?? child);
+  // An alias is the same socket. Infer eager boundaries before freezing them.
+  // A lazy board must declare its interface without materializing its children.
+  const inferred = {};
+  function alias(side, port, types) {
+    const current = node[side][port];
+    if (current === types) return;
+    if (declarations && !declarations[side]?.[port]) {
+      (inferred[side] ??= {...node[side]})[port] = types;
+    } else if (current.length !== types.length || current.some(t => !types.includes(t))) {
+      throw Error('Incompatible port types at ' + node.id + '.' + port);
+    }
+  }
   const nodes = new Map(),
     routes = new Map(),
     sinks = new Map(),
@@ -74,6 +92,13 @@ function connect(node, children, wires) {
       throw Error('An assembly must traverse a child');
     const [a, p] = from.split('.'),
       [b, q] = to.split('.');
+    if (a === node.id) alias('inputTypes', p, nodes.get(b).inputTypes[q]);
+    else if (b === node.id) alias('outputTypes', q, nodes.get(a).outputTypes[p]);
+    else {
+      const sent = nodes.get(a).outputTypes[p], accepted = nodes.get(b).inputTypes[q];
+      if (sent !== accepted && sent.some(t => !accepted.includes(t)))
+        throw Error('Incompatible port types at ' + from + ' → ' + to);
+    }
     const first = nodes.get(a)?.frames?.[p],
       second = nodes.get(b)?.frames?.[q];
     if (first && second) validateFrames(first, second);
@@ -86,7 +111,8 @@ function connect(node, children, wires) {
   for (const socket of source) if (!routes.has(socket)) throw Error('Unconnected output ' + socket);
   for (const p of node.outputs)
     if (!occupied.has(node.id + '.' + p)) throw Error('Unconnected public outlet ' + p);
-  return {nodes, routes, children: Object.freeze([...children]), wires: Object.freeze(links)};
+  for (const [side, types] of Object.entries(inferred)) node[side] = Object.freeze(types);
+  return {nodes, routes, children: Object.freeze(children), wires: Object.freeze(links)};
 }
 
 // A lazy build is useful for thousands of repeated rooms. Port checks occur
@@ -96,11 +122,12 @@ export function compose({children, wires, build, pending = {}, seedChildren, ...
   const resolve = () => {
     if (!layout) {
       const group = build ? build() : {children, wires};
-      layout = connect(node, group.children, group.wires);
+      layout = connect(node, group.children, group.wires, build ? undefined : spec);
     }
     return layout;
   };
-  const node = Object.freeze({
+  const node = {
+    __proto__: ComponentProtocol.prototype,
     ...contract(spec),
     get children() {
       return resolve().children;
@@ -111,10 +138,10 @@ export function compose({children, wires, build, pending = {}, seedChildren, ...
     get level() {
       return 1 + this.children.reduce((n, c) => Math.max(n, c.level), 0);
     },
-  });
+  };
   plans.set(node, {resolve, pending, seedChildren});
   if (!build) resolve();
-  return node;
+  return Object.freeze(node);
 }
 
 // State belongs to an instance in a run. Large boards store untouched
@@ -161,7 +188,7 @@ function contact(node, group, state, ctx) {
     !(typeof plan.commutes === 'function' ? plan.commutes(visitors, state) : plan.commutes)
   ) {
     if (visitors.some(({token}) => !ctx.order.has(token.id)))
-      throw Error('Explicit arrival schedule required at ' + node.id);
+      throw new ScheduleRequired(node.id);
     visitors.sort((a, b) => ctx.order.get(a.token.id) - ctx.order.get(b.token.id));
   }
   for (const {input, token} of visitors) {
@@ -174,6 +201,7 @@ function contact(node, group, state, ctx) {
     if (output !== null && !node.outputs.includes(output))
       throw Error('Unknown outlet ' + node.id + '.' + output);
     if (output === null && emitted.length) throw Error('Discharge without an outlet');
+    for (const t of emitted) assertMaterial(node.outputTypes, output, t.material);
     const remaining = new Set([...state.held, token]);
     for (const t of [...emitted, ...held])
       if (!remaining.delete(t)) throw Error('Marble identity changed at ' + node.id);
@@ -212,7 +240,10 @@ function advance(node, group, state, ctx) {
   }
   for (const [socket, tokens] of Object.entries(state.pending)) {
     const [id, port] = socket.split('.');
-    for (const token of tokens) deliver(id, port, token);
+    for (const token of tokens) {
+      deliver(id, port, token);
+      assertMaterial(nodes.get(id).inputTypes, port, token.material);
+    }
   }
   for (const [port, tokens] of Object.entries(group))
     for (const token of tokens) route(node.id + '.' + port, token);
@@ -240,6 +271,7 @@ export function step(node, arrivals = {}, state = initialState(node), {schedule 
     if (!node.inputs.includes(input) || !Array.isArray(tokens))
       throw Error('Expected a marble collection at ' + node.id + '.' + input);
     unique(tokens, ids);
+    for (const token of tokens) assertMaterial(node.inputTypes, input, token.material);
   }
   const order = new Map(schedule.map((id, i) => [id, i]));
   if (order.size !== schedule.length) throw Error('Repeated marble in schedule');
@@ -299,26 +331,52 @@ function session(component, initial = component.initialState()) {
 
 // Seed an empty closed circuit at an actual inlet. The caller supplies a
 // marble once, before the first round. No route or later call can re-seed it.
-export function startAt(node, socket, token) {
-  const state = initialState(node);
-  const [target, input] = socket.split('.');
-  checkToken(token);
-  function launch(n, s) {
-    for (const child of n.children) {
-      if (child.id === target) {
-        if (!child.inputs.includes(input) || target + '.' + input !== socket)
-          throw Error('Unknown inlet ' + socket);
-        insert(s.pending, socket, token);
-        return true;
-      }
-      if (child.children.length && launch(child, (s.children[child.id] ??= initialState(child)))) {
-        if (!s.active.includes(child.id)) s.active.push(child.id);
-        return true;
+export function launchTarget(node, socket) {
+  let path, input;
+  if (typeof socket === 'string') {
+    const [target, port] = socket.split('.');
+    if (!port || target + '.' + port !== socket) throw Error('Unknown inlet ' + socket);
+    input = port;
+    function find(parent, ancestors) {
+      for (const child of parent.children) {
+        if (child.id === target && child.inputs.includes(port)) {
+          if (path) throw Error('Ambiguous launch socket ' + socket + '. Supply {path, port}');
+          path = [...ancestors, child.id];
+        }
+        if (child.children.length) find(child, [...ancestors, child.id]);
       }
     }
-    return false;
+    find(node, [node.id]);
+  } else {
+    path = socket?.path;
+    input = socket?.port;
   }
-  if (!launch(node, state)) throw Error('Unknown launch socket ' + socket);
+  if (!Array.isArray(path) || path.length < 2 || path[0] !== node.id)
+    throw Error('Unknown launch socket ' + socket);
+  let child = node;
+  for (const id of path.slice(1)) {
+    child = plans.get(child).resolve?.().nodes.get(id);
+    if (!child) throw Error('Unknown launch path at ' + id);
+  }
+  if (!child.inputs.includes(input)) throw Error('Unknown inlet ' + child.id + '.' + input);
+  return {path, child, input};
+}
+
+export function startAt(node, socket, token) {
+  const {path, child, input} = launchTarget(node, socket);
+  checkToken(token);
+  assertMaterial(child.inputTypes, input, token.material);
+  const state = initialState(node);
+  const ids = new Set();
+  inventory(state, ids);
+  unique([token], ids);
+  let parent = node, current = state;
+  for (const id of path.slice(1, -1)) {
+    parent = plans.get(parent).resolve().nodes.get(id);
+    if (!current.active.includes(id)) current.active.push(id);
+    current = (current.children[id] ??= initialState(parent));
+  }
+  insert(current.pending, child.id + '.' + input, token);
   return state;
 }
 
@@ -328,12 +386,17 @@ export function unplace(node, id = node.id) {
   const plan = plans.get(node);
   if (!plan) throw Error('Unknown assembly');
   if (!plan.receive && id !== node.id) throw Error('Cannot rename an opaque board');
-  if (!node.frames && !node.placement && id === node.id) return node;
+  if (!node.frames && !node.placement && !node.install && !node.display && id === node.id) return node;
   const copy = Object.freeze({
+    __proto__: ComponentProtocol.prototype,
     ...node,
     id: name(id),
     frames: undefined,
     placement: undefined,
+    physicalSupported: false,
+    install: undefined,
+    installation: undefined,
+    display: undefined,
     heights: {},
   });
   plans.set(copy, plan);

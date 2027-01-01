@@ -3,9 +3,8 @@ import {describe} from './library/index.mjs';
 import {lessons, room} from './model.mjs';
 import {decodedState} from './reader-model.mjs';
 import {roomStart, parked} from '../../papers/umc-course/engine/one-barrel-net.mjs';
-import {NORMAL, ZERO_OR_WRAP} from '../../papers/umc-course/primitives/two-bit.mjs';
-import * as pair from '../../papers/umc-course/primitives/bidirectional-two-bit.mjs';
-import * as six from '../../papers/umc-course/primitives/fixed-wiring-six.mjs';
+import {ZERO_OR_WRAP} from '../../papers/umc-course/primitives/two-bit.mjs';
+import {boardFor} from './library/boards.mjs';
 
 const chapters = new Map(lessons.map((lesson) => [lesson.id, lesson]));
 // The underflow demonstration uses the same DEC board.
@@ -13,6 +12,13 @@ chapters.set('direct-problem', {
   ...chapters.get('direct-dec'),
   id: 'direct-problem',
   title: 'The DECJZ problem',
+  routeKey(run) {
+    if (run.done && run.net.cursor === ZERO_OR_WRAP)
+      return 'Underflow leaves 11. Run again through the only inlet.';
+    return run.laps > 1
+      ? 'Read the actual exit. The ordinary inlet cannot distinguish a repair.'
+      : 'Try 00, then send a second marble.';
+  },
   example: [0],
 });
 export function initialChapter(id) {
@@ -45,12 +51,6 @@ const explanations = {
   'direct-bidirectional':
     'Two switches per bit, one fixed wire table. Select INC or DEC and an initial word. Each request uses the same four switches and preserves both bits and pending helpers between requests.',
 };
-const exits = {
-  inc: {[ZERO_OR_WRAP]: 'OVERFLOW'},
-  dec: {[ZERO_OR_WRAP]: 'UNDERFLOW'},
-  decjz: {[NORMAL]: 'DECREMENTED', [ZERO_OR_WRAP]: 'ZERO'},
-};
-const registers = {bidirectional: pair, 'fixed-counter': six};
 const inlets = ['Branch', 'Blind'];
 const width = (lesson) => Math.max(...lesson.inputs.map(([n]) => n.toString(2).length));
 
@@ -88,10 +88,8 @@ function contact(e, shown) {
 export function presentRun(run) {
   const {lesson, net, n, u} = run;
   const {direct, id} = lesson;
-  const hasRooms = net.kind !== 'ordinary-rockers';
-  const register = registers[direct];
-  const selectable = direct === 'shared';
-  const repeating = selectable || direct === 'loop' || direct === 'counter';
+  const hasRooms = !net.assembly;
+  const {register, select, repeat, exitLabels} = run.protocol ?? {};
   const bits = width(lesson);
   const component = describe(run);
   return {
@@ -114,20 +112,14 @@ export function presentRun(run) {
         : 'The source is compiled through the adjacent compilers. Values are decoded only at completed instruction boundaries.'),
     admitted: run.m ? 'Restarted at PC 0 with retained data.' : 'New marble · retained state',
     get routeKey() {
-      if (id === 'direct-problem') {
-        if (run.done && net.cursor === ZERO_OR_WRAP)
-          return 'Underflow leaves 11. Run again through the only inlet.';
-        return run.laps > 1
-          ? 'Read the actual exit. The ordinary inlet cannot distinguish a repair.'
-          : 'Try 00, then send a second marble.';
-      }
-      if (selectable) return 'Choose an inlet for each request. Arrows show the next connection.';
+      if (lesson.routeKey) return lesson.routeKey(run);
+      if (select) return 'Choose an inlet for each request. Arrows show the next connection.';
       return run.m?.retained ? 'Retained image · declarations were loaded only once.' : '';
     },
     boundary({data}) {
       const decoded = decodedState(run, data);
       return {
-        value: decoded.y ?? (id === 'adder' ? decoded.a : data),
+        value: decoded[lesson.resultField ?? 'y'] ?? data,
         variables:
           Object.entries(decoded)
             .map(([k, v]) => k + ' = ' + v)
@@ -160,9 +152,9 @@ export function presentRun(run) {
     },
     get result() {
       const pass = 'PASS · UMC and VTech semantics agree';
-      if (repeating)
+      if (repeat)
         return pass + ' · ' + run.laps + (run.laps === 1 ? ' boundary' : ' boundaries') + ' observed';
-      let suffix = exits[direct]?.[net.cursor];
+      let suffix = exitLabels?.[net.cursor];
       if (register) {
         const name = Object.keys(register.exits).find((key) => register.exits[key] === net.cursor);
         suffix = {inc: 'INCREMENTED', dec: 'DECREMENTED'}[name] ?? name?.toUpperCase();
@@ -195,9 +187,7 @@ export function inputModel(lesson) {
       bitNames: lesson.direct && domain.length > 2 ? ['A', 'B'] : null,
       name: lesson.direct
         ? domain.length <= 2
-          ? lesson.direct === 'shared'
-            ? 'D'
-            : 'A'
+          ? boardFor(lesson)?.inputLabel ?? 'A'
           : 'BA'
         : (labels[lesson.id]?.[index] ?? 'Input ' + (index + 1)),
       width: Math.max(1, Math.ceil(Math.log2(Math.max(...domain) + 1))),

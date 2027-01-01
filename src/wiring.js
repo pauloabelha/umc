@@ -2,7 +2,9 @@
 // A wire is a port identification. An exposed mouth keeps its actual frame.
 import {compose} from './assembly.js';
 
+const definition = child => child.definition?.() ?? child;
 export function wire(id, children, links = [], options = {}) {
+  children = children.map(definition);
   const consumed = new Set(links.map((w) => w.from));
   const fed = new Set(links.map((w) => w.to));
   const inputs = [],
@@ -25,7 +27,10 @@ export function wire(id, children, links = [], options = {}) {
   return compose({kind: id, ...options, id, children, inputs, outputs, frames, wires});
 }
 export const parallel = (id, ...children) => wire(id, children);
-export function series(id, left, right, order = right.inputs) {
+export function series(id, left, right, order) {
+  left = definition(left);
+  right = definition(right);
+  order ??= right.inputs;
   if (
     left.outputs.length !== right.inputs.length ||
     order.length !== right.inputs.length ||
@@ -40,6 +45,7 @@ export function series(id, left, right, order = right.inputs) {
   );
 }
 export function feedback(id, node, pairs) {
+  node = definition(node);
   return wire(
     id,
     [node],

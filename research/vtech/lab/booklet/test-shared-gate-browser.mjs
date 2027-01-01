@@ -122,8 +122,30 @@ try {
         assert.equal(await box.getAttribute('data-out'), op === 'Branch' ? String(expected) : 'Lexit');
       }
       if (layer === 'physics' && width === 1440) {
-        // Negative control. On D=0 S,L, the control crossed its terminal,
-        // yet the resident escaped. The reader must withhold success.
+        // On SSL the control exits and the resident returns, but both
+        // took the control outlet. A terminal crossing cannot certify L.
+        assert.equal(initial, 0);
+        await inlet.selectOption('L');
+        await button('Run').click();
+        await p.waitForFunction(
+          (sel) => {
+            const {result, drops} = document.querySelector(sel).dataset;
+            return result === 'fail' || drops === '3';
+          },
+          selector,
+          {timeout: 180000},
+        );
+        assert.equal(await box.getAttribute('data-result'), 'fail');
+        assert.equal(Number(await box.getAttribute('data-time')), 34298 / 960);
+        assert.match(await box.locator('.simulation-status').innerText(), /B took the control outlet at X/);
+        assert.match(await box.locator('pre').textContent(), /B  X\.control[\s\S]*C  C\.exit/);
+        assert.equal(await box.getAttribute('data-out'), '');
+        assert.equal(await box.getAttribute('data-drops'), '2');
+        assert(await button('Run').isDisabled());
+        assert(await inlet.isDisabled());
+
+        // The revised wheel and collector retain B after SL. The original
+        // escape is still exercised from its log in component-installations.
         await button('Reset').click();
         await button('Prepare').click({timeout: 60000});
         for (const port of ['S', 'L']) {
@@ -131,15 +153,21 @@ try {
           await button('Run').click({timeout: 60000});
         }
         await p.waitForFunction(
-          (sel) => document.querySelector(sel).dataset.result === 'fail',
+          (sel) => {
+            const {result, drops} = document.querySelector(sel).dataset;
+            return result === 'fail' || drops === '2';
+          },
           selector,
           {timeout: 180000},
         );
-        assert.match(await box.locator('.simulation-status').innerText(), /C exited but B escaped/);
-        assert.equal(await box.getAttribute('data-out'), '');
-        assert.equal(await box.getAttribute('data-drops'), '1');
-        assert(await button('Run').isDisabled());
-        assert(await inlet.isDisabled());
+        assert.equal(await box.getAttribute('data-result'), 'pass');
+        assert.equal(Number(await box.getAttribute('data-time')), 75205 / 960);
+        assert.match(await box.locator('.simulation-status').innerText(), /Exit Lexit · B held/);
+        assert.equal(await box.getAttribute('data-word'), '0');
+        assert.equal(await box.getAttribute('data-out'), 'Lexit');
+        assert.equal(await box.getAttribute('data-drops'), '2');
+        assert(await button('Run').isEnabled());
+        assert(await inlet.isEnabled());
       }
       await p.screenshot({path: '/tmp/shared-' + layer + '-' + width + '.png'});
     }

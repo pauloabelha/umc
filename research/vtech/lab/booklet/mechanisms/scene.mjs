@@ -5,7 +5,7 @@ import * as T from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {buildDisplay, cells as occupiedCells} from '../part-view.mjs';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-import {partSkin, trayPivot} from './skins.mjs';
+import {appearance} from './skins.mjs';
 import {plastic, lightStudio, lightBounds} from '../appearance/plastic.mjs';
 import {SoftwareRenderer} from '../../software-renderer.mjs';
 
@@ -66,37 +66,6 @@ function shell(node, software) {
   return batch;
 }
 
-// The M-08 already owns its rocker, rails and bowl in SI units. Nest
-// that display intact, scaling only its parent into this view's 40 mm cells.
-function rockerDisplay(id, {bodies, origin, entry}) {
-  const bowl = bodies.find((body) => body.id.endsWith('/bowl'));
-  const localEntry = entry.map((v, i) => v - origin[i]);
-  const neck = bowl ? [0, bowl.shape.vertices[1], 0] : localEntry;
-  const display = buildDisplay({
-    parts: [
-      {id, kind: 'M-08 Bit', ports: {in: neck}},
-      ...(bowl ? [{id: id + '-bowl', kind: 'M-08 funnel'}] : []),
-    ],
-    entry: localEntry,
-    bodies: bodies.map((body) => ({...body, owner: body.id.split('/')[0]})),
-  });
-  const arm = display.bodies.get(id + '/rocker');
-  display.world.scale.setScalar(1 / 0.04);
-  display.world.position.fromArray(origin).divideScalar(0.04);
-  return {
-    world: display.world,
-    show: display.show,
-    pose(q) {
-      arm.quaternion.fromArray(q.rotation);
-      if (q.position)
-        arm.position
-          .fromArray(q.position)
-          .multiplyScalar(0.04)
-          .sub(vec(...origin));
-    },
-  };
-}
-
 export function createScene(stage, board, rig, onFocus) {
   let renderer;
   try {
@@ -128,8 +97,9 @@ export function createScene(stage, board, rig, onFocus) {
     if (transform?.position) frame.position.fromArray(transform.position);
     if (transform?.rotation) frame.quaternion.fromArray(transform.rotation);
     model.add(frame);
-    if (kind === 'M-08') {
-      const bit = rockerDisplay(localId, rig.display[id]);
+    const skin = appearance(kind);
+    if (skin.articulated) {
+      const bit = skin.articulated(localId, rig.display[id]);
       frame.add(bit.world);
       return {
         id,
@@ -144,8 +114,8 @@ export function createScene(stage, board, rig, onFocus) {
     const actual = new T.Group();
     const shapes = rig.geometry.filter((s) => s.id === id);
     for (const s of shapes) actual.add(collider(s));
-    const parts = partSkin(kind, actual, rig.display?.[id]);
-    const pivot = kind === 'M-18' ? trayPivot() : null;
+    const parts = skin.parts(actual, rig.display?.[id]);
+    const pivot = skin.pivot?.();
     if (pivot) frame.add(pivot);
     frame.add(node);
     node.add(actual, parts);
@@ -222,7 +192,7 @@ export function createScene(stage, board, rig, onFocus) {
   canvas.dataset.owners = [...byId.keys()].join(' ');
   canvas.dataset.appearance = 'parts';
   canvas.dataset.cells = 0;
-  const paths = board.id === 'X' ? observedPaths(stage) : null;
+  const paths = board.presentation?.paths ? observedPaths(stage) : null;
   // A board can have several helpers of one material. Keep selection
   // attached to the particular helper while it travels between leaves.
   const slots = rig.slots ?? ['B', 'C'].map((material) => ({key: material, material}));
@@ -291,11 +261,8 @@ export function createScene(stage, board, rig, onFocus) {
       if (section === 'core') return vec(8, 3, 12);
       return vec(...(scope.byName.get(section)?.direction ?? [8, 10, 5]));
     }
-    if (flat) return board.id === 'merge0' ? vec(0, 1, 0.0001) : vec(0, 0, 1);
-    if (board.id === 'merge0') return vec(3, 13, 7);
-    if (board.id === 'X') return vec(6, 7, 11);
-    if (board.id === 'B') return vec(4.5, 6, 13);
-    return vec(5, 6, 12);
+    if (flat) return vec(...(board.presentation?.flat ?? [0, 0, 1]));
+    return vec(...(board.presentation?.direction ?? [5, 6, 12]));
   }
   function fit() {
     if (!width || !height) return;

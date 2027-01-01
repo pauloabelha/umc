@@ -2,57 +2,37 @@ import {typeLabels} from './materials.mjs';
 import {describeTransport} from './transport.mjs';
 export {initialState, step, startAt} from '../../../../../src/assembly.js';
 import {Component} from '../../../../../src/component.js';
-import * as paired from '../../../papers/umc-course/primitives/bidirectional-two-bit.mjs';
-import * as fixed from '../../../papers/umc-course/primitives/fixed-wiring-six.mjs';
-import {device} from './device.mjs';
+import {boardFor, transportLoop} from './boards.mjs';
+import {device, deviceNames} from './device.mjs';
 import {roomNode, requestProtocol} from './room.mjs';
 
 const folder = 'research/vtech/lab/booklet/';
-const ordinary = {
-  bit: ['Bit', 'Flip once and take the outlet of the new pose.'],
-  loop: ['One-bit loop', 'Read the retained pose at each return to the inlet.'],
-  counter: ['Two-bit counter', 'A carry tips B before the same marble returns to A.'],
-  inc: ['INC', 'A flips. A left exit carries to B. B leaving left signals overflow.'],
-  dec: ['DEC', 'A flips. A right exit borrows from B. B leaving right signals underflow.'],
-};
 function rockerBoard(run, id, exp) {
-  const key = run.lesson.direct,
-    [kind, transition] = ordinary[key],
-    loop = !!exp.parts.find((p) => p.id === 'funnel');
-  const source =
-    folder + (key === 'loop' ? 'compact/assembly.mjs' : loop ? 'loop/assembly.mjs' : 'm08/board.mjs');
+  const {kind, transition, state, limits, single, bench, visits, feed, optimization, source: file} =
+    boardFor(run.lesson);
+  const source = folder + (file ?? 'm08/board.mjs');
+  const roles = new Map(exp.circuit.instances.filter(i => i.component.probe?.binary)
+    .map((i, index) => [i.id, index]));
   return exp.circuit.contract({
-    id,
-    kind,
-    transition,
+    id, kind, transition, state, limits, source, single, bench, visits, optimization,
     lessonId: id,
-    source,
     typeLabels,
-    single: key === 'bit',
     probe: {
       materialIndependent: true,
-      laps: loop ? exp.circuit.connections
-        .filter(({to}) => to.component === 'funnel')
+      laps: feed ? exp.circuit.connections
+        .filter(({to}) => to.component === feed)
         .map(({to}) => to.component + '.' + to.port) : undefined,
     },
-    entries: loop ? {drop: 'funnel.drop'} : {in: 'A.in'},
-    state: ['loop', 'bit'].includes(key)
-      ? 'One retained rocker pose.'
-      : 'A is the low bit, B the high bit.',
+    entries: feed ? {drop: feed + '.drop'} : {in: 'A.in'},
     geometry: 'The same placed parts and sockets as the contact model.',
-    limits:
-      key === 'loop'
-        ? 'The level Y, raised rim, supports and eight-pocket wheel are candidate parts.'
-        : loop
-          ? 'Lift clearances and stacked connectors are unmeasured.'
-          : 'Hinge friction and capture apertures remain unmeasured.',
     enrich(instance) {
       if (!instance.component) return {source};
-      if (instance.component.name === 'M-08 Bit')
+      if (instance.component.probe?.binary)
         return {
           typeLabels,
           probe: {binary: true, materialIndependent: true},
-          initial: run.net.poses[instance.id === 'A' ? 0 : 1],
+          ...(single && {bench}),
+          initial: run.net.poses[roles.get(instance.id)],
           state: 'One retained pose, 0 or 1.',
           transition: '0 → 1 via right. 1 → 0 via left.',
           geometry: 'M-08 hinged rocker with two receivers.',
@@ -98,16 +78,14 @@ export function join(children, links) {
 
 function network(run, id) {
   const {n, net, lesson} = run;
-  const register =
-    lesson.direct === 'bidirectional' ? paired : lesson.direct === 'fixed-counter' ? fixed : null;
+  const profile = boardFor(lesson);
+  const register = profile?.register;
   const entries = register?.entries ?? {in: n.entry};
   const exits = register
     ? Object.fromEntries(
         Object.entries(register.exits).map(([k, v]) => [k in entries ? k + '-done' : k, v]),
       )
-    : lesson.direct
-      ? {decremented: -2, zero: -3}
-      : {halt: -2, fault: -3};
+    : profile?.exits ?? {halt: -2, fault: -3};
   const terminal = new Map(Object.entries(exits).map(([k, v]) => [v, id + '.' + k]));
   const scopes = net.bits.slice(),
     stages = net.stages.slice();
@@ -118,6 +96,8 @@ function network(run, id) {
     kind: lesson.title ?? 'Program · ' + id.toUpperCase(),
     lessonId: id,
     seedChildren,
+    ...(!lesson.direct && {physicalSupported: false}),
+    ...profile?.installation?.(run.input[0]),
     // Each inner array names the copies of one public digit, low first.
     // Work bits and phase levers stay at their initial values.
     probe: {
@@ -142,17 +122,8 @@ function network(run, id) {
       : lesson.direct
         ? 'Two retained data levers and their resident helpers.'
         : 'The loaded program, data and working bits persist in the Shared Bits.',
-    transition:
-      lesson.direct === 'decjz'
-        ? 'Borrow through the ordinary inputs. Blind visits repair zero after underflow.'
-        : register
-          ? 'The selected inlet chooses the operation on one fixed register.'
-          : 'Follow the connected Shared Bit outlets until the program halts or the fault outlet is reached.',
-    source: lesson.direct
-      ? 'research/vtech/papers/umc-course/primitives/' +
-        (register === paired ? 'bidirectional-two-bit' : register ? 'fixed-wiring-six' : 'two-bit') +
-        '.mjs'
-      : 'research/vtech/papers/umc-course/engine/bit-cpu.mjs',
+    transition: profile?.transition ?? 'Follow the connected Shared Bit outlets until the program halts or the fault outlet is reached.',
+    source: profile?.implementation ?? 'research/vtech/papers/umc-course/engine/bit-cpu.mjs',
     geometry: scopes.length + ' Shared Bits and the merge junctions implied by their addresses.',
     limits: 'This wiring is logical. The Shared Bits and connecting tracks still need physical assembly.',
     build() {
@@ -169,11 +140,12 @@ function network(run, id) {
 }
 
 export function describe(run, lessonId = run.lesson.id, assembly = run?.net?.assembly) {
-  if (['merge', 'barrel', 'magnetic'].includes(lessonId)) return device(lessonId);
-  if (lessonId === 'simple-loop')
+  if (!run && deviceNames.includes(lessonId)) return device(lessonId);
+  if (!run && lessonId === 'simple-loop')
     return assembly.circuit.contract({
       id: lessonId,
       kind: 'Simple Loop',
+      ...transportLoop,
       probe: {load: 'elevator.in', laps: ['elevator.in'], materialIndependent: true},
       entries: {},
       exits: {},
@@ -187,7 +159,7 @@ export function describe(run, lessonId = run.lesson.id, assembly = run?.net?.ass
       transition: 'The wheel lifts the marble, then the rail returns it to the intake.',
     });
   if (assembly) return rockerBoard(run, lessonId, assembly);
-  if (lessonId === 'direct-shared')
+  if (run?.protocol?.select)
     return roomNode(lessonId, 1 - run.net.bits[0], run.net.stages[0], run.n.roomTemplate);
   return network(run, lessonId);
 }

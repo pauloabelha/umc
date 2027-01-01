@@ -57,6 +57,7 @@ export async function createSimple({
   material = 'B',
   base = simpleExperiment(),
   builder,
+  component = builder?.component,
 } = {}) {
   if (!['semantic', 'physics'].includes(mode) || !['B', 'C'].includes(material))
     throw Error('Invalid run');
@@ -81,15 +82,15 @@ export async function createSimple({
   const events = [];
   const world = !physics
     ? null
-    : builder && !cut
-      ? await builder.physics({timestep: 1 / 960})
+    : (builder || component) && !cut
+      ? await (builder ?? component).physics({timestep: 1 / 960})
       : await physicalWorld(circuit, {timestep: 1 / 960});
   world?.addMarble({...marble, mass: material === 'B' ? marble.mass : 2 * marble.mass});
   const node = physics
     ? null
     : cut === true
       ? circuit.contract({id: 'simple-loop'})
-      : (builder?.component ?? describe(null, 'simple-loop', base));
+      : (component ?? describe(null, 'simple-loop', base));
   let state = physics ? null : startAt(node, 'elevator.in', {id: marble.id, material});
   let ticks = 0,
     laps = 0,

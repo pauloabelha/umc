@@ -4,7 +4,7 @@ Follow a marble from one rocker to a programmable computer.
 
 **[Read the booklet · PDF](research/vtech/papers/umc-course/Universal-Marble-Computer-Fixed-Wiring.pdf)**　·　**[Open the virtual booklet](https://umc-rust.vercel.app/)**　·　**[Papers](papers/README.md)**
 
-The [85-page *Fixed Wiring Edition*](https://umc-rust.vercel.app/book/Universal-Marble-Computer-Fixed-Wiring.pdf) opens with a program that writes `01010101…` on the [One-Bit Loop](https://umc-rust.vercel.app/research/vtech/lab/booklet/index.html?lesson=direct-loop). Each turn writes one digit. Inspect the [Bit](https://umc-rust.vercel.app/research/vtech/lab/booklet/index.html?lesson=direct-bit) to see what the loop remembers. In [Chapter 11](https://umc-rust.vercel.app/book/Universal-Marble-Computer-Fixed-Wiring.pdf#page=45), try to tell which of two hidden programs ran on the same track. All 26 lessons use the book’s [chapter map](research/vtech/lab/booklet/chapters.json).
+The [85-page *Fixed Wiring Edition*](https://umc-rust.vercel.app/book/Universal-Marble-Computer-Fixed-Wiring.pdf) opens with a program that writes `01010101…` on the [One-Bit Loop](https://umc-rust.vercel.app/research/vtech/lab/booklet/index.html?lesson=direct-loop). Each turn writes one digit. Inspect the [Bit](https://umc-rust.vercel.app/research/vtech/lab/booklet/index.html?lesson=direct-bit) to see what the loop remembers. In [Chapter 11](https://umc-rust.vercel.app/book/Universal-Marble-Computer-Fixed-Wiring.pdf#page=45), try to tell which of two hidden programs ran on the same track. All 29 lessons use the book’s [chapter map](research/vtech/lab/booklet/chapters.json).
 
 In the [two-barrel Shared Bit](https://umc-rust.vercel.app/research/vtech/lab/booklet/index.html?lesson=direct-shared&layer=umc&returns=relay), follow both marbles and see why C can leave only after B flips the bit on a Blind request. Compare the [one-barrel version](https://umc-rust.vercel.app/research/vtech/lab/booklet/index.html?lesson=direct-shared&layer=umc&returns=shared&inside=1).
 
@@ -32,6 +32,6 @@ Lean proves universality for the ideal machine with extensible memory. The virtu
 
 ## Run locally
 
-Use Node 24. Run `npm ci`, `npm test`, `npm run build` and `npm run preview`. Open [localhost:4173](http://localhost:4173/). With the preview running, use `UMC_URL=http://127.0.0.1:4173 npm run test:browser` to check the public lab and all 26 lessons in Chromium.
+Use Node 24. Run `npm ci`, `npm test`, `npm run build` and `npm run preview`. Open [localhost:4173](http://localhost:4173/). With the preview running, use `UMC_URL=http://127.0.0.1:4173 npm run test:browser` to check the public lab and the 26 main lessons in Chromium. Run `UMC_URL=http://127.0.0.1:4173 npm run test:booklet:browser` for all 29 lessons including the three RF pages.
 
 [Research archive](docs/RESEARCH-INDEX.md) · [Earlier experiments and simulator guide](https://github.com/pauloabelha/umc/blob/ddd8cb68195b850ca7cec14582a9f17c5da62732/README.md)

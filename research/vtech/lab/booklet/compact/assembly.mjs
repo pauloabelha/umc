@@ -42,6 +42,14 @@ function collector({length, width, friction, spread}) {
   }
   return new Component({
     name: 'Y collector',
+    stockProfile: 'Y collector',
+    presentation: {
+      transport: {
+        source: 'research/vtech/lab/booklet/compact/assembly.mjs',
+        transition: 'Either inlet leads to the same level outlet. The marble keeps its identity and material. The guide retains no record of the inlet.',
+      },
+    },
+    optimization: {transparent: true},
     expectedDuration: 1,
     ports: {
       left: port('input', [-spread, 0, 0], [0, 0, -1]),
@@ -97,6 +105,16 @@ function lippedBowl(pitch, lip, wall) {
   return new Component({
     ...original,
     ports,
+    presentation: {
+      ...original.presentation,
+      transport: {
+        source: 'research/vtech/lab/booklet/compact/assembly.mjs',
+        transition: 'A drop from above or a return from the right descends through the neck to the Bit.',
+        geometry: 'M-08 inlet bowl with a proposed retaining lip and one side opening.',
+        limits:
+          'The two-level fall includes the rocker and its receivers. Check the rim, neck and incoming speed.',
+      },
+    },
     evidence: {
       ...original.evidence,
       scope: 'Shallow M-08 intake with an experimental retaining lip.',
@@ -119,18 +137,8 @@ function lippedBowl(pitch, lip, wall) {
     },
   });
 }
-function track(c, mu) {
+function track(c, mu, partId) {
   const dims = c.evidence.dimensions;
-  const span = dims.length / pitch;
-  const partId =
-    c.name === 'StraightTrack'
-      ? Math.abs(span - 1) < 1e-8
-        ? 'T-06'
-        : Math.abs(span - 2) < 1e-8
-          ? 'T-07'
-          : null
-      : null;
-  if (c.name === 'StraightTrack' && !partId) throw Error('Unsupported level span');
   return new Component({
     ...c,
     evidence: {...c.evidence, dimensions: {...dims, cubePitch: pitch, ...(partId && {partId})}},
@@ -195,7 +203,12 @@ export function makeCompact({
     addPart('bend' + i, turn);
     yaw += Math.PI / 2;
   };
-  const straight = (name, length) => addPart(name, track(straightTrack({length}), trackFriction));
+  const straight = (name, length) => {
+    const span = length / pitch;
+    const partId = Math.abs(span - 1) < 1e-8 ? 'T-06' : Math.abs(span - 2) < 1e-8 ? 'T-07' : null;
+    if (!partId) throw Error('Unsupported level span');
+    addPart(name, track(straightTrack({length}), trackFriction, partId));
+  };
   curve(1);
   curve(2);
   for (let i = 1; i <= 4; i++) straight('level' + i, 2 * pitch);

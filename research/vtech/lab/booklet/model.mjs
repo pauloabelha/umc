@@ -1,8 +1,5 @@
-import {makeCompact} from './compact/assembly.mjs';
-import {board} from './m08/board.mjs';
-import {makeLoop} from './loop/assembly.mjs';
+import {boards, boardFor} from './library/boards.mjs';
 import {relaunch} from './audit/relaunch.mjs';
-import {ReusableDECJZNet} from './decjz-contract.mjs';
 import bit from '../../papers/umc-course/lessons/bit.mjs';
 import loop from '../../papers/umc-course/lessons/loop.mjs';
 import not from '../../papers/umc-course/lessons/not.mjs';
@@ -26,16 +23,15 @@ import {LeafNet} from './audit/leaf-net.mjs';
 import {compareCrossing, equalBits} from '../../papers/umc-course/engine/one-barrel-net.mjs';
 import {crossSL} from '../../papers/umc-course/engine/sl-network.mjs';
 import {elaborateRoom} from '../../papers/umc-course/engine/room-topology.mjs';
-import {circuits, initial, expected, fromNative} from '../../papers/umc-course/primitives/two-bit.mjs';
-import * as paired from '../../papers/umc-course/primitives/bidirectional-two-bit.mjs';
-import * as six from '../../papers/umc-course/primitives/fixed-wiring-six.mjs';
+import {circuits} from '../../papers/umc-course/primitives/two-bit.mjs';
 
-export const programmed = [bit, loop, not, and, or, nand, iff, adder, jump, inc, dec, decjz];
+export const programmed = [bit, loop, not, and, or, nand, iff, {...adder, resultField: 'a'},
+  {...jump, compile: compileForwardMarbleCToMarbly}, inc, dec, decjz];
 const twoBit = Object.keys(circuits).map((id) => ({
   id: 'direct-' + id,
   title: circuits[id].title + ' · direct',
   inputs: [[0], [1], [2], [3]],
-  example: [id === 'decjz' ? 0 : id === 'counter' ? 1 : 3],
+  example: [boards[id].example],
   direct: id,
 }));
 const oneBit = [
@@ -65,47 +61,21 @@ const fixedCounter = {
 };
 export const direct = [oneBit[0], oneBit[1], ...twoBit, oneBit[2], fixedCounter, bidirectional];
 export const lessons = [...direct, ...programmed];
-function directConfig(kind, value, operation) {
-  if (kind === 'bidirectional') return {...paired.initial(value, operation), names: paired.names};
-  if (kind === 'fixed-counter') return {...six.initial(value, operation), names: six.names};
-  if (kind in circuits) return initial(kind, value);
-  const wires = {bit: [-2, -2, -4], loop: [0, 0, -4], shared: [1, 1, 0]};
-  return {
-    wire: Int32Array.from(wires[kind]),
-    initial: Uint8Array.of(1 - value),
-    entry: 0,
-    terminalCount: 3,
-  };
-}
-function directExpected(kind, value, cursor, operation) {
-  if (kind === 'bidirectional') return paired.expected(value, operation);
-  if (kind === 'fixed-counter') return six.expected(value, operation);
-  if (kind in circuits) return expected(kind, value);
-  return {value: 1 - value, exit: kind === 'bit' ? -2 : kind === 'loop' ? 0 : 1 - cursor};
-}
-function directValue(kind, bits) {
-  return kind === 'bidirectional'
-    ? paired.decode(bits)
-    : kind === 'fixed-counter'
-      ? six.decode(bits)
-      : kind in circuits
-        ? fromNative(bits)
-        : 1 - bits[0];
-}
-const repeating = (kind) => ['counter', 'loop', 'shared'].includes(kind);
 export const room = elaborateRoom();
 export function newRun(lesson, input, schedule = {seed: 7, priority: 'control', idle: 'hold'}) {
   let m, u, n, cpu, ideal, reference, expectedResult;
-  if (lesson.direct) {
-    const cfg = directConfig(lesson.direct, input[0], input[1]);
+  const protocol = boardFor(lesson);
+  if (lesson.direct && !protocol) throw Error('Missing direct execution contract');
+  if (protocol) {
+    const cfg = protocol.initial(input[0], input[1]);
     u = {...cfg};
     n = {...cfg};
     ideal = {bits: cfg.initial.slice(), cursor: cfg.entry};
-    expectedResult = directExpected(lesson.direct, input[0], cfg.entry, input[1]);
+    expectedResult = protocol.expected(input[0], cfg.entry, input[1]);
   } else {
     const source = lesson.source?.(input);
     m = source
-      ? (lesson.id === 'jump' ? compileForwardMarbleCToMarbly : compileMarbleCToMarbly)(
+      ? (lesson.compile ?? compileMarbleCToMarbly)(
           source,
           lesson.arch,
         )
@@ -125,17 +95,9 @@ export function newRun(lesson, input, schedule = {seed: 7, priority: 'control', 
     expectedResult = lesson.expected(input);
     if (reference.final.data !== expectedResult) throw Error('Reference disagrees with lesson');
   }
-  const ordinary = ['bit', 'loop', 'counter', 'inc', 'dec'].includes(lesson.direct);
-  const placed = !ordinary
-    ? null
-    : ['counter', 'loop'].includes(lesson.direct)
-      ? lesson.direct === 'loop'
-        ? makeCompact({bit: input[0]})
-        : makeLoop({bit: input[0], counter: true})
-      : board(lesson.direct, input[0]);
-  const net = ordinary
-    ? new RockerNet(compileRockerNet(n), placed)
-    : new (lesson.direct === 'decjz' ? ReusableDECJZNet : LeafNet)(n.wire, n.initial, n.entry, {
+  const net = protocol?.place
+    ? new RockerNet(compileRockerNet(n), protocol.place(input[0]))
+    : new (protocol?.net ?? LeafNet)(n.wire, n.initial, n.entry, {
         ...schedule,
         roomTemplate: n.roomTemplate ?? room,
         terminalCount: n.terminalCount ?? 2,
@@ -183,22 +145,21 @@ export function newRun(lesson, input, schedule = {seed: 7, priority: 'control', 
     } else if (
       !cpu &&
       (net.cursor < 0 ||
-        (repeating(lesson.direct) && net.cursor === n.entry) ||
-        lesson.direct === 'shared')
+        (protocol.repeat && net.cursor === n.entry) ||
+        protocol.select)
     ) {
-      const exp = directExpected(lesson.direct, initialValue, previousEntry, operation),
-        value = directValue(lesson.direct, net.bits);
+      const exp = protocol.expected(initialValue, previousEntry, operation),
+        value = protocol.decode(net.bits);
       if (net.cursor !== exp.exit || value !== exp.value) throw Error('Direct circuit boundary differs');
       initialValue = value;
       previousEntry = net.cursor;
       laps++;
-      observed = {data: value, pc: null, halt: !repeating(lesson.direct)};
-      done = !repeating(lesson.direct) || laps === stopAt;
+      observed = {data: value, pc: null, halt: !protocol.repeat};
+      done = !protocol.repeat || laps === stopAt;
     }
     return {events, crossing: a, observed: {...observed}, done};
   }
-  const register =
-    lesson.direct === 'bidirectional' ? paired : lesson.direct === 'fixed-counter' ? six : null;
+  const register = protocol?.register;
   function enterRegister(request) {
     if (!Object.hasOwn(register.entries, request)) throw Error('Invalid register request');
     net.balance();
@@ -214,10 +175,9 @@ export function newRun(lesson, input, schedule = {seed: 7, priority: 'control', 
       done = false;
       return;
     }
-    const kind = lesson.direct;
-    if (!kind || !done || ideal.cursor !== net.cursor) throw Error('Not at a public boundary');
-    if (repeating(kind)) {
-      if (kind !== 'shared' && net.cursor !== n.entry) throw Error('Return has not reached the inlet');
+    if (!protocol || !done || ideal.cursor !== net.cursor) throw Error('Not at a public boundary');
+    if (protocol.repeat) {
+      if (!protocol.select && net.cursor !== n.entry) throw Error('Return has not reached the inlet');
       stopAt += 12;
     } else if (register) {
       if (!Object.values(register.exits).includes(net.cursor)) throw Error('Not at a register exit');
@@ -229,6 +189,7 @@ export function newRun(lesson, input, schedule = {seed: 7, priority: 'control', 
   }
   return {
     lesson,
+    protocol,
     input,
     get m() {
       return m;
@@ -242,12 +203,12 @@ export function newRun(lesson, input, schedule = {seed: 7, priority: 'control', 
     // request can choose the starting entry without a prior exit.
     begin(inlet) {
       if (net.calls && !done) throw Error('Request still in flight');
-      if (lesson.direct === 'shared') this.selectInlet(inlet);
+      if (protocol?.select) this.selectInlet(inlet);
       else if (done) admit(inlet);
       else if (register) enterRegister(inlet);
     },
     selectInlet(line) {
-      if (lesson.direct !== 'shared' || ![0, 1].includes(line) || ideal.cursor !== net.cursor)
+      if (!protocol?.select?.includes(line) || ideal.cursor !== net.cursor)
         throw Error('No such inlet');
       net.balance();
       ideal.cursor = previousEntry = net.cursor = line;

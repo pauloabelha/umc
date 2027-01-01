@@ -3,6 +3,7 @@
 import {Component} from '../../../../../src/component.js';
 import {roomNode, requestProtocol} from './room.mjs';
 import {device} from './device.mjs';
+import {rfInstallation} from './installation.mjs';
 
 const source = 'research/vtech/lab/booklet/library/rf-bit.mjs';
 const wires = (pairs) => pairs.map(([from, to]) => ({from, to}));
@@ -13,6 +14,7 @@ export function rfBit(x = 0, y = 0, id = 'RF') {
   const prefix = id === 'RF' ? '' : id + '/';
   const [X, Y, J] = ['X', 'Y', 'J'].map((s) => prefix + s);
   return Component.compose({
+    ...(!prefix && rfInstallation(x, y)),
     id, kind: 'RF-bit', lessonId:'rf-bit', inputs: ['READ', 'FLIP'], outputs: ['R0', 'R1', 'Done'],
     state: 'The digit is 0 for equal poses and 1 for different poses.',
     transition: 'READ preserves the digit and reports its entry value. FLIP changes the digit and takes Done.',

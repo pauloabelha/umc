@@ -69,7 +69,7 @@ export function mountRF(host,component,spec,mode){
   const rootEdges=new Set(node.wires.map(w=>w.from));
   let run, pending, timer, rounds, ids=0, exit, active, failure;
   function reset(){
-    halt();run=component.session();pending=false;rounds=0;exit=[];active=new Set();failure=null;log.replaceChildren();show();
+    halt();run=component.semantic();pending=false;rounds=0;exit=[];active=new Set();failure=null;log.replaceChildren();show();
   }
   function halt(){clearTimeout(timer);timer=null;}
   const bar=playback(barHost,{fields:portFields(component).filter(field => field.id === 'inlet'),

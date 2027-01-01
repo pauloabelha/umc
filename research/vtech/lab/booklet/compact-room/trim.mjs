@@ -85,15 +85,25 @@ export function collar({length = 0.06, drop, offset, allowance = 0.0005}) {
     normal: [sign, 0, 0],
     up: [0, 1, 0],
   });
+  const scope = 'Custom mating seam from 60 mm to 35 mm. Clearance, clips and footings remain open.';
   return new Component({
     name: 'Beveled seam',
+    stockProfile: 'Beveled seam',
+    presentation: {
+      transport: {
+        source: 'research/vtech/lab/booklet/compact-room/trim.mjs',
+        transition: 'Pass the marble from the 60 mm return to the 35 mm collector.',
+        limits: scope,
+      },
+    },
+    optimization: {transparent: true},
     ports: {in: pin('input', path[0], -1), out: pin('output', path.at(-1), 1)},
     expectedDuration: 1,
     elevation: drop > 1e-9 ? 'fall' : 'level',
     semantic: ({marble}) => ({marble, output: 'out'}),
     evidence: {
       source: 'Proposed return adapter',
-      scope: 'Custom mating seam from 60 mm to 35 mm. Clearance, clips and footings remain open.',
+      scope,
       path,
       dimensions: {length, drop, offset, cubePitch: 0.06},
     },

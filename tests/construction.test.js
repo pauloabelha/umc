@@ -76,6 +76,7 @@ test('Bit envelope is preserved independently of port drop, occupancy and mounti
   const bit = leaf({
     id: 'bit',
     kind: 'M-08 Bit',
+    stockProfile: 'M-08 Bit',
     inputs: ['in'],
     outputs: ['left', 'right'],
     receive: () => {},
@@ -137,6 +138,7 @@ test('every Bit raise needs an unbroken stack at each proposed mounting point', 
   const bit = leaf({
     id: 'A',
     kind: 'M-08 Bit',
+    stockProfile: 'M-08 Bit',
     inputs: ['in'],
     outputs: ['left', 'right'],
     receive: () => {},
@@ -208,4 +210,14 @@ test('local IDs may recur in different subassemblies with or without known place
   });
   assert.equal(built.status, 'assembled');
   assert.deepEqual(built.tree.bounds.size, [1, 1, 2]);
+});
+
+test('a display name cannot grant a mounting profile to an unrelated component', () => {
+  const part = options => leaf({
+    id: 'unit', inputs: ['in'], outputs: ['left', 'right'], receive() {}, ...options,
+  });
+  assert.equal(vtech.profile(part({kind: 'M-08 Bit'})), null);
+  const renamed = part({kind: 'Switch', stockProfile: 'M-08 Bit'});
+  assert.deepEqual(vtech.profile(renamed).size, [4, 3, 3]);
+  assert.equal(bitMount(renamed, 2).supports.length, 4);
 });

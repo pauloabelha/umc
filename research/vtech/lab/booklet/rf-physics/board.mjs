@@ -2,7 +2,7 @@
 // All transport is real rigid-body simulation. The old custom passive Y
 // is explicitly experimental; this is not the unmeasured stock T-16.
 import {rfBit} from '../library/rf-bit.mjs';
-import {compose,unplace} from '../../../../../src/assembly.js';
+import {unplace} from '../../../../../src/assembly.js';
 import {Circuit} from '../../../../../src/circuit.js';
 import {ramp} from '../../../../../src/components/ramp.js';
 import {curveTrack} from '../../../../../src/components/curve-track.js';
@@ -11,7 +11,7 @@ import {yawVector,add} from '../../../../../src/geometry/transforms.js';
 import {initPhysics} from '../../m56/physics.mjs';
 import {createWorld} from '../shared-physics/components.mjs';
 import {placeRoom} from '../connected/placement.mjs';
-import {bindBoard,junction} from '../connected/contract.mjs';
+import {bindBoard,junction,projectBoard} from '../connected/contract.mjs';
 import {jointCore,swappedTopology} from '../joint-room/contract.mjs';
 import {confluence} from '../joint-room/confluence.mjs';
 import {describeParts} from '../m08/assembly.mjs';
@@ -25,7 +25,7 @@ export const rfComponent=word=>{if(!Number.isInteger(word)||word<0||word>3)throw
 export function rfCore(word){
   const n=rfComponent(word);
   const children=n.children.map(child=>child.probe?.digits?jointCore(child.initialState().children[child.probe.digits[0][0]].value,swappedTopology,[],child.id):unplace(junction({id:child.id,exp:{circuit:new Circuit([confluence().instantiate(child.id)])}})));
-  return compose({...n,children});
+  return projectBoard(n,{children});
 }
 function doglegToJoin(start,end,elbow){
   let at=start,yaw=-Math.PI/2,instances=[],connections=[];
@@ -49,17 +49,21 @@ export function rfLinks(component,rooms,opts={}){
   const circ=new Circuit([J]),join={id:'J',exp:describeParts(circ)};
   const p=name=>circ.port('J',name).position;
   const all=new Map([...Object.entries(X.ports).map(([k,v])=>['X.'+k,v]),...Object.entries(Y.ports).map(([k,v])=>['Y.'+k,v]),...['left','right','out'].map(k=>['J.'+k,p(k)])]);
-  const links=component.wires.filter(w=>!w.from.startsWith('RF.')&&!w.to.startsWith('RF.')).map(({from,to})=>{
+  const links=component.wires.filter(w=>!w.from.startsWith(component.id+'.')&&!w.to.startsWith(component.id+'.')).map(({from,to})=>{
     if(from==='Y.Lexit')return doglegToJoin(all.get(from),all.get(to),elbow);
     return route('wire-'+from.replace('.','-'),from,to,all.get(from),all.get(to),{...opts,rf:true,...(from==='J.out'?{lead:opts.returnLead??.25,rfRaise:opts.returnRaise??4,rfEndDrop:opts.returnDrop??.55,rfEndRamp:opts.returnRamp??.9}:{}),...(from==='X.0'?{lead:opts.branchLead??.49,rfShift:opts.shiftBranch??0,rfShiftRadius:opts.shiftRadius??.135}:{}),...(from==='X.1'?{loop:opts.blindLead??.83,rfShift:opts.shiftBlind??0,rfShiftRadius:opts.shiftRadius??.135}:{})});
   });
   return {links:[...links,join],join,readPort:p('left')};
 }
-export async function buildRF(word,opts={}){
+export async function buildRF(word, opts = {}) {
+  return rfComponent(word).physics(opts);
+}
+
+export async function installRF(n, opts = {}) {
   opts={...RF_PROFILE,...opts};
   await initPhysics();const world=createWorld();
   try{
-    const n=rfComponent(word),rooms=[];
+    const rooms=[];
     for(const [i,child] of n.children.filter(c=>c.probe?.digits).entries()){
       const pose=child.initialState().children[child.probe.digits[0][0]].value;
       rooms.push(await placeRoom(world,child.id,pose,[i*(opts.spacing??1.45),(opts.baseY??0)+i*(opts.yOffset??0),0],opts));

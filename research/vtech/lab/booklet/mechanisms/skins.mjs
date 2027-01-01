@@ -3,6 +3,7 @@
 import * as T from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {plastic, withUV} from '../appearance/plastic.mjs';
+import {buildDisplay} from '../part-view.mjs';
 import {colors} from '../../m56/catalog.mjs';
 import {buildPartViews} from '../../m56/part-appearance.mjs';
 
@@ -229,19 +230,55 @@ function separator(shapes) {
   return parts;
 }
 
+// The M-08 already owns its rocker, rails and bowl in SI units. Nest
+// that display intact, scaling only its parent into this view's 40 mm cells.
+function rockerDisplay(id, {bodies, origin, entry}) {
+  const bowl = bodies.find((body) => body.id.endsWith('/bowl'));
+  const localEntry = entry.map((v, i) => v - origin[i]);
+  const neck = bowl ? [0, bowl.shape.vertices[1], 0] : localEntry;
+  const display = buildDisplay({
+    parts: [
+      {id, kind: 'M-08 Bit', ports: {in: neck}},
+      ...(bowl ? [{id: id + '-bowl', kind: 'M-08 funnel'}] : []),
+    ],
+    entry: localEntry,
+    bodies: bodies.map((body) => ({...body, owner: body.id.split('/')[0]})),
+  });
+  const arm = display.bodies.get(id + '/rocker');
+  display.world.scale.setScalar(1 / 0.04);
+  display.world.position.fromArray(origin).divideScalar(0.04);
+  return {
+    world: display.world,
+    show: display.show,
+    pose(q) {
+      arm.quaternion.fromArray(q.rotation);
+      if (q.position)
+        arm.position
+          .fromArray(q.position)
+          .multiplyScalar(0.04)
+          .sub(new T.Vector3(...origin));
+    },
+  };
+}
+
+// Each physical part supplies the shell, optional pivot or an entire
+// articulated display. Neither the camera nor the scene selects a part.
+const molded = {parts: (_, profile) => separator(profile)};
+const skins = {
+  'T-08': {parts: ramp},
+  'M-03': {parts: collector},
+  'M-18': {parts: (_, profile) => scoop(profile), pivot: trayPivot},
+  'M-56': molded,
+  'B-01': molded,
+  'T-17': molded,
+  'M-08': {articulated: rockerDisplay},
+};
+
+export function appearance(kind) {
+  if (!Object.hasOwn(skins, kind)) throw Error('Unknown display part ' + kind);
+  return skins[kind];
+}
+
 export function partSkin(kind, actual, profile) {
-  switch (kind) {
-    case 'T-08':
-      return ramp(actual);
-    case 'M-03':
-      return collector(actual);
-    case 'M-18':
-      return scoop(profile);
-    case 'M-56':
-    case 'B-01':
-    case 'T-17':
-      return separator(profile);
-    default:
-      throw Error('Unknown display part ' + kind);
-  }
+  return appearance(kind).parts(actual, profile);
 }

@@ -69,20 +69,12 @@ export function annotations(node) {
   };
 }
 
-export function optimization(root, id) {
-  const plan = planChapter(root, id);
+export function optimization(root) {
+  const plan = planChapter(root);
   if (plan.protected) return {notes: [plan.protected]};
   const {after, removed, added, before, planned} = plan;
-  const note =
-    {
-      'direct-loop':
-        'Both arms feed the same wheel. It raises the marble three levels. A T-08 drops one on the way back. This is the candidate running above.',
-      'simple-loop':
-        'The lift inlet marks a completed lap. A three-level lift needs three levels of descent. The installed model uses a separate 60 mm rise and ramp.',
-      'direct-counter':
-        'One lift after B can feed the lift shared with A. This assumes two levels per stage and level joins. The simulator still runs the thirteen-wheel reference.',
-    }[id] ??
-    (after.kept.size && [...after.kept.values()].some((n) => n.kind === 'Shared bit')
+  const note = root.optimization?.note ??
+    (after.kept.size && [...after.kept.values()].some((n) => n.optimization?.opaque)
       ? 'Only inter-room paths change. Shared rooms keep all their internal parts. Mounting heights remain open.'
       : 'Direct logical wires need no transport components. The installed tracks still guide the physical marble.');
   return {

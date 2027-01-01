@@ -1,19 +1,11 @@
-import {buildBoard} from './connected/board.mjs';
-import {buildRF} from './rf-physics/board.mjs';
-import {createSharedRoom} from './joint-room/bank.mjs';
+import {connectedProfile, rfProfile, sharedProfiles} from './library/installation.mjs';
+import {boardParts, boardView} from './connected/display.mjs';
+import {createBoardSemantics} from './connected/semantic.mjs';
+import {createRoomSemantics} from './shared-physics/semantic.mjs';
 import {jointRoom} from './joint-room/contract.mjs';
 import {poweredRoom} from './library/powered.mjs';
-import {createPoweredRoomPhysics} from './shared-physics/room.mjs';
-import {createCompactRoom} from './compact-room/index.mjs';
 
-// One installation choice drives the wiring inspector and both VTech windows.
-// A new installation always starts with an empty tray and stationary levers.
-export function installRoom(bit, layout) {
-  if (layout === 'shared') return createSharedRoom(bit);
-  if (layout === 'compact') return createCompactRoom({bit});
-  if (layout === 'reference') return createPoweredRoomPhysics({bit});
-  throw Error('Unknown shared bit installation ' + layout);
-}
+export {installRoom} from './library/installation.mjs';
 
 // Respect the installed reassociation in both the worker and the inspector.
 export function installedComponent(bit, rig) {
@@ -51,7 +43,7 @@ export function returnReport(rig) {
 }
 
 function boardReport({rooms, links}) {
-  const wheels = (exp) => exp.parts.filter((p) => p.kind === 'FerryElevator').length;
+  const wheels = (exp) => exp.bodies.filter(body => body.drive).length;
   const returns = rooms.reduce((n, room) => n + wheels(room.returnExp), 0);
   const bridges = links.filter((link) => link.from);
   const lifts = bridges.reduce((n, link) => n + wheels(link.exp), 0);
@@ -68,16 +60,93 @@ function boardReport({rooms, links}) {
   };
 }
 
-// Use the installation's own component and inventory for inspection.
-// The reader never reuses, advances or resets a running simulation.
+function roomParts(model) {
+  const {board, geometry, display, radius, transforms, returnExp} = model;
+  const routes = model.routes.map(({port, join, exp}) => {
+    const parts = exp.parts.map(({id, kind}) => ({id, kind}));
+    if (!join) return {port, parts};
+    // The passive guide belongs to the return it feeds. Its two
+    // presenting outlets come from the installed wiring.
+    const sources = model.topology.routes
+      .filter(({to}) => to.startsWith(join.id + '.'))
+      .map(({from}) => from);
+    return {port, sources, parts: [{id: join.id, kind: join.component.name}, ...parts]};
+  });
+  return {board, geometry, display, radius, transforms, returnExp, routes};
+}
+
+// Both a live bench and the detached inspector reconstruct the same
+// component. A profile declares its own geometry, state projection and
+// optional marker session. Only a rigid-body session can claim physics.
+const board = {
+  parts: boardParts,
+  view: boardView,
+  report: boardReport,
+  describe: (profile, semantic) => (semantic ? 'Markers show leaf contacts.' : profile.caption)
+    + ' Prepare loads a B in each room. Run releases one C.',
+};
+const room = {
+  parts: roomParts,
+  view: rig => rig.snapshot(),
+  report: returnReport,
+  describe: (profile, semantic) => semantic
+    ? 'Each marker identifies the contacted part. B must return before the next request.'
+    : profile.caption,
+  markers: (model, input) => createRoomSemantics(model, input, model.component),
+};
+const profiles = new Map([
+  {...board, ...connectedProfile, markers: createBoardSemantics},
+  {...board, ...rfProfile},
+  ...sharedProfiles.map(profile => ({...room, ...profile})),
+].map(profile => [profile.layout, Object.freeze(profile)]));
+
+async function open(input, layout) {
+  const profile = profiles.get(layout);
+  if (!profile) throw Error('Unknown installation ' + layout);
+  const component = await profile.restore(input);
+  const model = await component.physics({layout});
+  return {profile, model, component};
+}
+
 export async function inspectInstallation(input, layout) {
-  const board = layout === 'connected' || layout==='rf-connected';
-  const rig = layout==='rf-connected' ? await buildRF(input) : board ? await buildBoard(input, {semantic: true}) : await installRoom(input, layout);
+  const {profile, model} = await open(input, layout);
   try {
-    return board
-      ? {node: rig.component, report: boardReport(rig)}
-      : {node: installedComponent(input, rig), report: returnReport(rig)};
+    return {node: model.component, report: profile.report(model)};
   } finally {
-    rig.dispose();
+    model.dispose();
+  }
+}
+
+export async function openBench(input, layout, semantic, ports, request) {
+  const {profile, model, component} = await open(input, layout);
+  let closed = false;
+  const dispose = () => {
+    if (closed) return;
+    closed = true;
+    model.dispose();
+  };
+  try {
+    if (component.probe.request !== request || !Array.isArray(ports) ||
+        ports.length !== component.inputs.length || component.inputs.some((p, i) => ports[i] !== p))
+      throw Error('Mismatched worker interface');
+    if (semantic && !profile.markers) throw Error('No marker session for ' + layout);
+    const parts = profile.parts(model);
+    parts.caption = profile.describe(profile, semantic);
+    const rig = semantic ? profile.markers(model, input) : model;
+    // Marker sessions have taken the initial transforms. They must never
+    // advance a dormant physical world, or keep it alive during playback.
+    if (semantic) dispose();
+    return {
+      parts, rig, ...component.admissions(rig),
+      observe() {
+        const view = profile.view(rig);
+        if (profile.reading) view.reading = profile.reading(view.word);
+        return view;
+      },
+      dispose,
+    };
+  } catch (error) {
+    dispose();
+    throw error;
   }
 }

@@ -1,6 +1,5 @@
 import {compareTrace} from './comparison.mjs';
 import {initPhysics, DT} from '../../m56/physics.mjs';
-import {VTechBuilder} from '../library/physical-plan.mjs';
 import {createWorld, admit, advance} from '../shared-physics/components.mjs';
 import {xyz} from '../shared-physics/sorter.mjs';
 import {mountRoute} from '../returns/lift.mjs';
@@ -14,8 +13,7 @@ const hz = 1 / DT;
 // enter through the public preparation mouths and remain until disposal.
 export async function buildBoard(word, options = {}) {
   if (options.semantic && options.cut) throw Error('A physical cut cannot modify the semantic board');
-  const model = new VTechBuilder(boardComponent(word), {physics: install});
-  const rig = await model.physics(options);
+  const rig = await boardComponent(word).physics(options);
   if (!options.semantic) return rig;
   try {
     return createBoardSemantics(rig);
@@ -24,7 +22,7 @@ export async function buildBoard(word, options = {}) {
     throw error;
   }
 }
-async function install(component, options) {
+export async function installBoard(component, options = {}) {
   await initPhysics();
   const world = createWorld();
   try {

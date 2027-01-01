@@ -1,6 +1,7 @@
 // Read-only measurement adapters around the three existing Rapier worlds.
 // Units in the view are 40 mm cells. Solver inputs stay in their native units.
-import {assemblies, materials, checkInput} from './assembly.mjs';
+import {materials, admittedTypes, checkInput} from './assembly.mjs';
+import {device} from '../library/device.mjs';
 import {createMerge} from '../merge/dynamics.mjs';
 import {createM18, trayProfile, broadMouthSettings, barrelGeometry, inTray} from '../m18/dynamics.mjs';
 import {createLab, initPhysics} from '../../m56/physics.mjs';
@@ -12,8 +13,9 @@ const inCells = xyz => xyz.map(n=>n/PITCH);
 const position = body => inCells(Object.values(body.translation()));
 const side = inlet => inlet==='left' ? -1 : 1;
 
-async function makeMerge(cut) {
-  const sim = await createMerge({boundaryOnly:true,omitRail:cut ? side(cut.from.split('/')[1].split('.')[0]) : null});
+export async function makeMerge({component, cut}) {
+  const omitRail = cut ? side(cut.to.split('.')[1]) : null;
+  const sim = await createMerge({id:component.id, boundaryOnly:true, omitRail});
   const {geometry}=sim;
   let active;
   return {
@@ -31,12 +33,14 @@ async function makeMerge(cut) {
   };
 }
 
-async function makeBarrel(cut) {
+export async function makeBarrel({component, cut}) {
   const sim = await createM18({...broadMouthSettings,omitReceiver:!!cut});
-  const geometry = barrelGeometry(sim);
+  const tray = component.probe.store;
+  const receiver = component.children.find(child => child.id !== tray).id;
+  const geometry = barrelGeometry(sim).map(s => ({...s, id:s.moving ? tray : receiver}));
   let first=0, count=0;
   return {
-    geometry,radius:sim.p.marbleRadius,inlet:sim.port.in,display:{'B/tray':trayProfile(sim.p)},
+    geometry,radius:sim.p.marbleRadius,inlet:sim.port.in,display:{[tray]:trayProfile(sim.p)},
     drop(m){if (!count) first=sim.balls.length; count++; sim.drop(materials[m])},
     step(elapsed) {
       sim.step();
@@ -59,13 +63,13 @@ async function makeBarrel(cut) {
   };
 }
 
-async function makeSorter(cut,fieldOff) {
+export async function makeSorter({component, cut, fieldOff}) {
   await initPhysics();
   const p=settings.center, lab=createLab('m56',{sourceHandoff:'b01',...p});
   lab.field=fieldOff?0:p.field;
   lab.sigma=p.sigma;
   const bed = lab.strip.p(lab.strip.span,0)[1] - p.receiverClearance;
-  const owners = {'M-56':'X/strip','T-17':'X/near','B-01':'X/far'};
+  const owners = Object.fromEntries(component.children.map(child => [child.kind, child.id]));
   const owner = label=>owners[label.slice(0,4)];
   const omitted = cut?.to.split('.')[0];
   // Ablation removes the receiver before launch. It leaves the original
@@ -75,7 +79,7 @@ async function makeSorter(cut,fieldOff) {
   // Keep the actual modeled strip, molded ribs and end clips. The standalone
   // fixture's support towers and test bench are outside this room component.
   const display = Object.groupBy(lab.shapes.filter(s=>s.kind==='box' && owner(s.id) &&
-    owner(s.id)!==omitted && (s.physical || owner(s.id)==='X/strip')),s=>owner(s.id));
+    owner(s.id)!==omitted && (s.physical || owner(s.id)===owners['M-56'])),s=>owner(s.id));
   const geometry = Object.values(display).flat().filter(s=>s.physical)
     .map(s=>({id:owner(s.id),color:colors[s.color],position:s.p,size:s.size,
       yaw:s.rotation?.[0]??0,roll:s.rotation?.[1]??s.rot??0}));
@@ -106,31 +110,72 @@ async function makeSorter(cut,fieldOff) {
   };
 }
 
-export async function createPhysical(name, {cut=null,fieldOff=false}={}) {
-  const board=assemblies[name], edge=board.edges.find(e=>e.from===cut);
-  if (cut && !edge) throw Error('Unknown cut '+cut);
-  const rig=await ({merge:makeMerge,barrel:makeBarrel,magnetic:makeSorter})[name](edge,fieldOff);
-  const ids=new Set(rig.geometry.map(s=>s.id));
-  if (!edge && (board.children.some(c=>!ids.has(c.id)) || ids.size!==board.children.length))
-    throw Error('Candidate collider inventory differs from wiring');
-  const history=[];
-  let status='ready',tick=0,started=0,waiting=null,material,inlet;
+// Compatibility entry point for archived experiments. Consumers of an
+// existing definition call its physics method directly.
+export const createPhysical = (name, options) => device(name).physics(options);
+
+export async function installDevice(component, open, {cut = null, fieldOff = false} = {}) {
+  const edge = cut == null ? null : component.compile().links.find(l => l.wire.from === cut)?.wire;
+  if (cut != null && !edge) throw Error('Unknown cut ' + cut);
+  const rig = await open({component, cut: edge, fieldOff});
+  try {
+    const owners = new Set(rig.geometry.map(shape => shape.id));
+    if (!edge && (component.children.some(child => !owners.has(child.id)) || owners.size !== component.children.length))
+      throw Error('Candidate collider inventory differs from wiring');
+    const session = observe(component, rig);
+    // A resident is a real preparation drop. Starting the solver empty would
+    // silently change the retained state declared by the component.
+    const held = Object.values(component.initialState().children).flatMap(child => child.held);
+    for (const marble of held) {
+      session.drop(marble.material);
+      while (session.status === 'running') session.step();
+      if (session.status !== 'waiting') throw Error('Cannot initialize retained marble');
+    }
+    return session;
+  } catch (error) {
+    rig.dispose();
+    throw error;
+  }
+}
+
+function observe(component, rig) {
+  const history = [];
+  let status = 'ready', tick = 0, started = 0, waiting = null, material, inlet, closed = false;
+  function ensureOpen() {
+    if (closed) throw Error('Session closed');
+  }
   return {
-    geometry:rig.geometry,display:rig.display,inlet:rig.inlet,radius:rig.radius,history,snapshot:rig.snapshot,dispose:rig.dispose,
-    get tick(){return tick},get status(){return status},get waiting(){return waiting},
-    drop(m,i='in') {
-      if (status==='running'||status==='fail') throw Error('Not ready');
-      checkInput(board,m,i,waiting);
-      rig.drop(m,i);
-      started=tick; material=m; inlet=i; status='running';
+    component, history, geometry:rig.geometry, display:rig.display, inlet:rig.inlet, radius:rig.radius,
+    snapshot() { ensureOpen(); return rig.snapshot(); },
+    dispose() {
+      if (!closed) rig.dispose();
+      closed = true;
+    },
+    get tick() { return tick; },
+    get status() { return status; },
+    get waiting() { return waiting; },
+    canDrop(material, inlet) {
+      return !closed && status !== 'running' && status !== 'fail' &&
+        component.inputs.includes(inlet) && admittedTypes(waiting).includes(material);
+    },
+    drop(m, i = component.inputs.length === 1 ? component.inputs[0] : undefined) {
+      ensureOpen();
+      if (status === 'running' || status === 'fail') throw Error('Not ready');
+      checkInput(component, m, i, waiting);
+      rig.drop(m, i);
+      started = tick;
+      material = m;
+      inlet = i;
+      status = 'running';
     },
     step() {
-      if (status!=='running') return;
-      const event=rig.step(++tick-started);
+      ensureOpen();
+      if (status !== 'running') return;
+      const event = rig.step(++tick - started);
       if (!event) return;
-      status=event.status;
-      history.push({material,inlet,tick,elapsed:tick-started,...event});
-      waiting=status==='waiting'?material:null;
-    }
+      status = event.status;
+      history.push({material, inlet, tick, elapsed:tick-started, ...event});
+      waiting = status === 'waiting' ? material : null;
+    },
   };
 }

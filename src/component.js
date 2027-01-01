@@ -1,7 +1,10 @@
 import {compile} from './topology.js';
 import {leaf, compose, unplace, startAt} from './assembly.js';
 import {interpret} from './wiring.js';
-import {fromFrames, portContract} from './ports.js';
+import {fromFrames, assertMaterial, materials} from './ports.js';
+import {ComponentProtocol} from './protocol.js';
+import {describe, assertInterface} from './reflection.js';
+import {Circuit} from './circuit.js';
 import {elevationIssues} from './elevation.js';
 function freeze(value) {
   if (value && typeof value === 'object') {
@@ -11,59 +14,23 @@ function freeze(value) {
   return value;
 }
 
-const views = new WeakMap();
-const empty = Object.freeze([]);
-
-function interfaceOf(node) {
-  if (Object.isFrozen(node) && node.inputs && node.outputs && node.inputTypes && node.outputTypes)
-    return node;
-  if (node.ports) return fromFrames(node.ports);
-  const {inputs = [], outputs = [], inputTypes, outputTypes} = node;
-  return portContract({inputs, outputs, inputTypes, outputTypes});
+// A primitive or a placement can also run as a one-leaf definition. Delay
+// that projection until a caller requests a session, a table or a world.
+const projections = new WeakMap();
+function project(subject) {
+  if (!projections.has(subject)) {
+    const instance = subject.component ? subject : subject.instantiate(subject.id);
+    projections.set(subject, new Circuit([instance]).contract({single: true}));
+  }
+  return projections.get(subject);
 }
 
-// A shallow projection. Reading a port must never instantiate a lazy subtree,
-// open a physics world or copy the retained state of a live session.
-function describe(subject) {
-  if (!subject || typeof subject !== 'object') throw TypeError('Expected a component');
-  if (views.has(subject)) return views.get(subject);
-  const node = subject.component ?? subject;
-  const part = node.placement?.component ?? node;
-  const ports = interfaceOf(node);
-  let physical;
-  const view = Object.freeze({
-    id: subject.id ?? node.id ?? node.name,
-    kind: node.kind ?? node.name,
-    inputs: ports.inputs, outputs: ports.outputs,
-    inputTypes: ports.inputTypes, outputTypes: ports.outputTypes,
-    inletLabels: node.inletLabels, typeLabels: node.typeLabels,
-    state: node.state, transition: node.transition, label: node.label,
-    geometry: node.geometry ?? part.evidence?.source,
-    limits: node.limits ?? part.evidence?.scope, source: node.source,
-    lessonId: node.lessonId, probe: node.probe, presentation: node.presentation ?? part.presentation,
-    fixture: part.fixture, subdivisions: part.subdivisions,
-    get children() { return node.children ?? empty; },
-    get wires() { return node.wires ?? empty; },
-    get composite() { return this.children.length > 0; },
-    get level() { return node.level ?? 0; },
-    capabilities: Object.freeze({
-      semantic: typeof node.session === 'function' || typeof node.semantic === 'function',
-      get physical() {
-        // Check implementations lazily. Placement and frame agreement still
-        // belong to the installation, which can reject the assembled model.
-        return physical ??= typeof part.physical === 'function'
-          ? part.physicalSupported === true
-          : !!node.children?.length && node.children.every(c => describe(c).capabilities.physical);
-      },
-    }),
-  });
-  views.set(view, view);
-  if (Object.isFrozen(subject) && Object.isFrozen(node)) views.set(subject, view);
-  return view;
+class Placement extends ComponentProtocol {
+  definition() { return project(this); }
 }
 
 // A reusable definition. Runtime state belongs to an execution, not this object.
-export class Component {
+export class Component extends ComponentProtocol {
   // The same structural contract admits a semantic-only leaf or a whole board.
   static leaf = leaf;
   static compose = compose;
@@ -73,27 +40,16 @@ export class Component {
   static compile = compile;
   static describe = describe;
 
-  // Installation may change geometry, while the public protocol stays fixed.
-  static assertInterface(expected, actual) {
-    const a = describe(expected), b = describe(actual);
-    if (a.id !== b.id) throw Error('Installation changed id');
-    for (const side of ['input', 'output']) {
-      const ports = side + 's', types = side + 'Types';
-      if (a[ports].length !== b[ports].length || a[ports].some((p,i) => p !== b[ports][i]))
-        throw Error('Installation changed ' + ports);
-      for (const port of a[ports]) {
-        const left = a[types][port], right = b[types][port];
-        if (left.length !== right.length || left.some(t => !right.includes(t)))
-          throw Error('Installation changed ' + types + ' at ' + port);
-      }
-    }
-  }
+  static assertInterface = assertInterface;
+
+  definition() { return project(this); }
 
   constructor({
-    name, ports, evidence, expectedDuration, semantic, physical,
+    name, ports, evidence, expectedDuration, semantic, physical, inputTypes, outputTypes,
     initialState = null, lattice = null, physicalSupported = true, elevation = 'level',
-    subdivisions = 4, fixture = null, presentation = {},
+    subdivisions = 4, fixture = null, presentation = {}, probe, optimization, stockProfile,
   }) {
+    super();
     if (!name || typeof semantic !== 'function' || typeof physical !== 'function') {
       throw new Error('Component requires a name and both implementations');
     }
@@ -105,6 +61,9 @@ export class Component {
     if (!Number.isFinite(expectedDuration) || expectedDuration < 0) throw new Error('Invalid expected duration');
     if (!Number.isSafeInteger(subdivisions) || subdivisions < 1) throw Error('Invalid subdivisions');
     this.subdivisions = subdivisions;
+    this.stockProfile = stockProfile;
+    this.probe = freeze(structuredClone(probe));
+    this.optimization = freeze(structuredClone(optimization));
     this.fixture = freeze(structuredClone(fixture));
     this.presentation = freeze(structuredClone(presentation));
     this.level = 0; // Primitive; assemblies derive their level from children.
@@ -116,10 +75,28 @@ export class Component {
     this.physicalSupported = physicalSupported && this.elevationIssues.length === 0;
     this.expectedDuration = expectedDuration; // seconds at semantic speed 1
     this.name = name;
+    this.id = /^[a-zA-Z0-9_-]+$/.test(name) && !Object.hasOwn(Object.prototype, name) ? name : 'part';
     this.ports = freeze(structuredClone(ports));
-    Object.assign(this, fromFrames(this.ports));
+    const boundary = fromFrames(this.ports, {inputTypes, outputTypes});
+    this.inputs = boundary.inputs;
+    this.outputs = boundary.outputs;
+    // A factory can derive a new part with {...part, ports}. Generated default
+    // types follow the new frames. Explicit restrictions must be carried over.
+    Object.defineProperties(this, {
+      inputTypes: {value: boundary.inputTypes, enumerable: inputTypes !== undefined},
+      outputTypes: {value: boundary.outputTypes, enumerable: outputTypes !== undefined},
+    });
     this.evidence = freeze(structuredClone(evidence));
-    this.semantic = semantic;
+    // Preserve the single-passage API for the circuit interpreter.
+    this.semantic = function(request) {
+      if (!request?.marble) return this.definition().session(request);
+      const {input, marble} = request;
+      if (this.inputTypes[input]?.length < materials.length) assertMaterial(this.inputTypes, input, marble.material);
+      const result = semantic.call(this, request);
+      if (this.outputTypes[result.output]?.length < materials.length)
+        assertMaterial(this.outputTypes, result.output, result.marble?.material);
+      return result;
+    };
     this.physical = physical;
     Object.freeze(this);
   }
@@ -128,6 +105,6 @@ export class Component {
     if (typeof id !== 'string' || !/^[a-zA-Z0-9_-]+$/.test(id)) throw new Error('Invalid instance ID');
     if (!Array.isArray(position) || position.length !== 3 || !position.every(Number.isFinite)) throw new Error('Invalid instance position');
     if (!Number.isFinite(yaw)) throw new Error('Invalid yaw');
-    return Object.freeze({id, component: this, yaw, position: Object.freeze([...position])});
+    return Object.freeze(Object.assign(new Placement(), {id, component: this, yaw, position: Object.freeze([...position])}));
   }
 }

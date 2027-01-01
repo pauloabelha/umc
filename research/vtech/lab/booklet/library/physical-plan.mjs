@@ -1,55 +1,7 @@
-import {Component} from '../../../../../src/component.js';
-import {compileMechanics} from '../../../../../src/mechanics/contract.js';
-import {Circuit} from '../../../../../src/circuit.js';
-import {physicalWorld} from '../../../../../src/backends/physical.js';
+import {physicalPlan, assemble, openPhysical} from '../../../../../src/installation.js';
+export {physicalPlan};
 
-// Each group publishes aliases for leaf sockets. Only wires between children
-// become physical connections. A public inlet or outlet adds no track.
-export function physicalPlan(node) {
-  const plan = Component.compile(node);
-  const parts = [], missing = [], ids = new Set();
-  const sockets = plan.leaves.map(({node: leaf, path}) => {
-    const view = Component.describe(leaf);
-    const instance = leaf.placement;
-    const key = path.join('/');
-    const ports = new Map();
-    if (!instance?.component) {
-      missing.push(key + ' (' + view.kind + ') has no placed part');
-      return ports;
-    }
-    if (ids.has(instance.id)) missing.push(key + ' repeats placement ID ' + instance.id);
-    ids.add(instance.id);
-    parts.push(instance);
-    if (!view.capabilities.physical) missing.push(key + ' has no physical implementation');
-    const actual = Component.describe(instance);
-    for (const side of ['input', 'output']) {
-      for (const port of view[side + 's']) {
-        if (!actual[side + 's'].includes(port) || leaf.frames?.[port]?.direction !== side)
-          missing.push(key + '.' + port + ' has no matching ' + side + ' socket');
-        else ports.set(port, Object.freeze({component: instance.id, port}));
-      }
-    }
-    return ports;
-  });
-  const endpoint = ({component, port}) => sockets[component].get(port);
-  const expose = side => Object.freeze(Object.fromEntries(
-    Object.entries(side).map(([name, socket]) => [name, endpoint(socket)])));
-  const connections = [];
-  for (const link of plan.links) {
-    const from = endpoint(link.from), to = endpoint(link.to);
-    if (from && to) connections.push(Object.freeze({from, to}));
-  }
-  return Object.freeze({
-    inputs: expose(plan.inputs), outputs: expose(plan.outputs),
-    parts: Object.freeze(parts), connections: Object.freeze(connections), missing: Object.freeze(missing),
-  });
-}
-
-function assemble({parts, connections, missing}, options) {
-  if (missing.length) throw Error('Incomplete physical placement. ' + missing[0]);
-  return new Circuit(parts, {...options, connections});
-}
-
+// Compatibility for callers that also inspect or audit a placed circuit.
 export class VTechBuilder {
   #plan;
   #backend;
@@ -63,33 +15,17 @@ export class VTechBuilder {
     return (this.#plan ??= physicalPlan(this.component));
   }
   semantic(state) {
-    return this.component.session(state);
+    return this.component.semantic(state);
   }
   timed(model, options) {
-    return compileMechanics(this.component, model, options);
+    return this.component.timed(model, options);
   }
   circuit(options) {
     return assemble(this.plan, options);
   }
-  async physics(options = {}) {
-    // A mixed mechanism installation can own a single live world even
-    // when its joints and forces cannot be expressed as a static Circuit.
-    if (this.#backend) {
-      const installed = await this.#backend.physics(this.component, options);
-      try {
-        const actual = installed?.component;
-        if (typeof actual?.session !== 'function') throw Error('Missing installed Component');
-        Component.assertInterface(this.component, actual);
-        if (typeof installed.step !== 'function' || typeof installed.snapshot !== 'function')
-          throw Error('Missing physical session');
-        return installed;
-      } catch (error) {
-        installed?.dispose?.();
-        throw error;
-      }
-    }
-    const {timestep, ...circuit} = options;
-    return physicalWorld(this.circuit(circuit), {timestep});
+  physics(options) {
+    if (this.#backend) return openPhysical(this.component, options, this.#backend.physics.bind(this.#backend));
+    return this.component.physics(options);
   }
   check(exp) {
     return checkPlan(this.plan, exp);

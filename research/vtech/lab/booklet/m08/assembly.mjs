@@ -16,6 +16,14 @@ const transfer = ({marble}) => ({marble, output: 'out'});
 export function funnel({rim, top, ...p} = candidate, extraPorts = {}) {
   return new Component({
     name: 'M-08 funnel',
+    stockProfile: 'M-08 funnel',
+    presentation: {
+      transport: {
+        source: 'research/vtech/lab/booklet/m08/assembly.mjs',
+        transition: 'Guide an arrival to the common neck.',
+      },
+    },
+    optimization: {transparent: true},
     elevation: 'fall',
     expectedDuration: 1,
     ports: {
@@ -48,6 +56,8 @@ export function bitModule(bit, neck = candidate.bottom - candidate.neck) {
   if (bit !== 0 && bit !== 1) throw Error('Invalid M-08 pose');
   return new Component({
     name: 'M-08 Bit',
+    stockProfile: 'M-08 Bit',
+    probe: {binary: true, materialIndependent: true},
     elevation: 'fall',
     expectedDuration: 1,
     initialState: bit,

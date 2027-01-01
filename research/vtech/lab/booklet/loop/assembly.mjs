@@ -25,6 +25,14 @@ export function bevel() {
   const vertices = plate.shape.vertices.flatMap((_, i, v) => (i % 3 ? [] : relative(v.slice(i, i + 3))));
   return new Component({
     name: 'Beveled seam',
+    stockProfile: 'Beveled seam',
+    presentation: {
+      transport: {
+        source: 'research/vtech/lab/booklet/loop/assembly.mjs',
+        transition: 'Carry the marble onto the next lift.',
+      },
+    },
+    optimization: {transparent: true},
     elevation: 'fall',
     expectedDuration: 1,
     ports: {in: port('input', [0, 0, 0], [-1, 0, 0]), out: port('output', relative(second), [1, 0, 0])},
@@ -143,7 +151,7 @@ export function makeLoop({
 // lead back to an ordinary M-08 inlet; an unwired or cycling path is an error.
 // The third slot of a UMC switch is the absent Blind port.
 export function ordinaryWires(circuit) {
-  const bits = circuit.instances.filter((i) => i.component.name === 'M-08 Bit');
+  const bits = circuit.instances.filter((i) => i.component.probe?.binary);
   function target(lever, side) {
     const seen = new Set();
     let port = circuit.next(lever.id, side);

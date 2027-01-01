@@ -1,10 +1,7 @@
 // Adapt the placed board experiments to the same control and observation
 // interface. Only these backends know how their input is admitted.
 import {portFields} from './controls.mjs';
-import {makeCompact} from './compact/assembly.mjs';
-import {createSimple} from './loop/simple.mjs';
-import {passage} from './m08/board.mjs';
-import {createLoop} from './loop/index.mjs';
+import {checkPlacement} from './library/physical-plan.mjs';
 
 const skinNote =
   'The exterior follows the kit guides and photos. Inside exposes the rocker. Colliders shows the surfaces used for contact. Dimensions are estimates.';
@@ -31,34 +28,17 @@ export function boardProjection(exp) {
   };
 }
 
-export function boardRun(kind, input, mode, {builder, assembly}) {
-  const node = builder.component;
+export function boardRun(node, input, mode, {builder, assembly}) {
+  // Legacy callers may still supply the builder in their options.
+  node = builder?.component ?? node;
+  const {bench} = node;
+  if (!bench?.open) throw Error('Missing bench contract for ' + node.id);
   const seeded = !node.inputs.length;
   const closed = !node.outputs.length;
   const physical = mode === 'physics';
-  const counter = kind === 'counter';
-  const compact = kind === 'loop';
-  const width = assembly.parts?.filter((p) => p.kind === 'M-08 Bit').length;
+  const width = assembly.circuit.instances.filter(i => i.component.probe?.binary).length;
   const format = (n) => n.toString(2).padStart(width, '0');
-  const masses = {B: 0.002, C: 0.004};
   let cut = false;
-
-  function caption(material) {
-    if (seeded) return 'Closed circuit · the same marble crosses the lift inlet on each lap.';
-    if (!closed)
-      return 'B · normal marble. Gravity and contact determine the exit. Hinge and receiver dimensions are estimates.';
-    if (!physical)
-      return (
-        'One ' + material + ' marble. Step through each named outlet. A lap ends at the funnel neck.'
-      );
-    if (counter)
-      return 'Candidate · thirteen powered lifts. Stock fit open. Some mating surfaces overlap.';
-    return (
-      'One shared wheel · ' +
-      masses[material] * 1000 +
-      ' g marble. The Y guide, rim, mounts and wheel are experimental.'
-    );
-  }
 
   function read(s) {
     const clock = physical ? s.current.time.toFixed(2) + ' s' : s.current.time + ' steps';
@@ -67,7 +47,7 @@ export function boardRun(kind, input, mode, {builder, assembly}) {
       : 'Run ' +
         s.laps +
         (s.status === 'ready' && s.exit != null
-          ? ' · ' + (s.exit === -3 ? (kind === 'dec' ? 'underflow' : 'overflow') : 'exit ' + s.out)
+          ? ' · ' + (s.exit === -3 ? bench.final : 'exit ' + s.out)
           : '');
     return {
       current: s.current,
@@ -121,7 +101,7 @@ export function boardRun(kind, input, mode, {builder, assembly}) {
       // The single-pass and counter contact models use a fixed test body.
       // Only expose choices that the selected backend can actually run.
       const fields = portFields(node)
-        .filter((f) => f.id !== 'material' || compact || !physical)
+        .filter((f) => f.id !== 'material' || bench.variableMass || !physical)
         .map((f) => ({...f, change: reload}));
       const toggle = () => {
         cut = !cut;
@@ -137,21 +117,9 @@ export function boardRun(kind, input, mode, {builder, assembly}) {
       return closed ? {cut: {label: cut ? 'Reconnect' : 'Disconnect', disabled: false}} : {};
     },
     async open({material = seeded ? input : 'B'}) {
-      const run = seeded
-        ? await createSimple({mode, cut, material, base: assembly, builder})
-        : closed
-          ? await createLoop({
-              bit: input,
-              mode,
-              cut,
-              counter,
-              material,
-              make: cut ? (counter ? undefined : makeCompact) : () => assembly,
-              ...(compact && {mass: masses[material]}),
-            })
-          : await passage(kind, input, assembly);
+      const run = await bench.open({component: node, assembly, input, mode, cut, material});
       try {
-        if (!cut) builder.check(run.exp);
+        if (!cut) checkPlacement(node, run.exp);
       } catch (error) {
         run.dispose();
         throw error;
@@ -160,7 +128,7 @@ export function boardRun(kind, input, mode, {builder, assembly}) {
         exp: run.exp,
         scene: {loop: closed, color: material === 'C' ? 0xde5728 : 0x029bb4},
         skinNote: seeded ? '' : skinNote,
-        caption: caption(material),
+        caption: bench.caption(material, physical),
         data: {material},
         start: run.drop,
         snapshot: run.snapshot,

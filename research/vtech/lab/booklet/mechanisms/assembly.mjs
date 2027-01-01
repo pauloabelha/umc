@@ -1,5 +1,5 @@
 import {elaborateRoom} from '../../../papers/umc-course/engine/room-topology.mjs';
-import {deviceOutlet} from './contracts.mjs';
+import {deviceContact} from './contracts.mjs';
 
 // Each refinement exposes exactly the ports of the original room device.
 // "from" and "to" are stable sockets. A link here is a *testable handoff*,
@@ -36,7 +36,8 @@ export function admittedTypes(waiting) {
   return Object.keys(materials).filter(type => type !== waiting);
 }
 export function checkInput(board, material, inlet, waiting) {
-  if (!Object.hasOwn(materials,material) || !Object.hasOwn(board.entries,inlet))
+  const known = board.inputs ? board.inputs.includes(inlet) : Object.hasOwn(board.entries, inlet);
+  if (!Object.hasOwn(materials,material) || !known)
     throw Error('Illegal marble or inlet');
   if (!admittedTypes(waiting).includes(material)) throw Error('Expected the other material');
 }
@@ -63,11 +64,12 @@ export function devicePaths(board, cut = null) {
   const kinds = new Map(board.children.map(c=>[c.id,c.kind]));
   const mouths = new Map([...Object.values(board.entries), ...wires.values()].map(s=>{
     const [id,input]=s.split('.');
-    return [s,{id,input,kind:kinds.get(id)}];
+    const kind = kinds.get(id);
+    return [s, {id, input, kind, contact:deviceContact(kind)}];
   }));
   function visit(port, first, second, site, observe) {
-    const {kind,input,id}=mouths.get(port);
-    const out=deviceOutlet(kind,input,first,second);
+    const {kind,input,id,contact}=mouths.get(port);
+    const out=contact(input,first,second);
     const from=out && id+'.'+out;
     const to=wires.get(from)??null,exit=board.exits[from]??null;
     if(observe)observe({site,id,kind,enter:port,from,to,exit,balls:second?[first,second]:[first]});
@@ -110,4 +112,49 @@ export function createSemantics(name, cut = null) {
   return {drop, step, history, get tick(){return tick}, get status(){return status},
     get waiting(){return waiting}, get active(){return port?.split('.')[0] ?? (waiting ? board.id+'/tray' : null)},
     get balls(){return [...balls]}};
+}
+
+// The viewer advances the component's own interpreter one round at a time.
+// Retained marbles and pending movements come from the session snapshot.
+export function preview(component) {
+  const session = component.semantic(), history = [], plan = component.compile();
+  const resting = () => Object.values(session.state.children).find(child => child.held.length);
+  let tick = 0, pending, status = resting() ? 'waiting' : 'ready';
+  return {
+    history,
+    get tick() { return tick; },
+    get status() { return status; },
+    get waiting() { return resting()?.held[0].material ?? null; },
+    get active() {
+      const inlet = pending && plan.inputs[pending.inlet];
+      if (inlet) return plan.leaves[inlet.component].node.id;
+      return Object.keys(session.state.pending)[0]?.split('.')[0] ?? resting()?.id;
+    },
+    get balls() {
+      const current = resting()?.held ?? [];
+      const moving = pending ? [pending.token] : Object.values(session.state.pending).flat();
+      return [...current, ...moving].map(token => token.material);
+    },
+    canDrop(material, inlet) {
+      return status !== 'running' && component.inputs.includes(inlet) &&
+        admittedTypes(this.waiting).includes(material);
+    },
+    drop(material, inlet) {
+      if (status === 'running') throw Error('Not ready');
+      checkInput(component, material, inlet, this.waiting);
+      let id = 'visitor-' + tick;
+      if (resting()?.held[0].id === id) id += '-new';
+      pending = {inlet, token: {id, material}};
+      status = 'running';
+    },
+    step() {
+      if (status !== 'running') return;
+      const result = session.step(pending ? {[pending.inlet]: [pending.token]} : {});
+      pending = null;
+      status = result.status;
+      const exit = Object.keys(result.outputs).find(key => result.outputs[key].length);
+      const balls = exit ? result.outputs[exit].map(token => token.material) : this.balls;
+      history.push({tick: ++tick, balls, exit, status});
+    },
+  };
 }

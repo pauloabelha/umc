@@ -94,6 +94,7 @@ export function confluence({
   });
   return new Component({
     name: 'Passive Y',
+    stockProfile: 'Passive Y',
     ports: {left: port(paths[reverse ? 1 : 0][0]), right: port(paths[reverse ? 0 : 1][0]), out: port([length, -drop, 0], true)},
     evidence: {
       source: 'Proposed two-rail return fixture for sorter or rocker outlets',

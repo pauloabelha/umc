@@ -5,28 +5,15 @@ import {drops, wheelRise, proposedFall} from '../compact/drops.mjs';
 import {makeLoop} from '../loop/assembly.mjs';
 import {makeCompact} from '../compact/assembly.mjs';
 
-const clear = new Set([
-  'StraightTrack',
-  'Curve90',
-  'Ramp',
-  'Beveled seam',
-  'M-08 funnel',
-  'FerryElevator',
-  'Y collector',
-  'T-08',
-  'M-03',
-  'B-01',
-  'T-17',
-]);
 const base = {
   serialized: true,
-  transparent: (n) => clear.has(n.kind),
-  structure: (n) => ['Support cube', 'Mounting seat'].includes(n.kind),
-  opaque: (n) => n.kind === 'Shared bit',
+  transparent: n => !!n.optimization?.transparent,
+  structure: n => !!n.optimization?.structure,
+  opaque: n => !!n.optimization?.opaque,
 };
-const pinWheel = (n) => base.opaque(n) || n.kind === 'FerryElevator';
+const pinWheel = n => base.opaque(n) || n.optimization?.lift;
 const lift = {id: 'Lift', rise: wheelRise};
-function levels(id) {
+function levels(id, pinned = false) {
   // The two-step loss includes the inlet collector. It is a hypothesis
   // about a mounting, not a measurement of the M-08 alone.
   const heights = {[id + '.drop']: 0, 'elevator.in': 0, 'elevator.out': wheelRise};
@@ -36,7 +23,7 @@ function levels(id) {
   }
   return {
     ...base,
-    opaque: id === 'simple-loop' ? pinWheel : base.opaque,
+    opaque: pinned ? pinWheel : base.opaque,
     lift,
     drops,
     riseNeeded: ({from, to}) => heights[to] - heights[from],
@@ -44,34 +31,39 @@ function levels(id) {
 }
 const installed = (exp) =>
   exp.circuit.contract({id: 'direct-loop', entries: {drop: 'funnel.drop'}, exits: {}});
-const wheels = (paths) => [...paths.pass.values()].filter((n) => n.kind === 'FerryElevator').length;
-function plan(root, policy) {
+const wheels = (paths) => [...paths.pass.values()].filter(n => n.optimization?.lift).length;
+function plan(root, policy, fixed = 0) {
   const result = optimize(root, policy);
   return {
     ...result,
-    before: wheels(result.original) + (root.id === 'simple-loop' ? 1 : 0),
-    planned: result.stages === null ? null : result.stages + (root.id === 'simple-loop' ? 1 : 0),
+    before: wheels(result.original) + fixed,
+    planned: result.stages === null ? null : result.stages + fixed,
   };
 }
 
-export function planChapter(root, id) {
-  if (root.kind === 'Shared bit' || id === 'direct-shared')
-    return {
-      node: root,
-      protected:
-        'The helper and control can move together. Keep their paths, timing and retained marble intact.',
-    };
-  if (id === 'barrel')
-    return {
-      node: root,
-      protected: 'The tray releases a pair together. Its receiver must carry both marbles.',
-    };
-  if (!root.children.length) return {node: root, protected: 'A leaf has no internal wires to shorten.'};
-  if (id === 'direct-loop') {
+// Component-owned rewrite policies keep their own geometry and witnesses.
+export const simplePolicy = Object.freeze({
+  note: 'The lift inlet marks a completed lap. A three-level lift needs three levels of descent. The installed model uses a separate 60 mm rise and ramp.',
+  plan: root => plan(root, levels(root.id, true), 1),
+});
+export const counterPolicy = Object.freeze({
+  note: 'One lift after B can feed the lift shared with A. This assumes two levels per stage and level joins. The simulator still runs the thirteen-wheel reference.',
+  plan: root => plan(root, levels(root.id)),
+});
+export const loopPolicy = Object.freeze({
+  note: 'Both arms feed the same wheel. It raises the marble three levels. A T-08 drops one on the way back. This is the candidate running above.',
+  plan(root) {
     const bit = routesOf(root, base).kept.get('A').initialState().value;
-    return plan(installed(makeLoop({bit})), levels(id));
-  }
-  return plan(root, ['simple-loop', 'direct-counter'].includes(id) ? levels(id) : base);
+    const original = installed(makeLoop({bit}));
+    return plan(original, levels(original.id));
+  },
+});
+
+export function planChapter(root) {
+  const policy = root.optimization;
+  if (policy?.protected) return {node: root, protected: policy.protected};
+  if (!root.children.length) return {node: root, protected: 'A leaf has no internal wires to shorten.'};
+  return policy?.plan ? policy.plan(root) : plan(root, base);
 }
 
 // A lower bound alone cannot install a board. Admit the independently
@@ -92,9 +84,9 @@ export function checkLoop(result, exp, pitch) {
   const y = (id, p) => c.port(id, p).position[1];
   for (const route of actual.routes) {
     const label = (n) =>
-      n.kind === 'FerryElevator'
+      n.optimization?.lift
         ? 'Lift'
-        : n.kind === 'Ramp'
+        : n.placement?.component.evidence?.dropLeaf
           ? n.placement.component.evidence.dropLeaf
           : n.inputs.length > 1
             ? 'Join'

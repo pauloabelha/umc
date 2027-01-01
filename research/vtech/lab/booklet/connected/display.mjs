@@ -119,7 +119,6 @@ export function boardView(rig) {
     poses,
     mechanisms,
     word: snapshot.word,
-    ...(rig.component.id==='RF'?{xy:String(snapshot.word&1)+String((snapshot.word>>1)&1), digit:(snapshot.word&1)^((snapshot.word>>1)&1)}:{}),
     width: rig.rooms.length,
     balls,
     activeIds: snapshot.activeIds,

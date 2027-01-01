@@ -178,7 +178,7 @@ function setLayer(next, inspectWiring = false) {
     active.activate?.(sessions.get(key));
   } else if (active.host === 'upper-window') renderUpper();
   else showCircuit();
-  const opening = lesson.id === 'direct-loop';
+  const opening = !!lesson.component.visits;
   $('loop-observation').hidden = $('loop-insight').hidden = !opening;
   $('loop-map').hidden = !opening || mode === 'umc';
   if (opening) {
@@ -191,23 +191,17 @@ function setLayer(next, inspectWiring = false) {
 // Predict the intact circuit from its initial pose, independently of the
 // animation, its clock, and any cuts applied in the bench experiment.
 function showVisits(material) {
-  const marble = {id: 'traveller', material};
-  const {events} = lesson.component.session().run({drop: [marble]}, {limit: 64});
-  const visits = events.filter((e) => e.id === 'A');
+  const visits = lesson.component.visits(material);
   const tbody = $('loop-observation').querySelector('tbody');
   tbody.replaceChildren();
-  for (const e of visits.slice(0, 4)) {
+  for (const cells of visits) {
     const row = tbody.insertRow();
-    row.insertCell().textContent = e.token.material;
-    row.insertCell().textContent = e.before.value + ' → ' + e.after.value;
-    for (const side of ['left', 'right'])
-      row.insertCell().textContent = e.output === side ? e.emitted[0].material : '∅';
-    row.insertCell().textContent = e.output === 'right' ? '0' : '1';
+    for (const value of cells) row.insertCell().textContent = value;
   }
   text('loop-key', material + ' is the same marble each time. ∅ means no marble.');
 }
 $('circuit-window').addEventListener('change', (e) => {
-  if (lesson.id === 'direct-loop' && e.target.dataset.field === 'material') showVisits(e.target.value);
+  if (lesson.component.visits && e.target.dataset.field === 'material') showVisits(e.target.value);
 });
 $('inspect-flow').onclick = () => setLayer(mode, true);
 function showCircuit() {

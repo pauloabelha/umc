@@ -18,7 +18,10 @@ function flushEnd({shape,rotation,position},reach) {
 
 // Eight-pocket continuously driven rotor. Dimensions/contact geometry are estimates.
 // Visual references: archived VTech Ultimate manual p.6 and images/wheel-closeup.jpg.
-export function ferry({expectedDuration=5,geometry,clearance=geometry?.cubePitch ? .010 : null}={}) {
+export function ferry({
+  expectedDuration=5, geometry, clearance=geometry?.cubePitch ? .010 : null,
+  transportSource='src/components/ferry.js',
+}={}) {
   const {tilt=-.18,ringRadius=.055,rise=.06,reach=.18,intake=.075,friction=.002}=geometry??{};
   const depth=.038,pocketRadius=.016,outerRadius=geometry?ringRadius+.022:.077,period=8;
   const baseRotation=multiply(yawRotation(-Math.PI/2),[Math.sin(tilt/2),0,0,Math.cos(tilt/2)]);
@@ -112,8 +115,15 @@ export function ferry({expectedDuration=5,geometry,clearance=geometry?.cubePitch
       throw Error('Expected five levels forward and three levels up');
     Object.assign(dimensions,{cubePitch,riseLevels:3});
   }
-  return new Component({name:'FerryElevator',expectedDuration,elevation:'rise',subdivisions:16,
-    presentation:{traceColor:'blue'},
+  return new Component({name:'FerryElevator', stockProfile: 'FerryElevator',optimization:{transparent:true,lift:true},expectedDuration,elevation:'rise',subdivisions:16,
+    presentation: {
+      traceColor: 'blue',
+      transport: {
+        source: transportSource,
+        transition: `Raise the same marble ${-1000 * dimensions.drop} mm from intake to outlet.`,
+        state: 'No logical memory. The eight-pocket rotor turns continuously, even between arrivals.',
+      },
+    },
     fixture:{point:[.02,0,0], clearance:.001, timeout:20, allowMissedPlane:true},
     ports:{in:{direction:'input',position:[0,0,0],normal:[-1,0,0],up:[0,1,0]},out:{direction:'output',position:out,normal:[1,0,0],up:[0,1,0]}},
     evidence:{status:'approximate',source:'VTech Ultimate manual p.6; references/vtech/images/wheel-closeup.jpg',

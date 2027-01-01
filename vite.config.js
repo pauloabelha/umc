@@ -28,6 +28,7 @@ const shelf = {
 };
 export default defineConfig({
   plugins: [shelf],
+  worker: {format: 'es'},
   resolve: {
     alias: {
       'node:assert/strict': fileURLToPath(

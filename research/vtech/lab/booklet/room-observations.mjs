@@ -1,21 +1,8 @@
 // Presentation of a worker snapshot only. These labels have no say in
 // admission, readiness, routing or the exit observed by the installation.
-export function installationNote(parts, semantic, layout) {
-  const lifts = parts.returnExp.parts.filter((p) => p.kind === 'FerryElevator').length;
-  if (parts.slots) {
-    const note = semantic
-      ? 'Markers show leaf contacts.'
-      : layout==='rf-connected' ? 'Connected candidate: custom Merge and return adapters; stock fit remains open.' : 'Track joins and lift clearances are experimental.';
-    return lifts + ' powered wheels · ' + note + ' Prepare loads a B in each room. Run releases one C.';
-  }
-  const note = semantic
-    ? 'Each marker identifies the contacted part. B must return before the next request.'
-    : layout === 'shared'
-      ? 'Two custom Y guides share the lifts. Try Branch twice and Blind twice. A taller rim at X and a rebalanced barrel are experimental.'
-      : layout === 'compact'
-        ? 'Three-level lifts and custom adapters. From 0, Branch then Blind loses B at the barrel.'
-        : 'Experimental 40 mm extension at merge3. Repeated Blind can fail. Wait for B to return.';
-  return lifts + ' powered wheels · ' + note;
+export function installationNote(parts) {
+  const lifts = parts.returnExp.bodies.filter(body => body.drive).length;
+  return lifts + ' powered wheels · ' + parts.caption;
 }
 
 export function roomReading({view, phase, status, latest, tick, events, completed}, semantic) {
@@ -50,13 +37,13 @@ export function roomReading({view, phase, status, latest, tick, events, complete
       ready: phase === 'ready',
       observedExit: row?.exit ?? '',
       word: view.word,
-      ...(view.xy!==undefined?{poses:view.xy,digit:view.digit}:{}),
+      ...view.reading?.dataset,
       time,
       out: status === 'pass' ? latest.exit : '',
     },
     text: [
       !board && crossing && crossing.material + ' crossed D',
-      view.xy!==undefined ? 'XY = '+view.xy+' · digit '+view.digit : board ? view.word.toString(2).padStart(view.width, '0') : 'D = ' + view.word,
+      view.reading?.text ?? (board ? view.word.toString(2).padStart(view.width, '0') : 'D = ' + view.word),
       label,
       semantic ? tick + (tick === 1 ? ' round' : ' rounds') : time.toFixed(2) + ' s',
     ]

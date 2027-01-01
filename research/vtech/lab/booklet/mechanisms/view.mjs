@@ -1,9 +1,8 @@
 import {viewToolbar} from '../view-toolbar.mjs';
 import {stageWithTools, observations} from '../player.mjs';
 import {playback, portFields} from '../controls.mjs';
-import {admittedTypes, assemblies, createSemantics} from './assembly.mjs';
-import {notes, reading} from './observations.mjs';
-import {createPhysical} from './physical.mjs';
+import {preview} from './assembly.mjs';
+import {reading} from './observations.mjs';
 import {createScene} from './scene.mjs';
 
 const el = (tag, text = '', cls = '') =>
@@ -13,12 +12,8 @@ const press = (b, value) => b.setAttribute('aria-pressed', String(value));
 function references(board, info) {
   const box = el('details', '', 'evidence');
   box.append(el('summary', 'Wiring and evidence'), el('p', info.scope), el('p', info.proof));
-  const wires = [
-    ...Object.entries(board.entries).map(([p, to]) => [board.id + '.' + p, to]),
-    ...board.edges.map((e) => [e.from, e.to]),
-    ...Object.entries(board.exits).map(([from, p]) => [from, board.id + '.' + p]),
-  ];
-  box.append(el('pre', wires.map((pair) => pair.join(' → ')).join('\n')));
+  const edges = board.wires.map(({from, to}) => from + ' → ' + to);
+  box.append(el('pre', edges.join('\n')));
   box.append(el('p', info.appearance));
   const links = el('div', '', 'bar');
   for (const [title, path] of [
@@ -38,9 +33,9 @@ function references(board, info) {
   return box;
 }
 
-export function createMechanismView(name, host, component) {
-  const info = notes(name),
-    board = assemblies[name];
+export function createMechanismView(component, host) {
+  const board = component.describe();
+  const info = board.presentation.notes;
   const semantic = el('div'),
     panel = el('div'),
     physical = el('div');
@@ -65,6 +60,8 @@ export function createMechanismView(name, host, component) {
     playing = false;
   let rig, net, scene;
   const current = () => (live ? rig : net);
+  const controls = new WeakMap();
+  const types = [...new Set(Object.values(component.inputTypes).flat())];
   const view = viewToolbar(modes, {
     flat: (on) => scene.flat(on),
     appearance: (mode) => scene.appearance(mode),
@@ -81,7 +78,7 @@ export function createMechanismView(name, host, component) {
     for (const b of legend.children) press(b, b.dataset.part === leaf?.id);
   }
   for (const leaf of board.children) {
-    const b = button(leaf.kind + ' · ' + leaf.id.split('/')[1], () => scene.focus(leaf.id));
+    const b = button(leaf.kind + ' · ' + leaf.id.split('/').at(-1), () => scene.focus(leaf.id));
     b.dataset.part = leaf.id;
     legend.append(b);
   }
@@ -93,7 +90,7 @@ export function createMechanismView(name, host, component) {
   const bar = playback(actions, {
     fields: portFields(component),
     run: ({material, inlet}) => {
-      current().drop(material, inlet);
+      controls.get(current()).send(inlet, material);
       if (live) scene.paths?.sample(rig.snapshot().balls[0], true);
       credit = 0;
       setPlaying(true);
@@ -144,7 +141,8 @@ export function createMechanismView(name, host, component) {
     bar.update({
       phase: busy ? (playing ? 'running' : 'paused') : state.status === 'fail' ? 'failed' : 'ready',
       canStep: busy,
-      fields: {material: {allowed: admittedTypes(state.waiting)}},
+      fields: {material: {allowed: busy ? types : types.filter(m => controls.get(state).allowed(m).length)}},
+
     });
     trails.hidden = !live || !scene.paths;
     scene.paths?.show(live && trails.getAttribute('aria-pressed') === 'true');
@@ -179,19 +177,24 @@ export function createMechanismView(name, host, component) {
     for (const b of legend.children) b.disabled = true;
     status.textContent = 'Loading components…';
     try {
-      const candidate = await createPhysical(name);
+      const candidate = await component.physics();
       if (disposed || version !== epoch) {
         candidate.dispose();
         return;
       }
       rig = candidate;
-      net = createSemantics(name);
+      net = preview(component);
+      controls.set(net, component.admissions(net));
+      controls.set(rig, component.admissions(rig));
       scene = createScene(stage, board, rig, focus);
       view.enable(true);
       for (const b of legend.children) b.disabled = false;
       view.reset();
       update();
     } catch (err) {
+      if (disposed || version !== epoch) return;
+      rig?.dispose();
+      rig = null;
       status.textContent = 'Unavailable · ' + err.message;
       for (const host of [semantic, physical]) host.dataset.result = 'fail';
       bar.update({phase: 'failed'});

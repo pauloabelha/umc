@@ -2,6 +2,7 @@ import {Component} from '../../../../../src/component.js';
 import {elaborateRoom} from '../../../papers/umc-course/engine/room-topology.mjs';
 import {bitModule} from '../m08/assembly.mjs';
 import {device} from './device.mjs';
+import {sharedInstallation} from './installation.mjs';
 
 const topology = elaborateRoom();
 const entryLines = Object.freeze({S: 0, L: 1});
@@ -15,6 +16,7 @@ export function lever(part, id, pose) {
   return Component.leaf({
     id,
     kind: 'M-08 Bit',
+    stockProfile: rocker.stockProfile,
     label: part.role,
     gravity: 'fall',
     inputs: part.inputs,
@@ -42,6 +44,7 @@ export function lever(part, id, pose) {
 
 export const requestProtocol = Object.freeze({
   request: 'C',
+  setup: Object.freeze({material: 'B', port: 'helper'}),
   protocol:
     'Only one C at a time may request an operation. Each Shared Bit keeps a B helper. External B and simultaneous arrivals are probes outside this protocol.',
 });
@@ -54,6 +57,11 @@ export function roomNode(id, pose, stage = 0, template = topology, label = null)
   return Component.compose({
     id,
     kind: 'Shared bit',
+    ...(!prefix && !stage && sharedInstallation(pose)),
+    optimization: {
+      opaque: true,
+      protected: 'The helper and control can move together. Keep their paths, timing and retained marble intact.',
+    },
     presentation: {shortName: 'Shared Bit'},
     label,
     inputs: Object.keys(entryLines),

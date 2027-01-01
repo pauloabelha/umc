@@ -27,8 +27,8 @@ not such a certificate.
 ## Bind and execute
 
 Start from the [Component definition](../../COMPONENTS.md). Call
-`compileMechanics(root, model, {maxEvents, maxBranches})` or
-`new VTechBuilder(root).timed(model, options)`. Both use the same compiled
+`root.timed(model, {maxEvents, maxBranches})` or
+`compileMechanics(root, model, options)`. Both use the same compiled
 boundary and return a binding with `initialState()`, `plan`, `run` and `step`.
 
 - `model.leaf(node, path)` returns `{initialState, transition}`. The first

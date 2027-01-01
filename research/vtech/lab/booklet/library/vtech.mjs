@@ -25,7 +25,7 @@ const wheel = {
 const profiles = {
   'M-08 Bit': bit,
   FerryElevator: wheel,
-  'M-03': {basis: 'Measure bowl rim, outlet and bottom mount.'},
+  'M-03': {model: collector, basis: 'Measure bowl rim, outlet and bottom mount.'},
   'M-08 funnel': {basis: 'Measure the rim, neck and overlap with the rocker.'},
   'Passive Y': {
     basis:
@@ -57,17 +57,21 @@ function dropProfile(node, candidate, drop) {
 }
 
 function profile(node) {
-  const stock = STOCK[node.kind];
-  const candidate = node.kind === 'M-03' ? collector : node.placement?.component;
+  // A bare kit query may use a catalog key. A component's display name
+  // cannot grant a mounting, a part number or a drop.
+  const key = node.stockProfile ?? (node.describe ? undefined : node.kind);
+  const stock = Object.hasOwn(STOCK, key) ? STOCK[key] : undefined;
+  const entry = Object.hasOwn(profiles, key) ? profiles[key] : undefined;
+  const candidate = entry?.model ?? node.placement?.component;
   const {dropLeaf, dimensions} = candidate?.evidence ?? {};
   // Keep one nominal span for each part, including unplaced device
   // graphs. An installed collider can require a larger reservation.
-  const dropId = dropLeaf ?? node.kind;
+  const dropId = dropLeaf ?? key;
   const drop = drops.find((d) => d.id === dropId);
   if (drop) return dropProfile(node, candidate, drop);
   if (dropLeaf) throw Error('Unknown drop ' + dropLeaf);
   const spec =
-    profiles[node.kind] ??
+    entry ??
     (stock
       ? {size: stock.size, basis: 'Inferred from VTech ' + stock.source + '. Socket fit remains open.'}
       : null);
@@ -89,7 +93,7 @@ function profile(node) {
   // A requested envelope does not establish a drop. Keep -2 a hypothesis.
   if (stock)
     for (const [key, p] of stock.ports) {
-      const alias = node.kind === 'M-56' ? ({out: 'control', drop: 'helper'}[key] ?? key) : key;
+      const alias = node.stockAliases?.[key] ?? key;
       offsets[alias] = p[1];
     }
   if (!spec.size && candidate)
@@ -111,7 +115,7 @@ export const stockLevels = (node) => checkLevels(node, vtech);
 // Keep the two-pitch centre spacing. Registration of the extra clearance
 // column within the requested 4-wide envelope is still a design choice.
 export function bitMount(node, levels, kind = 'B-01') {
-  if (node.kind !== 'M-08 Bit') throw Error('Expected a Bit');
+  if (profile(node)?.mount !== bitMount) throw Error('Expected a Bit');
   const origin = [0, levels, 0];
   const part = {
     ...profile(node),

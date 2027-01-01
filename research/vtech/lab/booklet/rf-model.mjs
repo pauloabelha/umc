@@ -9,11 +9,6 @@ const lessons = [
     poses: choices,
     make: s => rfBit(+s[0], +s[1]),
     orders: [['READ', 'FLIP', 'READ'], ['FLIP', 'READ', 'READ']],
-    installation: {
-      layout: 'rf-connected',
-      word: poses => Number(poses[0]) + 2 * Number(poses[1]),
-      note: 'Experimental connected RF-bit. The Merge and return adapters do not yet match measured stock parts.',
-    },
     copy: [
       '07 · The Shared Bit and the RF-bit', 'RF-bit',
       'READ reports the stored digit without changing it. FLIP complements it. Two Shared Bits X and Y store the digit as the parity of their poses.',
@@ -94,7 +89,7 @@ export function rfRows(spec) {
     const node = spec.make(poses);
     const {inputs, probe} = Component.describe(node);
     for (const inlet of inputs) {
-      const session = node.session();
+      const session = node.semantic();
       const before = rfState(node, session.state).value;
       const exits = emissions(call(session, inlet, probe.request));
       const after = rfState(node, session.state).value;
@@ -111,7 +106,7 @@ export function rfRows(spec) {
 export function rfExchange(spec) {
   const node = spec.make(spec.poses[0]);
   return spec.orders.map(orders => {
-    const session = node.session();
+    const session = node.semantic();
     const exits = orders.flatMap(inlet =>
       Object.entries(call(session, inlet, spec.request)).flatMap(([port, ts]) => ts.map(() => port)),
     );

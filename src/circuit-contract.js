@@ -17,6 +17,8 @@ function primitive(circuit, instance, properties) {
     initial,
     inputs: side(component, 'input'),
     outputs: side(component, 'output'),
+    inputTypes: component.inputTypes,
+    outputTypes: component.outputTypes,
     geometry: component.evidence?.source ?? component.name,
     limits: component.evidence?.scope ?? 'Stock fit is unverified.',
     state: initial === null ? 'None' : 'Initial state ' + JSON.stringify(initial),
@@ -27,6 +29,9 @@ function primitive(circuit, instance, properties) {
     frames: Object.fromEntries(Object.keys(component.ports).map((p) => [p, circuit.port(id, p)])),
     gravity: component.elevation,
     placement: instance,
+    stockProfile: component.stockProfile,
+    probe: component.probe,
+    optimization: component.optimization,
     commutes: initial === null,
     ...properties,
     receive({input, token, value}) {

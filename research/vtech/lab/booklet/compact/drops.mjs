@@ -22,6 +22,13 @@ export function dropTrack(id, pitch) {
   const c = ramp({length: spec.span * pitch, drop: spec.fall * pitch});
   return new Component({
     ...c,
+    presentation: {
+      ...c.presentation,
+      transport: {
+        source: 'research/vtech/lab/booklet/compact/drops.mjs',
+        transition: spec.id + ' carries the same marble downhill to the outlet.',
+      },
+    },
     evidence: {
       ...c.evidence,
       dimensions: {...c.evidence.dimensions, cubePitch: pitch},

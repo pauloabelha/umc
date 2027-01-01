@@ -39,11 +39,13 @@ export function makeLogicExperiment({gate='and',a=0,b=0,scale=1}={}) {
     const first=instances.length,prefix=spec.id;
     const selector=attach(previous,'out',`${prefix}-A`,inputSwitch({value:a}));
     labels.push({text:`${spec.name} · A=${a}`,position:add(selector.position,[.08,.09,0])});
+    const switches=new Set([selector]);
     const branches=[];
     for(let x=0;x<2;x++) {
       let source=selector;
       if(spec.inputs===2) {
         source=attach(selector,x?'one':'zero',`${prefix}-B-${x}`,inputSwitch({value:b,spread:.065}));
+        switches.add(source);
         labels.push({text:`B=${b}`,position:add(source.position,[.08,.09,0])});
       }
       const leaves=[];
@@ -59,8 +61,8 @@ export function makeLogicExperiment({gate='and',a=0,b=0,scale=1}={}) {
     const end=mergePair(branches,`${prefix}-A`);
     const members=instances.slice(first);
     modules.push(new Composition(spec.name,[
-      Composition.fromInstances('Input routing',members.filter(i=>i.component.name==='InputTrackSwitch')),
-      Composition.fromInstances('Output rails and level collectors',members.filter(i=>i.component.name!=='InputTrackSwitch')),
+      Composition.fromInstances('Input routing',members.filter(i=>switches.has(i))),
+      Composition.fromInstances('Output rails and level collectors',members.filter(i=>!switches.has(i))),
     ]));
     return end;
   }

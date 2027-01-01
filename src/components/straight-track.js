@@ -2,6 +2,11 @@ import {TRACK_FRICTION} from '../materials.js';
 import {channel} from './channel.js';
 import {Component} from '../component.js';
 
+const presentation = {
+  traceColor: 'teal',
+  transport: {source: 'src/components/straight-track.js', transition: 'Pass along the straight rail.'},
+};
+
 // All dimensions are research parameters in metres, not VTech measurements.
 export function straightTrack({length = 0.30, drop = 0, width = 0.06,
   wallHeight = 0.04, thickness = 0.005, expectedDuration = 1, smoothEnds = false} = {}) {
@@ -10,8 +15,8 @@ export function straightTrack({length = 0.30, drop = 0, width = 0.06,
   if (![length,width,wallHeight,thickness].every(v => Number.isFinite(v) && v > 0)) {
     throw new Error('Track dimensions must be positive and finite');
   }
-  if (smoothEnds) return channel({name:'StraightTrack',expectedDuration,width,wallHeight,thickness,dimensions,
-    presentation: {traceColor: 'teal'},
+  if (smoothEnds) return channel({name:'StraightTrack', stockProfile: 'StraightTrack',optimization:{transparent:true},expectedDuration,width,wallHeight,thickness,dimensions,
+    presentation,
     points:Array.from({length:13},(_,i)=>[length*i/12,-drop*i/12,0])});
   const angle = Math.atan2(-drop, length), c = Math.cos(angle), s = Math.sin(angle);
   const up = [-s, c, 0], forward = [c, s, 0];
@@ -20,8 +25,8 @@ export function straightTrack({length = 0.30, drop = 0, width = 0.06,
     out: {direction: 'output', position: [length, -drop, 0], normal: forward, up},
   };
   return new Component({
-    name: 'StraightTrack', ports, expectedDuration,
-    presentation: {traceColor: 'teal'},
+    name: 'StraightTrack', stockProfile: 'StraightTrack', optimization: {transparent: true}, ports, expectedDuration,
+    presentation,
     fixture: {point: [length/15, -drop/15, 0], speed: .4},
     evidence: {
       status: 'approximate',

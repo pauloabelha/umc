@@ -1,3 +1,4 @@
+import chapters from './chapters.json' with {type: 'json'};
 import {moreAction} from './browser-tools.mjs';
 import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
@@ -17,13 +18,8 @@ try {
     await page.waitForFunction(() => window.__booklet);
     const picker = page.locator('#chapter-picker');
     assert(await picker.isVisible());
-    assert.equal(await picker.locator('option').count(), 26);
-    const circuits = await picker
-      .locator('option')
-      .evaluateAll(
-        (items) => items.filter((item) => !['merge', 'barrel', 'magnetic'].includes(item.value)).length,
-      );
-    assert.equal(circuits, 23);
+    const entries = await picker.locator('option').evaluateAll(items => items.map(item => item.value));
+    assert.deepEqual(entries.sort(), Object.keys(chapters).sort());
     for (const [id, input] of [
       ['not', 0],
       ['not', 1],

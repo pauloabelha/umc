@@ -18,6 +18,13 @@ export function boardComponent(word) {
   );
 }
 
+// Changing the interior invalidates an installer bound to the original
+// geometry. A report or an already expanded board cannot install it again.
+export function projectBoard(component, fields) {
+  const {install, installation, display, ...definition} = component;
+  return compose({...definition, ...fields});
+}
+
 // An inventory before physical placement. This follows the same accepted
 // room mounting as the live installation and makes no transport claims.
 export function boardCore(word) {
@@ -31,8 +38,7 @@ export function boardCore(word) {
     const circuit = new Circuit([confluence().instantiate(id)]);
     return unplace(junction({id, exp: {circuit}}));
   });
-  return compose({
-    ...component,
+  return projectBoard(component, {
     children,
     source,
     geometry: 'Two Shared bits and a passive Y. The installed board also includes tracks and lifts.',
@@ -186,8 +192,7 @@ export function bindBoard(component, {rooms, links, join}) {
     wires.push({...wire, to: rail.id + '.in'}, {from: rail.id + '.out', to: wire.to});
   }
   if (used.size !== transport.length) throw Error('Unused or repeated link');
-  return compose({
-    ...component,
+  return projectBoard(component, {
     children,
     wires,
     source,

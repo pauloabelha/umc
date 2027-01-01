@@ -76,6 +76,12 @@ export async function physicalWorld(circuit, {timestep = 1 / 240} = {}) {
         world.step(); ticks++;
       },
       snapshot(id,{includeSpin=false}={}) {
+        if (id === undefined) {
+          return {
+            time: ticks * timestep, mechanisms: this.mechanismSnapshot(),
+            marbles: Array.from(marbles.keys(), key => this.snapshot(key, {includeSpin})),
+          };
+        }
         const body = marbles.get(id);
         if (!body) throw new Error('Unknown marble');
         const p = body.translation(), v = body.linvel();

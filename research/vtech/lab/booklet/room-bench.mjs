@@ -135,7 +135,7 @@ export function roomBench(host, input, semantic, layout, component) {
       state = data;
       const {parts} = data;
       if (parts) {
-        caption.textContent = installationNote(parts, semantic, layout);
+        caption.textContent = installationNote(parts);
         try {
           scene = createScene(stage, parts.board, parts, (leaf, section) => {
             navigation?.focus(leaf, section);

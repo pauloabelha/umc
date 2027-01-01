@@ -1,3 +1,5 @@
+import {TransitionError} from '../../../../../src/transition-error.js';
+
 // Local room contacts. Material travels with the marble. A merger discards
 // the inlet distinction, never this material or an external continuation.
 export function sort(material) {
@@ -16,19 +18,31 @@ export function merge(side) {
 export function barrel(first, second = null) {
   if (first !== 'B' && first !== 'C') throw Error('Unknown first arrival');
   if (second === null) return null;
-  if ((second !== 'B' && second !== 'C') || first === second) throw Error('Expected a mixed pair');
+  if ((second !== 'B' && second !== 'C') || first === second) throw new TransitionError('Expected a mixed pair', 'Mixed pair required');
   return 'out';
 }
 
-// One local rule for the isolated device, the recursive stepper and
-// the certified first-exit scheduler. A null outlet retains the visitor.
-export function deviceOutlet(kind,input,first,second=null) {
-  if(kind==='M-03')return merge(input);
-  if(input!=='in')throw Error('Unknown inlet '+input);
-  switch(kind) {
-    case 'M-18':return barrel(first,second);
-    case 'M-56':return sort(first);
-    case 'T-08':case 'T-17':case 'B-01':return 'out';
-    default:throw Error('Missing leaf '+kind);
-  }
+// Bind each physical part's contact rule once. The recursive interpreter
+// and the independent first-exit ledger both use this same function.
+const single = contact => (input, first, second) => {
+  if (input !== 'in') throw Error('Unknown inlet ' + input);
+  return contact(first, second);
+};
+const transport = single(() => 'out');
+const contacts = {
+  'M-03': merge,
+  'M-18': single(barrel),
+  'M-56': single(sort),
+  'T-08': transport,
+  'T-17': transport,
+  'B-01': transport,
+};
+
+export function deviceContact(kind) {
+  if (!Object.hasOwn(contacts, kind)) throw Error('Missing leaf ' + kind);
+  return contacts[kind];
+}
+
+export function deviceOutlet(kind, input, first, second = null) {
+  return deviceContact(kind)(input, first, second);
 }

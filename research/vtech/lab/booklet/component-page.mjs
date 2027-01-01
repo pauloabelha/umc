@@ -1,7 +1,7 @@
 import {Component} from '../../../../src/component.js';
 import {componentRun} from './component-run.mjs';
 import {componentFigure} from './component-figure.mjs';
-import {compactCases, transitionCases} from './library/table.mjs';
+import {compactCases} from './library/table.mjs';
 import {git} from './references.mjs';
 
 function add(parent, tag, text = '', cls = '') {
@@ -166,7 +166,7 @@ function semantics(host, component, info, example, runs) {
       sample.replaceChildren(runs.get(component));
       return;
     }
-    const observed = transitionCases(component, mode);
+    const observed = component.transitionTable(mode);
     const compact = mode === 'protocol';
     const projected = compact ? compactCases(node,observed) : null;
     const cases = compact ? projected.map(x=>x.record) : observed;
