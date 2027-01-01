@@ -117,3 +117,25 @@ test('Instruction history and gate formatting support arbitrary names', () => {
   assert.deepEqual(display.readout().registers, [{name:'total', value:'—', bits:'Awaiting state'}]);
   assert.equal(experimentPresentation(experiment).readout({i1:'left',gate:'right'}).gate, '—');
 });
+
+test('Aperture crossings and semantic visits agree on current and preceding instructions', async t => {
+  const machine = makeExperiment({component:'seven-instruction-lattice', bits:2});
+  const display = experimentPresentation(machine);
+  const session = await createSession(machine,'semantic');
+  t.after(() => session.dispose());
+  for (let i=0; i<200; i++) {
+    const step = await session.step();
+    const {from, time} = session.traceEvents({limit:1})[0];
+    // Replay each actual semantic exit as two samples straddling its plane.
+    const {position, normal} = machine.circuit.port(from.component, from.port);
+    const sample = d => ({time, position:position.map((x,i) => x + normal[i]*d + (i===1 ? .014 : 0))});
+    const current = sample(.001);
+    machine.observe(sample(-.001), current);
+    const marble = session.locateMarble(machine.marble.id, time);
+    const expected = display.instructions(session, marble, time);
+    assert.equal(current.instruction, expected.current);
+    assert.equal(current.previousInstruction, expected.previous);
+    if (step.result) return;
+  }
+  assert.fail('Two-bit program should have overflowed');
+});
