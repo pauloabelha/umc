@@ -1,18 +1,52 @@
+import {Component} from '../component.js';
+import {registerValue} from '../machine/increment-register.js';
 import {benchCatalog, makeExperiment} from './catalog.js';
 
-const primitives = new Set(['straight-track', 'curve-track', 'ramp', 'ferry', 't-gate']);
-// Use the model's composition depth, not category names or physical height.
-// A standalone primitive's Circuit is only a demonstration wrapper.
+// A single part in a demonstration circuit keeps its own structural level.
 export function experimentLevel({circuit}) {
-  return circuit.instances.length === 1 ? circuit.instances[0].component.level : circuit.level;
+  return circuit.instances.length === 1 ? Component.describe(circuit.instances[0]).level : circuit.level;
 }
 
-export const browserItems = [
-  ...benchCatalog.map(item => ({id:item.id, label:item.label, description:item.description,
-    level:experimentLevel(makeExperiment({component:item.id})),step:item.step??null,
-    category:item.step?'Build path':item.modes?'Route experiments':primitives.has(item.id)?'Simple parts':'Assemblies',
-    href:`/simulator/?component=${item.id}&mode=${item.modes?'semantic':'cpu'}`})),
-].sort((a,b)=>(a.step??Infinity)-(b.step??Infinity)||b.level-a.level);
+// Read display metadata once per installation. The lesson owns the meaning
+// of its gates, and the view only renders the resulting text and values.
+export function experimentPresentation(experiment) {
+  const {circuit, program, registerBanks, registerBits} = experiment;
+  const parts = new Map(circuit.instances.map(instance => [instance.id, Component.describe(instance).presentation]));
+  const banks = Object.entries(registerBanks ?? (registerBits ? {register:registerBits} : {}));
+  const addresses = experiment.trackBetweenInstructions && new Set(program.map(item => item.id));
+  return {
+    repeatable: parts.size === 1 && parts.get(circuit.instances[0].id)?.repeatable === true,
+    traceColor: id => parts.get(id)?.traceColor ?? 'neutral',
+    dashboard: !!program || banks.length > 0,
+    instructions(session, marble, time) {
+      if (!addresses) return {current:marble.component};
+      const history = session.marbleHistory(marble.id, {time, limit:2, components:addresses});
+      return {current:history.at(-1)?.component, previous:history.at(-2)?.component};
+    },
+    readout(states) {
+      const registers = banks.map(([name, ids]) => {
+        if (!ids.every(id => ['left','right'].includes(states?.[id])))
+          return {name, value:'—', bits:'Awaiting state'};
+        const value = registerValue(ids, states);
+        return {name, value:String(value), bits:value.toString(2).padStart(ids.length, '0')};
+      });
+      const gate = states ? experiment.gateReadout?.(states, registers) : null;
+      return {gate:gate ?? '—', registers};
+    },
+  };
+}
+
+export const browserItems = benchCatalog.map(item => {
+  const experiment = makeExperiment({component:item.id});
+  const level = experimentLevel(experiment);
+  const physical = experiment.circuit.physicalSupported && (!item.modes || item.modes.includes('cpu'));
+  const category = item.step ? 'Build path' : !physical ? 'Route experiments' :
+    level === 0 ? 'Simple parts' : 'Assemblies';
+  return {
+    id:item.id, label:item.label, description:item.description, step:item.step ?? null, level, category,
+    href:`/simulator/?component=${item.id}&mode=${physical ? 'cpu' : 'semantic'}`,
+  };
+}).sort((a,b)=>(a.step??Infinity)-(b.step??Infinity)||b.level-a.level);
 
 export function mountComponentBrowser() {
   const host=document.getElementById('component-browser');

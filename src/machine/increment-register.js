@@ -18,7 +18,7 @@ export function incrementRegister({bits=4,value=7n,scale=1,speed=1,expectedDurat
       const curve=curveTrack({radius:1.5*CELL_SIZE,expectedDuration});
       const carry=latticeComponent({name:'Curve90',size:[3,1,3],cellSize:CELL_SIZE,expectedDuration,
         ports:{in:port('input',[0,0,1.5],[-1,0,0]),out:port('output',[1.5,0,3],[0,0,1])},
-        evidence:curve.evidence,semantic:curve.semantic,
+        evidence:curve.evidence,presentation:curve.presentation,semantic:curve.semantic,
         physical(id){return {bodies:curve.physical(id).bodies.map(body=>({...body,position:body.position.map((v,i)=>v+(i===2?1.5*CELL_SIZE:0))}))};}});
       instances.push(placeOnLattice(carry,`carry-${bit}`,[3*bit+3,bits-bit-1,3*bit]));
       connections.push({from:{component:id,port:'right'},to:{component:`carry-${bit}`,port:'in'}},
@@ -37,11 +37,16 @@ export function registerValue(bitIds,states) {
   },0n);
 }
 
+export function carryReadout({bits,value}) {
+  return `${bits} = ${value} · live carry state`;
+}
+
 export function makeIncrementExperiment(entry,options={}) {
   const {circuit,bitIds}=incrementRegister(options),instance=circuit.instances[0],radius=.011;
   const input=circuit.port(instance.id,'in');
   const position=input.position.map((v,i)=>v/circuit.scale+input.up[i]*(radius+.002)-input.normal[i]*.005);
   return {entry,circuit,instance,registerBits:bitIds,
+    gateReadout:(_, [register])=>carryReadout(register),
     marble:{id:'marble',position,radius,mass:.005},end:position,
     expectedDuration:(options.expectedDuration??1)*(2*bitIds.length-1)/(options.speed??1),
     pathLabel:entry.id==='two-bit-carry'?'01 → 10 · right carries · left completes · open circuit':

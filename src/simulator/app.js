@@ -1,7 +1,6 @@
 import {createInstructionTriad} from './instruction-triad.js';
-import {mountComponentBrowser, experimentLevel} from './component-browser.js';
+import {mountComponentBrowser, experimentLevel, experimentPresentation} from './component-browser.js';
 import {renderComposition} from './composition-view.js';
-import {registerValue} from '../machine/increment-register.js';
 import './style.css';
 import {benchCatalog as catalog, makeExperiment, experimentScene} from './catalog.js';
 import {createSession} from './session.js';
@@ -17,8 +16,8 @@ const updateTriad = createInstructionTriad($('viewport'));
 function readLocation() {
   const params=new URLSearchParams(location.search);
   const component=params.get('component');
-  $('component').value=catalog.some(item=>item.id===component)?component:'closed-loop';
-  const entry=catalog.find(item=>item.id===$('component').value);
+  const entry=catalog.find(item=>item.id===component)??catalog.find(item=>item.step===1)??catalog[0];
+  $('component').value=entry.id;
   const defaults={mode:entry?.modes?'semantic':defaultMode,scale:'1',speed:'1',playback:'follow'};
   for(const [id,fallback] of Object.entries(defaults)) {
     const requested=params.get(id);
@@ -40,9 +39,9 @@ readLocation();
 const inputs = ['component', 'mode', 'scale', 'speed', 'duration'];
 const client = gpuClient();
 $('advanced-settings').open=!matchMedia('(max-width: 720px)').matches;
-let view, experiment, session, running = false, busy = false, finished = false;
+let view, experiment, presentation, session, running = false, busy = false, finished = false;
 let lastFrame = 0, nextSemanticStepAt = 0;
-const canRepeatGate=()=>experiment?.entry.id==='t-gate'&&session?.snapshot().result?.status==='exited';
+const canRepeat=()=>presentation?.repeatable&&session?.snapshot().result?.status==='exited';
 function controls() {
   for (const id of inputs) $(id).disabled = running || busy;
   $('playback').disabled = $('mode').value !== 'semantic';
@@ -50,7 +49,7 @@ function controls() {
   $('duration').disabled ||= $('mode').value !== 'semantic';
   const unavailable=experiment&&!experiment.circuit.physicalSupported&&$('mode').value!=='semantic';
   $('run').disabled = (busy && !running)||unavailable;
-  $('run').textContent = running ? 'Pause' : finished ? (canRepeatGate()?'Send marble again':'Run again') : 'Run';
+  $('run').textContent = running ? 'Pause' : finished ? (canRepeat()?'Send marble again':'Run again') : 'Run';
   $('step').disabled = busy || running || finished || unavailable;
   $('reset').disabled = busy;
   $('inspect-time').disabled = busy || running || Number($('inspect-time').max) === 0;
@@ -62,15 +61,12 @@ function fail(error) {
   $('status').textContent = 'Error';
   finished = true;
 }
-const instructionComponents=new Set(['i1','i2','i3','i4','i5','i6','i7']);
 function showTracking(time, inspecting = false) {
   if (!session || $('mode').value !== 'semantic') return;
   const marble = session.locateMarble(experiment.marble.id, time);
   view.highlight(marble.component);
-  const instructions=experiment.registerBanks
-    ?session.marbleHistory(marble.id,{time,limit:2,components:instructionComponents}):[];
-  const instruction=experiment.registerBanks?instructions.at(-1)?.component:marble.component;
-  renderProgram(instruction,inspecting,instructions.at(-2)?.component,marble.status==='exited');
+  const {current,previous}=presentation.instructions(session,marble,time);
+  renderProgram(current,inspecting,previous,marble.status==='exited');
   $('tracking-clock').textContent = `${inspecting ? 'Inspecting' : 'Live'} · ${time.toFixed(3)} s`;
   const row = document.createElement('tr');
   for (const value of [marble.id, marble.component ? `${experiment.circuit.componentName(marble.component)}.${marble.component}` : `Exited ${experiment.circuit.componentName(marble.lastComponent)}.${marble.lastComponent}`, marble.status, `${marble.elapsed.toFixed(3)} s`]) {
@@ -90,7 +86,6 @@ function showTracking(time, inspecting = false) {
 }
 function renderLog() {
   if(!session?.traceEvents)return;
-  const colors={StraightTrack:'teal',Curve90:'red',Ramp:'yellow',FerryElevator:'blue',LatticeElevator:'blue',TGate:'purple',ReturnTrack:'teal',CarryTrack:'teal',CompletionTrack:'teal',CompletionMerge:'yellow',Merge:'yellow'};
   const rows=session.traceEvents({limit:100}).map(event=>{
     const row=document.createElement('div');row.className='log-row';
     const time=document.createElement('span');time.className='log-time';time.textContent=`t=${event.time.toFixed(3)}`;row.append(time);
@@ -98,7 +93,7 @@ function renderLog() {
     for(const endpoint of [event.from,event.to]) {
       if(endpoint===event.from&&!endpoint)continue;
       const arrow=document.createElement('span');arrow.className='log-arrow';arrow.textContent='→';row.append(arrow);
-      const label=document.createElement('span');label.className=`log-component ${colors[endpoint?.name]??'neutral'}`;
+      const label=document.createElement('span');label.className=`log-component ${presentation.traceColor(endpoint?.component)}`;
       label.textContent=endpoint?`${endpoint.name}.${endpoint.component}`:'EXIT';row.append(label);
       if($('verbose-log').checked&&endpoint){const port=document.createElement('span');port.className='log-port';port.textContent=`[${endpoint.port}]`;row.append(port);}
     }
@@ -118,16 +113,15 @@ $('download-log').onclick=()=>{
 $('inspect-time').oninput = () => showTracking(Number($('inspect-time').value), true);
 function show(snapshot) {
   view.update({...snapshot.current,componentStates:snapshot.componentStates});
-  $('gate-state').textContent=gateReadout(snapshot.componentStates);
-  renderRegisters(snapshot.componentStates);
+  renderState(snapshot.componentStates);
   if ($('mode').value === 'semantic') {
     $('inspect-time').max = String(snapshot.current.time);
     $('inspect-time').value = String(snapshot.current.time);
     showTracking(snapshot.current.time);
   } else {
     view.highlight(snapshot.current.component);
-    const instructions=[experiment.instance.id,...(experiment.transitions??[]).map(t=>t.to).filter(id=>/^i[1-7]$/.test(id))];
-    renderProgram(snapshot.current.instruction??experiment.instance.id,false,instructions.at(-2),!!snapshot.result);
+    const {instruction,previousInstruction}=snapshot.current;
+    renderProgram(instruction??experiment.instance.id,false,previousInstruction,!!snapshot.result);
   }
   $('elapsed').textContent = `${snapshot.current.time.toFixed(3)} s`;
   $('output').textContent = experiment.entry.closed ? `${snapshot.current.laps ?? 0} ${(snapshot.current.laps ?? 0) === 1 ? 'lap' : 'laps'}` : snapshot.result?.output ?? '—';
@@ -147,6 +141,7 @@ async function reset({historyMode='replace'}={}) {
     if (!$('duration').checkValidity()) throw new Error('Expected duration must be between 0.1 and 30 seconds');
     experiment = makeExperiment({component: $('component').value, scale: Number($('scale').value),
       speed: Number($('speed').value), expectedDuration: Number($('duration').value)});
+    presentation = experimentPresentation(experiment);
     view.load(experimentScene(experiment));
     view.highlight(experiment.instance.id);
     renderComposition($('composition-tree'),experiment.circuit.contract(),id=>view.highlight(id));
@@ -157,11 +152,10 @@ async function reset({historyMode='replace'}={}) {
     if ($('mode').value === 'semantic') {
       session = await createSession(experiment, 'semantic');
       showTracking(0);
-      const snapshot=session.snapshot();
-      view.update({...snapshot.current,componentStates:snapshot.componentStates});
     }
-    $('gate-state').textContent=gateReadout(session?.snapshot().componentStates);
-    renderRegisters(session?.snapshot().componentStates);
+    const snapshot=session?.snapshot();
+    if (snapshot) view.update({...snapshot.current,componentStates:snapshot.componentStates});
+    renderState(snapshot?.componentStates);
     $('prototype-note').hidden=experiment.circuit.physicalSupported;
     $('physics-availability').hidden=experiment.circuit.physicalSupported;
     $('physics-availability').textContent='CPU/GPU are unavailable for this model because its physical mechanisms are unfinished. GPU service status is shown below.';
@@ -169,7 +163,7 @@ async function reset({historyMode='replace'}={}) {
     $('target').previousElementSibling.textContent=experiment.targetLabel??'Semantic target';
     $('target').textContent = `${experiment.expectedDuration.toFixed(3)} s`;
     $('stage-title').textContent = `${experiment.entry.label} · Level ${experimentLevel(experiment)}`;
-    $('path-label').textContent = experiment.pathLabel ?? (experiment.circuit.instances.map(i=>i.id).join(' → ') + (experiment.entry.closed ? ' → elevator' : ' → out'));
+    $('path-label').textContent = experiment.pathLabel;
     selectBrowser(experiment.entry.id);
     $('mode-label').textContent = $('mode').selectedOptions[0].text;
     $('error').hidden = true;
@@ -187,7 +181,7 @@ async function advance() {
     }
     show(await session.step());
     scheduleSemanticStep();
-    if (finished && $('mode').value !== 'semantic' && !canRepeatGate()) await session.dispose();
+    if (finished && $('mode').value !== 'semantic' && !canRepeat()) await session.dispose();
   } catch (error) {
     fail(error);
     await session?.dispose().catch(() => {}); session = null;
@@ -227,7 +221,7 @@ $('playback').onchange = ()=>{scheduleSemanticStep();syncLocation('push');};
 $('run').onclick = async () => {
   if (running) {running = false; $('status').textContent = 'Paused'; controls(); return;}
   if (finished) {
-    if(canRepeatGate()) {
+    if(canRepeat()) {
       busy=true;controls();
       try{show(await session.reenterMarble());finished=false;}
       catch(error){fail(error);}
@@ -259,23 +253,10 @@ try {
 }
 void initialize();
 
-function gateReadout(states) {
-  if(experiment?.registerBanks&&states)return Object.entries(experiment.registerBanks).map(([name,ids])=>`${name} = ${registerValue(ids,states)} (${ids.map(id=>Number(states[id]==='right')).reverse().join('')})`).join(' · ') + ` · next a return: ${states['a-return']==='left'?2:6}`;
-  if(experiment?.registerBits&&states) {
-    const bits=experiment.registerBits;
-    return `${bits.map(id=>Number(states[id]==='right')).reverse().join('')} = ${registerValue(bits,states)} · live carry state${experiment.returnGate?` · next return: instruction ${states[experiment.returnGate]==='left'?2:6}`:''}`;
-  }
-  if(states?.['gate-a']!==undefined) {
-    const a=Number(states['gate-a']==='right'),b=Number(states['gate-b']==='right');
-    return `B A = ${b}${a} · A: ${states['gate-a']} · B: ${states['gate-b']}`;
-  }
-  return states?.i1!==undefined?`Instruction 1 bit = ${Number(states.i1==='right')} (${states.i1})`:states?.gate??'—';
-}
-
 function renderProgram(component,inspecting=false,previous,halted=false) {
   updateTriad(experiment.program,component,previous,halted,inspecting);
   $('program').hidden=!experiment.program;
-  $('machine-dashboard').hidden=!(experiment.program||experiment.registerBanks||experiment.registerBits);
+  $('machine-dashboard').hidden=!presentation.dashboard;
   const signature=`${experiment.entry.id}:${component}:${inspecting}`;
   if($('instruction-strip').dataset.signature!==signature) {
     $('instruction-strip').dataset.signature=signature;
@@ -301,13 +282,14 @@ function renderProgram(component,inspecting=false,previous,halted=false) {
   }));
 }
 
-function renderRegisters(states) {
-  const banks=experiment.registerBanks??(experiment.registerBits?{register:experiment.registerBits}:{});
-  $('register-strip').replaceChildren(...Object.entries(banks).map(([name,ids])=>{
+function renderState(states) {
+  const {gate,registers}=presentation.readout(states);
+  $('gate-state').textContent=gate;
+  $('register-strip').replaceChildren(...registers.map(register=>{
     const item=document.createElement('div'),label=document.createElement('span'),value=document.createElement('strong'),bits=document.createElement('code');
-    const known=ids.every(id=>['left','right'].includes(states?.[id]));
-    label.textContent=`Register ${name}`;value.textContent=known?String(registerValue(ids,states)):'—';
-    bits.textContent=known?ids.map(id=>Number(states[id]==='right')).reverse().join(''):'Awaiting state';
+    label.textContent=`Register ${register.name}`;
+    value.textContent=register.value;
+    bits.textContent=register.bits;
     item.append(label,value,bits);return item;
   }));
 }

@@ -1,4 +1,4 @@
-# Compositional mechanical contracts (first version)
+# Compositional mechanical contracts
 
 The existing Component and Assembly remain the source of component
 identities, ports, state and wiring. Their semantic transition describes
@@ -24,19 +24,50 @@ domain, existence, output containment, observation consistency and
 readiness for all admissible outcomes, including failures. A test is
 not such a certificate.
 
+## Bind and execute
+
+Start from the [Component definition](../../COMPONENTS.md). Call
+`compileMechanics(root, model, {maxEvents, maxBranches})` or
+`new VTechBuilder(root).timed(model, options)`. Both use the same compiled
+boundary and return a binding with `initialState()`, `plan`, `run` and `step`.
+
+- `model.leaf(node, path)` returns `{initialState, transition}`. The first
+  function creates fresh state. The second takes local state and one
+  `{port, time, marble}` arrival. It returns a finite array of
+  `{state, readyAt, outputs}` records or explicit `{status: 'failed', reason}`
+  outcomes. An empty array means inadmissible. Each output has its own port,
+  time and marble. Providers must treat all input objects as immutable.
+- `model.handoff(wire, path)` returns a function mapping an emission to an
+  arrival with strictly later time. The compiled link supplies the destination.
+  Public port aliases never call a handoff.
+- `binding.run(snapshot, arrivals)` returns one snapshot per alternative.
+  Use a ready snapshot for a new call. Resume a running snapshot on the
+  same binding with `binding.run(snapshot)`. Its pending slots are internal
+  addresses. The trace and step count accumulate across pauses. Introducing
+  new arrivals during a pause could change a simultaneous contact set and
+  is rejected. Failed, inadmissible and unsupported-overlap outcomes are
+  terminal. The single-arrival `step` adapter throws on incomplete exploration.
+- `maxEvents` limits contacts per branch per call. `maxBranches` bounds the
+  number of alternatives explored in one call, including the first branch.
+  Exceeding that bound throws. Results depend on the supplied time values,
+  with exact equality on JavaScript numbers for simultaneous events.
+
 ## Source modules
 
-- `contract.js`: binds a local finite physical outcome relation to an
-  existing Component instance or semantic Assembly node (no redeclared
-  ports). `bindAssembly` derives child topology from the existing wires.
-  No arbitrary implicit fan-out, hidden resets or preferred ordering
-  of simultaneous arrivals. Explicitly unsupported overlap or running
-  returns a diagnostic rather than passing. Independent interactions
-  require disjoint physical envelopes; the event engine does not prove
-  clearance. Strictly positive handoff times prevent unknown same-time
-  arrivals from becoming an accidental schedule. Providers are pure and
-  must supply appropriately validated finite outcomes. Infinite relations
-  require certified enclosures; stock mechanics are not supplied here.
+- [provider.js](provider.js) checks local input, timing, failure and emission
+  contracts. [contract.js](contract.js) binds a complete tree. Existing callers
+  can still use `bindAssembly` bottom-up, including previously compiled children.
+- [network.js](network.js) schedules atomic providers on a heap. It copies
+  branch state only at a fork. Same-time arrivals at distinct leaves use
+  canonical slot order. Multiple arrivals at one leaf, or a busy leaf, produce
+  `unsupported-overlap`. Independent interactions require disjoint physical
+  envelopes. The event engine cannot establish clearance.
+- [batch.js](batch.js) evaluates independent candidates in Node. Pass a local
+  module URL exporting `prepare(config)` to `createBatch`. Prepare returns a
+  candidate evaluator. Choose zero workers for local execution. Await
+  `pool.map(items)` for ordered results and `pool.close()` in a finally block.
+  Worker inputs and outputs must support structured cloning. See the
+  [RF benchmark](../../research/vtech/lab/booklet/rf-height-study/bench.mjs).
 - `transport.js`: deterministic partial scalar transfer, with fast closed
   form for additive contracts measured as energy head (kinetic energy
   divided by mg). For pairs (gain, admissible interval), composition has

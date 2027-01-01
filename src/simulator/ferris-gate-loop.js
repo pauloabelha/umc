@@ -1,3 +1,4 @@
+import {physicalObserver} from './physical-observer.js';
 import {TRACK_FRICTION} from '../materials.js';
 import {Composition} from '../composition.js';
 import {Component} from '../component.js';
@@ -52,24 +53,8 @@ export function makeFerrisGateLoop(entry,{scale=1,speed=1,expectedDuration=1,ini
    ...['left','right'].map(side=>Composition.fromInstances(`${side} return`,instances.filter(i=>i.id.startsWith(`${side}-`)))),
  ]);
  const circuit=new Circuit(instances,{scale,speed,connections,composition});
- let active=wheel.id,laps=0;
- const observe=(previous,current)=>{
-   const definition=instances.find(i=>i.id===active).component;
-   for(const [name,p] of Object.entries(definition.ports)) {
-     if(p.direction!=='output')continue;
-     const port=circuit.port(active,name),distance=point=>point.reduce((sum,v,i)=>sum+(v-port.position[i])*port.normal[i],0);
-     if(distance(previous.position)<0&&distance(current.position)>=0){
-       const side=[-port.normal[2],0,port.normal[0]],delta=current.position.map((v,i)=>v-port.position[i]);
-       const lateral=Math.abs(delta.reduce((sum,v,i)=>sum+v*side[i],0));
-       if(lateral>.022*scale||delta[1]<.003*scale||delta[1]>.06*scale)continue;
-       if(active==='merge')laps++;
-       active=circuit.next(active,name).component;break;
-     }
-   }
-   current.component=active;current.laps=laps;
-   if(current.position[1]<-.1*scale)return {status:'escaped',output:null,...current};
-   return null;
- };
+ const observe=physicalObserver(circuit,wheel.id,{closed:true,lapComponent:'merge',minHeight:.003});
  return {entry,circuit,instance:wheel,marble:{id:'marble',position:[.02,.012,0],radius:.011,mass:.005},lapComponent:'merge',observe,
+   gateReadout:states=>states[gate.id],
    expectedDuration:14*expectedDuration/speed,end:[0,0,0],pathLabel:'Ferris wheel ↑ 1 → level track → seesaw ↓ 1 → left / right level return → pickup'};
 }

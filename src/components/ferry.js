@@ -112,7 +112,9 @@ export function ferry({expectedDuration=5,geometry,clearance=geometry?.cubePitch
       throw Error('Expected five levels forward and three levels up');
     Object.assign(dimensions,{cubePitch,riseLevels:3});
   }
-  return new Component({name:'FerryElevator',expectedDuration,elevation:'rise',
+  return new Component({name:'FerryElevator',expectedDuration,elevation:'rise',subdivisions:16,
+    presentation:{traceColor:'blue'},
+    fixture:{point:[.02,0,0], clearance:.001, timeout:20, allowMissedPlane:true},
     ports:{in:{direction:'input',position:[0,0,0],normal:[-1,0,0],up:[0,1,0]},out:{direction:'output',position:out,normal:[1,0,0],up:[0,1,0]}},
     evidence:{status:'approximate',source:'VTech Ultimate manual p.6; references/vtech/images/wheel-closeup.jpg',
       scope:geometry?'Experimental three-level wheel. Ring radius, approach, discharge and friction require measurement.':'Eight-pocket blue rotor and yellow motor housing, continuously rotating. Estimated dimensions and retention/discharge geometry; not a measured replica.',

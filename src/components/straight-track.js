@@ -11,6 +11,7 @@ export function straightTrack({length = 0.30, drop = 0, width = 0.06,
     throw new Error('Track dimensions must be positive and finite');
   }
   if (smoothEnds) return channel({name:'StraightTrack',expectedDuration,width,wallHeight,thickness,dimensions,
+    presentation: {traceColor: 'teal'},
     points:Array.from({length:13},(_,i)=>[length*i/12,-drop*i/12,0])});
   const angle = Math.atan2(-drop, length), c = Math.cos(angle), s = Math.sin(angle);
   const up = [-s, c, 0], forward = [c, s, 0];
@@ -20,6 +21,8 @@ export function straightTrack({length = 0.30, drop = 0, width = 0.06,
   };
   return new Component({
     name: 'StraightTrack', ports, expectedDuration,
+    presentation: {traceColor: 'teal'},
+    fixture: {point: [length/15, -drop/15, 0], speed: .4},
     evidence: {
       status: 'approximate',
       source: 'references/vtech/ultimate-xl100e-build.pdf, PDF page 2, T-06/T-07',

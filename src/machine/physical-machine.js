@@ -1,3 +1,4 @@
+import {physicalObserver} from '../simulator/physical-observer.js';
 import {Circuit} from '../circuit.js';
 import {Composition} from '../composition.js';
 import {straightTrack} from '../components/straight-track.js';
@@ -93,38 +94,42 @@ export function physicalMachine({bits=4,scale=1,speed=1,expectedDuration=1}={}) 
   const assigned=new Set(groups.flatMap(g=>g.instances));
   const composition=new Composition('Seven-instruction machine',[...groups,...instances.filter(i=>!assigned.has(i)).map(Composition.leaf)]);
   const circuit=new Circuit(instances,{scale,speed,connections,composition});
-  return {circuit,registers,program:sevenInstructionProgram.map((instruction,index)=>({...instruction,id:`i${index+1}`,address:index+1})),
+  return {circuit,registers,returnGate:returnGate.id,program:sevenInstructionProgram.map((instruction,index)=>({...instruction,id:`i${index+1}`,address:index+1})),
     overflowPorts:['a','b'].map(register=>({component:`${register}-bit-${bits-1}`,port:'right'}))};
 }
 
 export function makePhysicalMachineExperiment(entry,options={}) {
-  const assembly=physicalMachine(options),{circuit}=assembly,instance=circuit.instances.find(i=>i.id==='i1');
+  const assembly=physicalMachine(options),{circuit,program,returnGate}=assembly;
+  const instance=circuit.instances.find(i=>i.id===program[0].id);
+  const addresses=new Map(program.map(item=>[item.id,item.address]));
   const radius=.011,position=add(instance.position,yawVector([.015,radius+.002,0],instance.yaw));
   const transitions=[];
-  let active=instance.id,instruction=instance.id;
+  let instruction=instance.id, previousInstruction;
+  const track=physicalObserver(circuit,instance.id,{
+    minHeight:.003, escapeBelow:-.25, closed:true,
+    onCross(event) {
+      transitions.push(event);
+      if (addresses.has(event.to)) {
+        previousInstruction=instruction;
+        instruction=event.to;
+      }
+    },
+  });
   return {entry,circuit,instance,transitions,registerBanks:assembly.registers,overflowPorts:assembly.overflowPorts,
+    trackBetweenInstructions:true,
+    gateReadout(states,registers) {
+      const next=circuit.next(returnGate,states[returnGate]);
+      const values=registers.map(({name,value,bits})=>`${name} = ${value} (${bits})`);
+      return [...values,`next a return: ${addresses.get(next?.component)??'—'}`].join(' · ');
+    },
     marble:{id:'marble',position,radius,mass:.005,velocity:yawVector([.4,0,0],instance.yaw)},end:position,
     expectedDuration:circuit.instances.reduce((sum,i)=>sum+i.component.expectedDuration,0)/circuit.speed,
-    targetLabel:'Sum of component durations',program:assembly.program.map(i=>({...i,operation:i.op==='INC'?`INC(${i.register})`:`JUMP(${i.target})`,mechanism:i.op==='INC'?`Shared register ${i.register}`:'Level return tracks'})),
+    targetLabel:'Sum of component durations',program:program.map(i=>({...i,operation:i.op==='INC'?`INC(${i.register})`:`JUMP(${i.target})`,mechanism:i.op==='INC'?`Shared register ${i.register}`:'Level return tracks'})),
     pathLabel:'1 → 2 → 5 → 6 → 3 → 4 → 7 → 1 · shared a/b · Ferris wheels at gate inputs',
     observe(previous,current) {
+      const result=track(previous,current);
       current.instruction=instruction;
-      const definition=circuit.instances.find(i=>i.id===active).component;
-      for(const [name,p] of Object.entries(definition.ports)) {
-        if(p.direction!=='output')continue;
-        const out=circuit.port(active,name),distance=point=>point.reduce((sum,v,i)=>sum+(v-out.position[i])*out.normal[i],0);
-        if(distance(previous.position)>=0||distance(current.position)<0)continue;
-        const side=[-out.normal[2],0,out.normal[0]],delta=current.position.map((v,i)=>v-out.position[i]);
-        const lateral=Math.abs(delta.reduce((sum,v,i)=>sum+v*side[i],0));
-        if(lateral>.022*circuit.scale||delta[1]<.003*circuit.scale||delta[1]>.06*circuit.scale)continue;
-        const next=circuit.next(active,name);transitions.push({from:active,output:name,to:next?.component??null,time:current.time});
-        if(!next)return {status:'exited',output:name,component:active,...current};
-        active=next.component;
-        if(/^i[1-7]$/.test(active))instruction=active;
-        current.instruction=instruction;break;
-      }
-      current.component=active;
-      if(current.position[1]<-.25*circuit.scale)return {status:'escaped',output:null,...current};
-      return null;
+      current.previousInstruction=previousInstruction;
+      return result && {...result,instruction,previousInstruction};
     }};
 }

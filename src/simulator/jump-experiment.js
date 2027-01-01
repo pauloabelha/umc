@@ -11,9 +11,13 @@ export function makeJumpExperiment(entry,options={}) {
   const circuit=new Circuit(instances,{scale:layout.circuit.scale,speed:layout.circuit.speed,
     cellSize:layout.circuit.lattice.cellSize,
     connections:layout.circuit.connections.map(({from,to})=>({from:endpoint(from),to:endpoint(to)}))});
-  const instance=instances.find(i=>i.id==='i1'),input=circuit.port(instance.id,'in');
+  const instance=instances.find(i=>i.id===ids.gate),input=circuit.port(instance.id,'in');
   const position=input.position.map((v,i)=>v/circuit.scale+input.up[i]*(layout.marble.radius+.002));
-  return {...layout,circuit,instance,marble:{...layout.marble,position},end:position,lapComponent:'i4',
+  return {...layout,circuit,instance,marble:{...layout.marble,position},end:position,lapComponent:ids.elevator,
+    gateReadout(states) {
+      const pose=states[instance.id];
+      if(pose!==undefined)return `Instruction 1 bit = ${Number(pose==='right')} (${pose})`;
+    },
     pathLabel:'1 → 3 → 2 → 4 → 1 · then 1 → 5 → 2 → 4 → 1',
     program:[
       {id:'i1',address:1,operation:'Toggle; JUMP 3 if old bit = 0, otherwise JUMP 5',mechanism:'T-gate',targets:[3,5]},

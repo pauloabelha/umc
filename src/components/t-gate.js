@@ -12,7 +12,9 @@ export function previewChannels(id, paths, cellSize, color = '#9b59c7') {
 
 export function tGate({cellSize = CELL_SIZE, expectedDuration = 1, initialState = 'left'} = {}) {
   if (!['left','right'].includes(initialState)) throw new Error('Invalid T-gate initial state');
-  return latticeComponent({name:'TGate',elevation:'fall',size:[3,2,3],cellSize,initialState,expectedDuration,physicalSupported:true,
+  return latticeComponent({name:'TGate',elevation:'fall',subdivisions:16,
+    presentation:{traceColor:'purple',repeatable:true},
+    size:[3,2,3],cellSize,initialState,expectedDuration,physicalSupported:true,
     ports:{
       in:{...latticePort('input',[1.5,1,0],[0,0,-1]),face:{cell:[1,1,0],side:'north'}},
       left:{...latticePort('output',[0,0,1.5],[-1,0,0]),face:{cell:[0,0,1],side:'west'}},
