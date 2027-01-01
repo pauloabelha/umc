@@ -19,6 +19,13 @@ export function references(id, run, option) {
   const relay = id === 'direct-shared' && option === 'relay';
   const page = chapters[id]?.at(relay ? -1 : 0),
     kind = run?.lesson.direct;
+  if (['rf-bit','rf-decjz','shared-from-rf'].includes(id)) {
+    add('PDF · '+page,'/book/Universal-Marble-Computer-Fixed-Wiring.pdf#page='+page);
+    const name=id==='shared-from-rf'?'shared-from-rf':'rf-bit';
+    add('Source',git+lab+'booklet/library/'+name+'.mjs');
+    add('Executed checks',git+lab+'booklet/library/test-'+name+'.mjs');
+    return links;
+  }
   if (relay) {
     add('PDF · ' + page, '/book/Universal-Marble-Computer-Fixed-Wiring.pdf#page=' + page);
     add('Source', git + lab + 'booklet/relay/semantic.mjs');

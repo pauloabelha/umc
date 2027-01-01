@@ -98,6 +98,15 @@
     120,
     121
   ],
+  "rf-bit": [
+    58
+  ],
+  "rf-decjz": [
+    63
+  ],
+  "shared-from-rf": [
+    97
+  ],
   "simple-loop": [
     14
   ]

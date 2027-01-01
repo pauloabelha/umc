@@ -13,7 +13,7 @@ export function rfBit(x = 0, y = 0, id = 'RF') {
   const prefix = id === 'RF' ? '' : id + '/';
   const [X, Y, J] = ['X', 'Y', 'J'].map((s) => prefix + s);
   return compose({
-    id, kind: 'RF-bit', inputs: ['READ', 'FLIP'], outputs: ['R0', 'R1', 'Done'],
+    id, kind: 'RF-bit', lessonId:'rf-bit', inputs: ['READ', 'FLIP'], outputs: ['R0', 'R1', 'Done'],
     state: 'The digit is 0 for equal poses and 1 for different poses.',
     transition: 'READ preserves the digit and reports its entry value. FLIP changes the digit and takes Done.',
     source, limits,
@@ -33,7 +33,7 @@ export function rfDecjz(poses = '0000') {
   if (typeof poses !== 'string' || !/^[01]{4}$/.test(poses)) throw Error('Expected four poses');
   const [bx, by, ax, ay] = Array.from(poses, Number);
   return compose({
-    id: 'Guard', kind: 'DECJZ with RF-bits', inputs: ['in'], outputs: ['Zero', 'Decremented'],
+    id: 'Guard', kind: 'DECJZ with RF-bits', lessonId:'rf-decjz', inputs: ['in'], outputs: ['Zero', 'Decremented'],
     state: 'A holds the low digit and B the high digit. Each is the parity of two poses.',
     transition: 'Read up to the first 1. Flip that digit and all lower digits. If neither digit is set, take Zero.',
     source, limits,

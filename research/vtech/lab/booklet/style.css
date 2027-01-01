@@ -1102,3 +1102,12 @@ footer {
     padding: 6px;
   }
 }
+
+/* Compact public transition table; detailed diagnostics stay in Audit. */
+#component-function .audit-modes {position:relative}
+#component-function .audit-modes summary {cursor:pointer; padding:8px 10px}
+#component-function .audit-modes[open] {display:flex; flex-wrap:wrap; gap:4px}
+@media(max-width:600px){
+  #component-function tr:has(td[data-field="State before"]){grid-template-columns:repeat(2,minmax(0,1fr))}
+  #component-function tr:has(td[data-field="State before"]) td:last-child{grid-column:auto;grid-row:auto;text-align:left}
+}

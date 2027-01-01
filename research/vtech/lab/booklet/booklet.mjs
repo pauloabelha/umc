@@ -17,6 +17,7 @@ import {references} from './references.mjs';
 import {drawDirectDiagram} from './diagram.mjs';
 import {annotations, optimization} from './component-info.mjs';
 import {upperTraces} from './reader-model.mjs';
+import {rfLessons, mountRF} from './rf-reader.mjs';
 
 const layout = {
   id: 'room-layout',
@@ -42,12 +43,12 @@ const load = {
 const lessons = [
   ['direct-loop', 'One-Bit Loop'],
   ['direct-bit', 'Bit'],
+  ['merge', 'Merge'],
   ['simple-loop', 'Loop', load, placed, simpleExperiment],
   ['direct-counter', 'Two-bit counter'],
   ['direct-inc', 'INC'],
   ['direct-dec', 'DEC'],
   ['direct-problem', 'Why DECJZ needs a repair'],
-  ['merge', 'Merge'],
   ['barrel', 'Barrel'],
   ['magnetic', 'Magnetic sorter'],
   ['direct-shared', 'Shared bit', layout, powered],
@@ -56,7 +57,8 @@ const lessons = [
   ['direct-fixed-counter', 'Shared INC / DECJZ'],
 ];
 export const catalog = new Map();
-for (const [id, name, option, adapter, assembly] of lessons)
+for (const [id, name, option, adapter, assembly] of lessons) {
+  if(id==='direct-decjz') for(const spec of rfLessons.slice(0,2)) addRF(spec);
   catalog.set(id, {
     id,
     name,
@@ -68,6 +70,17 @@ for (const [id, name, option, adapter, assembly] of lessons)
     standalone: !!mechanismText[id] || !!assembly,
     query: mechanismText[id] ? 'mechanism' : 'lesson',
   });
+}
+addRF(rfLessons[2]);
+function addRF(spec) {
+  const label = spec.id==='rf-bit' ? 'Initial XY poses' : spec.id==='rf-decjz' ? 'Initial BX BY AX AY poses' : 'Initial T P Q pose pairs';
+  catalog.set(spec.id, {id:spec.id,name:spec.name,copy:spec.copy,group:'Components · UMC and VTech',
+    standalone:true,query:'lesson',component:spec.make,
+    option:{id:spec.id+'-poses',query:'poses',label,options:spec.poses.map(p=>[p,p])},
+    adapter:({component})=>({umc:{host:'inside-window',mount:host=>mountRF(host,component,spec,'umc'),badge:'Component wiring',note:'Follow the named component ports.'},
+      native:{host:'transport',mount:host=>mountRF(host,component,spec,'native'),note:'Follow the actual leaf contacts. Both semantic views use the same connected interpreter.'}})
+  });
+}
 for (const [id, copy] of Object.entries(content))
   if (!catalog.has(id))
     catalog.set(id, {
@@ -215,7 +228,7 @@ export function lessonFor(entry, run, option, root) {
   const {id} = entry;
   const assembly = entry.assembly?.() ?? run?.net.assembly;
   const variant = entry.variants?.[option];
-  const component = variant?.build(run) ?? root ?? describe(run, id, assembly);
+  const component = entry.component?.(option) ?? variant?.build(run) ?? root ?? describe(run, id, assembly);
   const traces = run ? upperTraces(run) : {};
   const graph = run && circuit(run);
   const input = run?.input[0] ?? option;
@@ -232,7 +245,7 @@ export function lessonFor(entry, run, option, root) {
   const layers = {};
   if (traces.source) layers.source = source;
   if (traces.isa) layers.isa = isa;
-  if (graph)
+  if (graph || umc)
     layers.umc = umc ?? {
       inside,
       ...graph,
@@ -279,7 +292,7 @@ export function lessonFor(entry, run, option, root) {
     references: references(id, run, option),
     optimization: report ?? (() => optimization(component, id)),
     inspection: {resolve, describe: annotations, example},
-    start: entry.option?.start?.[option] ?? (layers.source ? 'source' : physics ? 'physics' : 'native'),
+    start: entry.option?.start?.[option] ?? (layers.source ? 'source' : physics ? 'physics' : umc ? 'umc' : 'native'),
     evidence: () =>
       (evidence ??= explainPhysics(inventory?.() ?? component, available.physics === 'candidate')),
   };

@@ -13,9 +13,9 @@ export function sharedFromRF(t = '00', p = '00', q = '00') {
     throw Error('Invalid data or uncleared route flags');
   }
   const bit = (name,xy) => rfBit(+xy[0],+xy[1],name);
-  const ids=['Q','P','T'].flatMap(id=>['Y','X'].map(s=>[id+'/'+s+'/D']));
+  const ids=[['Q/Y/D','Q/X/D'],['P/Y/D','P/X/D'],['T/Y/D'],['T/X/D']];
   return compose({
-    id:'Shared',kind:'Shared Bit from RF-bits',inputs:['S','L'],outputs:['0','1','Lexit'],
+    id:'Shared',kind:'Shared Bit from RF-bits',lessonId:'shared-from-rf',inputs:['S','L'],outputs:['0','1','Lexit'],
     state:'T stores the data pose. P and Q are clear between operations.',
     transition:'Both inlets flip T. S reports the new pose. L takes Lexit.',
     source:'research/vtech/lab/booklet/library/shared-from-rf.mjs',

@@ -4,13 +4,14 @@ import {catalog, lessonFor} from './booklet.mjs';
 import {chapterFor} from './run-presentation.mjs';
 import {newRun} from './model.mjs';
 import {content, mechanismText} from './reader-content.mjs';
+import {rfLessons,rfById} from './rf-reader.mjs';
 import {boardCore} from './connected/contract.mjs';
 import {decjzInventory} from './decjz-contract.mjs';
 import {sharedRoomInventory} from './shared-room-contract.mjs';
 
 assert.deepEqual(
   new Set(catalog.keys()),
-  new Set([...Object.keys(content), ...Object.keys(mechanismText)]),
+  new Set([...Object.keys(content), ...Object.keys(mechanismText), ...rfLessons.map(s=>s.id)]),
 );
 let inputs = 0;
 for (const [id, entry] of catalog) {
@@ -20,13 +21,13 @@ for (const [id, entry] of catalog) {
     const page = lessonFor(entry, run, entry.option?.options[0][0]);
     const upper = !chapter || chapter.direct ? 'absent' : 'ready';
     const candidate =
-      !run || run.net.kind === 'ordinary-rockers' || ['shared', 'decjz'].includes(chapter.direct);
+      !rfById.has(id) && (!run || run.net.kind === 'ordinary-rockers' || ['shared', 'decjz'].includes(chapter.direct));
     assert.deepEqual(
       page.available,
       {
         source: upper,
         isa: upper,
-        umc: run ? 'ready' : 'absent',
+        umc: run || rfById.has(id) ? 'ready' : 'absent',
         native: 'ready',
         physics: candidate ? 'candidate' : 'open',
       },
@@ -94,7 +95,7 @@ for (const [id, entry] of catalog) {
         magnetic: decjzInventory.sorters,
         merge: decjzInventory.merges - 2 * decjzInventory.rooms,
       });
-    } else if (!candidate) {
+    } else if (!candidate && run) {
       assert.equal(info.rooms, run.n.initial.length);
       assert.equal(counts['direct-shared'], info.rooms);
       assert.equal(

@@ -140,6 +140,31 @@ function displayCase({before, arrivals, exits, schedule, error, after, rounds, l
   ];
 }
 
+// The public table follows the booklet's four groups. The audit view
+// retains actual identities, rounds, empty probes and simultaneous arrivals.
+const polymorphic = new Set(['direct-bit','direct-loop','direct-counter','direct-inc','direct-dec','simple-loop','merge']);
+function compactCases(node,cases) {
+  const rows=cases.filter(r=>!r.error && r.arrivals.length===1);
+  const eligible=polymorphic.has(node.lessonId);
+  const signature=r=>JSON.stringify([r.before,r.after,r.status,r.lap??false,r.arrivals[0].port,
+    r.exits.map(e=>e.port),r.pending?.map(([p,ts])=>[p,ts.map(t=>t.material===r.arrivals[0].token.material?'M':t.material)])]);
+  const groups=new Map();
+  for(const r of rows){
+    const key=signature(r), list=groups.get(key)??[];list.push(r);groups.set(key,list);
+  }
+  return rows.flatMap(r=>{
+    const group=groups.get(signature(r));
+    const mono=eligible && group.length===2 && new Set(group.map(i=>i.arrivals[0].token.material)).size===2 &&
+      group.every(i=>i.lap || i.exits.length===1 && i.exits[0].token.material===i.arrivals[0].token.material);
+    if(mono && group[0]!==r)return [];
+    const type=mono?'M':r.arrivals[0].token.material;
+    const emitted=r.lap?'return (obs.): '+type:r.exits.map(e=>e.port+': '+(mono?'M':e.token.material)).join('; ')||'—';
+    const pending=(r.pending??[]).map(([p,ts])=>p+': '+ts.map(t=>mono?'M':t.material).join(', '));
+    return [{record:r, cells:[r.arrivals[0].port+': '+type,r.before,
+      [r.after,...pending].filter(v=>v && v!=='–').join(' · ')||'—',emitted]}];
+  });
+}
+
 function semantics(host, node, info, example, runs) {
   const load = info.load;
   const support = !load && !node.inputs.length && !node.outputs.length;
@@ -163,7 +188,10 @@ function semantics(host, node, info, example, runs) {
       sample.replaceChildren(runs.get(node));
       return;
     }
-    const cases = transitionCases(node, mode);
+    const observed = transitionCases(node, mode);
+    const compact = mode === 'protocol';
+    const projected = compact ? compactCases(node,observed) : null;
+    const cases = compact ? projected.map(x=>x.record) : observed;
     const note = [];
     if (info.horizon) note.push(info.horizon);
     if (cases.some((r) => r.lap)) note.push('↺ marks the first return to the intake.');
@@ -171,7 +199,7 @@ function semantics(host, node, info, example, runs) {
       note.push('+ groups arrivals by port.');
       if (cases.some((r) => r.schedule)) note.push('→ specifies contact order.');
     }
-    note.push('∅ means empty.');
+    note.push(compact ? 'M = B or C, when both executed transitions agree. — = no emission.' : '∅ means empty.');
     add(target, 'p', note.join(' '), 'caption');
     if (!cases.length) {
       sample.replaceChildren(componentFigure(node));
@@ -180,8 +208,8 @@ function semantics(host, node, info, example, runs) {
     let index;
     const body = table(
       target,
-      ['Inlet', 'Type', 'Before', 'Outlet', 'Emitted', 'Retained', 'Rounds'],
-      cases.map(displayCase),
+      compact ? ['Inlets','State before','State after','Outlets'] : ['Inlet', 'Type', 'Before', 'Outlet', 'Emitted', 'Retained', 'Rounds'],
+      compact ? projected.map(x=>x.cells) : cases.map(displayCase),
       choose,
     );
     function choose(i) {
@@ -213,13 +241,16 @@ function semantics(host, node, info, example, runs) {
     choose(selected === -1 ? Math.max(0, cases.findIndex(valid)) : selected);
   }
   if (load || node.inputs.length) {
+    action(bar,'Table',()=>show('protocol')).dataset.mode='protocol';
+    const audit=add(bar,'details','','audit-modes');
+    add(audit,'summary','Audit');
     const modes = [['single', load || 'Single']];
     if (!load) modes.push(['together', 'Simultaneous']);
     modes.push(['idle', 'Empty']);
-    for (const [mode, label] of modes) action(bar, label, () => show(mode)).dataset.mode = mode;
+    for (const [mode, label] of modes) action(audit, label, () => show(mode)).dataset.mode = mode;
   }
   if (!support) action(bar, 'Live', () => show('live')).dataset.action = 'live';
-  show(support ? 'idle' : 'single');
+  show(support ? 'idle' : 'protocol');
 }
 
 // The same two panels inspect a whole installation or any of its children.

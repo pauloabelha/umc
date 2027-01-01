@@ -304,7 +304,7 @@ def verify(dist=False, previous=None):
     check(REPO / shelf[path] == BOOK, 'wrong published PDF source')
     if dist:
         check((REPO / 'dist' / path).read_bytes() == BOOK.read_bytes(), 'stale PDF in dist')
-    check(len(ids) == 26 and ids == CHAPTERS.keys(), 'chapter map differs from the lesson catalog')
+    check(len(ids) == 29 and ids == CHAPTERS.keys(), 'chapter map differs from the lesson catalog')
     with pdf.open(BOOK) as book:
         starts, lessons, relay, uris = inspect_book(book, shelf, dist)
     check(len(starts) == len(TAGS), 'expected 12 chapters and 5 appendices')

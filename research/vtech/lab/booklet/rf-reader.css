@@ -1,0 +1,15 @@
+.rf-reader{padding:clamp(8px,2vw,20px);max-width:850px;margin:auto}
+.rf-map{display:block;width:100%;max-height:580px;background:#f7f6f2;border-radius:8px;color:#24342d}
+.rf-map .composite{fill:#fffdf8;stroke:#956447;stroke-width:1.5}
+.rf-map .leaf{fill:#fffdf8;stroke:#537d4a;stroke-width:1.5}
+.rf-map .rf-label{font-size:9px;font-weight:600;fill:#78513a}
+.rf-map .rf-socket{font-size:9px;fill:#22362d;font-family:monospace}
+.rf-map .rf-value{font-size:12px;font-weight:700;fill:#275a49}
+.rf-map .rf-wire{stroke:#92958e;stroke-width:1.4;fill:none;stroke-dasharray:4 3}
+.rf-map .rf-wire.active{stroke:#d47732;stroke-width:2.5}
+.rf-map .rf-port{fill:#275a49}
+.rf-state{font:600 18px/1.5 system-ui;color:#244a3b;margin-bottom:8px}
+.rf-status{display:block;min-height:1.6em;margin:10px 0;color:#294d3d}
+.rf-table{width:100%;font-size:clamp(11px,2vw,14px)}
+.rf-reader details{margin:12px 0}
+.rf-reader .observations ol{max-height:18rem;overflow:auto}

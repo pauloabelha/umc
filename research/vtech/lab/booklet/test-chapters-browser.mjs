@@ -3,6 +3,7 @@ import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
 import {library} from '../../../../vite.config.js';
 import {readFileSync} from 'node:fs';
+import {rfById} from './rf-reader.mjs';
 import chapterPages from './chapters.json' with {type: 'json'};
 
 const base = process.env.UMC_URL ?? 'http://127.0.0.1:5173';
@@ -20,9 +21,9 @@ try {
     const chapters = await p
       .locator('#chapter-picker option')
       .evaluateAll((os) => os.map((x) => x.value));
-    assert.equal(new Set(chapters).size, 26);
+    assert.equal(new Set(chapters).size, 29);
     assert.deepEqual(chapters.slice(0, 5), [
-      'direct-loop', 'direct-bit', 'simple-loop', 'direct-counter', 'direct-inc',
+      'direct-loop', 'direct-bit', 'merge', 'simple-loop', 'direct-counter',
     ]);
     assert.equal(await p.inputValue('#chapter-picker'), 'direct-loop');
     assert(await p.locator('#prev-lesson').isDisabled());
@@ -69,7 +70,7 @@ try {
     const layer = (name) => p.locator('[data-layer=' + name + ']').click();
     async function checkReader(id) {
       const scope = p.locator('#circuit-window');
-      const stage = scope.locator(':is(canvas, #direct-diagram svg, .upper-grid):visible');
+      const stage = scope.locator(':is(canvas, #direct-diagram svg, .upper-grid, .rf-map):visible');
       await stage.first().waitFor();
       assert.equal(await stage.count(), 1, id + ' has a single stage');
       const controls = scope.locator('.playback:visible');
@@ -120,6 +121,10 @@ try {
     for (const id of chapters) {
       await select(id);
       await checkReader(id);
+      if(rfById.has(id)){
+        assert.equal(await p.locator('[data-layer=physics]').getAttribute('data-availability'),'open');
+        continue; // Repeated calls, input changes and the three layers are tested by test-rf-reader-browser.
+      }
       const physics = p.locator('[data-layer=physics]');
       const direct = id.startsWith('direct-');
       const device = ['merge', 'barrel', 'magnetic'].includes(id);
