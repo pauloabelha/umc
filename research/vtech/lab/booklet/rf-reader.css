@@ -1,5 +1,5 @@
 .rf-reader{padding:clamp(8px,2vw,20px);max-width:850px;margin:auto}
-.rf-map{display:block;width:100%;max-height:580px;background:#f7f6f2;border-radius:8px;color:#24342d}
+.rf-map{display:block;width:100%;min-height:245px;max-height:580px;background:#f7f6f2;border-radius:8px;color:#24342d}
 .rf-map .composite{fill:#fffdf8;stroke:#956447;stroke-width:1.5}
 .rf-map .leaf{fill:#fffdf8;stroke:#537d4a;stroke-width:1.5}
 .rf-map .rf-label{font-size:9px;font-weight:600;fill:#78513a}

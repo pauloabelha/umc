@@ -1,5 +1,5 @@
 import {typeLabels} from './materials.mjs';
-import {leaf, compose} from '../../../../../src/assembly.js';
+import {Component} from '../../../../../src/component.js';
 import {instance} from '../mechanisms/assembly.mjs';
 import {deviceOutlet} from '../mechanisms/contracts.mjs';
 
@@ -72,7 +72,7 @@ export function device(name, id, held = [], resident = false) {
   const {entries, edges, exits} = board;
   const inputs = Object.keys(entries),
     outputs = Object.values(exits);
-  return compose({
+  return Component.compose({
     id: board.id,
     typeLabels,
     kind,
@@ -84,7 +84,9 @@ export function device(name, id, held = [], resident = false) {
     limits,
     source,
     lessonId: name,
-    probe: name === 'barrel' ? {store: board.children.find((c) => c.kind === 'M-18').id} : undefined,
+    probe: name === 'barrel'
+      ? {store: board.children.find((c) => c.kind === 'M-18').id}
+      : name === 'merge' ? {materialIndependent: true} : undefined,
     build() {
       const wires = [
         ...inputs.map((k) => ({from: board.id + '.' + k, to: entries[k]})),
@@ -96,7 +98,7 @@ export function device(name, id, held = [], resident = false) {
         const pins = (key) =>
           wires.filter((w) => w[key].startsWith(id + '.')).map((w) => w[key].split('.')[1]);
         const tray = kind === 'M-18';
-        return leaf({
+        return Component.leaf({
           id,
           kind,
           label,

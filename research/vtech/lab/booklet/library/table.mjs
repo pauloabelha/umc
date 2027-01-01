@@ -1,6 +1,6 @@
 // Tables are observations of the interpreter. A row can end on a complete
 // lap, a quiet tray, or a quiescent room after the helper has returned.
-import {startAt} from '../../../../../src/assembly.js';
+import {Component} from '../../../../../src/component.js';
 const children = (s) => Object.values(s.children ?? {});
 function states(s) {
   return [s, ...children(s).flatMap(states)];
@@ -21,56 +21,75 @@ function readState(s) {
 export function stateReader(node) {
   if (isProgram(node))
     return (nodeState) => states(nodeState).filter((s) => s.value != null).length + ' stored values';
-  return variations(node)[0]?.read ?? readState;
+  return observer(node).read;
 }
 
 export function pendingSockets(state) {
   return states(state).flatMap((c) => Object.entries(c.pending ?? {}));
 }
 
-// An observer can enumerate declared states. It never supplies transitions.
-// Independent binary leaves compose by default. A composite may instead
-// expose a subset or repeated copies of the same public bit.
-function digits(node) {
-  if (node.probe?.digits) return node.probe.digits;
-  if (node.probe?.binary) return [[node.id]];
-  return node.children.flatMap(digits);
+// Resolve names within the declaring component. A local ID may be reused
+// in another subtree. Never pick the last matching field in a global map.
+function fieldReader(node, id) {
+  const matches = Component.compile(node).leaves.filter(leaf => leaf.node.id === id);
+  if (matches.length !== 1) throw Error('Expected a unique observation field ' + id);
+  const path = matches[0].path.slice(1);
+  return s => path.reduce((state, key) => state.children[key], s);
 }
-function variations(node) {
-  const materials = node.probe?.request ? [node.probe.request] : marbles;
-  const store = node.probe?.store;
-  if (store) {
-    const find = (s) => states(s).find((c) => c.id === store);
-    return [null, ...marbles].map((held) => {
-      const s = node.initialState();
-      find(s).held = held ? [{material: held, id: 'prior'}] : [];
-      return {s, read: (q) => find(q).held[0]?.material ?? 'empty', materials};
-    });
+
+function digits(node) {
+  if (node.probe?.digits) return node.probe.digits.map(group => {
+    const fields = group.map(id => fieldReader(node, id));
+    return s => fields.map(read => read(s));
+  });
+  if (node.probe?.binary) return [s => [s]];
+  return node.children.flatMap(child =>
+    digits(child).map(read => s => read(s.children[child.id])));
+}
+
+// A live read never constructs the transition table. A table requests seeds
+// explicitly, one state at a time. Only the interpreter computes transitions.
+function observer(node) {
+  if (node.probe?.store) {
+    const find = fieldReader(node, node.probe.store);
+    return {
+      read: s => find(s).held[0]?.material ?? 'empty',
+      *seeds() {
+        for (const material of [null, ...marbles]) {
+          const s = node.initialState();
+          find(s).held = material ? [{material, id: 'prior'}] : [];
+          yield s;
+        }
+      },
+    };
   }
   const groups = digits(node);
-  if (!groups.length) return [{read: readState, materials}];
-  const project = (s) => {
-    const fields = new Map(states(s).map((c) => [c.id, c]));
-    return groups.map((group) =>
-      group.map((id) => {
-        const field = fields.get(id);
-        if (!field || ![0, 1].includes(field.value)) throw Error('Missing binary state ' + id);
-        return field;
-      }),
-    );
-  };
-  const read = (s) =>
-    project(s)
-      .map(([first]) => first.value)
-      .reverse()
-      .join('');
-  return Array.from({length: 2 ** groups.length}, (_, value) => {
-    const s = node.initialState();
-    project(s).forEach((bits, i) => {
-      for (const bit of bits) bit.value = (value >> i) & 1;
-    });
-    return {s, read, materials};
+  if (!groups.length) return {read: readState, *seeds() { yield node.initialState(); }};
+  const project = s => groups.map(group => {
+    const fields = group(s);
+    if (fields.some(field => ![0, 1].includes(field?.value))) throw Error('Missing binary state');
+    return fields;
   });
+  return {
+    read: s => project(s).map(([first]) => first.value).reverse().join(''),
+    *seeds() {
+      const count = 2 ** groups.length;
+      if (!Number.isSafeInteger(count)) throw Error('Too many states to enumerate exactly');
+      for (let value = 0; value < count; value++) {
+        const s = node.initialState();
+        project(s).forEach((bits, i) => {
+          for (const bit of bits) bit.value = Math.floor(value / 2 ** i) % 2;
+        });
+        yield s;
+      }
+    },
+  };
+}
+
+function* variations(node) {
+  const materials = node.probe?.request ? [node.probe.request] : marbles;
+  const {read, seeds} = observer(node);
+  for (const s of seeds()) yield {s, read, materials};
 }
 
 // Large programs expose a single round from the loaded state.
@@ -108,7 +127,7 @@ function observe(node, {s = node.initialState(), read}, arrivals, schedule) {
   const group = {};
   for (const {port, token} of arrivals) (group[port] ??= []).push(token);
   const session = node.session(
-    load && arrivals.length ? startAt(node, arrivals[0].port, arrivals[0].token) : s,
+    load && arrivals.length ? Component.startAt(node, arrivals[0].port, arrivals[0].token) : s,
   );
   try {
     while (row.rounds < 512) {
@@ -181,4 +200,36 @@ export function transitionRows(node) {
     row.after ?? '–',
     row.error ? '–' : row.rounds,
   ]);
+}
+
+// An M row requires an explicit declaration and two matching observations.
+// Keep the raw record for selection, including its original marble identity.
+export function compactCases({probe}, cases) {
+  const rows = cases.filter(r => !r.error && r.arrivals.length === 1);
+  const groups = new Map();
+  const key = r => JSON.stringify([
+    r.arrivals[0].port, r.before, r.after, r.status, r.lap, r.exits.map(e => e.port),
+    r.pending?.map(([p, ts]) => [p, ts.map(t => t.id === r.arrivals[0].token.id ? 'M' : t.material)]),
+  ]);
+  if (probe?.materialIndependent) {
+    for (const row of rows) {
+      const id = key(row);
+      if (!groups.has(id)) groups.set(id, []);
+      groups.get(id).push(row);
+    }
+  }
+  return rows.flatMap(r => {
+    const group = groups.size ? groups.get(key(r)) : null;
+    const mono = group?.length === 2 &&
+      new Set(group.map(i => i.arrivals[0].token.material)).size === 2 &&
+      group.every(i => i.lap || (i.exits.length === 1 && i.exits[0].token.id === i.arrivals[0].token.id));
+    if (mono && group[0] !== r) return [];
+    const {port, token} = r.arrivals[0];
+    const type = t => mono && t.id === token.id ? 'M' : t.material;
+    const emitted = r.lap ? 'return (obs.): ' + type(token)
+      : r.exits.map(e => e.port + ': ' + type(e.token)).join('; ') || '—';
+    const pending = (r.pending ?? []).map(([p, ts]) => p + ': ' + ts.map(type).join(', '));
+    const after = [r.after, ...pending].filter(v => v && v !== '–').join(' · ') || '—';
+    return [{record: r, cells: [port + ': ' + type(token), r.before, after, emitted]}];
+  });
 }

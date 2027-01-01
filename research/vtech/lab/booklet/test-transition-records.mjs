@@ -1,12 +1,15 @@
 import assert from 'node:assert/strict';
-import {compose, leaf} from '../../../../src/assembly.js';
+import {Component} from '../../../../src/component.js';
+import {arrivalFields} from './controls.mjs';
+import {rfBit} from './library/rf-bit.mjs';
+import {rfState, rfRows, rfExchange, rfLessons} from './rf-model.mjs';
 import {describe} from './library/index.mjs';
 import {roomNode} from './library/room.mjs';
-import {transitionCases, transitionRows} from './library/table.mjs';
+import {compactCases, transitionCases, transitionRows} from './library/table.mjs';
 
 // An unrecognized counter owns its initial value, even when that value is 0.
 const counter = (initial) =>
-  leaf({
+  Component.leaf({
     id: 'count',
     inputs: ['add'],
     outputs: ['out'],
@@ -25,13 +28,13 @@ for (const initial of [0, 7]) {
     assert.equal(row.exits[0].token, row.arrivals[0].token);
   }
 }
-const box = compose({
+const box = Component.compose({
   id: 'box',
   inputs: ['start'],
   outputs: ['end'],
   children: [
     counter(7),
-    leaf({
+    Component.leaf({
       id: 'log',
       inputs: ['in'],
       outputs: ['out'],
@@ -96,7 +99,7 @@ console.log('Transition records · retained state, status, partial exits and tok
 // Labels and lesson IDs are presentation. Only the declared observation
 // domain can turn a retained value into a table of both binary poses.
 const toggle = (id, kind, probe) =>
-  leaf({
+  Component.leaf({
     id,
     kind,
     probe,
@@ -115,3 +118,34 @@ assert.deepEqual(
   transitionRows(toggle('one', 'X', {binary: true, request: 'C'})).map((r) => r[1]),
   ['go · C', 'go · C'],
 );
+
+// Label changes cannot grant or revoke the compact material-independent display.
+const cells = node => compactCases(Component.describe(node), transitionCases(node, 'protocol'))
+  .map(row => row.cells);
+const declared = toggle('foreign', 'Unregistered', {binary: true, materialIndependent: true});
+assert.deepEqual(cells(declared), [['go: M', '0', '1', 'done: M'], ['go: M', '1', '0', 'done: M']]);
+assert.equal(cells(renamed).length, 4);
+assert.equal(cells(Component.leaf({
+  id: 'fork', inputs: ['in'], outputs: ['B', 'C'], probe: {materialIndependent: true},
+  receive: ({token}) => ({output: token.material, emitted: [token], held: [], value: null}),
+})).length, 2);
+
+// Inspecting a private RF instance uses its own qualified IDs and resident state.
+const nested = rfBit(1, 0, 'private');
+const live = nested.session();
+assert.deepEqual(rfState(nested, live.state), {
+  poses: '10', value: '1', children: {'private/X': '1', 'private/Y': '0'},
+});
+assert.deepEqual(arrivalFields(nested, {inlet: 'FLIP'}).map(f => f.value), ['', 'C']);
+for (const spec of rfLessons) {
+  const rows = spec.rows;
+  assert.equal(rows.length, 4);
+  assert.deepEqual(rows, rfRows(spec));
+  assert.equal(rows, spec.rows);
+  assert(Object.isFrozen(rows) && rows.every(Object.isFrozen));
+}
+assert.deepEqual(rfExchange(rfLessons[0]).map(({exits}) => exits), [
+  ['R0', 'Done', 'R1'], ['Done', 'R1', 'R1'],
+]);
+assert.equal(rfState(nested, live.state).poses, '10');
+console.log('Reflected controls, observed polymorphism and nested RF readouts PASS');

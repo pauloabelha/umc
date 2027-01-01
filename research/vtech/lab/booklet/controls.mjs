@@ -1,6 +1,9 @@
+import {Component} from '../../../../src/component.js';
+
 // A session offers actions and finite choices. Only its owner knows how to
 // admit a request, advance time or decide when another request is legal.
-export function portFields({inputs, inputTypes, inletLabels, typeLabels}) {
+export function portFields(component) {
+  const {inputs, inputTypes, inletLabels, typeLabels} = Component.describe(component);
   if (!inputs.length) return [];
   const options = (values, labels) => values.map((value) => ({value, label: labels?.[value] ?? value}));
   const types = [...new Set(inputs.flatMap((port) => inputTypes[port]))];
@@ -8,6 +11,23 @@ export function portFields({inputs, inputTypes, inletLabels, typeLabels}) {
     {id: 'inlet', label: 'Inlet', options: options(inputs, inletLabels)},
     {id: 'material', label: 'Type', options: options(types, typeLabels)},
   ];
+}
+
+// In the inspector, each inlet has its own optional arrival and its own alphabet.
+export function arrivalFields(component, {inlet, material} = {}) {
+  const {inputs, inputTypes, probe} = Component.describe(component);
+  const selected = inputs.includes(inlet) ? inlet : inputs[0];
+  return inputs.map(port => {
+    const types = inputTypes[port];
+    const preferred = probe?.request ?? material;
+    const initial = types.includes(preferred) ? preferred : types[0];
+    return {
+      id: port,
+      label: port,
+      value: port === selected ? initial : '',
+      options: [{label: '∅', value: ''}, ...types.map(value => ({value, label: value}))],
+    };
+  });
 }
 
 const primary = {running: 'pause', paused: 'resume', prepare: 'prepare'};

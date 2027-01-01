@@ -1,6 +1,7 @@
+import {Component} from '../../../../src/component.js';
 import {componentRun} from './component-run.mjs';
 import {componentFigure} from './component-figure.mjs';
-import {transitionCases} from './library/table.mjs';
+import {compactCases, transitionCases} from './library/table.mjs';
 import {git} from './references.mjs';
 
 function add(parent, tag, text = '', cls = '') {
@@ -70,11 +71,11 @@ function ports(host, node) {
 }
 
 function structure(host, stack, select, navigate, info) {
-  const node = stack.at(-1);
+  const node = Component.describe(stack.at(-1));
   const path = add(host, 'nav', '', 'bar');
   path.setAttribute('aria-label', 'Component path');
   for (const [i, part] of stack.entries()) {
-    if (part !== node) action(path, part.id + ' ›', () => select(stack.slice(0, i + 1)));
+    if (i < stack.length - 1) action(path, part.id + ' ›', () => select(stack.slice(0, i + 1)));
     else add(path, 'strong', part.id + ' · ' + part.kind);
   }
   if (navigate && node.lessonId && node.lessonId !== stack[0].lessonId)
@@ -92,15 +93,16 @@ function structure(host, stack, select, navigate, info) {
   for (const [label, text] of info.facts ?? []) row(label, text);
   row('Limits', node.limits);
   info.mount?.(host);
-  if (!node.children.length) return;
+  if (!node.composite) return;
 
   add(host, 'h3', 'Components · ' + node.children.length);
   page(host, node.children, (target, parts) => {
     const links = add(target, 'div', '', 'links');
-    for (const p of parts) {
-      const child = action(links, p.id + ' · ' + p.kind, () => select([...stack, p]));
+    for (const part of parts) {
+      const p = Component.describe(part);
+      const child = action(links, p.id + ' · ' + p.kind, () => select([...stack, part]));
       child.dataset.child = p.id;
-      add(child, 'small', p.children.length ? 'Composite' : 'Leaf');
+      add(child, 'small', p.composite ? 'Composite' : 'Leaf');
     }
   });
   add(host, 'h3', 'Connections · ' + node.wires.length);
@@ -140,32 +142,8 @@ function displayCase({before, arrivals, exits, schedule, error, after, rounds, l
   ];
 }
 
-// The public table follows the booklet's four groups. The audit view
-// retains actual identities, rounds, empty probes and simultaneous arrivals.
-const polymorphic = new Set(['direct-bit','direct-loop','direct-counter','direct-inc','direct-dec','simple-loop','merge']);
-function compactCases(node,cases) {
-  const rows=cases.filter(r=>!r.error && r.arrivals.length===1);
-  const eligible=polymorphic.has(node.lessonId);
-  const signature=r=>JSON.stringify([r.before,r.after,r.status,r.lap??false,r.arrivals[0].port,
-    r.exits.map(e=>e.port),r.pending?.map(([p,ts])=>[p,ts.map(t=>t.material===r.arrivals[0].token.material?'M':t.material)])]);
-  const groups=new Map();
-  for(const r of rows){
-    const key=signature(r), list=groups.get(key)??[];list.push(r);groups.set(key,list);
-  }
-  return rows.flatMap(r=>{
-    const group=groups.get(signature(r));
-    const mono=eligible && group.length===2 && new Set(group.map(i=>i.arrivals[0].token.material)).size===2 &&
-      group.every(i=>i.lap || i.exits.length===1 && i.exits[0].token.material===i.arrivals[0].token.material);
-    if(mono && group[0]!==r)return [];
-    const type=mono?'M':r.arrivals[0].token.material;
-    const emitted=r.lap?'return (obs.): '+type:r.exits.map(e=>e.port+': '+(mono?'M':e.token.material)).join('; ')||'—';
-    const pending=(r.pending??[]).map(([p,ts])=>p+': '+ts.map(t=>mono?'M':t.material).join(', '));
-    return [{record:r, cells:[r.arrivals[0].port+': '+type,r.before,
-      [r.after,...pending].filter(v=>v && v!=='–').join(' · ')||'—',emitted]}];
-  });
-}
-
-function semantics(host, node, info, example, runs) {
+function semantics(host, component, info, example, runs) {
+  const node = Component.describe(component);
   const load = info.load;
   const support = !load && !node.inputs.length && !node.outputs.length;
   const bar = add(host, 'div', '', 'bar');
@@ -184,11 +162,11 @@ function semantics(host, node, info, example, runs) {
       b.setAttribute('aria-pressed', String((b.dataset.mode ?? b.dataset.action) === mode));
     target.replaceChildren();
     if (mode === 'live') {
-      if (!runs.has(node)) runs.set(node, componentRun(node, info, example));
-      sample.replaceChildren(runs.get(node));
+      if (!runs.has(component)) runs.set(component, componentRun(component, info, example));
+      sample.replaceChildren(runs.get(component));
       return;
     }
-    const observed = transitionCases(node, mode);
+    const observed = transitionCases(component, mode);
     const compact = mode === 'protocol';
     const projected = compact ? compactCases(node,observed) : null;
     const cases = compact ? projected.map(x=>x.record) : observed;
@@ -202,7 +180,7 @@ function semantics(host, node, info, example, runs) {
     note.push(compact ? 'M = B or C, when both executed transitions agree. — = no emission.' : '∅ means empty.');
     add(target, 'p', note.join(' '), 'caption');
     if (!cases.length) {
-      sample.replaceChildren(componentFigure(node));
+      sample.replaceChildren(componentFigure(component));
       return;
     }
     let index;
@@ -217,7 +195,7 @@ function semantics(host, node, info, example, runs) {
       for (const r of body.rows) r.removeAttribute('aria-current');
       body.rows[index].setAttribute('aria-current', 'true');
       const record = cases[index];
-      sample.replaceChildren(componentFigure(node, record));
+      sample.replaceChildren(componentFigure(component, record));
       if (cases.length > 1) {
         const controls = add(sample, 'div', '', 'case-picker');
         for (const advance of [-1, 1]) {
@@ -263,8 +241,8 @@ export function bindContract(root, {navigate, resolve, describe = () => ({}), ex
     loading;
   function select(next) {
     stack = next;
-    const node = stack.at(-1);
-    book.querySelector('summary span').textContent = node.children.length ? 'Composite' : 'Leaf';
+    const node = Component.describe(stack.at(-1));
+    book.querySelector('summary span').textContent = node.composite ? 'Composite' : 'Leaf';
     rules.querySelector('summary span').textContent = node.id + ' · ' + node.kind;
     for (const box of [book, rules]) {
       box.lastElementChild.replaceChildren();

@@ -1,5 +1,6 @@
 // A boundary view, not an animation. Port stems stop at the component.
 // An internal return or a pending marble is never drawn as an external exit.
+import {Component} from '../../../../src/component.js';
 import './component-figure.css';
 
 function part(parent, cls, text = '') {
@@ -58,7 +59,8 @@ function state(core, record, types) {
   }
 }
 
-export function componentFigure(node, record) {
+export function componentFigure(component, record) {
+  const node = Component.describe(component);
   const figure = document.createElement('figure');
   figure.className = 'component-figure';
   figure.setAttribute('aria-label', (node.kind ?? node.id) + ' · inlets, state and outlets');

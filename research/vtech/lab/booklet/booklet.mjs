@@ -17,7 +17,8 @@ import {references} from './references.mjs';
 import {drawDirectDiagram} from './diagram.mjs';
 import {annotations, optimization} from './component-info.mjs';
 import {upperTraces} from './reader-model.mjs';
-import {rfLessons, mountRF} from './rf-reader.mjs';
+import {mountRF} from './rf-reader.mjs';
+import {rfLessons} from './rf-model.mjs';
 
 const layout = {
   id: 'room-layout',
@@ -73,16 +74,15 @@ for (const [id, name, option, adapter, assembly] of lessons) {
 }
 addRF(rfLessons[2]);
 function addRF(spec) {
-  const label = spec.id==='rf-bit' ? 'Initial XY poses' : spec.id==='rf-decjz' ? 'Initial BX BY AX AY poses' : 'Initial T P Q pose pairs';
+  const label = spec.poseLabel;
   catalog.set(spec.id, {id:spec.id,name:spec.name,copy:spec.copy,group:'Components · UMC and VTech',
     standalone:true,query:'lesson',component:spec.make,
     option:{id:spec.id+'-poses',query:'poses',label,options:spec.poses.map(p=>[p,p])},
     adapter:({component,option})=>{
       const wiring={umc:{host:'inside-window',mount:host=>mountRF(host,component,spec,'umc'),badge:'Component wiring',note:'Follow the named component ports.'},
         native:{host:'transport',mount:host=>mountRF(host,component,spec,'native'),note:'Follow the actual leaf contacts. Both semantic views use the same connected interpreter.'}};
-      if(spec.id!=='rf-bit')return wiring;
-      const word=Number(option[0])+2*Number(option[1]);
-      const trial=roomSessions({input:word,component,graph:null},{layout:'rf-connected',note:'Experimental connected RF-bit. The Merge and return adapters do not yet match measured stock parts.'});
+      if (!spec.installation) return wiring;
+      const trial = roomSessions({input: spec.installation.word(option), component}, spec.installation);
       return {...wiring,physics:trial.physics,resolve:trial.resolve,report:trial.report};
     }
   });

@@ -1,4 +1,5 @@
-import {playback} from './controls.mjs';
+import {Component} from '../../../../src/component.js';
+import {arrivalFields, playback} from './controls.mjs';
 import {componentFigure} from './component-figure.mjs';
 import {pendingSockets, stateReader} from './library/table.mjs';
 
@@ -58,24 +59,12 @@ export function componentRun(node, info, example) {
   const status = document.createElement('output');
   status.setAttribute('aria-live', 'polite');
   const read = stateReader(node);
-  const trail = node.children.length ? contactTrail() : null;
+  const trail = Component.describe(node).composite ? contactTrail() : null;
   let session,
     busy,
     clock,
     sequence = 0;
-  // This inspector accepts a vector, including empty and simultaneous
-  // arrivals. Each socket declares its own input alphabet.
-  const selected = node.inputs.includes(example.inlet) ? example.inlet : node.inputs[0];
-  const fields = node.inputs.map((port) => {
-    const types = node.inputTypes[port];
-    const value = port === selected ? (info.requestType ?? example.material ?? types[0]) : '';
-    return {
-      id: port,
-      label: port,
-      value,
-      options: [{label: '∅', value: ''}, ...types.map((value) => ({value, label: value}))],
-    };
-  });
+  const fields = arrivalFields(node, {...example, material: info.requestType ?? example.material});
   const bar = playback(controls, {
     fields,
     run: (values) => advance(values, 512),
@@ -85,7 +74,7 @@ export function componentRun(node, info, example) {
   function display(record, text) {
     frame.replaceChildren(componentFigure(node, record));
     status.textContent = text;
-    bar.update({fields: Object.fromEntries(node.inputs.map((port) => [port, {disabled: busy}]))});
+    bar.update({fields: Object.fromEntries(fields.map(({id}) => [id, {disabled: busy}]))});
   }
   function reset() {
     session = node.session(info.seed?.(example.material));

@@ -1,4 +1,4 @@
-import {leaf, compose} from '../../../../../src/assembly.js';
+import {Component} from '../../../../../src/component.js';
 import {elaborateRoom} from '../../../papers/umc-course/engine/room-topology.mjs';
 import {bitModule} from '../m08/assembly.mjs';
 import {device} from './device.mjs';
@@ -12,14 +12,14 @@ const rocker = bitModule(0);
 // retained value here is the pose, the complement of the Lean next arm.
 export function lever(part, id, pose) {
   const [left, right] = part.outputs;
-  return leaf({
+  return Component.leaf({
     id,
     kind: 'M-08 Bit',
     label: part.role,
     gravity: 'fall',
     inputs: part.inputs,
     outputs: part.outputs,
-    probe: {binary: true},
+    probe: {binary: true, materialIndependent: true},
     initial: pose,
     state: 'One retained pose, 0 or 1.',
     transition: '0 → 1 via ' + right + '. 1 → 0 via ' + left + '.',
@@ -51,9 +51,10 @@ export function roomNode(id, pose, stage = 0, template = topology, label = null)
   // At a first exit a helper can still owe X and H, or just H. Such a
   // snapshot is *not* permission to install another B in the barrel.
   const pending = stage ? {[prefix + (stage === 1 ? 'H' : 'X') + '.in']: [helper]} : {};
-  return compose({
+  return Component.compose({
     id,
     kind: 'Shared bit',
+    presentation: {shortName: 'Shared Bit'},
     label,
     inputs: Object.keys(entryLines),
     entryLines,

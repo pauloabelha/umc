@@ -1,5 +1,5 @@
 import {describeTransport} from './transport.mjs';
-import {compose} from '../../../../../src/assembly.js';
+import {Component} from '../../../../../src/component.js';
 import {roomEdges} from '../../../papers/umc-course/engine/room-topology.mjs';
 import {roomNode} from './room.mjs';
 
@@ -58,7 +58,7 @@ export function withReturns(room, routes, ports, routeFile) {
   }
   if (missing.size) throw Error('Missing returns ' + [...missing].join(', '));
   const {id, kind, inputs, outputs, lessonId, source, state, transition, geometry} = room;
-  return compose({
+  return Component.compose({
     id,
     kind,
     inputs,

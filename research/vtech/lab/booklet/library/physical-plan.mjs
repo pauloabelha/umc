@@ -1,70 +1,47 @@
+import {Component} from '../../../../../src/component.js';
+import {compileMechanics} from '../../../../../src/mechanics/contract.js';
 import {Circuit} from '../../../../../src/circuit.js';
 import {physicalWorld} from '../../../../../src/backends/physical.js';
 
 // Each group publishes aliases for leaf sockets. Only wires between children
 // become physical connections. A public inlet or outlet adds no track.
 export function physicalPlan(node) {
-  const parts = [],
-    connections = [],
-    missing = [];
-  const ids = new Set();
-  function visit(n, path) {
-    const sockets = new Map([...n.inputs, ...n.outputs].map((port) => [port, undefined]));
-    if (!n.children.length) {
-      const instance = n.placement;
-      if (!instance?.component) {
-        missing.push(path + ' (' + n.kind + ') has no placed part');
-        return sockets;
-      }
-      const {id, component} = instance;
-      if (ids.has(id)) missing.push(path + ' repeats placement ID ' + id);
-      ids.add(id);
-      parts.push(instance);
-      if (!component.physicalSupported) missing.push(path + ' has no physical implementation');
-      for (const [direction, names] of [
-        ['input', n.inputs],
-        ['output', n.outputs],
-      ]) {
-        for (const port of names) {
-          if (
-            component.ports?.[port]?.direction !== direction ||
-            n.frames?.[port]?.direction !== direction
-          )
-            missing.push(path + '.' + port + ' has no matching ' + direction + ' socket');
-          else sockets.set(port, Object.freeze({component: id, port}));
-        }
-      }
-      return sockets;
+  const plan = Component.compile(node);
+  const parts = [], missing = [], ids = new Set();
+  const sockets = plan.leaves.map(({node: leaf, path}) => {
+    const view = Component.describe(leaf);
+    const instance = leaf.placement;
+    const key = path.join('/');
+    const ports = new Map();
+    if (!instance?.component) {
+      missing.push(key + ' (' + view.kind + ') has no placed part');
+      return ports;
     }
-
-    const children = new Map(n.children.map((child) => [child.id, visit(child, path + '/' + child.id)]));
-    function endpoint([child, port]) {
-      const ports = children.get(child);
-      if (!ports?.has(port)) missing.push(path + '/' + child + '.' + port + ' has no placed endpoint');
-      return ports?.get(port);
-    }
-    for (const wire of n.wires) {
-      const a = wire.from.split('.'),
-        b = wire.to.split('.');
-      if (a[0] === n.id) sockets.set(a[1], endpoint(b));
-      else if (b[0] === n.id) sockets.set(b[1], endpoint(a));
-      else {
-        const from = endpoint(a),
-          to = endpoint(b);
-        if (from && to) connections.push(Object.freeze({from, to}));
+    if (ids.has(instance.id)) missing.push(key + ' repeats placement ID ' + instance.id);
+    ids.add(instance.id);
+    parts.push(instance);
+    if (!view.capabilities.physical) missing.push(key + ' has no physical implementation');
+    const actual = Component.describe(instance);
+    for (const side of ['input', 'output']) {
+      for (const port of view[side + 's']) {
+        if (!actual[side + 's'].includes(port) || leaf.frames?.[port]?.direction !== side)
+          missing.push(key + '.' + port + ' has no matching ' + side + ' socket');
+        else ports.set(port, Object.freeze({component: instance.id, port}));
       }
     }
-    return sockets;
+    return ports;
+  });
+  const endpoint = ({component, port}) => sockets[component].get(port);
+  const expose = side => Object.freeze(Object.fromEntries(
+    Object.entries(side).map(([name, socket]) => [name, endpoint(socket)])));
+  const connections = [];
+  for (const link of plan.links) {
+    const from = endpoint(link.from), to = endpoint(link.to);
+    if (from && to) connections.push(Object.freeze({from, to}));
   }
-  const sockets = visit(node, node.id);
-  const exposed = (ports) =>
-    Object.freeze(Object.fromEntries(ports.map((key) => [key, sockets.get(key)])));
   return Object.freeze({
-    inputs: exposed(node.inputs),
-    outputs: exposed(node.outputs),
-    parts: Object.freeze(parts),
-    connections: Object.freeze(connections),
-    missing: Object.freeze(missing),
+    inputs: expose(plan.inputs), outputs: expose(plan.outputs),
+    parts: Object.freeze(parts), connections: Object.freeze(connections), missing: Object.freeze(missing),
   });
 }
 
@@ -88,6 +65,9 @@ export class VTechBuilder {
   semantic(state) {
     return this.component.session(state);
   }
+  timed(model, options) {
+    return compileMechanics(this.component, model, options);
+  }
   circuit(options) {
     return assemble(this.plan, options);
   }
@@ -99,8 +79,7 @@ export class VTechBuilder {
       try {
         const actual = installed?.component;
         if (typeof actual?.session !== 'function') throw Error('Missing installed Component');
-        for (const key of ['id', 'inputs', 'outputs'])
-          if (!same(this.component[key], actual[key])) throw Error('Installation changed ' + key);
+        Component.assertInterface(this.component, actual);
         if (typeof installed.step !== 'function' || typeof installed.snapshot !== 'function')
           throw Error('Missing physical session');
         return installed;

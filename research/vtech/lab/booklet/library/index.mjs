@@ -1,7 +1,7 @@
 import {typeLabels} from './materials.mjs';
 import {describeTransport} from './transport.mjs';
 export {initialState, step, startAt} from '../../../../../src/assembly.js';
-import {compose} from '../../../../../src/assembly.js';
+import {Component} from '../../../../../src/component.js';
 import * as paired from '../../../papers/umc-course/primitives/bidirectional-two-bit.mjs';
 import * as fixed from '../../../papers/umc-course/primitives/fixed-wiring-six.mjs';
 import {device} from './device.mjs';
@@ -29,13 +29,12 @@ function rockerBoard(run, id, exp) {
     source,
     typeLabels,
     single: key === 'bit',
-    probe: loop
-      ? {
-          laps: exp.circuit.connections
-            .filter(({to}) => to.component === 'funnel')
-            .map(({to}) => to.component + '.' + to.port),
-        }
-      : undefined,
+    probe: {
+      materialIndependent: true,
+      laps: loop ? exp.circuit.connections
+        .filter(({to}) => to.component === 'funnel')
+        .map(({to}) => to.component + '.' + to.port) : undefined,
+    },
     entries: loop ? {drop: 'funnel.drop'} : {in: 'A.in'},
     state: ['loop', 'bit'].includes(key)
       ? 'One retained rocker pose.'
@@ -52,7 +51,7 @@ function rockerBoard(run, id, exp) {
       if (instance.component.name === 'M-08 Bit')
         return {
           typeLabels,
-          probe: {binary: true},
+          probe: {binary: true, materialIndependent: true},
           initial: run.net.poses[instance.id === 'A' ? 0 : 1],
           state: 'One retained pose, 0 or 1.',
           transition: '0 → 1 via right. 1 → 0 via left.',
@@ -114,7 +113,7 @@ function network(run, id) {
     stages = net.stages.slice();
   const destination = (d) => (d < 0 ? terminal.get(d) : 'R' + (d >> 1) + (d & 1 ? '.L' : '.S'));
   const seedChildren = lesson.direct ? undefined : Array.from(net.pending, (i) => 'R' + i);
-  return compose({
+  return Component.compose({
     id,
     kind: lesson.title ?? 'Program · ' + id.toUpperCase(),
     lessonId: id,
@@ -175,7 +174,7 @@ export function describe(run, lessonId = run.lesson.id, assembly = run?.net?.ass
     return assembly.circuit.contract({
       id: lessonId,
       kind: 'Simple Loop',
-      probe: {load: 'elevator.in', laps: ['elevator.in']},
+      probe: {load: 'elevator.in', laps: ['elevator.in'], materialIndependent: true},
       entries: {},
       exits: {},
       source: 'src/simulator/catalog.js',

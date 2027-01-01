@@ -162,6 +162,9 @@ try {
     ]);
     await rules.locator('summary').click();
     await figure.waitFor();
+    assert.deepEqual(await cells(current), ['feed: B', '2', '0', 'origin: B']);
+    await rules.locator('.audit-modes summary').click();
+    await rules.locator('[data-mode=single]').click();
     assert.deepEqual(await cells(current), ['feed', 'B', '2', 'origin', 'B', '0', '2']);
     assert.deepEqual(
       await figure.locator('[data-port]').evaluateAll((ports) => ports.map((p) => p.dataset.port)),
@@ -177,10 +180,15 @@ try {
     await rules.getByRole('button', {name: 'Previous transition'}).click();
     assert.equal(await figure.locator('.cf-state').textContent(), '2→0');
     await book.locator('[data-child=unit]').click();
+    assert.deepEqual(await cells(current), ['turn: B', '2', '0', 'home: B']);
+    await rules.locator('.audit-modes summary').click();
+    await rules.locator('[data-mode=single]').click();
     assert.deepEqual(await cells(current), ['turn', 'B', '2', 'home', 'B', '0', '1']);
     await book.locator('[data-child=wheel]').click();
     assert.equal(await book.locator('summary span').textContent(), 'Leaf');
     assert.equal(await figure.locator('.cf-kind').textContent(), 'Ternary wheel');
+    await rules.locator('.audit-modes summary').click();
+    await rules.locator('[data-mode=single]').click();
     await rows.nth(1).press('Enter');
     assert.deepEqual(await cells(current), ['push', 'C', '2', 'advance', 'C', '1', '1']);
     await rules.locator('[data-mode=idle]').click();
@@ -188,6 +196,9 @@ try {
     await fit();
     await book.getByRole('button', {name: 'bench ›'}).click();
     assert.equal(await book.locator('summary span').textContent(), 'Composite');
+    assert.deepEqual(await cells(current), ['feed: B', '2', '0', 'origin: B']);
+    await rules.locator('.audit-modes summary').click();
+    await rules.locator('[data-mode=single]').click();
     assert.deepEqual(await cells(current), ['feed', 'B', '2', 'origin', 'B', '0', '2']);
     const action = (key) => rules.locator('[data-action=' + key + ']').click();
     await action('live');
