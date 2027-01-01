@@ -1,0 +1,177 @@
+{
+  "worlds": [
+    {
+      "word": 0,
+      "requests": [
+        "READ",
+        "FLIP",
+        "READ"
+      ],
+      "events": [
+        {
+          "inlet": "READ",
+          "old": 0,
+          "word": 0,
+          "exit": "R0",
+          "status": "pass",
+          "tick": 131413,
+          "elapsed": 129973,
+          "contacts": 78,
+          "cause": null,
+          "errors": []
+        },
+        {
+          "inlet": "FLIP",
+          "old": 0,
+          "word": 1,
+          "exit": "Done",
+          "status": "pass",
+          "tick": 194797,
+          "elapsed": 63384,
+          "contacts": 24,
+          "cause": null,
+          "errors": []
+        },
+        {
+          "inlet": "READ",
+          "old": 1,
+          "word": 2,
+          "exit": "R1",
+          "status": "pass",
+          "tick": 232332,
+          "elapsed": 37535,
+          "contacts": 25,
+          "cause": null,
+          "errors": []
+        }
+      ],
+      "setup": "waiting",
+      "initialTick": 1440
+    },
+    {
+      "word": 0,
+      "requests": [
+        "FLIP",
+        "READ",
+        "READ"
+      ],
+      "events": [
+        {
+          "inlet": "FLIP",
+          "old": 0,
+          "word": 1,
+          "exit": "Done",
+          "status": "pass",
+          "tick": 65200,
+          "elapsed": 63760,
+          "contacts": 24,
+          "cause": null,
+          "errors": []
+        },
+        {
+          "inlet": "READ",
+          "old": 1,
+          "word": 2,
+          "exit": "R1",
+          "status": "pass",
+          "tick": 101489,
+          "elapsed": 36289,
+          "contacts": 25,
+          "cause": null,
+          "errors": []
+        },
+        {
+          "inlet": "READ",
+          "old": 2,
+          "word": 2,
+          "exit": "R1",
+          "status": "pass",
+          "tick": 232076,
+          "elapsed": 130587,
+          "contacts": 78,
+          "cause": null,
+          "errors": []
+        }
+      ],
+      "setup": "waiting",
+      "initialTick": 1440
+    },
+    {
+      "word": 3,
+      "requests": [
+        "READ",
+        "FLIP",
+        "READ",
+        "FLIP"
+      ],
+      "events": [
+        {
+          "inlet": "READ",
+          "old": 3,
+          "word": 0,
+          "exit": "R0",
+          "status": "pass",
+          "tick": 37154,
+          "elapsed": 35714,
+          "contacts": 25,
+          "cause": null,
+          "errors": []
+        },
+        {
+          "inlet": "FLIP",
+          "old": 0,
+          "word": 1,
+          "exit": "Done",
+          "status": "pass",
+          "tick": 101610,
+          "elapsed": 64456,
+          "contacts": 24,
+          "cause": null,
+          "errors": []
+        },
+        {
+          "inlet": "READ",
+          "old": 1,
+          "word": 2,
+          "exit": "R1",
+          "status": "pass",
+          "tick": 136887,
+          "elapsed": 35277,
+          "contacts": 25,
+          "cause": null,
+          "errors": []
+        },
+        {
+          "inlet": "FLIP",
+          "old": 2,
+          "word": 3,
+          "exit": "Done",
+          "status": "pass",
+          "tick": 201432,
+          "elapsed": 64545,
+          "contacts": 24,
+          "cause": null,
+          "errors": []
+        }
+      ],
+      "setup": "waiting",
+      "initialTick": 1440
+    }
+  ],
+  "completed": 10,
+  "failed": 0,
+  "requested": 10,
+  "nonabelian": {
+    "witness": true,
+    "a": {
+      "R0": 1,
+      "R1": 1,
+      "Done": 1
+    },
+    "b": {
+      "R0": 0,
+      "R1": 2,
+      "Done": 1
+    }
+  }
+}
