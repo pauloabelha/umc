@@ -3,10 +3,10 @@ import {boardCore} from './contract.mjs';
 // Post-run only. Each plane in a Shared bit observes an immediate child's
 // outlet. Project the abstract paths to these ports per marble, so different
 // arrival times of B and C do not impose an arbitrary global interleaving.
-export function compareTrace(word, row, component) {
+export function compareTrace(word, row, component, {core=boardCore, inlets=['in']}={}) {
   if (!Number.isInteger(word) || word < 0 || word > 3)
     return {ok: false, errors: ['invalid initial word']};
-  const node = boardCore(word);
+  const node = core(word);
   const rooms = node.children.filter((c) => c.probe?.digits);
   const setup = row.inlet === 'helper';
   const errors = [];
@@ -32,10 +32,10 @@ export function compareTrace(word, row, component) {
       add(expected, 'helper@' + room.id, target.from);
     }
   } else {
-    check(row.inlet === 'in', 'wrong request inlet');
+    check(inlets.includes(row.inlet), 'wrong request inlet');
     check(/^control@[1-9][0-9]*$/.test(token.id), 'missing control identity');
     materials.set(token.id, 'C');
-    const result = session.run({in: [token]});
+    const result = session.run({[row.inlet]: [token]});
     exit = node.outputs.find((p) => result.outputs[p].includes(token));
     const planes = new Set(
       node.children
@@ -83,7 +83,7 @@ export function compareTrace(word, row, component) {
     last = tick;
     if (
       rooms.some((room) => port.startsWith(room.id + '/')) ||
-      port === 'join0.out' ||
+      node.children.some(c=>!c.probe?.digits && c.outputs.some(p=>c.id+'.'+p===port)) ||
       (component && port.startsWith('wire-'))
     )
       add(observed, id, port);

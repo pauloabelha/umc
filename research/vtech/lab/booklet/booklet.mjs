@@ -77,8 +77,14 @@ function addRF(spec) {
   catalog.set(spec.id, {id:spec.id,name:spec.name,copy:spec.copy,group:'Components · UMC and VTech',
     standalone:true,query:'lesson',component:spec.make,
     option:{id:spec.id+'-poses',query:'poses',label,options:spec.poses.map(p=>[p,p])},
-    adapter:({component})=>({umc:{host:'inside-window',mount:host=>mountRF(host,component,spec,'umc'),badge:'Component wiring',note:'Follow the named component ports.'},
-      native:{host:'transport',mount:host=>mountRF(host,component,spec,'native'),note:'Follow the actual leaf contacts. Both semantic views use the same connected interpreter.'}})
+    adapter:({component,option})=>{
+      const wiring={umc:{host:'inside-window',mount:host=>mountRF(host,component,spec,'umc'),badge:'Component wiring',note:'Follow the named component ports.'},
+        native:{host:'transport',mount:host=>mountRF(host,component,spec,'native'),note:'Follow the actual leaf contacts. Both semantic views use the same connected interpreter.'}};
+      if(spec.id!=='rf-bit')return wiring;
+      const word=Number(option[0])+2*Number(option[1]);
+      const trial=roomSessions({input:word,component,graph:null},{layout:'rf-connected',note:'Experimental connected RF-bit. The Merge and return adapters do not yet match measured stock parts.'});
+      return {...wiring,physics:trial.physics,resolve:trial.resolve,report:trial.report};
+    }
   });
 }
 for (const [id, copy] of Object.entries(content))

@@ -32,13 +32,13 @@ function mateControl(track) {
     },
   });
 }
-function path(
+export function path(
   id,
   from,
   to,
   start,
   end,
-  {radius = 0.105, tail = 0.005, lead = 0.49, loop = 0.83, elbow = 0.137, last = 0.135} = {},
+  {radius = 0.105, tail = 0.005, lead = 0.49, loop = 0.83, elbow = 0.137, last = 0.135, rf = false, rfRaise=0, rfEndDrop=0, rfEndRamp=0, rfShift=0, rfShiftRadius=.135} = {},
 ) {
   let at = start,
     yaw = -Math.PI / 2;
@@ -62,22 +62,27 @@ function path(
     put('bend' + ++turns, curveTrack({radius: r, turn: dir * 90}));
     yaw -= (dir * Math.PI) / 2;
   }
-  if (end[1] < at[1]) {
+  if (end[1] < at[1] && !rf) {
     run('lead', end[2] - at[2], at[1] - end[1]);
   } else {
     if (from.endsWith('Lexit')) {
       turn(-1, elbow);
       turn(1, elbow);
-    } else run('lead', to.endsWith('.S') ? lead : loop);
-    const count = Math.ceil((end[1] - at[1]) / wheel.ports.out.position[1]);
+    } else {
+      run('lead', to.endsWith('.S') ? lead : loop);
+      if(rfShift){turn(rfShift,rfShiftRadius);turn(-rfShift,rfShiftRadius);}
+    }
+    const count = Math.max(0, Math.ceil((end[1] + (rf ? tail : 0) - at[1]) / wheel.ports.out.position[1]))+rfRaise;
     for (let i = 1; i <= count; i++) put('lift' + i, wheel);
     const fall = at[1] - end[1] - tail;
     if (to.endsWith('.S')) {
-      turn(-1);
-      run('bridge', end[0] - at[0] - radius, fall);
-      turn(-1);
-      run('end', at[2] - end[2] - 0.06);
-    } else if (from.endsWith('Lexit')) {
+      const side=rf && end[0]<at[0] ? 1 : -1;
+      turn(side);
+      run('bridge', Math.abs(end[0] - at[0]) - radius, fall-rfEndDrop);
+      turn(side);
+      const length=at[2]-end[2]-.06;
+      if(rfEndRamp){run('end-high',length-rfEndRamp);run('end-down',rfEndRamp,rfEndDrop);}else run('end',length);
+    } else if (from.endsWith('Lexit') || rf && end[0]>at[0]) {
       turn(-1);
       run('cross', end[0] - at[0] - 2 * radius - 0.06);
       turn(-1);

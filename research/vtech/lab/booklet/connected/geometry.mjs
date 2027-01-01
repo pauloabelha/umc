@@ -5,10 +5,10 @@ import {buildBoard} from './board.mjs';
 import {contactSurface, classify} from '../joint-room/screen.mjs';
 import {triangles} from '../loop/clearance.mjs';
 
-export async function screen(word, opts = {}) {
+export async function screen(word, opts = {}, builder = buildBoard) {
   assert(!opts.cut && !opts.semantic);
   let result;
-  const rig = await buildBoard(word, {
+  const rig = await builder(word, {
     ...opts,
     onInstall(w, {links, rooms}) {
       w.propagateModifiedBodyPositionsToColliders();

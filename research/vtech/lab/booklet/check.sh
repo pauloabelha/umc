@@ -44,6 +44,9 @@ node mechanisms/test.mjs | cmp - mechanisms/receipt.jsonl
 node separation/test-sorter.mjs
 node separation/verify.mjs
 node connected/test-contract.mjs | cmp - <(gzip -dc connected/semantic.jsonl.gz)
+node rf-physics/verify.mjs
+node rf-physics/test-contract.mjs
+node rf-physics/geometry.mjs > /dev/null
 node connected/test-display.mjs
 node connected/test-geometry.mjs
 node connected/neck-test.mjs > /dev/null

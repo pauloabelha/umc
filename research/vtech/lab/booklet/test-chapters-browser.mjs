@@ -122,7 +122,7 @@ try {
       await select(id);
       await checkReader(id);
       if(rfById.has(id)){
-        assert.equal(await p.locator('[data-layer=physics]').getAttribute('data-availability'),'open');
+        assert.equal(await p.locator('[data-layer=physics]').getAttribute('data-availability'),id==='rf-bit'?'candidate':'open');
         continue; // Repeated calls, input changes and the three layers are tested by test-rf-reader-browser.
       }
       const physics = p.locator('[data-layer=physics]');

@@ -42,7 +42,7 @@ export function boardCore(word) {
 
 // Local names on repeated stocks become qualified identities in a parent.
 // The room's local SI translation applies equally to every connector.
-function scopedRoom({id, offset, bit, routes, topology, board}) {
+export function scopedRoom({id, offset, bit, routes, topology, board}) {
   const key = (local) => id + '/' + local;
   const place = (part) =>
     Object.freeze({
@@ -102,7 +102,7 @@ export function checkInventory({component, rooms, links}) {
   if (ids.size) throw Error('Unwired installed parts ' + [...ids].join(', '));
 }
 
-function guide({id, exp: {circuit}, from, to}, positions) {
+export function guide({id, exp: {circuit}, from, to}, positions) {
   const {instances} = circuit;
   if (!circuit.physicalSupported) throw Error('Unsupported transport ' + id);
   const check = (socket, at) => {
@@ -126,7 +126,7 @@ function guide({id, exp: {circuit}, from, to}, positions) {
   });
 }
 
-function junction({id, exp: {circuit}}) {
+export function junction({id, exp: {circuit}}) {
   if (
     circuit.instances.length !== 1 ||
     circuit.instances[0].id !== id ||
@@ -152,8 +152,8 @@ export function bindBoard(component, {rooms, links, join}) {
   const positions = new Map(
     rooms.flatMap((room) => Object.entries(room.ports).map(([k, p]) => [room.id + '.' + k, p])),
   );
-  for (const inlet of merge.inputs)
-    positions.set(merge.id + '.' + inlet, join.exp.circuit.port(merge.id, inlet).position);
+  for (const port of [...merge.inputs,...merge.outputs])
+    positions.set(merge.id + '.' + port, join.exp.circuit.port(merge.id, port).position);
   for (const original of component.children) {
     const actual = children.find((c) => c.id === original.id);
     if (

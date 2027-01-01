@@ -51,7 +51,7 @@ async function install(component, options) {
     throw error;
   }
 }
-function machine(world, component, rooms, links, motors) {
+export function machine(world, component, rooms, links, motors, {admissions, compare = compareTrace, timeout = 300} = {}) {
   const sorters = rooms.flatMap((r) => r.station.sorters);
   const [input] = component.inputs;
   const first = component.wires.find((w) => w.from === component.id + '.' + input).to.split('.');
@@ -83,17 +83,17 @@ function machine(world, component, rooms, links, motors) {
   function canDrop(material, port) {
     return status === 'ready'
       ? material === 'B' && port === 'helper'
-      : ['waiting', 'pass'].includes(status) && material === component.probe.request && port === input;
+      : ['waiting', 'pass'].includes(status) && material === component.probe.request && (admissions ? Object.hasOwn(admissions,port) : port === input);
   }
   function drop(material, port, offset = 0) {
     if (!canDrop(material, port)) throw Error('Not ready for ' + material + ' at ' + port);
     const helper = material === 'B';
-    for (const room of helper ? rooms : rooms.filter((r) => r.id === first[0])) {
-      const {position, velocity} = room.release(helper ? 'helper' : first[1], offset);
+    const entries = helper ? rooms.map(room => room.release('helper', offset)) : admissions ? [admissions[port](offset)] : [rooms.find(r=>r.id===first[0]).release(first[1],offset)];
+    for (const [i,{position, velocity}] of entries.entries()) {
       balls.push({
         ...admit(world, material, position, velocity),
         position,
-        id: helper ? 'helper@' + room.id : 'control@' + ++sequence,
+        id: helper ? 'helper@' + rooms[i].id : 'control@' + ++sequence,
         last: tick,
       });
     }
@@ -180,7 +180,7 @@ function machine(world, component, rooms, links, motors) {
       !stalled &&
       !escaped &&
       !helperOut &&
-      elapsed < (preload ? 1.5 * hz : 300 * hz) &&
+      elapsed < (preload ? 1.5 * hz : timeout * hz) &&
       !(exit && dwell && rooms.every(held) && ready())
     )
       return;
@@ -223,7 +223,7 @@ function machine(world, component, rooms, links, motors) {
     const row = history.at(-1);
     // Read the independent semantic postcondition only after the mechanical
     // measurement. A bad trace can stop admission but never write the word.
-    const check = compareTrace(old, row, component);
+    const check = compare(old, row, component);
     if (!check.ok) {
       row.errors = check.errors;
       row.cause ??= 'trace mismatch';

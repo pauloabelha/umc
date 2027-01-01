@@ -5,7 +5,7 @@ export function installationNote(parts, semantic, layout) {
   if (parts.slots) {
     const note = semantic
       ? 'Markers show leaf contacts.'
-      : 'Track joins and lift clearances are experimental.';
+      : layout==='rf-connected' ? 'Connected candidate: custom Merge and return adapters; stock fit remains open.' : 'Track joins and lift clearances are experimental.';
     return lifts + ' powered wheels · ' + note + ' Prepare loads a B in each room. Run releases one C.';
   }
   const note = semantic
@@ -50,12 +50,13 @@ export function roomReading({view, phase, status, latest, tick, events, complete
       ready: phase === 'ready',
       observedExit: row?.exit ?? '',
       word: view.word,
+      ...(view.xy!==undefined?{poses:view.xy,digit:view.digit}:{}),
       time,
       out: status === 'pass' ? latest.exit : '',
     },
     text: [
       !board && crossing && crossing.material + ' crossed D',
-      board ? view.word.toString(2).padStart(view.width, '0') : 'D = ' + view.word,
+      view.xy!==undefined ? 'XY = '+view.xy+' · digit '+view.digit : board ? view.word.toString(2).padStart(view.width, '0') : 'D = ' + view.word,
       label,
       semantic ? tick + (tick === 1 ? ' round' : ' rounds') : time.toFixed(2) + ' s',
     ]

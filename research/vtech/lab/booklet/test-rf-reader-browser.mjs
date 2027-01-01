@@ -48,9 +48,14 @@ try{
         assert.match(await page.locator('.rf-reader:visible').innerText(),/Done, R1, R1.*XY = 01/s);
       }
       await page.locator('[data-layer=physics]').click();
-      assert.equal(await page.locator('body').getAttribute('data-execution-layer'),'none');
-      assert.equal(await page.locator('#circuit-window :is(canvas,.playback):visible').count(),0);
-      assert(await page.locator('#physical-scope .assembly-reason').isVisible());
+      if(spec.id==='rf-bit'){
+        await page.locator('#physical-scope canvas[data-owners]').waitFor();
+        assert.equal(await page.locator('body').getAttribute('data-execution-layer'),'physics');
+      } else {
+        assert.equal(await page.locator('body').getAttribute('data-execution-layer'),'none');
+        assert.equal(await page.locator('#circuit-window :is(canvas,.playback):visible').count(),0);
+        assert(await page.locator('#physical-scope .assembly-reason').isVisible());
+      }
       await page.locator('[data-layer=native]').click();
       assert.equal(await page.locator('.rf-reader:visible').getAttribute('data-poses'),spec.poses.at(-1));
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));

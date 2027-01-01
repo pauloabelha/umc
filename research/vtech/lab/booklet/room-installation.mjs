@@ -1,4 +1,5 @@
 import {buildBoard} from './connected/board.mjs';
+import {buildRF} from './rf-physics/board.mjs';
 import {createSharedRoom} from './joint-room/bank.mjs';
 import {jointRoom} from './joint-room/contract.mjs';
 import {poweredRoom} from './library/powered.mjs';
@@ -70,8 +71,8 @@ function boardReport({rooms, links}) {
 // Use the installation's own component and inventory for inspection.
 // The reader never reuses, advances or resets a running simulation.
 export async function inspectInstallation(input, layout) {
-  const board = layout === 'connected';
-  const rig = board ? await buildBoard(input, {semantic: true}) : await installRoom(input, layout);
+  const board = layout === 'connected' || layout==='rf-connected';
+  const rig = layout==='rf-connected' ? await buildRF(input) : board ? await buildBoard(input, {semantic: true}) : await installRoom(input, layout);
   try {
     return board
       ? {node: rig.component, report: boardReport(rig)}

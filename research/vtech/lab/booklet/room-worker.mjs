@@ -1,4 +1,5 @@
 import {buildBoard} from './connected/board.mjs';
+import {buildRF} from './rf-physics/board.mjs';
 import {boardParts, boardView} from './connected/display.mjs';
 import {createRoomSemantics} from './shared-physics/semantic.mjs';
 import {installedComponent, installRoom} from './room-installation.mjs';
@@ -29,8 +30,8 @@ self.onmessage = async ({
     if (bit !== undefined) {
       inputs = ports;
       requestType = request;
-      if (layout === 'connected') {
-        rig = await buildBoard(bit, {semantic});
+      if (layout === 'connected' || layout==='rf-connected') {
+        rig = layout==='rf-connected' ? await buildRF(bit) : await buildBoard(bit, {semantic});
         parts = boardParts(rig);
         observe = () => boardView(rig);
       } else {

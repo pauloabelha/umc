@@ -24,6 +24,7 @@ export function references(id, run, option) {
     const name=id==='shared-from-rf'?'shared-from-rf':'rf-bit';
     add('Source',git+lab+'booklet/library/'+name+'.mjs');
     add('Executed checks',git+lab+'booklet/library/test-'+name+'.mjs');
+    if(id==='rf-bit')add('Physics study',git+lab+'booklet/rf-physics/README.md');
     return links;
   }
   if (relay) {

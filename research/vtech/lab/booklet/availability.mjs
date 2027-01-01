@@ -52,6 +52,9 @@ const experiments = new Map(
       unit: true,
       note: 'The M-56 model separates B and C. The magnetic field and entry speed need measurements.',
     },
+    'rf-bit': {
+      note: 'Connected RF-bit candidate. Actual gravity, drives and contacts; custom Merge and connecting tracks. Stock construction remains unverified.',
+    },
     'direct-decjz': {
       note: 'Both helpers must return before the next request. One shaft timing test sent C through a helper lane. The model rejected the run even though the exit read Zero.',
     },

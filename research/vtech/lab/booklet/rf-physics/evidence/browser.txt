@@ -1,0 +1,15 @@
+physical READ {
+  layout: 'rf-connected',
+  result: 'pass',
+  drops: '1',
+  crossing: 'C',
+  ready: 'true',
+  observedExit: 'R1',
+  word: '2',
+  poses: '01',
+  digit: '1',
+  time: '38.65416666666667',
+  out: 'R1'
+}
+390 126 parts 22137 PASS
+1440 126 parts 65173 PASS

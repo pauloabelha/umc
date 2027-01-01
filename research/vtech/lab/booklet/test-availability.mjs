@@ -21,7 +21,7 @@ for (const [id, entry] of catalog) {
     const page = lessonFor(entry, run, entry.option?.options[0][0]);
     const upper = !chapter || chapter.direct ? 'absent' : 'ready';
     const candidate =
-      !rfById.has(id) && (!run || run.net.kind === 'ordinary-rockers' || ['shared', 'decjz'].includes(chapter.direct));
+      id==='rf-bit' || !rfById.has(id) && (!run || run.net.kind === 'ordinary-rockers' || ['shared', 'decjz'].includes(chapter.direct));
     assert.deepEqual(
       page.available,
       {
