@@ -160,7 +160,7 @@ export function roomBench(host, input, semantic, layout, component) {
       renderControls();
       schedule();
     };
-    send({input, semantic, layout, ports: component.inputs, request: component.probe.request});
+    send({input, semantic, layout, id: component.id, ports: component.inputs, request: component.probe.request});
   }
   init();
   return {

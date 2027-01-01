@@ -31,6 +31,13 @@ Start from the [Component definition](../../COMPONENTS.md). Call
 `compileMechanics(root, model, options)`. Both use the same compiled
 boundary and return a binding with `initialState()`, `plan`, `run` and `step`.
 
+- `model.profile(node, path)` may supply a complete provider at any depth.
+  A hit skips the entire subtree, including the root if applicable. Returning
+  `undefined` delegates. Without a custom leaf resolver the compiler then
+  consults the component's optional `transfer(view, placement)` factory.
+  `node.timed()` uses these declared profiles. Supply
+  `node.timed({handoff})` to connect them. Each occurrence has separate state.
+  The first selected profile owns the readiness and coupling of its contents.
 - `model.leaf(node, path)` returns `{initialState, transition}`. The first
   function creates fresh state. The second takes local state and one
   `{port, time, marble}` arrival. It returns a finite array of

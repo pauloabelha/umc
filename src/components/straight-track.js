@@ -1,6 +1,9 @@
+import {sampledTransfer} from '../mechanics/sampled-transfer.js';
+import {samples} from '../mechanics/samples.js';
 import {TRACK_FRICTION} from '../materials.js';
 import {channel} from './channel.js';
 import {Component} from '../component.js';
+const nominal = sampledTransfer(samples['straight-track'], {level: true});
 
 const presentation = {
   traceColor: 'teal',
@@ -27,6 +30,7 @@ export function straightTrack({length = 0.30, drop = 0, width = 0.06,
   return new Component({
     name: 'StraightTrack', stockProfile: 'StraightTrack', optimization: {transparent: true}, ports, expectedDuration,
     presentation,
+    transfer: length === .3 && width === .06 && wallHeight === .04 && thickness === .005 ? nominal : undefined,
     fixture: {point: [length/15, -drop/15, 0], speed: .4},
     evidence: {
       status: 'approximate',

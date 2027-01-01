@@ -13,7 +13,7 @@ function checkToken(token) {
     throw Error('Marble needs an identity and B or C material');
 }
 function contract({id, kind, inputs, outputs, inputTypes, outputTypes, ...meta}) {
-  for (const fn of ['install', 'display'])
+  for (const fn of ['install', 'display', 'transfer'])
     if (meta[fn] !== undefined && typeof meta[fn] !== 'function') throw TypeError('Invalid ' + fn + ' capability');
   const heights = Object.fromEntries(
     Object.entries(meta.frames ?? {}).map(([port, f]) => [port, f.position[1]]),

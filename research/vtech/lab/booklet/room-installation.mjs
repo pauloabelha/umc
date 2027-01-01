@@ -92,7 +92,7 @@ const room = {
   describe: (profile, semantic) => semantic
     ? 'Each marker identifies the contacted part. B must return before the next request.'
     : profile.caption,
-  markers: (model, input) => createRoomSemantics(model, input, model.component),
+  markers: (model, input) => createRoomSemantics(model, input, model.localComponent ?? model.component),
 };
 const profiles = new Map([
   {...board, ...connectedProfile, markers: createBoardSemantics},
@@ -100,16 +100,16 @@ const profiles = new Map([
   ...sharedProfiles.map(profile => ({...room, ...profile})),
 ].map(profile => [profile.layout, Object.freeze(profile)]));
 
-async function open(input, layout) {
+async function open(input, layout, id) {
   const profile = profiles.get(layout);
   if (!profile) throw Error('Unknown installation ' + layout);
-  const component = await profile.restore(input);
+  const component = await profile.restore(input, id);
   const model = await component.physics({layout});
   return {profile, model, component};
 }
 
-export async function inspectInstallation(input, layout) {
-  const {profile, model} = await open(input, layout);
+export async function inspectInstallation(input, layout, id) {
+  const {profile, model} = await open(input, layout, id);
   try {
     return {node: model.component, report: profile.report(model)};
   } finally {
@@ -117,8 +117,8 @@ export async function inspectInstallation(input, layout) {
   }
 }
 
-export async function openBench(input, layout, semantic, ports, request) {
-  const {profile, model, component} = await open(input, layout);
+export async function openBench(input, layout, semantic, ports, request, id) {
+  const {profile, model, component} = await open(input, layout, id);
   let closed = false;
   const dispose = () => {
     if (closed) return;

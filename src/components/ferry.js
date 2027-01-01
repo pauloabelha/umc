@@ -1,5 +1,8 @@
+import {sampledTransfer} from '../mechanics/sampled-transfer.js';
+import {samples} from '../mechanics/samples.js';
 import {Component} from '../component.js';
 import {multiply,yawRotation} from '../geometry/transforms.js';
+const nominal = sampledTransfer(samples['ferry'], {driven: true});
 // Square the discharge end to the next track. In the inclined wheel's
 // frame a square-cut wall otherwise projects past the outlet near its top.
 function flushEnd({shape,rotation,position},reach) {
@@ -124,6 +127,7 @@ export function ferry({
         state: 'No logical memory. The eight-pocket rotor turns continuously, even between arrivals.',
       },
     },
+    transfer: !geometry && clearance === null ? nominal : undefined,
     fixture:{point:[.02,0,0], clearance:.001, timeout:20, allowMissedPlane:true},
     ports:{in:{direction:'input',position:[0,0,0],normal:[-1,0,0],up:[0,1,0]},out:{direction:'output',position:out,normal:[1,0,0],up:[0,1,0]}},
     evidence:{status:'approximate',source:'VTech Ultimate manual p.6; references/vtech/images/wheel-closeup.jpg',

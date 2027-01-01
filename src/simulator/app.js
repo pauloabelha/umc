@@ -3,6 +3,7 @@ import {mountComponentBrowser, experimentLevel, experimentPresentation} from './
 import {renderComposition} from './composition-view.js';
 import './style.css';
 import {benchCatalog as catalog, makeExperiment, experimentScene} from './catalog.js';
+import {releaseEstimate} from './estimate.js';
 import {createSession} from './session.js';
 import {createView} from './view.js';
 import {gpuClient} from '../backends/gpu.js';
@@ -131,6 +132,20 @@ function show(snapshot) {
     $('status').textContent = overflow?'Register overflow':snapshot.result.status === 'exited' ? 'Completed' : snapshot.result.status;
   } else $('status').textContent = running ? 'Running' : 'Paused';
 }
+function renderEstimate(estimate) {
+  const ready = estimate?.status === 'ready';
+  $('physical-estimate').hidden = !estimate;
+  $('estimate-source').textContent = ready ? `Nominal Rapier ${estimate.source}` : '';
+  let value = '';
+  if (ready) {
+    value = `${estimate.time.toFixed(3)} s · Exit port “${estimate.port}” · ${estimate.speed.toFixed(3)} m/s`;
+  } else if (estimate?.status === 'inadmissible') {
+    value = 'Release outside the range sampled in Rapier';
+  } else if (estimate?.status === 'failed') {
+    value = `Nominal Rapier sample · Failed · ${estimate.reason}`;
+  }
+  $('estimate-value').textContent = value;
+}
 async function reset({historyMode='replace'}={}) {
   running = false; busy = true; controls();
   try {
@@ -141,6 +156,7 @@ async function reset({historyMode='replace'}={}) {
     if (!$('duration').checkValidity()) throw new Error('Expected duration must be between 0.1 and 30 seconds');
     experiment = makeExperiment({component: $('component').value, scale: Number($('scale').value),
       speed: Number($('speed').value), expectedDuration: Number($('duration').value)});
+    renderEstimate(releaseEstimate(experiment));
     presentation = experimentPresentation(experiment);
     view.load(experimentScene(experiment));
     view.highlight(experiment.instance.id);
@@ -168,7 +184,10 @@ async function reset({historyMode='replace'}={}) {
     $('mode-label').textContent = $('mode').selectedOptions[0].text;
     $('error').hidden = true;
     syncLocation(historyMode);
-  } catch (error) {fail(error);}
+  } catch (error) {
+    renderEstimate(null);
+    fail(error);
+  }
   finally {busy = false; controls();}
 }
 async function advance() {

@@ -1,13 +1,13 @@
 import {TRACK_FRICTION} from '../materials.js';
 import {Component} from '../component.js';
 import {multiply,yawRotation,yawVector} from '../geometry/transforms.js';
-export function channel({name, elevation = 'level', optimization, stockProfile, presentation, points, expectedDuration = 1, width = 0.06, wallHeight = 0.06, thickness = 0.005, color = '#258bd6', dimensions = {}, source, scope}) {
+export function channel({name, elevation = 'level', optimization, stockProfile, presentation, transfer, points, expectedDuration = 1, width = 0.06, wallHeight = 0.06, thickness = 0.005, color = '#258bd6', dimensions = {}, source, scope}) {
   const tangent = (a,b) => {const d=b.map((v,i)=>v-a[i]);const n=Math.hypot(d[0],d[2]);return [d[0]/n,0,d[2]/n];};
   const ports={in:{direction:'input',position:points[0],normal:tangent(points[0],points[1]).map(v=>-v),up:[0,1,0]},
     out:{direction:'output',position:points.at(-1),normal:tangent(points.at(-2),points.at(-1)),up:[0,1,0]}};
   // Curved paths supply exact endpoint headings instead of chord approximations.
   if (dimensions.turn) {ports.in.normal=[-1,0,0];ports.out.normal=[0,0,Math.sign(dimensions.turn)];}
-  return new Component({name,stockProfile,presentation,ports,expectedDuration,elevation,optimization,
+  return new Component({name,stockProfile,presentation,transfer,ports,expectedDuration,elevation,optimization,
     // Release over the first segment. Level channels require incoming momentum.
     fixture: {
       point: points[0].map((v, i) => v + (points[1][i] - v) * .5),

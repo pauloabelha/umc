@@ -57,7 +57,7 @@ export function roomNode(id, pose, stage = 0, template = topology, label = null)
   return Component.compose({
     id,
     kind: 'Shared bit',
-    ...(!prefix && !stage && sharedInstallation(pose)),
+    ...(!stage && template === topology && sharedInstallation(pose)),
     optimization: {
       opaque: true,
       protected: 'The helper and control can move together. Keep their paths, timing and retained marble intact.',

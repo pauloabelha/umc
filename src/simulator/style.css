@@ -146,6 +146,26 @@ button:disabled,input:disabled,select:disabled {
 .stage-bottom {
   font-size:12px;
   border-top:1px solid #dbe3e8}
+#physical-estimate:not([hidden]) {
+  display:flex;
+  align-items:baseline;
+  flex-wrap:wrap;
+  gap:4px 12px;
+  padding:10px 16px;
+  border-top:1px solid #cce3e3;
+  background:#edf8f7;
+  color:#0a5864;
+  font-size:14px;
+  line-height:1.45}
+#estimate-source {
+  color:#41626c;
+  font-size:13px}
+#estimate-source:empty {display:none}
+#estimate-value {
+  margin-inline-start:auto;
+  overflow-wrap:anywhere;
+  font-variant-numeric:tabular-nums;
+  font-weight:600}
 #viewport {
   flex:1;
   min-height:360px;
@@ -213,6 +233,9 @@ aside {
 .stage-bottom {
   flex-direction:column;
   gap:6px}
+#estimate-value {
+  flex-basis:100%;
+  margin:0}
 .readout {
   grid-template-columns:1fr 1fr;
   gap:20px}

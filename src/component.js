@@ -47,7 +47,7 @@ export class Component extends ComponentProtocol {
   constructor({
     name, ports, evidence, expectedDuration, semantic, physical, inputTypes, outputTypes,
     initialState = null, lattice = null, physicalSupported = true, elevation = 'level',
-    subdivisions = 4, fixture = null, presentation = {}, probe, optimization, stockProfile,
+    subdivisions = 4, fixture = null, transfer, presentation = {}, probe, optimization, stockProfile,
   }) {
     super();
     if (!name || typeof semantic !== 'function' || typeof physical !== 'function') {
@@ -60,6 +60,9 @@ export class Component extends ComponentProtocol {
     }
     if (!Number.isFinite(expectedDuration) || expectedDuration < 0) throw new Error('Invalid expected duration');
     if (!Number.isSafeInteger(subdivisions) || subdivisions < 1) throw Error('Invalid subdivisions');
+    if (transfer !== undefined && typeof transfer !== 'function') throw Error('Invalid physical transfer');
+    // A spread copy may replace ports, shape or dynamics. It must opt back into a profile.
+    Object.defineProperty(this, 'transfer', {value: transfer});
     this.subdivisions = subdivisions;
     this.stockProfile = stockProfile;
     this.probe = freeze(structuredClone(probe));

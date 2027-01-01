@@ -1,4 +1,6 @@
-// A worker receives only a recipe key and initial value. The keys select
+import {compose} from '../../../../../src/assembly.js';
+
+// A worker receives only data, including a recipe key, occurrence ID and initial value. The keys select
 // local factories, never code or module URLs supplied by an incoming message.
 // Keep the solver lazy so asking a component for its ports remains cheap.
 function recipe(profile, input) {
@@ -28,8 +30,8 @@ export const rfProfile = Object.freeze({
   layout: 'rf-connected',
   note: 'Experimental connected RF-bit. The Merge and return adapters do not yet match measured stock parts.',
   caption: 'Connected candidate: custom Merge and return adapters. Stock fit remains open.',
-  async restore(input) {
-    return (await import('../rf-physics/board.mjs')).rfComponent(input);
+  async restore(input, id) {
+    return (await import('../rf-physics/board.mjs')).rfComponent(input, id);
   },
   async install(node, options) {
     return (await import('../rf-physics/board.mjs')).installRF(node, options);
@@ -74,7 +76,20 @@ async function installShared(node, {layout = node.installation.layout, ...option
   const {installedComponent} = await import('../room-installation.mjs');
   const rig = await installRoom(input, layout, options);
   try {
-    rig.component = installedComponent(input, rig);
+    const local = installedComponent(input, rig);
+    // The existing hardware uses local stock IDs for colliders and markers.
+    // Keep them in their own scope, even if a caller chooses e.g. D or B.
+    rig.localComponent = local;
+    rig.component = node.id === local.id ? local : compose({
+      id: node.id, kind: node.kind, label: node.label, inputs: local.inputs, outputs: local.outputs,
+      children: [local], probe: {...local.probe, readout: {parts: [local.id]}},
+      inletLabels: local.inletLabels, lessonId: local.lessonId, source: local.source,
+      state: local.state, transition: local.transition, limits: local.limits, geometry: local.geometry,
+      wires: [
+        ...local.inputs.map(p => ({from: node.id + '.' + p, to: local.id + '.' + p})),
+        ...local.outputs.map(p => ({from: local.id + '.' + p, to: node.id + '.' + p})),
+      ],
+    });
     return rig;
   } catch (error) {
     rig.dispose();
@@ -86,9 +101,9 @@ export const sharedProfiles = Object.freeze(Object.entries(layouts).map(([layout
   Object.freeze({
     layout, caption, install: installShared,
     note: 'Blind uses the returns. Branch goes straight to D. Both retain the same B.',
-    async restore(input) {
+    async restore(input, id = 'direct-shared') {
       if (input !== 0 && input !== 1) throw Error('Expected a rocker pose');
-      return (await import('./room.mjs')).roomNode('direct-shared', input);
+      return (await import('./room.mjs')).roomNode(id, input);
     },
   })));
 

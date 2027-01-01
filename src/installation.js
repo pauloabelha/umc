@@ -1,3 +1,4 @@
+import {instrumentPaths} from './fixture-session.js';
 import {Circuit} from './circuit.js';
 import {describe, assertInterface} from './reflection.js';
 import {compile} from './topology.js';
@@ -55,7 +56,8 @@ export async function openPhysical(node, options = {}, install = node.install) {
   if (install) {
     const rig = await install(node, options);
     try {
-      if (typeof rig?.component?.session !== 'function') throw Error('Missing installed Component');
+      if (!rig?.component || (typeof rig.component.session !== 'function' &&
+          typeof rig.component.semantic !== 'function')) throw Error('Missing installed Component');
       assertInterface(node, rig.component);
       if (typeof rig.step !== 'function' || typeof rig.snapshot !== 'function' || typeof rig.dispose !== 'function')
         throw Error('Missing physical session');
@@ -66,8 +68,16 @@ export async function openPhysical(node, options = {}, install = node.install) {
     }
   }
   const {timestep, ...settings} = options;
-  const circuit = assemble(physicalPlan(node), settings);
+  const plan = physicalPlan(node);
+  const circuit = assemble(plan, settings);
   const {physicalWorld} = await import('./backends/physical.js');
-  const world = await physicalWorld(circuit, {timestep});
-  return Object.assign(world, {component: node});
+  const steps = circuit.instances.reduce((n, p) => Math.max(n, p.component.subdivisions), 4);
+  const interval = Math.min(1 / 30, Math.sqrt(circuit.scale) / (60 * steps));
+  const world = await physicalWorld(circuit, {timestep: timestep === undefined ? interval : timestep});
+  try {
+    return instrumentPaths(world, node, circuit, plan);
+  } catch (error) {
+    world.dispose();
+    throw error;
+  }
 }

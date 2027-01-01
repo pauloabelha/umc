@@ -58,6 +58,18 @@ function digits(node) {
     digits(child).map(read => s => read(s.children[child.id])));
 }
 
+// Private, mixed-radix counter. The rightmost entry varies fastest.
+// Consumers see one combination at a time and never retain the cursor.
+function* combinations(radices) {
+  const cursor = new Uint8Array(radices.length);
+  for (;;) {
+    yield cursor;
+    let i = cursor.length - 1;
+    while (i >= 0 && ++cursor[i] === radices[i]) cursor[i--] = 0;
+    if (i < 0) return;
+  }
+}
+
 // A live read never constructs the transition table. A table requests seeds
 // explicitly, one state at a time. Only the interpreter computes transitions.
 function observer(node) {
@@ -90,13 +102,13 @@ function observer(node) {
   });
   return {
     read: s => project(s).map(([first]) => first.value).reverse().join(''),
-    *seeds() {
-      const count = 2 ** groups.length;
-      if (!Number.isSafeInteger(count)) throw Error('Too many states to enumerate exactly');
-      for (let value = 0; value < count; value++) {
+    *seeds(collect) {
+      if (collect && !Number.isSafeInteger(2 ** groups.length))
+        throw Error('Too many states to enumerate exactly');
+      for (const value of combinations(groups.map(() => 2))) {
         const s = node.initialState();
         project(s).forEach((bits, i) => {
-          for (const bit of bits) bit.value = Math.floor(value / 2 ** i) % 2;
+          for (const bit of bits) bit.value = value[groups.length - 1 - i];
         });
         yield s;
       }
@@ -104,10 +116,10 @@ function observer(node) {
   };
 }
 
-function* variations(node) {
+function* variations(node, collect) {
   const materials = node.probe?.request ? [node.probe.request] : marbles;
   const {read, seeds} = observer(node);
-  for (const s of seeds()) yield {s, read, materials};
+  for (const s of seeds(collect)) yield {s, read, materials};
 }
 
 // Large programs expose a single round from the loaded state.
@@ -115,26 +127,43 @@ export function isProgram(node) {
   return node.probe?.rounds === 1;
 }
 
-function requests(node, mode, materials) {
-  if (mode === 'idle') return [[]];
+function* requests(node, mode, materials) {
+  if (mode === 'idle') {
+    yield [];
+    return;
+  }
   if (node.probe?.load) {
     const {child, input} = launchTarget(node, node.probe.load);
-    return materials.filter(m => child.inputTypes[input].includes(m)).map(m => [[node.probe.load, m]]);
+    for (const m of materials)
+      if (child.inputTypes[input].includes(m)) yield [[node.probe.load, m]];
+    return;
   }
-  if (!node.inputs.length) return [[]];
+  if (!node.inputs.length) {
+    yield [];
+    return;
+  }
   const allowed = port => materials.filter(m => node.inputTypes[port].includes(m));
-  if (mode !== 'together') return node.inputs.flatMap((port) => allowed(port).map((m) => [[port, m]]));
-  // One optional marble per inlet. For a single inlet also exercise
-  // the smallest nontrivial collections, using a distinct ID per marble.
-  if (node.inputs.length === 1) {
-    const [p] = node.inputs;
-    const types = allowed(p);
-    return types.flatMap((a, i) => types.slice(i).map(b => [[p, a], [p, b]]));
+  if (mode !== 'together') {
+    for (const port of node.inputs)
+      for (const m of allowed(port)) yield [[port, m]];
+    return;
   }
-  let rows = [[]];
-  for (const port of node.inputs)
-    rows = rows.flatMap((r) => [r, ...allowed(port).map((m) => [...r, [port, m]])]);
-  return rows.filter((r) => r.length > 1);
+  // A single inlet can still receive a pair of distinct visitors.
+  if (node.inputs.length === 1) {
+    const [port] = node.inputs, types = allowed(port);
+    for (let i = 0; i < types.length; i++)
+      for (let j = i; j < types.length; j++) yield [[port, types[i]], [port, types[j]]];
+    return;
+  }
+  // Zero leaves an inlet empty. Each positive index selects one legal material.
+  const choices = node.inputs.map(allowed);
+  for (const indices of combinations(choices.map(types => 1 + types.length))) {
+    const entries = [];
+    indices.forEach((index, i) => {
+      if (index) entries.push([node.inputs[i], choices[i][index - 1]]);
+    });
+    if (entries.length > 1) yield entries;
+  }
 }
 
 function observe(node, {s = node.initialState(), read}, arrivals, schedule) {
@@ -178,33 +207,40 @@ function observe(node, {s = node.initialState(), read}, arrivals, schedule) {
   return row;
 }
 
-// Keep port names, token identities and the contact schedule separate
-// until display. No view writes to a state owned by the running lesson.
-export function transitionCases(node, mode = 'single') {
-  const rows = [];
+function visitors(entries, used) {
+  let next = 0;
+  return entries.map(([port, material]) => {
+    let id;
+    do id = 'visitor' + next++; while (used.has(id));
+    return {port, token: {id, material}};
+  });
+}
+
+function* records(node, mode, collect) {
   const seeds = isProgram(node)
     ? [{s: node.initialState(), read: () => 'loaded', materials: node.probe.request ? [node.probe.request] : marbles}]
-    : variations(node);
+    : variations(node, collect);
   for (const seed of seeds) {
     const used = occupiedIds(seed.s);
     for (const entries of requests(node, mode, mode === 'protocol' ? seed.materials : marbles)) {
-      let next = 0;
-      const arrivals = entries.map(([port, material]) => {
-        let id;
-        do id = 'visitor' + next++; while (used.has(id));
-        return {port, token: {id, material}};
-      });
+      const arrivals = visitors(entries, used);
       const row = observe(node, seed, arrivals);
-      rows.push(row);
       if (row.failure?.needsSchedule && arrivals.length === 2) {
-        const [a, b] = arrivals.map((v) => v.token.id);
-        for (const order of [
-          [a, b],
-          [b, a],
-        ])
-          rows.push(observe(node, seed, arrivals, order));
-      }
+        // Save the IDs before yielding. A reader can edit the returned row
+        // without changing the next two experiments.
+        const [a, b] = arrivals.map(v => v.token.id);
+        yield row;
+        yield observe(node, seed, visitors(entries, used), [a, b]);
+        yield observe(node, seed, visitors(entries, used), [b, a]);
+      } else yield row;
     }
   }
-  return rows;
+}
+
+export function* transitionRows(node, mode = 'single') {
+  yield* records(node, mode, false);
+}
+
+export function transitionCases(node, mode = 'single') {
+  return Array.from(records(node, mode, true));
 }

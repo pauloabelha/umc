@@ -14,7 +14,7 @@ function probe(playback, portFields) {
   document.body.append(panel);
   const inputs = ['north', 'south', 'bypass'];
   const types = ['slow', 'fast', 'reverse'];
-  const component = {inputs, inputTypes: Object.fromEntries(inputs.map((k) => [k, types]))};
+  const component = {inputs, inputTypes: {north: ['slow'], south: ['fast'], bypass: types}};
   const trace = [];
   const bar = playback(panel, {
     fields: portFields(component),
@@ -33,6 +33,23 @@ function probe(playback, portFields) {
 }
 
 function inspect(bindContract, leaf, compose) {
+  window.wideRegister = () => {
+    window.contacts = 0;
+    const bits = Array.from({length: 64}, (_, i) => leaf({
+      id: 'bit' + i, inputs: ['in'], outputs: ['out'], initial: 0, probe: {binary: true},
+      receive({token, value}) {
+        window.contacts++;
+        return {value: 1 - value, output: 'out', emitted: [token], held: []};
+      },
+    }));
+    bindContract(compose({
+      id: 'wide', kind: 'Test register', children: bits, inputs: ['in'], outputs: ['out'],
+      wires: [
+        {from: 'wide.in', to: 'bit0.in'}, {from: 'bit0.out', to: 'wide.out'},
+        ...bits.slice(1).map(({id}) => ({from: id + '.out', to: id + '.in'})),
+      ],
+    }));
+  };
   const wheel = leaf({
     id: 'wheel',
     kind: 'Ternary wheel',
@@ -91,6 +108,11 @@ const {outputFiles} = await build({
       import {bindContract} from './component-page.mjs';
       import {playback,portFields} from './controls.mjs';
       (${probe})(playback,portFields);
+      import {straightTrack} from '../../../../src/components/straight-track.js';
+      window.guide = placed => {
+        const guide = straightTrack();
+        bindContract(placed ? guide.instantiate('bench') : guide);
+      };
       import {leaf, compose} from '../../../../src/assembly.js';
       (${inspect})(bindContract, leaf, compose);
     `,
@@ -119,7 +141,14 @@ try {
     assert(await inlet.isDisabled());
     assert(await panel.locator('[data-action=step]').isDisabled());
     await click('prepare');
+    assert.equal(await material.inputValue(), 'slow');
+    assert.equal(await material.locator('option:disabled').count(), 2);
+    await inlet.selectOption('south');
+    assert.equal(await material.inputValue(), 'fast');
+    assert.equal(await material.locator('option:disabled').count(), 2);
     await inlet.selectOption('bypass');
+    assert.equal(await material.inputValue(), 'fast');
+    assert.equal(await material.locator('option:disabled').count(), 0);
     await material.selectOption('fast');
     const primary = await panel.locator('.primary').elementHandle();
     await click('run');
@@ -130,6 +159,7 @@ try {
     await click('step');
     assert.equal(await inlet.inputValue(), 'bypass');
     assert.equal(await material.inputValue(), 'reverse');
+    assert.equal(await inlet.locator('option:disabled').count(), 2);
     assert.equal(await material.locator('option:disabled').count(), 2);
     await click('run');
     assert.deepEqual(await page.evaluate(() => window.probe.trace), [
@@ -137,6 +167,22 @@ try {
       {inlet: 'bypass', material: 'reverse'},
     ]);
     assert(await primary.evaluate((el) => el === document.querySelector('#probe .primary')));
+    // Both materials are legal somewhere. Only one is ready per inlet.
+    await page.evaluate(() => window.probe.bar.update({admissions: [
+      {port: 'north', material: 'fast'}, // outside the declared boundary
+      {port: 'south', material: 'fast'},
+      {port: 'bypass', material: 'slow'},
+    ]}));
+    assert.equal(await inlet.inputValue(), 'bypass');
+    assert.equal(await material.inputValue(), 'slow');
+    assert.equal(await material.locator('option:disabled').count(), 2);
+    assert.deepEqual(await inlet.locator('option:disabled').evaluateAll(opts => opts.map(o => o.value)), ['north']);
+    await inlet.selectOption('south');
+    assert.equal(await material.inputValue(), 'fast');
+    await page.evaluate(() => window.probe.bar.update({admissions: []}));
+    assert(await panel.locator('.primary').isDisabled());
+    assert(await panel.locator('[data-action=step]').isDisabled());
+    assert.equal(await page.evaluate(() => window.probe.trace.length), 2);
     await page.evaluate(() => window.probe.bar.update({phase: 'ready', fields: {inlet: {allowed: []}}}));
     assert(await panel.locator('.primary').isDisabled());
     await page.evaluate(() => window.probe.bar.update({phase: 'failed'}));
@@ -225,6 +271,27 @@ try {
     await action('reset');
     assert.equal(await phase(), '2');
     await fit();
+    await page.evaluate(() => window.wideRegister());
+    await rules.locator('summary').click();
+    const next = rules.getByRole('button', {name: 'Next page'});
+    await next.waitFor();
+    const count = await rows.count();
+    assert(count > 1 && count <= 128);
+    assert.equal(await page.evaluate(() => window.contacts), count + 1);
+    const first = await cells(current);
+    await next.click();
+    assert.notDeepEqual(await cells(current), first);
+    await rules.getByRole('button', {name: 'Previous page'}).click();
+    assert.deepEqual(await cells(current), first);
+    assert.equal(await page.evaluate(() => window.contacts), 2 * count + 1);
+    for (const placed of [false, true]) {
+      await page.evaluate(value => window.guide(value), placed);
+      await rules.locator('summary').click();
+      await action('live');
+      await action('run');
+      assert.match(await rules.locator('output').innerText(), /1 round$/);
+      assert.equal(await figure.locator('[data-port=out] [data-material=B]').count(), 1);
+    }
     assert.deepEqual(errors, []);
     console.log(width, 'unregistered composite, nested wheel and case picker passed');
     await page.close();

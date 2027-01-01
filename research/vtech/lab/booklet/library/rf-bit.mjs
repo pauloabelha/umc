@@ -14,7 +14,7 @@ export function rfBit(x = 0, y = 0, id = 'RF') {
   const prefix = id === 'RF' ? '' : id + '/';
   const [X, Y, J] = ['X', 'Y', 'J'].map((s) => prefix + s);
   return Component.compose({
-    ...(!prefix && rfInstallation(x, y)),
+    ...rfInstallation(x, y),
     id, kind: 'RF-bit', lessonId:'rf-bit', inputs: ['READ', 'FLIP'], outputs: ['R0', 'R1', 'Done'],
     state: 'The digit is 0 for equal poses and 1 for different poses.',
     transition: 'READ preserves the digit and reports its entry value. FLIP changes the digit and takes Done.',

@@ -23,6 +23,14 @@ test('port choices use stable identifiers independently of the displayed vocabul
   assert.deepEqual(portFields({inputs: []}), []);
 });
 
+test('the material selector preserves each inlet alphabet even when choices overlap', () => {
+  const inputTypes = {left: ['amber'], right: ['clear'], both: ['clear', 'amber']};
+  const [, field] = portFields({inputs: Object.keys(inputTypes), inputTypes});
+  assert.deepEqual(field.options.map(option => option.value), ['amber', 'clear']);
+  assert.deepEqual(field.inputTypes, inputTypes);
+  assert(Object.isFrozen(field.inputTypes.left));
+});
+
 test('the first and later requests select the same public inlets, preserving the running network', () => {
   for (const lesson of direct.filter((l) => l.inputs[0].length > 1)) {
     for (const input of lesson.inputs) {

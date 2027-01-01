@@ -166,7 +166,33 @@ function semantics(host, component, info, example, runs) {
       sample.replaceChildren(runs.get(component));
       return;
     }
-    const observed = component.transitionTable(mode);
+    // Bound the first render, even for an arbitrarily wide register. Keep
+    // visited pages so moving back never runs the transitions a second time.
+    const stream = component.transitionRows(mode);
+    const pages = [];
+    let next = stream.next();
+    function turn(page) {
+      if (!pages[page]) {
+        const rows = [];
+        while (rows.length < 96 && !next.done) {
+          rows.push(next.value);
+          next = stream.next();
+        }
+        pages.push(rows);
+      }
+      target.replaceChildren();
+      if (pages.length > 1 || !next.done) {
+        const nav = add(target, 'div', '', 'bar');
+        action(nav, 'Previous page', () => turn(page - 1)).disabled = page === 0;
+        add(nav, 'span', 'Page ' + (page + 1));
+        action(nav, 'Next page', () => turn(page + 1)).disabled = page === pages.length - 1 && next.done;
+      }
+      showPage(mode, pages[page]);
+    }
+    turn(0);
+  }
+
+  function showPage(mode, observed) {
     const compact = mode === 'protocol';
     const projected = compact ? compactCases(node,observed) : null;
     const cases = compact ? projected.map(x=>x.record) : observed;

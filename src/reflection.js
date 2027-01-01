@@ -45,6 +45,7 @@ export function describe(subject) {
     get composite() { return this.children.length > 0; },
     get level() { return node.level ?? 0; },
     capabilities: Object.freeze({
+      transfer: typeof (node.transfer ?? part.transfer) === 'function',
       semantic: typeof node.session === 'function' || typeof node.semantic === 'function',
       boundary: typeof node.render === 'function',
       installationView: typeof node.display === 'function',

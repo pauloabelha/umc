@@ -58,7 +58,7 @@ export function componentRun(node, info, example) {
   const controls = document.createElement('div');
   const status = document.createElement('output');
   status.setAttribute('aria-live', 'polite');
-  const read = stateReader(node);
+  const read = stateReader(node.definition());
   const trail = Component.describe(node).composite ? contactTrail() : null;
   let session,
     busy,
@@ -77,7 +77,7 @@ export function componentRun(node, info, example) {
     bar.update({fields: Object.fromEntries(fields.map(({id}) => [id, {disabled: busy}]))});
   }
   function reset() {
-    session = node.session(info.seed?.(example.material));
+    session = node.semantic(info.seed?.(example.material));
     clock = 0;
     if (trail) {
       trail.panel.open = false;

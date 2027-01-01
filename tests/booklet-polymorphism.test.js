@@ -5,6 +5,7 @@ import {lessonFor} from '../research/vtech/lab/booklet/booklet.mjs';
 import {boards} from '../research/vtech/lab/booklet/library/boards.mjs';
 import {newRun} from '../research/vtech/lab/booklet/model.mjs';
 import {presentRun} from '../research/vtech/lab/booklet/run-presentation.mjs';
+import {directLayout} from '../research/vtech/lab/booklet/diagram.mjs';
 
 test('a new component renders its boundary without a catalog entry or an inferred installation', () => {
   const node = Component.leaf({
@@ -35,10 +36,29 @@ test('a supplied board protocol survives renaming even when its id matches a dif
   const {component} = presentRun(run);
   assert.deepEqual(component.inputs, ['drop']);
   assert.deepEqual(component.outputs, []);
+  assert.equal(directLayout(run).loop, true);
   assert.equal(component.bench, lesson.board.bench);
   assert.deepEqual(component.visits('C')[0], ['C', '0 → 1', '∅', 'C', '0']);
   assert.equal(run.net.calls, 0);
   assert.equal(run.step().observed.data, 1);
+});
+
+test('renamed boards keep their wired terminal positions and labels', () => {
+  function layout(board, direct) {
+    const lesson = {id: 'unlisted', title: 'New board', direct, board, inputs: [[0]], example: [0]};
+    return directLayout(newRun(lesson, lesson.example));
+  }
+  const up = layout(boards.inc, 'dec');
+  assert.equal(up.doneOnRight, true);
+  assert.equal(up.limitLabel, 'Overflow');
+  const down = layout(boards.dec, 'inc');
+  assert.equal(down.doneOnRight, false);
+  assert.equal(down.limitLabel, 'Underflow');
+  const custom = {...boards.inc, exitLabels: {[-3]: 'Custom exit A'}};
+  assert.equal(layout(custom, undefined).limitLabel, 'Custom exit A');
+  assert.equal(layout(boards.counter, 'bit').loop, true);
+  assert.equal(layout(boards.bit, 'counter').loop, false);
+  assert.equal(layout(boards.shared, 'bit').shared, true);
 });
 
 test('an unregistered installation mounts from its own contract and releases a late view', async () => {

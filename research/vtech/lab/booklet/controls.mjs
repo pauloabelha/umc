@@ -9,7 +9,7 @@ export function portFields(component) {
   const types = [...new Set(inputs.flatMap((port) => inputTypes[port]))];
   return [
     {id: 'inlet', label: 'Inlet', options: options(inputs, inletLabels)},
-    {id: 'material', label: 'Type', options: options(types, typeLabels)},
+    {id: 'material', label: 'Type', options: options(types, typeLabels), inputTypes},
   ];
 }
 
@@ -42,6 +42,8 @@ const names = {
 
 export function playback(host, model) {
   const {fields = [], extra = [], speed, ids = {}} = model;
+  const inputTypes = fields.find(field => field.id === 'material')?.inputTypes;
+  let current;
   host.replaceChildren();
   host.classList.add('playback', 'bar');
   const add = (tag, parent = host) => {
@@ -61,7 +63,10 @@ export function playback(host, model) {
     select.setAttribute('aria-label', field.label);
     for (const {value, label} of field.options)
       select.append(new Option(label, value, false, value === field.value));
-    if (field.change) select.onchange = () => field.change(select.value);
+    select.onchange = () => {
+      if (inputTypes && field.id === 'inlet') update(current);
+      field.change?.(select.value);
+    };
     selectors.set(field.id, select);
   }
   choices.hidden = fields.every((field) => field.options.length === 1);
@@ -123,21 +128,37 @@ export function playback(host, model) {
 
   // Keep focus and the user's selection across frames. A new admission
   // constraint may invalidate a choice, but must never submit its replacement.
-  function update({
-    phase = 'ready',
-    canRun = true,
-    canStep = true,
-    fields: limits = {},
-    extra: changes = {},
-  } = {}) {
+  function update(next = {}) {
+    current = next;
+    const {
+      phase = 'ready', canRun = true, canStep = true,
+      fields: limits = {}, extra: changes = {}, admissions,
+    } = next;
     const locked = phase === 'loading' || phase === 'failed';
     const editable = phase === 'ready' || phase === 'complete';
+    // An inlet and a material form one request. Intersect declared types
+    // with the live pairs before selecting an inlet, then its material.
+    const ready = admissions && new Map();
+    if (ready) for (const {port, material} of admissions) {
+      if (!ready.has(port)) ready.set(port, new Set());
+      ready.get(port).add(material);
+    }
+    const accepts = (port, material) =>
+      (!limits.material?.allowed || limits.material.allowed.includes(material)) &&
+      (!ready || ready.get(port)?.has(material));
+    function compatible(id, value) {
+      if (!inputTypes || !selectors.has('inlet')) return true;
+      if (id === 'inlet') return inputTypes[value].some(m => accepts(value, m));
+      if (id !== 'material') return true;
+      const port = selectors.get('inlet').value;
+      return inputTypes[port]?.includes(value) && accepts(port, value);
+    }
     let valid = true;
     for (const [id, s] of selectors) {
       const {disabled = !editable, allowed} = limits[id] ?? {};
       s.disabled = locked || disabled;
       for (const opt of s.options) {
-        const excluded = !!allowed && !allowed.includes(opt.value);
+        const excluded = (!!allowed && !allowed.includes(opt.value)) || !compatible(id, opt.value);
         if (opt.disabled !== excluded) opt.disabled = excluded;
       }
       if (s.selectedOptions[0]?.disabled || s.selectedIndex === -1)

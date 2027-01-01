@@ -61,7 +61,6 @@ export function createMechanismView(component, host) {
   let rig, net, scene;
   const current = () => (live ? rig : net);
   const controls = new WeakMap();
-  const types = [...new Set(Object.values(component.inputTypes).flat())];
   const view = viewToolbar(modes, {
     flat: (on) => scene.flat(on),
     appearance: (mode) => scene.appearance(mode),
@@ -141,8 +140,7 @@ export function createMechanismView(component, host) {
     bar.update({
       phase: busy ? (playing ? 'running' : 'paused') : state.status === 'fail' ? 'failed' : 'ready',
       canStep: busy,
-      fields: {material: {allowed: busy ? types : types.filter(m => controls.get(state).allowed(m).length)}},
-
+      admissions: busy ? undefined : controls.get(state).choices(),
     });
     trails.hidden = !live || !scene.paths;
     scene.paths?.show(live && trails.getAttribute('aria-pressed') === 'true');

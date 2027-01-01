@@ -1,4 +1,5 @@
 import {compile} from '../topology.js';
+import {describe} from '../reflection.js';
 import {mechanicalComponent} from './provider.js';
 import {composeNetwork} from './network.js';
 
@@ -81,10 +82,10 @@ function link(root, plan, parts, handoffs, options, providers) {
     });
     return net.run(flat, inputs).map(r => ({
       ...r, ...pack(scope, r),
-      outputs: r.outputs.map(({component, port, time, marble}) => {
+      outputs: r.outputs.map(({component, port, ...emission}) => {
         const alias = aliases[component].get(port);
         if (!alias) throw Error('Unbound physical outlet');
-        return {port: alias, time, marble};
+        return {port: alias, ...emission};
       }),
     }));
   }
@@ -103,23 +104,49 @@ function link(root, plan, parts, handoffs, options, providers) {
   if (providers) bound.initialState = () => pack(scope, {
     state: providers.map(p => p.initialState()), readyAt: providers.map(() => 0),
   });
-  if (root.children?.length) scopes.set(bound, scope);
+  // Inlining an opaque root would inspect its children and discard its own
+  // readiness boundary. Only expanded roots have a nested occurrence path.
+  if (plan.leaves[0]?.path.length > 1) scopes.set(bound, scope);
   return Object.freeze(bound);
 }
 
-/** The model supplies a pure transition and fresh state per occurrence.
- * A physical profile is always explicit, even for a single leaf. */
-export function compileMechanics(root, model, options) {
-  const plan = compile(root);
+// A custom leaf resolver supplies its own physical assumptions. Without
+// one, a component can publish a profile for the entire occurrence.
+function declaredProfile(node) {
+  const placement = node.placement ?? (node.component ? node : undefined);
+  const transfer = node.transfer ?? placement?.component?.transfer;
+  return transfer?.(describe(node), placement);
+}
+
+/** A model may cover an entire occurrence with profile(node, path).
+ * Returning undefined delegates to the wiring or, at a leaf, model.leaf. */
+export function compileMechanics(root, model = {}, options) {
+  // The compiler retains each occurrence's exact path object. Saving the
+  // choice here avoids a second lookup and distinguishes reused definitions.
+  const profiles = model.profile || !model.leaf ? new Map() : undefined;
+  const plan = profiles ? compile(root, {
+    atomic(node, path) {
+      let provider = model.profile?.(node, Object.freeze(path));
+      if (provider === undefined && !model.leaf) provider = declaredProfile(node);
+      if (provider === undefined) return false;
+      profiles.set(path, provider);
+      return true;
+    },
+  }) : compile(root);
   const providers = plan.leaves.map(({node, path}) => {
-    const local = model.leaf(node, path);
+    const local = profiles?.has(path) ? profiles.get(path) : model.leaf?.(node, path);
     if (typeof local?.initialState !== 'function' || typeof local.transition !== 'function')
       throw Error('Missing mechanical profile: ' + path.join('/'));
     return local;
   });
   const parts = plan.leaves.map(({node}, i) =>
     mechanicalComponent({definition: node, transition: providers[i].transition}));
-  const handoffs = plan.links.map(({wire, path}) => model.handoff(wire, path));
+  const handoffs = plan.links.map(({wire, path}) => {
+    const transfer = model.handoff?.(wire, path);
+    if (typeof transfer !== 'function')
+      throw Error('Missing mechanical handoff: ' + wire.from + ' → ' + wire.to);
+    return transfer;
+  });
   return link(root, plan, parts, handoffs, options, providers);
 }
 

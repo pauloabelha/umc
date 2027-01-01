@@ -46,16 +46,19 @@ export function boardCore(word) {
   });
 }
 
+// Keep the placement protocol when qualifying a local ID in its parent.
+export function scopePlacement(part, id, offset) {
+  const position = offset
+    ? Object.freeze(part.position.map((v, i) => v + offset[i]))
+    : part.position;
+  return Object.freeze(Object.assign(Object.create(Object.getPrototypeOf(part)), part, {id, position}));
+}
+
 // Local names on repeated stocks become qualified identities in a parent.
 // The room's local SI translation applies equally to every connector.
 export function scopedRoom({id, offset, bit, routes, topology, board}) {
   const key = (local) => id + '/' + local;
-  const place = (part) =>
-    Object.freeze({
-      ...part,
-      id: key(part.id),
-      position: Object.freeze(part.position.map((v, i) => v + offset[i])),
-    });
+  const place = (part) => scopePlacement(part, key(part.id), offset);
   const pin = (socket) => ({...socket, component: key(socket.component)});
   const scoped = routes.map(({port, join, exp: {circuit}}) => ({
     port: key(port),

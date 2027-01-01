@@ -4,14 +4,14 @@ import {openBench} from './room-installation.mjs';
 // The solver alone moves the spheres. A frame contains observations only.
 let bench;
 self.onmessage = async ({
-  data: {input, layout, semantic, ports, request, prepare, inlet, count = 0},
+  data: {input, layout, semantic, ports, request, id, prepare, inlet, count = 0},
 }) => {
   try {
     let parts;
     if (input !== undefined) {
       bench?.dispose();
       bench = undefined;
-      bench = await openBench(input, layout, semantic, ports, request);
+      bench = await openBench(input, layout, semantic, ports, request, id);
       parts = bench.parts;
     }
     if (!bench) throw Error('Worker needs a component');

@@ -1,11 +1,8 @@
 import {Component} from '../component.js';
 import {multiply} from '../geometry/transforms.js';
 
-export function outletPlane(circuit, id, name) {
-  const {position, normal, up} = circuit.port(id, name);
-  const distance = point => point.reduce((sum,v,i) => sum+(v-position[i])*normal[i], 0);
-  return {name, position, normal, up, distance, next:circuit.next(id, name)};
-}
+import {outletPlane} from '../fixture.js';
+export {outletPlane};
 
 // Resolve each named aperture just once, including the target of a crossing.
 // Observation is passive. The physics backend alone moves the ball.

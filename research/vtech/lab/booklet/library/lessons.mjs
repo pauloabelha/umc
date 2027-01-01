@@ -155,7 +155,7 @@ function roomSessions({component, graph}, {input, layout, inventory, note}) {
   let installation;
   const inspect = () =>
     (installation ??= import('../room-installation.mjs').then(({inspectInstallation}) =>
-      inspectInstallation(input, layout),
+      inspectInstallation(input, layout, component.id),
     ));
   const start = (host, semantic) => component.render(host, {
     renderer: (node, target) => roomBench(target, input, semantic, layout, node),

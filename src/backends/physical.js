@@ -45,10 +45,20 @@ export async function physicalWorld(circuit, {timestep = 1 / 240} = {}) {
     }
     if(mechanisms.size){world.numSolverIterations=12;world.integrationParameters.lengthUnit=.1;}
     const marbles = new Map();
-    let ticks = 0;
+    let ticks = 0, closed = false;
+    function assertOpen() {
+      if (closed) throw Error('Session closed');
+    }
     return {
-      mechanismSnapshot() {return [...mechanisms].map(([id,body])=>{const p=body.translation(),q=body.rotation();return {id,position:[p.x*scale,p.y*scale,p.z*scale],rotation:[q.x,q.y,q.z,q.w]};});},
+      mechanismSnapshot() {
+        assertOpen();
+        return [...mechanisms].map(([id, body]) => {
+          const p = body.translation(), q = body.rotation();
+          return {id, position: [p.x*scale, p.y*scale, p.z*scale], rotation: [q.x, q.y, q.z, q.w]};
+        });
+      },
       addMarble({id, position, radius = 0.011, mass = 0.005,velocity=[0,0,0],spin=[0,0,0]}) {
+        assertOpen();
         if (typeof id !== 'string' || !id || marbles.has(id)) throw new Error('Invalid or duplicate marble ID');
         if (!Array.isArray(position) || position.length !== 3 || !position.every(Number.isFinite) ||
             ![radius, mass].every(v => Number.isFinite(v) && v > 0)) throw new Error('Invalid marble');
@@ -61,6 +71,7 @@ export async function physicalWorld(circuit, {timestep = 1 / 240} = {}) {
         marbles.set(id, body);
       },
       releaseMarble(id,position,velocity=[0,0,0]) {
+        assertOpen();
         const body=marbles.get(id);
         if(!body||!Array.isArray(position)||position.length!==3||!position.every(Number.isFinite)||!Array.isArray(velocity)||velocity.length!==3||!velocity.every(Number.isFinite))throw new Error('Invalid marble release');
         body.setTranslation({x:position[0],y:position[1],z:position[2]},true);
@@ -68,6 +79,7 @@ export async function physicalWorld(circuit, {timestep = 1 / 240} = {}) {
         return this.snapshot(id);
       },
       step() {
+        assertOpen();
         for(const {rigid,drive} of driven) {
           const pose=drivePose(drive,(ticks+1)*timestep/timeScale),[x,y,z,w]=pose.rotation;
           rigid.setNextKinematicTranslation({x:pose.position[0],y:pose.position[1],z:pose.position[2]});
@@ -76,6 +88,7 @@ export async function physicalWorld(circuit, {timestep = 1 / 240} = {}) {
         world.step(); ticks++;
       },
       snapshot(id,{includeSpin=false}={}) {
+        assertOpen();
         if (id === undefined) {
           return {
             time: ticks * timestep, mechanisms: this.mechanismSnapshot(),
@@ -87,7 +100,11 @@ export async function physicalWorld(circuit, {timestep = 1 / 240} = {}) {
         const p = body.translation(), v = body.linvel();
         return {id, time: ticks * timestep, position: [p.x*scale, p.y*scale, p.z*scale], velocity: [v.x*timeScale, v.y*timeScale, v.z*timeScale],...(includeSpin?{spin:[body.angvel().x/timeScale,body.angvel().y/timeScale,body.angvel().z/timeScale]}:{}),mechanisms:this.mechanismSnapshot()};
       },
-      dispose() { world.free(); },
+      dispose() {
+        if (closed) return;
+        closed = true;
+        world.free();
+      },
     };
   } catch (error) { world.free(); throw error; }
 }

@@ -26,6 +26,14 @@ export function compareTrace(word, row, component, {core=boardCore, inlets=['in'
   const materials = new Map(helpers.map((id) => [id, 'B']));
   const session = node.session();
   let exit = null;
+  // A physical board inserts transport between the original components.
+  // Their names are unconstrained, including names starting with "wire-".
+  const original = new Set(node.children.map(child => child.id));
+  const tracks = new Map((component?.children ?? [])
+    .filter(child => !original.has(child.id))
+    .map(child => [child.id, child]));
+  const trackOutputs = new Set([...tracks.values()].flatMap(track =>
+    track.children.flatMap(child => child.outputs.map(port => child.id + '.' + port))));
   if (setup) {
     for (const room of rooms) {
       const target = room.wires.find((w) => w.to === room.id + '/B.in');
@@ -46,10 +54,9 @@ export function compareTrace(word, row, component, {core=boardCore, inlets=['in'
     // component. A missing run of planes is an error even if C later exits.
     const rails = new Map();
     if (component) {
-      const children = new Map(component.children.map((c) => [c.id, c]));
       for (const {from, to} of component.wires) {
         const [owner] = to.split('.');
-        if (owner.startsWith('wire-')) rails.set(from, children.get(owner));
+        if (tracks.has(owner)) rails.set(from, tracks.get(owner));
       }
     }
     for (const {from, token: t} of result.paths) {
@@ -84,7 +91,7 @@ export function compareTrace(word, row, component, {core=boardCore, inlets=['in'
     if (
       rooms.some((room) => port.startsWith(room.id + '/')) ||
       node.children.some(c=>!c.probe?.digits && c.outputs.some(p=>c.id+'.'+p===port)) ||
-      (component && port.startsWith('wire-'))
+      trackOutputs.has(port)
     )
       add(observed, id, port);
   }

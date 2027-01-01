@@ -3,7 +3,7 @@
 import {describe, assertInterface} from './reflection.js';
 import {compile} from './topology.js';
 import {compileMechanics} from './mechanics/contract.js';
-import {transitionCases} from './transition-table.js';
+import {transitionCases, transitionRows} from './transition-table.js';
 import {componentFigure} from './component-figure.js';
 
 export class ComponentProtocol {
@@ -12,6 +12,7 @@ export class ComponentProtocol {
   compile(options) { return compile(this, options); }
   semantic(state) { return this.definition().session(state); }
   timed(model, options) { return compileMechanics(this, model, options); }
+  transitionRows(mode) { return transitionRows(this.definition(), mode); }
   transitionTable(mode) { return transitionCases(this.definition(), mode); }
 
   // A marker session and its physical realization can share the same
@@ -22,20 +23,27 @@ export class ComponentProtocol {
     if (rig.component) assertInterface(this, rig.component);
     const {inputs, inputTypes, probe} = this.describe();
     const {request, setup} = probe ?? {};
-    const accepts = (port, material) => inputs.includes(port) &&
-      inputTypes[port].includes(material) && rig.canDrop(material, port);
+    const accepts = (port, material) => inputTypes[port].includes(material) && rig.canDrop(material, port);
+    const choices = () => inputs.flatMap(port => inputTypes[port]
+      .filter(material => (request === undefined || material === request) && rig.canDrop(material, port))
+      .map(material => ({port, material})));
     const canPrepare = () => !!setup && rig.canDrop(setup.material, setup.port);
     return Object.freeze({
-      canPrepare,
+      choices, canPrepare,
       prepare() {
         if (!canPrepare()) throw Error('Preparation unavailable');
         return rig.drop(setup.material, setup.port);
       },
       allowed: (material = request) => inputs.filter(port =>
-        material === undefined ? inputTypes[port].some(m => accepts(port, m)) : accepts(port, material)),
+        material === undefined ? inputTypes[port].some(m => rig.canDrop(m, port)) : accepts(port, material)),
       send(port, material = request) {
         if (!inputs.includes(port)) throw Error('Unknown inlet ' + port);
-        if (!accepts(port, material)) throw Error('Not ready for ' + material + ' at ' + port);
+        if (material === undefined) {
+          const ready = inputTypes[port].filter(m => rig.canDrop(m, port));
+          if (ready.length > 1) throw Error('Specify a material at ' + port);
+          if (!ready.length) throw Error('Not ready at ' + port);
+          material = ready[0];
+        } else if (!accepts(port, material)) throw Error('Not ready for ' + material + ' at ' + port);
         return rig.drop(material, port);
       },
     });

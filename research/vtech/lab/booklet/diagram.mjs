@@ -30,9 +30,24 @@ const label = (x, y, text, size = 14, color = ink, weight = 600) =>
 const dot = (cx, cy, r, fill, opacity = 1) =>
   make('circle', {cx, cy, r, fill, opacity, stroke: 'none', 'pointer-events': 'none'});
 
+// Read the board contract and the actual terminal destinations. A chapter
+// can reuse the same board under any title or navigation key.
+export function directLayout({protocol, n}) {
+  if (!protocol || n.initial.length > 2) return null;
+  const limit = protocol.exitLabels?.[-3] ?? 'Limit';
+  return {
+    shared: !protocol.place,
+    loop: !!protocol.repeat,
+    // Put Done below the high bit's outlet that is wired to it.
+    doneOnRight: n.wire[3 * (n.initial.length - 1) + 1] === -2,
+    limitLabel: limit === limit.toUpperCase() ? limit.charAt(0) + limit.slice(1).toLowerCase() : limit,
+  };
+}
+
 export function drawDirectDiagram(el, run, bits, cursor, cross) {
-  if (!run.lesson.direct || bits.length > 2) return false;
-  const shared = run.net.kind !== 'ordinary-rockers';
+  const layout = directLayout(run);
+  if (!layout) return false;
+  const {shared} = layout;
   const height = bits.length === 1 ? 240 : shared ? 320 : 290;
   const svg = make('svg', {
     viewBox: '0 0 360 ' + height,
@@ -154,7 +169,7 @@ export function drawDirectDiagram(el, run, bits, cursor, cross) {
     active,
     cursor,
     cross,
-    kind: run.lesson.direct,
+    layout,
     count: bits.length,
   });
   const focused = el.querySelector('[data-diagram-bit]:focus')?.dataset.diagramBit;
@@ -166,11 +181,11 @@ export function drawDirectDiagram(el, run, bits, cursor, cross) {
 
 // Both directions take the same pair of bit cells. The wire destination
 // selects a terminal, a link down to B or an outside return to A.
-function drawOrdinary({inlet, exit, cell, outlet, connect, active, cursor, kind, count}) {
+function drawOrdinary({inlet, exit, cell, outlet, connect, active, cursor, layout, count}) {
+  const {loop, doneOnRight, limitLabel} = layout;
   const single = count === 1,
-    loop = kind === 'loop' || kind === 'counter',
     entry = single ? 73 : 39;
-  const done = kind === 'inc' ? 233 : 127,
+  const done = doneOnRight ? 233 : 127,
     limit = 360 - done;
   for (let site = 0; site < count; site++) {
     const y = entry + 116 * site,
@@ -203,6 +218,6 @@ function drawOrdinary({inlet, exit, cell, outlet, connect, active, cursor, kind,
   }
   if (!single && !loop) {
     exit(done, 248, 'Done', cursor === -2);
-    exit(limit, 248, kind === 'inc' ? 'Overflow' : 'Underflow', cursor === -3);
+    exit(limit, 248, limitLabel, cursor === -3);
   }
 }
