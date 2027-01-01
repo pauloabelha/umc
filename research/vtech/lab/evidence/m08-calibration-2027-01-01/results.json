@@ -1,0 +1,156 @@
+{
+  "scope": "finite nominal simulated release fixture; not stock contract",
+  "requests": 72,
+  "passed": 72,
+  "exactHistoricalControls": 24,
+  "results": [
+    {
+      "old": 0,
+      "development": 24,
+      "heldout": 12,
+      "jointCovered": 3,
+      "coverage": [
+        {
+          "name": "position.x",
+          "min": 0.09900084882974625,
+          "max": 0.09900498390197754,
+          "covered": 7
+        },
+        {
+          "name": "position.y",
+          "min": 0.1301112323999405,
+          "max": 0.13023564219474792,
+          "covered": 11
+        },
+        {
+          "name": "position.z",
+          "min": 0.12186352163553238,
+          "max": 0.12247780710458755,
+          "covered": 7
+        },
+        {
+          "name": "velocity.x",
+          "min": -0.0000128440415210207,
+          "max": -0.000004672551312978612,
+          "covered": 7
+        },
+        {
+          "name": "velocity.y",
+          "min": -0.14021547138690948,
+          "max": -0.1274530440568924,
+          "covered": 8
+        },
+        {
+          "name": "velocity.z",
+          "min": 0.6568743586540222,
+          "max": 0.7226501107215881,
+          "covered": 8
+        },
+        {
+          "name": "spin.x",
+          "min": 62.07573699951172,
+          "max": 68.28121948242188,
+          "covered": 8
+        },
+        {
+          "name": "spin.y",
+          "min": 20.661062240600586,
+          "max": 25.663862228393555,
+          "covered": 12
+        },
+        {
+          "name": "spin.z",
+          "min": 4.009500026702881,
+          "max": 4.980306625366211,
+          "covered": 12
+        },
+        {
+          "name": "ready.s",
+          "min": 0.46458333333333335,
+          "max": 0.6239583333333333,
+          "covered": 12
+        },
+        {
+          "name": "exit.s",
+          "min": 0.36354166666666665,
+          "max": 0.5229166666666667,
+          "covered": 12
+        }
+      ]
+    },
+    {
+      "old": 1,
+      "development": 24,
+      "heldout": 12,
+      "jointCovered": 7,
+      "coverage": [
+        {
+          "name": "position.x",
+          "min": -0.09900494664907455,
+          "max": -0.09897875785827637,
+          "covered": 9
+        },
+        {
+          "name": "position.y",
+          "min": 0.13009870052337646,
+          "max": 0.13023807108402252,
+          "covered": 12
+        },
+        {
+          "name": "position.z",
+          "min": 0.12180368602275848,
+          "max": 0.12252562493085861,
+          "covered": 12
+        },
+        {
+          "name": "velocity.x",
+          "min": -0.0007242289138957858,
+          "max": 0.000084223851445131,
+          "covered": 11
+        },
+        {
+          "name": "velocity.y",
+          "min": -0.14367328584194183,
+          "max": -0.12692591547966003,
+          "covered": 10
+        },
+        {
+          "name": "velocity.z",
+          "min": 0.654155969619751,
+          "max": 0.7404696345329285,
+          "covered": 10
+        },
+        {
+          "name": "spin.x",
+          "min": 61.82415008544922,
+          "max": 69.9894790649414,
+          "covered": 10
+        },
+        {
+          "name": "spin.y",
+          "min": -25.568035125732422,
+          "max": -18.15144920349121,
+          "covered": 11
+        },
+        {
+          "name": "spin.z",
+          "min": -4.966872215270996,
+          "max": -3.474233388900757,
+          "covered": 11
+        },
+        {
+          "name": "ready.s",
+          "min": 0.4552083333333333,
+          "max": 0.5645833333333333,
+          "covered": 8
+        },
+        {
+          "name": "exit.s",
+          "min": 0.3541666666666667,
+          "max": 0.4635416666666667,
+          "covered": 8
+        }
+      ]
+    }
+  ]
+}
