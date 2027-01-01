@@ -12,6 +12,8 @@ The program chapters follow **MarbleC → Marbly → UMC → VTech semantics →
 
 Open **Structure** in any lesson to explore the [recursive component library](research/vtech/lab/booklet/library/README.md). **Semantics** shows the transition table for the selected part. **Wiring optimization** explains the [one-wheel return](research/vtech/lab/booklet/compact/README.md) and the limits of sharing a path. The Bit lesson includes a construction plan with a colored unit cube for each level under each mounting point.
 
+The [compositional mechanical contracts](src/mechanics/README.md) add geometry-independent transport and readiness models to the existing Components. The [first transport calibration coupons](research/vtech/lab/mechanics-calibration/README.md) and [RF height study](research/vtech/lab/booklet/rf-height-study/README.md) preserve successful and failed simulations; neither is stock-kit qualification.
+
 ## Papers
 
 | Series | Read | Subject |

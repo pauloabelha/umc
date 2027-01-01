@@ -1,0 +1,228 @@
+{
+  "proof": {
+    "opts": {
+      "baseY": 0.37,
+      "yOffset": -0.37,
+      "joinHeight": -0.18,
+      "branchLead": 0.49,
+      "blindLead": 0.35
+    },
+    "before": [
+      {
+        "id": "wire-J-out",
+        "from": "J.out",
+        "to": "X.S",
+        "delta": 0.28580000000000005,
+        "startHeight": -0.39499999999999996,
+        "endHeight": -0.10919999999999994,
+        "lifts": [
+          0.18,
+          0.18
+        ]
+      },
+      {
+        "id": "wire-X-0",
+        "from": "X.0",
+        "to": "Y.S",
+        "delta": 0.2959974025974026,
+        "startHeight": -0.40519740259740256,
+        "endHeight": -0.10919999999999994,
+        "lifts": [
+          0.18,
+          0.18
+        ]
+      },
+      {
+        "id": "wire-X-1",
+        "from": "X.1",
+        "to": "Y.L",
+        "delta": 0.8831974025974025,
+        "startHeight": -0.40519740259740256,
+        "endHeight": 0.478,
+        "lifts": [
+          0.18,
+          0.18,
+          0.18,
+          0.18,
+          0.18
+        ]
+      },
+      {
+        "id": "wire-Y-Lexit",
+        "from": "Y.Lexit",
+        "to": "J.right",
+        "delta": -0.2540025974025974,
+        "startHeight": -0.0959974025974026,
+        "endHeight": -0.35,
+        "lifts": []
+      }
+    ],
+    "after": [
+      {
+        "id": "wire-J-out",
+        "from": "J.out",
+        "to": "X.S",
+        "delta": 0.4858,
+        "startHeight": -0.22499999999999998,
+        "endHeight": 0.26080000000000003,
+        "lifts": [
+          0.18,
+          0.18,
+          0.18
+        ]
+      },
+      {
+        "id": "wire-X-0",
+        "from": "X.0",
+        "to": "Y.S",
+        "delta": -0.07400259740259738,
+        "startHeight": -0.03519740259740256,
+        "endHeight": -0.10919999999999994,
+        "lifts": []
+      },
+      {
+        "id": "wire-X-1",
+        "from": "X.1",
+        "to": "Y.L",
+        "delta": 0.5131974025974025,
+        "startHeight": -0.03519740259740256,
+        "endHeight": 0.478,
+        "lifts": [
+          0.18,
+          0.18,
+          0.17999999999999994
+        ]
+      },
+      {
+        "id": "wire-Y-Lexit",
+        "from": "Y.Lexit",
+        "to": "J.right",
+        "delta": -0.0840025974025974,
+        "startHeight": -0.0959974025974026,
+        "endHeight": -0.18,
+        "lifts": []
+      }
+    ],
+    "cycleHeightRise": 0.9149948051948051,
+    "wheelGain": 0.18,
+    "heightOnlyLowerBound": 6,
+    "beforeCount": 9,
+    "afterCount": 6,
+    "planning": {
+      "rows": [
+        {
+          "id": "wire-J-out",
+          "rise": 0.4858,
+          "lifts": 3,
+          "slack": 0.04920000000000003,
+          "reserve": 0,
+          "allowed": true
+        },
+        {
+          "id": "wire-X-0",
+          "rise": -0.0740025974025974,
+          "lifts": 0,
+          "slack": 0.0690025974025974,
+          "reserve": 0,
+          "allowed": true
+        },
+        {
+          "id": "wire-X-1",
+          "rise": 0.5131974025974025,
+          "lifts": 3,
+          "slack": 0.021802597402597493,
+          "reserve": 0,
+          "allowed": true
+        },
+        {
+          "id": "wire-Y-Lexit",
+          "rise": -0.08400259740259738,
+          "lifts": 0,
+          "slack": 0.08400259740259738,
+          "reserve": 0,
+          "allowed": true
+        }
+      ],
+      "total": 6,
+      "minSlack": 0.021802597402597493,
+      "feasible": true
+    },
+    "bound": {
+      "rise": 0.9249948051948051,
+      "lifts": 6
+    },
+    "increasedReserve": {
+      "rows": [
+        {
+          "id": "wire-J-out",
+          "rise": 0.48330000000000006,
+          "lifts": 3,
+          "slack": 0.051699999999999975,
+          "reserve": 0.05,
+          "allowed": true
+        },
+        {
+          "id": "wire-X-0",
+          "rise": -0.10400259740259743,
+          "lifts": 0,
+          "slack": 0.09900259740259743,
+          "reserve": 0.05,
+          "allowed": true
+        },
+        {
+          "id": "wire-X-1",
+          "rise": 0.4831974025974025,
+          "lifts": 3,
+          "slack": 0.051802597402597524,
+          "reserve": 0.05,
+          "allowed": true
+        },
+        {
+          "id": "wire-Y-Lexit",
+          "rise": -0.05150259740259738,
+          "lifts": 0,
+          "slack": 0.05150259740259738,
+          "reserve": 0.05,
+          "allowed": true
+        }
+      ],
+      "total": 6,
+      "minSlack": 0.05150259740259738,
+      "feasible": true
+    }
+  },
+  "geometry": [
+    {
+      "word": 0,
+      "parts": 33,
+      "designHits": 0,
+      "nonadjacent": 0,
+      "adjacent": 1
+    },
+    {
+      "word": 1,
+      "parts": 33,
+      "designHits": 0,
+      "nonadjacent": 0,
+      "adjacent": 1
+    },
+    {
+      "word": 2,
+      "parts": 33,
+      "designHits": 0,
+      "nonadjacent": 0,
+      "adjacent": 1
+    },
+    {
+      "word": 3,
+      "parts": 33,
+      "designHits": 0,
+      "nonadjacent": 0,
+      "adjacent": 1
+    }
+  ],
+  "example": {
+    "gain": -3,
+    "min": 4
+  }
+}

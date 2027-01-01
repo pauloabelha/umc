@@ -48,13 +48,15 @@ export async function physicalWorld(circuit, {timestep = 1 / 240} = {}) {
     let ticks = 0;
     return {
       mechanismSnapshot() {return [...mechanisms].map(([id,body])=>{const p=body.translation(),q=body.rotation();return {id,position:[p.x*scale,p.y*scale,p.z*scale],rotation:[q.x,q.y,q.z,q.w]};});},
-      addMarble({id, position, radius = 0.011, mass = 0.005,velocity=[0,0,0]}) {
+      addMarble({id, position, radius = 0.011, mass = 0.005,velocity=[0,0,0],spin=[0,0,0]}) {
         if (typeof id !== 'string' || !id || marbles.has(id)) throw new Error('Invalid or duplicate marble ID');
         if (!Array.isArray(position) || position.length !== 3 || !position.every(Number.isFinite) ||
             ![radius, mass].every(v => Number.isFinite(v) && v > 0)) throw new Error('Invalid marble');
         if(!Array.isArray(velocity)||velocity.length!==3||!velocity.every(Number.isFinite))throw new Error('Invalid marble velocity');
+        if(!Array.isArray(spin)||spin.length!==3||!spin.every(Number.isFinite))throw new Error('Invalid marble spin');
         const body = world.createRigidBody(RAPIER.RigidBodyDesc.dynamic().setCanSleep(false).setTranslation(...position).setCcdEnabled(true));
         body.setLinvel({x:velocity[0],y:velocity[1],z:velocity[2]},true);
+        body.setAngvel({x:spin[0],y:spin[1],z:spin[2]},true);
         world.createCollider(RAPIER.ColliderDesc.ball(radius).setMass(mass).setFriction(MARBLE_FRICTION).setRestitution(0), body);
         marbles.set(id, body);
       },
@@ -73,11 +75,11 @@ export async function physicalWorld(circuit, {timestep = 1 / 240} = {}) {
         }
         world.step(); ticks++;
       },
-      snapshot(id) {
+      snapshot(id,{includeSpin=false}={}) {
         const body = marbles.get(id);
         if (!body) throw new Error('Unknown marble');
         const p = body.translation(), v = body.linvel();
-        return {id, time: ticks * timestep, position: [p.x*scale, p.y*scale, p.z*scale], velocity: [v.x*timeScale, v.y*timeScale, v.z*timeScale],mechanisms:this.mechanismSnapshot()};
+        return {id, time: ticks * timestep, position: [p.x*scale, p.y*scale, p.z*scale], velocity: [v.x*timeScale, v.y*timeScale, v.z*timeScale],...(includeSpin?{spin:[body.angvel().x/timeScale,body.angvel().y/timeScale,body.angvel().z/timeScale]}:{}),mechanisms:this.mechanismSnapshot()};
       },
       dispose() { world.free(); },
     };

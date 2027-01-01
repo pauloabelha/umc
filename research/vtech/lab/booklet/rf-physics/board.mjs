@@ -62,7 +62,7 @@ export async function buildRF(word,opts={}){
     const n=rfComponent(word),rooms=[];
     for(const [i,child] of n.children.filter(c=>c.probe?.digits).entries()){
       const pose=child.initialState().children[child.probe.digits[0][0]].value;
-      rooms.push(await placeRoom(world,child.id,pose,[i*(opts.spacing??1.45),0,0],opts));
+      rooms.push(await placeRoom(world,child.id,pose,[i*(opts.spacing??1.45),(opts.baseY??0)+i*(opts.yOffset??0),0],opts));
     }
     const {links,join,readPort}=rfLinks(n,rooms,opts);
     const component=bindBoard(n,{rooms,links,join});

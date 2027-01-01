@@ -1,0 +1,106 @@
+{
+  "scope": "finite nominal simulation samples; not a certified enclosure",
+  "groups": [
+    {
+      "component": "straight-track",
+      "samples": 18,
+      "exits": 18,
+      "outcomes": {
+        "exited": 18
+      },
+      "trainingExits": 12,
+      "testExits": 6,
+      "testSamples": 6,
+      "headGainTraining": [
+        -0.00027343658691770384,
+        0.000004549947486151562
+      ],
+      "passiveLossHeadTraining": [
+        0.0020690565287015544,
+        0.0023366047996891195
+      ],
+      "testWithinGain": 3,
+      "testWithinLoss": 0,
+      "outputSpeedAllExits": [
+        0.1304606795310974,
+        0.7992726564407349
+      ]
+    },
+    {
+      "component": "curve-track",
+      "samples": 18,
+      "exits": 17,
+      "outcomes": {
+        "exited": 17,
+        "escaped": 1
+      },
+      "trainingExits": 11,
+      "testExits": 6,
+      "testSamples": 6,
+      "headGainTraining": [
+        -0.013559269327373794,
+        -0.00044324388077789036
+      ],
+      "passiveLossHeadTraining": [
+        0.0025130086513453073,
+        0.01562017163232117
+      ],
+      "testWithinGain": 6,
+      "testWithinLoss": 6,
+      "outputSpeedAllExits": [
+        0.0995796670438881,
+        0.6865313589505608
+      ]
+    },
+    {
+      "component": "ramp",
+      "samples": 18,
+      "exits": 18,
+      "outcomes": {
+        "exited": 18
+      },
+      "trainingExits": 12,
+      "testExits": 6,
+      "testSamples": 6,
+      "headGainTraining": [
+        0.16786630513132944,
+        0.1699593734035626
+      ],
+      "passiveLossHeadTraining": [
+        0.011341545624820176,
+        0.013850749270038404
+      ],
+      "testWithinGain": 6,
+      "testWithinLoss": 6,
+      "outputSpeedAllExits": [
+        1.8309147622743802,
+        1.9869387298618524
+      ]
+    },
+    {
+      "component": "ferry",
+      "samples": 18,
+      "exits": 18,
+      "outcomes": {
+        "exited": 18
+      },
+      "trainingExits": 12,
+      "testExits": 6,
+      "testSamples": 6,
+      "headGainTraining": [
+        -0.03472589240042195,
+        0.0098095075680584
+      ],
+      "passiveLossHeadTraining": [
+        -0.0688668780380697,
+        -0.02433980158897415
+      ],
+      "testWithinGain": 6,
+      "testWithinLoss": 6,
+      "outputSpeedAllExits": [
+        0.38393832532871897,
+        0.38573799929510727
+      ]
+    }
+  ]
+}

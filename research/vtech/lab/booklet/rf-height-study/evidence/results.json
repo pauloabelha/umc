@@ -1,0 +1,200 @@
+{
+  "results": [
+    {
+      "word": 0,
+      "requests": [
+        "READ",
+        "FLIP"
+      ],
+      "rows": [
+        {
+          "inlet": "helper",
+          "status": "waiting",
+          "old": 0,
+          "word": 0,
+          "tick": 1440,
+          "exit": null,
+          "last": "Y/merge3.out",
+          "cause": null,
+          "errors": []
+        },
+        {
+          "inlet": "READ",
+          "status": "fail",
+          "old": 0,
+          "word": 1,
+          "tick": 28147,
+          "exit": null,
+          "last": "wire-X-1-bend2.out",
+          "cause": "escaped",
+          "errors": [
+            "control did not exit at R0",
+            "control@1 expected [J.out wire-J-out-lead.out wire-J-out-lift1.out wire-J-out-lift2.out wire-J-out-lift3.out wire-J-out-bend1.out wire-J-out-bridge.out wire-J-out-bend2.out wire-J-out-end.out wire-J-out-collar.out X/merge4.out X/D.right X/S1.control wire-X-1-lead.out wire-X-1-bend1.out wire-X-1-bend2.out wire-X-1-lift1.out wire-X-1-lift2.out wire-X-1-lift3.out wire-X-1-bend3.out wire-X-1-cross.out wire-X-1-bend4.out wire-X-1-end.out wire-X-1-bend5.out wire-X-1-collar.out Y/merge2.out Y/merge3.out Y/B.out Y/X.control Y/C.return Y/merge0.out Y/merge3.out Y/B.out Y/X.control Y/C.exit wire-Y-Lexit-bend1.out wire-Y-Lexit-bend2.out wire-Y-Lexit-down.out J.out wire-J-out-lead.out wire-J-out-lift1.out wire-J-out-lift2.out wire-J-out-lift3.out wire-J-out-bend1.out wire-J-out-bridge.out wire-J-out-bend2.out wire-J-out-end.out wire-J-out-collar.out X/merge4.out X/D.left X/S0.control wire-X-0-lead.out wire-X-0-bend1.out wire-X-0-bend2.out wire-X-0-bend3.out wire-X-0-bridge.out wire-X-0-bend4.out wire-X-0-end.out wire-X-0-collar.out Y/merge4.out Y/D.left Y/S0.control], observed [J.out wire-J-out-lead.out wire-J-out-lift1.out wire-J-out-lift2.out wire-J-out-lift3.out wire-J-out-bend1.out wire-J-out-bridge.out wire-J-out-bend2.out wire-J-out-end.out wire-J-out-collar.out X/merge4.out X/D.right X/S1.control wire-X-1-lead.out wire-X-1-bend1.out wire-X-1-bend2.out]",
+            "helper@Y expected [Y/B.out Y/X.helper Y/H.data Y/merge4.out Y/D.right Y/S1.helper Y/merge1.out Y/merge2.out Y/merge3.out Y/B.out Y/X.helper Y/H.return Y/merge0.out Y/merge3.out], observed []",
+            "expected retained word 0",
+            "expected exit R0",
+            "wrong exit tick",
+            "escaped"
+          ]
+        }
+      ]
+    },
+    {
+      "word": 1,
+      "requests": [
+        "READ",
+        "READ",
+        "FLIP"
+      ],
+      "rows": [
+        {
+          "inlet": "helper",
+          "status": "waiting",
+          "old": 1,
+          "word": 1,
+          "tick": 1440,
+          "exit": null,
+          "last": "Y/merge3.out",
+          "cause": null,
+          "errors": []
+        },
+        {
+          "inlet": "READ",
+          "status": "pass",
+          "old": 1,
+          "word": 2,
+          "tick": 33507,
+          "exit": "R1",
+          "last": "Y/S1.control",
+          "cause": null,
+          "errors": []
+        },
+        {
+          "inlet": "READ",
+          "status": "pass",
+          "old": 2,
+          "word": 2,
+          "tick": 151708,
+          "exit": "R1",
+          "last": "Y/S1.control",
+          "cause": null,
+          "errors": []
+        },
+        {
+          "inlet": "FLIP",
+          "status": "pass",
+          "old": 2,
+          "word": 3,
+          "tick": 216781,
+          "exit": "Done",
+          "last": "X/merge3.out",
+          "cause": null,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "word": 2,
+      "requests": [
+        "READ",
+        "FLIP"
+      ],
+      "rows": [
+        {
+          "inlet": "helper",
+          "status": "waiting",
+          "old": 2,
+          "word": 2,
+          "tick": 1440,
+          "exit": null,
+          "last": "Y/merge3.out",
+          "cause": null,
+          "errors": []
+        },
+        {
+          "inlet": "READ",
+          "status": "fail",
+          "old": 2,
+          "word": 3,
+          "tick": 28147,
+          "exit": null,
+          "last": "wire-X-1-bend2.out",
+          "cause": "escaped",
+          "errors": [
+            "control did not exit at R1",
+            "control@1 expected [J.out wire-J-out-lead.out wire-J-out-lift1.out wire-J-out-lift2.out wire-J-out-lift3.out wire-J-out-bend1.out wire-J-out-bridge.out wire-J-out-bend2.out wire-J-out-end.out wire-J-out-collar.out X/merge4.out X/D.right X/S1.control wire-X-1-lead.out wire-X-1-bend1.out wire-X-1-bend2.out wire-X-1-lift1.out wire-X-1-lift2.out wire-X-1-lift3.out wire-X-1-bend3.out wire-X-1-cross.out wire-X-1-bend4.out wire-X-1-end.out wire-X-1-bend5.out wire-X-1-collar.out Y/merge2.out Y/merge3.out Y/B.out Y/X.control Y/C.return Y/merge0.out Y/merge3.out Y/B.out Y/X.control Y/C.exit wire-Y-Lexit-bend1.out wire-Y-Lexit-bend2.out wire-Y-Lexit-down.out J.out wire-J-out-lead.out wire-J-out-lift1.out wire-J-out-lift2.out wire-J-out-lift3.out wire-J-out-bend1.out wire-J-out-bridge.out wire-J-out-bend2.out wire-J-out-end.out wire-J-out-collar.out X/merge4.out X/D.left X/S0.control wire-X-0-lead.out wire-X-0-bend1.out wire-X-0-bend2.out wire-X-0-bend3.out wire-X-0-bridge.out wire-X-0-bend4.out wire-X-0-end.out wire-X-0-collar.out Y/merge4.out Y/D.right Y/S1.control], observed [J.out wire-J-out-lead.out wire-J-out-lift1.out wire-J-out-lift2.out wire-J-out-lift3.out wire-J-out-bend1.out wire-J-out-bridge.out wire-J-out-bend2.out wire-J-out-end.out wire-J-out-collar.out X/merge4.out X/D.right X/S1.control wire-X-1-lead.out wire-X-1-bend1.out wire-X-1-bend2.out]",
+            "helper@Y expected [Y/B.out Y/X.helper Y/H.data Y/merge4.out Y/D.left Y/S0.helper Y/merge1.out Y/merge2.out Y/merge3.out Y/B.out Y/X.helper Y/H.return Y/merge0.out Y/merge3.out], observed []",
+            "expected retained word 2",
+            "expected exit R1",
+            "wrong exit tick",
+            "escaped"
+          ]
+        }
+      ]
+    },
+    {
+      "word": 3,
+      "requests": [
+        "READ",
+        "FLIP"
+      ],
+      "rows": [
+        {
+          "inlet": "helper",
+          "status": "waiting",
+          "old": 3,
+          "word": 3,
+          "tick": 1440,
+          "exit": null,
+          "last": "Y/merge3.out",
+          "cause": null,
+          "errors": []
+        },
+        {
+          "inlet": "READ",
+          "status": "pass",
+          "old": 3,
+          "word": 0,
+          "tick": 33493,
+          "exit": "R0",
+          "last": "Y/S0.control",
+          "cause": null,
+          "errors": []
+        },
+        {
+          "inlet": "FLIP",
+          "status": "pass",
+          "old": 0,
+          "word": 1,
+          "tick": 97689,
+          "exit": "Done",
+          "last": "X/merge3.out",
+          "cause": null,
+          "errors": []
+        }
+      ]
+    }
+  ],
+  "requested": 9,
+  "completed": 5,
+  "failed": 2,
+  "unattempted": 2,
+  "increasedReserve": [
+    {
+      "inlet": "helper",
+      "status": "waiting",
+      "old": 0,
+      "word": 0,
+      "exit": null,
+      "cause": null
+    },
+    {
+      "inlet": "READ",
+      "status": "fail",
+      "old": 0,
+      "word": 3,
+      "exit": "R1",
+      "cause": "trace mismatch"
+    }
+  ]
+}
