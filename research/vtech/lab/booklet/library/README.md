@@ -6,6 +6,13 @@ a local transition, geometry provenance and physical limits. Leaves own
 their transition. Composites own child instances and directed wires. Each
 connected inlet has one source. Multiple incoming paths require a Merge.
 The public boundary aliases child sockets without adding a round.
+A child ID is local to its parent. `Component.boundaryAliases(side)`
+returns occurrence paths (arrays of IDs), the local port and the public
+port, without following internal wires. The current connected-physics
+observer emits globally scoped part IDs instead of paths; its adapter
+checks uniqueness across the entire installed tree before admitting a
+marble. This narrower physical naming requirement is not a restriction
+on the semantic Component algebra.
 
 ```js
 import {describe} from './index.mjs';

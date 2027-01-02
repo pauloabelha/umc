@@ -1,7 +1,7 @@
 // Shared by semantic definitions, physical parts and placements. Each method
 // consumes the public contract. Sessions, DOM nodes and worlds belong to callers.
 import {describe, assertInterface} from './reflection.js';
-import {compile} from './topology.js';
+import {compile, boundaryAliases} from './topology.js';
 import {compileMechanics} from './mechanics/contract.js';
 import {transitionCases, transitionRows} from './transition-table.js';
 import {componentFigure} from './component-figure.js';
@@ -11,6 +11,7 @@ export class ComponentProtocol {
   definition() { return this; }
   describe() { return describe(this); }
   compile(options) { return compile(this, options); }
+  boundaryAliases(side) { return boundaryAliases(this, side); }
   semantic(state) { return this.definition().session(state); }
   timed(model, options) { return compileMechanics(this, model, options); }
   transitionRows(mode) { return transitionRows(this.definition(), mode); }

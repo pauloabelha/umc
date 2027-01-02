@@ -40,3 +40,17 @@ export function compile(root, {atomic} = {}) {
   if (!atomic && Object.isFrozen(root)) compiled.set(root, plan);
   return plan;
 }
+
+// Every boundary alias has a structured occurrence address. Include the
+// outermost socket (also the sole address of a leaf), then its child aliases.
+// Names may contain slashes, so the path is an array, not a joined string.
+export function boundaryAliases(root, side = 'outputs') {
+  if (side !== 'inputs' && side !== 'outputs') throw Error('Unknown boundary side ' + side);
+  const def = root.definition();
+  return Object.freeze(def[side].flatMap(external => {
+    const path = root.portPath(external);
+    return path.map(({node, port}, i) => Object.freeze({
+      external, node, port, path: Object.freeze(path.slice(0, i + 1).map(p => p.node.id)),
+    }));
+  }));
+}

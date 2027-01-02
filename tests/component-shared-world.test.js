@@ -85,7 +85,7 @@ test('Frame declarations propagate through intermediate aliases without inventin
 
 test('Recursive terminal aliases resolve the same socket rather than crossing internal wires',async()=>{
   const {rfCore}=await import('../research/vtech/lab/booklet/rf-physics/board.mjs');
-  const {terminalPorts}=await import('../research/vtech/lab/booklet/connected/board.mjs');
+  const {scopedTerminalPorts}=await import('../research/vtech/lab/booklet/connected/board.mjs');
   const guard=rfDecjz('0000');
   const installed=Component.compose({...guard,children:[rfCore(0,'A'),rfCore(0,'B'),guard.children[2]]});
   const path=installed.portPath('Zero');
@@ -93,10 +93,44 @@ test('Recursive terminal aliases resolve the same socket rather than crossing in
   assert.deepEqual(path.map(({node,port})=>node.id+'.'+port),[
     'Guard.Zero','B.R0','B/Y.0','B/Y/S0.control','B/Y/S0/far.out'
   ]);
-  const terminals=terminalPorts(installed);
+  const terminals=scopedTerminalPorts(installed);
   assert.equal(terminals.get('B/Y/S0.control'),'Zero');
   assert.equal(terminals.get('A/X/C.exit'),'Decremented');
   assert(!terminals.has('A/Y/S0.control')); // A.R0 continues to B.READ.
   assert(!terminals.has('B/X/C.exit'));     // B.Done continues to the merge.
   assert.throws(()=>installed.portPath('missing'),/Unknown port/);
+});
+
+test('Repeated local leaf IDs are valid boundary occurrences, not ambiguous terminals',async()=>{
+  const {scopedTerminalPorts}=await import('../research/vtech/lab/booklet/connected/board.mjs');
+  const leaf=Component.leaf({id:'leaf',inputs:['in'],outputs:['out'],receive({token,value,held}){
+    return {value,held,emitted:[token],output:'out'};
+  }});
+  const branch=id=>Component.compose({id,children:[leaf],inputs:['in'],outputs:['out'],wires:[
+    {from:id+'.in',to:'leaf.in'},{from:'leaf.out',to:id+'.out'}
+  ]});
+  const root=Component.compose({id:'root',children:[branch('A'),branch('B')],inputs:['a','b'],outputs:['P','Q'],wires:[
+    {from:'root.a',to:'A.in'},{from:'root.b',to:'B.in'},
+    {from:'A.out',to:'root.P'},{from:'B.out',to:'root.Q'}
+  ]});
+  const terminalMap=node=>new Map(node.boundaryAliases().map(({path,port,external})=>[JSON.stringify([path,port]),external]));
+  const terminals=terminalMap(root);
+  assert.equal(terminals.size,6);
+  assert.equal(terminalMap(leaf).get(JSON.stringify([['leaf'],'out'])),'out');
+  assert.deepEqual(root.boundaryAliases('inputs').map(({external,path,port})=>[external,path,port]),[
+    ['a',['root'],'a'],['a',['root','A'],'in'],['a',['root','A','leaf'],'in'],
+    ['b',['root'],'b'],['b',['root','B'],'in'],['b',['root','B','leaf'],'in']
+  ]);
+  assert.equal(terminals.get(JSON.stringify([['root','A','leaf'],'out'])),'P');
+  assert.equal(terminals.get(JSON.stringify([['root','B','leaf'],'out'])),'Q');
+  assert.notDeepEqual(root.compile().outputs.P,root.compile().outputs.Q);
+  assert.throws(()=>scopedTerminalPorts(root),/Physical observer requires globally scoped IDs: leaf/);
+  // One of the duplicate names is now an internal crossing, not a terminal.
+  // A name-only observer would silently mistake it for the other leaf.
+  const serial=Component.compose({id:'serial',children:[branch('A'),branch('B')],inputs:['in'],outputs:['out'],wires:[
+    {from:'serial.in',to:'A.in'},{from:'A.out',to:'B.in'},{from:'B.out',to:'serial.out'}
+  ]});
+  assert(!terminalMap(serial).has(JSON.stringify([['serial','A','leaf'],'out'])));
+  assert.equal(terminalMap(serial).get(JSON.stringify([['serial','B','leaf'],'out'])),'out');
+  assert.throws(()=>scopedTerminalPorts(serial),/Physical observer requires globally scoped IDs: leaf/);
 });

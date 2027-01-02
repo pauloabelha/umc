@@ -49,22 +49,26 @@ export async function installBoard(component, options = {}) {
     throw error;
   }
 }
-// Observers can report any named aperture on the same public socket,
-// including an intermediate child's port. Never cross an internal wire.
-export function terminalPorts(component) {
-  const ports=new Map();
-  for(const output of component.outputs)for(const {node,port} of component.portPath(output).slice(1)){
-    const key=node.id+'.'+port;
-    if(ports.has(key)&&ports.get(key)!==output)throw Error('Ambiguous observed terminal '+key);
-    ports.set(key,output);
+// The current physical stations emit scoped part IDs, not occurrence paths.
+// Check that narrower contract across the entire installed tree, not just
+// the exposed terminals: an internal crossing must never masquerade as one.
+export function scopedTerminalPorts(component) {
+  const ids = new Set();
+  function visit(node) {
+    if (ids.has(node.id)) throw Error('Physical observer requires globally scoped IDs: ' + node.id);
+    ids.add(node.id);
+    node.children.forEach(visit);
   }
-  return ports;
+  component.children.forEach(visit);
+  return new Map(component.boundaryAliases()
+    .filter(({path}) => path.length > 1)
+    .map(({node, port, external}) => [node.id + '.' + port, external]));
 }
 export function machine(world, component, rooms, links, motors, {admissions, compare = compareTrace, timeout = 300} = {}) {
   const sorters = rooms.flatMap((r) => r.station.sorters);
   const [input] = component.inputs;
   const first = component.wires.find((w) => w.from === component.id + '.' + input).to.split('.');
-  const terminals = terminalPorts(component);
+  const terminals = scopedTerminalPorts(component);
   const events = [],
     history = [],
     balls = [];
