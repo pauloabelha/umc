@@ -1,16 +1,7 @@
 // Model-only counterexample: same retained pose, different identity-labelled exits.
 import assert from 'node:assert/strict';
-import {compose} from '../../../../src/assembly.js';
-import {device} from './library/device.mjs';
-import {lever} from './library/room.mjs';
+import {mergeBit as assembly} from './library/merge-bit.mjs';
 
-function assembly(pose){
- const m=device('merge','J');
- const rocker=lever({role:'data lever',inputs:['in'],outputs:['left','right']},'A',pose);
- return compose({id:'merge-toggle',kind:'Merge followed by rocker',inputs:['left-in','right-in'],outputs:['left','right'],
-  children:[m,rocker],wires:[{from:'merge-toggle.left-in',to:'J.left'},{from:'merge-toggle.right-in',to:'J.right'},
-  {from:'J.out',to:'A.in'},{from:'A.left',to:'merge-toggle.left'},{from:'A.right',to:'merge-toggle.right'}]});
-}
 const root=assembly(0);
 const serial=[];
 for(const port of root.inputs)for(const pose of [0,1])for(const type of ['B','C']){

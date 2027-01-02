@@ -1,0 +1,269 @@
+{
+  "id": "merge-toggle",
+  "inputs": [
+    "left-in",
+    "right-in"
+  ],
+  "outputs": [
+    "left",
+    "right"
+  ],
+  "parts": [
+    {
+      "id": "J",
+      "kind": "Merge",
+      "leaf": false
+    },
+    {
+      "id": "A",
+      "kind": "M-08 Bit",
+      "leaf": true
+    }
+  ],
+  "wires": [
+    [
+      "merge-toggle.left-in",
+      "J.left"
+    ],
+    [
+      "merge-toggle.right-in",
+      "J.right"
+    ],
+    [
+      "J.out",
+      "A.in"
+    ],
+    [
+      "A.left",
+      "merge-toggle.left"
+    ],
+    [
+      "A.right",
+      "merge-toggle.right"
+    ]
+  ],
+  "serial": [
+    {
+      "before": "0",
+      "after": "1",
+      "arrivals": [
+        [
+          "left-in",
+          "B"
+        ]
+      ],
+      "exits": [
+        [
+          "right",
+          "B"
+        ]
+      ]
+    },
+    {
+      "before": "0",
+      "after": "1",
+      "arrivals": [
+        [
+          "left-in",
+          "C"
+        ]
+      ],
+      "exits": [
+        [
+          "right",
+          "C"
+        ]
+      ]
+    },
+    {
+      "before": "1",
+      "after": "0",
+      "arrivals": [
+        [
+          "left-in",
+          "B"
+        ]
+      ],
+      "exits": [
+        [
+          "left",
+          "B"
+        ]
+      ]
+    },
+    {
+      "before": "1",
+      "after": "0",
+      "arrivals": [
+        [
+          "left-in",
+          "C"
+        ]
+      ],
+      "exits": [
+        [
+          "left",
+          "C"
+        ]
+      ]
+    },
+    {
+      "before": "0",
+      "after": "1",
+      "arrivals": [
+        [
+          "right-in",
+          "B"
+        ]
+      ],
+      "exits": [
+        [
+          "right",
+          "B"
+        ]
+      ]
+    },
+    {
+      "before": "0",
+      "after": "1",
+      "arrivals": [
+        [
+          "right-in",
+          "C"
+        ]
+      ],
+      "exits": [
+        [
+          "right",
+          "C"
+        ]
+      ]
+    },
+    {
+      "before": "1",
+      "after": "0",
+      "arrivals": [
+        [
+          "right-in",
+          "B"
+        ]
+      ],
+      "exits": [
+        [
+          "left",
+          "B"
+        ]
+      ]
+    },
+    {
+      "before": "1",
+      "after": "0",
+      "arrivals": [
+        [
+          "right-in",
+          "C"
+        ]
+      ],
+      "exits": [
+        [
+          "left",
+          "C"
+        ]
+      ]
+    }
+  ],
+  "results": [
+    {
+      "schedule": [
+        "M1",
+        "M2"
+      ],
+      "exits": {
+        "left": [
+          "M2"
+        ],
+        "right": [
+          "M1"
+        ]
+      },
+      "pose": 0,
+      "rocker": [
+        [
+          "M1",
+          0,
+          "right",
+          1
+        ],
+        [
+          "M2",
+          1,
+          "left",
+          0
+        ]
+      ]
+    },
+    {
+      "schedule": [
+        "M2",
+        "M1"
+      ],
+      "exits": {
+        "left": [
+          "M1"
+        ],
+        "right": [
+          "M2"
+        ]
+      },
+      "pose": 0,
+      "rocker": [
+        [
+          "M2",
+          0,
+          "right",
+          1
+        ],
+        [
+          "M1",
+          1,
+          "left",
+          0
+        ]
+      ]
+    }
+  ],
+  "mixed": [
+    {
+      "schedule": [
+        "B",
+        "C"
+      ],
+      "exits": {
+        "left": [
+          "C"
+        ],
+        "right": [
+          "B"
+        ]
+      },
+      "pose": 0
+    },
+    {
+      "schedule": [
+        "C",
+        "B"
+      ],
+      "exits": {
+        "left": [
+          "B"
+        ],
+        "right": [
+          "C"
+        ]
+      },
+      "pose": 0
+    }
+  ],
+  "rejection": "Explicit arrival schedule required at A",
+  "checked": 8
+}

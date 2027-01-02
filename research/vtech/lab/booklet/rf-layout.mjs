@@ -26,7 +26,7 @@ const reverse = {
   via:{'P.Done':[[307,218],[396,218],[396,267]], 'Q.Done':[[396,303],[396,331]], 'Q.R1':[[85,331]]},
 };
 export function wiringLayout(node) {
-  const l = {RF:rf, Guard:guard, Shared:reverse}[node.id];
+  const l = node.presentation?.wiring ?? {RF:rf, Guard:guard, Shared:reverse}[node.id];
   if (!l) throw Error('No booklet layout for '+node.id);
   const used = new Set();
   const edges = node.wires.map(({from,to}) => {

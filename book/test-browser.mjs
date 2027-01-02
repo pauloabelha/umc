@@ -47,6 +47,34 @@ try{
       assert.equal(await p.locator('.sim-window button').count(),expected,s.id);
       assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),s.id+' overflow');
     }
+    await p.goto(origin+'/book/#page-12');
+    await p.getByRole('button',{name:'Run Merge followed by a Bit',exact:true}).click();
+    const merged=p.frameLocator('iframe');
+    await merged.locator('[data-mode=semantic][aria-pressed=true]').waitFor();
+    const board=merged.locator('.rf-reader');
+    await board.locator('[data-field=inlet]').selectOption('left-in');
+    await board.locator('[data-field=material]').selectOption('B');
+    await board.getByLabel('More controls').click();
+    await board.getByRole('button',{name:'Finish',exact:true}).click();
+    await merged.locator('.rf-reader[data-ready=true][data-value="1"][data-exit="right: B"]').waitFor();
+    await board.locator('[data-field=inlet]').selectOption('right-in');
+    await board.locator('[data-field=material]').selectOption('C');
+    await board.getByLabel('More controls').click();
+    await board.getByRole('button',{name:'Finish',exact:true}).click();
+    await merged.locator('.rf-reader[data-ready=true][data-value="0"][data-exit="left: C"]').waitFor();
+    await board.getByText('Outside the contract: overlapping arrivals',{exact:true}).click();
+    await board.getByRole('button',{name:'Compare explicit orders'}).click();
+    assert.match(await board.innerText(),/Explicit arrival schedule required/);
+    assert.match(await board.innerText(),/left: C, right: B/);
+    assert.match(await board.innerText(),/left: B, right: C/);
+    await merged.getByLabel('Initial bit').selectOption('1');
+    await merged.locator('.rf-reader[data-ready=true][data-value="1"]').waitFor();
+    await merged.locator('[data-mode=native]').click();
+    await merged.locator('.rf-reader[data-ready=true][data-value="1"]').waitFor();
+    assert(await merged.locator('[data-mode=physics]').isDisabled());
+    assert.equal(await merged.locator('#fixture canvas').count(),0);
+    assert.match(await merged.locator('#scope').innerText(),/no connected assembly/);
+    await p.getByRole('button',{name:'Close',exact:true}).click();
     await p.goto(origin+'/book/#page-5');
     for (const label of ['Track','Ramp','Elevator']) {
       await p.getByRole('button',{name:'Run '+label,exact:true}).click();
@@ -110,7 +138,7 @@ try{
     assert.match(await unsupported.locator('#physical-scope').innerText(),/No connected physics assembly|not yet|needs verification|unbuilt|need connected return tracks/i);
     assert.equal(await unsupported.locator('#physical-scope canvas').count(),0);
     assert.deepEqual(errors,[]);
-    console.log(width,'px 20 sections, canonical figure, three exact transport fixtures, Bit and RF physics, honest open physics PASS');
+    console.log(width,'px 20 sections, canonical figure, Merge/Bit, exact transport fixtures, Bit and RF physics, honest open physics PASS');
     await p.close();
   }
 }finally{await browser.close()}

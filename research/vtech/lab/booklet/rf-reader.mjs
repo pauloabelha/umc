@@ -1,7 +1,7 @@
 import {Component} from '../../../../src/component.js';
 import {playback, portFields} from './controls.mjs';
 import {wiringLayout} from './rf-layout.mjs';
-import {rfState, rfRows, rfExchange, emissions} from './rf-model.mjs';
+import {rfState, rfRows, rfExchange, emissions, overlapWitness} from './rf-model.mjs';
 export {rfLessons, rfById, rfState, rfRows} from './rf-model.mjs';
 
 const ns='http://www.w3.org/2000/svg';
@@ -49,7 +49,7 @@ function table(spec, rows){
   const header=t.createTHead().insertRow();
   for(const name of ['Inlets','State before','State after','Outlets']){const th=document.createElement('th');th.textContent=name;header.append(th);}
   const body=t.createTBody();
-  for(const [inlet,before,after,out]of rows){const tr=body.insertRow();for(const v of [inlet+': '+spec.request,before,after,out])tr.insertCell().textContent=v;}
+  for(const [inlet,before,after,out]of rows){const tr=body.insertRow();for(const v of [inlet+': '+(spec.request??'M'),before,after,out])tr.insertCell().textContent=v;}
   return t;
 }
 // Both views observe the same nested interpreter. UMC projects public
@@ -61,7 +61,7 @@ export function mountRF(host,component,spec,mode){
   status.className='rf-status';status.setAttribute('aria-live','polite');
   const state=document.createElement('div');state.className='rf-state';
   const model=makeMap(node);
-  const note=document.createElement('p');note.className='caption';note.textContent='Dashed wires: height not assigned. Control marble '+node.probe.request+'; one request at a time.';
+  const note=document.createElement('p');note.className='caption';note.textContent='Dashed wires: height not assigned. '+(node.probe.request?'Control marble '+node.probe.request+'. ': '')+'One request at a time.';
   const details=document.createElement('details');details.className='observations';
   const sum=document.createElement('summary');sum.textContent='Run details';const log=document.createElement('ol');details.append(sum,log);
   const contract=document.createElement('details');const ct=document.createElement('summary');ct.textContent='Transition table';contract.append(ct,table(spec,spec.rows ?? rfRows(spec)));
@@ -72,13 +72,13 @@ export function mountRF(host,component,spec,mode){
     halt();run=component.semantic();pending=false;rounds=0;exit=[];active=new Set();failure=null;log.replaceChildren();show();
   }
   function halt(){clearTimeout(timer);timer=null;}
-  const bar=playback(barHost,{fields:portFields(component).filter(field => field.id === 'inlet'),
+  const bar=playback(barHost,{fields:portFields(component).filter(field => !node.probe.request||field.id === 'inlet'),
     speed:{value:5,values:[1,2,5,10]},
     run:play,resume:play,pause:()=>{halt();show();}, reset,step:()=>{halt();advance();},
     extra:[{id:'finish',label:'Finish',invoke:()=>{halt();if(!pending)advance();for(let i=0;pending&&i<2048;i++)advance();}}]});
   function show(){
     const s=rfState(component,run.state);
-    state.textContent=node.presentation.valueLabel+' '+s.value+'  ·  poses '+s.poses;
+    state.textContent=node.presentation.valueLabel+' '+s.value+(node.presentation.showPoses===false?'':'  ·  poses '+s.poses);
     status.textContent=failure??(pending?'In flight':exit.length?'Outlet '+exit.join(', ')+' · Ready':'Ready');
     wrap.dataset.ready=String(!pending&&!failure);wrap.dataset.value=s.value;wrap.dataset.poses=s.poses;wrap.dataset.exit=exit.join(', ');
     wrap.dataset.rounds=String(rounds);model.show(s,active);
@@ -89,7 +89,7 @@ export function mountRF(host,component,spec,mode){
     const start=!pending;
     if(start){rounds=0;exit=[];log.replaceChildren();}
     try{
-      const arrival=start?{[bar.values.inlet]:[{id:'caller-'+(++ids),material:node.probe.request}]}:{};
+      const arrival=start?{[bar.values.inlet]:[{id:'caller-'+(++ids),material:node.probe.request??bar.values.material}]}:{};
       const r=run.step(arrival);rounds++;pending=!r.ready;
       const direct=r.paths.filter(p=>rootEdges.has(p.from));
       // Logical connections and actual leaf events are kept distinct.
@@ -115,6 +115,21 @@ export function mountRF(host,component,spec,mode){
       }
     };
     wrap.append(exchange);
+  }
+  if(spec.overlap){
+    const diagnostic=document.createElement('details'),title=document.createElement('summary');
+    title.textContent='Outside the contract: overlapping arrivals';
+    const launch=document.createElement('button'),result=document.createElement('div');
+    launch.textContent='Compare explicit orders';
+    launch.onclick=()=>{
+      const witness=overlapWitness(component,spec.overlap);
+      result.replaceChildren();
+      for(const line of ['Independent runs from the selected initial bit. '+witness.rejection,
+        ...witness.orders.map(r=>r.order.join(' → ')+' | '+r.exits.join(', ')+' | State '+r.value)]){
+        const p=document.createElement('p');p.textContent=line;result.append(p);
+      }
+    };
+    diagnostic.append(title,launch,result);wrap.append(diagnostic);
   }
   reset();return {pause:()=>{halt();show();},dispose:()=>{halt();wrap.remove();}};
 }

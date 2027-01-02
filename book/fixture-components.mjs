@@ -1,6 +1,7 @@
 import {Circuit} from '../src/circuit.js';
 import {describe} from '../research/vtech/lab/booklet/library/index.mjs';
 import {simpleExperiment} from '../research/vtech/lab/booklet/loop/simple.mjs';
+import {mergeBitLesson} from '../research/vtech/lab/booklet/library/merge-bit.mjs';
 import {describeTransport} from '../research/vtech/lab/booklet/library/transport.mjs';
 
 const source = 'src/simulator/catalog.js';
@@ -31,8 +32,16 @@ export function sourcePath(circuit, ids, id){
     limits:'Candidate source geometry and nominal test sphere; stock fit, capture margins and repeated reliability remain open.',
     enrich:part=>describeTransport(part,source)});
 }
-export function fixtureComponent(address,profile,experiment=simpleExperiment()){
+const projections=new Map([mergeBitLesson].map(s=>[s.id,s]));
+export const fixtureProjection=address=>projections.get(address.projection);
+export function fixtureComponent(address,profile,experiment){
   if(!address)throw Error('Unknown Component address');
+  const projected=fixtureProjection(address);
+  if(projected){
+    if(!profile||!address.profiles.includes(profile))throw Error('Unknown initial state');
+    return projected.make(profile.id);
+  }
+  experiment??=simpleExperiment();
   if(address.profiles){
     if(!profile||!address.profiles.includes(profile))throw Error('Unknown transport profile');
     return sourcePath(experiment.circuit,profile.path,address.id);
