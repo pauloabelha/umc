@@ -1,4 +1,3 @@
-import {Component} from '../../../../../src/component.js';
 import {Circuit} from '../../../../../src/circuit.js';
 import {curveTrack} from '../../../../../src/components/curve-track.js';
 import {straightTrack} from '../../../../../src/components/straight-track.js';
@@ -6,32 +5,10 @@ import {ramp} from '../../../../../src/components/ramp.js';
 import {yawVector, add} from '../../../../../src/geometry/transforms.js';
 import {describeParts} from '../m08/assembly.mjs';
 import {cubeWheel} from '../compact/wheel.mjs';
-import {trimInlet, collar} from '../compact-room/trim.mjs';
+import {trimInlet, collar, relieveTrackInlet} from '../compact-room/trim.mjs';
 import {confluence} from '../joint-room/confluence.mjs';
 
 const wheel = trimInlet(cubeWheel({trim: true}));
-// The B-01 control bed projects 0.752 mm beyond its nominal socket.
-// Relieve only the mating end of the new track, retaining the socket
-// on the centreline. No floating spans or discontinuous transport.
-function mateControl(track) {
-  return new Component({
-    ...track,
-    physical(id) {
-      const p = track.physical(id),
-        tip = 0.00076;
-      for (const b of p.bodies) {
-        if (b.id.endsWith('/floor')) {
-          b.position[0] += tip / 2;
-          b.shape.size[0] -= tip;
-        } else if (b.shape.kind === 'trimesh') {
-          const v = b.shape.vertices;
-          for (let i = 0; i < v.length; i += 3) if (v[i] === 0) v[i] = tip;
-        }
-      }
-      return p;
-    },
-  });
-}
 export function path(
   id,
   from,
@@ -55,7 +32,7 @@ export function path(
   const run = (name, length, drop = 0) => {
     if (length < 1e-8) throw Error('Negative span ' + id + '/' + name + ' ' + length);
     const track = drop ? ramp({length, drop}) : straightTrack({length});
-    put(name, name === 'lead' ? mateControl(track) : track);
+    put(name, name === 'lead' ? relieveTrackInlet(track) : track);
   };
   let turns = 0;
   function turn(dir, r = radius) {

@@ -1,0 +1,4985 @@
+{
+  "source": {
+    "direction": "output",
+    "position": [
+      9.380999999999998,
+      -0.7051974025974026,
+      0.5034000000000001
+    ],
+    "normal": [
+      0,
+      0,
+      1
+    ],
+    "up": [
+      0,
+      1,
+      0
+    ]
+  },
+  "target": {
+    "direction": "input",
+    "position": [
+      7.5098,
+      0.178,
+      0
+    ],
+    "normal": [
+      -1,
+      0,
+      0
+    ],
+    "up": [
+      0,
+      1,
+      0
+    ]
+  },
+  "mountedSource": {
+    "id": "B/Y/S1/far#353",
+    "owner": "B",
+    "shape": {
+      "kind": "box",
+      "size": [
+        0.07631268352270126,
+        0.00279999990016222,
+        0.03280000016093254
+      ]
+    },
+    "position": [
+      9.380999565124512,
+      -0.6995974183082581,
+      0.46639999747276306
+    ],
+    "rotation": [
+      0.06601089984178543,
+      -0.7040188312530518,
+      -0.06601089984178543,
+      0.7040188312530518
+    ]
+  },
+  "sourceOverhang": 0.000751529829862152,
+  "results": [
+    {
+      "lead": 0.12,
+      "west": 0.3,
+      "relief": 0,
+      "lifts": 6,
+      "drop": 0.19680259740259748,
+      "parts": 14,
+      "mounted": 601,
+      "externalInterferences": 29,
+      "internalInterferences": 0,
+      "external": [
+        {
+          "a": "B/Y/S1/far#353",
+          "b": "B-return-0/channel",
+          "point": [
+            9.364599570045208,
+            -0.705203524716719,
+            0.5035635404394764
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#405",
+          "b": "B-return-1/out-wall-1",
+          "point": [
+            9.512000290206595,
+            -0.4781370953422254,
+            0.8066814132686415
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#406",
+          "b": "B-return-1/out-wall-1",
+          "point": [
+            9.491478523039804,
+            -0.5082285590662503,
+            0.8362194034862056
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#407",
+          "b": "B-return-1/rotor",
+          "point": [
+            9.457999340696816,
+            -0.4914687870575409,
+            0.7776312903126141
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#407",
+          "b": "B-return-1/out-wall-1",
+          "point": [
+            9.527681446028371,
+            -0.5005930076451783,
+            0.7831837305194331
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#409",
+          "b": "B-return-1/rotor",
+          "point": [
+            9.47091115205876,
+            -0.48565352112519483,
+            0.7400654699575165
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#413",
+          "b": "B-return-2/out-wall-1",
+          "point": [
+            9.512000290206595,
+            -0.2981370953422254,
+            1.1066814132686416
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#414",
+          "b": "B-return-2/out-wall-1",
+          "point": [
+            9.4914785626117,
+            -0.328228551913693,
+            1.1362193558024898
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#415",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.457999340696817,
+            -0.3114687885331069,
+            1.077631290044106
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#415",
+          "b": "B-return-2/out-wall-1",
+          "point": [
+            9.527681446028371,
+            -0.3205930093006187,
+            1.0831837302181935
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#417",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.470911164902768,
+            -0.30565351589098705,
+            1.040065470909983
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#421",
+          "b": "B-return-3/out-wall-1",
+          "point": [
+            9.512000290206595,
+            -0.11813709534222534,
+            1.4066814132686416
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#422",
+          "b": "B-return-3/out-wall-1",
+          "point": [
+            9.491478501501469,
+            -0.148228574563458,
+            1.4362194273280635
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#423",
+          "b": "B-return-3/rotor",
+          "point": [
+            9.457999340696816,
+            -0.1314687834350468,
+            1.3776312909717976
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#423",
+          "b": "B-return-3/out-wall-1",
+          "point": [
+            9.527681446028371,
+            -0.14059300393473842,
+            1.38318373119462
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#425",
+          "b": "B-return-3/rotor",
+          "point": [
+            9.470911145757553,
+            -0.12565352369307153,
+            1.3400654694902412
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#429",
+          "b": "B-return-4/rotor",
+          "point": [
+            9.46466915170669,
+            0.05379998218268156,
+            1.6513014100480914
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#429",
+          "b": "B-return-4/out-wall-1",
+          "point": [
+            9.528308445073371,
+            0.05379998218268156,
+            1.6863260984436923
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#540",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.260022226303327,
+            -0.40919998520985246,
+            1.040061010238835
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#540",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.24699959155027,
+            -0.40919998520985246,
+            1.0689949847918419
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.247000277805299,
+            -0.4042000062763691,
+            1.05388895788015
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.247000277257099,
+            -0.4042000062763691,
+            1.0699048286035788
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/out-floor",
+          "point": [
+            9.252000274377908,
+            -0.36420000717043877,
+            1.1457564051570848
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-3/retainer",
+          "point": [
+            9.252000267577632,
+            -0.36420000717043877,
+            1.3444290943752577
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.311999857953516,
+            -0.4042000062763691,
+            1.0607570340240406
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.3119998576404,
+            -0.4042000062763691,
+            1.0699048286035788
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/out-floor",
+          "point": [
+            9.316999854761209,
+            -0.36420000717043877,
+            1.1457564051570848
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-3/rotor",
+          "point": [
+            9.316999848274047,
+            -0.36420000717043877,
+            1.3352812997957195
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-3/retainer",
+          "point": [
+            9.316999847960933,
+            -0.36420000717043877,
+            1.3444290943752577
+          ],
+          "adjacent": false
+        }
+      ],
+      "internal": []
+    },
+    {
+      "lead": 0.12,
+      "west": 0.3,
+      "relief": 0.000761529829862152,
+      "lifts": 6,
+      "drop": 0.19680259740259748,
+      "parts": 14,
+      "mounted": 601,
+      "externalInterferences": 28,
+      "internalInterferences": 0,
+      "external": [
+        {
+          "a": "B-mounted#405",
+          "b": "B-return-1/out-wall-1",
+          "point": [
+            9.512000290206595,
+            -0.4781370953422254,
+            0.8066814132686415
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#406",
+          "b": "B-return-1/out-wall-1",
+          "point": [
+            9.491478523039804,
+            -0.5082285590662503,
+            0.8362194034862056
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#407",
+          "b": "B-return-1/rotor",
+          "point": [
+            9.457999340696816,
+            -0.4914687870575409,
+            0.7776312903126141
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#407",
+          "b": "B-return-1/out-wall-1",
+          "point": [
+            9.527681446028371,
+            -0.5005930076451783,
+            0.7831837305194331
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#409",
+          "b": "B-return-1/rotor",
+          "point": [
+            9.47091115205876,
+            -0.48565352112519483,
+            0.7400654699575165
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#413",
+          "b": "B-return-2/out-wall-1",
+          "point": [
+            9.512000290206595,
+            -0.2981370953422254,
+            1.1066814132686416
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#414",
+          "b": "B-return-2/out-wall-1",
+          "point": [
+            9.4914785626117,
+            -0.328228551913693,
+            1.1362193558024898
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#415",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.457999340696817,
+            -0.3114687885331069,
+            1.077631290044106
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#415",
+          "b": "B-return-2/out-wall-1",
+          "point": [
+            9.527681446028371,
+            -0.3205930093006187,
+            1.0831837302181935
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#417",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.470911164902768,
+            -0.30565351589098705,
+            1.040065470909983
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#421",
+          "b": "B-return-3/out-wall-1",
+          "point": [
+            9.512000290206595,
+            -0.11813709534222534,
+            1.4066814132686416
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#422",
+          "b": "B-return-3/out-wall-1",
+          "point": [
+            9.491478501501469,
+            -0.148228574563458,
+            1.4362194273280635
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#423",
+          "b": "B-return-3/rotor",
+          "point": [
+            9.457999340696816,
+            -0.1314687834350468,
+            1.3776312909717976
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#423",
+          "b": "B-return-3/out-wall-1",
+          "point": [
+            9.527681446028371,
+            -0.14059300393473842,
+            1.38318373119462
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#425",
+          "b": "B-return-3/rotor",
+          "point": [
+            9.470911145757553,
+            -0.12565352369307153,
+            1.3400654694902412
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#429",
+          "b": "B-return-4/rotor",
+          "point": [
+            9.46466915170669,
+            0.05379998218268156,
+            1.6513014100480914
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#429",
+          "b": "B-return-4/out-wall-1",
+          "point": [
+            9.528308445073371,
+            0.05379998218268156,
+            1.6863260984436923
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#540",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.260022226303327,
+            -0.40919998520985246,
+            1.040061010238835
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#540",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.24699959155027,
+            -0.40919998520985246,
+            1.0689949847918419
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.247000277805299,
+            -0.4042000062763691,
+            1.05388895788015
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.247000277257099,
+            -0.4042000062763691,
+            1.0699048286035788
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/out-floor",
+          "point": [
+            9.252000274377908,
+            -0.36420000717043877,
+            1.1457564051570848
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-3/retainer",
+          "point": [
+            9.252000267577632,
+            -0.36420000717043877,
+            1.3444290943752577
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.311999857953516,
+            -0.4042000062763691,
+            1.0607570340240406
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.3119998576404,
+            -0.4042000062763691,
+            1.0699048286035788
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/out-floor",
+          "point": [
+            9.316999854761209,
+            -0.36420000717043877,
+            1.1457564051570848
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-3/rotor",
+          "point": [
+            9.316999848274047,
+            -0.36420000717043877,
+            1.3352812997957195
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-3/retainer",
+          "point": [
+            9.316999847960933,
+            -0.36420000717043877,
+            1.3444290943752577
+          ],
+          "adjacent": false
+        }
+      ],
+      "internal": []
+    },
+    {
+      "lead": 0.12,
+      "west": 0.6,
+      "relief": 0,
+      "lifts": 6,
+      "drop": 0.19680259740259748,
+      "parts": 14,
+      "mounted": 601,
+      "externalInterferences": 29,
+      "internalInterferences": 0,
+      "external": [
+        {
+          "a": "B/Y/S1/far#353",
+          "b": "B-return-0/channel",
+          "point": [
+            9.364599570045208,
+            -0.705203524716719,
+            0.5035635404394764
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#405",
+          "b": "B-return-1/out-wall-1",
+          "point": [
+            9.512000290206595,
+            -0.4781370953422254,
+            0.8066814132686415
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#406",
+          "b": "B-return-1/out-wall-1",
+          "point": [
+            9.491478523039804,
+            -0.5082285590662503,
+            0.8362194034862056
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#407",
+          "b": "B-return-1/rotor",
+          "point": [
+            9.457999340696816,
+            -0.4914687870575409,
+            0.7776312903126141
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#407",
+          "b": "B-return-1/out-wall-1",
+          "point": [
+            9.527681446028371,
+            -0.5005930076451783,
+            0.7831837305194331
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#409",
+          "b": "B-return-1/rotor",
+          "point": [
+            9.47091115205876,
+            -0.48565352112519483,
+            0.7400654699575165
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#413",
+          "b": "B-return-2/out-wall-1",
+          "point": [
+            9.512000290206595,
+            -0.2981370953422254,
+            1.1066814132686416
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#414",
+          "b": "B-return-2/out-wall-1",
+          "point": [
+            9.4914785626117,
+            -0.328228551913693,
+            1.1362193558024898
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#415",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.457999340696817,
+            -0.3114687885331069,
+            1.077631290044106
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#415",
+          "b": "B-return-2/out-wall-1",
+          "point": [
+            9.527681446028371,
+            -0.3205930093006187,
+            1.0831837302181935
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#417",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.470911164902768,
+            -0.30565351589098705,
+            1.040065470909983
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#421",
+          "b": "B-return-3/out-wall-1",
+          "point": [
+            9.512000290206595,
+            -0.11813709534222534,
+            1.4066814132686416
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#422",
+          "b": "B-return-3/out-wall-1",
+          "point": [
+            9.491478501501469,
+            -0.148228574563458,
+            1.4362194273280635
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#423",
+          "b": "B-return-3/rotor",
+          "point": [
+            9.457999340696816,
+            -0.1314687834350468,
+            1.3776312909717976
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#423",
+          "b": "B-return-3/out-wall-1",
+          "point": [
+            9.527681446028371,
+            -0.14059300393473842,
+            1.38318373119462
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#425",
+          "b": "B-return-3/rotor",
+          "point": [
+            9.470911145757553,
+            -0.12565352369307153,
+            1.3400654694902412
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#429",
+          "b": "B-return-4/rotor",
+          "point": [
+            9.46466915170669,
+            0.05379998218268156,
+            1.6513014100480914
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#429",
+          "b": "B-return-4/out-wall-1",
+          "point": [
+            9.528308445073371,
+            0.05379998218268156,
+            1.6863260984436923
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#540",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.260022226303327,
+            -0.40919998520985246,
+            1.040061010238835
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#540",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.24699959155027,
+            -0.40919998520985246,
+            1.0689949847918419
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.247000277805299,
+            -0.4042000062763691,
+            1.05388895788015
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.247000277257099,
+            -0.4042000062763691,
+            1.0699048286035788
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/out-floor",
+          "point": [
+            9.252000274377908,
+            -0.36420000717043877,
+            1.1457564051570848
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-3/retainer",
+          "point": [
+            9.252000267577632,
+            -0.36420000717043877,
+            1.3444290943752577
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.311999857953516,
+            -0.4042000062763691,
+            1.0607570340240406
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.3119998576404,
+            -0.4042000062763691,
+            1.0699048286035788
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/out-floor",
+          "point": [
+            9.316999854761209,
+            -0.36420000717043877,
+            1.1457564051570848
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-3/rotor",
+          "point": [
+            9.316999848274047,
+            -0.36420000717043877,
+            1.3352812997957195
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-3/retainer",
+          "point": [
+            9.316999847960933,
+            -0.36420000717043877,
+            1.3444290943752577
+          ],
+          "adjacent": false
+        }
+      ],
+      "internal": []
+    },
+    {
+      "lead": 0.12,
+      "west": 0.6,
+      "relief": 0.000761529829862152,
+      "lifts": 6,
+      "drop": 0.19680259740259748,
+      "parts": 14,
+      "mounted": 601,
+      "externalInterferences": 28,
+      "internalInterferences": 0,
+      "external": [
+        {
+          "a": "B-mounted#405",
+          "b": "B-return-1/out-wall-1",
+          "point": [
+            9.512000290206595,
+            -0.4781370953422254,
+            0.8066814132686415
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#406",
+          "b": "B-return-1/out-wall-1",
+          "point": [
+            9.491478523039804,
+            -0.5082285590662503,
+            0.8362194034862056
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#407",
+          "b": "B-return-1/rotor",
+          "point": [
+            9.457999340696816,
+            -0.4914687870575409,
+            0.7776312903126141
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#407",
+          "b": "B-return-1/out-wall-1",
+          "point": [
+            9.527681446028371,
+            -0.5005930076451783,
+            0.7831837305194331
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#409",
+          "b": "B-return-1/rotor",
+          "point": [
+            9.47091115205876,
+            -0.48565352112519483,
+            0.7400654699575165
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#413",
+          "b": "B-return-2/out-wall-1",
+          "point": [
+            9.512000290206595,
+            -0.2981370953422254,
+            1.1066814132686416
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#414",
+          "b": "B-return-2/out-wall-1",
+          "point": [
+            9.4914785626117,
+            -0.328228551913693,
+            1.1362193558024898
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#415",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.457999340696817,
+            -0.3114687885331069,
+            1.077631290044106
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#415",
+          "b": "B-return-2/out-wall-1",
+          "point": [
+            9.527681446028371,
+            -0.3205930093006187,
+            1.0831837302181935
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#417",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.470911164902768,
+            -0.30565351589098705,
+            1.040065470909983
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#421",
+          "b": "B-return-3/out-wall-1",
+          "point": [
+            9.512000290206595,
+            -0.11813709534222534,
+            1.4066814132686416
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#422",
+          "b": "B-return-3/out-wall-1",
+          "point": [
+            9.491478501501469,
+            -0.148228574563458,
+            1.4362194273280635
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#423",
+          "b": "B-return-3/rotor",
+          "point": [
+            9.457999340696816,
+            -0.1314687834350468,
+            1.3776312909717976
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#423",
+          "b": "B-return-3/out-wall-1",
+          "point": [
+            9.527681446028371,
+            -0.14059300393473842,
+            1.38318373119462
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#425",
+          "b": "B-return-3/rotor",
+          "point": [
+            9.470911145757553,
+            -0.12565352369307153,
+            1.3400654694902412
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#429",
+          "b": "B-return-4/rotor",
+          "point": [
+            9.46466915170669,
+            0.05379998218268156,
+            1.6513014100480914
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#429",
+          "b": "B-return-4/out-wall-1",
+          "point": [
+            9.528308445073371,
+            0.05379998218268156,
+            1.6863260984436923
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#540",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.260022226303327,
+            -0.40919998520985246,
+            1.040061010238835
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#540",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.24699959155027,
+            -0.40919998520985246,
+            1.0689949847918419
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.247000277805299,
+            -0.4042000062763691,
+            1.05388895788015
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.247000277257099,
+            -0.4042000062763691,
+            1.0699048286035788
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/out-floor",
+          "point": [
+            9.252000274377908,
+            -0.36420000717043877,
+            1.1457564051570848
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-3/retainer",
+          "point": [
+            9.252000267577632,
+            -0.36420000717043877,
+            1.3444290943752577
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.311999857953516,
+            -0.4042000062763691,
+            1.0607570340240406
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.3119998576404,
+            -0.4042000062763691,
+            1.0699048286035788
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/out-floor",
+          "point": [
+            9.316999854761209,
+            -0.36420000717043877,
+            1.1457564051570848
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-3/rotor",
+          "point": [
+            9.316999848274047,
+            -0.36420000717043877,
+            1.3352812997957195
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-3/retainer",
+          "point": [
+            9.316999847960933,
+            -0.36420000717043877,
+            1.3444290943752577
+          ],
+          "adjacent": false
+        }
+      ],
+      "internal": []
+    },
+    {
+      "lead": 0.12,
+      "west": 0.9,
+      "relief": 0,
+      "lifts": 6,
+      "drop": 0.19680259740259748,
+      "parts": 14,
+      "mounted": 601,
+      "externalInterferences": 29,
+      "internalInterferences": 0,
+      "external": [
+        {
+          "a": "B/Y/S1/far#353",
+          "b": "B-return-0/channel",
+          "point": [
+            9.364599570045208,
+            -0.705203524716719,
+            0.5035635404394764
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#405",
+          "b": "B-return-1/out-wall-1",
+          "point": [
+            9.512000290206595,
+            -0.4781370953422254,
+            0.8066814132686415
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#406",
+          "b": "B-return-1/out-wall-1",
+          "point": [
+            9.491478523039804,
+            -0.5082285590662503,
+            0.8362194034862056
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#407",
+          "b": "B-return-1/rotor",
+          "point": [
+            9.457999340696816,
+            -0.4914687870575409,
+            0.7776312903126141
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#407",
+          "b": "B-return-1/out-wall-1",
+          "point": [
+            9.527681446028371,
+            -0.5005930076451783,
+            0.7831837305194331
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#409",
+          "b": "B-return-1/rotor",
+          "point": [
+            9.47091115205876,
+            -0.48565352112519483,
+            0.7400654699575165
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#413",
+          "b": "B-return-2/out-wall-1",
+          "point": [
+            9.512000290206595,
+            -0.2981370953422254,
+            1.1066814132686416
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#414",
+          "b": "B-return-2/out-wall-1",
+          "point": [
+            9.4914785626117,
+            -0.328228551913693,
+            1.1362193558024898
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#415",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.457999340696817,
+            -0.3114687885331069,
+            1.077631290044106
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#415",
+          "b": "B-return-2/out-wall-1",
+          "point": [
+            9.527681446028371,
+            -0.3205930093006187,
+            1.0831837302181935
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#417",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.470911164902768,
+            -0.30565351589098705,
+            1.040065470909983
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#421",
+          "b": "B-return-3/out-wall-1",
+          "point": [
+            9.512000290206595,
+            -0.11813709534222534,
+            1.4066814132686416
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#422",
+          "b": "B-return-3/out-wall-1",
+          "point": [
+            9.491478501501469,
+            -0.148228574563458,
+            1.4362194273280635
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#423",
+          "b": "B-return-3/rotor",
+          "point": [
+            9.457999340696816,
+            -0.1314687834350468,
+            1.3776312909717976
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#423",
+          "b": "B-return-3/out-wall-1",
+          "point": [
+            9.527681446028371,
+            -0.14059300393473842,
+            1.38318373119462
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#425",
+          "b": "B-return-3/rotor",
+          "point": [
+            9.470911145757553,
+            -0.12565352369307153,
+            1.3400654694902412
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#429",
+          "b": "B-return-4/rotor",
+          "point": [
+            9.46466915170669,
+            0.05379998218268156,
+            1.6513014100480914
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#429",
+          "b": "B-return-4/out-wall-1",
+          "point": [
+            9.528308445073371,
+            0.05379998218268156,
+            1.6863260984436923
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#540",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.260022226303327,
+            -0.40919998520985246,
+            1.040061010238835
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#540",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.24699959155027,
+            -0.40919998520985246,
+            1.0689949847918419
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.247000277805299,
+            -0.4042000062763691,
+            1.05388895788015
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.247000277257099,
+            -0.4042000062763691,
+            1.0699048286035788
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/out-floor",
+          "point": [
+            9.252000274377908,
+            -0.36420000717043877,
+            1.1457564051570848
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-3/retainer",
+          "point": [
+            9.252000267577632,
+            -0.36420000717043877,
+            1.3444290943752577
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.311999857953516,
+            -0.4042000062763691,
+            1.0607570340240406
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.3119998576404,
+            -0.4042000062763691,
+            1.0699048286035788
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/out-floor",
+          "point": [
+            9.316999854761209,
+            -0.36420000717043877,
+            1.1457564051570848
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-3/rotor",
+          "point": [
+            9.316999848274047,
+            -0.36420000717043877,
+            1.3352812997957195
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-3/retainer",
+          "point": [
+            9.316999847960933,
+            -0.36420000717043877,
+            1.3444290943752577
+          ],
+          "adjacent": false
+        }
+      ],
+      "internal": []
+    },
+    {
+      "lead": 0.12,
+      "west": 0.9,
+      "relief": 0.000761529829862152,
+      "lifts": 6,
+      "drop": 0.19680259740259748,
+      "parts": 14,
+      "mounted": 601,
+      "externalInterferences": 28,
+      "internalInterferences": 0,
+      "external": [
+        {
+          "a": "B-mounted#405",
+          "b": "B-return-1/out-wall-1",
+          "point": [
+            9.512000290206595,
+            -0.4781370953422254,
+            0.8066814132686415
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#406",
+          "b": "B-return-1/out-wall-1",
+          "point": [
+            9.491478523039804,
+            -0.5082285590662503,
+            0.8362194034862056
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#407",
+          "b": "B-return-1/rotor",
+          "point": [
+            9.457999340696816,
+            -0.4914687870575409,
+            0.7776312903126141
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#407",
+          "b": "B-return-1/out-wall-1",
+          "point": [
+            9.527681446028371,
+            -0.5005930076451783,
+            0.7831837305194331
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#409",
+          "b": "B-return-1/rotor",
+          "point": [
+            9.47091115205876,
+            -0.48565352112519483,
+            0.7400654699575165
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#413",
+          "b": "B-return-2/out-wall-1",
+          "point": [
+            9.512000290206595,
+            -0.2981370953422254,
+            1.1066814132686416
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#414",
+          "b": "B-return-2/out-wall-1",
+          "point": [
+            9.4914785626117,
+            -0.328228551913693,
+            1.1362193558024898
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#415",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.457999340696817,
+            -0.3114687885331069,
+            1.077631290044106
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#415",
+          "b": "B-return-2/out-wall-1",
+          "point": [
+            9.527681446028371,
+            -0.3205930093006187,
+            1.0831837302181935
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#417",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.470911164902768,
+            -0.30565351589098705,
+            1.040065470909983
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#421",
+          "b": "B-return-3/out-wall-1",
+          "point": [
+            9.512000290206595,
+            -0.11813709534222534,
+            1.4066814132686416
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#422",
+          "b": "B-return-3/out-wall-1",
+          "point": [
+            9.491478501501469,
+            -0.148228574563458,
+            1.4362194273280635
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#423",
+          "b": "B-return-3/rotor",
+          "point": [
+            9.457999340696816,
+            -0.1314687834350468,
+            1.3776312909717976
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#423",
+          "b": "B-return-3/out-wall-1",
+          "point": [
+            9.527681446028371,
+            -0.14059300393473842,
+            1.38318373119462
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#425",
+          "b": "B-return-3/rotor",
+          "point": [
+            9.470911145757553,
+            -0.12565352369307153,
+            1.3400654694902412
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#429",
+          "b": "B-return-4/rotor",
+          "point": [
+            9.46466915170669,
+            0.05379998218268156,
+            1.6513014100480914
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#429",
+          "b": "B-return-4/out-wall-1",
+          "point": [
+            9.528308445073371,
+            0.05379998218268156,
+            1.6863260984436923
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#540",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.260022226303327,
+            -0.40919998520985246,
+            1.040061010238835
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#540",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.24699959155027,
+            -0.40919998520985246,
+            1.0689949847918419
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.247000277805299,
+            -0.4042000062763691,
+            1.05388895788015
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.247000277257099,
+            -0.4042000062763691,
+            1.0699048286035788
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/out-floor",
+          "point": [
+            9.252000274377908,
+            -0.36420000717043877,
+            1.1457564051570848
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-3/retainer",
+          "point": [
+            9.252000267577632,
+            -0.36420000717043877,
+            1.3444290943752577
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.311999857953516,
+            -0.4042000062763691,
+            1.0607570340240406
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.3119998576404,
+            -0.4042000062763691,
+            1.0699048286035788
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/out-floor",
+          "point": [
+            9.316999854761209,
+            -0.36420000717043877,
+            1.1457564051570848
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-3/rotor",
+          "point": [
+            9.316999848274047,
+            -0.36420000717043877,
+            1.3352812997957195
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-3/retainer",
+          "point": [
+            9.316999847960933,
+            -0.36420000717043877,
+            1.3444290943752577
+          ],
+          "adjacent": false
+        }
+      ],
+      "internal": []
+    },
+    {
+      "lead": 0.24,
+      "west": 0.3,
+      "relief": 0,
+      "lifts": 6,
+      "drop": 0.19680259740259748,
+      "parts": 14,
+      "mounted": 601,
+      "externalInterferences": 12,
+      "internalInterferences": 0,
+      "external": [
+        {
+          "a": "B/Y/S1/far#353",
+          "b": "B-return-0/channel",
+          "point": [
+            9.364599570043513,
+            -0.705200127559014,
+            0.5035455840360001
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#540",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.260022226303327,
+            -0.40919998520985246,
+            1.1600610102388351
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#540",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.246999587442845,
+            -0.40919998520985246,
+            1.188994984791842
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.247000273697873,
+            -0.4042000062763691,
+            1.1738889578801501
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.247000273149673,
+            -0.4042000062763691,
+            1.189904828603579
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/out-floor",
+          "point": [
+            9.252000270270484,
+            -0.36420000717043877,
+            1.2657564051570849
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-3/retainer",
+          "point": [
+            9.252000263470206,
+            -0.36420000717043877,
+            1.4644290943752576
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.31199985384609,
+            -0.4042000062763691,
+            1.1807570340240408
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.311999853532974,
+            -0.4042000062763691,
+            1.189904828603579
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/out-floor",
+          "point": [
+            9.316999850653785,
+            -0.36420000717043877,
+            1.2657564051570849
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-3/rotor",
+          "point": [
+            9.316999844166624,
+            -0.36420000717043877,
+            1.4552812997957196
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-3/retainer",
+          "point": [
+            9.316999843853507,
+            -0.36420000717043877,
+            1.4644290943752576
+          ],
+          "adjacent": false
+        }
+      ],
+      "internal": []
+    },
+    {
+      "lead": 0.24,
+      "west": 0.3,
+      "relief": 0.000761529829862152,
+      "lifts": 6,
+      "drop": 0.19680259740259748,
+      "parts": 14,
+      "mounted": 601,
+      "externalInterferences": 11,
+      "internalInterferences": 0,
+      "external": [
+        {
+          "a": "B-mounted#540",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.260022226303327,
+            -0.40919998520985246,
+            1.1600610102388351
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#540",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.246999587442845,
+            -0.40919998520985246,
+            1.188994984791842
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.247000273697873,
+            -0.4042000062763691,
+            1.1738889578801501
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.247000273149673,
+            -0.4042000062763691,
+            1.189904828603579
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/out-floor",
+          "point": [
+            9.252000270270484,
+            -0.36420000717043877,
+            1.2657564051570849
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-3/retainer",
+          "point": [
+            9.252000263470206,
+            -0.36420000717043877,
+            1.4644290943752576
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.31199985384609,
+            -0.4042000062763691,
+            1.1807570340240408
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.311999853532974,
+            -0.4042000062763691,
+            1.189904828603579
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/out-floor",
+          "point": [
+            9.316999850653785,
+            -0.36420000717043877,
+            1.2657564051570849
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-3/rotor",
+          "point": [
+            9.316999844166624,
+            -0.36420000717043877,
+            1.4552812997957196
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-3/retainer",
+          "point": [
+            9.316999843853507,
+            -0.36420000717043877,
+            1.4644290943752576
+          ],
+          "adjacent": false
+        }
+      ],
+      "internal": []
+    },
+    {
+      "lead": 0.24,
+      "west": 0.6,
+      "relief": 0,
+      "lifts": 6,
+      "drop": 0.19680259740259748,
+      "parts": 14,
+      "mounted": 601,
+      "externalInterferences": 12,
+      "internalInterferences": 0,
+      "external": [
+        {
+          "a": "B/Y/S1/far#353",
+          "b": "B-return-0/channel",
+          "point": [
+            9.364599570043513,
+            -0.705200127559014,
+            0.5035455840360001
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#540",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.260022226303327,
+            -0.40919998520985246,
+            1.1600610102388351
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#540",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.246999587442845,
+            -0.40919998520985246,
+            1.188994984791842
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.247000273697873,
+            -0.4042000062763691,
+            1.1738889578801501
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.247000273149673,
+            -0.4042000062763691,
+            1.189904828603579
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/out-floor",
+          "point": [
+            9.252000270270484,
+            -0.36420000717043877,
+            1.2657564051570849
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-3/retainer",
+          "point": [
+            9.252000263470206,
+            -0.36420000717043877,
+            1.4644290943752576
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.31199985384609,
+            -0.4042000062763691,
+            1.1807570340240408
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.311999853532974,
+            -0.4042000062763691,
+            1.189904828603579
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/out-floor",
+          "point": [
+            9.316999850653785,
+            -0.36420000717043877,
+            1.2657564051570849
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-3/rotor",
+          "point": [
+            9.316999844166624,
+            -0.36420000717043877,
+            1.4552812997957196
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-3/retainer",
+          "point": [
+            9.316999843853507,
+            -0.36420000717043877,
+            1.4644290943752576
+          ],
+          "adjacent": false
+        }
+      ],
+      "internal": []
+    },
+    {
+      "lead": 0.24,
+      "west": 0.6,
+      "relief": 0.000761529829862152,
+      "lifts": 6,
+      "drop": 0.19680259740259748,
+      "parts": 14,
+      "mounted": 601,
+      "externalInterferences": 11,
+      "internalInterferences": 0,
+      "external": [
+        {
+          "a": "B-mounted#540",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.260022226303327,
+            -0.40919998520985246,
+            1.1600610102388351
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#540",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.246999587442845,
+            -0.40919998520985246,
+            1.188994984791842
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.247000273697873,
+            -0.4042000062763691,
+            1.1738889578801501
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.247000273149673,
+            -0.4042000062763691,
+            1.189904828603579
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/out-floor",
+          "point": [
+            9.252000270270484,
+            -0.36420000717043877,
+            1.2657564051570849
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-3/retainer",
+          "point": [
+            9.252000263470206,
+            -0.36420000717043877,
+            1.4644290943752576
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.31199985384609,
+            -0.4042000062763691,
+            1.1807570340240408
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.311999853532974,
+            -0.4042000062763691,
+            1.189904828603579
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/out-floor",
+          "point": [
+            9.316999850653785,
+            -0.36420000717043877,
+            1.2657564051570849
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-3/rotor",
+          "point": [
+            9.316999844166624,
+            -0.36420000717043877,
+            1.4552812997957196
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-3/retainer",
+          "point": [
+            9.316999843853507,
+            -0.36420000717043877,
+            1.4644290943752576
+          ],
+          "adjacent": false
+        }
+      ],
+      "internal": []
+    },
+    {
+      "lead": 0.24,
+      "west": 0.9,
+      "relief": 0,
+      "lifts": 6,
+      "drop": 0.19680259740259748,
+      "parts": 14,
+      "mounted": 601,
+      "externalInterferences": 12,
+      "internalInterferences": 0,
+      "external": [
+        {
+          "a": "B/Y/S1/far#353",
+          "b": "B-return-0/channel",
+          "point": [
+            9.364599570043513,
+            -0.705200127559014,
+            0.5035455840360001
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#540",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.260022226303327,
+            -0.40919998520985246,
+            1.1600610102388351
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#540",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.246999587442845,
+            -0.40919998520985246,
+            1.188994984791842
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.247000273697873,
+            -0.4042000062763691,
+            1.1738889578801501
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.247000273149673,
+            -0.4042000062763691,
+            1.189904828603579
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/out-floor",
+          "point": [
+            9.252000270270484,
+            -0.36420000717043877,
+            1.2657564051570849
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-3/retainer",
+          "point": [
+            9.252000263470206,
+            -0.36420000717043877,
+            1.4644290943752576
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.31199985384609,
+            -0.4042000062763691,
+            1.1807570340240408
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.311999853532974,
+            -0.4042000062763691,
+            1.189904828603579
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/out-floor",
+          "point": [
+            9.316999850653785,
+            -0.36420000717043877,
+            1.2657564051570849
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-3/rotor",
+          "point": [
+            9.316999844166624,
+            -0.36420000717043877,
+            1.4552812997957196
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-3/retainer",
+          "point": [
+            9.316999843853507,
+            -0.36420000717043877,
+            1.4644290943752576
+          ],
+          "adjacent": false
+        }
+      ],
+      "internal": []
+    },
+    {
+      "lead": 0.24,
+      "west": 0.9,
+      "relief": 0.000761529829862152,
+      "lifts": 6,
+      "drop": 0.19680259740259748,
+      "parts": 14,
+      "mounted": 601,
+      "externalInterferences": 11,
+      "internalInterferences": 0,
+      "external": [
+        {
+          "a": "B-mounted#540",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.260022226303327,
+            -0.40919998520985246,
+            1.1600610102388351
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#540",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.246999587442845,
+            -0.40919998520985246,
+            1.188994984791842
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.247000273697873,
+            -0.4042000062763691,
+            1.1738889578801501
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.247000273149673,
+            -0.4042000062763691,
+            1.189904828603579
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/out-floor",
+          "point": [
+            9.252000270270484,
+            -0.36420000717043877,
+            1.2657564051570849
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-3/retainer",
+          "point": [
+            9.252000263470206,
+            -0.36420000717043877,
+            1.4644290943752576
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.31199985384609,
+            -0.4042000062763691,
+            1.1807570340240408
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.311999853532974,
+            -0.4042000062763691,
+            1.189904828603579
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/out-floor",
+          "point": [
+            9.316999850653785,
+            -0.36420000717043877,
+            1.2657564051570849
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-3/rotor",
+          "point": [
+            9.316999844166624,
+            -0.36420000717043877,
+            1.4552812997957196
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-3/retainer",
+          "point": [
+            9.316999843853507,
+            -0.36420000717043877,
+            1.4644290943752576
+          ],
+          "adjacent": false
+        }
+      ],
+      "internal": []
+    },
+    {
+      "lead": 0.36,
+      "west": 0.3,
+      "relief": 0,
+      "lifts": 6,
+      "drop": 0.19680259740259748,
+      "parts": 14,
+      "mounted": 601,
+      "externalInterferences": 12,
+      "internalInterferences": 0,
+      "external": [
+        {
+          "a": "B/Y/S1/far#353",
+          "b": "B-return-0/channel",
+          "point": [
+            9.364599570043028,
+            -0.7051991550981523,
+            0.5035404438861715
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#540",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.260022226303327,
+            -0.40919998520985246,
+            1.280061010238835
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#540",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.24699958333542,
+            -0.40919998520985246,
+            1.3089949847918416
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.24700026959045,
+            -0.4042000062763691,
+            1.29388895788015
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.24700026904225,
+            -0.4042000062763691,
+            1.3099048286035786
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/out-floor",
+          "point": [
+            9.252000266163058,
+            -0.36420000717043877,
+            1.3857564051570848
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-3/retainer",
+          "point": [
+            9.252000259362783,
+            -0.36420000717043877,
+            1.5844290943752575
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.311999849738665,
+            -0.4042000062763691,
+            1.3007570340240406
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.31199984942555,
+            -0.4042000062763691,
+            1.3099048286035786
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/out-floor",
+          "point": [
+            9.31699984654636,
+            -0.36420000717043877,
+            1.3857564051570848
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-3/rotor",
+          "point": [
+            9.316999840059198,
+            -0.36420000717043877,
+            1.5752812997957193
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-3/retainer",
+          "point": [
+            9.316999839746083,
+            -0.36420000717043877,
+            1.5844290943752575
+          ],
+          "adjacent": false
+        }
+      ],
+      "internal": []
+    },
+    {
+      "lead": 0.36,
+      "west": 0.3,
+      "relief": 0.000761529829862152,
+      "lifts": 6,
+      "drop": 0.19680259740259748,
+      "parts": 14,
+      "mounted": 601,
+      "externalInterferences": 11,
+      "internalInterferences": 0,
+      "external": [
+        {
+          "a": "B-mounted#540",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.260022226303327,
+            -0.40919998520985246,
+            1.280061010238835
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#540",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.24699958333542,
+            -0.40919998520985246,
+            1.3089949847918416
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.24700026959045,
+            -0.4042000062763691,
+            1.29388895788015
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.24700026904225,
+            -0.4042000062763691,
+            1.3099048286035786
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/out-floor",
+          "point": [
+            9.252000266163058,
+            -0.36420000717043877,
+            1.3857564051570848
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-3/retainer",
+          "point": [
+            9.252000259362783,
+            -0.36420000717043877,
+            1.5844290943752575
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.311999849738665,
+            -0.4042000062763691,
+            1.3007570340240406
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.31199984942555,
+            -0.4042000062763691,
+            1.3099048286035786
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/out-floor",
+          "point": [
+            9.31699984654636,
+            -0.36420000717043877,
+            1.3857564051570848
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-3/rotor",
+          "point": [
+            9.316999840059198,
+            -0.36420000717043877,
+            1.5752812997957193
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-3/retainer",
+          "point": [
+            9.316999839746083,
+            -0.36420000717043877,
+            1.5844290943752575
+          ],
+          "adjacent": false
+        }
+      ],
+      "internal": []
+    },
+    {
+      "lead": 0.36,
+      "west": 0.6,
+      "relief": 0,
+      "lifts": 6,
+      "drop": 0.19680259740259748,
+      "parts": 14,
+      "mounted": 601,
+      "externalInterferences": 12,
+      "internalInterferences": 0,
+      "external": [
+        {
+          "a": "B/Y/S1/far#353",
+          "b": "B-return-0/channel",
+          "point": [
+            9.364599570043028,
+            -0.7051991550981523,
+            0.5035404438861715
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#540",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.260022226303327,
+            -0.40919998520985246,
+            1.280061010238835
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#540",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.24699958333542,
+            -0.40919998520985246,
+            1.3089949847918416
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.24700026959045,
+            -0.4042000062763691,
+            1.29388895788015
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.24700026904225,
+            -0.4042000062763691,
+            1.3099048286035786
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/out-floor",
+          "point": [
+            9.252000266163058,
+            -0.36420000717043877,
+            1.3857564051570848
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-3/retainer",
+          "point": [
+            9.252000259362783,
+            -0.36420000717043877,
+            1.5844290943752575
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.311999849738665,
+            -0.4042000062763691,
+            1.3007570340240406
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.31199984942555,
+            -0.4042000062763691,
+            1.3099048286035786
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/out-floor",
+          "point": [
+            9.31699984654636,
+            -0.36420000717043877,
+            1.3857564051570848
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-3/rotor",
+          "point": [
+            9.316999840059198,
+            -0.36420000717043877,
+            1.5752812997957193
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-3/retainer",
+          "point": [
+            9.316999839746083,
+            -0.36420000717043877,
+            1.5844290943752575
+          ],
+          "adjacent": false
+        }
+      ],
+      "internal": []
+    },
+    {
+      "lead": 0.36,
+      "west": 0.6,
+      "relief": 0.000761529829862152,
+      "lifts": 6,
+      "drop": 0.19680259740259748,
+      "parts": 14,
+      "mounted": 601,
+      "externalInterferences": 11,
+      "internalInterferences": 0,
+      "external": [
+        {
+          "a": "B-mounted#540",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.260022226303327,
+            -0.40919998520985246,
+            1.280061010238835
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#540",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.24699958333542,
+            -0.40919998520985246,
+            1.3089949847918416
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.24700026959045,
+            -0.4042000062763691,
+            1.29388895788015
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.24700026904225,
+            -0.4042000062763691,
+            1.3099048286035786
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/out-floor",
+          "point": [
+            9.252000266163058,
+            -0.36420000717043877,
+            1.3857564051570848
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-3/retainer",
+          "point": [
+            9.252000259362783,
+            -0.36420000717043877,
+            1.5844290943752575
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.311999849738665,
+            -0.4042000062763691,
+            1.3007570340240406
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.31199984942555,
+            -0.4042000062763691,
+            1.3099048286035786
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/out-floor",
+          "point": [
+            9.31699984654636,
+            -0.36420000717043877,
+            1.3857564051570848
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-3/rotor",
+          "point": [
+            9.316999840059198,
+            -0.36420000717043877,
+            1.5752812997957193
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-3/retainer",
+          "point": [
+            9.316999839746083,
+            -0.36420000717043877,
+            1.5844290943752575
+          ],
+          "adjacent": false
+        }
+      ],
+      "internal": []
+    },
+    {
+      "lead": 0.36,
+      "west": 0.9,
+      "relief": 0,
+      "lifts": 6,
+      "drop": 0.19680259740259748,
+      "parts": 14,
+      "mounted": 601,
+      "externalInterferences": 12,
+      "internalInterferences": 0,
+      "external": [
+        {
+          "a": "B/Y/S1/far#353",
+          "b": "B-return-0/channel",
+          "point": [
+            9.364599570043028,
+            -0.7051991550981523,
+            0.5035404438861715
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#540",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.260022226303327,
+            -0.40919998520985246,
+            1.280061010238835
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#540",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.24699958333542,
+            -0.40919998520985246,
+            1.3089949847918416
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.24700026959045,
+            -0.4042000062763691,
+            1.29388895788015
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.24700026904225,
+            -0.4042000062763691,
+            1.3099048286035786
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/out-floor",
+          "point": [
+            9.252000266163058,
+            -0.36420000717043877,
+            1.3857564051570848
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-3/retainer",
+          "point": [
+            9.252000259362783,
+            -0.36420000717043877,
+            1.5844290943752575
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.311999849738665,
+            -0.4042000062763691,
+            1.3007570340240406
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.31199984942555,
+            -0.4042000062763691,
+            1.3099048286035786
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/out-floor",
+          "point": [
+            9.31699984654636,
+            -0.36420000717043877,
+            1.3857564051570848
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-3/rotor",
+          "point": [
+            9.316999840059198,
+            -0.36420000717043877,
+            1.5752812997957193
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-3/retainer",
+          "point": [
+            9.316999839746083,
+            -0.36420000717043877,
+            1.5844290943752575
+          ],
+          "adjacent": false
+        }
+      ],
+      "internal": []
+    },
+    {
+      "lead": 0.36,
+      "west": 0.9,
+      "relief": 0.000761529829862152,
+      "lifts": 6,
+      "drop": 0.19680259740259748,
+      "parts": 14,
+      "mounted": 601,
+      "externalInterferences": 11,
+      "internalInterferences": 0,
+      "external": [
+        {
+          "a": "B-mounted#540",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.260022226303327,
+            -0.40919998520985246,
+            1.280061010238835
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#540",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.24699958333542,
+            -0.40919998520985246,
+            1.3089949847918416
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.24700026959045,
+            -0.4042000062763691,
+            1.29388895788015
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.24700026904225,
+            -0.4042000062763691,
+            1.3099048286035786
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/out-floor",
+          "point": [
+            9.252000266163058,
+            -0.36420000717043877,
+            1.3857564051570848
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-3/retainer",
+          "point": [
+            9.252000259362783,
+            -0.36420000717043877,
+            1.5844290943752575
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.311999849738665,
+            -0.4042000062763691,
+            1.3007570340240406
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.31199984942555,
+            -0.4042000062763691,
+            1.3099048286035786
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/out-floor",
+          "point": [
+            9.31699984654636,
+            -0.36420000717043877,
+            1.3857564051570848
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-3/rotor",
+          "point": [
+            9.316999840059198,
+            -0.36420000717043877,
+            1.5752812997957193
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-3/retainer",
+          "point": [
+            9.316999839746083,
+            -0.36420000717043877,
+            1.5844290943752575
+          ],
+          "adjacent": false
+        }
+      ],
+      "internal": []
+    },
+    {
+      "lead": 0.6,
+      "west": 0.3,
+      "relief": 0,
+      "lifts": 6,
+      "drop": 0.19680259740259748,
+      "parts": 14,
+      "mounted": 601,
+      "externalInterferences": 12,
+      "internalInterferences": 0,
+      "external": [
+        {
+          "a": "B/Y/S1/far#353",
+          "b": "B-return-0/channel",
+          "point": [
+            9.364599570042664,
+            -0.7051984252133707,
+            0.503536585924084
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#540",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.260022226303327,
+            -0.40919998520985246,
+            1.5200610102388352
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#540",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.24699957512057,
+            -0.40919998520985246,
+            1.5489949847918418
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.247000261375598,
+            -0.4042000062763691,
+            1.5338889578801502
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.247000260827399,
+            -0.4042000062763691,
+            1.5499048286035788
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/out-floor",
+          "point": [
+            9.252000257948207,
+            -0.36420000717043877,
+            1.625756405157085
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-3/retainer",
+          "point": [
+            9.252000251147932,
+            -0.36420000717043877,
+            1.8244290943752577
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.311999841523816,
+            -0.4042000062763691,
+            1.5407570340240409
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.3119998412107,
+            -0.4042000062763691,
+            1.5499048286035788
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/out-floor",
+          "point": [
+            9.316999838331508,
+            -0.36420000717043877,
+            1.6257564051570847
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-3/rotor",
+          "point": [
+            9.316999831844347,
+            -0.36420000717043877,
+            1.8152812997957195
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-3/retainer",
+          "point": [
+            9.316999831531232,
+            -0.36420000717043877,
+            1.8244290943752577
+          ],
+          "adjacent": false
+        }
+      ],
+      "internal": []
+    },
+    {
+      "lead": 0.6,
+      "west": 0.3,
+      "relief": 0.000761529829862152,
+      "lifts": 6,
+      "drop": 0.19680259740259748,
+      "parts": 14,
+      "mounted": 601,
+      "externalInterferences": 11,
+      "internalInterferences": 0,
+      "external": [
+        {
+          "a": "B-mounted#540",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.260022226303327,
+            -0.40919998520985246,
+            1.5200610102388352
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#540",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.24699957512057,
+            -0.40919998520985246,
+            1.5489949847918418
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.247000261375598,
+            -0.4042000062763691,
+            1.5338889578801502
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.247000260827399,
+            -0.4042000062763691,
+            1.5499048286035788
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/out-floor",
+          "point": [
+            9.252000257948207,
+            -0.36420000717043877,
+            1.625756405157085
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-3/retainer",
+          "point": [
+            9.252000251147932,
+            -0.36420000717043877,
+            1.8244290943752577
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.311999841523816,
+            -0.4042000062763691,
+            1.5407570340240409
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.3119998412107,
+            -0.4042000062763691,
+            1.5499048286035788
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/out-floor",
+          "point": [
+            9.316999838331508,
+            -0.36420000717043877,
+            1.6257564051570847
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-3/rotor",
+          "point": [
+            9.316999831844347,
+            -0.36420000717043877,
+            1.8152812997957195
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-3/retainer",
+          "point": [
+            9.316999831531232,
+            -0.36420000717043877,
+            1.8244290943752577
+          ],
+          "adjacent": false
+        }
+      ],
+      "internal": []
+    },
+    {
+      "lead": 0.6,
+      "west": 0.6,
+      "relief": 0,
+      "lifts": 6,
+      "drop": 0.19680259740259748,
+      "parts": 14,
+      "mounted": 601,
+      "externalInterferences": 12,
+      "internalInterferences": 0,
+      "external": [
+        {
+          "a": "B/Y/S1/far#353",
+          "b": "B-return-0/channel",
+          "point": [
+            9.364599570042664,
+            -0.7051984252133707,
+            0.503536585924084
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#540",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.260022226303327,
+            -0.40919998520985246,
+            1.5200610102388352
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#540",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.24699957512057,
+            -0.40919998520985246,
+            1.5489949847918418
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.247000261375598,
+            -0.4042000062763691,
+            1.5338889578801502
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.247000260827399,
+            -0.4042000062763691,
+            1.5499048286035788
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/out-floor",
+          "point": [
+            9.252000257948207,
+            -0.36420000717043877,
+            1.625756405157085
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-3/retainer",
+          "point": [
+            9.252000251147932,
+            -0.36420000717043877,
+            1.8244290943752577
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.311999841523816,
+            -0.4042000062763691,
+            1.5407570340240409
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.3119998412107,
+            -0.4042000062763691,
+            1.5499048286035788
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/out-floor",
+          "point": [
+            9.316999838331508,
+            -0.36420000717043877,
+            1.6257564051570847
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-3/rotor",
+          "point": [
+            9.316999831844347,
+            -0.36420000717043877,
+            1.8152812997957195
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-3/retainer",
+          "point": [
+            9.316999831531232,
+            -0.36420000717043877,
+            1.8244290943752577
+          ],
+          "adjacent": false
+        }
+      ],
+      "internal": []
+    },
+    {
+      "lead": 0.6,
+      "west": 0.6,
+      "relief": 0.000761529829862152,
+      "lifts": 6,
+      "drop": 0.19680259740259748,
+      "parts": 14,
+      "mounted": 601,
+      "externalInterferences": 11,
+      "internalInterferences": 0,
+      "external": [
+        {
+          "a": "B-mounted#540",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.260022226303327,
+            -0.40919998520985246,
+            1.5200610102388352
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#540",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.24699957512057,
+            -0.40919998520985246,
+            1.5489949847918418
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.247000261375598,
+            -0.4042000062763691,
+            1.5338889578801502
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.247000260827399,
+            -0.4042000062763691,
+            1.5499048286035788
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/out-floor",
+          "point": [
+            9.252000257948207,
+            -0.36420000717043877,
+            1.625756405157085
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-3/retainer",
+          "point": [
+            9.252000251147932,
+            -0.36420000717043877,
+            1.8244290943752577
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.311999841523816,
+            -0.4042000062763691,
+            1.5407570340240409
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.3119998412107,
+            -0.4042000062763691,
+            1.5499048286035788
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/out-floor",
+          "point": [
+            9.316999838331508,
+            -0.36420000717043877,
+            1.6257564051570847
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-3/rotor",
+          "point": [
+            9.316999831844347,
+            -0.36420000717043877,
+            1.8152812997957195
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-3/retainer",
+          "point": [
+            9.316999831531232,
+            -0.36420000717043877,
+            1.8244290943752577
+          ],
+          "adjacent": false
+        }
+      ],
+      "internal": []
+    },
+    {
+      "lead": 0.6,
+      "west": 0.9,
+      "relief": 0,
+      "lifts": 6,
+      "drop": 0.19680259740259748,
+      "parts": 14,
+      "mounted": 601,
+      "externalInterferences": 12,
+      "internalInterferences": 0,
+      "external": [
+        {
+          "a": "B/Y/S1/far#353",
+          "b": "B-return-0/channel",
+          "point": [
+            9.364599570042664,
+            -0.7051984252133707,
+            0.503536585924084
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#540",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.260022226303327,
+            -0.40919998520985246,
+            1.5200610102388352
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#540",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.24699957512057,
+            -0.40919998520985246,
+            1.5489949847918418
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.247000261375598,
+            -0.4042000062763691,
+            1.5338889578801502
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.247000260827399,
+            -0.4042000062763691,
+            1.5499048286035788
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/out-floor",
+          "point": [
+            9.252000257948207,
+            -0.36420000717043877,
+            1.625756405157085
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-3/retainer",
+          "point": [
+            9.252000251147932,
+            -0.36420000717043877,
+            1.8244290943752577
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.311999841523816,
+            -0.4042000062763691,
+            1.5407570340240409
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.3119998412107,
+            -0.4042000062763691,
+            1.5499048286035788
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/out-floor",
+          "point": [
+            9.316999838331508,
+            -0.36420000717043877,
+            1.6257564051570847
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-3/rotor",
+          "point": [
+            9.316999831844347,
+            -0.36420000717043877,
+            1.8152812997957195
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-3/retainer",
+          "point": [
+            9.316999831531232,
+            -0.36420000717043877,
+            1.8244290943752577
+          ],
+          "adjacent": false
+        }
+      ],
+      "internal": []
+    },
+    {
+      "lead": 0.6,
+      "west": 0.9,
+      "relief": 0.000761529829862152,
+      "lifts": 6,
+      "drop": 0.19680259740259748,
+      "parts": 14,
+      "mounted": 601,
+      "externalInterferences": 11,
+      "internalInterferences": 0,
+      "external": [
+        {
+          "a": "B-mounted#540",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.260022226303327,
+            -0.40919998520985246,
+            1.5200610102388352
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#540",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.24699957512057,
+            -0.40919998520985246,
+            1.5489949847918418
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.247000261375598,
+            -0.4042000062763691,
+            1.5338889578801502
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.247000260827399,
+            -0.4042000062763691,
+            1.5499048286035788
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/out-floor",
+          "point": [
+            9.252000257948207,
+            -0.36420000717043877,
+            1.625756405157085
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-3/retainer",
+          "point": [
+            9.252000251147932,
+            -0.36420000717043877,
+            1.8244290943752577
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.311999841523816,
+            -0.4042000062763691,
+            1.5407570340240409
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.3119998412107,
+            -0.4042000062763691,
+            1.5499048286035788
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/out-floor",
+          "point": [
+            9.316999838331508,
+            -0.36420000717043877,
+            1.6257564051570847
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-3/rotor",
+          "point": [
+            9.316999831844347,
+            -0.36420000717043877,
+            1.8152812997957195
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-3/retainer",
+          "point": [
+            9.316999831531232,
+            -0.36420000717043877,
+            1.8244290943752577
+          ],
+          "adjacent": false
+        }
+      ],
+      "internal": []
+    },
+    {
+      "lead": 0.9,
+      "west": 0.3,
+      "relief": 0,
+      "lifts": 6,
+      "drop": 0.19680259740259748,
+      "parts": 14,
+      "mounted": 601,
+      "externalInterferences": 11,
+      "internalInterferences": 0,
+      "external": [
+        {
+          "a": "B/Y/S1/far#353",
+          "b": "B-return-0/channel",
+          "point": [
+            9.36459957004249,
+            -0.7051980751045707,
+            0.5035347353491567
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#539",
+          "b": "B-return-2/out-floor",
+          "point": [
+            9.231999999999998,
+            -0.36813559772803023,
+            1.9920695048327743
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#539",
+          "b": "B-return-2/out-wall1",
+          "point": [
+            9.293405793607235,
+            -0.34673500741361396,
+            1.94117983430624
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#540",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.260022226303327,
+            -0.40919998520985246,
+            1.820061010238835
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#540",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.246999564852008,
+            -0.40919998520985246,
+            1.8489949847918419
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.247000251107035,
+            -0.4042000062763691,
+            1.83388895788015
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.247000250558836,
+            -0.4042000062763691,
+            1.8499048286035786
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.311999831255253,
+            -0.4042000062763691,
+            1.8407570340240407
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.311999830942137,
+            -0.4042000062763691,
+            1.8499048286035786
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#581",
+          "b": "B-return-8/channel",
+          "point": [
+            8.085540804680885,
+            0.24805987704519483,
+            3.309588387398083
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#588",
+          "b": "B-return-8/channel",
+          "point": [
+            8.049681231065861,
+            0.24386612588289233,
+            3.356955337895082
+          ],
+          "adjacent": false
+        }
+      ],
+      "internal": []
+    },
+    {
+      "lead": 0.9,
+      "west": 0.3,
+      "relief": 0.000761529829862152,
+      "lifts": 6,
+      "drop": 0.19680259740259748,
+      "parts": 14,
+      "mounted": 601,
+      "externalInterferences": 10,
+      "internalInterferences": 0,
+      "external": [
+        {
+          "a": "B-mounted#539",
+          "b": "B-return-2/out-floor",
+          "point": [
+            9.231999999999998,
+            -0.36813559772803023,
+            1.9920695048327743
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#539",
+          "b": "B-return-2/out-wall1",
+          "point": [
+            9.293405793607235,
+            -0.34673500741361396,
+            1.94117983430624
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#540",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.260022226303327,
+            -0.40919998520985246,
+            1.820061010238835
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#540",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.246999564852008,
+            -0.40919998520985246,
+            1.8489949847918419
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.247000251107035,
+            -0.4042000062763691,
+            1.83388895788015
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.247000250558836,
+            -0.4042000062763691,
+            1.8499048286035786
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.311999831255253,
+            -0.4042000062763691,
+            1.8407570340240407
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.311999830942137,
+            -0.4042000062763691,
+            1.8499048286035786
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#581",
+          "b": "B-return-8/channel",
+          "point": [
+            8.085540804680885,
+            0.24805987704519483,
+            3.309588387398083
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#588",
+          "b": "B-return-8/channel",
+          "point": [
+            8.049681231065861,
+            0.24386612588289233,
+            3.356955337895082
+          ],
+          "adjacent": false
+        }
+      ],
+      "internal": []
+    },
+    {
+      "lead": 0.9,
+      "west": 0.6,
+      "relief": 0,
+      "lifts": 6,
+      "drop": 0.19680259740259748,
+      "parts": 14,
+      "mounted": 601,
+      "externalInterferences": 11,
+      "internalInterferences": 0,
+      "external": [
+        {
+          "a": "B/Y/S1/far#353",
+          "b": "B-return-0/channel",
+          "point": [
+            9.36459957004249,
+            -0.7051980751045707,
+            0.5035347353491567
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#539",
+          "b": "B-return-2/out-floor",
+          "point": [
+            9.231999999999998,
+            -0.36813559772803023,
+            1.9920695048327743
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#539",
+          "b": "B-return-2/out-wall1",
+          "point": [
+            9.293405793607235,
+            -0.34673500741361396,
+            1.94117983430624
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#540",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.260022226303327,
+            -0.40919998520985246,
+            1.820061010238835
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#540",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.246999564852008,
+            -0.40919998520985246,
+            1.8489949847918419
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.247000251107035,
+            -0.4042000062763691,
+            1.83388895788015
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.247000250558836,
+            -0.4042000062763691,
+            1.8499048286035786
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.311999831255253,
+            -0.4042000062763691,
+            1.8407570340240407
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.311999830942137,
+            -0.4042000062763691,
+            1.8499048286035786
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#581",
+          "b": "B-return-8/channel",
+          "point": [
+            8.185000213333444,
+            0.2756423245067977,
+            3.3360807747728516
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#588",
+          "b": "B-return-8/channel",
+          "point": [
+            8.04968123108411,
+            0.26158632071707527,
+            3.3601798734398156
+          ],
+          "adjacent": false
+        }
+      ],
+      "internal": []
+    },
+    {
+      "lead": 0.9,
+      "west": 0.6,
+      "relief": 0.000761529829862152,
+      "lifts": 6,
+      "drop": 0.19680259740259748,
+      "parts": 14,
+      "mounted": 601,
+      "externalInterferences": 10,
+      "internalInterferences": 0,
+      "external": [
+        {
+          "a": "B-mounted#539",
+          "b": "B-return-2/out-floor",
+          "point": [
+            9.231999999999998,
+            -0.36813559772803023,
+            1.9920695048327743
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#539",
+          "b": "B-return-2/out-wall1",
+          "point": [
+            9.293405793607235,
+            -0.34673500741361396,
+            1.94117983430624
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#540",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.260022226303327,
+            -0.40919998520985246,
+            1.820061010238835
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#540",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.246999564852008,
+            -0.40919998520985246,
+            1.8489949847918419
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.247000251107035,
+            -0.4042000062763691,
+            1.83388895788015
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.247000250558836,
+            -0.4042000062763691,
+            1.8499048286035786
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.311999831255253,
+            -0.4042000062763691,
+            1.8407570340240407
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.311999830942137,
+            -0.4042000062763691,
+            1.8499048286035786
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#581",
+          "b": "B-return-8/channel",
+          "point": [
+            8.185000213333444,
+            0.2756423245067977,
+            3.3360807747728516
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#588",
+          "b": "B-return-8/channel",
+          "point": [
+            8.04968123108411,
+            0.26158632071707527,
+            3.3601798734398156
+          ],
+          "adjacent": false
+        }
+      ],
+      "internal": []
+    },
+    {
+      "lead": 0.9,
+      "west": 0.9,
+      "relief": 0,
+      "lifts": 6,
+      "drop": 0.19680259740259748,
+      "parts": 14,
+      "mounted": 601,
+      "externalInterferences": 10,
+      "internalInterferences": 0,
+      "external": [
+        {
+          "a": "B/Y/S1/far#353",
+          "b": "B-return-0/channel",
+          "point": [
+            9.36459957004249,
+            -0.7051980751045707,
+            0.5035347353491567
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#539",
+          "b": "B-return-2/out-floor",
+          "point": [
+            9.231999999999998,
+            -0.36813559772803023,
+            1.9920695048327743
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#539",
+          "b": "B-return-2/out-wall1",
+          "point": [
+            9.293405793607235,
+            -0.34673500741361396,
+            1.94117983430624
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#540",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.260022226303327,
+            -0.40919998520985246,
+            1.820061010238835
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#540",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.246999564852008,
+            -0.40919998520985246,
+            1.8489949847918419
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.247000251107035,
+            -0.4042000062763691,
+            1.83388895788015
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.247000250558836,
+            -0.4042000062763691,
+            1.8499048286035786
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.311999831255253,
+            -0.4042000062763691,
+            1.8407570340240407
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.311999830942137,
+            -0.4042000062763691,
+            1.8499048286035786
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#581",
+          "b": "B-return-8/channel",
+          "point": [
+            8.181000214658027,
+            0.28720350526532384,
+            3.315338147627472
+          ],
+          "adjacent": false
+        }
+      ],
+      "internal": []
+    },
+    {
+      "lead": 0.9,
+      "west": 0.9,
+      "relief": 0.000761529829862152,
+      "lifts": 6,
+      "drop": 0.19680259740259748,
+      "parts": 14,
+      "mounted": 601,
+      "externalInterferences": 9,
+      "internalInterferences": 0,
+      "external": [
+        {
+          "a": "B-mounted#539",
+          "b": "B-return-2/out-floor",
+          "point": [
+            9.231999999999998,
+            -0.36813559772803023,
+            1.9920695048327743
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#539",
+          "b": "B-return-2/out-wall1",
+          "point": [
+            9.293405793607235,
+            -0.34673500741361396,
+            1.94117983430624
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#540",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.260022226303327,
+            -0.40919998520985246,
+            1.820061010238835
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#540",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.246999564852008,
+            -0.40919998520985246,
+            1.8489949847918419
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.247000251107035,
+            -0.4042000062763691,
+            1.83388895788015
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#541",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.247000250558836,
+            -0.4042000062763691,
+            1.8499048286035786
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/rotor",
+          "point": [
+            9.311999831255253,
+            -0.4042000062763691,
+            1.8407570340240407
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#542",
+          "b": "B-return-2/retainer",
+          "point": [
+            9.311999830942137,
+            -0.4042000062763691,
+            1.8499048286035786
+          ],
+          "adjacent": false
+        },
+        {
+          "a": "B-mounted#581",
+          "b": "B-return-8/channel",
+          "point": [
+            8.181000214658027,
+            0.28720350526532384,
+            3.315338147627472
+          ],
+          "adjacent": false
+        }
+      ],
+      "internal": []
+    },
+    {
+      "lead": 1.2,
+      "west": 0.3,
+      "relief": 0,
+      "lifts": 6,
+      "drop": 0.19680259740259748,
+      "parts": 14,
+      "mounted": 601,
+      "externalInterferences": 1,
+      "internalInterferences": 0,
+      "external": [
+        {
+          "a": "B/Y/S1/far#353",
+          "b": "B-return-0/channel",
+          "point": [
+            9.364599570042405,
+            -0.7051979035838966,
+            0.5035338287399568
+          ],
+          "adjacent": false
+        }
+      ],
+      "internal": []
+    },
+    {
+      "lead": 1.2,
+      "west": 0.3,
+      "relief": 0.000761529829862152,
+      "lifts": 6,
+      "drop": 0.19680259740259748,
+      "parts": 14,
+      "mounted": 601,
+      "externalInterferences": 0,
+      "internalInterferences": 0,
+      "external": [],
+      "internal": []
+    },
+    {
+      "lead": 1.2,
+      "west": 0.6,
+      "relief": 0,
+      "lifts": 6,
+      "drop": 0.19680259740259748,
+      "parts": 14,
+      "mounted": 601,
+      "externalInterferences": 1,
+      "internalInterferences": 0,
+      "external": [
+        {
+          "a": "B/Y/S1/far#353",
+          "b": "B-return-0/channel",
+          "point": [
+            9.364599570042405,
+            -0.7051979035838966,
+            0.5035338287399568
+          ],
+          "adjacent": false
+        }
+      ],
+      "internal": []
+    },
+    {
+      "lead": 1.2,
+      "west": 0.6,
+      "relief": 0.000761529829862152,
+      "lifts": 6,
+      "drop": 0.19680259740259748,
+      "parts": 14,
+      "mounted": 601,
+      "externalInterferences": 0,
+      "internalInterferences": 0,
+      "external": [],
+      "internal": []
+    },
+    {
+      "lead": 1.2,
+      "west": 0.9,
+      "relief": 0,
+      "lifts": 6,
+      "drop": 0.19680259740259748,
+      "parts": 14,
+      "mounted": 601,
+      "externalInterferences": 1,
+      "internalInterferences": 0,
+      "external": [
+        {
+          "a": "B/Y/S1/far#353",
+          "b": "B-return-0/channel",
+          "point": [
+            9.364599570042405,
+            -0.7051979035838966,
+            0.5035338287399568
+          ],
+          "adjacent": false
+        }
+      ],
+      "internal": []
+    },
+    {
+      "lead": 1.2,
+      "west": 0.9,
+      "relief": 0.000761529829862152,
+      "lifts": 6,
+      "drop": 0.19680259740259748,
+      "parts": 14,
+      "mounted": 601,
+      "externalInterferences": 0,
+      "internalInterferences": 0,
+      "external": [],
+      "internal": []
+    }
+  ]
+}

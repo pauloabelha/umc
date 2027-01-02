@@ -123,3 +123,28 @@ export function collar({length = 0.06, drop, offset, allowance = 0.0005}) {
     }),
   });
 }
+
+
+// The existing B-01 modeled bed projects past its nominal frame. Relieve
+// only the receiving channel inlet, not its declared socket. This is an
+// explicit candidate seam modification, not a stock connector claim.
+export function relieveTrackInlet(track, tip = .00076) {
+  if(!Number.isFinite(tip)||tip<0||tip>=track.ports.out.position[0])
+    throw Error('Invalid inlet relief');
+  return new Component({
+    ...track,
+    physical(id) {
+      const p=track.physical(id);
+      for(const b of p.bodies){
+        if(b.id.endsWith('/floor')){
+          b.position[0]+=tip/2;
+          b.shape.size[0]-=tip;
+        }else if(b.shape.kind==='trimesh'){
+          const v=b.shape.vertices;
+          for(let i=0;i<v.length;i+=3)if(v[i]===0)v[i]=tip;
+        }
+      }
+      return p;
+    },
+  });
+}
