@@ -1111,3 +1111,12 @@ footer {
   #component-function tr:has(td[data-field="State before"]){grid-template-columns:repeat(2,minmax(0,1fr))}
   #component-function tr:has(td[data-field="State before"]) td:last-child{grid-column:auto;grid-row:auto;text-align:left}
 }
+
+/* Only the actual Component window; canonical prose lives in the reading edition. */
+.book-embed { --stage: clamp(300px, 45vw, 460px); }
+.book-embed .mast, .book-embed .chapter-index, .book-embed #reading,
+.book-embed #chapter-predict, .book-embed #loop-insight,
+.book-embed .explain, .book-embed article>footer { display:none !important; }
+.book-embed .book { margin:0 auto; padding:.5rem; max-width:100%; }
+.book-embed .chapter { margin:0; padding:0; max-width:100%; }
+.book-embed #component-panels { margin-top:.5rem; }

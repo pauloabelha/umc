@@ -26,6 +26,7 @@
   },
   "dependencies": {
     "@dimforge/rapier3d-compat": "0.20.0",
+    "pdfjs-dist": "4.10.38",
     "three": "0.185.1"
   },
   "engines": {
