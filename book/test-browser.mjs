@@ -59,6 +59,16 @@ try{
       await leaf.locator('#fixture[data-result=pass][data-drops="1"]').waitFor({timeout:30000});
       await p.getByRole('button',{name:'Close',exact:true}).click();
     }
+    await p.getByRole('button',{name:'Run simple loop',exact:true}).click();
+    const loop=p.frameLocator('iframe');await loop.locator('[data-layer=physics]').click();
+    const phys=loop.locator('#physical-scope');await phys.locator('canvas').waitFor();
+    await phys.getByLabel('Simulation speed').selectOption('32');
+    await phys.getByRole('button',{name:'Run',exact:true}).click();
+    await phys.locator('[data-action=pause]').waitFor();
+    const activeFrame=await (await p.locator('iframe').elementHandle()).contentFrame();
+    await activeFrame.waitForFunction(()=>Number(document.querySelector('#physical-scope').dataset.laps)>=2,null,{timeout:45000});
+    await phys.getByRole('button',{name:'Pause',exact:true}).click();
+    await p.getByRole('button',{name:'Close',exact:true}).click();
     await p.goto(origin+'/book/#page-58');
     await p.getByRole('button',{name:'Run rf bit',exact:true}).click();
     const rf=p.frameLocator('iframe');

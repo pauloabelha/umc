@@ -4,7 +4,6 @@ import {makeExperiment} from '../../../../../src/simulator/catalog.js';
 import {Component} from '../../../../../src/component.js';
 import {Circuit} from '../../../../../src/circuit.js';
 import {physicalWorld} from '../../../../../src/backends/physical.js';
-import {drivePose} from '../../../../../src/geometry/transforms.js';
 import {describeParts} from '../m08/assembly.mjs';
 import {describe, startAt, step} from '../library/index.mjs';
 
@@ -78,7 +77,6 @@ export async function createSimple({
     );
   } else if (edge && physics) circuit = testStop(circuit, edge.from);
   const exp = {...describeParts(circuit), entry: marble.position, radius: marble.radius, material};
-  const drives = exp.bodies.filter((b) => b.drive);
   const events = [];
   const world = !physics
     ? null
@@ -106,7 +104,7 @@ export async function createSimple({
       position,
       component: active,
       time: physics ? ticks / 960 : ticks,
-      mechanisms: physics ? drives.map((b) => ({id: b.id, ...drivePose(b.drive, ticks / 960)})) : [],
+      mechanisms: physics ? world.driveSnapshot() : [],
     },
   });
   function advance() {

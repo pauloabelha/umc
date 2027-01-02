@@ -26,7 +26,7 @@ export async function physicalWorld(circuit, {timestep = 1 / 240} = {}) {
       const descriptor = body.motion === 'dynamic' ? RAPIER.RigidBodyDesc.dynamic().setCanSleep(false).setCcdEnabled(true).setAngularDamping(.1) : body.motion === 'kinematic' ? RAPIER.RigidBodyDesc.kinematicPositionBased() : RAPIER.RigidBodyDesc.fixed();
       const rigid = world.createRigidBody(descriptor
         .setTranslation(...body.position).setRotation({x, y, z, w}));
-      if(body.drive) driven.push({rigid,drive:body.drive});
+      if(body.drive) driven.push({id:body.id,rigid,drive:body.drive});
       if(body.hinge) {
         const [x,y,z,w]=body.rotation;
         const anchor=world.createRigidBody(RAPIER.RigidBodyDesc.fixed().setTranslation(...body.position).setRotation({x,y,z,w}));
@@ -49,13 +49,20 @@ export async function physicalWorld(circuit, {timestep = 1 / 240} = {}) {
     function assertOpen() {
       if (closed) throw Error('Session closed');
     }
+    const observedPose = (id, body) => {
+      const p=body.translation(), q=body.rotation();
+      return {id, position:[p.x*scale,p.y*scale,p.z*scale], rotation:[q.x,q.y,q.z,q.w]};
+    };
     return {
+      // Query on demand for presentation or readiness, never on every contact sample.
+      // A drive is reported from the solver, not reconstructed from its command clock.
+      driveSnapshot() {
+        assertOpen();
+        return driven.map(({id,rigid})=>observedPose(id,rigid));
+      },
       mechanismSnapshot() {
         assertOpen();
-        return [...mechanisms].map(([id, body]) => {
-          const p = body.translation(), q = body.rotation();
-          return {id, position: [p.x*scale, p.y*scale, p.z*scale], rotation: [q.x, q.y, q.z, q.w]};
-        });
+        return [...mechanisms].map(([id,body])=>observedPose(id,body));
       },
       addMarble({id, position, radius = 0.011, mass = 0.005,velocity=[0,0,0],spin=[0,0,0]}) {
         assertOpen();

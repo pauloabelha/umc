@@ -2,7 +2,6 @@
 // No part names or per-mechanism execution rules in this adapter.
 import {physicalPlan,assemble} from '../../../../../src/installation.js';
 import {pathFixture} from '../../../../../src/fixture.js';
-import {drivePose} from '../../../../../src/geometry/transforms.js';
 import {describeParts} from '../m08/assembly.mjs';
 
 export function fixtureModel(node,mode){
@@ -24,7 +23,6 @@ export function fixtureModel(node,mode){
   const {marble,end}=pathFixture(circuit,path);
   const exp={...describeParts(circuit),entry:marble.position,radius:marble.radius};
   const dt=1/(60*Math.max(4,...path.map(p=>p.component.subdivisions)));
-  const drives=exp.bodies.filter(b=>b.drive);
   return {
     clock:physical?{frequency:1/dt,step:1,limit:Math.ceil(.5/dt)}:{frequency:4,step:1,limit:4},
     controls(){return {fields:[],speed:{values:[.25,1,2,4,8,16],value:physical?4:1}}},
@@ -42,7 +40,7 @@ export function fixtureModel(node,mode){
       function snapshot(){
         const observation=rig?.snapshot(),time=observation?.time??tick;
         const position=rig?observation.marbles[0]?.position:(result?end:running?marble.position:null);
-        const mechanisms=rig?[...observation.mechanisms,...drives.map(({id,drive})=>({id,...drivePose(drive,time)}))]:[];
+        const mechanisms=rig?[...observation.mechanisms,...rig.driveSnapshot()]:[];
         return {status:result?.status==='fail'?'failed':running?'running':'ready',result,drops,current:{position,time,mechanisms}};
       }
       function step(count){
