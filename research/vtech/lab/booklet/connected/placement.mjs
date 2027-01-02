@@ -43,6 +43,22 @@ export async function placeRoom(world, id, bit, offset, {cut, barrel, throat, de
     S: add(add(m4.origin, [0, 0.1, 0.155]), offset),
     L: add(lip, offset),
   };
+  const actualFrames={
+    0:d.sorters[0].frames.control,
+    1:d.sorters[1].frames.control,
+    Lexit:phases.records.find(r=>r.id==='C').d.frames.right,
+    S:m4.frames.left,
+    L:transport.stack[0].frames.left,
+  };
+  const frames={};
+  for(const [port,frame] of Object.entries(actualFrames)){
+    if(!frame)continue; // A deliberately cut inlet has no physical frame.
+    const position=add(frame.position,offset);
+    // A capture fixture's injection point must not stand in for a displaced
+    // real mouth (e.g. an extended approach). Keep such a frame unresolved.
+    if(position.every((v,i)=>Math.abs(v-ports[port][i])<1e-8))
+      frames[port]={...frame,position};
+  }
   const release = (port, delta = 0) => {
     const {position, velocity} =
       port === 'helper'
@@ -52,5 +68,5 @@ export async function placeRoom(world, id, bit, offset, {cut, barrel, throat, de
           : m4.release('left', delta);
     return {position: add(position, offset), velocity};
   };
-  return {...local, id, bit, offset, ports, release, localCells, snapshot};
+  return {...local, id, bit, offset, ports, frames, release, localCells, snapshot};
 }

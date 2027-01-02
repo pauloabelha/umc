@@ -165,5 +165,10 @@ export function installSorter(
     strip,
     bed,
     ports,
+    // These normals are the very planes used by observedPort (local ±X).
+    // Positions are the candidate receiver beds in SI, not measured stock frames.
+    frames:Object.fromEntries([['helper',-1],['control',1]].map(([name,sign])=>[name,{
+      direction:'output',position:metres(ports[name]),normal:rotate([sign,0,0]),up:rotate([0,1,0])
+    }])),
   };
 }

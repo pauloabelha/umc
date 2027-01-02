@@ -56,7 +56,7 @@ export function scopePlacement(part, id, offset) {
 
 // Local names on repeated stocks become qualified identities in a parent.
 // The room's local SI translation applies equally to every connector.
-export function scopedRoom({id, offset, bit, routes, topology, board}) {
+export function scopedRoom({id, offset, bit, routes, topology, board, frames}) {
   const key = (local) => id + '/' + local;
   const place = (part) => scopePlacement(part, key(part.id), offset);
   const scoped = routes.map(({port, join, exp: {circuit}}) => ({
@@ -89,7 +89,7 @@ export function scopedRoom({id, offset, bit, routes, topology, board}) {
     }
   }
   if (edges.size) throw Error('Unwired room connection in ' + id);
-  return room;
+  return frames?projectBoard(room,{frames}):room;
 }
 
 const collect = (node) => [node, ...node.children.flatMap(collect)];

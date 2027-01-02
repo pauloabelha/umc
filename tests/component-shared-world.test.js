@@ -20,7 +20,12 @@ test('A parent can mount both RF children in one world without duplicate physica
       checkInventory(m);
       assert(Object.isFrozen(m.ports)&&Object.values(m.ports).every(Object.isFrozen));
       assert.deepEqual(m.frames.READ.position,m.ports.READ);
-      for(const port of ['FLIP','R0','R1','Done'])assert.equal(m.frames[port],null);
+      for(const port of [...child.inputs,...child.outputs]){
+        assert(m.frames[port],port+' lacks a candidate physical frame');
+        assert.deepEqual(m.frames[port].position,m.ports[port]);
+      }
+      assert(m.frames.FLIP.normal[0]<-.99);
+      for(const port of ['R0','R1','Done'])assert(m.frames[port].normal[2]>.99);
       assert(!m.component.describe().capabilities.mount,'An installed projection must not silently reinstall');
       assert.equal(m.component.compile().leaves.length,126);
       placed.push(m);

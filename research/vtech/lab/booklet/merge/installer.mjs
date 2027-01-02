@@ -105,6 +105,7 @@ export function installMerge(
       funnelFriction,
     );
   if (!boundaryOnly) component(t10SpiralModel(), 'T-10', [0, spiralShift, 0]);
+  const frames={};
   for (const s of [-1, 1]) {
     const side = s < 0 ? 'left' : 'right';
     const points = [
@@ -119,18 +120,21 @@ export function installMerge(
         railHeight + railSlope * (1 + leftExtension / (0.155 - railDistance)),
         0,
       ]);
-    if (s !== omitRail && cut !== side)
-      component(
-        channel({
-          name: 'Ramp',
-          points,
-          width: 0.035,
-          wallHeight: 0.023,
-          thickness: 0.004,
-          color: '#2863bb',
-        }),
-        side + ' T-08',
-      );
+    if (s !== omitRail && cut !== side) {
+      const rail=channel({
+        name: 'Ramp',
+        points,
+        width: 0.035,
+        wallHeight: 0.023,
+        thickness: 0.004,
+        color: '#2863bb',
+      });
+      component(rail,side+' T-08');
+      const input=rail.ports.in;
+      // The actual instantiated approach, including an extended rail if present.
+      frames[side]={direction:input.direction,position:point(input.position),
+        normal:yawVector(input.normal,yaw),up:yawVector(input.up,yaw)};
+    }
   }
   const cells = (v) => v?.map((x) => x / 0.04);
   const geometry = shapes.map(({owner, color, position, rotation, shape}) => ({
@@ -145,6 +149,7 @@ export function installMerge(
   return {
     shapes,
     geometry,
+    frames,
     entry: (side, offset = 0, feed = 0.14) =>
       point([side * feed, railHeight + railSlope + 0.01, offset]),
   };

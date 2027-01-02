@@ -76,6 +76,7 @@ export function installBit(
     bodies,
     angle,
     pose: () => Number(angle() < 0),
+    frames:Object.fromEntries(['left','right'].map(name=>[name,{...def.ports[name],position:xyz(def.ports[name].position)}])),
     ports: {
       entry: xyz(funnel ? bowl.ports.drop.position : def.ports.in.position),
       left: xyz(def.ports.left.position),

@@ -18,13 +18,14 @@ export function mergeFeed({
 } = {}) {
   return (world) => {
     const origin = [base[0], base[1] + candidate.top * u + height, base[2]];
-    const {entry, geometry} = installMerge(world, {id: 'merge4', origin, yaw, cut});
+    const {entry, geometry, frames} = installMerge(world, {id: 'merge4', origin, yaw, cut});
     const children = board.children.filter((c) => c.id !== 'merge4/' + cut);
     const edges = [...board.edges, {from: Object.keys(board.exits)[0], to: link.to, route: link.id}];
     const neck = origin[1] / 0.04;
     return {
       origin,
       geometry,
+      frames,
       board: {children, entries: board.entries, edges},
       neck,
       observe(ball, prev, q, tick) {
