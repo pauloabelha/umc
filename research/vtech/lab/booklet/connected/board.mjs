@@ -49,21 +49,22 @@ export async function installBoard(component, options = {}) {
     throw error;
   }
 }
+// Observers can report any named aperture on the same public socket,
+// including an intermediate child's port. Never cross an internal wire.
+export function terminalPorts(component) {
+  const ports=new Map();
+  for(const output of component.outputs)for(const {node,port} of component.portPath(output).slice(1)){
+    const key=node.id+'.'+port;
+    if(ports.has(key)&&ports.get(key)!==output)throw Error('Ambiguous observed terminal '+key);
+    ports.set(key,output);
+  }
+  return ports;
+}
 export function machine(world, component, rooms, links, motors, {admissions, compare = compareTrace, timeout = 300} = {}) {
   const sorters = rooms.flatMap((r) => r.station.sorters);
   const [input] = component.inputs;
   const first = component.wires.find((w) => w.from === component.id + '.' + input).to.split('.');
-  // Resolve the root's exits through the mounted children's public aliases.
-  const aliases = new Map(
-    component.children.flatMap((child) =>
-      child.wires.filter((w) => w.to.startsWith(child.id + '.')).map((w) => [w.to, w.from]),
-    ),
-  );
-  const terminals = new Map(
-    component.wires
-      .filter((w) => w.to.startsWith(component.id + '.'))
-      .map((w) => [aliases.get(w.from) ?? w.from, w.to.split('.')[1]]),
-  );
+  const terminals = terminalPorts(component);
   const events = [],
     history = [],
     balls = [];

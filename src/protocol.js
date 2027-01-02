@@ -50,30 +50,47 @@ export class ComponentProtocol {
     });
   }
 
+  // A public port is an alias of one child port, recursively. Return the
+  // occurrences, not a flattened name: a sibling may reuse a local ID.
+  portPath(port) {
+    let node=this.definition();
+    const side=node.inputs.includes(port)?'inputs':node.outputs.includes(port)?'outputs':null;
+    if(!side)throw Error('Unknown port '+node.id+'.'+port);
+    const path=[];
+    while(true){
+      path.push(Object.freeze({node,port}));
+      if(!node.children.length)break;
+      const key=node.id+'.'+port,input=side==='inputs';
+      const alias=node.wires.find(w=>input?w.from===key:w.to===key);
+      if(!alias)throw Error('Missing public alias '+key);
+      const [id,next]=(input?alias.to:alias.from).split('.');
+      node=node.children.find(c=>c.id===id);
+      if(!node)throw Error('Missing alias child '+id);
+      port=next;
+    }
+    return Object.freeze(path);
+  }
+
   // Resolve a public alias to its actual declared frame. A missing frame
   // is an explicit null: semantic wiring and a point do not imply mating.
   portFrames() {
     const node=this.definition(), axes=['position','normal','up'];
-    const resolve=(part,port,side)=>{
+    const resolve=(port,side)=>{
       const direction=side==='inputs'?'input':'output';
-      const local=part.frames?.[port];
-      if(local)try{assertFrame(local,direction)}catch(error){
-        throw Error('Invalid declared port frame '+part.id+'.'+port+': '+error.message);
+      let inner=null;
+      for(const {node:part,port:name} of [...this.portPath(port)].reverse()){
+        const key=part.id+'.'+name,local=part.frames?.[name];
+        if(local)try{assertFrame(local,direction)}catch(error){
+          throw Error('Invalid declared port frame '+key+': '+error.message);
+        }
+        if(local&&inner&&axes.some(k=>local[k].some((v,i)=>Math.abs(v-inner[k][i])>1e-8)))
+          throw Error('Declared alias frame disagrees at '+key);
+        inner=local??inner;
       }
-      if(!part.children.length)return local??null;
-      const key=part.id+'.'+port, input=side==='inputs';
-      const alias=part.wires.find(w=>input?w.from===key:w.to===key);
-      if(!alias)throw Error('Missing public alias '+key);
-      const [childId,childPort]=(input?alias.to:alias.from).split('.');
-      const child=part.children.find(c=>c.id===childId);
-      if(!child)throw Error('Missing alias child '+childId);
-      const inner=resolve(child,childPort,side);
-      if(local&&inner&&axes.some(k=>local[k].some((v,i)=>Math.abs(v-inner[k][i])>1e-8)))
-        throw Error('Declared alias frame disagrees at '+key);
-      return local??inner;
+      return inner;
     };
     return Object.freeze(Object.fromEntries(['inputs','outputs'].flatMap(side=>node[side].map(name=>{
-      const frame=resolve(node,name,side);
+      const frame=resolve(name,side);
       return [name,frame?Object.freeze({direction:frame.direction,...Object.fromEntries(axes.map(k=>[k,Object.freeze([...frame[k]])]))}):null];
     }))));
   }

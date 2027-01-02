@@ -82,3 +82,21 @@ test('Frame declarations propagate through intermediate aliases without inventin
   const inconsistent=Component.compose({...spec,frames:{in:{...inFrame,position:[1,0,0]}}});
   assert.throws(()=>inconsistent.portFrames(),/Declared alias frame disagrees/);
 });
+
+test('Recursive terminal aliases resolve the same socket rather than crossing internal wires',async()=>{
+  const {rfCore}=await import('../research/vtech/lab/booklet/rf-physics/board.mjs');
+  const {terminalPorts}=await import('../research/vtech/lab/booklet/connected/board.mjs');
+  const guard=rfDecjz('0000');
+  const installed=Component.compose({...guard,children:[rfCore(0,'A'),rfCore(0,'B'),guard.children[2]]});
+  const path=installed.portPath('Zero');
+  assert(Object.isFrozen(path)&&path.every(Object.isFrozen));
+  assert.deepEqual(path.map(({node,port})=>node.id+'.'+port),[
+    'Guard.Zero','B.R0','B/Y.0','B/Y/S0.control','B/Y/S0/far.out'
+  ]);
+  const terminals=terminalPorts(installed);
+  assert.equal(terminals.get('B/Y/S0.control'),'Zero');
+  assert.equal(terminals.get('A/X/C.exit'),'Decremented');
+  assert(!terminals.has('A/Y/S0.control')); // A.R0 continues to B.READ.
+  assert(!terminals.has('B/X/C.exit'));     // B.Done continues to the merge.
+  assert.throws(()=>installed.portPath('missing'),/Unknown port/);
+});
