@@ -1,0 +1,414 @@
+{
+  "source": {
+    "direction": "output",
+    "position": [
+      1.1829999999999998,
+      -0.40519740259740256,
+      0.5034000000000001
+    ],
+    "normal": [
+      0,
+      0,
+      1
+    ],
+    "up": [
+      0,
+      1,
+      0
+    ]
+  },
+  "target": {
+    "direction": "input",
+    "position": [
+      9.623999999999999,
+      -0.6499999999999999,
+      1.5
+    ],
+    "normal": [
+      -6.123233995736766e-17,
+      0,
+      -1
+    ],
+    "up": [
+      0,
+      1,
+      0
+    ]
+  },
+  "overhang": 0.000751529829862152,
+  "collider": "A/Y/S0/far#322",
+  "results": [
+    {
+      "parameters": {
+        "lead": 0.18,
+        "radius": 0.09,
+        "relief": 0,
+        "firstDrop": 0.025,
+        "lastDrop": 0.025
+      },
+      "hits": [
+        {
+          "a": "A/Y/S0/far#322",
+          "b": "A-forward-0/channel",
+          "point": [
+            1.1665999734482777,
+            -0.40520117571838005,
+            0.5035511873170808
+          ],
+          "adjacent": false
+        }
+      ]
+    },
+    {
+      "parameters": {
+        "lead": 0.18,
+        "radius": 0.09,
+        "relief": 0.000761529829862152,
+        "firstDrop": 0.025,
+        "lastDrop": 0.025
+      },
+      "hits": []
+    },
+    {
+      "parameters": {
+        "lead": 0.3,
+        "radius": 0.09,
+        "relief": 0,
+        "firstDrop": 0.025,
+        "lastDrop": 0.025
+      },
+      "hits": [
+        {
+          "a": "A/Y/S0/far#322",
+          "b": "A-forward-0/channel",
+          "point": [
+            1.1665999734474606,
+            -0.4051995367487224,
+            0.5035425241924883
+          ],
+          "adjacent": false
+        }
+      ]
+    },
+    {
+      "parameters": {
+        "lead": 0.3,
+        "radius": 0.09,
+        "relief": 0.000761529829862152,
+        "firstDrop": 0.025,
+        "lastDrop": 0.025
+      },
+      "hits": []
+    },
+    {
+      "parameters": {
+        "lead": 0.42,
+        "radius": 0.09,
+        "relief": 0,
+        "firstDrop": 0.025,
+        "lastDrop": 0.025
+      },
+      "hits": [
+        {
+          "a": "A/Y/S0/far#322",
+          "b": "A-forward-0/channel",
+          "point": [
+            1.1665999734471384,
+            -0.40519889045332674,
+            0.5035391080599753
+          ],
+          "adjacent": false
+        }
+      ]
+    },
+    {
+      "parameters": {
+        "lead": 0.42,
+        "radius": 0.09,
+        "relief": 0.000761529829862152,
+        "firstDrop": 0.025,
+        "lastDrop": 0.025
+      },
+      "hits": []
+    },
+    {
+      "parameters": {
+        "lead": 0.54,
+        "radius": 0.09,
+        "relief": 0,
+        "firstDrop": 0.025,
+        "lastDrop": 0.025
+      },
+      "hits": [
+        {
+          "a": "A/Y/S0/far#322",
+          "b": "A-forward-0/channel",
+          "point": [
+            1.1665999734469659,
+            -0.40519854461162164,
+            0.5035372800396901
+          ],
+          "adjacent": false
+        }
+      ]
+    },
+    {
+      "parameters": {
+        "lead": 0.54,
+        "radius": 0.09,
+        "relief": 0.000761529829862152,
+        "firstDrop": 0.025,
+        "lastDrop": 0.025
+      },
+      "hits": []
+    },
+    {
+      "parameters": {
+        "lead": 0.18,
+        "radius": 0.135,
+        "relief": 0,
+        "firstDrop": 0.025,
+        "lastDrop": 0.025
+      },
+      "hits": [
+        {
+          "a": "A/Y/S0/far#322",
+          "b": "A-forward-0/channel",
+          "point": [
+            1.1665999734482777,
+            -0.40520117571838005,
+            0.5035511873170808
+          ],
+          "adjacent": false
+        }
+      ]
+    },
+    {
+      "parameters": {
+        "lead": 0.18,
+        "radius": 0.135,
+        "relief": 0.000761529829862152,
+        "firstDrop": 0.025,
+        "lastDrop": 0.025
+      },
+      "hits": []
+    },
+    {
+      "parameters": {
+        "lead": 0.3,
+        "radius": 0.135,
+        "relief": 0,
+        "firstDrop": 0.025,
+        "lastDrop": 0.025
+      },
+      "hits": [
+        {
+          "a": "A/Y/S0/far#322",
+          "b": "A-forward-0/channel",
+          "point": [
+            1.1665999734474606,
+            -0.4051995367487224,
+            0.5035425241924883
+          ],
+          "adjacent": false
+        }
+      ]
+    },
+    {
+      "parameters": {
+        "lead": 0.3,
+        "radius": 0.135,
+        "relief": 0.000761529829862152,
+        "firstDrop": 0.025,
+        "lastDrop": 0.025
+      },
+      "hits": []
+    },
+    {
+      "parameters": {
+        "lead": 0.42,
+        "radius": 0.135,
+        "relief": 0,
+        "firstDrop": 0.025,
+        "lastDrop": 0.025
+      },
+      "hits": [
+        {
+          "a": "A/Y/S0/far#322",
+          "b": "A-forward-0/channel",
+          "point": [
+            1.1665999734471384,
+            -0.40519889045332674,
+            0.5035391080599753
+          ],
+          "adjacent": false
+        }
+      ]
+    },
+    {
+      "parameters": {
+        "lead": 0.42,
+        "radius": 0.135,
+        "relief": 0.000761529829862152,
+        "firstDrop": 0.025,
+        "lastDrop": 0.025
+      },
+      "hits": []
+    },
+    {
+      "parameters": {
+        "lead": 0.54,
+        "radius": 0.135,
+        "relief": 0,
+        "firstDrop": 0.025,
+        "lastDrop": 0.025
+      },
+      "hits": [
+        {
+          "a": "A/Y/S0/far#322",
+          "b": "A-forward-0/channel",
+          "point": [
+            1.1665999734469659,
+            -0.40519854461162164,
+            0.5035372800396901
+          ],
+          "adjacent": false
+        }
+      ]
+    },
+    {
+      "parameters": {
+        "lead": 0.54,
+        "radius": 0.135,
+        "relief": 0.000761529829862152,
+        "firstDrop": 0.025,
+        "lastDrop": 0.025
+      },
+      "hits": []
+    },
+    {
+      "parameters": {
+        "lead": 0.18,
+        "radius": 0.18,
+        "relief": 0,
+        "firstDrop": 0.025,
+        "lastDrop": 0.025
+      },
+      "hits": [
+        {
+          "a": "A/Y/S0/far#322",
+          "b": "A-forward-0/channel",
+          "point": [
+            1.1665999734482777,
+            -0.40520117571838005,
+            0.5035511873170808
+          ],
+          "adjacent": false
+        }
+      ]
+    },
+    {
+      "parameters": {
+        "lead": 0.18,
+        "radius": 0.18,
+        "relief": 0.000761529829862152,
+        "firstDrop": 0.025,
+        "lastDrop": 0.025
+      },
+      "hits": []
+    },
+    {
+      "parameters": {
+        "lead": 0.3,
+        "radius": 0.18,
+        "relief": 0,
+        "firstDrop": 0.025,
+        "lastDrop": 0.025
+      },
+      "hits": [
+        {
+          "a": "A/Y/S0/far#322",
+          "b": "A-forward-0/channel",
+          "point": [
+            1.1665999734474606,
+            -0.4051995367487224,
+            0.5035425241924883
+          ],
+          "adjacent": false
+        }
+      ]
+    },
+    {
+      "parameters": {
+        "lead": 0.3,
+        "radius": 0.18,
+        "relief": 0.000761529829862152,
+        "firstDrop": 0.025,
+        "lastDrop": 0.025
+      },
+      "hits": []
+    },
+    {
+      "parameters": {
+        "lead": 0.42,
+        "radius": 0.18,
+        "relief": 0,
+        "firstDrop": 0.025,
+        "lastDrop": 0.025
+      },
+      "hits": [
+        {
+          "a": "A/Y/S0/far#322",
+          "b": "A-forward-0/channel",
+          "point": [
+            1.1665999734471384,
+            -0.40519889045332674,
+            0.5035391080599753
+          ],
+          "adjacent": false
+        }
+      ]
+    },
+    {
+      "parameters": {
+        "lead": 0.42,
+        "radius": 0.18,
+        "relief": 0.000761529829862152,
+        "firstDrop": 0.025,
+        "lastDrop": 0.025
+      },
+      "hits": []
+    },
+    {
+      "parameters": {
+        "lead": 0.54,
+        "radius": 0.18,
+        "relief": 0,
+        "firstDrop": 0.025,
+        "lastDrop": 0.025
+      },
+      "hits": [
+        {
+          "a": "A/Y/S0/far#322",
+          "b": "A-forward-0/channel",
+          "point": [
+            1.1665999734469659,
+            -0.40519854461162164,
+            0.5035372800396901
+          ],
+          "adjacent": false
+        }
+      ]
+    },
+    {
+      "parameters": {
+        "lead": 0.54,
+        "radius": 0.18,
+        "relief": 0.000761529829862152,
+        "firstDrop": 0.025,
+        "lastDrop": 0.025
+      },
+      "hits": []
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const read=name=>JSON.parse(fs.readFileSync(new URL(name,import.meta.url)));
+const screen=read('screen.json');
+assert.equal(screen.results.length,24);
+assert.equal(screen.results.filter(r=>!r.hits.length).length,12);
+assert(screen.results.filter(r=>!r.parameters.relief).every(r=>r.hits.length===1));
+assert(screen.results.filter(r=>r.parameters.relief).every(r=>!r.hits.length));
+const prefix=['A.R0',...Array.from({length:5},(_,i)=>'A-forward-'+i+'.out')];
+const route=r=>r.events.filter(e=>e.kind==='route');
+const ports=r=>route(r).map(e=>e.port);
+const state=r=>String(r[2].word^r[3].word)+String(r[0].word^r[1].word);
+const ready=r=>r.every(row=>row.settled&&row.phase.C===1&&row.phase.H===1);
+for(const [poses,port] of [['0000','B.R0'],['0100','B.R1']]){
+ const r=read('live-'+poses+'.json');
+ assert.equal(r.poses,poses);
+ assert.deepEqual(ports(r),[...prefix,port]);
+ assert(r.returnComplete&&r.exit&&r.stop===port);
+ assert.deepEqual(r.after,r.before);
+ assert(ready(r.after)&&r.resident.every(Boolean));
+ assert.equal(r.resident.length,4);
+ const observed=route(r);
+ console.log(JSON.stringify({poses,port,state:state(r.after),routeSeconds:(observed[5].tick-observed[0].tick)/960,exitTick:r.exit.tick,readyTick:r.tick}));
+}
+const extended=read('live-feedback-0100.json');
+assert.deepEqual(ports(extended),[...prefix,'B.R1',...Array.from({length:14},(_,i)=>'B-return-'+i+'.out'),'B.Done']);
+assert(extended.returnComplete&&extended.exit&&extended.stop==='B.Done');
+assert.equal(state(extended.before),'10');
+assert.equal(state(extended.after),'00');
+assert.equal(extended.after[0].word,extended.before[0].word);
+assert.equal(extended.after[1].word,extended.before[1].word);
+assert(ready(extended.after)&&extended.resident.length===4&&extended.resident.every(Boolean));
+console.log(JSON.stringify({poses:extended.poses,frontier:extended.stop,parity:[state(extended.before),state(extended.after)],exitTick:extended.exit.tick,readyTick:extended.tick}));
+const zero=read('live-feedback-0000.json');
+assert.deepEqual(zero,read('live-0000.json'));
+console.log('Combined feedback installation leaves the zero trajectory unchanged.');
