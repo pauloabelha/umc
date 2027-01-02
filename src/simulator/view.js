@@ -190,7 +190,7 @@ export function createView(host) {
           mesh=new THREE.Mesh(geometry,material);
         }
         mesh.position.fromArray(body.position); mesh.quaternion.fromArray(body.rotation);
-        mesh.userData.component = sphere ? null : body.id.split('/')[0];
+        mesh.userData.component = sphere ? null : body.owner;
         if(body.hinge)mechanismMeshes.set(body.id,mesh);
         if(body.stateVisual) {
           const indicator={mesh,base:mesh.quaternion.clone(),...body.stateVisual};

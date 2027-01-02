@@ -132,7 +132,7 @@ export class Circuit {
       const transform = frame => ({...frame,
         position: add(yawVector(frame.position, instance.yaw), instance.position).map(v=>v*this.scale),
         rotation: multiply(yawRotation(instance.yaw), frame.rotation)});
-      return instance.component.physical(instance.id).bodies.map(body => ({...transform(body),
+      return instance.component.physical(instance.id).bodies.map(body => ({...transform(body), owner:instance.id,
         shape: scaleShape(body.shape,this.scale),
         ...(body.mass?{mass:body.mass*this.scale**3}:{}),
         ...(body.collisionShape?{collisionShape:scaleShape(body.collisionShape,this.scale)}:{}),

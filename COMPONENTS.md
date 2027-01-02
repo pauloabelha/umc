@@ -46,7 +46,7 @@ A physical world exposes `component`, `step()`, `snapshot()` and `dispose()`. Th
 
 A component may provide `install(component, options)` for a specific layout and `display(component, host, options)` for a dedicated view. Test `view.capabilities.installationView` before requesting `await component.render(host, {view: 'installation'})`. A caller can also pass `{renderer}` for its own projection. Catalog entries own chapter order, examples and editorial copy. A new part can be inspected without a catalog entry.
 
-The protocol is structural. Existing factories and placed components retain their own implementations. Use `Component.interpret(root, {leaf, assembly})` to add a tree interpretation. An interpreter sees the whole occurrence path as an array. IDs need only be unique among siblings. A slash inside one ID is ordinary data.
+The protocol is structural. Existing factories and placed components retain their own implementations. Use `Component.interpret(root, {leaf, assembly})` to add a tree interpretation. An interpreter sees the whole occurrence path as an array. IDs need only be unique among siblings. A slash inside one ID is ordinary data. A placed scene declares each body’s exact owner occurrence when composing geometry; renderers and observers never recover owners by splitting identifiers.
 
 ## Estimate a passage without a simulator
 

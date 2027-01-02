@@ -46,8 +46,8 @@ export function physicalObserver(circuit, initialComponent, {
 // Hinge rotations arrive in world coordinates in both physical backends.
 export function hingeObserver(circuit) {
   const hinges = new Map();
-  for (const {id, rotation:q, hinge} of circuit.bodies()) {
-    if (hinge) hinges.set(id, {owner:id.split('/')[0], inverse:[-q[0],-q[1],-q[2],q[3]], axis:hinge.axis});
+  for (const {id, owner, rotation:q, hinge} of circuit.bodies()) {
+    if (hinge) hinges.set(id, {owner, inverse:[-q[0],-q[1],-q[2],q[3]], axis:hinge.axis});
   }
   return mechanisms => Object.fromEntries((mechanisms ?? []).map(({id, rotation}) => {
     const {owner, inverse, axis} = hinges.get(id);

@@ -123,7 +123,7 @@ export function captureBowl(low, high, side) {
 }
 
 export function describeParts(circuit) {
-  const bodies = circuit.bodies().map((b) => ({...b, owner: b.id.split('/')[0]}));
+  const bodies = circuit.bodies();
   const parts = circuit.instances.map(({id, component}) => ({
     id,
     kind: component.name,

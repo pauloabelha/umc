@@ -20,7 +20,7 @@ export function gpuClient({baseUrl = 'http://127.0.0.1:8792', fetchImpl = global
     },
     async create(scene) {
       if (scene.physicalSupported === false) throw new Error('Physical mechanism not implemented for this lattice prototype');
-      const collisionScene={...scene,bodies:scene.bodies?.map(({collisionShape,...body})=>({...body,shape:collisionShape??body.shape}))};
+      const collisionScene={...scene,bodies:scene.bodies?.map(({collisionShape,owner,...body})=>({...body,shape:collisionShape??body.shape}))};
       const created = await request('worlds', 'POST', {scene:collisionScene});
       let ticks = created.ticks, closed = false, busy = false;
       const path = `worlds/${encodeURIComponent(created.id)}`;
