@@ -19,6 +19,8 @@ test('A parent can mount both RF children in one world without duplicate physica
       const m=await child.mountInto(world,{origin:[i*8,0,0]});
       checkInventory(m);
       assert(Object.isFrozen(m.ports)&&Object.values(m.ports).every(Object.isFrozen));
+      assert.deepEqual(m.frames.READ.position,m.ports.READ);
+      for(const port of ['FLIP','R0','R1','Done'])assert.equal(m.frames[port],null);
       assert(!m.component.describe().capabilities.mount,'An installed projection must not silently reinstall');
       assert.equal(m.component.compile().leaves.length,126);
       placed.push(m);
@@ -42,6 +44,7 @@ test('The mount capability validates interface and actual finite socket coordina
   const spec={id:'fixture',inputs:['in'],outputs:['out'],receive({token,value,held}){return {value,held,emitted:[token],output:'out'}}};
   const logical=Component.leaf(spec);
   assert(!logical.describe().capabilities.mount);
+  assert.deepEqual(logical.portFrames(),{in:null,out:null});
   await assert.rejects(()=>logical.mountInto({}),/No shared-world mount/);
   const wrong=Component.leaf({...spec, mount:async()=>({component:logical,ports:{in:[0,0,0]}})});
   await assert.rejects(()=>wrong.mountInto({}),/Missing mounted socket fixture.out/);
@@ -49,4 +52,28 @@ test('The mount capability validates interface and actual finite socket coordina
   const abstract=Component.unplace(Component.leaf({...spec,mount:async()=>({component:logical,ports:{in:[0,0,0],out:[1,0,0]}})}));
   assert(!abstract.describe().capabilities.mount);
   assert(rfBit().describe().capabilities.mount);
+});
+
+test('Known frames cannot be fabricated from points, malformed or contradicted',async()=>{
+  const inFrame={direction:'input',position:[0,0,0],normal:[-1,0,0],up:[0,1,0]};
+  const outFrame={direction:'output',position:[1,0,0],normal:[1,0,0],up:[0,1,0]};
+  const spec={id:'observed',inputs:['in'],outputs:['out'],receive({token,value,held}){return {value,held,emitted:[token],output:'out'}}};
+  const physical=Component.leaf({...spec,frames:{in:inFrame,out:outFrame}});
+  assert.deepEqual(physical.portFrames(),{in:inFrame,out:outFrame});
+  const bad=Component.leaf({...spec,frames:{in:{...inFrame,normal:[-2,0,0]}}});
+  assert.throws(()=>bad.portFrames(),/Non-unit port axis/);
+  const contradiction=Component.leaf({...spec,mount:async()=>({component:physical,ports:{in:[0,0,0],out:[2,0,0]}})});
+  await assert.rejects(()=>contradiction.mountInto({}),/Mounted point contradicts frame/);
+});
+
+test('Frame declarations propagate through intermediate aliases without inventing missing leaves',()=>{
+  const leaf=Component.leaf({id:'leaf',inputs:['in'],outputs:['out'],receive({token,value,held}){return {value,held,emitted:[token],output:'out'}}});
+  const inFrame={direction:'input',position:[0,0,0],normal:[-1,0,0],up:[0,1,0]};
+  const intermediate=Component.compose({id:'inner',children:[leaf],inputs:['in'],outputs:['out'],frames:{in:inFrame},
+    wires:[{from:'inner.in',to:'leaf.in'},{from:'leaf.out',to:'inner.out'}]});
+  const spec={id:'outer',children:[intermediate],inputs:['in'],outputs:['out'],
+    wires:[{from:'outer.in',to:'inner.in'},{from:'inner.out',to:'outer.out'}]};
+  assert.deepEqual(Component.compose(spec).portFrames(),{in:inFrame,out:null});
+  const inconsistent=Component.compose({...spec,frames:{in:{...inFrame,position:[1,0,0]}}});
+  assert.throws(()=>inconsistent.portFrames(),/Declared alias frame disagrees/);
 });

@@ -5,6 +5,7 @@ import {compile} from './topology.js';
 import {compileMechanics} from './mechanics/contract.js';
 import {transitionCases, transitionRows} from './transition-table.js';
 import {componentFigure} from './component-figure.js';
+import {assertFrame} from './socket.js';
 
 export class ComponentProtocol {
   definition() { return this; }
@@ -49,13 +50,41 @@ export class ComponentProtocol {
     });
   }
 
+  // Resolve a public alias to its actual declared frame. A missing frame
+  // is an explicit null: semantic wiring and a point do not imply mating.
+  portFrames() {
+    const node=this.definition(), axes=['position','normal','up'];
+    const resolve=(part,port,side)=>{
+      const direction=side==='inputs'?'input':'output';
+      const local=part.frames?.[port];
+      if(local)try{assertFrame(local,direction)}catch(error){
+        throw Error('Invalid declared port frame '+part.id+'.'+port+': '+error.message);
+      }
+      if(!part.children.length)return local??null;
+      const key=part.id+'.'+port, input=side==='inputs';
+      const alias=part.wires.find(w=>input?w.from===key:w.to===key);
+      if(!alias)throw Error('Missing public alias '+key);
+      const [childId,childPort]=(input?alias.to:alias.from).split('.');
+      const child=part.children.find(c=>c.id===childId);
+      if(!child)throw Error('Missing alias child '+childId);
+      const inner=resolve(child,childPort,side);
+      if(local&&inner&&axes.some(k=>local[k].some((v,i)=>Math.abs(v-inner[k][i])>1e-8)))
+        throw Error('Declared alias frame disagrees at '+key);
+      return local??inner;
+    };
+    return Object.freeze(Object.fromEntries(['inputs','outputs'].flatMap(side=>node[side].map(name=>{
+      const frame=resolve(node,name,side);
+      return [name,frame?Object.freeze({direction:frame.direction,...Object.fromEntries(axes.map(k=>[k,Object.freeze([...frame[k]])]))}):null];
+    }))));
+  }
+
   // A child can place its geometry in a parent's world without owning its clock
   // or lifetime. The parent must dispose the world if a mount fails.
   async mountInto(world, options = {}) {
     const node=this.definition();
     if (!node.describe().capabilities.mount) throw Error('No shared-world mount for '+node.id);
     const placement=await node.mount(node,world,options);
-    if(!placement?.component || !placement.ports) throw Error('Incomplete mounted boundary');
+    if(typeof placement?.component?.portFrames!=='function'||!placement.ports) throw Error('Incomplete mounted Component boundary');
     assertInterface(node,placement.component);
     const names=[...new Set([...node.inputs,...node.outputs])];
     const ports=Object.fromEntries(names.map(port=>{
@@ -65,7 +94,13 @@ export class ComponentProtocol {
       return [port,Object.freeze([...point])];
     }));
     if(Object.keys(placement.ports).length!==names.length)throw Error('Extra mounted socket');
-    return {...placement,ports:Object.freeze(ports)};
+    const frames=placement.component.portFrames();
+    for(const name of names){
+      const frame=frames[name];
+      if(frame&&frame.position.some((v,i)=>Math.abs(v-ports[name][i])>1e-8))
+        throw Error('Mounted point contradicts frame '+node.id+'.'+name);
+    }
+    return {...placement,ports:Object.freeze(ports),frames};
   }
 
   async physics(options) {

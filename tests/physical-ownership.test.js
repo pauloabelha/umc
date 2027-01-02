@@ -51,6 +51,10 @@ test('Placement remap preserves nested composition and revalidates exact mating'
   assert.equal(next.level,original.level);
   assert.deepEqual(next.composition.children.map(x=>x.name),['left','right']);
   assert.equal(next.scale,2);assert.equal(next.speed,3);
+  const node=next.contract({entries:{feed:'parent/one.in'},exits:{take:'parent/two.out'}});
+  const frames=node.portFrames();
+  assert.deepEqual(frames.feed.position,next.port('parent/one','in').position);
+  assert.deepEqual(frames.take.position,next.port('parent/two','out').position);
   assert.deepEqual(next.connections,[{from:{component:'parent/one',port:'out'},to:{component:'parent/two',port:'in'}}]);
   assert.throws(()=>original.remapPlacements(p=>p.id==='two'?scopePlacement(p,p.id,[.1,0,0]):p),/frames must meet/);
   assert.throws(()=>original.remapPlacements(p=>straightTrack().instantiate(p.id)),/preserve the Component definition/);
