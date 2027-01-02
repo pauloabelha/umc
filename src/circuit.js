@@ -127,6 +127,25 @@ export class Circuit {
     return this.#routes.get(`${component}/${port}`) ?? null;
   }
 
+  // Relocate/name existing occurrences without substituting definitions or
+  // flattening their structural tree. The constructor revalidates mating.
+  remapPlacements(mapper) {
+    const remapped = new Map(this.instances.map(instance=>{
+      const placed=mapper(instance);
+      if(!placed||placed.component!==instance.component)
+        throw Error('A placement remap must preserve the Component definition');
+      return [instance.id,placed];
+    }));
+    const rebuild = group=>new Composition(group.name,group.children.map(child=>
+      child instanceof Composition?rebuild(child):Composition.leaf(remapped.get(child.instance.id))));
+    const pin = socket=>({...socket,component:remapped.get(socket.component).id});
+    return new Circuit([...remapped.values()],{
+      scale:this.scale,speed:this.speed,cellSize:this.lattice?.cellSize??null,
+      composition:rebuild(this.composition),
+      connections:this.connections.map(({from,to})=>({from:pin(from),to:pin(to)})),
+    });
+  }
+
   bodies() {
     return this.instances.flatMap(instance => {
       const transform = frame => ({...frame,

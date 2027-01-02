@@ -62,7 +62,8 @@ function doglegToJoin(id,from,to,start,end,elbow){
 }
 export function rfLinks(component,rooms,opts={}){
   const [X,Y]=rooms,elbow=opts.elbow??.137;
-  const span=opts.joinSpan??.36;const z=opts.joinZ??4.2;const h=opts.joinHeight??-.35;
+  const origin=opts.origin??[0,0,0];
+  const span=opts.joinSpan??.36;const z=(opts.joinZ??4.2)+origin[2];const h=(opts.joinHeight??-.35)+origin[1];
   const rightX=Y.ports.Lexit[0]+2*elbow;
   const def=confluence({span,length:opts.joinLength??.75,drop:.045,trim:false,reverse:true});
   const {id} = component.children.find(child => !rooms.some(room => room.id === child.id));
@@ -90,28 +91,53 @@ export function rfLinks(component,rooms,opts={}){
     return shape === null ? doglegToJoin(rail, from, to, start, end, elbow)
       : route(rail, from, to, start, end, {...opts, rf: true, ...shape});
   });
-  return {links:[...links,join],join,readPort:p('left')};
+  const namespace=opts.namespace;
+  const scope=link=>{
+    if(!namespace)return link;
+    const qualify=id=>namespace+'/'+id;
+    const circuit=link.exp.circuit.remapPlacements(part=>scopePlacement(part,qualify(part.id)));
+    return {...link,id:qualify(link.id),exp:describeParts(circuit)};
+  };
+  const ports={};
+  for(const {from,to} of component.wires){
+    if(from.startsWith(boundary))ports[from.slice(boundary.length)]=all.get(to);
+    if(to.startsWith(boundary))ports[to.slice(boundary.length)]=all.get(from);
+  }
+  return {links:[...links.map(scope),join],join,ports,readPort:p('left')};
 }
 export async function buildRF(word, opts = {}) {
   return rfComponent(word).physics(opts);
+}
+
+// Reuse an RF occurrence inside a parent-owned physical world. Placement
+// neither advances time nor admits a marble. Boundary coordinates originate
+// in the actual mounted children and aliases, never the semantic labels.
+export async function placeRF(n, world, opts = {}) {
+  opts={...RF_PROFILE,...opts};
+  const origin=opts.origin??[0,0,0];
+  if(!Array.isArray(origin)||origin.length!==3||!origin.every(Number.isFinite))throw Error('Invalid origin');
+  const rooms=[];
+  for(const [i,child] of n.children.filter(c=>c.probe?.digits).entries()){
+    const pose=child.initialState().children[child.probe.digits[0][0]].value;
+    rooms.push(await placeRoom(world,child.id,pose,add(origin,[i*(opts.spacing??1.45),(opts.baseY??0)+i*(opts.yOffset??0),0]),opts));
+  }
+  // Standalone historical RF uses its original receipt names. Nested occurrences
+  // have independent scoped transport identifiers, without flattening their logical IDs.
+  const {links,join,ports,readPort}=rfLinks(n,rooms,{...opts,namespace:opts.namespace??(n.id==='RF'?undefined:n.id)});
+  const component=bindBoard(n,{rooms,links,join});
+  const motors=links.map(({exp})=>mountRoute(world,exp,opts));
+  const admissions={
+    READ:offset=>({position:add(readPort,[offset,.0108,.001]),velocity:[0,0,opts.readSpeed??.20]}),
+    FLIP:offset=>rooms[0].release('L',offset)
+  };
+  return {component,rooms,links,motors,ports,admissions};
 }
 
 export async function installRF(n, opts = {}) {
   opts={...RF_PROFILE,...opts};
   await initPhysics();const world=createWorld();
   try{
-    const rooms=[];
-    for(const [i,child] of n.children.filter(c=>c.probe?.digits).entries()){
-      const pose=child.initialState().children[child.probe.digits[0][0]].value;
-      rooms.push(await placeRoom(world,child.id,pose,[i*(opts.spacing??1.45),(opts.baseY??0)+i*(opts.yOffset??0),0],opts));
-    }
-    const {links,join,readPort}=rfLinks(n,rooms,opts);
-    const component=bindBoard(n,{rooms,links,join});
-    const motors=links.map(({exp})=>mountRoute(world,exp,opts));
-    const admissions={
-      READ:offset=>({position:add(readPort,[offset,.0108,.001]),velocity:[0,0,opts.readSpeed??.20]}),
-      FLIP:offset=>rooms[0].release('L',offset)
-    };
+    const {component,rooms,links,motors,admissions}=await n.mountInto(world,opts);
     const monitor=machine(world,component,rooms,links,motors,{admissions,compare:(word,row,placed)=>compareTrace(word,row,placed,{core:w=>rfCore(w,n.id),inlets:['READ','FLIP']}),timeout:opts.timeout??800});
     opts.onInstall?.(world,monitor);
     return monitor;

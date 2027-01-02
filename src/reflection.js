@@ -49,6 +49,7 @@ export function describe(subject) {
       semantic: typeof node.session === 'function' || typeof node.semantic === 'function',
       boundary: typeof node.render === 'function',
       installationView: typeof node.display === 'function',
+      mount: typeof node.mount === 'function' && node.physicalSupported !== false,
       get physical() {
         // Check implementations lazily. Placement and frame agreement still
         // belong to the installation, which can reject the assembled model.

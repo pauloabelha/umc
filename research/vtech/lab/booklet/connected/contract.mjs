@@ -21,7 +21,7 @@ export function boardComponent(word) {
 // Changing the interior invalidates an installer bound to the original
 // geometry. A report or an already expanded board cannot install it again.
 export function projectBoard(component, fields) {
-  const {install, installation, display, ...definition} = component;
+  const {install, mount, installation, display, ...definition} = component;
   return compose({...definition, ...fields});
 }
 
@@ -59,14 +59,11 @@ export function scopePlacement(part, id, offset) {
 export function scopedRoom({id, offset, bit, routes, topology, board}) {
   const key = (local) => id + '/' + local;
   const place = (part) => scopePlacement(part, key(part.id), offset);
-  const pin = (socket) => ({...socket, component: key(socket.component)});
   const scoped = routes.map(({port, join, exp: {circuit}}) => ({
     port: key(port),
     join: join && place(join),
     exp: {
-      circuit: new Circuit(circuit.instances.map(place), {
-        connections: circuit.connections.map(({from, to}) => ({from: pin(from), to: pin(to)})),
-      }),
+      circuit: circuit.remapPlacements(place),
     },
   }));
   const room = jointRoom(bit, scoped, topology, id);

@@ -78,6 +78,7 @@ try{
     // Verify unavailable physical assemblies remain an explicit scope, not a fake animation.
     await p.goto(origin+'/book/#decjz');await p.getByRole('button',{name:'Run rf decjz',exact:true}).click();
     const unsupported=p.frameLocator('iframe');
+    await unsupported.locator('[data-layer=native][aria-pressed=true]').waitFor();
     await unsupported.locator('[data-layer=physics]').click();
     await unsupported.locator('#physical-scope').waitFor({state:'visible'});
     assert.match(await unsupported.locator('#physical-scope').innerText(),/No connected physics assembly|not yet|needs verification|unbuilt|need connected return tracks/i);

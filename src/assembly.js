@@ -13,7 +13,7 @@ function checkToken(token) {
     throw Error('Marble needs an identity and B or C material');
 }
 function contract({id, kind, inputs, outputs, inputTypes, outputTypes, ...meta}) {
-  for (const fn of ['install', 'display', 'transfer'])
+  for (const fn of ['install', 'mount', 'display', 'transfer'])
     if (meta[fn] !== undefined && typeof meta[fn] !== 'function') throw TypeError('Invalid ' + fn + ' capability');
   const heights = Object.fromEntries(
     Object.entries(meta.frames ?? {}).map(([port, f]) => [port, f.position[1]]),
@@ -386,7 +386,7 @@ export function unplace(node, id = node.id) {
   const plan = plans.get(node);
   if (!plan) throw Error('Unknown assembly');
   if (!plan.receive && id !== node.id) throw Error('Cannot rename an opaque board');
-  if (!node.frames && !node.placement && !node.install && !node.display && id === node.id) return node;
+  if (!node.frames && !node.placement && !node.install && !node.mount && !node.display && id === node.id) return node;
   const copy = Object.freeze({
     __proto__: ComponentProtocol.prototype,
     ...node,
@@ -395,6 +395,7 @@ export function unplace(node, id = node.id) {
     placement: undefined,
     physicalSupported: false,
     install: undefined,
+    mount: undefined,
     installation: undefined,
     display: undefined,
     heights: {},

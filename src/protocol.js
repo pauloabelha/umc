@@ -49,6 +49,25 @@ export class ComponentProtocol {
     });
   }
 
+  // A child can place its geometry in a parent's world without owning its clock
+  // or lifetime. The parent must dispose the world if a mount fails.
+  async mountInto(world, options = {}) {
+    const node=this.definition();
+    if (!node.describe().capabilities.mount) throw Error('No shared-world mount for '+node.id);
+    const placement=await node.mount(node,world,options);
+    if(!placement?.component || !placement.ports) throw Error('Incomplete mounted boundary');
+    assertInterface(node,placement.component);
+    const names=[...new Set([...node.inputs,...node.outputs])];
+    const ports=Object.fromEntries(names.map(port=>{
+      const point=placement.ports[port];
+      if(!Object.hasOwn(placement.ports,port)||!Array.isArray(point)||point.length!==3||!point.every(Number.isFinite))
+        throw Error('Missing mounted socket '+node.id+'.'+port);
+      return [port,Object.freeze([...point])];
+    }));
+    if(Object.keys(placement.ports).length!==names.length)throw Error('Extra mounted socket');
+    return {...placement,ports:Object.freeze(ports)};
+  }
+
   async physics(options) {
     const {openPhysical} = await import('./installation.js');
     return openPhysical(this.definition(), options);

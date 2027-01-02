@@ -1,0 +1,15 @@
+{
+  "first": {
+    "sequentialMs": 46.91447100000005,
+    "fourWorkersMs": 32.05617300000006,
+    "sequentialTotalMs": 47.85155099999997,
+    "fourWorkersTotalMs": 103.069212
+  },
+  "replay": {
+    "sequentialMs": 44.59570299999996,
+    "fourWorkersMs": 48.406536000000074,
+    "sequentialTotalMs": 46.412688,
+    "fourWorkersTotalMs": 139.57300099999998
+  },
+  "equal_all_non_timing_fields": true
+}

@@ -1,0 +1,318 @@
+{
+  "points": {
+    "A": {
+      "READ": [
+        1.624,
+        -0.35,
+        1.5
+      ],
+      "FLIP": [
+        -0.4902000000000001,
+        0.478,
+        0
+      ],
+      "R0": [
+        1.1829999999999998,
+        -0.40519740259740256,
+        0.5034000000000001
+      ],
+      "R1": [
+        1.381,
+        -0.40519740259740256,
+        0.5034000000000001
+      ],
+      "Done": [
+        0.26,
+        -0.0959974025974026,
+        0.1212
+      ]
+    },
+    "B": {
+      "READ": [
+        9.623999999999999,
+        -0.35,
+        1.5
+      ],
+      "FLIP": [
+        7.5098,
+        0.478,
+        0
+      ],
+      "R0": [
+        9.183,
+        -0.40519740259740256,
+        0.5034000000000001
+      ],
+      "R1": [
+        9.380999999999998,
+        -0.40519740259740256,
+        0.5034000000000001
+      ],
+      "Done": [
+        8.26,
+        -0.0959974025974026,
+        0.1212
+      ]
+    },
+    "M": {
+      "left": [
+        0,
+        0,
+        0.18
+      ],
+      "right": [
+        0,
+        0,
+        -0.18
+      ],
+      "out": [
+        0.75,
+        -0.045,
+        0
+      ]
+    }
+  },
+  "liftHeight": 0.18,
+  "edges": [
+    {
+      "id": "A.R0→B.READ",
+      "from": {
+        "component": "A",
+        "height": -0.40519740259740256
+      },
+      "to": {
+        "component": "B",
+        "height": -0.35
+      }
+    },
+    {
+      "id": "B.R1→B.FLIP",
+      "from": {
+        "component": "B",
+        "height": -0.40519740259740256
+      },
+      "to": {
+        "component": "B",
+        "height": 0.478
+      }
+    },
+    {
+      "id": "B.Done→M.right",
+      "from": {
+        "component": "B",
+        "height": -0.0959974025974026
+      },
+      "to": {
+        "component": "M",
+        "height": 0
+      }
+    },
+    {
+      "id": "A.R1→M.left",
+      "from": {
+        "component": "A",
+        "height": -0.40519740259740256
+      },
+      "to": {
+        "component": "M",
+        "height": 0
+      }
+    },
+    {
+      "id": "M.out→A.FLIP",
+      "from": {
+        "component": "M",
+        "height": -0.045
+      },
+      "to": {
+        "component": "A",
+        "height": 0.478
+      }
+    }
+  ],
+  "lower": [
+    {
+      "reserve": 0,
+      "lifts": 11
+    },
+    {
+      "reserve": 0.025,
+      "lifts": 12
+    },
+    {
+      "reserve": 0.05,
+      "lifts": 12
+    }
+  ],
+  "candidates": 43923,
+  "best": [
+    {
+      "reserve": 0,
+      "min": 11,
+      "plateau": 633,
+      "best": {
+        "b": -0.42,
+        "m": -0.54,
+        "reserve": 0,
+        "total": 11,
+        "minSlack": 0.011802597402597374
+      },
+      "rows": [
+        {
+          "id": "A.R0→B.READ",
+          "rise": -0.3648025974025974,
+          "lifts": 0,
+          "slack": 0.3598025974025974,
+          "reserve": 0,
+          "allowed": true
+        },
+        {
+          "id": "B.R1→B.FLIP",
+          "rise": 0.8831974025974025,
+          "lifts": 5,
+          "slack": 0.011802597402597374,
+          "reserve": 0,
+          "allowed": true
+        },
+        {
+          "id": "B.Done→M.right",
+          "rise": -0.02400259740259747,
+          "lifts": 0,
+          "slack": 0.01900259740259747,
+          "reserve": 0,
+          "allowed": true
+        },
+        {
+          "id": "A.R1→M.left",
+          "rise": -0.13480259740259748,
+          "lifts": 0,
+          "slack": 0.12980259740259747,
+          "reserve": 0,
+          "allowed": true
+        },
+        {
+          "id": "M.out→A.FLIP",
+          "rise": 1.0630000000000002,
+          "lifts": 6,
+          "slack": 0.011999999999999903,
+          "reserve": 0,
+          "allowed": true
+        }
+      ]
+    },
+    {
+      "reserve": 0.025,
+      "min": 12,
+      "plateau": 324,
+      "best": {
+        "b": -0.3,
+        "m": -0.48,
+        "reserve": 0.025,
+        "total": 12,
+        "minSlack": 0.06980259740259742
+      },
+      "rows": [
+        {
+          "id": "A.R0→B.READ",
+          "rise": -0.2448025974025974,
+          "lifts": 0,
+          "slack": 0.2398025974025974,
+          "reserve": 0.025,
+          "allowed": true
+        },
+        {
+          "id": "B.R1→B.FLIP",
+          "rise": 0.8831974025974025,
+          "lifts": 6,
+          "slack": 0.19180259740259753,
+          "reserve": 0.025,
+          "allowed": true
+        },
+        {
+          "id": "B.Done→M.right",
+          "rise": -0.08400259740259741,
+          "lifts": 0,
+          "slack": 0.07900259740259741,
+          "reserve": 0.025,
+          "allowed": true
+        },
+        {
+          "id": "A.R1→M.left",
+          "rise": -0.07480259740259743,
+          "lifts": 0,
+          "slack": 0.06980259740259742,
+          "reserve": 0.025,
+          "allowed": true
+        },
+        {
+          "id": "M.out→A.FLIP",
+          "rise": 1.0030000000000001,
+          "lifts": 6,
+          "slack": 0.07199999999999995,
+          "reserve": 0.025,
+          "allowed": true
+        }
+      ]
+    },
+    {
+      "reserve": 0.05,
+      "min": 12,
+      "plateau": 100,
+      "best": {
+        "b": -0.3,
+        "m": -0.48,
+        "reserve": 0.05,
+        "total": 12,
+        "minSlack": 0.06980259740259742
+      },
+      "rows": [
+        {
+          "id": "A.R0→B.READ",
+          "rise": -0.2448025974025974,
+          "lifts": 0,
+          "slack": 0.2398025974025974,
+          "reserve": 0.05,
+          "allowed": true
+        },
+        {
+          "id": "B.R1→B.FLIP",
+          "rise": 0.8831974025974025,
+          "lifts": 6,
+          "slack": 0.19180259740259753,
+          "reserve": 0.05,
+          "allowed": true
+        },
+        {
+          "id": "B.Done→M.right",
+          "rise": -0.08400259740259741,
+          "lifts": 0,
+          "slack": 0.07900259740259741,
+          "reserve": 0.05,
+          "allowed": true
+        },
+        {
+          "id": "A.R1→M.left",
+          "rise": -0.07480259740259743,
+          "lifts": 0,
+          "slack": 0.06980259740259742,
+          "reserve": 0.05,
+          "allowed": true
+        },
+        {
+          "id": "M.out→A.FLIP",
+          "rise": 1.0030000000000001,
+          "lifts": 6,
+          "slack": 0.07199999999999995,
+          "reserve": 0.05,
+          "allowed": true
+        }
+      ]
+    }
+  ],
+  "timings": {
+    "sequentialMs": 46.91447100000005,
+    "fourWorkersMs": 32.05617300000006,
+    "sequentialTotalMs": 47.85155099999997,
+    "fourWorkersTotalMs": 103.069212
+  }
+}

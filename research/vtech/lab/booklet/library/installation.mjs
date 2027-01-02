@@ -4,8 +4,8 @@ import {compose} from '../../../../../src/assembly.js';
 // local factories, never code or module URLs supplied by an incoming message.
 // Keep the solver lazy so asking a component for its ports remains cheap.
 function recipe(profile, input) {
-  const {layout, note, install} = profile;
-  return {installation: Object.freeze({layout, input, note}), install, display};
+  const {layout, note, install, mount} = profile;
+  return {installation: Object.freeze({layout, input, note}), install, ...(mount&&{mount}), display};
 }
 
 async function display(node, host, {view, semantic = false, layout = node.installation.layout}) {
@@ -35,6 +35,9 @@ export const rfProfile = Object.freeze({
   },
   async install(node, options) {
     return (await import('../rf-physics/board.mjs')).installRF(node, options);
+  },
+  async mount(node, world, options) {
+    return (await import('../rf-physics/board.mjs')).placeRF(node, world, options);
   },
   reading(word) {
     const x = word & 1, y = (word >> 1) & 1, poses = String(x) + y, digit = x ^ y;

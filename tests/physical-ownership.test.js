@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {Circuit} from '../src/circuit.js';
+import {Composition} from '../src/composition.js';
+import {straightTrack} from '../src/components/straight-track.js';
 import {ferry} from '../src/components/ferry.js';
 import {tGate} from '../src/components/t-gate.js';
 import {scopePlacement} from '../research/vtech/lab/booklet/connected/contract.mjs';
@@ -33,4 +35,23 @@ test('Nested hinge observers conserve exact names including slashes',()=>{
   const sample=circuit.bodies().filter(b=>b.hinge).map(({id,rotation})=>({id,rotation}));
   assert(sample.length>0);
   assert.deepEqual(Object.keys(observe(sample)).sort(),['A/D','B/D']);
+});
+
+test('Placement remap preserves nested composition and revalidates exact mating',()=>{
+  const rail=straightTrack({length:.30});
+  const a=rail.instantiate('one'), b=rail.instantiate('two',{position:[.30,0,0]});
+  const original=new Circuit([a,b],{
+    scale:2,speed:3,
+    connections:[{from:{component:'one',port:'out'},to:{component:'two',port:'in'}}],
+    composition:new Composition('path',[Composition.fromInstances('left',[a]),Composition.fromInstances('right',[b])]),
+  });
+  let called=0;
+  const next=original.remapPlacements(p=>{called++;return scopePlacement(p,'parent/'+p.id,[.1,.2,.3])});
+  assert.equal(called,2);
+  assert.equal(next.level,original.level);
+  assert.deepEqual(next.composition.children.map(x=>x.name),['left','right']);
+  assert.equal(next.scale,2);assert.equal(next.speed,3);
+  assert.deepEqual(next.connections,[{from:{component:'parent/one',port:'out'},to:{component:'parent/two',port:'in'}}]);
+  assert.throws(()=>original.remapPlacements(p=>p.id==='two'?scopePlacement(p,p.id,[.1,0,0]):p),/frames must meet/);
+  assert.throws(()=>original.remapPlacements(p=>straightTrack().instantiate(p.id)),/preserve the Component definition/);
 });
