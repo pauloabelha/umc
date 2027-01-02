@@ -42,9 +42,22 @@ try{
     for(const s of edition.sections){
       await p.evaluate(id=>location.hash=id,s.id);
       await p.waitForFunction(expected=>document.title.startsWith(expected+' ·'),s.title);
-      const expected=new Set(s.blocks.flatMap(b=>b.lessons||[])).size;
+      const expected=new Set(s.blocks.flatMap(b=>[...(b.lessons||[]),...(b.anchors||[]).filter(id=>['component-track','component-ramp','component-lift'].includes(id))])).size;
       assert.equal(await p.locator('.sim-window button').count(),expected,s.id);
       assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),s.id+' overflow');
+    }
+    await p.goto(origin+'/book/#page-5');
+    for (const label of ['Track','Ramp','Elevator']) {
+      await p.getByRole('button',{name:'Run '+label,exact:true}).click();
+      const leaf=p.frameLocator('iframe');
+      await leaf.locator('#fixture canvas').waitFor();
+      await leaf.getByRole('button',{name:'Run',exact:true}).click();
+      await leaf.locator('#fixture[data-result=pass][data-drops="1"]').waitFor();
+      await leaf.getByRole('button',{name:'VTech physics'}).click();
+      await leaf.locator('#fixture[data-result=ready] canvas').waitFor();
+      await leaf.getByRole('button',{name:'Run',exact:true}).click();
+      await leaf.locator('#fixture[data-result=pass][data-drops="1"]').waitFor({timeout:30000});
+      await p.getByRole('button',{name:'Close',exact:true}).click();
     }
     await p.goto(origin+'/book/#page-58');
     await p.getByRole('button',{name:'Run rf bit',exact:true}).click();
@@ -60,7 +73,7 @@ try{
     assert.match(await unsupported.locator('#physical-scope').innerText(),/No connected physics assembly|not yet|needs verification|unbuilt|need connected return tracks/i);
     assert.equal(await unsupported.locator('#physical-scope canvas').count(),0);
     assert.deepEqual(errors,[]);
-    console.log(width,'px 20 sections, canonical figure, Bit and RF physical canvases, honest open physics PASS');
+    console.log(width,'px 20 sections, canonical figure, three exact transport fixtures, Bit and RF physics, honest open physics PASS');
     await p.close();
   }
 }finally{await browser.close()}

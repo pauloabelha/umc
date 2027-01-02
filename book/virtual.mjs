@@ -1,6 +1,7 @@
 import {getDocument, GlobalWorkerOptions} from 'pdfjs-dist';
 import worker from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 import edition from './edition.json';
+import {fixtureWindows} from './fixtures.mjs';
 GlobalWorkerOptions.workerSrc=worker;
 const $=id=>document.getElementById(id);
 const pdfUrl='/book/'+edition.pdf;
@@ -43,7 +44,8 @@ function simulator(keys){
   const choices=node('div','sim-choice');
   const buttons=[];
   for(const key of [...new Set(keys)]){
-    const label=title(key.split('&')[0]);
+    const fixture=fixtureWindows[key];
+    const label=fixture?.title??title(key.split('&')[0]);
     const button=node('button','primary',label==='loop'?'Run loop':'Run '+label);
     button.type='button';button.dataset.title=button.textContent;
     button.setAttribute('aria-expanded','false');buttons.push(button);
@@ -55,7 +57,7 @@ function simulator(keys){
       const query=new URLSearchParams('lesson='+key);
       query.set('embed','1');
       if(!query.has('layer'))query.set('layer','native');
-      frame.src='/research/vtech/lab/booklet/index.html?'+query;
+      frame.src=fixture?'/book/fixture.html?embed=1&component='+encodeURIComponent(fixture.id):'/research/vtech/lab/booklet/index.html?'+query;
       frame.height='590';
       frame.allow='fullscreen';
       box.append(frame);
@@ -133,7 +135,7 @@ function show(){
       }
       frag.append(el);
       // All simulator destinations are authored by the canonical book.
-      const lessons=(b.lessons||[]).filter(key=>!seen.has(key));
+      const lessons=[...(b.lessons||[]),...ids.filter(id=>Object.hasOwn(fixtureWindows,id))].filter(key=>!seen.has(key));
       if(lessons.length){lessons.forEach(key=>seen.add(key));frag.append(simulator(lessons))}
     }
     chapter.append(frag);

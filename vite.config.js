@@ -41,6 +41,7 @@ export default defineConfig({
       input: {
         home: 'index.html',
         virtualBook: 'book/index.html',
+        fixture: 'book/fixture.html',
         simulator: 'simulator/index.html',
         machine: 'simulator/machine.html',
         logic: 'simulator/logic.html',
