@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {createHash} from 'node:crypto';
 import {chromium} from 'playwright';
+import {fixtureKeys} from './fixtures.mjs';
 const edition=JSON.parse(fs.readFileSync(new URL('./edition.json',import.meta.url),'utf8'));
 const pdf=fs.readFileSync(new URL('../research/vtech/papers/umc-course/'+edition.pdf,import.meta.url));
 assert.equal(createHash('sha256').update(pdf).digest('hex'),edition.sha256);
@@ -42,7 +43,7 @@ try{
     for(const s of edition.sections){
       await p.evaluate(id=>location.hash=id,s.id);
       await p.waitForFunction(expected=>document.title.startsWith(expected+' ·'),s.title);
-      const expected=new Set(s.blocks.flatMap(b=>[...(b.lessons||[]),...(b.anchors||[]).filter(id=>['component-track','component-ramp','component-lift'].includes(id))])).size;
+      const expected=new Set(s.blocks.flatMap(b=>[...(b.lessons||[]),...fixtureKeys(b)])).size;
       assert.equal(await p.locator('.sim-window button').count(),expected,s.id);
       assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),s.id+' overflow');
     }
@@ -59,6 +60,31 @@ try{
       await leaf.locator('#fixture[data-result=pass][data-drops="1"]').waitFor({timeout:30000});
       await p.getByRole('button',{name:'Close',exact:true}).click();
     }
+    await p.goto(origin+'/book/#page-8');
+    await p.getByRole('button',{name:'Run Transport',exact:true}).click();
+    const trans=p.frameLocator('iframe');
+    const tHost=trans.locator('#fixture');
+    await tHost.locator('canvas').waitFor();
+    await trans.getByRole('button',{name:'Step',exact:true}).click();
+    await trans.locator('#fixture[data-contacts="back-track.out"]').waitFor();
+    await trans.getByRole('button',{name:'Step',exact:true}).click();
+    await trans.locator('#fixture[data-contacts="back-track.out,bend-3.out"]').waitFor();
+    await trans.getByRole('button',{name:'Step',exact:true}).click();
+    await trans.locator('#fixture[data-result=pass][data-contacts="back-track.out,bend-3.out,return-track.out"]').waitFor();
+    await trans.getByRole('button',{name:'VTech physics'}).click();
+    await trans.locator('#fixture[data-result=ready] canvas').waitFor();
+    await trans.getByRole('button',{name:'Run',exact:true}).click();
+    await trans.locator('#fixture[data-result=pass]').waitFor({timeout:30000});
+    await trans.locator('#profile').selectOption('descending');
+    await trans.locator('#fixture[data-result=ready] canvas').waitFor();
+    await trans.getByRole('button',{name:'Run',exact:true}).click();
+    await trans.locator('#fixture[data-result=fail]').waitFor({timeout:30000});
+    assert.match(await tHost.innerText(),/escaped/);
+    await trans.locator('#profile').selectOption('ascending');
+    await trans.locator('#fixture[data-result=ready] canvas').waitFor();
+    await trans.getByRole('button',{name:'Run',exact:true}).click();
+    await trans.locator('#fixture[data-result=pass]').waitFor({timeout:30000});
+    await p.getByRole('button',{name:'Close',exact:true}).click();
     await p.getByRole('button',{name:'Run simple loop',exact:true}).click();
     const loop=p.frameLocator('iframe');await loop.locator('[data-layer=physics]').click();
     const phys=loop.locator('#physical-scope');await phys.locator('canvas').waitFor();

@@ -48,3 +48,42 @@ test('Book fixture refuses a missing physical placement instead of inventing one
   const leaf=Component.leaf({id:'unknown',inputs:['in'],outputs:['out'],receive:({token,value,held})=>({value,held,output:'out',emitted:[token]})});
   assert.throws(()=>fixtureModel(leaf,'physics'),/Incomplete physical placement/);
 });
+
+test('Transport chapter projects exact connected source occurrences and observes each logical contact',async()=>{
+  const {fixtureWindows}=await import('../book/fixtures.mjs');
+  const {fixtureComponent,sourcePath}=await import('../book/fixture-components.mjs');
+  const address=fixtureWindows['component-transport'], exp=simpleExperiment();
+  assert.throws(()=>sourcePath(exp.circuit,['ramp','elevator'],'bad'),/No source connection/);
+  for(const profile of address.profiles){
+    const node=fixtureComponent(address,profile,exp);
+    const plan=node.compile();
+    assert.equal(plan.leaves.length,3);
+    assert.deepEqual(plan.leaves.map(({node})=>node.placement),profile.path.map(id=>exp.circuit.instances.find(p=>p.id===id)));
+    assert.equal(plan.links.length,2);
+    const run=await fixtureModel(node,'semantic').open();
+    try{
+      for(let j=0;j<2;j++){
+        run.start();
+        for(let i=0;i<3;i++){
+          const state=run.step(1);
+          assert.equal(state.status,i===2?'ready':'running');
+          assert.equal(run.read(state).data.contacts,profile.path.slice(0,i+1).map(id=>id+'.out').join(','));
+        }
+        assert.deepEqual(run.events.at(-1).contacts,profile.path.map(id=>id+'.out'));
+      }
+    }finally{run.dispose()}
+    const physical=await fixtureModel(node,'physics').open();
+    try{
+      physical.start();let s;
+      for(let i=0;i<1000;i++){s=physical.step(64);if(s.status!=='running')break}
+      if(profile.id==='descending'){
+        assert.equal(s.result.status,'fail');
+        assert.equal(s.result.reason,'escaped');
+        assert.equal(s.result.exit,null);
+        physical.start();assert.equal(physical.snapshot().drops,1); // no hiding the failed drop
+      }else{
+        assert.equal(s.result.status,'pass');assert.equal(s.result.exit,'out');
+      }
+    }finally{physical.dispose()}
+  }
+});

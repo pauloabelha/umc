@@ -30,16 +30,16 @@ export function fixtureModel(node,mode){
     async open(){
       const rig=physical?await node.physics({timestep:dt}):null;
       const admissions=rig&&node.admissions(rig), semantic=rig?null:node.semantic();
-      const events=[];let result=null,running=false,drops=0,tick=0;
+      const events=[];let result=null,running=false,drops=0,tick=0,contacts=[],logicalPosition=null;
       const material=meta.inputTypes[inlet][0];
       function start(){
         if(running||result?.status==='fail')return;
-        result=null;running=true;drops++;
+        result=null;running=true;drops++;contacts=[];logicalPosition=marble.position;
         if(rig)admissions.send(inlet,material);
       }
       function snapshot(){
         const observation=rig?.snapshot(),time=observation?.time??tick;
-        const position=rig?observation.marbles[0]?.position:(result?end:running?marble.position:null);
+        const position=rig?observation.marbles[0]?.position:(result?end:running?logicalPosition:null);
         const mechanisms=rig?[...observation.mechanisms,...rig.driveSnapshot()]:[];
         return {status:result?.status==='fail'?'failed':running?'running':'ready',result,drops,current:{position,time,mechanisms}};
       }
@@ -52,19 +52,25 @@ export function fixtureModel(node,mode){
             if(!result)throw Error('Missing observed exit');
           }else{
             tick++;
-            const response=semantic.run({[inlet]:[{id:'M'+drops,material}]});
+            const response=semantic.step(contacts.length?{}:{[inlet]:[{id:'M'+drops,material}]});
+            if(response.events.length!==1)throw Error('Expected one transport contact');
+            const [{id,output}]=response.events;
+            contacts.push(id+'.'+output);
+            const {position,up}=circuit.port(id,output);
+            logicalPosition=position.map((v,i)=>v+marble.radius*up[i]);
+            if(!response.ready)continue;
             const emitted=response.outputs[outlet];
-            if(emitted?.length!==1||emitted[0].material!==material)throw Error('Unexpected semantic transition');
-            result={status:'pass',exit:outlet,time:tick,material};
+            if(emitted?.length!==1||emitted[0].material!==material||emitted[0].id!=='M'+drops)throw Error('Unexpected semantic transition');
+            result={status:'pass',exit:outlet,time:tick,material,contacts:[...contacts]};
           }
           running=false;events.push(result);
         }
         return snapshot();
       }
-      return {exp,scene:{},caption:physical?'Independent collision simulation · nominal sphere':'One logical transition · no physics',
+      return {exp,scene:{},caption:physical?'Independent collision simulation · nominal sphere':'One logical contact per step · no physics',
         get events(){return events},start,snapshot,step,dispose:()=>rig?.dispose(),
-        read(s){return {current:s.current,data:{drops:String(s.drops),exit:s.result?.exit??'',time:String(s.current.time)},text:s.result?('Run '+s.drops+' · '+(s.result.exit??s.result.reason??'failed')):running?'In flight':'Ready'}},
-        history(rows){return {words:[],lines:rows.map((r,i)=>(i+1)+' · '+r.status+' · '+(r.exit??r.reason??'')+' · '+r.time.toFixed(3))}}
+        read(s){return {current:s.current,data:{drops:String(s.drops),exit:s.result?.exit??'',time:String(s.current.time),contacts:contacts.join(',')},text:s.result?('Run '+s.drops+' · '+(s.result.exit??s.result.reason??'failed')):running?'In flight':'Ready'}},
+        history(rows){return {words:[],lines:rows.map((r,i)=>(i+1)+' · '+r.status+' · '+(r.exit??r.reason??'')+' · '+r.time.toFixed(3)+(r.contacts?' · '+r.contacts.join(' → '):''))}}
       };
     }
   };

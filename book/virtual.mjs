@@ -1,7 +1,7 @@
 import {getDocument, GlobalWorkerOptions} from 'pdfjs-dist';
 import worker from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 import edition from './edition.json';
-import {fixtureWindows} from './fixtures.mjs';
+import {fixtureWindows,fixtureKeys} from './fixtures.mjs';
 GlobalWorkerOptions.workerSrc=worker;
 const $=id=>document.getElementById(id);
 const pdfUrl='/book/'+edition.pdf;
@@ -135,7 +135,7 @@ function show(){
       }
       frag.append(el);
       // All simulator destinations are authored by the canonical book.
-      const lessons=[...(b.lessons||[]),...ids.filter(id=>Object.hasOwn(fixtureWindows,id))].filter(key=>!seen.has(key));
+      const lessons=[...(b.lessons||[]),...fixtureKeys(b)].filter(key=>!seen.has(key));
       if(lessons.length){lessons.forEach(key=>seen.add(key));frag.append(simulator(lessons))}
     }
     chapter.append(frag);
